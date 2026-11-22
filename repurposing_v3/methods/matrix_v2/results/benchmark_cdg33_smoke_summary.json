@@ -1,0 +1,181 @@
+{
+  "n_library": 11155,
+  "n_universe_genes": 1687,
+  "seed": 20261119,
+  "nboot": 10000,
+  "nperm": 10000,
+  "coverage": {
+    "positives_total": 22,
+    "positives_covered": 12,
+    "fraction": 0.5454545454545454,
+    "uncovered_reasons": {
+      "intervention_outside_method_library": 10
+    },
+    "by_class": {
+      "cofactor_or_vitamin_responsive": {
+        "total": 3,
+        "covered": 0
+      },
+      "other": {
+        "total": 7,
+        "covered": 7
+      },
+      "product_replacement_or_bypass": {
+        "total": 7,
+        "covered": 0
+      },
+      "substrate_reduction_or_blocking": {
+        "total": 5,
+        "covered": 5
+      }
+    },
+    "strict_only": {
+      "total": 13,
+      "covered": 4
+    }
+  },
+  "skill": {
+    "n_covered_positives": 12,
+    "n_genes": 11,
+    "n_clusters": 11,
+    "mpr": 0.14040041834752728,
+    "mpr_ci": [
+      0.047173327289026526,
+      0.26899993887779633
+    ],
+    "mpr_cluster_balanced": 0.14892628662238705,
+    "auc_equivalent": 0.8595995816524727,
+    "gene_shuffle": {
+      "p": 0.7336266373362663,
+      "null_mean": 0.13544421261018977,
+      "null_ci": [
+        0.12040153892126101,
+        0.150523494695951
+      ]
+    },
+    "topk": {
+      "1": {
+        "recall": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "expected_random": 8.964589870013447e-05,
+        "fold": 0.0
+      },
+      "5": {
+        "recall": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "expected_random": 0.00044822949350067237,
+        "fold": 0.0
+      },
+      "10": {
+        "recall": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "expected_random": 0.0008964589870013447,
+        "fold": 0.0
+      },
+      "25": {
+        "recall": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "expected_random": 0.0022411474675033617,
+        "fold": 0.0
+      },
+      "100": {
+        "recall": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "expected_random": 0.008964589870013447,
+        "fold": 0.0
+      }
+    },
+    "mpr_strict_only": 0.0605333930972658,
+    "n_strict_covered": 4
+  },
+  "baselines": {
+    "popularity": {
+      "baseline_mpr": 0.41711489616016734,
+      "mean_diff": -0.2767144778126401,
+      "diff_ci": [
+        -0.41114522635589423,
+        -0.11728495171345915
+      ],
+      "p_better": 0.00019998000199980003
+    },
+    "adjacency": {
+      "baseline_mpr": 0.5,
+      "mean_diff": -0.35959958165247263,
+      "diff_ci": [
+        -0.45264492753623187,
+        -0.22852513820409387
+      ],
+      "p_better": 9.999000099990002e-05
+    }
+  },
+  "by_class": {
+    "other": {
+      "n": 7,
+      "mpr": 0.11456105526029327,
+      "top10": 0.0
+    },
+    "substrate_reduction_or_blocking": {
+      "n": 5,
+      "mpr": 0.17657552666965487,
+      "top10": 0.0
+    }
+  },
+  "by_library": {
+    "D": {
+      "n": 12,
+      "mpr": 0.14040041834752728,
+      "top10": 0.0
+    }
+  },
+  "contraindicated": {
+    "n_covered": 0,
+    "assessable": false
+  },
+  "gate": {
+    "G1_power": false,
+    "G2_skill": false,
+    "G3_beats_baselines": true,
+    "G4_enrichment": false,
+    "G5_safety": null,
+    "min_covered": 20,
+    "verdict": "inconclusive (power)"
+  },
+  "label": "cdg33_smoke",
+  "inputs": {
+    "scores": "results/scores_long.csv.gz",
+    "scope": {
+      "genes_file": "universe_genes.txt",
+      "libraries": [
+        "L_drug"
+      ],
+      "mechanism_classes": [
+        "product_replacement_or_bypass",
+        "cofactor_or_vitamin_responsive",
+        "substrate_reduction_or_blocking",
+        "detox_or_scavenger",
+        "chaperone_or_stabilizer",
+        "transport_or_uptake_support",
+        "other"
+      ],
+      "notes": "Every Cure MATRIX scores (matrix-scores commit 4a53314d0d, KG v0.15.0 + ARPA 5.5), unsigned knowledge-graph model, frozen first-program logic; gene -> causal disease nodes (Orphadata + Monarch bulk file, MONDO) that MATRIX scores -> max transformed_treat_score; genes listed are the universe genes with at least one mapped, scored disease; possible train-test leakage (see LEAKAGE_NOTE.md); scores for L_nutr members that MATRIX scores are in scores_long.csv.gz but L_nutr is not declared (see scope_with_L_nutr.json); the declared mechanism classes are informational"
+    },
+    "truth": [
+      "../../shared/library_v2/truth_cdg33_mapped.csv"
+    ]
+  }
+}

@@ -1,0 +1,165 @@
+disease,gene,kind,value,source,quote,uncertainty_log2,set
+PMM2,HMGCR,exact,1.848,text 3.1,increased by 3.6-fold in PMM2-CDG fibroblasts upon GLM101 treatment,0.05,selection
+ALG2,HMGCR,exact,1.766,text 3.3,which was increased 3.4-fold upon treatment,0.05,selection
+ALG11,HMGCR,exact,2.07,text 3.5,HMGCR was increased (4.2-fold) in treated ALG11-CDG fibroblasts,0.05,selection
+PMM2,BACE1,up_gt2fold,1.0,text 3.1,Other proteins which were increased upon treatment by more than 2-fold included ...,0.0,holdout
+PMM2,SEMA7A,up_gt2fold,1.0,text 3.1,Other proteins which were increased upon treatment by more than 2-fold included ...,0.0,selection
+PMM2,APCDD1L,up_gt2fold,1.0,text 3.1,Other proteins which were increased upon treatment by more than 2-fold included ...,0.0,holdout
+PMM2,AKR7A3,up_gt2fold,1.0,text 3.1,Other proteins which were increased upon treatment by more than 2-fold included ...,0.0,selection
+PMM2,FDFT1,up_gt2fold,1.0,text 3.1,Other proteins which were increased upon treatment by more than 2-fold included ...,0.0,selection
+PMM2,LDLR,up_gt2fold,1.0,text 3.1,Other proteins which were increased upon treatment by more than 2-fold included ...,0.0,selection
+ALG2,FADS2,up_gt2fold,1.0,text 3.3,Other abundant proteins with >2-fold increase was ...,0.0,selection
+ALG11,FADS2,up_gt2fold,1.0,text 3.5,The other top regulated proteins with >2-fold change included ...,0.0,selection
+ALG2,FDFT1,up_gt2fold,1.0,text 3.3,Other abundant proteins with >2-fold increase was ...,0.0,selection
+ALG11,FDFT1,up_gt2fold,1.0,text 3.5,The other top regulated proteins with >2-fold change included ...,0.0,selection
+ALG2,SQLE,up_gt2fold,1.0,text 3.3,Other abundant proteins with >2-fold increase was ...,0.0,selection
+ALG11,SQLE,up_gt2fold,1.0,text 3.5,The other top regulated proteins with >2-fold change included ...,0.0,selection
+ALG2,LDLR,up_gt2fold,1.0,text 3.3,Other abundant proteins with >2-fold increase was ...,0.0,selection
+ALG11,LDLR,up_gt2fold,1.0,text 3.5,The other top regulated proteins with >2-fold change included ...,0.0,selection
+PMM2,SSR2,down,-1,text 3.1,the top significantly downregulated proteins included ...,,holdout
+PMM2,SEMA3D,down,-1,text 3.1,the top significantly downregulated proteins included ...,,selection
+PMM2,C1S,down,-1,text 3.1,the top significantly downregulated proteins included ...,,holdout
+PMM2,DNAJB9,down,-1,text 3.1,the top significantly downregulated proteins included ...,,selection
+ALG2,C1S,down,-1,text 3.3,The top downregulated proteins included ...,,holdout
+ALG2,SERPINB2,down,-1,text 3.3,The top downregulated proteins included ...,,selection
+ALG11,ALDH1A3,down,-1,text 3.5,The top downregulated proteins were ...,,holdout
+ALG11,SERPINB2,down,-1,text 3.5,The top downregulated proteins were ...,,selection
+PMM2,HMGCR,up,1,discussion,"consistent upregulation of certain proteins across all CDG samples ... HMGCR, BACE1, and LDLR",,selection
+PMM2,BACE1,up,1,discussion,"consistent upregulation of certain proteins across all CDG samples ... HMGCR, BACE1, and LDLR",,holdout
+PMM2,LDLR,up,1,discussion,"consistent upregulation of certain proteins across all CDG samples ... HMGCR, BACE1, and LDLR",,selection
+PMM2,LAMP2,unchanged,0,discussion,"abundance levels of ... LAMP2 and ICAM1, remained largely unchanged following treatment",,selection
+PMM2,ICAM1,unchanged,0,discussion,"abundance levels of ... LAMP2 and ICAM1, remained largely unchanged following treatment",,holdout
+ALG2,HMGCR,up,1,discussion,"consistent upregulation of certain proteins across all CDG samples ... HMGCR, BACE1, and LDLR",,selection
+ALG2,BACE1,up,1,discussion,"consistent upregulation of certain proteins across all CDG samples ... HMGCR, BACE1, and LDLR",,holdout
+ALG2,LDLR,up,1,discussion,"consistent upregulation of certain proteins across all CDG samples ... HMGCR, BACE1, and LDLR",,selection
+ALG2,LAMP2,unchanged,0,discussion,"abundance levels of ... LAMP2 and ICAM1, remained largely unchanged following treatment",,selection
+ALG2,ICAM1,unchanged,0,discussion,"abundance levels of ... LAMP2 and ICAM1, remained largely unchanged following treatment",,holdout
+ALG11,HMGCR,up,1,discussion,"consistent upregulation of certain proteins across all CDG samples ... HMGCR, BACE1, and LDLR",,selection
+ALG11,BACE1,up,1,discussion,"consistent upregulation of certain proteins across all CDG samples ... HMGCR, BACE1, and LDLR",,holdout
+ALG11,LDLR,up,1,discussion,"consistent upregulation of certain proteins across all CDG samples ... HMGCR, BACE1, and LDLR",,selection
+ALG11,LAMP2,unchanged,0,discussion,"abundance levels of ... LAMP2 and ICAM1, remained largely unchanged following treatment",,selection
+ALG11,ICAM1,unchanged,0,discussion,"abundance levels of ... LAMP2 and ICAM1, remained largely unchanged following treatment",,holdout
+PMM2,SLBP,volcano,0.71,fig2A digitised,-log10 p = 5.02,0.05,selection
+PMM2,HMGCS1,volcano,0.64,fig2A digitised,-log10 p = 4.02,0.05,holdout
+PMM2,RNF145,volcano,0.91,fig2A digitised,-log10 p = 3.21,0.05,selection
+PMM2,BACE1,volcano,1.35,fig2A digitised,-log10 p = 3.03,0.05,holdout
+PMM2,ZNF768,volcano,0.76,fig2A digitised,-log10 p = 2.89,0.05,holdout
+PMM2,HMGCR,volcano,1.85,fig2A digitised,-log10 p = 3.03,0.05,selection
+PMM2,FDFT1,volcano,1.05,fig2A digitised,-log10 p = 2.36,0.05,selection
+PMM2,LDLR,volcano,0.99,fig2A digitised,-log10 p = 2.17,0.05,selection
+PMM2,AKR7A3,volcano,1.06,fig2A digitised,-log10 p = 1.65,0.05,selection
+PMM2,SEMA7A,volcano,1.29,fig2A digitised,-log10 p = 1.38,0.05,selection
+PMM2,CPXM2,volcano,-0.9,fig2A digitised,-log10 p = 3.27,0.05,selection
+PMM2,C1S,volcano,-1.19,fig2A digitised,-log10 p = 2.16,0.05,holdout
+PMM2,SSR2,volcano,-2.56,fig2A digitised,-log10 p = 1.82,0.05,holdout
+PMM2,SEMA3D,volcano,-1.49,fig2A digitised,-log10 p = 1.45,0.05,selection
+ALG2,CREB3L1,volcano,0.23,figS1A digitised,-log10 p = 6.21,0.05,selection
+ALG2,HMGCR,volcano,1.74,figS1A digitised,-log10 p = 3.74,0.05,selection
+ALG2,SQLE,volcano,1.04,figS1A digitised,-log10 p = 3.37,0.05,selection
+ALG2,LDLR,volcano,0.89,figS1A digitised,-log10 p = 3.06,0.05,selection
+ALG2,CERCAM,volcano,0.83,figS1A digitised,-log10 p = 2.97,0.05,selection
+ALG2,FDFT1,volcano,1.14,figS1A digitised,-log10 p = 2.78,0.05,selection
+ALG2,FILIP1,volcano,-0.85,figS1A digitised,-log10 p = 3.71,0.05,selection
+ALG2,SVEP1,volcano,-1.15,figS1A digitised,-log10 p = 3.15,0.05,holdout
+ALG2,C1S,volcano,-1.21,figS1A digitised,-log10 p = 2.95,0.05,holdout
+ALG2,SERPINB2,volcano,-1.21,figS1A digitised,-log10 p = 2.47,0.05,selection
+ALG11,RHBDD1,volcano,-0.19,figS4A digitised,-log10 p = 4.87,0.05,selection
+ALG11,EIF4EBP1,volcano,-0.7,figS4A digitised,-log10 p = 2.60,0.05,holdout
+ALG11,SERPINB2,volcano,-1.24,figS4A digitised,-log10 p = 1.69,0.05,selection
+ALG11,ALDH1A3,volcano,-1.41,figS4A digitised,-log10 p = 1.33,0.05,holdout
+ALG11,RNF145,volcano,1.05,figS4A digitised,-log10 p = 2.67,0.05,selection
+ALG11,SQLE,volcano,1.22,figS4A digitised,-log10 p = 2.63,0.05,selection
+ALG11,HMGCR,volcano,2.08,figS4A digitised,-log10 p = 2.62,0.05,selection
+ALG11,MSMO1,volcano,1.01,figS4A digitised,-log10 p = 2.39,0.05,holdout
+ALG11,LDLR,volcano,1.12,figS4A digitised,-log10 p = 1.76,0.05,selection
+ALG11,FADS2,volcano,1.66,figS4A digitised,-log10 p = 1.66,0.05,selection
+PMM2,HMGCR,heatmap,0.569,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,BACE1,heatmap,0.563,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+PMM2,SEMA7A,heatmap,0.461,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,APCDD1L,heatmap,0.5,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+PMM2,AKR7A3,heatmap,0.489,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,FDFT1,heatmap,0.553,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,LDLR,heatmap,0.563,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,CXCL12,heatmap,0.545,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,CERCAM,heatmap,0.559,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,ANGPTL4,heatmap,0.518,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,RNF145,heatmap,0.577,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,SKP2,heatmap,0.557,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,SQLE,heatmap,0.573,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,ZNF768,heatmap,0.581,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+PMM2,TYMS,heatmap,0.522,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+PMM2,CHCHD2,heatmap,-0.573,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,PAMR1,heatmap,-0.504,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+PMM2,SEMA5A,heatmap,-0.512,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+PMM2,LUM,heatmap,-0.539,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+PMM2,STC2,heatmap,-0.539,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+PMM2,CPXM2,heatmap,-0.573,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,CEMIP,heatmap,-0.571,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,LAMA4,heatmap,-0.565,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+PMM2,HSPA5,heatmap,-0.51,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,TNFRSF11B,heatmap,-0.536,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,C1R,heatmap,-0.565,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,DNAJB9,heatmap,-0.53,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,C1S,heatmap,-0.547,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+PMM2,SEMA3D,heatmap,-0.519,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+PMM2,SSR2,heatmap,-0.569,Fig2B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,HMGCR,heatmap,0.613,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,FADS2,heatmap,0.499,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,FDFT1,heatmap,0.599,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,SQLE,heatmap,0.614,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,LDLR,heatmap,0.602,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,AKR7A3,heatmap,0.557,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,CERCAM,heatmap,0.588,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,RNF145,heatmap,0.579,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,ANLN,heatmap,0.563,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,MSMO1,heatmap,0.558,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,KIF23,heatmap,0.563,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,ZNF211,heatmap,0.58,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,HMGCS1,heatmap,0.56,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,APOB,heatmap,0.526,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,RACGAP1,heatmap,0.552,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,SULF1,heatmap,-0.535,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,GNAT3,heatmap,-0.549,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,EIF4EBP1,heatmap,-0.566,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,STC2,heatmap,-0.594,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,ADM,heatmap,-0.602,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,FILIP1,heatmap,-0.608,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,SEMA3D,heatmap,-0.555,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,LAMA4,heatmap,-0.577,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,SOD2,heatmap,-0.557,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,SSR2,heatmap,-0.599,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,TNFRSF11B,heatmap,-0.546,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,C1R,heatmap,-0.602,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,SVEP1,heatmap,-0.605,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG2,SERPINB2,heatmap,-0.602,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG2,C1S,heatmap,-0.602,FigS1B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,HMGCR,heatmap,0.679,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,FADS2,heatmap,0.683,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,SQLE,heatmap,0.679,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,LDLR,heatmap,0.679,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,RNF145,heatmap,0.679,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,MSMO1,heatmap,0.683,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,CERCAM,heatmap,0.654,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,CYP51A1,heatmap,0.675,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,FADS1,heatmap,0.687,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,DHCR7,heatmap,0.687,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,ZNF112,heatmap,0.667,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,HIGD2A,heatmap,0.637,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,FAR1,heatmap,0.65,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,SSPN,heatmap,0.642,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,GDAP1,heatmap,0.688,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,SEMA5A,heatmap,-0.65,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,AKR1C3,heatmap,-0.675,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,STAT1,heatmap,-0.671,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,GPNMB,heatmap,-0.666,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,ANGPTL2,heatmap,-0.655,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,SNX9,heatmap,-0.654,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,WARS1,heatmap,-0.609,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,VWA5A,heatmap,-0.671,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,GNAT3,heatmap,-0.667,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,EIF4EBP1,heatmap,-0.679,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,TNFRSF11B,heatmap,-0.621,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,FILIP1,heatmap,-0.662,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,OR1M1,heatmap,-0.629,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout
+ALG11,SERPINB2,heatmap,-0.683,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,selection
+ALG11,ALDH1A3,heatmap,-0.654,FigS4B digitised,row-scaled per-sample heatmap; value = mean treated minus mean untreated on the 0-1 colour scale,,holdout

@@ -1,0 +1,16 @@
+{
+ "genes_file": "universe_genes.txt",
+ "libraries": [
+  "L_drug"
+ ],
+ "mechanism_classes": [
+  "product_replacement_or_bypass",
+  "cofactor_or_vitamin_responsive",
+  "substrate_reduction_or_blocking",
+  "detox_or_scavenger",
+  "chaperone_or_stabilizer",
+  "transport_or_uptake_support",
+  "other"
+ ],
+ "notes": "direction-aware target pharmacology (ChEMBL, Open Targets, DGIdb, SIGNOR via OmniPath), frozen first-program logic on the 3,395-gene universe; lists only agents with a recorded action on the gene's protein, a same-reaction paralog or a signed SIGNOR regulator, direction compatible (score 1x) or unresolved (score 0.25x); direction-incompatible agents are not listed; the declared mechanism classes are informational (the scorer reads libraries and genes only)"
+}

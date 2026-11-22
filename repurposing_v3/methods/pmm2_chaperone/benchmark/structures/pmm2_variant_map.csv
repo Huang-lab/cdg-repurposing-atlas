@@ -1,0 +1,79 @@
+variant,position,wild_type,mutant,uniprot_or_source,rel_sasa_dimer_A,rel_sasa_dimer_B,delta_sasa_dimerisation_A2,interface_residue,domain_residue_ranges,min_dist_to_G16_A,lines_G16_site_5A,min_dist_to_Mg_A,min_dist_to_Cl,compound_VIII_effect_200uM,segovia_domain,segovia_proposed_effect,segovia_dTm_C,segovia_residual_activity_pct
+C9Y,9,C,Y,in CDG1A; dbSNP:rs104894532,0.0,0.0,0.0,False,core,21.0,False,12.5,37.2,,,,,
+F11C,11,F,C,in CDG1A,0.0,0.0,0.0,False,core,14.6,False,7.4,31.8,,,,,
+G15E,15,G,E,in CDG1A,0.04,0.07,0.0,False,core,9.6,False,4.1,30.6,,,,,
+T18S,18,T,S,Segovia-Falquina 2022,0.01,0.01,0.0,False,core,11.5,False,7.0,31.1,,core,keeps the H-bond with the beta1-alpha1 loop that coordinates the catalytic Mg2+; loses hydrophobic contacts,-2.92,99.36
+P20S,20,P,S,in CDG1A; reduction of activity; dbSNP:rs949271895,0.56,0.59,0.0,False,core,8.1,False,7.5,29.4,,,,,
+L32R,32,L,R,in CDG1A; dbSNP:rs104894533,0.01,0.0,0.0,False,core,19.9,False,13.0,37.7,,,,,
+Q37H,37,Q,H,in CDG1A; partial loss of activity,0.7,0.64,0.0,False,core,30.0,False,22.7,46.1,,,,,
+Q37L,37,Q,L,in dbSNP:rs2304472,0.7,0.64,0.0,False,core,30.0,False,22.7,46.1,,,,,
+G42R,42,G,R,in dbSNP:rs755402538,0.0,0.0,0.0,False,core,18.3,False,11.5,33.9,,,,,
+V44A,44,V,A,in CDG1A; dbSNP:rs104894534,0.01,0.0,0.0,False,core,11.7,False,6.5,27.5,,,,,
+V44L,44,V,L,in CDG1A,0.01,0.0,0.0,False,core,11.7,False,6.5,27.5,,,,,
+Y64C,64,Y,C,in CDG1A,0.01,0.01,0.0,False,core,19.5,False,13.4,34.5,,core,leaves a void in the hydrophobic core and sets a polar group there,-7.16,8.06
+D65Y,65,D,Y,in CDG1A; dbSNP:rs104894527,0.08,0.08,0.0,False,core,24.0,False,18.0,35.6,,,,,
+D65G,65,D,G,Segovia-Falquina 2022,0.08,0.08,0.0,False,core,24.0,False,18.0,35.6,,core,loss of electrostatic network between secondary elements; no protein expressed,,
+V67M,67,V,M,in CDG1A; dbSNP:rs1318611010,0.01,0.01,0.0,False,core,17.6,False,14.2,28.8,,,,,
+P69S,69,P,S,in CDG1A; dbSNP:rs769648248,0.0,0.01,0.0,False,core,11.7,False,12.4,23.2,,,,,
+Y76C,76,Y,C,in CDG1A; dbSNP:rs1440183322,0.16,0.15,0.0,False,core,18.5,False,18.2,26.5,,,,,
+E93A,93,E,A,in CDG1A,0.2,0.24,63.9,True,cap,20.7,False,31.3,15.2,about +10 C,dimer interface,salt bridge with Arg116 across the dimer interface,-7.98,3.6
+N101K,101,N,K,in CDG1A; dbSNP:rs769839273,0.14,0.15,53.4,True,cap,19.2,False,31.8,10.8,,,,,
+Y102C,102,Y,C,Segovia-Falquina 2022,0.16,0.26,0.0,False,cap,18.5,False,30.2,11.7,about +10 C,cap,hydrophobic contacts between helices alpha4 and alpha6,-2.26,43.3
+C103F,103,C,F,in CDG1A,0.02,0.02,0.0,False,cap,14.2,False,26.5,9.2,,,,,
+L104V,104,L,V,in CDG1A; dbSNP:rs770458492,0.0,0.01,86.7,True,cap,16.4,False,30.5,5.3,,,,,
+Y106C,106,Y,C,in CDG1A; dbSNP:rs387906824,0.19,0.22,0.0,False,cap,16.0,False,29.3,12.0,,,,,
+Y106F,106,Y,F,Segovia-Falquina 2022,0.19,0.22,0.0,False,cap,16.0,False,29.3,12.0,Tm similar to or above wild type,cap,"hydrophobic contacts, phenolic oxygen exposed",-5.58,38.5
+A108V,108,A,V,in CDG1A; dbSNP:rs200503569,0.13,0.17,59.1,True,cap,17.7,False,32.9,10.6,,dimer interface,helix alpha4 projects to the other subunit; steric hindrance,-5.19,36.86
+P113L,113,P,L,in CDG1A; dbSNP:rs80338700,0.37,0.31,23.5,True,cap,15.7,False,31.3,16.8,,dimer interface,sharp turn between alpha4 and beta6 elements of dimerisation,-8.39,19.2
+G117R,117,G,R,in CDG1A; loss of activity; dbSNP:rs104894530,0.0,0.0,15.8,True,cap,11.0,False,26.6,5.2,,,,,
+F119L,119,F,L,in CDG1A; partial loss of activity; dbSNP:rs80338701,0.03,0.01,43.3,True,cap,10.3,False,24.8,2.9,+11.1 C (39.57 -> 50.68 C),dimer interface,central in the dimerisation interface; coordinates the Cl- ion; hydrophobic contacts,-10.75,4.95
+I120T,120,I,T,in CDG1A; dbSNP:rs368582085,0.01,0.01,40.0,True,cap,10.6,False,24.5,3.6,,dimer interface,central in the dimerisation interface; binds the Cl- ion; no protein expressed,,
+R123Q,123,R,Q,in CDG1A; dbSNP:rs141498002,0.27,0.33,0.0,False,cap,3.0,True,15.4,11.3,,,,,
+V129M,129,V,M,in CDG1A; dbSNP:rs104894525,0.01,0.01,0.0,False,cap,7.0,False,20.9,8.6,,cap,faces the hydrophobic cap interior; may affect Asn128-substrate interaction,-4.69,46.28
+P131A,131,P,A,in CDG1A; dbSNP:rs1274547742,0.0,0.0,0.0,False,cap,8.3,False,23.7,9.4,,,,,
+I132T,132,I,T,in CDG1A; dbSNP:rs80338702,0.02,0.02,0.0,False,cap,8.0,False,24.6,9.1,,,,,
+I132F,132,I,F,in CDG1A; slightly reduced activity; dbSNP:rs753632453,0.02,0.02,0.0,False,cap,8.0,False,24.6,9.1,,,,,
+I132N,132,I,N,in CDG1A; dbSNP:rs80338702,0.02,0.02,0.0,False,cap,8.0,False,24.6,9.1,,,,,
+E139K,139,E,K,in CDG1A; this mutation seems to disrupt a splicing enhancer sequence and thus r,0.65,0.33,0.0,False,cap,12.1,False,25.9,18.9,,cap,N-capping of helix alpha5,-4.68,7.35
+R141C,141,R,C,in CDG1A; loss of activity; dbSNP:rs746610168,0.15,0.13,0.0,False,cap,3.5,True,18.8,14.4,,,,,
+R141H,141,R,H,in CDG1A; frequent mutation; loss of activity; observed in heterozygous patients,0.15,0.13,0.0,False,cap,3.5,True,18.8,14.4,,,,,
+F144L,144,F,L,in CDG1A; dbSNP:rs150719105,0.01,0.01,0.0,False,cap,7.6,False,23.1,14.3,,,,,
+D148N,148,D,N,in CDG1A; dbSNP:rs148032587,0.08,0.05,0.0,False,cap,9.8,False,21.7,17.8,,,,,
+E151G,151,E,G,in CDG1A,0.6,0.59,0.0,False,cap,16.4,False,28.2,21.9,,,,,
+I153T,153,I,T,in CDG1A; dbSNP:rs150577656,0.11,0.13,0.0,False,cap,12.7,False,25.3,15.7,,cap,hydrophobic cap interior,-7.28,8.37
+F157S,157,F,S,in CDG1A; dbSNP:rs190521996,0.0,0.0,0.0,False,cap,12.4,False,25.4,11.6,,,,,
+V158A,158,V,A,Segovia-Falquina 2022,0.01,0.0,0.0,False,cap,11.0,False,21.1,17.0,,cap,hydrophobic cap interior; void,-5.58,63.84
+R162W,162,R,W,in CDG1A; dbSNP:rs104894526,0.47,0.44,0.0,False,cap,12.2,False,19.5,19.6,,,,,
+F172V,172,F,V,in CDG1A,0.06,0.04,0.0,False,cap,9.1,False,17.7,16.2,,,,,
+G175R,175,G,R,in CDG1A; dbSNP:rs941830625,0.32,0.34,0.0,False,cap,3.9,True,13.4,16.7,,,,,
+G176V,176,G,V,in CDG1A; loss of activity; dbSNP:rs940938678,0.54,0.62,0.0,False,cap,3.1,True,13.7,17.9,,,,,
+Q177H,177,Q,H,in CDG1A; partial loss of activity; dbSNP:rs771162235,0.25,0.22,0.0,False,cap,2.6,True,16.6,16.2,,,,,
+F183S,183,F,S,in CDG1A; dbSNP:rs780581250,0.09,0.16,0.0,False,cap,8.0,False,15.0,16.6,,cap,may interact with the core domain upon subunit closure,-3.78,2.07
+D185G,185,D,G,in CDG1A; dbSNP:rs1386173214,0.56,0.47,0.0,False,cap,15.0,False,16.8,22.3,,,,,
+D188G,188,D,G,in CDG1A; severe; dbSNP:rs80338704,0.12,0.12,0.0,False,core,10.8,False,12.2,23.5,,,,,
+C192G,192,C,G,in CDG1A; normal activity but lower affinity for alpha-D-mannose 1-phosphate,0.0,0.0,0.0,False,core,16.5,False,12.1,28.0,,,,,
+H195R,195,H,R,in CDG1A; dbSNP:rs1596489887,0.12,0.08,0.0,False,core,19.7,False,15.1,28.7,,,,,
+E197A,197,E,A,in dbSNP:rs34258285,0.5,0.43,0.0,False,core,24.3,False,11.8,35.0,,,,,
+F206S,206,F,S,in CDG1A,0.0,0.0,0.0,False,core,13.7,False,6.6,31.9,,,,,
+G208A,208,G,A,in CDG1A; dbSNP:rs398123309,0.0,0.0,0.0,False,core,12.5,False,5.6,33.2,,,,,
+M212V,212,M,V,in dbSNP:rs3743808,0.41,0.59,0.0,False,core,10.7,False,9.4,30.9,,,,,
+G214S,214,G,S,in CDG1A; dbSNP:rs1555453238,0.8,0.89,0.0,False,core,9.1,False,11.2,26.3,,,,,
+N216S,216,N,S,in CDG1A; dbSNP:rs78290141,0.43,0.43,0.0,False,core,5.7,False,4.1,25.1,,,,,
+N216D,216,N,D,Segovia-Falquina 2022,0.43,0.43,0.0,False,core,5.7,False,4.1,25.1,,core,Asn contacts the water of the catalytic Mg2+; negative charge interferes with phosphate transfer,2.09,2.94
+N216I,216,N,I,in CDG1A; dbSNP:rs78290141,0.43,0.43,0.0,False,core,5.7,False,4.1,25.1,,,,,
+D217E,217,D,E,in CDG1A; dbSNP:rs752614554,0.0,0.0,0.0,False,core,9.3,False,4.3,28.3,,,,,
+H218L,218,H,L,in CDG1A; dbSNP:rs80338705,0.22,0.2,0.0,False,core,12.1,False,7.0,29.9,,,,,
+D223E,223,D,E,in CDG1A; normal activity but lower affinity for alpha-D-mannose 1-phosphate; db,0.04,0.08,0.0,False,core,19.7,False,2.2,32.9,,,,,
+D223N,223,D,N,in CDG1A; dbSNP:rs201960869,0.04,0.08,0.0,False,core,19.7,False,2.2,32.9,,,,,
+T226S,226,T,S,in CDG1A; dbSNP:rs80338706,0.08,0.11,0.0,False,core,20.2,False,2.0,35.7,,core,coordinates the structural Mg2+,-5.04,55.6
+G228R,228,G,R,in CDG1A; dbSNP:rs558826439,0.23,0.18,0.0,False,core,20.0,False,3.9,38.5,,,,,
+G228C,228,G,C,in CDG1A; dbSNP:rs558826439,0.23,0.18,0.0,False,core,20.0,False,3.9,38.5,,,,,
+Y229S,229,Y,S,in CDG1A; dbSNP:rs398123311,0.23,0.24,0.0,False,core,17.1,False,6.9,37.3,,,,,
+V231M,231,V,M,in CDG1A; dbSNP:rs80338707,0.02,0.01,0.0,False,core,14.3,False,7.3,36.2,,core,hydrophobic core; steric hindrance by Met; aggregates,-6.0,18.44
+A233T,233,A,T,in CDG1A; uncertain significance; dbSNP:rs2060937559,0.28,0.27,0.0,False,core,15.3,False,9.4,37.5,,,,,
+T237R,237,T,R,in CDG1A; loss of activity; dbSNP:rs80338708,0.01,0.01,0.0,False,core,16.8,False,9.2,37.9,,,,,
+T237K,237,T,K,Segovia-Falquina 2022,0.01,0.01,0.0,False,core,16.8,False,9.2,37.9,,core,H-bond with the Mg2+-coordinating loop; Lys causes steric hindrance; no protein expressed,,
+T237M,237,T,M,in CDG1A; dbSNP:rs80338708,0.01,0.01,0.0,False,core,16.8,False,9.2,37.9,,,,,
+R238G,238,R,G,in CDG1A; dbSNP:rs142459706,0.36,0.27,0.0,False,core,21.0,False,13.5,41.9,,,,,
+R238P,238,R,P,in CDG1A; dbSNP:rs151319324,0.36,0.27,0.0,False,core,21.0,False,13.5,41.9,,,,,
+C241S,241,C,S,in CDG1A; dbSNP:rs80338709,0.01,0.01,0.0,False,core,22.4,False,14.4,42.0,,,,,

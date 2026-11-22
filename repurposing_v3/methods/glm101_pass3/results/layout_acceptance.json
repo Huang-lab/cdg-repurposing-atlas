@@ -1,0 +1,406 @@
+{
+ "label": "layout reconstructed",
+ "protocol_sha256": {
+  "v1_0": "ce58ff5fd83e74974a90f298e06374ac95ccb3570b7c03c27a51d063e34538da",
+  "addendum_v1_1": "1c5e544188f1ecba3ca788ca9927650fffd3463a1729a6edc746bd5d884becd9"
+ },
+ "n_proteins": 7168,
+ "pairing": {
+  "pairs": [
+   [
+    "126",
+    "127N"
+   ],
+   [
+    "127C",
+    "128N"
+   ],
+   [
+    "128C",
+    "129C"
+   ],
+   [
+    "129N",
+    "130N"
+   ],
+   [
+    "130C",
+    "131N"
+   ],
+   [
+    "131C",
+    "132N"
+   ],
+   [
+    "132C",
+    "133N"
+   ],
+   [
+    "133C",
+    "134N"
+   ]
+  ],
+  "within_pair_r": [
+   0.311,
+   0.6176,
+   0.6294,
+   0.6481,
+   0.4934,
+   0.3593,
+   0.5785,
+   0.6233
+  ],
+  "best_sum": 4.2608068756591235,
+  "second_best_sum": 4.193060362899626,
+  "A1_reciprocal_best": false,
+  "A2_min_gap": -0.3736,
+  "A2": false,
+  "A3_bootstrap_same": "876/1000",
+  "A3": false,
+  "accepted": false,
+  "adjacent_channel_pairs": 6,
+  "equals_figure1B_order_pairing": false
+ },
+ "orientation": {
+  "core_scores": {
+   "126/127N": -1.155,
+   "127C/128N": -1.321,
+   "128C/129C": 0.138,
+   "129N/130N": 0.258,
+   "130C/131N": -1.471,
+   "131C/132N": -0.867,
+   "132C/133N": -1.344,
+   "133C/134N": -1.256
+  },
+  "core_genes_agreeing": [
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4,
+   4
+  ],
+  "best_layout_orientation": [
+   -1,
+   -1,
+   -1,
+   1,
+   -1,
+   -1,
+   -1,
+   -1
+  ],
+  "O2": false,
+  "O3_genes": [
+   "AKR1C3",
+   "ALDH1A3",
+   "ANLN",
+   "APCDD1L",
+   "C1S",
+   "CYP51A1",
+   "DHCR7",
+   "EIF4EBP1",
+   "FAR1",
+   "HMGCS1",
+   "KIF23",
+   "LAMA4",
+   "LUM",
+   "MSMO1",
+   "PAMR1",
+   "SEMA5A",
+   "SOD2",
+   "SSPN",
+   "SSR2",
+   "STAT1",
+   "STC2",
+   "SVEP1",
+   "TYMS",
+   "ZNF768"
+  ],
+  "O3_pair_fractions": [
+   1.0,
+   0.833,
+   0.542,
+   0.792,
+   1.0,
+   0.792,
+   0.958,
+   0.875
+  ],
+  "O3_pooled_fraction": 1.0,
+  "O3": false
+ },
+ "search": {
+  "layouts": 143360,
+  "labelled_layouts": 10321920,
+  "T_best": 0.59557,
+  "T_best_other_partition": 0.58652,
+  "margin": 0.00905,
+  "S_D": 0.21512,
+  "components": {
+   "PMM2": {
+    "heatmap_r": 0.7501,
+    "numeric_loss_sum": 3.7149
+   },
+   "ALG2": {
+    "heatmap_r": 0.6577,
+    "numeric_loss_sum": 2.1547
+   },
+   "ALG11": {
+    "heatmap_r": 0.9826,
+    "numeric_loss_sum": 0.1682
+   }
+  },
+  "n_selection_numeric_items": 30
+ },
+ "O4": {
+  "p_O": 0.0004997501249375312,
+  "B": 2000,
+  "null_max": -0.2139,
+  "null_median": -0.49015
+ },
+ "level_O_accepted": false,
+ "D": {
+  "D1_margin_ok": false,
+  "D2_bootstrap_same": "469/1000",
+  "D2": false,
+  "D3_p_D": 0.0004997501249375312,
+  "D3_null_max": 0.19533,
+  "D4": {
+   "PMM2": {
+    "numeric_and_directional_items_pass": false,
+    "n_numeric_quantified": 4,
+    "heatmap_holdout_r": 0.6369,
+    "heatmap_holdout_r_alternatives": {
+     "ALG2": 0.6007
+    },
+    "heatmap_ok": true,
+    "passed": false
+   },
+   "ALG2": {
+    "numeric_and_directional_items_pass": false,
+    "n_numeric_quantified": 2,
+    "heatmap_holdout_r": 0.5758,
+    "heatmap_holdout_r_alternatives": {
+     "PMM2": 0.4742
+    },
+    "heatmap_ok": true,
+    "passed": false
+   },
+   "ALG11": {
+    "numeric_and_directional_items_pass": false,
+    "n_numeric_quantified": 3,
+    "heatmap_holdout_r": 0.9591,
+    "heatmap_holdout_r_alternatives": {
+     "PMM2": 0.3063,
+     "ALG2": 0.7791
+    },
+    "heatmap_ok": true,
+    "passed": false
+   }
+  },
+  "min_evidence": true,
+  "n_holdout_numeric_quantified": 9,
+  "D5_sex": {
+   "markers": [
+    "DDX3Y",
+    "EIF1AY"
+   ],
+   "informative": false,
+   "pair_scores": {
+    "126+127N": -1.679,
+    "127C+128N": -1.49,
+    "128C+129C": 0.409,
+    "129N+130N": 0.327,
+    "130C+131N": 0.434,
+    "131C+132N": 0.589,
+    "132C+133N": -1.346,
+    "133C+134N": 0.617
+   },
+   "gap_4th_5th": 0.082
+  }
+ },
+ "level_D_accepted": false,
+ "per_disease": {
+  "PMM2": {
+   "margin": 0.009,
+   "bootstrap_same_set": "508/1000",
+   "D4": false,
+   "sex_veto": false,
+   "identified": false
+  },
+  "ALG2": {
+   "margin": 0.009,
+   "bootstrap_same_set": "469/1000",
+   "D4": false,
+   "sex_veto": false,
+   "identified": false
+  },
+  "ALG11": {
+   "margin": 0.0143,
+   "bootstrap_same_set": "899/1000",
+   "D4": false,
+   "sex_veto": false,
+   "identified": false
+  }
+ },
+ "assignment": {
+  "PMM2": [
+   {
+    "heatmap_individual": "P1",
+    "pair": [
+     "133C",
+     "134N"
+    ],
+    "treated": "134N",
+    "untreated": "133C"
+   },
+   {
+    "heatmap_individual": "P2",
+    "pair": [
+     "128C",
+     "129C"
+    ],
+    "treated": "129C",
+    "untreated": "128C"
+   },
+   {
+    "heatmap_individual": "P3",
+    "pair": [
+     "131C",
+     "132N"
+    ],
+    "treated": "132N",
+    "untreated": "131C"
+   }
+  ],
+  "ALG2": [
+   {
+    "heatmap_individual": "P1",
+    "pair": [
+     "132C",
+     "133N"
+    ],
+    "treated": "133N",
+    "untreated": "132C"
+   },
+   {
+    "heatmap_individual": "P2",
+    "pair": [
+     "129N",
+     "130N"
+    ],
+    "treated": "129N",
+    "untreated": "130N"
+   },
+   {
+    "heatmap_individual": "P3",
+    "pair": [
+     "126",
+     "127N"
+    ],
+    "treated": "127N",
+    "untreated": "126"
+   }
+  ],
+  "ALG11": [
+   {
+    "heatmap_individual": "P1",
+    "pair": [
+     "127C",
+     "128N"
+    ],
+    "treated": "128N",
+    "untreated": "127C"
+   },
+   {
+    "heatmap_individual": "P2",
+    "pair": [
+     "130C",
+     "131N"
+    ],
+    "treated": "131N",
+    "untreated": "130C"
+   }
+  ]
+ },
+ "level_T": {
+  "treated": [
+   "127N",
+   "128N",
+   "129N",
+   "130N",
+   "131N",
+   "132N",
+   "133N",
+   "134N"
+  ],
+  "g": 6.2465,
+  "T1": true,
+  "T2_same": "1000/1000",
+  "T2": true,
+  "T3_fraction": 1.0,
+  "T3": true,
+  "p_T": 0.0004997501249375312,
+  "T4": true,
+  "channel_scores": {
+   "126": -1.061,
+   "127N": 0.789,
+   "127C": -0.951,
+   "128N": 1.158,
+   "128C": -0.926,
+   "129N": 1.08,
+   "129C": -1.147,
+   "130N": 0.649,
+   "130C": -0.912,
+   "131N": 1.372,
+   "131C": -0.754,
+   "132N": 0.593,
+   "132C": -0.908,
+   "133N": 1.199,
+   "133C": -1.049,
+   "134N": 0.868
+  },
+  "accepted": true
+ },
+ "figure1B": {
+  "pairing_equals_best": false,
+  "note": "not rankable within the searched space because the Figure 1B pairing differs from the data pairing M*",
+  "figure1B_pairs": [
+   [
+    "126",
+    "128N"
+   ],
+   [
+    "127N",
+    "128C"
+   ],
+   [
+    "127C",
+    "129N"
+   ],
+   [
+    "129C",
+    "131N"
+   ],
+   [
+    "130N",
+    "131C"
+   ],
+   [
+    "130C",
+    "132N"
+   ],
+   [
+    "132C",
+    "133C"
+   ],
+   [
+    "133N",
+    "134N"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,22 @@
+target,pdb_entries,ligand_codes,compound,reason_excluded
+GBA1,2NT0/3RIK,3RI,N-hydroxyethyl-tetrahydroxyazepane,thermal stabilisation only; no cell activity increase (PMID 22047104)
+GBA1,2WCG,MT5,6N-NOI-NJ,no explicit chaperone statement in the retrievable abstract
+GBA1,6Q1N,P9V,IMX8,PDB title says pharmacological chaperone but no publication was found
+GBA1,6Q1P,P8Y,norIMX8,PDB title says pharmacological chaperone but no publication was found
+GBA1,6MOZ,JXA,aromatic pyrrolidine iminosugar,inhibitor; the chaperone statement of PMID 30825709 is for 'some of these compounds' without naming this one
+GBA1,6T13,M7H,"pyrrolo[2,3-b]pyrazine activator","non-inhibitory activator that binds at a dimer interface, not an orthosteric chaperone; no cell rescue of a mutant shown in the abstract"
+GBA1,5LVX,79B/7E4,quinazoline JZ-5029,"covalent, allosteric"
+GBA1,8P3E/8P41,WSI/WYC,allosteric activators,"activators, not documented chaperones"
+GBA1,9F9Z-9FDI,A1IB*,fragment inhibitors,fragments; no chaperone data
+GBA1,"6YTP-6Z3I,7NWV,8AWK-8AX3,6Q6K-6Q6N",cyclophellitol-type and carbasugar probes,covalent activity-based probes,covalent; not chaperones
+GLA,3GXT,NOJ (labelled 1-deoxygalactonojirimycin in the title),DGJ,same compound as EXT_GLA_01 (the PDB code NOJ is used for it in 3GXT); not duplicated
+GLA,8K7H/8K7K,VMO/VNQ,pyrrolidine analogues 8 and 23,no cell chaperone data in the open text
+GLA,"6IBK-6IBT,3HG4",covalent probes,cyclophellitol-type and covalent intermediates,covalent; not chaperones
+GAA,5NN4,SC2,N-acetylcysteine,allosteric chaperone binding outside the active site
+GAA,5NN6,MIG,miglitol (N-hydroxyethyl-DNJ),reported as an inhibitor; no chaperone data in the open review
+GAA,"9GSW,9GTC,9GTD,9GTL,9GTN,9GTT,9GTW",5-C-alkyl-DNJ series,5-C-alkyl iminosugars,abstract names cell activity data only for 4c
+GAA,8CB1,U4X,N-PNT-DNM,inhibitor starting point only
+GAA,"8CB6,7P2Z,7P32",probes and cyclosulfamidates,covalent,covalent; not chaperones
+PAH,9Z5Z,A1C05,compound 3S,no publication found
+PAH,"1DMW,1LRM,1TG2",HBI/H2B,"7,8-dihydrobiopterin","oxidised cofactor, inhibitor; not documented as chaperone in the retrieved text"
+PAH,"3PAH,4PAH,5PAH,6PAH",catecholamines,inhibitors,inhibitors
