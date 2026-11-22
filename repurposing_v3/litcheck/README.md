@@ -15,7 +15,7 @@ Nothing here grades, ranks or comments on a pair.
 | `retrieval_summary.csv` | one row per pair with the counts and the statuses |
 | `cache/` | every HTTP response, by a hash of the request (raw, as received) |
 | `logs/` | `query_log.csv` (every request attempt: time, pair, source, outcome, status, seconds) and the logs of the runs |
-| `quality/` | the quality report, the zero-record list and its diagnostics, the network re-run |
+| `quality/` | the quality report, the zero-record list and its diagnostics, and the logs of the two re-runs; the web pages that the network re-run cached are not shipped, because the check deletes that cache and fetches the pages again each time |
 | `tests/` | unit tests on saved responses and checks on the finished outputs |
 | `DEVIATIONS.md` | every deviation from the brief and every choice the brief left open |
 

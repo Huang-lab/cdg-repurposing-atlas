@@ -1,27 +1,9 @@
-# Validation package: assay-ready experiments for the test-first CDG hypotheses
+# validation_package
 
-Every hypothesis here is a hypothesis, not a recommendation, and nothing in this package is clinical advice.
+Only the two input tables that the atlas builder reads are kept here.
 
-## Files
+- `inputs/shortlist.csv`: the earlier 45-pair shortlist with its prior-art grades, PMIDs and trial ids (read by `atlas/run_atlas.sh`, `atlas/code/build_references.py` and `benchmark/coordinator_tools/shortlist_ranks.py`).
+- `sources.csv`: the 57 sources of the bench-validation plan (read by `atlas/code/collect_literature_ids.py`).
 
-- `validation_package.md` - the package: pairs, models, media, doses, readouts, go and no-go rules, limits.
-- `manganese_plan.md` - step 2 of the run plan: is manganese limiting before any manganese supplementation.
-- `assay_matrix.csv` - one row per pair and control: model, supplement, concentrations, time points, readout, go rule, citations.
-- `sources.csv` - every source with PMID, DOI, title, year and what it was used for.
-- `claim_traceability.csv` - one row per number or protocol detail, with the verbatim quote that supports it.
-- `OPEN_QUESTIONS.md` - what a laboratory lead must decide.
-- `SELF_CHECK.md`, `DEVIATIONS.md`, `network_hosts.md` - verification, failures and hosts contacted.
-- `inputs/` - the shortlist, evidence table, existing experiment table and run plan (read only).
-- `downloads/` - cached API responses (untrusted data, never executed).
-- `text/` - plain text extracted from the cached records; the quote check reads these.
-- `scripts/`, `tests/` - fetchers and the two checks.
-
-## Reproduce
-
-Nothing is needed beyond the system Python 3 standard library and curl; no packages were installed.
-
-    bash run_all.sh
-
-`run_all.sh` runs both checks against the cached records and needs no network.
-To refetch a record: `scripts/ncbi.sh abs <PMIDs>` or `scripts/ncbi.sh pmc <PMCID>`, then `python3 -I scripts/x2t.py <xml> text/<pmid>.txt`.
-Cached responses are keyed by a hash of the request, so a rerun makes no network call.
+The bench-validation plans, the paper texts and the scripts that were here were removed on 22 Nov 2026 because nothing in the reproduction reads them.
+They are in the git history.

@@ -159,6 +159,8 @@ def test_popularity_baseline_uses_leave_one_gene_out():
     assert n_gt == 1 and n_eq == L - 1
 
 
+# The one-gene toy case has no valid gain, so the scorer's mean over an empty set is NaN here; the real runs have gains.
+@pytest.mark.filterwarnings("ignore:Mean of empty slice:RuntimeWarning")
 def test_equivalence_groups_count_once_and_share_the_best_score():
     # N:1 and N:2 are two forms of one compound; the method scores only N:1, the truth points at N:2
     eq = pd.DataFrame({"intervention_id": ["N:1", "N:2"], "group_id": ["EQ:x", "EQ:x"]})
