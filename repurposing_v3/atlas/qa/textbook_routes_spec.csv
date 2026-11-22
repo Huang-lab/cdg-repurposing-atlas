@@ -1,0 +1,21 @@
+id,supplement_item,target_species_name,mode,must_pass_names,must_pass_genes,note
+T01,mannose,GDP-mannose,plain,mannose-6-phosphate|mannose-1-phosphate,PMM2|GMPPB,hexokinase then PMM2 and GMPPB
+T02,galactose,UDP-galactose,plain,alpha-D-galactose-1-phosphate,GALK1|GALT,Leloir pathway
+T03,glucose,UDP-galactose,plain,glucose-1-phosphate|UDP-glucose,PGM1|UGP2|GALE,glucose via UDP-glucose and GALE
+T04,α-L-fucose,GDP-L-fucose,plain,L-fucose-1-phosphate,FCSK|FPGT,fucose salvage
+T05,N-acetylglucosamine,UDP-N-acetylglucosamine,plain,N-acetylglucosamine-6-phosphate|N-acetylglucosamine-1-phosphate,NAGK|PGM3|UAP1,GlcNAc salvage
+T06,N-acetyl-D-mannosamine,CMP-N-acetylneuraminate,plain,N-acetylmannosamine-6-phosphate|N-acetylneuraminate,GNE|NANS|NANP|CMAS,sialic acid pathway
+T07,uridine,UDP-glucose,nuc,UMP,UCK1|UCK2|UGP2,pyrimidine salvage then UGP2
+T08,glucose,GDP-mannose,plain,fructose-6-phosphate|mannose-6-phosphate|mannose-1-phosphate,GPI|MPI|PMM2|GMPPB,glucose through MPI
+T09,glucose,UDP-glucuronate,plain,glucose-1-phosphate|UDP-glucose,PGM1|UGP2|UGDH,UDP-glucuronate
+T10,pyridoxine,pyridoxal-phosphate,cofactor,pyridoxine-phosphate,PDXK|PNPO,vitamin B6 activation
+T11,riboflavin,FAD,cofactor,FMN,RFK|FLAD1,vitamin B2 activation
+T12,thiamin,thiamin-PP,cofactor,,TPK1,vitamin B1 activation
+T13,nicotinamide,NAD+,cofactor,nicotinamide D-ribonucleotide,NAMPT|NMNAT1/NMNAT2/NMNAT3,NAD salvage
+T14,nicotinate,NAD+,cofactor,nicotinate ribonucleotide|deamido-NAD,NAPRT|NMNAT1|NADSYN1,Preiss-Handler pathway
+T15,pantothenate,CoA,cofactor,D-4-phosphopantothenate,PANK1|COASY,coenzyme A synthesis
+T16,glucose,UDP-N-acetylglucosamine,plain,fructose-6-phosphate|glucosamine-6-phosphate|N-acetylglucosamine-1-phosphate,GFPT1|GNPNAT1|PGM3|UAP1,hexosamine pathway
+T17,ribitol,CDP-L-ribitol,nuc,D-ribitol 5-phosphate,CRPPA,ribitol to CDP-ribitol (model patch)
+T18,mannose,fructose-6-phosphate,plain,mannose-6-phosphate,MPI,mannose into glycolysis
+T19,N-acetylneuraminate,CMP-N-acetylneuraminate,plain,,CMAS,direct activation
+T20,glucose,GDP-L-fucose,plain,GDP-mannose,GMDS|GFUS,de novo fucose from GDP-mannose

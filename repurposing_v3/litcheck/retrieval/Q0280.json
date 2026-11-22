@@ -1,0 +1,201 @@
+{
+ "pair_id": "Q0280",
+ "gene": "ATP6V1E1",
+ "intervention_id": "N:1543",
+ "intervention_name": "UDP",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "P36543",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "V-ATPase 31 kDa subunit",
+    "Vacuolar proton pump subunit E 1"
+   ],
+   "alternative_short": [
+    "p31"
+   ],
+   "recommended": "V-type proton ATPase subunit E 1",
+   "recommended_short": [
+    "V-ATPase subunit E 1"
+   ]
+  },
+  "gene_synonyms": [
+   "ATP6E",
+   "ATP6E2"
+  ],
+  "uniprot_disorders": [
+   "Cutis laxa, autosomal recessive, 2C"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17659",
+  "chebi_label": "UDP",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "ATP6V1E1",
+   "V-type proton ATPase subunit E 1",
+   "ATP6E",
+   "ATP6E2",
+   "V-ATPase subunit E 1",
+   "V-ATPase 31 kDa subunit",
+   "Vacuolar proton pump subunit E 1"
+  ],
+  "intervention_terms": [
+   "Uridine diphosphate",
+   "uridine 5'-(trihydrogen diphosphate)",
+   "Uridine 5'-diphosphate"
+  ],
+  "condition_terms": [
+   "ATP6V1E1",
+   "Cutis laxa, autosomal recessive, 2C"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ATP6V1E1\" OR \"V-type proton ATPase subunit E 1\" OR \"ATP6E\" OR \"ATP6E2\" OR \"V-ATPase subunit E 1\" OR \"V-ATPase 31 kDa subunit\" OR \"Vacuolar proton pump subunit E 1\") AND TITLE_ABS:(\"Uridine diphosphate\" OR \"uridine 5'-(trihydrogen diphosphate)\" OR \"Uridine 5'-diphosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "761f9ae41925a224df671881af0c8e2a4a5b52915e998e1f872abaf816843da3",
+   "fetched_at_utc": "2026-11-20T18:05:38Z"
+  },
+  "q2": {
+   "query": "(\"ATP6V1E1\" OR \"V-type proton ATPase subunit E 1\" OR \"ATP6E\" OR \"ATP6E2\" OR \"V-ATPase subunit E 1\" OR \"V-ATPase 31 kDa subunit\" OR \"Vacuolar proton pump subunit E 1\") AND (\"Uridine diphosphate\" OR \"uridine 5'-(trihydrogen diphosphate)\" OR \"Uridine 5'-diphosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 4,
+   "n_returned": 4,
+   "message": "",
+   "cache_key": "54a2fdc00113d5f2a62bde0f680cc05f0d516366cb6fb6e350c536a9dbe4e41d",
+   "fetched_at_utc": "2026-11-20T18:05:46Z"
+  },
+  "n_records": 4,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42327991",
+    "pmid": "42327991",
+    "pmcid": "PMC13281952",
+    "doi": "10.1099/acmi.0.001167.v3",
+    "year": "2026",
+    "first_publication_date": "2026-06-19",
+    "journal": "Access microbiology",
+    "title": "Meta-analysis of functional genomics studies reveals conserved cellular pathways required by viruses of pandemic concern.",
+    "abstract": "The coronavirus disease 2019 pandemic illustrated the need to develop medical countermeasures against emerging infectious diseases. As viruses rely on cellular machinery for replication, host-directed antivirals (HDAs) may complement conventional antiviral strategies in a manner that offers broad-spectrum efficacy, including against novel viruses, and a potentially higher barrier to viral escape. Despite their potential, HDAs are under-represented as therapeutics, partly due to a lack of consensus on druggable host targets. To address this, we have performed a meta-analysis of 62 functional genomics studies involving viral families of pandemic concern, including Arenaviridae, Coronaviridae, Filoviridae, Flaviviridae, Orthomyxoviridae, Paramyxoviridae, Phenuiviridae, Picornaviridae, Poxviridae and Togaviridae. Using a RRA and protein-protein interaction network approach, host factors and cellular processes required by multiple virus families were identified, including the V-type ATPase complex, glycosaminoglycan synthesis, Golgi trafficking and endoplasmic reticulum membrane protein insertion. These pathways include those with known relevance to infection by some viruses while providing novel insights into the life cycles of others. Therapeutic targeting of these top ranked host factors is also discussed, with several already possessing small-molecule inhibitors, highlighting their therapeutic potential. Antivirals are an essential component of medical countermeasures against viral disease and fulfil a complementary role to vaccines. Importantly, they may provide the only therapeutic option for pathogens lacking effective vaccines or for individuals unable to be vaccinated. This analysis furthers our understanding of the virus-host interface and nominates cellular targets for the future development of HDAs as medical countermeasures for pandemic resilience.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39151020",
+    "pmid": "39151020",
+    "pmcid": "PMC11590014",
+    "doi": "10.1126/sciimmunol.adh0368",
+    "year": "2024",
+    "first_publication_date": "2024-08-16",
+    "journal": "Science immunology",
+    "title": "Functional overlap of inborn errors of immunity and metabolism genes defines T cell metabolic vulnerabilities.",
+    "abstract": "Inborn errors of metabolism (IEMs) and immunity (IEIs) are Mendelian diseases in which complex phenotypes and patient rarity have limited clinical understanding. Whereas few genes have been annotated as contributing to both IEMs and IEIs, immunometabolic demands suggested greater functional overlap. Here, CRISPR screens tested IEM genes for immunologic roles and IEI genes for metabolic effects and found considerable previously unappreciated crossover. Analysis of IEMs showed that N-linked glycosylation and the hexosamine pathway enzyme Gfpt1 are critical for T cell expansion and function. Further, T helper (TH1) cells synthesized uridine diphosphate N-acetylglucosamine more rapidly and were more impaired by Gfpt1 deficiency than TH17 cells. Screening IEI genes found that Bcl11b promotes the CD4 T cell mitochondrial activity and Mcl1 expression necessary to prevent metabolic stress. Thus, a high degree of functional overlap exists between IEM and IEI genes, and immunometabolic mechanisms may underlie a previously underappreciated intersection of these disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32287042",
+    "pmid": "32287042",
+    "pmcid": "PMC7324186",
+    "doi": "10.1172/jci134791",
+    "year": "2020",
+    "first_publication_date": "2020-07-01",
+    "journal": "The Journal of clinical investigation",
+    "title": "Proinflammatory P2Y14 receptor inhibition protects against ischemic acute kidney injury in mice.",
+    "abstract": "Ischemic acute kidney injury (AKI), a complication that frequently occurs in hospital settings, is often associated with hemodynamic compromise, sepsis, cardiac surgery, or exposure to nephrotoxins. Here, using a murine renal ischemia/reperfusion injury (IRI) model, we show that intercalated cells (ICs) rapidly adopted a proinflammatory phenotype after IRI. Wwe demonstrate that during the early phase of AKI either blockade of the proinflammatory P2Y14 receptor located on the apical membrane of ICs or ablation of the gene encoding the P2Y14 receptor in ICs (a) inhibited IRI-induced increase of chemokine expression in ICs, (b) reduced neutrophil and monocyte renal infiltration, (c) reduced the extent of kidney dysfunction, and (d) attenuated proximal tubule damage. These observations indicate that the P2Y14 receptor participates in the very first inflammatory steps associated with ischemic AKI. In addition, we show that the concentration of the P2Y14 receptor ligand UDP-glucose (UDP-Glc) was higher in urine samples from intensive care unit patients who developed AKI compared with patients without AKI. In particular, we observed a strong correlation between UDP-Glc concentration and the development of AKI in cardiac surgery patients. Our study identifies the UDP-Glc/P2Y14 receptor axis as a potential target for the prevention and/or attenuation of ischemic AKI.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ATP6V1E1\" OR \"Cutis laxa, autosomal recessive, 2C\"",
+    "query.intr": "\"Uridine diphosphate\" OR \"uridine 5'-(trihydrogen diphosphate)\" OR \"Uridine 5'-diphosphate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "6e43bc12dec123f0d9f0d146e26f681fb6e79ce4b641a04c588711824e0ee315",
+   "fetched_at_utc": "2026-11-20T18:05:46Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,423 @@
+{
+ "pair_id": "Q0266",
+ "gene": "UGDH",
+ "intervention_id": "N:1055",
+ "intervention_name": "GMP",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "O60701",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "UDP-glucose 6-dehydrogenase",
+   "recommended_short": [
+    "UDP-Glc dehydrogenase",
+    "UDP-GlcDH",
+    "UDPGDH"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 84"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17345",
+  "chebi_label": "guanosine 5'-monophosphate",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "UGDH",
+   "UDP-glucose 6-dehydrogenase",
+   "UDP-Glc dehydrogenase",
+   "UDP-GlcDH",
+   "UDPGDH"
+  ],
+  "intervention_terms": [
+   "guanosine 5'-monophosphate",
+   "Guanylic acid",
+   "Guanosine monophosphate",
+   "5'-guanylic acid",
+   "[(2R,3S,4R,5R)-5-(2-amino-6-oxo-1,6-dihydro-9H-purin-9-yl)-3,4-dihydroxytetrahydrofuran-2-yl]methyl dihydrogen phosphate",
+   "Guanosine 5'-phosphate",
+   "guanosine-5'-monophosphate"
+  ],
+  "condition_terms": [
+   "UGDH",
+   "Developmental and epileptic encephalopathy 84"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"UGDH\" OR \"UDP-glucose 6-dehydrogenase\" OR \"UDP-Glc dehydrogenase\" OR \"UDP-GlcDH\" OR \"UDPGDH\") AND TITLE_ABS:(\"guanosine 5'-monophosphate\" OR \"Guanylic acid\" OR \"Guanosine monophosphate\" OR \"5'-guanylic acid\" OR \"[(2R,3S,4R,5R)-5-(2-amino-6-oxo-1,6-dihydro-9H-purin-9-yl)-3,4-dihydroxytetrahydrofuran-2-yl]methyl dihydrogen phosphate\" OR \"Guanosine 5'-phosphate\" OR \"guanosine-5'-monophosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "4b7a700652e3abeffe978c74ae2f75603a940ef666b721eeed5f90d3f3fec4a2",
+   "fetched_at_utc": "2026-11-20T18:05:12Z"
+  },
+  "q2": {
+   "query": "(\"UGDH\" OR \"UDP-glucose 6-dehydrogenase\" OR \"UDP-Glc dehydrogenase\" OR \"UDP-GlcDH\" OR \"UDPGDH\") AND (\"guanosine 5'-monophosphate\" OR \"Guanylic acid\" OR \"Guanosine monophosphate\" OR \"5'-guanylic acid\" OR \"[(2R,3S,4R,5R)-5-(2-amino-6-oxo-1,6-dihydro-9H-purin-9-yl)-3,4-dihydroxytetrahydrofuran-2-yl]methyl dihydrogen phosphate\" OR \"Guanosine 5'-phosphate\" OR \"guanosine-5'-monophosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 157,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "5c202b8f334f106760dc3adc1582f6e26f801a4ddd393b94ee84cbc4e00a8117",
+   "fetched_at_utc": "2026-11-20T18:05:17Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41114112",
+    "pmid": "41114112",
+    "pmcid": "PMC12531799",
+    "doi": "10.4251/wjgo.v17.i10.110464",
+    "year": "2025",
+    "first_publication_date": "2025-10-01",
+    "journal": "World journal of gastrointestinal oncology",
+    "title": "Uridine diphosphate-glucose 6-dehydrogenase-mediated glucuronidation and its emerging role in gut-liver immune regulation.",
+    "abstract": "This editorial builds on a recent study by Cao et al, which identified uridine diphosphate-glucose 6-dehydrogenase (UGDH) as a pro-tumorigenic enzyme in hepatocellular carcinoma (HCC). UGDH, a key catalyst in glucuronidation, promotes tumor growth and correlates with immunosuppressive features in the HCC microenvironment. Expanding on these findings, we explore broader implications of UGDH within the gut-liver axis. We propose that UGDH regulates immune tone not only through detoxification of bile acids and microbial products, but also by maintaining intestinal barrier integrity. Its dysregulation may impair glucuronidation, leading to bile acid accumulation, increased gut permeability, and microbial translocation, collectively promoting hepatic immune tolerance. Additionally, emerging evidence suggests that gut microbiota-derived metabolites can modulate hepatic UGDH expression, forming a bidirectional feedback loop between microbial ecology and liver metabolism. In this context, UGDH may act as a metabolic immune checkpoint, linking metabolic dysfunction with immune escape mechanisms such as programmed cell death ligand 1 upregulation and cyclic guanosine monophosphate-adenosine monophosphate synthase-stimulator of interferon genes pathway activation. Targeting UGDH could therefore help restore gut-liver immune balance and delay gastrointestinal cancer progression, especially in metabolic HCC. This editorial integrates metabolic, microbial, and immunological perspectives to support a novel translational framework.",
+    "has_abstract": true,
+    "pub_types": [
+     "Editorial"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40014108",
+    "pmid": "40014108",
+    "pmcid": "PMC11868170",
+    "doi": "10.1007/s00253-025-13432-2",
+    "year": "2025",
+    "first_publication_date": "2025-02-27",
+    "journal": "Applied microbiology and biotechnology",
+    "title": "Enzyme cascades for nucleotide sugar regeneration in glycoconjugate synthesis.",
+    "abstract": "Leloir glycosyltransferases are instrumental in the synthesis of glycoconjugates. Nucleotide sugars as their donor substrates are still considered expensive making preparative enzymatic syntheses economically unattractive. The review highlights the development and advancements of in situ regeneration cycles that utilize nucleotides as byproducts from glycosyltransferase reactions to synthesize respective nucleotide sugars. This approach reduces costs and avoids inhibition of Leloir glycosyltransferases. Regeneration cycles for ten nucleotide sugars are explored emphasizing enzyme cascades from salvage pathways and nucleotide biosynthesis. Additionally, the review highlights advancements involving sucrose synthase for the in situ regeneration of nucleotide sugars from sucrose. Sucrose synthase as the first example of a reversible glycosyltransferase reaction paved the way to establish economic syntheses of glycosylated natural products. Important aspects like enzyme immobilization and protein fusion to optimize processes are discussed. Overall, the review underscores the significance of advanced in situ regeneration cycles for nucleotide sugars for cost-effective access to high-value glycoconjugates. KEY POINTS: • Enzyme cascades for in situ regeneration of nucleotide sugars • Effective cycles for large-scale synthesis of glycoconjugates • Regeneration of nucleotide sugars from sucrose by sucrose synthase.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40804482",
+    "pmid": "40804482",
+    "pmcid": "PMC12411634",
+    "doi": "10.1038/s12276-025-01402-7",
+    "year": "2025",
+    "first_publication_date": "2025-08-14",
+    "journal": "Experimental & molecular medicine",
+    "title": "Uridine as a hub in cancer metabolism and RNA biology.",
+    "abstract": "Uridine is the ubiquitous nucleoside form of the RNA base uracil. It occupies a prominent 'hub' position in energy metabolism; for example, it is metabolically linked to de novo pyrimidine biosynthesis and glycolysis and biologically linked to diverse processes, such as RNA synthesis/degradation and glycosylation. It is a vital interorgan 'currency' nutrient readily imported by mammalian cells, and its supplementation can exert both cytoprotective and toxic effects, for which the underlying mechanisms are poorly understood. Importantly, it is a route by which the decay of RNA can be repurposed as an alternative fuel source under nutrient-limiting conditions to aid in tumor initiation, development and metastasis. Here we explain how the upstream inputs and downstream metabolic fates of uridine influence cancer traits and illustrate both established and hypothetical strategies targeting uridine metabolism for cancer therapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39006032",
+    "pmid": "39006032",
+    "pmcid": "PMC11243984",
+    "doi": "10.7717/peerj.17699",
+    "year": "2024",
+    "first_publication_date": "2024-07-09",
+    "journal": "PeerJ",
+    "title": "Integrative analysis of the transcriptome and metabolome provides insights into polysaccharide accumulation in Polygonatum odoratum (Mill.) Druce rhizome.",
+    "abstract": "Background Polygonatum odoratum (Mill.) Druce is a traditional Chinese herb that is widely cultivated in China. Polysaccharides are the major bioactive components in rhizome of P. odoratum and have many important biological functions. Methods To better understand the regulatory mechanisms of polysaccharide accumulation in P. odoratum rhizomes, the rhizomes of two P. odoratum cultivars 'Y10' and 'Y11' with distinct differences in polysaccharide content were used for transcriptome and metabolome analyses, and the differentially expressed genes (DEGs) and differentially accumulated metabolites (DAMs) were identified. Results A total of 14,194 differentially expressed genes (DEGs) were identified, of which 6,689 DEGs were down-regulated in 'Y10' compared with those in 'Y11'. KEGG enrichment analysis of the down-regulated DEGs revealed a significant enrichment of 'starch and sucrose metabolism', and 'amino sugar and nucleotide sugar metabolism'. Meanwhile, 80 differentially accumulated metabolites (DAMs) were detected, of which 52 were significantly up-regulated in 'Y11' compared to those in 'Y10'. The up-regulated DAMs were significantly enriched in 'tropane, piperidine and pyridine alkaloid biosynthesis', 'pentose phosphate pathway' and 'ABC transporters'. The integrated metabolomic and transcriptomic analysis have revealed that four DAMs, glucose, beta-D-fructose 6-phosphate, maltose and 3-beta-D-galactosyl-sn-glycerol were significantly enriched for polysaccharide accumulation, which may be regulated by 17 DEGs, including UTP-glucose-1-phosphate uridylyltransferase (UGP2), hexokinase (HK), sucrose synthase (SUS), and UDP-glucose 6-dehydrogenase (UGDH). Furthermore, 8 DEGs (sacA, HK, scrK, GPI) were identified as candidate genes for the accumulation of glucose and beta-D-fructose 6-phosphate in the proposed polysaccharide biosynthetic pathways, and these two metabolites were significantly associated with the expression levels of 13 transcription factors including C3H, FAR1, bHLH and ERF. This study provided comprehensive information on polysaccharide accumulation and laid the foundation for elucidating the molecular mechanisms of medicinal quality formation in P. odoratum rhizomes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40261948",
+    "pmid": "40261948",
+    "pmcid": "PMC12013888",
+    "doi": "10.1371/journal.pone.0317890",
+    "year": "2025",
+    "first_publication_date": "2025-04-22",
+    "journal": "PloS one",
+    "title": "Effect of different origins on genes encoding key enzymes involved in the polysaccharide biosynthetic pathway in Hedysarum polybotrys Hand.-Mazz.",
+    "abstract": "Radix Hedysari (HP) is a traditional Chinese medicine that has gained widespread attention for its tonic effects. Environmental factors significantly influence the active components in HP, notably Radix Hedysari polysaccharides (HPS), which are the principal active constituents. To date, no studies have reported on the environmental impact on the accumulation and biosynthesis of HPS. This research aims to evaluate the HPS accumulation and its biosynthetic pathways across different environments. We measured the HPS levels in samples from the core geographic area (geo-authentic product region) in Wudu, Gansu Province (WD), and a non-core geographic area (non-geo-authentic product region) in Tanchang, Gansu Province (TC), and conducted transcriptomic analyses. The HPS content in HP from WD (HP-WD, 12.14 ± 0.17 mg/g) was significantly higher than that in HP from TC (HP-TC, 5.48 ± 0.29 mg/g). Our investigation into the biosynthetic pathways of HPS showed that 21 enzymes, encoded by 198 unigenes, are involved. We identified 50 unigenes encoding 15 enzymes as differentially expressed genes (DEGs), indicating that approximately 71.4% of these enzymes are substantially affected by environmental factors. Heat map analysis of these 50 DEGs clearly differentiates HP-WD from HP-TC. Pearson correlation analysis revealed that the regulatory genes for 11 key enzymes have a significant positive correlation with HPS content (P < 0.05, r > 0.8). Consequently, the HP-WD is more likely to accumulate polysaccharides than HP-TC, potentially due to the activity of the aforementioned 11 key enzymes. This study provides theoretical support for the enhanced HPS content and quality assessment of HP sourced from the geo-authentic product region.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40879729",
+    "pmid": "40879729",
+    "pmcid": "PMC12493151",
+    "doi": "10.1042/bst20253083",
+    "year": "2025",
+    "first_publication_date": "2025-08-01",
+    "journal": "Biochemical Society transactions",
+    "title": "Recent insights into the implications of UGDH mutations for human developmental disease.",
+    "abstract": "Congenital disorders of glycosylation are a significant underlying cause of developmental and epileptic encephalopathy (DEE). A subset of these DEE cases results from biallelic variants in the unique, essential gene encoding UDP-glucose dehydrogenase (UGDH). The UGDH enzyme catalyzes two successive NAD+- dependent oxidation reactions to convert the C6 hydroxyl of UDP-glucose to a carboxylate, generating the UDP-glucuronate product. This product is required for three critical reactions that generate: (1) hyaluronan, (2) secreted and cell surface proteoglycans, and (3) glucuronide conjugates for cellular detoxification. UGDH polymorphisms are not frequently observed as they are largely deleterious. However, a number of UGDH variants have been reported and characterized as causative agents of congenital defects in cardiac valve and brain development, and most recently of dystroglycanopathy. The effects of these mutations, clinically and at the molecular level, are summarized and discussed in this review.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36233276",
+    "pmid": "36233276",
+    "pmcid": "PMC9569810",
+    "doi": "10.3390/ijms231911975",
+    "year": "2022",
+    "first_publication_date": "2022-10-09",
+    "journal": "International journal of molecular sciences",
+    "title": "Multi-Omics Analysis Revealed a Significant Alteration of Critical Metabolic Pathways Due to Sorafenib-Resistance in Hep3B Cell Lines.",
+    "abstract": "Hepatocellular carcinoma (HCC) is the second prominent cause of cancer-associated death worldwide. Usually, HCC is diagnosed in advanced stages, wherein sorafenib, a multiple target tyrosine kinase inhibitor, is used as the first line of treatment. Unfortunately, resistance to sorafenib is usually encountered within six months of treatment. Therefore, there is a critical need to identify the underlying reasons for drug resistance. In the present study, we investigated the proteomic and metabolomics alterations accompanying sorafenib resistance in hepatocellular carcinoma Hep3B cells by employing ultra-high-performance liquid chromatography quadrupole time of flight mass spectrometry (UHPLC-QTOF-MS). The Bruker Human Metabolome Database (HMDB) library was used to identify the differentially abundant metabolites through MetaboScape 4.0 software (Bruker). For protein annotation and identification, the Uniprot proteome for Homo sapiens (Human) database was utilized through MaxQuant. The results revealed that 27 metabolites and 18 proteins were significantly dysregulated due to sorafenib resistance in Hep3B cells compared to the parental phenotype. D-alanine, L-proline, o-tyrosine, succinic acid and phosphatidylcholine (PC, 16:0/16:0) were among the significantly altered metabolites. Ubiquitin carboxyl-terminal hydrolase isozyme L1, mitochondrial superoxide dismutase, UDP-glucose-6-dehydrogenase, sorbitol dehydrogenase and calpain small subunit 1 were among the significantly altered proteins. The findings revealed that resistant Hep3B cells demonstrated significant alterations in amino acid and nucleotide metabolic pathways, energy production pathways and other pathways related to cancer aggressiveness, such as migration, proliferation and drug-resistance. Joint pathway enrichment analysis unveiled unique pathways, including the antifolate resistance pathway and other important pathways that maintain cancer cells' survival, growth, and proliferation. Collectively, the results identified potential biomarkers for sorafenib-resistant HCC and gave insights into their role in chemotherapeutic drug resistance, cancer initiation, progression and aggressiveness, which may contribute to better prognosis and chemotherapeutic outcomes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13666943",
+    "pmid": "",
+    "pmcid": "PMC13666943",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-10-01",
+    "journal": "Plants (Basel, Switzerland)",
+    "title": "Integrative GWAS and Transcriptome Analysis Reveal Genetic Architecture and Candidate Genes for Drought Tolerance During Soybean Germination",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36766828",
+    "pmid": "36766828",
+    "pmcid": "PMC9914390",
+    "doi": "10.3390/cells12030485",
+    "year": "2023",
+    "first_publication_date": "2023-02-02",
+    "journal": "Cells",
+    "title": "Metabolic Hijacking of Hexose Metabolism to Ascorbate Synthesis Is the Unifying Biochemical Basis of Murine Liver Fibrosis.",
+    "abstract": "We wished to understand the metabolic reprogramming underlying liver fibrosis progression in mice. Administration to male C57BL/6J mice of the hepatotoxins carbon tetrachloride (CCl4), thioacetamide (TAA), or a 60% high-fat diet, choline-deficient, amino-acid-defined diet (HF-CDAA) was conducted using standard protocols. Livers collected at different times were analyzed by gas chromatography-mass spectrometry-based metabolomics. RNA was extracted from liver and assayed by qRT-PCR for mRNA expression of 11 genes potentially involved in the synthesis of ascorbic acid from hexoses, Gck, Adpgk, Hk1, Hk2, Ugp2, Ugdh, Ugt1a1, Akr1a4, Akr1b3, Rgn and Gulo. All hepatotoxins resulted in similar metabolic changes during active fibrogenesis, despite different etiology and resultant scarring pattern. Diminished hepatic glucose, galactose, fructose, pentose phosphate pathway intermediates, glucuronic acid and long-chain fatty acids were compensated by elevated ascorbate and the product of collagen prolyl 4-hydroxylase, succinate and its downstream metabolites fumarate and malate. Recovery from the HF-CDAA diet challenge (F2 stage fibrosis) after switching to normal chow was accompanied by increased glucose, galactose, fructose, ribulose 5-phosphate, glucuronic acid, the ascorbate metabolite threonate and diminished ascorbate. During the administration of CCl4, TAA and HF-CDAA, aldose reductase Akr1b3 transcription was induced six- to eightfold, indicating increased conversion of glucuronic acid to gulonic acid, a precursor of ascorbate synthesis. Triggering hepatic fibrosis by three independent mechanisms led to the hijacking of glucose and galactose metabolism towards ascorbate synthesis, to satisfy the increased demand for ascorbate as a cofactor for prolyl 4-hydroxylase for mature collagen production. This metabolic reprogramming and causal gene expression changes were reversible. The increased flux in this pathway was mediated predominantly by increased transcription of aldose reductase Akr1b3.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39704542",
+    "pmid": "39704542",
+    "pmcid": "PMC11796359",
+    "doi": "10.1128/mbio.02071-24",
+    "year": "2025",
+    "first_publication_date": "2024-12-20",
+    "journal": "mBio",
+    "title": "Identification and characterization of the functional tetrameric UDP-glucose pyrophosphorylase from Klebsiella pneumoniae.",
+    "abstract": "In all kingdoms of life, the enzyme uridine diphosphate-glucose pyrophosphorylase (UGP) occupies a central role in metabolism, as its reaction product uridine diphosphate-glucose (UDP-Glc) is involved in various crucial cellular processes. Pathogens, including fungi, parasites, and bacteria, depend on UGP for the synthesis of virulence factors; in particular, various bacterial species utilize UDP-Glc and its derivatives for the synthesis of lipopolysaccharides, capsular polysaccharides, and biofilm exopolysaccharides. UGPs have, therefore, gained attention as anti-bacterial drug target candidates, prompting us to study their structure-function relationships to provide a basis for the rational development of specific inhibitors. UGP function is tied to its oligomeric state, and the majority of bacterial homologs have been described as tetramers encoded by the galU gene. Uniquely, enterobacterial species harbor a second gene, galF, encoding a protein with high homology to UGP, whose function is somewhat controversial. Here, we show that the galF gene of the opportunistic pathogen Klebsiella pneumoniae encodes a dimeric protein that has lost UGP activity, likely due to a combination of active site mutations and an inability to tetramerize, whereas the functional K. pneumoniae UGP, encoded by galU, is an active tetramer. Our AlphaFold-assisted structure-function relationship studies underline that tetramerization is essential for bacterial UGP function and is facilitated by a common mechanism utilizing conserved key residues. Targeting the respective molecular interfaces, which are absent in human UGP, could provide a means of selectively inhibiting the bacterial virulence factor UGP and potentially rendering pathogenic species avirulent.IMPORTANCEThe enzyme uridine diphosphate-glucose pyrophosphorylase (UGP) is important for the virulence of bacterial pathogens and, therefore, a potential drug target. In this study, we identify the gene encoding the functional UGP in Klebsiella pneumoniae, a bacterium notoriously causing severe antibiotic-resistant infections in humans, and reveal structural and functional features that may aid in the development of new antibiotics.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38152979",
+    "pmid": "38152979",
+    "pmcid": "PMC10753293",
+    "doi": "10.1093/bib/bbad472",
+    "year": "2023",
+    "first_publication_date": "2023-11-01",
+    "journal": "Briefings in bioinformatics",
+    "title": "'Bingo'-a large language model- and graph neural network-based workflow for the prediction of essential genes from protein data.",
+    "abstract": "The identification and characterization of essential genes are central to our understanding of the core biological functions in eukaryotic organisms, and has important implications for the treatment of diseases caused by, for example, cancers and pathogens. Given the major constraints in testing the functions of genes of many organisms in the laboratory, due to the absence of in vitro cultures and/or gene perturbation assays for most metazoan species, there has been a need to develop in silico tools for the accurate prediction or inference of essential genes to underpin systems biological investigations. Major advances in machine learning approaches provide unprecedented opportunities to overcome these limitations and accelerate the discovery of essential genes on a genome-wide scale. Here, we developed and evaluated a large language model- and graph neural network (LLM-GNN)-based approach, called 'Bingo', to predict essential protein-coding genes in the metazoan model organisms Caenorhabditis elegans and Drosophila melanogaster as well as in Mus musculus and Homo sapiens (a HepG2 cell line) by integrating LLM and GNNs with adversarial training. Bingo predicts essential genes under two 'zero-shot' scenarios with transfer learning, showing promise to compensate for a lack of high-quality genomic and proteomic data for non-model organisms. In addition, the attention mechanisms and GNNExplainer were employed to manifest the functional sites and structural domain with most contribution to essentiality. In conclusion, Bingo provides the prospect of being able to accurately infer the essential genes of little- or under-studied organisms of interest, and provides a biological explanation for gene essentiality.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40166083",
+    "pmid": "40166083",
+    "pmcid": "PMC11955480",
+    "doi": "10.3389/fmolb.2025.1541440",
+    "year": "2025",
+    "first_publication_date": "2025-03-17",
+    "journal": "Frontiers in molecular biosciences",
+    "title": "Serum metabolic profiling of patients with diabetic kidney disease based on gas chromatography-mass spectrometry.",
+    "abstract": "Introduction Given the increasing incidence rate of diabetic kidney disease (DKD), there is an urgent need for methods to diagnose and treat DKD in clinics. Methods Serum samples were collected from 56 DKD patients and 32 healthy controls (HCs) at the First Affiliated Hospital of Ningbo University, and the metabolic profiles were obtained through untargeted metabolomics using gas chromatography mass spectrometry. The data were then analyzed using principal components analysis, orthogonal partial least-squares discriminant analysis, Pearson correlation analysis, and receiver operating characteristic (ROC) curve. Results It was found that the serum metabolic profiles of the DKD patients were significantly different from those of the HCs. A total of 68 potential differential metabolites were identified that were involved in arginine biosynthesis, ascorbate and aldarate metabolism, and galactose metabolism, among others; a total of 31 differential metabolites were also identified between early-stage (EDG) and late-stage (LDG) DKD patients. Additionally, 30 significant metabolic differences were observed among the EDG, LDG, and HC groups. Based on Pearson correlation analysis between the abundances of the differential metabolites and clinical markers (estimated glomerular filtration rate, blood urea nitrogen, serum creatinine, and urinary albumin/creatinine ratio) and area under the ROC curve (AUROC) analysis, the AUROC values of myoinositol and gluconic acid were found to be 0.992 and 0.991, respectively, which can be used to distinguish DKD patients from HCs. Discussion These results indicate that myoinositol and gluconic acid could possibly be used as biomarkers of DKD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34621168",
+    "pmid": "34621168",
+    "pmcid": "PMC8490749",
+    "doi": "10.3389/fphar.2021.727636",
+    "year": "2021",
+    "first_publication_date": "2021-09-21",
+    "journal": "Frontiers in pharmacology",
+    "title": "Study on the Hepatoprotection of Schisandra chinensis Caulis Polysaccharides in Nonalcoholic Fatty Liver Disease in Rats Based on Metabolomics.",
+    "abstract": "The aim of this study was to investigate the hepatoprotection of Schisandra chinensis Caulis polysaccharides (SCPs) in the nonalcoholic fatty liver disease (NAFLD) induced by high-fat diet (HFD) in rats. A total of 30 Wistar rats were randomly divided into the control group (CON), model group (MOD), and Schisandra chinensis caulis polysaccharide (SCP) group. Except for those in the CON group, the other rats were fed with high-fat diet for 4 weeks to establish an NAFLD model. From the 5th week, rats in the SCP group were given SCP solution (100 mg kg-1) by gavage for 6 weeks, and those in the CON and MOD groups were given an equal volume of distilled water in the same way. Aspartate aminotransferase (AST), alanine aminotransferase (ALT), triglyceride (TG), total cholesterol (TC), low-density lipoprotein cholesterol (LDL-C), high-density lipoprotein cholesterol (HDL-C) levels in serum, the malondialdehyde (MDA) level, glutathione peroxidase (GSH-Px), and superoxide dismutase (SOD) activities in the liver tissue were detected. The small molecular metabolites in the blood of rats were determined by the metabolomics method of ultra-high-performance liquid chromatography-quadrupole/electrostatic field orbitrap high-resolution mass spectrometry (UHPLC-Q-Orbitrap-MS/MS) combined with multivariate analysis. The enrichment analysis and pathway analysis of the different metabolites were carried out. The therapeutic mechanism of SCP in NAFLD rats was verified by western blot. The results showed that the levels of AST, ALT, TG, TC, and LDL-C in the serum of rats in the SCP group were significantly lower, and the levels of HDL-C were significantly higher than those in the MOD group. The screening and analysis of the metabolic pathways showed that SCP could alleviate the development of NAFLD by regulating the expression of UDP-glucose pyrophosphorylase (UGP2), UDP-glucose 6-dehydrogenase (UGDH), acetyl CoA carboxylase (ACC), and fatty acid synthase (FAS) in the liver of NAFLD rats. This study may provide a theoretical basis for the development and utilization of SCP.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39458325",
+    "pmid": "39458325",
+    "pmcid": "PMC11509785",
+    "doi": "10.3390/microorganisms12102016",
+    "year": "2024",
+    "first_publication_date": "2024-10-05",
+    "journal": "Microorganisms",
+    "title": "Genomic and Transcriptomic Analyses Identify Two Key Glycosyltransferase Genes alhH and alhK of Exopolysaccharide Biosynthesis in Pantoea alhagi NX-11.",
+    "abstract": "The exopolysaccharide (EPS) produced by Pantoea alhagi NX-11, referred to as alhagan, enhances plant stress resistance, improves soil properties, and exhibits notable rheological properties. Despite these benefits, the exact bio-synthetic process of alhagan by P. alhagi NX-11 remains unclear. This study focused on sequencing the complete genome of P. alhagi NX-11 and identifying an alhagan synthesis gene cluster (LQ939_RS12550 to LQ939_RS12700). Gene annotation revealed that alhagan biosynthesis in P. alhagi NX-11 follows the Wzx/Wzy-dependent pathway. Furthermore, transcriptome analysis of P. alhagi NX-11 highlighted significant upregulation of four glycosyltransferase genes (alhH, wcaJ, alhK, and alhM) within the alhagan synthesis gene cluster. These glycosyltransferases are crucial for alhagan synthesis. To delve deeper into this process, two upregulated and uncharacterized glycosyltransferase genes, alhH and alhK, were knocked out. The resulting mutants, ΔalhH and ΔalhK, showed a notable decrease in EPS yield, reduced molecular weight, and altered monosaccharide compositions. These findings contribute to a better understanding of the alhagan biosynthesis mechanism in P. alhagi NX-11.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39502416",
+    "pmid": "39502416",
+    "pmcid": "PMC11534717",
+    "doi": "10.3389/fmicb.2024.1437963",
+    "year": "2024",
+    "first_publication_date": "2024-10-22",
+    "journal": "Frontiers in microbiology",
+    "title": "Discovering a novel glycosyltransferase gene CmUGT1 enhances main metabolites production of Cordyceps militaris.",
+    "abstract": "Cordyceps militaris is a filamentous fungus used for both medicinal and culinary purposes. It exhibits a wide range of pharmacological activities due to its valuable contents of cordycepin, polysaccharides, carotenoids, terpenoids and other metabolites. However, C. militaris strains are highly susceptible to irreversible degradation in agricultural production, which is often manifested as a prolonged color change period and a significant decrease in the production of secondary metabolites. UDP-glycosyltransferases are an important enzyme family that participates in the synthesis of terpenoids by performing the glycosylation of key residues of enzymes or molecules. However, few studies have focused on its effect on the regulation of metabolite production in C. militaris. Therefore, in this study, we performed transcriptome analysis across four different developmental stages of C. militaris to target the putative glycosyltransferase gene CmUGT1, which plays important roles in metabolite production. We further constructed and screened a CmUGT1-overexpressing strain by Agrobacterium tumefaciens-mediated infestation of C. militaris spores. The major metabolite production of the wild-type and CmUGT1-overexpressing C. militaris strains was determined after short-term shake-flask cultivation of mycelia. The results showed that the yields of carotenoids and polysaccharides in the mycelia of the CmUGT1-overexpressing strains were 3.8 and 3.4 times greater than those in the mycelia of the wild type, respectively (p < 0.01). The levels of intracellular and extracellular cordycepin produced by the overexpression strain were 4.4 and 8.0 times greater than those produced by the wild-type strain (p < 0.01). This suggests that the overexpression of CmUGT1 in C. militaris enhances the synthesis activities of the main enzymes related to metabolite production, which provides a guide for obtaining excellent recombinant strains of C. militaris.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"UGDH\" OR \"Developmental and epileptic encephalopathy 84\"",
+    "query.intr": "\"guanosine 5'-monophosphate\" OR \"Guanylic acid\" OR \"Guanosine monophosphate\" OR \"5'-guanylic acid\" OR \"Guanosine 5'-phosphate\" OR \"guanosine-5'-monophosphate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e6f4e457927008adc05965e6a8e2629c16c9f806aed1a3e5fae58cd94f7074f4",
+   "fetched_at_utc": "2026-11-20T18:05:18Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "[(2R,3S,4R,5R)-5-(2-amino-6-oxo-1,6-dihydro-9H-purin-9-yl)-3,4-dihydroxytetrahydrofuran-2-yl]methyl dihydrogen phosphate",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

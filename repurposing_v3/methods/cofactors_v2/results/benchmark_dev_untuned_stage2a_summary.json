@@ -1,0 +1,215 @@
+{
+  "n_library": 1572,
+  "n_universe_genes": 3378,
+  "seed": 20261119,
+  "nboot": 10000,
+  "nperm": 10000,
+  "coverage": {
+    "positives_total": 246,
+    "positives_covered": 133,
+    "fraction": 0.540650406504065,
+    "uncovered_reasons": {
+      "intervention_outside_method_library": 86,
+      "intervention_not_in_library": 17,
+      "gene_outside_method_universe": 10
+    },
+    "by_class": {
+      "chaperone_or_stabilizer": {
+        "total": 4,
+        "covered": 0
+      },
+      "cofactor_or_vitamin_responsive": {
+        "total": 45,
+        "covered": 37
+      },
+      "detox_or_scavenger": {
+        "total": 38,
+        "covered": 11
+      },
+      "other": {
+        "total": 28,
+        "covered": 11
+      },
+      "product_replacement_or_bypass": {
+        "total": 75,
+        "covered": 64
+      },
+      "substrate_reduction_or_blocking": {
+        "total": 49,
+        "covered": 3
+      },
+      "transport_or_uptake_support": {
+        "total": 7,
+        "covered": 7
+      }
+    },
+    "strict_only": {
+      "total": 43,
+      "covered": 18
+    }
+  },
+  "skill": {
+    "n_covered_positives": 133,
+    "n_genes": 65,
+    "n_clusters": 39,
+    "mpr": 0.3965998010292908,
+    "mpr_ci": [
+      0.35387371709516297,
+      0.4406918506906579
+    ],
+    "mpr_cluster_balanced": 0.3534267603006593,
+    "auc_equivalent": 0.6034001989707092,
+    "gene_shuffle": {
+      "p": 9.999000099990002e-05,
+      "null_mean": 0.4957553119439821,
+      "null_ci": [
+        0.48635418460272817,
+        0.5016501176605637
+      ]
+    },
+    "topk": {
+      "1": {
+        "recall": 0.03007518796992481,
+        "ci": [
+          0.00529030910609858,
+          0.08235294117647059
+        ],
+        "expected_random": 0.0006361323155216285,
+        "fold": 47.2781954887218
+      },
+      "5": {
+        "recall": 0.14285714285714285,
+        "ci": [
+          0.07317073170731707,
+          0.20618965799378164
+        ],
+        "expected_random": 0.0031806615776081423,
+        "fold": 44.91428571428571
+      },
+      "10": {
+        "recall": 0.18796992481203006,
+        "ci": [
+          0.10833200636942676,
+          0.2698412698412698
+        ],
+        "expected_random": 0.006361323155216285,
+        "fold": 29.548872180451127
+      },
+      "25": {
+        "recall": 0.21052631578947367,
+        "ci": [
+          0.125,
+          0.29850746268656714
+        ],
+        "expected_random": 0.015903307888040712,
+        "fold": 13.237894736842104
+      },
+      "100": {
+        "recall": 0.21052631578947367,
+        "ci": [
+          0.12280287984111221,
+          0.2982491511035653
+        ],
+        "expected_random": 0.06361323155216285,
+        "fold": 3.309473684210526
+      }
+    },
+    "mpr_strict_only": 0.38977240599378005,
+    "n_strict_covered": 18
+  },
+  "baselines": {
+    "popularity": {
+      "baseline_mpr": 0.21053349021408477,
+      "mean_diff": 0.18606631081520594,
+      "diff_ci": [
+        0.1023687222808799,
+        0.24853562561846199
+      ],
+      "p_better": 1.0
+    },
+    "adjacency": {
+      "baseline_mpr": 0.4303411199755113,
+      "mean_diff": -0.033741318946220504,
+      "diff_ci": [
+        -0.07931166967608987,
+        0.045747320917333106
+      ],
+      "p_better": 0.1964803519648035
+    }
+  },
+  "by_class": {
+    "cofactor_or_vitamin_responsive": {
+      "n": 37,
+      "mpr": 0.2455900557045595,
+      "top10": 0.4594594594594595
+    },
+    "detox_or_scavenger": {
+      "n": 11,
+      "mpr": 0.45596229470275274,
+      "top10": 0.09090909090909091
+    },
+    "other": {
+      "n": 11,
+      "mpr": 0.45599120980800373,
+      "top10": 0.0
+    },
+    "product_replacement_or_bypass": {
+      "n": 64,
+      "mpr": 0.45490418256997456,
+      "top10": 0.09375
+    },
+    "substrate_reduction_or_blocking": {
+      "n": 3,
+      "mpr": 0.5023324851569125,
+      "top10": 0.0
+    },
+    "transport_or_uptake_support": {
+      "n": 7,
+      "mpr": 0.42979825517993453,
+      "top10": 0.14285714285714285
+    }
+  },
+  "by_library": {
+    "N": {
+      "n": 133,
+      "mpr": 0.3965998010292908,
+      "top10": 0.18796992481203006
+    }
+  },
+  "contraindicated": {
+    "n_covered": 38,
+    "assessable": true,
+    "mean_pct": 0.5012722646310434,
+    "fraction_in_top10pct": 0.0,
+    "mannwhitney_p": 0.017478990759903168
+  },
+  "gate": {
+    "G1_power": true,
+    "G2_skill": true,
+    "G3_beats_baselines": false,
+    "G4_enrichment": true,
+    "G5_safety": true,
+    "min_covered": 20,
+    "verdict": "partly validated"
+  },
+  "label": "dev",
+  "inputs": {
+    "scores": "results/scores_long.csv.gz",
+    "scope": {
+      "genes_file": "universe_genes.txt",
+      "libraries": [
+        "L_nutr"
+      ],
+      "mechanism_classes": [
+        "cofactor_or_vitamin_responsive",
+        "transport_or_uptake_support",
+        "product_replacement_or_bypass"
+      ],
+      "notes": "cofactor_sweep_v2: every universe gene with a UniProt entry is attempted; only pairs with a positive additive score are listed; negative (inhibitory) evidence is not listed and ties at the minimum. Weights: {\"keyword\": 1.0, \"km\": 1.0, \"pathway\": 1.0, \"product\": 1.0, \"substrate\": 0.0, \"tier\": 1.0}"
+    },
+    "truth": [
+      "<build-tree>/shared/truth_v2_dev.csv",
+      "<build-tree>/shared/library_v2/truth_cdg33_mapped.csv"
+    ]
+  }
+}

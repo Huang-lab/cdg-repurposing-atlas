@@ -1,0 +1,29 @@
+# code hashes taken before the benchmark docking run, 2026-11-19T22:58:01Z
+30aac5382bb1f0164b93e53cb3b06a9ec5760d4c1c20d0bb00bf7a443fd08114  scripts/chemlib.py
+2420e5481902c9bc24985cf52262cad5ee814d5e63f985968aaad24cd0e6cee3  scripts/structlib.py
+271442ac46458b84d1aaca6ef57262b51f06cde7aef4ff029da6b67979bc3abc  scripts/prepare_ligands.py
+62eccb3adec23286f8720af00bc5d6b1cb61b1ec4f53198b2946e97421150b5c  scripts/run_docking.py
+7df499f2116b06925b6b5f90a9bd75e1884cc779df7fd1f2736a982ab7205e9f  scripts/build_actives.py
+66d10b8331b5042b050a1c5674941db9f6b298b477a8ce4e566f335d686f1b5f  scripts/build_external.py
+78886d766bad760345fb558e77f7903cad34ad8ee85f82eb361f45ad04893b48  scripts/build_decoys.py
+bcb488d13cf9834899a214bb01ab954c532058f45a1373e886f1d6b2e267b342  scripts/build_clusters.py
+48f46a0b8459ee30f3e9e1d1aba6803742e8229c3e745086d1539cc7f8e2bea5  scripts/prep_structures.py
+f8b5e4a9aba8780bedc754a47f064457478c1bd1d83d0ce59dff2c427557033d  scripts/freeze.py
+5176eb473c29db770bfc964d27e260203fc6f05efe9db057329675ff41a3ff7c  scripts/run_ligand_strategies.py
+82599f2e6d2159d1a4fa3374a28e11a95b9c5c38f544b254e03124f3b07a5649  scripts/metrics.py
+d705a5f233d9a51fbaa5e4f5821673b3f43ef6d20a71829f93be07602825e777  tests/test_metrics.py
+6121e4ffc06e4d0172a38eff310b290636549b709afcd0eb00f689b3bccc361c  scripts/run_docking.py
+# run_docking.py re-hashed after the job-order change (D11), 2026-11-19T23:08:02Z
+# metrics.py re-hashed after adding the decoy-depth logic (D11) and before any docking score was inspected, 2026-11-19T23:10:25Z
+ec7ccfa0975a4191eae4ac63da04842e8f78479644d661bb560b8fbce183b3ab  scripts/metrics.py
+# run_docking.py re-hashed after the queue-order change (D11), 2026-11-19T23:14:33Z
+05540ca8759b54eea2eb60aca6a303a57a9cc2a21d397d58e51de9a0a1d0aa8e  scripts/run_docking.py
+# metrics.py and chemlib.py re-hashed at the pause of the docking (D14, D15): lean bootstraps, gate depth for incomplete docking, biguanide ionisation fix with zero effect on the benchmark; 2026-11-19T23:21:31Z
+e96ffc00ca1dcc6a06733d2410a962957231214de31a71553a91d76b1cd77e9e  scripts/metrics.py
+0bc808915cc9d9333d957dc4925d7816567bcc4948d94bf7ce6a505dc51eeb8b  scripts/chemlib.py
+c4b489ec66aa22756b39a94c6650f6525f41f962a26938e510fdcb2f77ff0d2a  scripts/stop_run.sh
+be15ad1f1cc22cba3757c521d3aeacfd4362781fccb6d8e38c2441b88f346a12  scripts/resume_s1.sh
+# final hashes after the vectorised bootstrap (D14b) and the biguanide fix (D15), 2026-11-20T00:21:17Z
+e3d3e2813fd543b1c1bcf7fdbbea6bc353d1db40d85dd12be5049c59511fb033  scripts/metrics.py
+0bc808915cc9d9333d957dc4925d7816567bcc4948d94bf7ce6a505dc51eeb8b  scripts/chemlib.py
+05540ca8759b54eea2eb60aca6a303a57a9cc2a21d397d58e51de9a0a1d0aa8e  scripts/run_docking.py

@@ -1,0 +1,622 @@
+gene,accession,family,route,strength,pubmed,text
+MT-RNR1,A0A0C5B5G6,vitamin_B9,function_text,non_experimental,,"Inhibits the folate cycle, thereby reducing de novo purine biosynthesis which leads to the accumulation of the de novo purine synthesis intermediate 5-aminoimidazole-4-carboxamide (AICAR) and the activation of the metabolic regulator 5'-AMP-activated protein kinase (AMPK) (PubMed:25738459)."
+MACROD2,A1Z1Q3,vitamin_B3,reaction_synthesis_or_release_as_written,experimental,31599159,alpha-NAD(+) + H2O = ADP-D-ribose + nicotinamide + H(+)
+LIPT2,A6NK58,lipoic_acid,pathway_comment,non_experimental,,Protein modification; protein lipoylation via endogenous pathway; protein N(6)-(lipoyl)lysine from octanoyl-[acyl-carrier-protein]: step 1/2
+NDUFS8,O00217,vitamin_B3,transport,experimental,22499348,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+PDXK,O00764,vitamin_B6,pathway_comment,experimental,17766369;31187503,Cofactor metabolism; pyridoxal 5'-phosphate salvage; pyridoxal 5'-phosphate from pyridoxal: step 1/1
+PDXK,O00764,vitamin_B6,pathway_comment,non_experimental,17766369,Cofactor metabolism; pyridoxal 5'-phosphate salvage; pyridoxine 5'-phosphate from pyridoxine: step 1/1
+PDXK,O00764,vitamin_B6,pathway_comment,non_experimental,17766369,Cofactor metabolism; pyridoxal 5'-phosphate salvage; pyridoxamine 5'-phosphate from pyridoxamine: step 1/1
+PDXK,O00764,vitamin_B6,reaction_activation,experimental,10987144;17766369;19351586;31187503;9099727,pyridoxal + ATP = pyridoxal 5'-phosphate + ADP + H(+)
+PDXK,O00764,vitamin_B6,reaction_activation,non_experimental,17766369,pyridoxamine + ATP = pyridoxamine 5'-phosphate + ADP + H(+)
+ABCD4,O14678,vitamin_B12,transport,experimental,28572511;31467407;33845046,an R-cob(III)alamin(out) + ATP + H2O = an R-cob(III)alamin(in) + ADP + phosphate + H(+)
+ABCD4,O14678,vitamin_B12,function_text,non_experimental,,"Lysosomal membrane protein that transports cobalamin (Vitamin B12) from the lysosomal lumen to the cytosol in an ATP-dependent manner (PubMed:22922874, PubMed:28572511, PubMed:31467407, PubMed:33845046)."
+ABCD4,O14678,vitamin_B12,function_text,non_experimental,,Then forms a complex with lysosomal chaperone LMBRD1 and cytosolic MMACHC to transport cobalamin across the lysosomal membrane (PubMed:25535791)
+ABCD4,O14678,cobalt,transport_secondary_link,experimental,28572511;31467407;33845046,an R-cob(III)alamin(out) + ATP + H2O = an R-cob(III)alamin(in) + ADP + phosphate + H(+)
+ABCD4,O14678,cobalt,function_text_secondary_link,non_experimental,,"Lysosomal membrane protein that transports cobalamin (Vitamin B12) from the lysosomal lumen to the cytosol in an ATP-dependent manner (PubMed:22922874, PubMed:28572511, PubMed:31467407, PubMed:33845046)."
+ABCD4,O14678,cobalt,function_text_secondary_link,non_experimental,,Then forms a complex with lysosomal chaperone LMBRD1 and cytosolic MMACHC to transport cobalamin across the lysosomal membrane (PubMed:25535791)
+KMO,O15229,vitamin_B3,pathway_comment,non_experimental,,Cofactor biosynthesis; NAD(+) biosynthesis; quinolinate from L-kynurenine: step 1/3
+SLC22A2,O15244,vitamin_B1,transport,experimental,24961373,thiamine(in) = thiamine(out)
+SLC22A2,O15244,vitamin_B1,function_text,non_experimental,,"Also transports guanidine and endogenous monoamines such as vitamin B1/thiamine, creatinine and N-1-methylnicotinamide (NMN) (PubMed:12089365, PubMed:15212162, PubMed:17072098, PubMed:24961373, PubMed:9260930)."
+SLC22A1,O15245,vitamin_B1,transport,experimental,24961373;35469921,thiamine(in) = thiamine(out)
+SLC22A1,O15245,vitamin_B1,function_text,non_experimental,,"Involved in the hepatic uptake of vitamin B1/thiamine, hence regulating hepatic lipid and energy metabolism (PubMed:24961373)."
+SLC31A1,O15431,copper,pathway_keyword,non_experimental,,keyword Copper transport
+SLC31A1,O15431,copper,transport,experimental,11734551;16135512;17525160;19740744;20451502;20569931;23658018,Cu(+)(out) = Cu(+)(in)
+SLC31A1,O15431,copper,function_text,non_experimental,,"Uniporter that mediates the transport of copper(1+) from the extracellular space to the cytoplasm, across the plasma membrane (PubMed:11734551, PubMed:16135512, PubMed:17525160, PubMed:19740744, PubMed:20451502, PubMed:20569931, PubMed:23658018) and delivers directly copper(1+) to specific chaperone"
+SLC31A1,O15431,copper,function_text,non_experimental,,May function in copper(1+) import from the apical membrane thus may drive intestinal copper absorption (By similarity).
+SLC31A1,O15431,copper,function_text,non_experimental,,"The copper(1+) transport mechanism is sodium-independent, saturable and of high-affinity (PubMed:11734551)."
+SLC31A1,O15431,copper,function_text,non_experimental,,"In addition, functions as a redox sensor to promote angiogenesis in endothelial cells, in a copper(1+) transport independent manner, by transmitting the VEGF-induced ROS signal through a sulfenylation at Cys-189 leadin g to a subsequent disulfide bond formation between SLC31A1 and KDR (PubMed:350277"
+SLC31A1,O15431,copper,function_text,non_experimental,,"The SLC31A1-KDR complex is then co-internalized to early endosomes, driving a sustained VEGFR2 signaling (PubMed:35027734) Mobilizes copper(1+) out of the endosomal compartment, making copper(1+) available for export out of the cells"
+ABCC4,O15439,glutathione,transport,experimental,16282361,glycodeoxycholate(in) + glutathione(in) + ATP + H2O = glycodeoxycholate(out) + glutathione(out) + ADP + phosphate + H(+)
+ABCC4,O15439,glutathione,transport,experimental,16282361,cholate(in) + glutathione(in) + ATP + H2O = cholate(out) + glutathione(out) + ADP + phosphate + H(+)
+ABCC4,O15439,glutathione,transport,experimental,16282361,glycocholate(in) + glutathione(in) + ATP + H2O = glycocholate(out) + glutathione(out) + ADP + phosphate + H(+)
+ABCC4,O15439,glutathione,transport,experimental,16282361,taurocholate(in) + glutathione(in) + ATP + H2O = taurocholate(out) + glutathione(out) + ADP + phosphate + H(+)
+ABCC4,O15439,glutathione,transport,experimental,16282361,glycochenodeoxycholate(in) + glutathione(in) + ATP + H2O = glycochenodeoxycholate(out) + glutathione(out) + ADP + phosphate + H(+)
+ABCC4,O15439,glutathione,transport,experimental,16282361,taurochenodeoxycholate(in) + glutathione(in) + ATP + H2O = taurochenodeoxycholate(out) + glutathione(out) + ADP + phosphate + H(+)
+ABCC4,O15439,glutathione,transport,experimental,16282361,glycoursodeoxycholate(in) + glutathione(in) + ATP + H2O = glycoursodeoxycholate(out) + glutathione(out) + ADP + phosphate + H(+)
+ABCC4,O15439,glutathione,transport,experimental,16282361,tauroursodeoxycholate(in) + glutathione(in) + ATP + H2O = tauroursodeoxycholate(out) + glutathione(out) + ADP + phosphate + H(+)
+ABCC4,O15439,vitamin_B9,transport,experimental,12036927,folate(in) + ATP + H2O = folate(out) + ADP + phosphate + H(+)
+ABCC4,O15439,vitamin_B9,function_text,non_experimental,,Displays low affinity and high transport velocity for folates (PubMed:12036927).
+ABCC5,O15440,vitamin_B9,transport,experimental,15899835,folate(in) + ATP + H2O = folate(out) + ADP + phosphate + H(+)
+ABCC5,O15440,vitamin_B9,function_text,non_experimental,,"Mediates ATP-dependent transport of endogenous metabolites such as cAMP and cGMP, folic acid and N-lactoyl-amino acids (in vitro) (PubMed:10893247, PubMed:12637526, PubMed:12695538, PubMed:15899835, PubMed:17229149, PubMed:25964343)."
+ABCC5,O15440,iron,function_text,non_experimental,,Acts as a heme transporter required for the translocation of cytosolic heme to the secretory pathway (PubMed:24836561).
+CYP27B1,O15528,vitamin_D,pathway_comment,experimental,9486994,Hormone biosynthesis; vitamin D biosynthesis
+AQP9,O43315,selenium,transport,non_experimental,10564231,selenite(in) = selenite(out)
+LIAS,O43766,lipoic_acid,pathway_comment,non_experimental,,Protein modification; protein lipoylation via endogenous pathway; protein N(6)-(lipoyl)lysine from octanoyl-[acyl-carrier-protein]: step 2/2
+SLC25A20,O43772,carnitine,transport,experimental,12892634;18307102,O-acetyl-(R)-carnitine(in) + (R)-carnitine(out) = O-acetyl-(R)-carnitine(out) + (R)-carnitine(in)
+SLC25A20,O43772,carnitine,transport,non_experimental,12892634;18307102;20347717,an O-acyl-(R)-carnitine(in) + (R)-carnitine(out) = an O-acyl-(R)-carnitine(out) + (R)-carnitine(in)
+SLC25A20,O43772,carnitine,transport,non_experimental,,O-propanoyl-(R)-carnitine(in) + (R)-carnitine(out) = O-propanoyl-(R)-carnitine(out) + (R)-carnitine(in)
+SLC25A20,O43772,carnitine,transport,non_experimental,,O-hexadecanoyl-(R)-carnitine(in) + (R)-carnitine(out) = O-hexadecanoyl-(R)-carnitine(out) + (R)-carnitine(in)
+SLC25A20,O43772,carnitine,transport,non_experimental,,O-octanoyl-(R)-carnitine(in) + (R)-carnitine(out) = O-octanoyl-(R)-carnitine(out) + (R)-carnitine(in)
+SLC25A20,O43772,carnitine,transport,experimental,18307102,(R)-carnitine(in) = (R)-carnitine(out)
+SLC25A20,O43772,carnitine,function_text,non_experimental,,Catalyzes the unidirectional transport (uniport) of carnitine at lower rates than the antiport (exchange) (PubMed:18307102)
+SLC25A17,O43808,vitamin_B5,transport,experimental,22185573,AMP(out) + CoA(in) = AMP(in) + CoA(out)
+SLC25A17,O43808,vitamin_B3,transport,experimental,22185573,AMP(in) + NAD(+)(out) = AMP(out) + NAD(+)(in)
+SLC25A17,O43808,vitamin_B2,transport,experimental,22185573,FAD(in) + AMP(out) = FAD(out) + AMP(in)
+SLC25A17,O43808,vitamin_B2,transport,experimental,22185573,FMN(in) + AMP(out) = FMN(out) + AMP(in)
+SLC25A17,O43808,vitamin_B2,transport,experimental,22185573,FAD(in) + CoA(out) = FAD(out) + CoA(in)
+SLC25A17,O43808,vitamin_B5,transport,experimental,22185573,FAD(in) + CoA(out) = FAD(out) + CoA(in)
+SLC25A17,O43808,vitamin_B2,transport,experimental,22185573,"FAD(in) + adenosine 3',5'-bisphosphate(out) = FAD(out) + adenosine 3',5'-bisphosphate(in)"
+SLC25A17,O43808,vitamin_B2,transport,experimental,22185573,FMN(in) + CoA(out) = FMN(out) + CoA(in)
+SLC25A17,O43808,vitamin_B5,transport,experimental,22185573,FMN(in) + CoA(out) = FMN(out) + CoA(in)
+SLC25A17,O43808,vitamin_B2,transport,experimental,22185573,"FMN(in) + adenosine 3',5'-bisphosphate(out) = FMN(out) + adenosine 3',5'-bisphosphate(in)"
+SLC25A17,O43808,vitamin_B2,transport,experimental,22185573,FAD(out) + NAD(+)(in) = FAD(in) + NAD(+)(out)
+SLC25A17,O43808,vitamin_B3,transport,experimental,22185573,FAD(out) + NAD(+)(in) = FAD(in) + NAD(+)(out)
+SLC25A17,O43808,vitamin_B2,transport,experimental,22185573,FMN(out) + NAD(+)(in) = FMN(in) + NAD(+)(out)
+SLC25A17,O43808,vitamin_B3,transport,experimental,22185573,FMN(out) + NAD(+)(in) = FMN(in) + NAD(+)(out)
+SLC25A17,O43808,vitamin_B3,transport,experimental,22185573,NAD(+)(in) + CoA(out) = NAD(+)(out) + CoA(in)
+SLC25A17,O43808,vitamin_B5,transport,experimental,22185573,NAD(+)(in) + CoA(out) = NAD(+)(out) + CoA(in)
+SLC25A17,O43808,vitamin_B3,transport,experimental,22185573,"adenosine 3',5'-bisphosphate(out) + NAD(+)(in) = adenosine 3',5'-bisphosphate(in) + NAD(+)(out)"
+SLC25A17,O43808,vitamin_B2,transport,experimental,22185573,FMN(out) + ADP(in) = FMN(in) + ADP(out)
+SLC25A17,O43808,vitamin_B2,transport,experimental,22185573,FAD(out) + ADP(in) = FAD(in) + ADP(out)
+SLC25A17,O43808,vitamin_B5,transport,experimental,22185573,ADP(out) + CoA(in) = ADP(in) + CoA(out)
+SLC25A17,O43808,vitamin_B2,function_text,non_experimental,,"Peroxisomal transporter for multiple cofactors like coenzyme A (CoA), flavin adenine dinucleotide (FAD), flavin mononucleotide (FMN) and nucleotide adenosine monophosphate (AMP), and to a lesser extent for nicotinamide adenine dinucleotide (NAD(+)), adenosine diphosphate (ADP) and adenosine 3',5'-di"
+SLC25A17,O43808,vitamin_B2,function_text,non_experimental,,"May catalyze the transport of free CoA, FAD and NAD(+) from the cytosol into the peroxisomal matrix by a counter-exchange mechanism"
+AKR1B10,O60218,vitamin_A,pathway_comment,experimental,12732097;18087047,Cofactor metabolism; retinol metabolism
+AKR1B10,O60218,vitamin_A,reaction_synthesis_or_release,experimental,12732097;18087047,all-trans-retinol + NADP(+) = all-trans-retinal + NADPH + H(+)
+CUBN,O60494,iron,function_text,non_experimental,,"Endocytic receptor which plays a role in lipoprotein, vitamin and iron metabolism by facilitating their uptake (PubMed:10371504, PubMed:11606717, PubMed:11717447, PubMed:14576052, PubMed:9572993)."
+CUBN,O60494,vitamin_B12,function_text,non_experimental,,"Acts together with AMN to mediate endocytosis of the CBLIF-cobalamin complex (PubMed:14576052, PubMed:9572993)."
+CUBN,O60494,cobalt,function_text_secondary_link,non_experimental,,"Acts together with AMN to mediate endocytosis of the CBLIF-cobalamin complex (PubMed:14576052, PubMed:9572993)."
+SLC19A2,O60779,vitamin_B1,transport,experimental,10391222;10542220;33008889;35512554;35724964,thiamine(out) + H(+)(in) = thiamine(in) + H(+)(out)
+SLC19A2,O60779,vitamin_B6,transport,experimental,33008889;35512554;35724964,pyridoxine(out) + n H(+)(out) = pyridoxine(in) + n H(+)(in)
+SLC19A2,O60779,vitamin_B1,function_text,non_experimental,,"High-affinity transporter for the intake of thiamine (PubMed:10391222, PubMed:10542220, PubMed:21836059, PubMed:33008889, PubMed:35512554, PubMed:35724964)."
+SLC19A2,O60779,vitamin_B6,function_text,non_experimental,,"Mediates H(+)-dependent pyridoxine transport (PubMed:33008889, PubMed:35512554, PubMed:35724964)"
+ATP2C2,O75185,manganese,transport,experimental,15831496;30923126,Mn(2+)(in) + ATP + H2O = Mn(2+)(out) + ADP + phosphate + H(+)
+COQ9,O75208,coenzyme_Q10,pathway_comment,non_experimental,,Cofactor biosynthesis; ubiquinone biosynthesis
+NDUFS7,O75251,vitamin_B3,transport,experimental,17275378,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+NDUFS2,O75306,vitamin_B3,transport,experimental,22036843;30922174,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+RDH16,O75452,vitamin_A,pathway_comment,experimental,10329026;9677409,Cofactor metabolism; retinol metabolism
+NDUFS3,O75489,vitamin_B3,transport,experimental,14729820;30140060,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+SCO1,O75880,copper,function_text,non_experimental,,"Together with SCO2, involved in delivering copper to the Cu(A) site on MT-CO2/COX2 (PubMed:15229189, PubMed:15659396, PubMed:16735468, PubMed:17189203, PubMed:19336478)."
+SCO1,O75880,copper,function_text,non_experimental,,Plays an important role in the regulation of copper homeostasis by controlling the abundance and cell membrane localization of copper transporter CTR1 (By similarity)
+BBOX1,O75936,carnitine,pathway_comment,experimental,20599753;9753662,Amine and polyamine biosynthesis; carnitine biosynthesis
+SLC22A5,O76082,carnitine,transport,experimental,10454528;10525100;17509700;17855766;20722056;33124720,(R)-carnitine(out) + Na(+)(out) = (R)-carnitine(in) + Na(+)(in)
+SLC22A5,O76082,carnitine,transport,experimental,10966938,glycine betaine(out) + (R)-carnitine(in) = glycine betaine(in) + (R)-carnitine(out)
+SLC22A5,O76082,carnitine,transport,experimental,10525100,(S)-carnitine(out) + Na(+)(out) = (S)-carnitine(in) + Na(+)(in)
+SLC22A5,O76082,carnitine,function_text,non_experimental,,"Sodium-ion dependent, high affinity carnitine transporter."
+SLC22A5,O76082,carnitine,function_text,non_experimental,,Involved in the active cellular uptake of carnitine.
+SLC22A5,O76082,carnitine,function_text,non_experimental,,"Transports one sodium ion with one molecule of carnitine (PubMed:10454528, PubMed:10525100, PubMed:10966938, PubMed:17509700, PubMed:20722056, PubMed:33124720)."
+SLC22A5,O76082,carnitine,function_text,non_experimental,,"Relative uptake activity ratio of carnitine to TEA is 11.3 (PubMed:10454528, PubMed:10525100, PubMed:10966938)."
+SLC22A5,O76082,carnitine,function_text,non_experimental,,"May also contribute to regulate the transport of organic compounds in testis across the blood-testis-barrier (Probable) Retained in the ER, unable to perform carnitine uptake"
+AQP8,O94778,copper,function_text,non_experimental,,The water transport mechanism is mercury- and copper-sensitive and passive in response to osmotic driving forces (PubMed:15948717).
+ALDH1A2,O94788,vitamin_A,pathway_comment,experimental,29240402,Cofactor metabolism; retinol metabolism
+SLCO2B1,O94956,iron,function_text,non_experimental,,May act as a heme transporter that promotes cellular iron availability via heme oxygenase/HMOX2 and independently of TFRC (PubMed:35714613).
+SLCO2B1,O94956,iron,function_text,non_experimental,,"Also transports heme by-product coproporphyrin III (CPIII), and may be involved in their hepatic disposition (PubMed:26383540)."
+LRAT,O95237,vitamin_A,pathway_comment,non_experimental,,Cofactor metabolism; retinol metabolism
+MOCS3,O95396,molybdopterin,pathway_comment,non_experimental,,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCS3,O95396,molybdenum,pathway_comment,non_experimental,,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCS3,O95396,molybdopterin,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+MOCS3,O95396,molybdenum,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+MOCS3,O95396,molybdenum,pathway_comment_secondary_link,non_experimental,,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCS3,O95396,molybdenum,pathway_keyword_secondary_link,non_experimental,,keyword Molybdenum cofactor biosynthesis
+VNN1,O95497,vitamin_B5,function_text,non_experimental,,Amidohydrolase that hydrolyzes specifically one of the carboamide linkages in D-pantetheine thus recycling pantothenic acid (vitamin B5) and releasing cysteamine
+VNN2,O95498,vitamin_B5,function_text,non_experimental,,Amidohydrolase that hydrolyzes specifically one of the carboamide linkages in D-pantetheine thus recycling pantothenic acid (vitamin B5) and releasing cysteamine (PubMed:11491533).
+NADK,O95544,vitamin_B3,reaction_activation_as_written,experimental,11594753,NAD(+) + ATP = ADP + NADP(+) + H(+)
+MOCS2,O96007,molybdopterin,pathway_comment,non_experimental,,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCS2,O96007,molybdenum,pathway_comment,non_experimental,,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCS2,O96007,molybdopterin,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+MOCS2,O96007,molybdenum,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+MOCS2,O96007,molybdopterin,reaction_synthesis_or_release,experimental,12732628;15073332;25709896,2 [molybdopterin-synthase sulfur-carrier protein]-C-terminal-Gly-aminoethanethioate + cyclic pyranopterin phosphate + H2O = molybdopterin + 2 [molybdopterin-synthase sulfur-carrier protein]-C-terminal Gly-Gly + 2 H(+)
+MOCS2,O96007,molybdenum,pathway_comment_secondary_link,non_experimental,,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCS2,O96007,molybdenum,pathway_keyword_secondary_link,non_experimental,,keyword Molybdenum cofactor biosynthesis
+MOCS2,O96007,molybdenum,reaction_synthesis_or_release_secondary_link,experimental,12732628;15073332;25709896,2 [molybdopterin-synthase sulfur-carrier protein]-C-terminal-Gly-aminoethanethioate + cyclic pyranopterin phosphate + H2O = molybdopterin + 2 [molybdopterin-synthase sulfur-carrier protein]-C-terminal Gly-Gly + 2 H(+)
+ALDH1A1,P00352,vitamin_A,pathway_comment,non_experimental,,Cofactor metabolism; retinol metabolism
+DHFR,P00374,vitamin_B9,pathway_comment,experimental,21876184,"Cofactor biosynthesis; tetrahydrofolate biosynthesis; 5,6,7,8-tetrahydrofolate from 7,8-dihydrofolate: step 1/1"
+MT-CO1,P00395,iron,transport,non_experimental,,4 Fe(II)-[cytochrome c] + O2 + 8 H(+)(in) = 4 Fe(III)-[cytochrome c] + 2 H2O + 4 H(+)(out)
+MT-CO2,P00403,iron,transport,non_experimental,,4 Fe(II)-[cytochrome c] + O2 + 8 H(+)(in) = 4 Fe(III)-[cytochrome c] + 2 H2O + 4 H(+)(out)
+MT-CO3,P00414,iron,transport,non_experimental,,4 Fe(II)-[cytochrome c] + O2 + 8 H(+)(in) = 4 Fe(III)-[cytochrome c] + 2 H2O + 4 H(+)(out)
+CP,P00450,iron,function_text,non_experimental,,It is involved in iron transport across the cell membrane (PubMed:16150804).
+ALB,P02768,zinc,function_text,non_experimental,,"Major zinc transporter in plasma, typically binds about 80% of all plasma zinc (PubMed:19021548)."
+ALB,P02768,zinc,function_text,non_experimental,,The shared binding site between zinc and calcium at residue Asp-273 suggests a crosstalk between zinc and calcium transport in the blood (By similarity).
+ALB,P02768,iron,function_text,non_experimental,,"Binds to the bacterial siderophore enterobactin and inhibits enterobactin-mediated iron uptake of E.coli from ferric transferrin, and may thereby limit the utilization of iron and growth of enteric bacteria such as E.coli (PubMed:6234017)."
+ALB,P02768,iron,function_text,non_experimental,,Does not prevent iron uptake by the bacterial siderophore aerobactin (PubMed:6234017)
+TFRC,P02786,iron,function_text,non_experimental,,"Cellular uptake of iron occurs via receptor-mediated endocytosis of ligand-occupied transferrin receptor into specialized endosomes (PubMed:26214738, PubMed:41772062)."
+TFRC,P02786,iron,function_text,non_experimental,,Positively regulates T and B cell proliferation through iron uptake (PubMed:26642240).
+TF,P02787,iron,pathway_keyword,non_experimental,,keyword Iron transport
+TF,P02787,iron,function_text,non_experimental,,"Transferrins are iron binding transport proteins which can bind two Fe(3+) ions in association with the binding of an anion, usually bicarbonate."
+TF,P02787,iron,function_text,non_experimental,,It is responsible for the transport of iron from sites of absorption and heme degradation to those of storage and utilization.
+FTL,P02792,iron,pathway_keyword,non_experimental,,keyword Iron storage
+FTL,P02792,iron,function_text,non_experimental,,Also plays a role in delivery of iron to cells.
+FTL,P02792,iron,function_text,non_experimental,,Mediates iron uptake in capsule cells of the developing kidney (By similarity).
+FTL,P02792,iron,function_text,non_experimental,,Delivery to lysosomes by the cargo receptor NCOA4 for autophagic degradation and release or iron (PubMed:24695223)
+FTH1,P02794,iron,pathway_keyword,non_experimental,,keyword Iron storage
+FTH1,P02794,iron,function_text,non_experimental,,Also plays a role in delivery of iron to cells (By similarity).
+FTH1,P02794,iron,function_text,non_experimental,,Mediates iron uptake in capsule cells of the developing kidney (By similarity).
+FTH1,P02794,iron,function_text,non_experimental,,"Delivery to lysosomes is mediated by the cargo receptor NCOA4 for autophagic degradation and release of iron (PubMed:24695223, PubMed:26436293)"
+MT-ND1,P03886,vitamin_B3,transport,experimental,1959619,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+MT-ND2,P03891,vitamin_B3,transport,experimental,16996290,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+MT-ND3,P03897,vitamin_B3,transport,experimental,25118196,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+MT-ND4L,P03901,vitamin_B3,transport,non_experimental,28844695,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+MT-ND5,P03915,vitamin_B3,transport,experimental,15250827,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+MT-ND6,P03923,vitamin_B3,transport,experimental,14595656;8644732,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+CYP1A1,P04798,vitamin_A,pathway_comment,experimental,10681376,Cofactor metabolism; retinol metabolism
+CYP1A2,P05177,vitamin_A,pathway_comment,experimental,10681376,Cofactor metabolism; retinol metabolism
+ALPL,P05186,vitamin_B6,function_text,non_experimental,,"Catalyzes dephosphorylation of PLP to pyridoxal (PL), the transportable form of vitamin B6, in order to provide a sufficient amount of PLP in the brain, an essential cofactor for enzymes catalyzing the synthesis of diverse neurotransmitters (PubMed:20049532, PubMed:2220817)."
+UROD,P06132,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+UROD,P06132,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+HMBS,P08397,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+HMBS,P08397,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+CYC1,P08574,iron,transport,non_experimental,,a quinol + 2 Fe(III)-[cytochrome c](out) = a quinone + 2 Fe(II)-[cytochrome c](out) + 2 H(+)(out)
+CYP3A4,P08684,vitamin_A,pathway_comment,experimental,10681376,Cofactor metabolism; retinol metabolism
+HMOX1,P09601,iron,reaction_synthesis_or_release,experimental,11121422;19556236;7703255,heme b + 3 reduced [NADPH--hemoprotein reductase] + 3 O2 = biliverdin IXalpha + CO + Fe(2+) + 3 oxidized [NADPH--hemoprotein reductase] + 3 H2O + H(+)
+CYP2C8,P10632,vitamin_A,pathway_comment,experimental,11093772,Cofactor metabolism; retinol metabolism
+CYP2D6,P10635,vitamin_A,pathway_comment,experimental,10681376,Cofactor metabolism; retinol metabolism
+UROS,P10746,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+UROS,P10746,vitamin_B12,function_text,non_experimental,,"Porphyrins act as cofactors for a multitude of enzymes that perform a variety of processes within the cell such as methionine synthesis (vitamin B12) or oxygen transport (heme) (PubMed:11689424, PubMed:18004775)"
+UROS,P10746,iron,function_text,non_experimental,,"Porphyrins act as cofactors for a multitude of enzymes that perform a variety of processes within the cell such as methionine synthesis (vitamin B12) or oxygen transport (heme) (PubMed:11689424, PubMed:18004775)"
+UROS,P10746,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+UROS,P10746,cobalt,function_text_secondary_link,non_experimental,,"Porphyrins act as cofactors for a multitude of enzymes that perform a variety of processes within the cell such as methionine synthesis (vitamin B12) or oxygen transport (heme) (PubMed:11689424, PubMed:18004775)"
+SLC2A2,P11168,vitamin_C,function_text,non_experimental,,"Also able to mediate the transport of dehydroascorbate and urate (PubMed:23396969, PubMed:40209957)"
+SLC2A3,P11169,vitamin_C,function_text,non_experimental,,"Mediates the uptake of glucose, 2-deoxyglucose, galactose, mannose, xylose and fucose, and probably also dehydroascorbate (PubMed:26176916, PubMed:9477959)."
+MTHFD1,P11586,vitamin_B9,pathway_comment,experimental,10828945;18767138;1881876,One-carbon metabolism; tetrahydrofolate interconversion
+MTHFD1,P11586,vitamin_B9,reaction_activation_as_written,experimental,18767138;1881876,"(6S)-5,6,7,8-tetrahydrofolate + formate + ATP = (6R)-10-formyltetrahydrofolate + ADP + phosphate"
+ALAS1,P13196,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+ALAS1,P13196,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+ALAD,P13716,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+ALAD,P13716,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+FOLR2,P14207,vitamin_B9,function_text,non_experimental,,Binds to folate and reduced folic acid derivatives and mediates delivery of 5-methyltetrahydrofolate and folate analogs into the interior of cells.
+FOLR2,P14207,vitamin_B9,function_text,non_experimental,,Exposure to slightly acidic pH after receptor endocytosis triggers a conformation change that strongly reduces its affinity for folates and mediates their release
+FOLR1,P15328,vitamin_B9,function_text,non_experimental,,"Binds to folate and reduced folic acid derivatives and mediates delivery of 5-methyltetrahydrofolate and folate analogs into the interior of cells (PubMed:19074442, PubMed:23851396, PubMed:23934049, PubMed:2527252, PubMed:8033114, PubMed:8567728)."
+FOLR1,P15328,vitamin_B9,function_text,non_experimental,,Exposure to slightly acidic pH after receptor endocytosis triggers a conformation change that strongly reduces its affinity for folates and mediates their release (PubMed:8567728).
+NQO2,P16083,vitamin_B3,reaction_synthesis_or_release_as_written,experimental,18579530,"1-(beta-D-ribofuranosyl)-1,4-dihydronicotinamide + a quinone + H(+) = beta-nicotinamide D-riboside + a quinol"
+PNLIP,P16233,vitamin_A,reaction_synthesis_or_release,experimental,10769148,all-trans-retinyl hexadecanoate + H2O = all-trans-retinol + hexadecanoate + H(+)
+SLC25A16,P16260,vitamin_B5,transport,non_experimental,,ADP(out) + CoA(in) = ADP(in) + CoA(out)
+POR,P16435,heme_iron,reaction_synthesis_or_release_as_written,non_experimental,,2 oxidized [cytochrome P450] + NADPH = 2 reduced [cytochrome P450] + NADP(+) + H(+)
+POR,P16435,iron,reaction_synthesis_or_release_as_written_secondary_link,non_experimental,,2 oxidized [cytochrome P450] + NADPH = 2 reduced [cytochrome P450] + NADP(+) + H(+)
+NDUFV2,P19404,vitamin_B3,transport,non_experimental,28844695,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+TCN1,P20061,cobalt,pathway_keyword,non_experimental,,keyword Cobalt transport
+TCN2,P20062,cobalt,pathway_keyword,non_experimental,,keyword Cobalt transport
+TCN2,P20062,vitamin_B12,function_text,non_experimental,,Primary vitamin B12-binding and transport protein.
+TCN2,P20062,vitamin_B12,function_text,non_experimental,,Delivers cobalamin to cells
+TCN2,P20062,cobalt,function_text_secondary_link,non_experimental,,Primary vitamin B12-binding and transport protein.
+TCN2,P20062,cobalt,function_text_secondary_link,non_experimental,,Delivers cobalamin to cells
+CYP3A5,P20815,vitamin_A,pathway_comment,experimental,10681376,Cofactor metabolism; retinol metabolism
+ACO1,P21399,iron,function_text,non_experimental,,"Iron deprivation, promotes its mRNA binding activity through which it regulates the expression of genes involved in iron uptake, sequestration and utilization (PubMed:1281544, PubMed:1946430, PubMed:23891004, PubMed:8041788)."
+ALAS2,P22557,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+ALAS2,P22557,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+FECH,P22830,heme_iron,pathway_comment,experimental,27599036;8276824,Porphyrin-containing compound metabolism; protoheme biosynthesis; protoheme from protoporphyrin-IX: step 1/1
+FECH,P22830,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+FECH,P22830,heme_iron,reaction_synthesis_or_release,experimental,27599036;8276824,heme b + 2 H(+) = protoporphyrin IX + Fe(2+)
+FECH,P22830,iron,function_text,non_experimental,,Catalyzes the ferrous insertion into protoporphyrin IX and participates in the terminal step in the heme biosynthetic pathway
+FECH,P22830,iron,pathway_comment_secondary_link,experimental,27599036;8276824,Porphyrin-containing compound metabolism; protoheme biosynthesis; protoheme from protoporphyrin-IX: step 1/1
+FECH,P22830,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+FECH,P22830,iron,reaction_synthesis_or_release_secondary_link,experimental,27599036;8276824,heme b + 2 H(+) = protoporphyrin IX + Fe(2+)
+CPT2,P23786,carnitine,reaction_synthesis_or_release,experimental,20538056;24780397,(R)-carnitine + hexadecanoyl-CoA = O-hexadecanoyl-(R)-carnitine + CoA
+CPT2,P23786,carnitine,function_text,non_experimental,,"Reconverts acylcarnitines back into the respective acyl-CoA esters that can then undergo beta-oxidation, an essential step for the mitochondrial uptake of long-chain fatty acids and their subsequent beta-oxidation in the mitochondrion."
+CYP3A7,P24462,vitamin_A,pathway_comment,experimental,11093772,Cofactor metabolism; retinol metabolism
+CBLIF,P27352,cobalt,pathway_keyword,non_experimental,,keyword Cobalt transport
+CBLIF,P27352,vitamin_B12,function_text,non_experimental,,Promotes absorption of the essential vitamin cobalamin (Cbl) in the ileum.
+CBLIF,P27352,vitamin_B12,function_text,non_experimental,,"After interaction with CUBN, the CBLIF-cobalamin complex is internalized via receptor-mediated endocytosis"
+CBLIF,P27352,cobalt,function_text_secondary_link,non_experimental,,Promotes absorption of the essential vitamin cobalamin (Cbl) in the ileum.
+CBLIF,P27352,cobalt,function_text_secondary_link,non_experimental,,"After interaction with CUBN, the CBLIF-cobalamin complex is internalized via receptor-mediated endocytosis"
+NDUFS1,P28331,vitamin_B3,transport,experimental,30879903;31557978,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+HMOX2,P30519,iron,reaction_synthesis_or_release,experimental,1575508;7890772,heme b + 3 reduced [NADPH--hemoprotein reductase] + 3 O2 = biliverdin IXalpha + CO + Fe(2+) + 3 oxidized [NADPH--hemoprotein reductase] + 3 H2O + H(+)
+GCH1,P30793,tetrahydrobiopterin,pathway_comment,non_experimental,16778797;2463916;3753653,"Cofactor biosynthesis; 7,8-dihydroneopterin triphosphate biosynthesis; 7,8-dihydroneopterin triphosphate from GTP: step 1/1"
+MAT2A,P31153,sam,reaction_synthesis_or_release_as_written,experimental,10644686;23189196;25075345,L-methionine + ATP + H2O = S-adenosyl-L-methionine + phosphate + diphosphate
+CYP2C18,P33260,vitamin_A,pathway_comment,experimental,11093772,Cofactor metabolism; retinol metabolism
+ABCC1,P33527,glutathione,transport,experimental,16230346,glutathione(in) + ATP + H2O = glutathione(out) + ADP + phosphate + H(+)
+SHMT1,P34896,vitamin_B9,pathway_comment,experimental,24698160;30035852;38996576,One-carbon metabolism; tetrahydrofolate interconversion
+SHMT2,P34897,vitamin_B9,pathway_comment,non_experimental,25619277;33015733,One-carbon metabolism; tetrahydrofolate interconversion
+SPR,P35270,tetrahydrobiopterin,reaction_synthesis_or_release,non_experimental,10350607,"(6R)-L-erythro-5,6,7,8-tetrahydrobiopterin + 2 NADP(+) = 6-pyruvoyl-5,6,7,8-tetrahydropterin + 2 NADPH + 2 H(+)"
+ATP7B,P35670,copper,pathway_keyword,non_experimental,,keyword Copper transport
+ATP7B,P35670,copper,transport,experimental,22240481,Cu(+)(in) + ATP + H2O = Cu(+)(out) + ADP + phosphate + H(+)
+ATP7B,P35670,copper,function_text,non_experimental,,Copper ion transmembrane transporter involved in the export of copper out of the cells.
+CPOX,P36551,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+CPOX,P36551,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+PNPLA4,P41247,vitamin_A,reaction_synthesis_or_release,experimental,15955102;17603008,an all-trans-retinyl ester + H2O = all-trans-retinol + a fatty acid + H(+)
+PNPLA4,P41247,vitamin_A,reaction_synthesis_or_release,experimental,15955102;17603008,all-trans-retinyl hexadecanoate + H2O = all-trans-retinol + hexadecanoate + H(+)
+FOLR3,P41439,vitamin_B9,function_text,non_experimental,,Binds to folate and reduced folic acid derivatives and mediates delivery of 5-methyltetrahydrofolate to the interior of cells.
+SLC19A1,P41440,vitamin_B9,transport,experimental,14609557;22554803;36071163;36265513;36575193,"5-amino-1-(5-phospho-beta-D-ribosyl)imidazole-4-carboxamide(in) + (6S)-5-methyl-5,6,7,8-tetrahydrofolate(out) = 5-amino-1-(5-phospho-beta-D-ribosyl)imidazole-4-carboxamide(out) + (6S)-5-methyl-5,6,7,8"
+MTHFR,P42898,vitamin_B9,pathway_comment,non_experimental,29891918,One-carbon metabolism; tetrahydrofolate interconversion
+BTD,P43251,vitamin_B7,reaction_synthesis_or_release_as_written,non_experimental,9099842;9654207,biocytin + H2O = biotin + L-lysine
+NAMPT,P43490,vitamin_B3,pathway_comment,non_experimental,,Cofactor biosynthesis; NAD(+) biosynthesis; nicotinamide D-ribonucleotide from 5-phospho-alpha-D-ribose 1-diphosphate and nicotinamide: step 1/1
+ASMT,P46597,sam,reaction_synthesis_or_release,experimental,22775292,N-acetylserotonin + S-adenosyl-L-methionine = melatonin + S-adenosyl-L-homocysteine + H(+)
+HAAO,P46952,vitamin_B3,pathway_comment,experimental,28792876,Cofactor biosynthesis; NAD(+) biosynthesis; quinolinate from L-kynurenine: step 3/3
+ALDH1A3,P47895,vitamin_A,pathway_comment,experimental,27759097,Cofactor metabolism; retinol metabolism
+UQCRFS1,P47985,iron,transport,non_experimental,,a quinol + 2 Fe(III)-[cytochrome c](out) = a quinone + 2 Fe(II)-[cytochrome c](out) + 2 H(+)(out)
+GCLC,P48506,glutathione,pathway_comment,non_experimental,9675072,Sulfur metabolism; glutathione biosynthesis; glutathione from L-cysteine and L-glutamate: step 1/2
+GCLM,P48507,glutathione,pathway_comment,non_experimental,,Sulfur metabolism; glutathione biosynthesis; glutathione from L-cysteine and L-glutamate: step 1/2
+GSS,P48637,glutathione,pathway_comment,non_experimental,9215686,Sulfur metabolism; glutathione biosynthesis; glutathione from L-cysteine and L-glutamate: step 2/2
+GSS,P48637,glutathione,reaction_synthesis_or_release,experimental,7646467;9215686,gamma-L-glutamyl-L-cysteine + glycine + ATP = glutathione + ADP + phosphate + H(+)
+ALDH9A1,P49189,carnitine,pathway_comment,non_experimental,10702312;30914451,Amine and polyamine biosynthesis; carnitine biosynthesis
+SLC11A1,P49279,iron,pathway_keyword,non_experimental,,keyword Iron transport
+SLC11A1,P49279,zinc,transport,experimental,11237855,Zn(2+)(in) + H(+)(out) = Zn(2+)(out) + H(+)(in)
+SLC11A1,P49279,iron,transport,experimental,11237855;39824808,Fe(2+)(in) + H(+)(out) = Fe(2+)(out) + H(+)(in)
+SLC11A1,P49279,manganese,transport,experimental,11237855;39824808,Mn(2+)(in) + H(+)(out) = Mn(2+)(out) + H(+)(in)
+SLC11A2,P49281,iron,pathway_keyword,non_experimental,,keyword Iron transport
+SLC11A2,P49281,iron,transport,experimental,17109629;17293870;39824808,Fe(2+)(in) + H(+)(in) = Fe(2+)(out) + H(+)(out)
+SLC11A2,P49281,cobalt,transport,experimental,17109629,Co(2+)(out) + H(+)(out) = Co(2+)(in) + H(+)(in)
+SLC11A2,P49281,manganese,transport,experimental,17109629;39824808,Mn(2+)(in) + H(+)(in) = Mn(2+)(out) + H(+)(out)
+SLC11A2,P49281,zinc,transport,experimental,17109629,Zn(2+)(out) + H(+)(out) = Zn(2+)(in) + H(+)(in)
+SLC11A2,P49281,nickel,transport,experimental,17109629,Ni(2+)(out) + H(+)(out) = Ni(2+)(in) + H(+)(in)
+SLC11A2,P49281,iron,transport,experimental,17109629,Fe(2+)(in) = Fe(2+)(out)
+SLC11A2,P49281,iron,function_text,non_experimental,,Essential for maintenance of iron homeostasis by modulating intestinal absorption of dietary Fe(2+) and TF-associated endosomal Fe(2+) transport in erythroid precursors and other cells (By similarity).
+NDUFV1,P49821,vitamin_B3,transport,non_experimental,28844695,a ubiquinone + NADH + 5 H(+)(in) = a ubiquinol + NAD(+) + 4 H(+)(out)
+MTHFS,P49914,vitamin_B9,reaction_activation_as_written,experimental,8522195,"(6S)-5-formyl-5,6,7,8-tetrahydrofolate + ATP = (6R)-5,10-methenyltetrahydrofolate + ADP + phosphate"
+PPOX,P50336,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+PPOX,P50336,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+CPT1A,P50416,carnitine,function_text,non_experimental,,"Catalyzes the transfer of the acyl group of long-chain fatty acid-CoA conjugates onto carnitine, an essential step for the mitochondrial uptake of long-chain fatty acids and their subsequent beta-oxidation in the mitochondrion (PubMed:11350182, PubMed:14517221, PubMed:16651524, PubMed:9691089)."
+NUDT2,P50583,vitamin_B2,reaction_synthesis_or_release,non_experimental,,a 5'-end FAD-phospho-ribonucleoside in mRNA + H2O = a 5'-end phospho-adenosine-phospho-ribonucleoside in mRNA + FMN + 2 H(+)
+HLCS,P50747,vitamin_B7,reaction_attachment,non_experimental,10590022,apo-[methylmalonyl-CoA:pyruvate carboxytransferase] + biotin + ATP = holo-[methylmalonyl-CoA:pyruvate carboxytransferase] + AMP + diphosphate + H(+)
+HLCS,P50747,vitamin_B7,reaction_attachment,experimental,7753853,apo-[propionyl-CoA:carbon-dioxide ligase (ADP-forming)] + biotin + ATP = holo-[propionyl-CoA:carbon-dioxide ligase (ADP-forming)] + AMP + diphosphate + H(+)
+HLCS,P50747,vitamin_B7,reaction_attachment,non_experimental,10590022,apo-[3-methylcrotonoyl-CoA:carbon-dioxide ligase (ADP-forming)] + biotin + ATP = holo-[3-methylcrotonoyl-CoA:carbon-dioxide ligase (ADP-forming)] + AMP + diphosphate + H(+)
+HLCS,P50747,vitamin_B7,reaction_attachment,non_experimental,10590022,biotin + L-lysyl-[protein] + ATP = N(6)-biotinyl-L-lysyl-[protein] + AMP + diphosphate + H(+)
+HCCS,P53701,heme_iron,reaction_attachment,experimental,23150584,holo-[cytochrome c] = apo-[cytochrome c] + heme b
+HCCS,P53701,iron,reaction_attachment_secondary_link,experimental,23150584,holo-[cytochrome c] = apo-[cytochrome c] + heme b
+ADPRH,P54922,vitamin_B3,reaction_synthesis_or_release_as_written,experimental,31599159,alpha-NAD(+) + H2O = ADP-D-ribose + nicotinamide + H(+)
+GFER,P55789,vitamin_B2,function_text,non_experimental,,"FAD-dependent sulfhydryl oxidase that regenerates the redox-active disulfide bonds in CHCHD4/MIA40, a chaperone essential for disulfide bond formation and protein folding in the mitochondrial intermembrane space."
+GSTO1,P78417,vitamin_C,reaction_synthesis_or_release_as_written,experimental,10783391;11511179,L-dehydroascorbate + 2 glutathione = glutathione disulfide + L-ascorbate
+HAMP,P81172,iron,function_text,non_experimental,,Liver-produced hormone that constitutes the main circulating regulator of iron absorption and distribution across tissues.
+HAMP,P81172,iron,function_text,non_experimental,,"Acts by promoting endocytosis and degradation of ferroportin/SLC40A1, leading to the retention of iron in iron-exporting cells and decreased flow of iron into plasma (PubMed:22682227, PubMed:29237594, PubMed:32814342)."
+HAMP,P81172,iron,function_text,non_experimental,,"Controls the major flows of iron into plasma: absorption of dietary iron in the intestine, recycling of iron by macrophages, which phagocytose old erythrocytes and other cells, and mobilization of stored iron from hepatocytes (PubMed:22306005) Has strong antimicrobial activity against E.coli ML35P N"
+LRP2,P98164,vitamin_B9,function_text,non_experimental,,"During neurulation, required in neuroepithelial cells for uptake of folate bound to the folate receptor FOLR1 which is necessary for neural tube closure (By similarity)."
+ATP2C1,P98194,manganese,transport,experimental,21187401,Mn(2+)(in) + ATP + H2O = Mn(2+)(out) + ADP + phosphate + H(+)
+MAT1A,Q00266,sam,reaction_synthesis_or_release_as_written,experimental,10677294,L-methionine + ATP + H2O = S-adenosyl-L-methionine + phosphate + diphosphate
+SLC25A3,Q00325,copper,function_text,non_experimental,,"Inorganic ion transporter that transports phosphate or copper ions across the mitochondrial inner membrane into the matrix compartment (By similarity) (PubMed:17273968, PubMed:29237729)."
+SLC25A3,Q00325,copper,function_text,non_experimental,,Transports copper ions probably in the form of anionic copper(I) complexes to maintain mitochondrial matrix copper pool and to supply copper for cytochrome C oxidase complex assembly (PubMed:29237729).
+GUCY1A1,Q02108,iron,function_text,non_experimental,,"It serves as the primary intracellular receptor for NO, which binds to a heme prosthetic group located on the beta subunit."
+GUCY1B1,Q02153,iron,function_text,non_experimental,,"It serves as the primary intracellular receptor for NO, which binds to a heme prosthetic group located on the beta subunit."
+GSTM4,Q03013,glutathione,reaction_synthesis_or_release_as_written,experimental,27791009,leukotriene C4 = leukotriene A4 + glutathione
+PTS,Q03393,tetrahydrobiopterin,pathway_comment,non_experimental,,"Cofactor biosynthesis; tetrahydrobiopterin biosynthesis; tetrahydrobiopterin from 7,8-dihydroneopterin triphosphate: step 1/3"
+ATP7A,Q04656,copper,pathway_keyword,non_experimental,,keyword Copper transport
+ATP7A,Q04656,copper,transport,experimental,10419525,Cu(+)(in) + ATP + H2O = Cu(+)(out) + ADP + phosphate + H(+)
+LIPE,Q05469,vitamin_A,reaction_synthesis_or_release,experimental,15955102,all-trans-retinyl hexadecanoate + H2O = all-trans-retinol + hexadecanoate + H(+)
+FPGS,Q05932,vitamin_B9,pathway_comment,non_experimental,,Cofactor biosynthesis; tetrahydrofolylpolyglutamate biosynthesis
+COX10,Q12887,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+COX10,Q12887,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+COASY,Q13057,vitamin_B5,pathway_comment,experimental,11923312,Cofactor biosynthesis; coenzyme A biosynthesis; CoA from (R)-pantothenate: step 4/5
+COASY,Q13057,vitamin_B5,pathway_comment,experimental,11923312;24360804,Cofactor biosynthesis; coenzyme A biosynthesis; CoA from (R)-pantothenate: step 5/5
+COASY,Q13057,vitamin_B5,pathway_keyword,non_experimental,,keyword Coenzyme A biosynthesis
+NNT,Q13423,vitamin_B3,transport,non_experimental,,NAD(+) + NADPH + H(+)(in) = NADH + NADP(+) + H(+)(out)
+SLC39A6,Q13433,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC39A6,Q13433,zinc,transport,experimental,12839489;18272141;21422171;27274087;30552163;34394081,Zn(2+)(in) = Zn(2+)(out)
+SLC39A6,Q13433,zinc,function_text,non_experimental,,"Zinc-influx transporter which plays a role in zinc homeostasis and in the induction of epithelial-to-mesenchymal transition (EMT) (PubMed:12839489, PubMed:18272141, PubMed:21422171, PubMed:23919497, PubMed:27274087, PubMed:34394081)."
+SLC39A6,Q13433,zinc,function_text,non_experimental,,"When associated with SLC39A10, the heterodimer formed by SLC39A10 and SLC39A6 mediates cellular zinc uptake to trigger cells to undergo epithelial- to-mesenchymal transition (EMT) (PubMed:27274087)."
+SLC39A6,Q13433,zinc,function_text,non_experimental,,"Participates in the T-cell receptor signaling regulation by mediating cellular zinc uptake into activated lymphocytes (PubMed:21422171, PubMed:30552163, PubMed:34394081)."
+SLC29A2,Q14542,vitamin_B3,transport,experimental,39885119,nicotinamide(out) = nicotinamide(in)
+SLC39A14,Q15043,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC39A14,Q15043,zinc,transport,non_experimental,15642354,Zn(2+)(out) + 2 hydrogencarbonate(out) = Zn(2+)(in) + 2 hydrogencarbonate(in)
+SLC39A14,Q15043,manganese,transport,non_experimental,31699897,Mn(2+)(out) + 2 hydrogencarbonate(out) = Mn(2+)(in) + 2 hydrogencarbonate(in)
+SLC39A14,Q15043,iron,transport,non_experimental,,Fe(2+)(out) + 2 hydrogencarbonate(out) = Fe(2+)(in) + 2 hydrogencarbonate(in)
+SLC39A14,Q15043,zinc,function_text,non_experimental,,"Electroneutral transporter of the plasma membrane mediating the cellular uptake of the divalent metal cations zinc, manganese and iron that are important for tissue homeostasis, metabolism, development and immunity (PubMed:15642354, PubMed:27231142, PubMed:29621230)."
+SLC39A14,Q15043,manganese,function_text,non_experimental,,"Electroneutral transporter of the plasma membrane mediating the cellular uptake of the divalent metal cations zinc, manganese and iron that are important for tissue homeostasis, metabolism, development and immunity (PubMed:15642354, PubMed:27231142, PubMed:29621230)."
+SLC39A14,Q15043,iron,function_text,non_experimental,,"Electroneutral transporter of the plasma membrane mediating the cellular uptake of the divalent metal cations zinc, manganese and iron that are important for tissue homeostasis, metabolism, development and immunity (PubMed:15642354, PubMed:27231142, PubMed:29621230)."
+SLC39A14,Q15043,zinc,function_text,non_experimental,,"Controls the cellular uptake by the intestinal epithelium of systemic zinc, which is in turn required to maintain tight junctions and the intestinal permeability (By similarity)."
+SLC39A14,Q15043,zinc,function_text,non_experimental,,"Regulates insulin receptor signaling, glucose uptake, glycogen synthesis and gluconeogenesis in hepatocytes through the zinc-dependent intracellular catabolism of insulin (PubMed:27703010)."
+SLC39A14,Q15043,zinc,function_text,non_experimental,,Through zinc cellular uptake also plays a role in the adaptation of cells to endoplasmic reticulum stress (By similarity).
+SLC39A14,Q15043,manganese,function_text,non_experimental,,"Major manganese transporter of the basolateral membrane of intestinal epithelial cells, it plays a central role in manganese systemic homeostasis through intestinal manganese uptake (PubMed:31028174)."
+SLC39A14,Q15043,manganese,function_text,non_experimental,,Also involved in manganese extracellular uptake by cells of the blood-brain barrier (PubMed:31699897).
+SLC39A14,Q15043,iron,function_text,non_experimental,,Also functions in the extracellular uptake of free iron.
+SLC39A14,Q15043,iron,function_text,non_experimental,,May also function intracellularly and mediate the transport from endosomes to cytosol of iron endocytosed by transferrin (PubMed:20682781).
+QPRT,Q15274,vitamin_B3,pathway_comment,experimental,17868694;24038671;9473669,Cofactor biosynthesis; NAD(+) biosynthesis; nicotinate D-ribonucleotide from quinolinate: step 1/1
+FXN,Q16595,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+FXN,Q16595,iron,pathway_keyword,non_experimental,,keyword Iron storage
+FXN,Q16595,iron,pathway_keyword,non_experimental,,keyword Iron transport
+FXN,Q16595,iron,function_text,non_experimental,,May function as an iron chaperone protein that protects the aconitase [4Fe-4S]2+ cluster from disassembly and promotes enzyme reactivation (PubMed:15247478).
+FXN,Q16595,iron,function_text,non_experimental,,"May play a role as a high affinity iron binding partner for FECH that is capable of both delivering iron to ferrochelatase and mediating the terminal step in mitochondrial heme biosynthesis (PubMed:15123683, PubMed:16239244) Modulates the RNA-binding activity of ACO1 (PubMed:20053667)."
+FXN,Q16595,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+CYP1B1,Q16678,vitamin_A,pathway_comment,experimental,10681376;15258110,Cofactor metabolism; retinol metabolism
+KYNU,Q16719,vitamin_B3,pathway_comment,experimental,28792876,Cofactor biosynthesis; NAD(+) biosynthesis; quinolinate from L-kynurenine: step 2/3
+HFE,Q30201,iron,pathway_keyword,non_experimental,,keyword Iron transport
+NADK2,Q4G0N4,vitamin_B3,reaction_activation_as_written,experimental,23212377,NAD(+) + ATP = ADP + NADP(+) + H(+)
+SLC22A6,Q4U2R8,tetrahydrobiopterin,transport,experimental,28534121,"(6R)-L-erythro-5,6,7,8-tetrahydrobiopterin(out) + a dicarboxylate(in) = (6R)-L-erythro-5,6,7,8-tetrahydrobiopterin(in) + a dicarboxylate(out)"
+SLC22A6,Q4U2R8,tetrahydrobiopterin,function_text,non_experimental,,"Functions as a biopterin transporters involved in the uptake and the secretion of coenzymes tetrahydrobiopterin (BH4), dihydrobiopterin (BH2) and sepiapterin to urine, thereby determining baseline levels of blood biopterins (PubMed:28534121)."
+SLC44A4,Q53GD3,vitamin_B1,transport,experimental,24379411;26741288,thiamine diphosphate(out) = thiamine diphosphate(in)
+SLC44A4,Q53GD3,vitamin_B1,function_text,non_experimental,,"Also described as a thiamine pyrophosphate transporter in colon, may mediate the absorption of microbiota-generated thiamine pyrophosphate and contribute to host thiamine (vitamin B1) homeostasis (PubMed:24379411, PubMed:26741288) Also has thiamine pyrophosphate transporter activity"
+BOLA3,Q53S33,iron,function_text,non_experimental,,Acts as a mitochondrial iron-sulfur (Fe-S) cluster assembly factor that facilitates (Fe-S) cluster insertion into a subset of mitochondrial proteins.
+CYBRD1,Q53TN4,iron,transport,experimental,17068337;30272000,Fe(3+)(out) + L-ascorbate(in) = monodehydro-L-ascorbate radical(in) + Fe(2+)(out) + H(+)
+CYBRD1,Q53TN4,vitamin_C,transport,experimental,17068337;30272000,Fe(3+)(out) + L-ascorbate(in) = monodehydro-L-ascorbate radical(in) + Fe(2+)(out) + H(+)
+CYBRD1,Q53TN4,copper,transport,non_experimental,,Cu(2+)(out) + L-ascorbate(in) = Cu(+)(out) + monodehydro-L-ascorbate radical(in) + H(+)
+CYBRD1,Q53TN4,vitamin_C,transport,non_experimental,,Cu(2+)(out) + L-ascorbate(in) = Cu(+)(out) + monodehydro-L-ascorbate radical(in) + H(+)
+CYBRD1,Q53TN4,vitamin_C,transport,experimental,17068337,monodehydro-L-ascorbate radical(out) + L-ascorbate(in) = monodehydro-L-ascorbate radical(in) + L-ascorbate(out)
+CYBRD1,Q53TN4,iron,function_text,non_experimental,,"Probably functions in dietary iron absorption at the brush border of duodenal enterocytes by producing Fe(2+), the divalent form of iron that can be transported into enterocytes (PubMed:30272000)."
+COQ5,Q5HYK3,coenzyme_Q10,pathway_comment,experimental,25152161;38425362,Cofactor biosynthesis; ubiquinone biosynthesis
+PDSS1,Q5T2R2,coenzyme_Q10,pathway_comment,experimental,16262699,Cofactor biosynthesis; ubiquinone biosynthesis
+IBA57,Q5T440,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+IBA57,Q5T440,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+NADSYN1,Q6IA69,vitamin_B3,pathway_comment,non_experimental,12547821,Cofactor biosynthesis; NAD(+) biosynthesis; NAD(+) from deamido-NAD(+) (L-Gln route): step 1/1
+SLC30A6,Q6NXT4,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC30A6,Q6NXT4,zinc,function_text,non_experimental,,"Has probably no intrinsic transporter activity but together with SLC30A5 forms a functional zinc ion:proton antiporter heterodimer, mediating zinc entry into the lumen of organelles along the secretory pathway (PubMed:15994300, PubMed:19366695, PubMed:19759014)."
+SLC39A4,Q6P5W5,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC39A4,Q6P5W5,zinc,transport,experimental,17202136;22242765;27321477;28875161;31164399;31914589;31979155;33837739,Zn(2+)(in) = Zn(2+)(out)
+SLC39A4,Q6P5W5,zinc,function_text,non_experimental,,Plays an essential role for dietary zinc uptake from small intestine (By similarity).
+SLC30A9,Q6PML9,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC30A9,Q6PML9,zinc,transport,experimental,28334855;34397090;34433664,Zn(2+)(in) + 2 H(+)(out) = Zn(2+)(out) + 2 H(+)(in)
+MTHFD1L,Q6UB35,vitamin_B9,pathway_comment,experimental,16171773,One-carbon metabolism; tetrahydrofolate interconversion
+MTHFD1L,Q6UB35,vitamin_B9,reaction_activation,experimental,16171773,"(6S)-5,6,7,8-tetrahydrofolate + formate + ATP = (6R)-10-formyltetrahydrofolate + ADP + phosphate"
+CYP2R1,Q6VVX0,vitamin_D,pathway_comment,non_experimental,15465040;18511070,Hormone biosynthesis; vitamin D biosynthesis
+NAPRT,Q6XQN6,vitamin_B3,pathway_comment,experimental,17604275;21742010;26042198,Cofactor biosynthesis; NAD(+) biosynthesis; nicotinate D-ribonucleotide from nicotinate: step 1/1
+SLC30A10,Q6XR72,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC30A10,Q6XR72,manganese,transport,experimental,25319704;27226609;27307044;30755481,Mn(2+)(out) + Ca(2+)(in) = Mn(2+)(in) + Ca(2+)(out)
+SLC30A10,Q6XR72,zinc,transport,experimental,22427991;26728129,Zn(2+)(in) = Zn(2+)(out)
+SLC30A10,Q6XR72,zinc,function_text,non_experimental,,"Could also have an intracellular zinc ion transporter activity, directly regulating intracellular zinc ion homeostasis and more indirectly various signaling pathway and biological processes (PubMed:22427991, PubMed:26728129)"
+SLC39A5,Q6ZMH5,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC39A5,Q6ZMH5,zinc,transport,non_experimental,,Zn(2+)(in) = Zn(2+)(out)
+SLC39A5,Q6ZMH5,zinc,function_text,non_experimental,,"Uniporter that transports zinc(2+) into polarized cells of enterocytes, pancreatic acinar and endoderm cells across the basolateral membrane and participates, notably, in zinc excretion from the intestine by the uptake of zinc from the blood into the intestine (By similarity)."
+SLC39A5,Q6ZMH5,copper,function_text,non_experimental,,"In addition, is also a high affinity copper transporter in vitro (PubMed:36454509)."
+SLC25A26,Q70HW3,sam,transport,experimental,14674884;26522469;35024855,S-adenosyl-L-homocysteine(out) + S-adenosyl-L-methionine(in) = S-adenosyl-L-homocysteine(in) + S-adenosyl-L-methionine(out)
+COX15,Q7KZN9,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+COX15,Q7KZN9,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+SLC16A9,Q7RTY1,carnitine,transport,experimental,21886157,(R)-carnitine(in) = (R)-carnitine(out)
+SLC16A9,Q7RTY1,carnitine,function_text,non_experimental,,Also functions as a pH-independent carnitine efflux transporter (PubMed:21886157)
+SLC25A42,Q86VD7,vitamin_B5,transport,experimental,19429682,ADP(out) + CoA(in) = ADP(in) + CoA(out)
+SLC47A2,Q86VL8,vitamin_B1,transport,experimental,17509534,thiamine(out) + H(+)(in) = thiamine(in) + H(+)(out)
+SLC22A16,Q86VW1,carnitine,transport,experimental,12089149;20037140,(R)-carnitine(in) = (R)-carnitine(out)
+SLC22A16,Q86VW1,carnitine,function_text,non_experimental,,"Facilitative organic cation transporter that mediates the transport of carnitine as well as the polyamine spermidine (PubMed:12089149, PubMed:20037140)."
+SLC22A16,Q86VW1,carnitine,function_text,non_experimental,,Mediates the partially Na(+)-dependent bidirectional transport of carnitine (PubMed:12089149).
+COA5,Q86WW8,copper,function_text,non_experimental,,"Stabilizes an early formation of cytochrome c oxidase assembly factors, until it is displaced by the metallochaperone copper-delivery protein COX17 (PubMed:35750769)"
+DHFR2,Q86XF0,vitamin_B9,pathway_comment,non_experimental,,"Cofactor biosynthesis; tetrahydrofolate biosynthesis; 5,6,7,8-tetrahydrofolate from 7,8-dihydrofolate: step 1/1"
+PDSS2,Q86YH6,coenzyme_Q10,pathway_comment,experimental,16262699,Cofactor biosynthesis; ubiquinone biosynthesis
+SLC9A9,Q8IVB4,iron,function_text,non_experimental,,Promotes the recycling of transferrin receptors back to the cell surface to facilitate additional iron uptake in the brain (PubMed:28130443).
+MMAA,Q8IVH4,vitamin_B12,function_text,non_experimental,,"Involved in intracellular vitamin B12 metabolism, mediates the transport of cobalamin (Cbl) into mitochondria for the final steps of adenosylcobalamin (AdoCbl) synthesis (PubMed:20876572, PubMed:28497574)."
+MMAA,Q8IVH4,cobalt,function_text_secondary_link,non_experimental,,"Involved in intracellular vitamin B12 metabolism, mediates the transport of cobalamin (Cbl) into mitochondria for the final steps of adenosylcobalamin (AdoCbl) synthesis (PubMed:20876572, PubMed:28497574)."
+HSCB,Q8IWL3,iron,pathway_comment,non_experimental,,Cofactor biosynthesis; iron-sulfur cluster biosynthesis
+HSCB,Q8IWL3,iron,function_text,non_experimental,,Acts as a co-chaperone in iron-sulfur cluster assembly in mitochondria (PubMed:20668094).
+HSCB,Q8IWL3,iron,function_text,non_experimental,,"Required for incorporation of iron-sulfur clusters into SDHB, the iron-sulfur protein subunit of succinate dehydrogenase that is involved in complex II of the mitochondrial electron transport chain (PubMed:26749241)."
+HSCB,Q8IWL3,iron,function_text,non_experimental,,Plays an essential role in hematopoiesis (By similarity) Acts as a co-chaperone in iron-sulfur cluster assembly in the cytoplasm (PubMed:29309586).
+HSCB,Q8IWL3,iron,function_text,non_experimental,,"This facilitates iron-sulfur cluster insertion into a number of cytoplasmic and nuclear proteins including POLD1, ELP3, DPYD and PPAT (PubMed:29309586)"
+SLC22A15,Q8IZD6,carnitine,transport,experimental,33124720,(R)-carnitine(in) = (R)-carnitine(out)
+SLC22A15,Q8IZD6,vitamin_B1,transport,experimental,33124720,thiamine(in) = thiamine(out)
+SLC22A15,Q8IZD6,carnitine,function_text,non_experimental,,"Bidirectionally transports carnitine and acetylcarnitine, possibly regulating their cytosolic abundance and further fatty acid catabolism via beta oxidation (PubMed:33124720)."
+SLC22A15,Q8IZD6,vitamin_B1,function_text,non_experimental,,Can transport cations having an indole skeleton such as thiamine with lower efficiency.
+RDH10,Q8IZV5,vitamin_A,pathway_comment,non_experimental,,Cofactor metabolism; retinol metabolism
+SDR16C5,Q8N3Y7,vitamin_A,pathway_comment,experimental,18926804,Cofactor metabolism; retinol metabolism
+FTMT,Q8N4E7,iron,pathway_keyword,non_experimental,,keyword Iron storage
+VMA12,Q8N511,iron,function_text,non_experimental,,Accessory component of the proton-transporting vacuolar (V)-ATPase protein pump involved in intracellular iron homeostasis.
+SLC5A8,Q8N695,vitamin_B3,transport,experimental,14966140;15090606;16729224;17178845;17245649;20211600;30604288;38650461,nicotinate(out) + 2 Na(+)(out) = nicotinate(in) + 2 Na(+)(in)
+RDH13,Q8NBN7,vitamin_A,pathway_comment,non_experimental,,Cofactor metabolism; retinol metabolism
+SLC30A7,Q8NEW0,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC30A7,Q8NEW0,zinc,transport,experimental,15525635;15994300,Zn(2+)(in) = Zn(2+)(out)
+SLC30A7,Q8NEW0,zinc,function_text,non_experimental,,"Zinc ion transporter mediating zinc entry from the cytosol into the lumen of organelles along the secretory pathway (PubMed:15525635, PubMed:15994300)."
+FLAD1,Q8NFF5,vitamin_B2,pathway_comment,non_experimental,,Cofactor biosynthesis; FAD biosynthesis; FAD from FMN: step 1/1
+FLAD1,Q8NFF5,vitamin_B2,reaction_activation,experimental,16643857;21924249;21951714;23443125;25135855;25954742;38688286,FMN + ATP + H(+) = FAD + diphosphate
+FLAD1,Q8NFF5,vitamin_B2,function_text,non_experimental,,"In addition to its catalytic activities, the protein also facilitates the delivery of FAD to client apo-flavoproteins (PubMed:25954742)."
+COQ8A,Q8NI60,coenzyme_Q10,pathway_comment,experimental,25498144;36302899,Cofactor biosynthesis; ubiquinone biosynthesis
+SLC25A40,Q8TBP6,glutathione,transport,non_experimental,34707288,glutathione(in) = glutathione(out)
+RDH11,Q8TC12,vitamin_A,pathway_comment,experimental,12036956;12226107,Cofactor metabolism; retinol metabolism
+SLC22A8,Q8TCC7,carnitine,transport,non_experimental,,(R)-carnitine(out) + 2-oxoglutarate(in) = (R)-carnitine(in) + 2-oxoglutarate(out)
+SLC22A8,Q8TCC7,carnitine,transport,non_experimental,,glutarate(in) + (R)-carnitine(out) = glutarate(out) + (R)-carnitine(in)
+SLC22A8,Q8TCC7,tetrahydrobiopterin,transport,experimental,28534121,"(6R)-L-erythro-5,6,7,8-tetrahydrobiopterin(out) + a dicarboxylate(in) = (6R)-L-erythro-5,6,7,8-tetrahydrobiopterin(in) + a dicarboxylate(out)"
+SLC22A8,Q8TCC7,tetrahydrobiopterin,function_text,non_experimental,,"Functions as a biopterin transporters involved in the uptake and the secretion of coenzymes tetrahydrobiopterin (BH4), dihydrobiopterin (BH2) and sepiapterin to urine, thereby determining baseline levels of blood biopterins (PubMed:28534121)."
+SLC22A8,Q8TCC7,carnitine,function_text,non_experimental,,"Also contributes to the uptake of several other organic compounds such as the prostanoids prostaglandin E(2) and prostaglandin F(2-alpha), L-carnitine, and the therapeutic drugs allopurinol, 6-mercaptopurine (6-MP) and 5-fluorouracil (5-FU) (By similarity)."
+SLC2A14,Q8TDB8,vitamin_C,function_text,non_experimental,,Hexose transporter that can mediate the transport of glucose and dehydroascorbate across the cell membrane
+PANK1,Q8TE04,vitamin_B5,pathway_comment,experimental,14523052;17631502,Cofactor biosynthesis; coenzyme A biosynthesis; CoA from (R)-pantothenate: step 1/5
+PANK1,Q8TE04,vitamin_B5,pathway_keyword,non_experimental,,keyword Coenzyme A biosynthesis
+SLC39A7,Q92504,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC39A7,Q92504,zinc,transport,experimental,14525538;15705588;28205653;29980658,Zn(2+)(in) = Zn(2+)(out)
+SLC39A7,Q92504,zinc,function_text,non_experimental,,"Transports Zn(2+) from the endoplasmic reticulum (ER)/Golgi apparatus to the cytosol, playing an essential role in the regulation of cytosolic zinc levels (PubMed:14525538, PubMed:15705588, PubMed:28205653, PubMed:29980658)."
+SLC39A7,Q92504,zinc,function_text,non_experimental,,"Acts as a gatekeeper of zinc release from intracellular stores, requiring post-translational activation by phosphorylation, resulting in activation of multiple downstream pathways leading to cell growth and proliferation (PubMed:22317921, PubMed:28205653, PubMed:29980658)."
+CPT1B,Q92523,carnitine,function_text,non_experimental,,"Catalyzes the transfer of the acyl group of long-chain fatty acid-CoA conjugates onto carnitine, an essential step for the mitochondrial uptake of long-chain fatty acids and their subsequent beta-oxidation in the mitochondrion"
+RDH5,Q92781,vitamin_A,pathway_comment,experimental,9115228,Cofactor metabolism; retinol metabolism
+RFK,Q969G6,vitamin_B2,pathway_comment,experimental,19641494,Cofactor biosynthesis; FMN biosynthesis; FMN from riboflavin (ATP route): step 1/1
+RFK,Q969G6,vitamin_B2,reaction_activation,experimental,19641494,riboflavin + ATP = FMN + ADP + H(+)
+RFK,Q969G6,vitamin_B2,function_text,non_experimental,,"TNF-activation of RFK may enhance the incorporation of FAD in NADPH oxidase, a critical step for the assembly and activation of NADPH oxidase"
+SLC25A28,Q96A46,iron,pathway_keyword,non_experimental,,keyword Iron transport
+SLC25A28,Q96A46,iron,transport,non_experimental,,Fe(2+)(in) = Fe(2+)(out)
+SLC25A28,Q96A46,iron,function_text,non_experimental,,Mitochondrial iron transporter that mediates iron uptake.
+PPCDC,Q96CD2,vitamin_B5,pathway_comment,experimental,11923312,Cofactor biosynthesis; coenzyme A biosynthesis; CoA from (R)-pantothenate: step 3/5
+PPCDC,Q96CD2,vitamin_B5,pathway_keyword,non_experimental,,keyword Coenzyme A biosynthesis
+MOCOS,Q96EN8,molybdopterin,pathway_comment,experimental,34356852,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCOS,Q96EN8,molybdenum,pathway_comment,experimental,34356852,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCOS,Q96EN8,molybdopterin,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+MOCOS,Q96EN8,molybdenum,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+MOCOS,Q96EN8,molybdenum,pathway_comment_secondary_link,experimental,34356852,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCOS,Q96EN8,molybdenum,pathway_keyword_secondary_link,non_experimental,,keyword Molybdenum cofactor biosynthesis
+MMAB,Q96EY8,vitamin_B12,reaction_activation,experimental,12514191,cob(I)alamin-[corrinoid adenosyltransferase] + ATP = apo-[corrinoid adenosyltransferase] + adenosylcob(III)alamin + triphosphate
+MMAB,Q96EY8,vitamin_B12,function_text,non_experimental,,Generates adenosylcobalamin (AdoCbl) and directly delivers the cofactor to MUT in a transfer that is stimulated by ATP-binding to MMAB and gated by MMAA (Probable)
+MMAB,Q96EY8,cobalt,reaction_activation_secondary_link,experimental,12514191,cob(I)alamin-[corrinoid adenosyltransferase] + ATP = apo-[corrinoid adenosyltransferase] + adenosylcob(III)alamin + triphosphate
+MMAB,Q96EY8,cobalt,function_text_secondary_link,non_experimental,,Generates adenosylcobalamin (AdoCbl) and directly delivers the cofactor to MUT in a transfer that is stimulated by ATP-binding to MMAB and gated by MMAA (Probable)
+SLC47A1,Q96FL8,vitamin_B1,transport,experimental,17509534;24961373,thiamine(out) + H(+)(in) = thiamine(in) + H(+)(out)
+COQ2,Q96H96,coenzyme_Q10,pathway_comment,experimental,15153069;16400613;17374725,Cofactor biosynthesis; ubiquinone biosynthesis
+SLC41A2,Q96JW4,manganese,transport,non_experimental,,Mn(2+)(in) = Mn(2+)(out)
+SLC41A2,Q96JW4,cobalt,transport,non_experimental,,Co(2+)(in) = Co(2+)(out)
+SLC41A2,Q96JW4,nickel,transport,non_experimental,,Ni(2+)(in) = Ni(2+)(out)
+SLC41A2,Q96JW4,iron,transport,non_experimental,,Fe(2+)(in) = Fe(2+)(out)
+RDH12,Q96NR8,vitamin_A,pathway_comment,experimental,12226107,Cofactor metabolism; retinol metabolism
+VMA22,Q96NT0,iron,function_text,non_experimental,,Accessory component of the proton-transporting vacuolar (V)-ATPase protein pump involved in intracellular iron homeostasis.
+SLC46A1,Q96NT5,vitamin_B9,transport,non_experimental,17129779;17475902;19389703;19762432;32893190,folate(in) + H(+)(in) = folate(out) + H(+)(out)
+SLC46A1,Q96NT5,vitamin_B9,transport,non_experimental,,"(6S)-5-methyl-5,6,7,8-tetrahydrofolate(in) + H(+)(in) = (6S)-5-methyl-5,6,7,8-tetrahydrofolate(out) + H(+)(out)"
+SLC46A1,Q96NT5,vitamin_B9,function_text,non_experimental,,"Proton-coupled folate symporter that mediates folate absorption using an H(+) gradient as a driving force (PubMed:17129779, PubMed:17446347, PubMed:17475902, PubMed:19389703, PubMed:19762432, PubMed:25504888, PubMed:29344585, PubMed:30858177, PubMed:31494288, PubMed:31792273, PubMed:32893190, PubMed"
+SLC46A1,Q96NT5,vitamin_B9,function_text,non_experimental,,"Involved in the intestinal absorption of folates at the brush-border membrane of the proximal jejunum, and the transport from blood to cerebrospinal fluid across the choroid plexus (PubMed:17129779, PubMed:17446347, PubMed:17475902, PubMed:19389703, PubMed:25504888, PubMed:29344585, PubMed:30858177,"
+SLC46A1,Q96NT5,vitamin_B9,function_text,non_experimental,,Involved in FOLR1-mediated endocytosis by serving as a route of export of folates from acidified endosomes (PubMed:19074442).
+SLC46A1,Q96NT5,vitamin_B9,function_text,non_experimental,,"Hence, participates in the trafficking of heme and increases intracellular iron content (PubMed:32621820) Inactive isoform which is not able to mediate proton-coupled folate transport"
+SLC46A1,Q96NT5,iron,function_text,non_experimental,,"Hence, participates in the trafficking of heme and increases intracellular iron content (PubMed:32621820) Inactive isoform which is not able to mediate proton-coupled folate transport"
+SLC22A12,Q96S37,vitamin_B3,transport,experimental,12024214,nicotinate(in) + urate(out) = nicotinate(out) + urate(in)
+SLC22A12,Q96S37,vitamin_B3,transport,experimental,21350910,orotate(out) + nicotinate(in) = orotate(in) + nicotinate(out)
+NMNAT3,Q96T66,vitamin_B3,pathway_comment,non_experimental,16118205;17402747,Cofactor biosynthesis; NAD(+) biosynthesis; NAD(+) from nicotinamide D-ribonucleotide: step 1/1
+NMNAT3,Q96T66,vitamin_B3,pathway_comment,non_experimental,16118205;17402747,Cofactor biosynthesis; NAD(+) biosynthesis; deamido-NAD(+) from nicotinate D-ribonucleotide: step 1/1
+MTR,Q99707,vitamin_B12,function_text,non_experimental,,"The processing of cobalamin in the cytosol occurs in a multiprotein complex composed of at least MMACHC, MMADHC, MTRR (methionine synthase reductase) and MTR which may contribute to shuttle safely and efficiently cobalamin towards MTR in order to produce methionine (PubMed:16769880, PubMed:27771510)"
+MTR,Q99707,cobalt,function_text_secondary_link,non_experimental,,"The processing of cobalamin in the cytosol occurs in a multiprotein complex composed of at least MMACHC, MMADHC, MTRR (methionine synthase reductase) and MTR which may contribute to shuttle safely and efficiently cobalamin towards MTR in order to produce methionine (PubMed:16769880, PubMed:27771510)"
+MGST2,Q99735,glutathione,reaction_synthesis_or_release,experimental,11322876;23409838;26656251;8703034,leukotriene C4 = leukotriene A4 + glutathione
+COQ7,Q99807,coenzyme_Q10,pathway_comment,experimental,23445365;38425362,Cofactor biosynthesis; ubiquinone biosynthesis
+SLC29A1,Q99808,vitamin_B3,transport,experimental,39885119,nicotinamide(out) = nicotinamide(in)
+ELAC2,Q9BQ52,zinc,function_text,non_experimental,,"Zinc phosphodiesterase, which displays mitochondrial tRNA 3'-processing endonuclease activity."
+MACROD1,Q9BQ69,vitamin_B3,reaction_synthesis_or_release_as_written,experimental,31599159,alpha-NAD(+) + H2O = ADP-D-ribose + nicotinamide + H(+)
+HEPH,Q9BQS7,iron,pathway_keyword,non_experimental,,keyword Iron transport
+HEPH,Q9BQS7,iron,function_text,non_experimental,,By helping iron transfer from cells to blood mainly contributes to dietary iron absorption by the intestinal epithelium and more generally regulates iron levels in the body (By similarity)
+SLC39A3,Q9BRY0,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC39A3,Q9BRY0,zinc,transport,non_experimental,,Zn(2+)(in) = Zn(2+)(out)
+THTPA,Q9BU02,vitamin_B1,reaction_synthesis_or_release_as_written,experimental,23707715,thiamine triphosphate + H2O = thiamine diphosphate + phosphate + H(+)
+BDH2,Q9BUT1,iron,function_text,non_experimental,,"Mediates the formation of 2,5-dihydroxybenzoate (2,5-DHBA), a siderophore that chelates free cytoplasmic iron and associates with LCN2, thereby regulating iron transport and homeostasis while protecting cells against free radical-induced oxidative stress."
+TRPM6,Q9BX84,zinc,transport,experimental,16636202,Zn(2+)(in) = Zn(2+)(out)
+AMN,Q9BXJ7,vitamin_B12,function_text,non_experimental,,"The complex formed by AMN and CUBN is required for efficient absorption of vitamin B12 (PubMed:12590260, PubMed:14576052, PubMed:26040326)."
+AMN,Q9BXJ7,cobalt,function_text_secondary_link,non_experimental,,"The complex formed by AMN and CUBN is required for efficient absorption of vitamin B12 (PubMed:12590260, PubMed:14576052, PubMed:26040326)."
+PANK2,Q9BZ23,vitamin_B5,pathway_comment,experimental,15659606;16272150;17242360;17825826,Cofactor biosynthesis; coenzyme A biosynthesis; CoA from (R)-pantothenate: step 1/5
+PANK2,Q9BZ23,vitamin_B5,pathway_keyword,non_experimental,,keyword Coenzyme A biosynthesis
+SLC25A39,Q9BZJ4,heme_iron,pathway_keyword,non_experimental,,keyword Heme biosynthesis
+SLC25A39,Q9BZJ4,glutathione,transport,experimental,34707288;35513392,glutathione(in) = glutathione(out)
+SLC25A39,Q9BZJ4,iron,pathway_keyword_secondary_link,non_experimental,,keyword Heme biosynthesis
+NMNAT2,Q9BZQ4,vitamin_B3,pathway_comment,experimental,16118205;17402747,Cofactor biosynthesis; NAD(+) biosynthesis; NAD(+) from nicotinamide D-ribonucleotide: step 1/1
+NMNAT2,Q9BZQ4,vitamin_B3,pathway_comment,experimental,16118205;17402747,Cofactor biosynthesis; NAD(+) biosynthesis; deamido-NAD(+) from nicotinate D-ribonucleotide: step 1/1
+SLC19A3,Q9BZV2,vitamin_B1,transport,experimental,11731220;33008889;35512554;35724964,thiamine(out) + H(+)(in) = thiamine(in) + H(+)(out)
+SLC19A3,Q9BZV2,vitamin_B6,transport,experimental,33008889;35512554;35724964;36456177,pyridoxine(out) + n H(+)(out) = pyridoxine(in) + n H(+)(in)
+SLC19A3,Q9BZV2,vitamin_B1,function_text,non_experimental,,"Mediates high affinity thiamine uptake, probably via a proton anti-port mechanism (PubMed:11731220, PubMed:33008889, PubMed:35512554, PubMed:35724964)."
+SLC19A3,Q9BZV2,vitamin_B9,function_text,non_experimental,,Has no folate transport activity (PubMed:11731220).
+SLC19A3,Q9BZV2,vitamin_B6,function_text,non_experimental,,"Mediates H(+)-dependent pyridoxine transport (PubMed:33008889, PubMed:35512554, PubMed:35724964, PubMed:36456177)"
+SLC39A8,Q9C0K1,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC39A8,Q9C0K1,zinc,transport,non_experimental,12504855;29337306,Zn(2+)(out) + 2 hydrogencarbonate(out) = Zn(2+)(in) + 2 hydrogencarbonate(in)
+SLC39A8,Q9C0K1,selenium,transport,non_experimental,,selenite(out) + Zn(2+)(out) + hydrogencarbonate(out) = selenite(in) + Zn(2+)(in) + hydrogencarbonate(in)
+SLC39A8,Q9C0K1,zinc,transport,non_experimental,,selenite(out) + Zn(2+)(out) + hydrogencarbonate(out) = selenite(in) + Zn(2+)(in) + hydrogencarbonate(in)
+SLC39A8,Q9C0K1,manganese,transport,non_experimental,31699897,Mn(2+)(out) + 2 hydrogencarbonate(out) = Mn(2+)(in) + 2 hydrogencarbonate(in)
+SLC39A8,Q9C0K1,iron,transport,non_experimental,22898811,Fe(2+)(out) + 2 hydrogencarbonate(out) = Fe(2+)(in) + 2 hydrogencarbonate(in)
+SLC39A8,Q9C0K1,cobalt,transport,non_experimental,,Co(2+)(out) + 2 hydrogencarbonate(out) = Co(2+)(in) + 2 hydrogencarbonate(in)
+SLC39A8,Q9C0K1,zinc,function_text,non_experimental,,"Electroneutral divalent metal cation:bicarbonate symporter of the plasma membrane mediating the cellular uptake of zinc and manganese, two divalent metal cations important for development, tissue homeostasis and immunity (PubMed:12504855, PubMed:22898811, PubMed:23403290, PubMed:26637978, PubMed:293"
+SLC39A8,Q9C0K1,manganese,function_text,non_experimental,,"Electroneutral divalent metal cation:bicarbonate symporter of the plasma membrane mediating the cellular uptake of zinc and manganese, two divalent metal cations important for development, tissue homeostasis and immunity (PubMed:12504855, PubMed:22898811, PubMed:23403290, PubMed:26637978, PubMed:293"
+SLC39A8,Q9C0K1,iron,function_text,non_experimental,,May also transport iron and cobalt through membranes (PubMed:22898811).
+SLC39A8,Q9C0K1,zinc,function_text,non_experimental,,"Indirectly controls innate immune function and inflammatory response by regulating zinc cellular uptake which in turn modulates the expression of genes specific of these processes (PubMed:23403290, PubMed:28056086)."
+SLC39A8,Q9C0K1,manganese,function_text,non_experimental,,"By mediating the extracellular uptake of manganese by cells of the blood-brain barrier, may also play a role in the transport of the micronutrient to the brain (PubMed:26637978, PubMed:31699897)."
+SLC39A8,Q9C0K1,manganese,function_text,non_experimental,,With manganese cellular uptake also participates in mitochondrial proper function (PubMed:29453449).
+MCOLN1,Q9GZU1,iron,transport,experimental,18794901,Fe(2+)(in) = Fe(2+)(out)
+SLC22A4,Q9H015,carnitine,transport,non_experimental,10215651;16729965,(R)-carnitine(out) + Na(+)(out) = (R)-carnitine(in) + Na(+)(in)
+SLC22A4,Q9H015,carnitine,function_text,non_experimental,,"May also function as a low-affinity Na(+)-dependent transporter of L-carnitine through the mitochondrial membrane, thereby maintaining intracellular carnitine homeostasis (PubMed:10215651, PubMed:15107849, PubMed:16729965)."
+SLC25A32,Q9H2D1,vitamin_B2,transport,experimental,16165386;35727412,FAD(in) = FAD(out)
+SLC25A32,Q9H2D1,vitamin_B2,function_text,non_experimental,,"Facilitates flavin adenine dinucleotide (FAD) translocation across the mitochondrial inner membrane into the mitochondrial matrix where it acts as a redox cofactor to assist flavoenzyme activities in fundamental metabolic processes including fatty acid beta-oxidation, amino acid and choline metaboli"
+MMADHC,Q9H3L0,vitamin_B12,function_text,non_experimental,,"Involved in cobalamin metabolism and trafficking (PubMed:18385497, PubMed:23415655, PubMed:24722857, PubMed:26364851)."
+MMADHC,Q9H3L0,vitamin_B12,function_text,non_experimental,,"The processing of cobalamin in the cytosol occurs in a multiprotein complex composed of at least MMACHC, MMADHC, MTRR (methionine synthase reductase) and MTR (methionine synthase) which may contribute to shuttle safely and efficiently cobalamin towards MTR in order to produce methionine (PubMed:2777"
+MMADHC,Q9H3L0,cobalt,function_text_secondary_link,non_experimental,,"Involved in cobalamin metabolism and trafficking (PubMed:18385497, PubMed:23415655, PubMed:24722857, PubMed:26364851)."
+MMADHC,Q9H3L0,cobalt,function_text_secondary_link,non_experimental,,"The processing of cobalamin in the cytosol occurs in a multiprotein complex composed of at least MMACHC, MMADHC, MTRR (methionine synthase reductase) and MTR (methionine synthase) which may contribute to shuttle safely and efficiently cobalamin towards MTR in order to produce methionine (PubMed:2777"
+TPK1,Q9H3S4,vitamin_B1,pathway_comment,experimental,38547260,Cofactor biosynthesis; thiamine diphosphate biosynthesis; thiamine diphosphate from thiamine: step 1/1
+TPK1,Q9H3S4,vitamin_B1,reaction_activation,experimental,38547260,thiamine + UTP = thiamine diphosphate + UMP + H(+)
+GSTO2,Q9H4Y5,vitamin_C,reaction_synthesis_or_release_as_written,experimental,15970797;22522127,L-dehydroascorbate + 2 glutathione = glutathione disulfide + L-ascorbate
+GSTO2,Q9H4Y5,vitamin_C,function_text,non_experimental,,Has high dehydroascorbate reductase activity and may contribute to the recycling of ascorbic acid.
+MTHFD2L,Q9H903,vitamin_B9,pathway_comment,non_experimental,,One-carbon metabolism; tetrahydrofolate interconversion
+PANK3,Q9H999,vitamin_B5,pathway_comment,experimental,17631502;20797618;27555321;30927326,Cofactor biosynthesis; coenzyme A biosynthesis; CoA from (R)-pantothenate: step 1/5
+PANK3,Q9H999,vitamin_B5,pathway_keyword,non_experimental,,keyword Coenzyme A biosynthesis
+SLC52A2,Q9HAB3,vitamin_B2,transport,experimental,20463145;22864630;23243084;24253200;27702554;41759742,riboflavin(in) = riboflavin(out)
+SLC52A2,Q9HAB3,vitamin_B2,function_text,non_experimental,,"Plasma membrane transporter mediating the uptake by cells of the water soluble vitamin B2/riboflavin that plays a key role in biochemical oxidation-reduction reactions of the carbohydrate, lipid, and amino acid metabolism (PubMed:20463145, PubMed:22864630, PubMed:23243084, PubMed:24253200, PubMed:27"
+SLC52A2,Q9HAB3,vitamin_B2,function_text,non_experimental,,Humans are unable to synthesize vitamin B2/riboflavin and must obtain it via intestinal absorption (PubMed:20463145).
+PPCS,Q9HAB8,vitamin_B5,pathway_comment,experimental,11923312;29754768,Cofactor biosynthesis; coenzyme A biosynthesis; CoA from (R)-pantothenate: step 2/5
+NMNAT1,Q9HAN9,vitamin_B3,pathway_comment,non_experimental,17402747,Cofactor biosynthesis; NAD(+) biosynthesis; NAD(+) from nicotinamide D-ribonucleotide: step 1/1
+NMNAT1,Q9HAN9,vitamin_B3,pathway_comment,non_experimental,17402747,Cofactor biosynthesis; NAD(+) biosynthesis; deamido-NAD(+) from nicotinate D-ribonucleotide: step 1/1
+BCO1,Q9HAY6,vitamin_A,pathway_comment,experimental,17951468,Cofactor metabolism; retinol metabolism
+RDH14,Q9HBH5,vitamin_A,pathway_comment,experimental,12435598,Cofactor metabolism; retinol metabolism
+TMEM165,Q9HC07,manganese,transport,non_experimental,32047108,Mn(2+)(in) + n H(+)(out) = Mn(2+)(out) + n H(+)(in)
+TMEM165,Q9HC07,manganese,function_text,non_experimental,,Mediates the reversible transport of calcium or manganese to the Golgi lumen driven by the proton gradient and possibly the membrane potential generated by V-ATPase.
+SLC25A19,Q9HC21,vitamin_B1,transport,experimental,17035501;18280798;27188525;34587972,thiamine phosphate(out) + thiamine diphosphate(in) = thiamine phosphate(in) + thiamine diphosphate(out)
+SLC25A19,Q9HC21,vitamin_B1,function_text,non_experimental,,Mitochondrial transporter mediating uptake of thiamine diphosphate into mitochondria.
+LYRM4,Q9HD34,iron,pathway_comment,experimental,17331979;31664822,Cofactor biosynthesis; iron-sulfur cluster biosynthesis
+ABCB6,Q9NP58,heme_iron,transport,experimental,17006453;17661442;23792964,heme b(in) + ATP + H2O = heme b(out) + ADP + phosphate + H(+)
+ABCB6,Q9NP58,iron,transport_secondary_link,experimental,17006453;17661442;23792964,heme b(in) + ATP + H2O = heme b(out) + ADP + phosphate + H(+)
+SLC40A1,Q9NP59,iron,pathway_keyword,non_experimental,,keyword Iron transport
+SLC40A1,Q9NP59,iron,transport,experimental,15692071;22178646;22682227;24304836;29237594;29599243;30247984,Fe(2+)(in) = Fe(2+)(out)
+SLC40A1,Q9NP59,iron,function_text,non_experimental,,"Transports Fe(2+) from the inside of a cell to the outside of the cell, playing a key role for maintaining systemic iron homeostasis (PubMed:15692071, PubMed:22178646, PubMed:22682227, PubMed:24304836, PubMed:29237594, PubMed:29599243, PubMed:30247984)."
+SLC40A1,Q9NP59,iron,function_text,non_experimental,,"Transports iron from intestinal, splenic, hepatic cells, macrophages and erythrocytes into the blood to provide iron to other tissues (By similarity)."
+SLC40A1,Q9NP59,iron,function_text,non_experimental,,"Controls therefore dietary iron uptake, iron recycling by macrophages and erythrocytes, and release of iron stores in hepatocytes (By similarity)."
+SLC39A2,Q9NP94,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC39A2,Q9NP94,zinc,transport,experimental,10681536;29791142;30914478,Zn(2+)(in) = Zn(2+)(out)
+SLCO1B3,Q9NPD5,iron,function_text,non_experimental,,"Transports coproporphyrin I and III, by-products of heme synthesis, and may be involved in their hepatic disposition (PubMed:26383540)."
+CD320,Q9NPF0,vitamin_B12,function_text,non_experimental,,Receptor for transcobalamin saturated with cobalamin (TCbl) (PubMed:18779389).
+CD320,Q9NPF0,vitamin_B12,function_text,non_experimental,,"Plays an important role in cobalamin uptake (PubMed:18779389, PubMed:20524213)."
+CD320,Q9NPF0,cobalt,function_text_secondary_link,non_experimental,,Receptor for transcobalamin saturated with cobalamin (TCbl) (PubMed:18779389).
+CD320,Q9NPF0,cobalt,function_text_secondary_link,non_experimental,,"Plays an important role in cobalamin uptake (PubMed:18779389, PubMed:20524213)."
+NMRK2,Q9NPI5,vitamin_B3,pathway_comment,non_experimental,17914902,Cofactor biosynthesis; NAD(+) biosynthesis
+SLC52A3,Q9NQ40,vitamin_B2,transport,experimental,20463145;22273710;24264046;27702554,riboflavin(in) = riboflavin(out)
+SLC52A3,Q9NQ40,vitamin_B2,function_text,non_experimental,,"Plasma membrane transporter mediating the uptake by cells of the water soluble vitamin B2/riboflavin that plays a key role in biochemical oxidation-reduction reactions of the carbohydrate, lipid, and amino acid metabolism (PubMed:20463145, PubMed:22273710, PubMed:24264046, PubMed:27702554)."
+SLC52A3,Q9NQ40,vitamin_B2,function_text,non_experimental,,Humans are unable to synthesize vitamin B2/riboflavin and must obtain it via intestinal absorption (PubMed:20463145)
+GPHN,Q9NQX3,molybdopterin,pathway_comment,experimental,11095995;22040219;26613940,Cofactor biosynthesis; molybdopterin biosynthesis
+GPHN,Q9NQX3,molybdenum,pathway_comment,experimental,11095995;22040219;26613940,Cofactor biosynthesis; molybdopterin biosynthesis
+GPHN,Q9NQX3,molybdopterin,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+GPHN,Q9NQX3,molybdenum,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+GPHN,Q9NQX3,molybdopterin,reaction_activation,non_experimental,26613940,molybdopterin + ATP + H(+) = adenylyl-molybdopterin + diphosphate
+GPHN,Q9NQX3,molybdenum,pathway_comment_secondary_link,experimental,11095995;22040219;26613940,Cofactor biosynthesis; molybdopterin biosynthesis
+GPHN,Q9NQX3,molybdenum,pathway_keyword_secondary_link,non_experimental,,keyword Molybdenum cofactor biosynthesis
+GPHN,Q9NQX3,molybdenum,reaction_activation_secondary_link,non_experimental,26613940,molybdopterin + ATP + H(+) = adenylyl-molybdopterin + diphosphate
+STARD7,Q9NQZ5,coenzyme_Q10,transport,experimental,36658222,ubiquinone-10(in) = ubiquinone-10(out)
+AASDHPPT,Q9NRN7,vitamin_B5,reaction_attachment,experimental,12815048;18022563;19933275;21238436,"apo-[ACP] + CoA = holo-[ACP] + adenosine 3',5'-bisphosphate + H(+)"
+LMBRD1,Q9NUN5,vitamin_B12,function_text,non_experimental,,"Lysosomal membrane chaperone required to export cobalamin (vitamin B12) from the lysosome to the cytosol, allowing its conversion to cofactors (PubMed:19136951)."
+LMBRD1,Q9NUN5,vitamin_B12,function_text,non_experimental,,Then forms a complex with lysosomal ABCD4 and cytoplasmic MMACHC to transport cobalamin across the lysosomal membrane (PubMed:25535791).
+LMBRD1,Q9NUN5,cobalt,function_text_secondary_link,non_experimental,,"Lysosomal membrane chaperone required to export cobalamin (vitamin B12) from the lysosome to the cytosol, allowing its conversion to cofactors (PubMed:19136951)."
+LMBRD1,Q9NUN5,cobalt,function_text_secondary_link,non_experimental,,Then forms a complex with lysosomal ABCD4 and cytoplasmic MMACHC to transport cobalamin across the lysosomal membrane (PubMed:25535791).
+PANK4,Q9NVE7,vitamin_B5,pathway_keyword,non_experimental,,keyword Coenzyme A biosynthesis
+TMLHE,Q9NVH6,carnitine,pathway_comment,experimental,11431483,Amine and polyamine biosynthesis; carnitine biosynthesis
+PNPO,Q9NVS9,vitamin_B6,pathway_comment,non_experimental,12824491;15772097,Cofactor metabolism; pyridoxal 5'-phosphate salvage; pyridoxal 5'-phosphate from pyridoxamine 5'-phosphate: step 1/1
+PNPO,Q9NVS9,vitamin_B6,pathway_comment,non_experimental,12824491,Cofactor metabolism; pyridoxal 5'-phosphate salvage; pyridoxal 5'-phosphate from pyridoxine 5'-phosphate: step 1/1
+PNPO,Q9NVS9,vitamin_B6,reaction_synthesis_or_release,experimental,12824491;15182361,pyridoxine 5'-phosphate + O2 = pyridoxal 5'-phosphate + H2O2
+SLC52A1,Q9NWF4,vitamin_B2,transport,experimental,18632736;20463145;41759742,riboflavin(in) = riboflavin(out)
+SLC52A1,Q9NWF4,vitamin_B2,function_text,non_experimental,,"Plasma membrane transporter mediating the uptake by cells of the water soluble vitamin B2/riboflavin that plays a key role in biochemical oxidation-reduction reactions of the carbohydrate, lipid, and amino acid metabolism (PubMed:18632736, PubMed:20463145)."
+SLC52A1,Q9NWF4,vitamin_B2,function_text,non_experimental,,Humans are unable to synthesize vitamin B2/riboflavin and must obtain it via intestinal absorption (PubMed:20463145).
+NMRK1,Q9NWW6,vitamin_B3,pathway_comment,non_experimental,17914902,Cofactor biosynthesis; NAD(+) biosynthesis
+SLC39A1,Q9NY26,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC39A1,Q9NY26,zinc,transport,experimental,11301334;12888280;16844077,Zn(2+)(in) = Zn(2+)(out)
+SLC2A8,Q9NY64,vitamin_C,function_text,non_experimental,,Also able to mediate the transport of dehydroascorbate
+SLC25A37,Q9NYZ2,iron,pathway_keyword,non_experimental,,keyword Iron transport
+SLC25A37,Q9NYZ2,iron,transport,experimental,35513392,Fe(2+)(in) = Fe(2+)(out)
+SLC25A37,Q9NYZ2,iron,function_text,non_experimental,,"Mitochondrial iron transporter that specifically mediates iron uptake in developing erythroid cells, thereby playing an essential role in heme biosynthesis"
+MOCS1,Q9NZB8,molybdopterin,pathway_comment,non_experimental,,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCS1,Q9NZB8,molybdenum,pathway_comment,non_experimental,,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCS1,Q9NZB8,molybdopterin,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+MOCS1,Q9NZB8,molybdenum,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+MOCS1,Q9NZB8,molybdenum,pathway_comment_secondary_link,non_experimental,,Cofactor biosynthesis; molybdopterin biosynthesis
+MOCS1,Q9NZB8,molybdenum,pathway_keyword_secondary_link,non_experimental,,keyword Molybdenum cofactor biosynthesis
+COQ3,Q9NZJ6,coenzyme_Q10,pathway_comment,experimental,10777520;38425362,Cofactor biosynthesis; ubiquinone biosynthesis
+COX16,Q9P0S2,copper,function_text,non_experimental,,"Promotes the insertion of copper into the active site of cytochrome c oxidase subunit II (MT-CO2/COX2) (PubMed:29355485, PubMed:29381136)."
+MTRR,Q9UBK8,vitamin_B12,function_text,non_experimental,,"The processing of cobalamin in the cytosol occurs in a multiprotein complex composed of at least MMACHC, MMADHC, MTRR and MTR which may contribute to shuttle safely and efficiently cobalamin towards MTR in order to produce methionine (PubMed:27771510)."
+MTRR,Q9UBK8,cobalt,function_text_secondary_link,non_experimental,,"The processing of cobalamin in the cytosol occurs in a multiprotein complex composed of at least MMACHC, MMADHC, MTRR and MTR which may contribute to shuttle safely and efficiently cobalamin towards MTR in order to produce methionine (PubMed:27771510)."
+SLC23A2,Q9UGH3,vitamin_C,transport,experimental,10471399,L-ascorbate(out) + 2 Na(+)(out) = L-ascorbate(in) + 2 Na(+)(in)
+SLC23A2,Q9UGH3,vitamin_C,function_text,non_experimental,,"Mediates electrogenic uptake of vitamin C, with a stoichiometry of 2 Na(+) for each ascorbate (PubMed:10471399)"
+SLC23A1,Q9UHI7,vitamin_C,transport,experimental,10556483;10556521;10631088;36749388,L-ascorbate(out) + 2 Na(+)(out) = L-ascorbate(in) + 2 Na(+)(in)
+SLC23A1,Q9UHI7,vitamin_C,function_text,non_experimental,,"Mediates electrogenic uptake of vitamin C, with a stoichiometry of 2 Na(+) for each ascorbate (PubMed:10556483, PubMed:10556521, PubMed:10631088, PubMed:36749388)."
+SLC39A10,Q9ULF5,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC39A10,Q9ULF5,zinc,transport,experimental,17359283;27274087;30520657,Zn(2+)(in) = Zn(2+)(out)
+SLC39A10,Q9ULF5,zinc,function_text,non_experimental,,"Zinc-influx transporter (PubMed:17359283, PubMed:27274087, PubMed:30520657)."
+SLC39A10,Q9ULF5,zinc,function_text,non_experimental,,"When associated with SLC39A6, the heterodimer formed by SLC39A10 and SLC39A6 mediates cellular zinc uptake to trigger cells to undergo epithelial-to-mesenchymal transition (EMT) (PubMed:23186163)."
+NFU1,Q9UMS0,iron,function_text,non_experimental,,Iron-sulfur cluster scaffold protein which can assemble [4Fe-4S] clusters and deliver them to target proteins
+SLC6A14,Q9UN76,carnitine,transport,experimental,17855766,(R)-carnitine(out) + chloride(out) + 2 Na(+)(out) = (R)-carnitine(in) + chloride(in) + 2 Na(+)(in)
+SLC6A14,Q9UN76,carnitine,function_text,non_experimental,,"Can also transport carnitine, butirylcarnitine and propionylcarnitine coupled to the transmembrane gradients of Na(+) and Cl(-) (PubMed:17855766)"
+ABCG2,Q9UNQ0,vitamin_B2,transport,non_experimental,,riboflavin(in) + ATP + H2O = riboflavin(out) + ADP + phosphate + H(+)
+TFR2,Q9UP52,iron,function_text,non_experimental,,Mediates cellular uptake of transferrin-bound iron in a non-iron dependent manner.
+SLC22A13,Q9Y226,glutathione,transport,experimental,18411268,urate(out) + glutathione(in) = urate(in) + glutathione(out)
+SLC22A13,Q9Y226,vitamin_B3,transport,experimental,18411268,nicotinate(in) + urate(out) = nicotinate(out) + urate(in)
+LIPT1,Q9Y234,lipoic_acid,pathway_comment,non_experimental,,Protein modification; protein lipoylation via exogenous pathway; protein N(6)-(lipoyl)lysine from lipoate: step 2/2
+BCS1L,Q9Y276,iron,function_text,non_experimental,,"Chaperone necessary for the incorporation of Rieske iron-sulfur protein UQCRFS1 into the mitochondrial respiratory chain complex III (PubMed:11528392, PubMed:9878253)."
+SLC5A6,Q9Y289,vitamin_B7,transport,experimental,10329687;15561972;19211916;20980265;21570947;22015582;25809983;27904971,biotin(out) + 2 Na(+)(out) = biotin(in) + 2 Na(+)(in)
+SLC5A6,Q9Y289,lipoic_acid,transport,experimental,20980265;25971966,(R)-lipoate(out) + 2 Na(+)(out) = (R)-lipoate(in) + 2 Na(+)(in)
+SLC5A6,Q9Y289,vitamin_B7,function_text,non_experimental,,"Sodium-dependent multivitamin transporter that mediates the electrogenic transport of pantothenate, biotin, lipoate and iodide (PubMed:10329687, PubMed:15561972, PubMed:19211916, PubMed:20980265, PubMed:21570947, PubMed:22015582, PubMed:25809983, PubMed:25971966, PubMed:27904971, PubMed:28052864, Pu"
+SLC5A6,Q9Y289,vitamin_B5,function_text,non_experimental,,"Sodium-dependent multivitamin transporter that mediates the electrogenic transport of pantothenate, biotin, lipoate and iodide (PubMed:10329687, PubMed:15561972, PubMed:19211916, PubMed:20980265, PubMed:21570947, PubMed:22015582, PubMed:25809983, PubMed:25971966, PubMed:27904971, PubMed:28052864, Pu"
+SLC5A6,Q9Y289,vitamin_B7,function_text,non_experimental,,Required for biotin and pantothenate uptake in the intestine across the brush border membrane (PubMed:19211916).
+SLC5A6,Q9Y289,vitamin_B5,function_text,non_experimental,,Required for biotin and pantothenate uptake in the intestine across the brush border membrane (PubMed:19211916).
+SLC5A6,Q9Y289,vitamin_B7,function_text,non_experimental,,Contributes to the luminal uptake of biotin and pantothenate into the brain across the blood-brain barrier (PubMed:25809983)
+SLC5A6,Q9Y289,vitamin_B5,function_text,non_experimental,,Contributes to the luminal uptake of biotin and pantothenate into the brain across the blood-brain barrier (PubMed:25809983)
+MTO1,Q9Y2Z2,vitamin_B9,reaction_activation,experimental,29390138,"5,10-methylenetetrahydrofolate + uridine(34) in tRNA + taurine + GTP + A + H2O = 5-taurinomethyluridine(34) in tRNA + 7,8-dihydrofolate + GDP + AH2 + phosphate + H(+)"
+COQ6,Q9Y2Z9,coenzyme_Q10,pathway_comment,experimental,38425362,Cofactor biosynthesis; ubiquinone biosynthesis
+COQ4,Q9Y3A0,coenzyme_Q10,pathway_comment,experimental,18474229;30659264;38014483;38295803;38425362,Cofactor biosynthesis; ubiquinone biosynthesis
+MMACHC,Q9Y4U1,vitamin_B12,function_text,non_experimental,,"Cobalamin (vitamin B12) cytosolic chaperone that catalyzes the reductive decyanation of cyanocob(III)alamin (cyanocobalamin, CNCbl) to yield cob(II)alamin and cyanide, using FAD or FMN as cofactors and NADPH as cosubstrate (PubMed:18779575, PubMed:19700356, PubMed:21697092, PubMed:25809485)."
+MMACHC,Q9Y4U1,vitamin_B2,function_text,non_experimental,,"Cobalamin (vitamin B12) cytosolic chaperone that catalyzes the reductive decyanation of cyanocob(III)alamin (cyanocobalamin, CNCbl) to yield cob(II)alamin and cyanide, using FAD or FMN as cofactors and NADPH as cosubstrate (PubMed:18779575, PubMed:19700356, PubMed:21697092, PubMed:25809485)."
+MMACHC,Q9Y4U1,vitamin_B12,function_text,non_experimental,,"Forms a complex with the lysosomal transporter ABCD4 and its chaperone LMBRD1, to transport cobalamin across the lysosomal membrane into the cytosol (PubMed:25535791)."
+MMACHC,Q9Y4U1,vitamin_B12,function_text,non_experimental,,"The processing of cobalamin in the cytosol occurs in a multiprotein complex composed of at least MMACHC, MMADHC, MTRR (methionine synthase reductase) and MTR (methionine synthase) which may contribute to shuttle safely and efficiently cobalamin towards MTR in order to produce methionine (PubMed:2107"
+MMACHC,Q9Y4U1,cobalt,function_text_secondary_link,non_experimental,,"Cobalamin (vitamin B12) cytosolic chaperone that catalyzes the reductive decyanation of cyanocob(III)alamin (cyanocobalamin, CNCbl) to yield cob(II)alamin and cyanide, using FAD or FMN as cofactors and NADPH as cosubstrate (PubMed:18779575, PubMed:19700356, PubMed:21697092, PubMed:25809485)."
+MMACHC,Q9Y4U1,cobalt,function_text_secondary_link,non_experimental,,"Forms a complex with the lysosomal transporter ABCD4 and its chaperone LMBRD1, to transport cobalamin across the lysosomal membrane into the cytosol (PubMed:25535791)."
+MMACHC,Q9Y4U1,cobalt,function_text_secondary_link,non_experimental,,"The processing of cobalamin in the cytosol occurs in a multiprotein complex composed of at least MMACHC, MMADHC, MTRR (methionine synthase reductase) and MTR (methionine synthase) which may contribute to shuttle safely and efficiently cobalamin towards MTR in order to produce methionine (PubMed:2107"
+OARD1,Q9Y530,vitamin_B3,reaction_synthesis_or_release_as_written,experimental,31599159,alpha-NAD(+) + H2O = ADP-D-ribose + nicotinamide + H(+)
+UBIAD1,Q9Y5Z9,coenzyme_Q10,pathway_comment,experimental,20953171,Cofactor biosynthesis; ubiquinone biosynthesis
+NFS1,Q9Y697,molybdopterin,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+NFS1,Q9Y697,molybdenum,pathway_keyword,non_experimental,,keyword Molybdenum cofactor biosynthesis
+NFS1,Q9Y697,molybdenum,pathway_keyword_secondary_link,non_experimental,,keyword Molybdenum cofactor biosynthesis
+SLCO1B1,Q9Y6L6,iron,function_text,non_experimental,,"Transports coproporphyrin I and III, by-products of heme synthesis, and may be involved in their hepatic disposition (PubMed:26383540)."
+SLC30A1,Q9Y6M5,copper,pathway_keyword,non_experimental,,keyword Copper transport
+SLC30A1,Q9Y6M5,zinc,pathway_keyword,non_experimental,,keyword Zinc transport
+SLC30A1,Q9Y6M5,zinc,transport,experimental,33996761;39111308;39390258;39422023,Zn(2+)(in) + 2 H(+)(out) = Zn(2+)(out) + 2 H(+)(in)
+SLC30A1,Q9Y6M5,copper,transport,experimental,39111308,Cu(2+)(in) = Cu(2+)(out)
+SLC30A1,Q9Y6M5,zinc,transport,experimental,38669333,Zn(2+)(in) + Ca(2+)(out) = Zn(2+)(out) + Ca(2+)(in)
+SLC30A1,Q9Y6M5,zinc,function_text,non_experimental,,Forms a complex with TMC6/EVER1 and TMC8/EVER2 at the ER membrane of keratynocytes which facilitates zinc uptake into the ER (PubMed:18158319).
+SLC30A1,Q9Y6M5,copper,function_text,non_experimental,,"Also functions as a copper transporter, facilitating the entry of copper into cells, which is crucial for copper-induced cell death (cuproptosis) (PubMed:39111308)."
+COX11,Q9Y6N1,copper,function_text,non_experimental,,Probably acts as a metallochaperone that delivers copper to the copper B site of COX1 (PubMed:35750769)

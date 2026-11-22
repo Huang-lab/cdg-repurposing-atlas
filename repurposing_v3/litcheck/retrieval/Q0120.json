@@ -1,0 +1,384 @@
+{
+ "pair_id": "Q0120",
+ "gene": "TUSC3",
+ "intervention_id": "N:1286",
+ "intervention_name": "nickel atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q13454",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Magnesium uptake/transporter TUSC3",
+    "Protein N33",
+    "Tumor suppressor candidate 3"
+   ],
+   "alternative_short": [],
+   "recommended": "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3",
+   "recommended_short": [
+    "Oligosaccharyl transferase subunit TUSC3"
+   ]
+  },
+  "gene_synonyms": [
+   "N33"
+  ],
+  "uniprot_disorders": [
+   "Intellectual developmental disorder, autosomal recessive 7"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28112",
+  "chebi_label": "nickel atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TUSC3",
+   "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3",
+   "Oligosaccharyl transferase subunit TUSC3",
+   "Magnesium uptake/transporter TUSC3",
+   "Protein N33",
+   "Tumor suppressor candidate 3"
+  ],
+  "intervention_terms": [
+   "nickel atom",
+   "nickel",
+   "niquel",
+   "niccolum",
+   "Raney alloy"
+  ],
+  "condition_terms": [
+   "TUSC3",
+   "Intellectual developmental disorder, autosomal recessive 7"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TUSC3\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3\" OR \"Oligosaccharyl transferase subunit TUSC3\" OR \"Magnesium uptake/transporter TUSC3\" OR \"Protein N33\" OR \"Tumor suppressor candidate 3\") AND TITLE_ABS:(\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ec2dac80553e25d6f5f5b7effc9e4e1c23e98bb40d1aa57a413af52c9b641ac6",
+   "fetched_at_utc": "2026-11-20T17:55:47Z"
+  },
+  "q2": {
+   "query": "(\"TUSC3\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3\" OR \"Oligosaccharyl transferase subunit TUSC3\" OR \"Magnesium uptake/transporter TUSC3\" OR \"Protein N33\" OR \"Tumor suppressor candidate 3\") AND (\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 13,
+   "n_returned": 13,
+   "message": "",
+   "cache_key": "28a9f81e149097a6550a5a67b8ef29cfd91ebd840c551c5a875f2eb45583c5c1",
+   "fetched_at_utc": "2026-11-20T17:55:54Z"
+  },
+  "n_records": 13,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39640640",
+    "pmid": "39640640",
+    "pmcid": "PMC11620036",
+    "doi": "10.1016/j.heliyon.2024.e39150",
+    "year": "2024",
+    "first_publication_date": "2024-10-09",
+    "journal": "Heliyon",
+    "title": "Quantitative proteomics reveals the mechanism of endoplasmic reticulum stress-mediated pulmonary fibrosis in mice.",
+    "abstract": "Pulmonary fibrosis is a progressive disease that can lead to respiratory failure. Many types of cells are involved in the progression of pulmonary fibrosis. This study utilized quantitative proteomics to investigate the mechanism of TGF-β-induced fibrosis-like changes in mouse epithelial cells. Our findings revealed that TGF-β significantly impacted biological processes related to the endoplasmic reticulum, mitochondrion, and ribonucleoprotein complex. Pull-down assay coupled with proteomics identified 114 proteins that may directly interact with TGF-β, and their functions were related to mitochondria, translation, ubiquitin ligase conjugation, mRNA processing, and actin binding. Among them, 17 molecules were also found in different expression proteins (DEPs) of quantitative proteomic, such as H1F0, MED21, SDF2L1, DAD1, and TMX1. Additionally, TGF-β decreased the folded structure and the number of ribosomes in the endoplasmic reticulum and increased the expression of key proteins in the unfolded protein response, including HRD1, PERK, and ERN1. Overall, our study suggested that TGF-β induced fibrotic changes in mouse lung epithelial cells by ER stress and initiated the unfolded protein response through the PRKCSH/IRE1 and PERK/GADD34/CHOP signaling pathways.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33445129",
+    "pmid": "33445129",
+    "pmcid": "PMC8222153",
+    "doi": "10.1016/j.sbi.2020.12.009",
+    "year": "2021",
+    "first_publication_date": "2021-01-11",
+    "journal": "Current opinion in structural biology",
+    "title": "Protein N-glycosylation and O-mannosylation are catalyzed by two evolutionarily related GT-C glycosyltransferases.",
+    "abstract": "The structural folds of glycosyltransferases are categorized into three superfamilies: GT-A, GT-B, and GT-C. Few structures of GT-C fold existed in the Protein Data Bank prior to the recent advent of high-resolution cryo-EM, because the glycosyltransferases are large membrane proteins that are difficult to crystallize. The use of cryo-EM has resulted in the structures of several key GT-C glycosyltransferases. Here we summarize the latest structural features of and mechanistic insights into these membrane enzyme complexes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "19717468",
+    "pmid": "19717468",
+    "pmcid": "",
+    "doi": "10.1073/pnas.0908332106",
+    "year": "2009",
+    "first_publication_date": "2009-08-26",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "title": "Mammalian MagT1 and TUSC3 are required for cellular magnesium uptake and vertebrate embryonic development.",
+    "abstract": "Magnesium (Mg(2+)) is the second most abundant cation in cells, yet relatively few mechanisms have been identified that regulate cellular levels of this ion. The most clearly identified Mg(2+) transporters are in bacteria and yeast. Here, we use a yeast complementary screen to identify two mammalian genes, MagT1 and TUSC3, as major mechanisms of Mg(2+) influx. MagT1 is universally expressed in all human tissues and its expression level is up-regulated in low extracellular Mg(2+). Knockdown of either MagT1 or TUSC3 protein significantly lowers the total and free intracellular Mg(2+) concentrations in mammalian cell lines. Morpholino knockdown of MagT1 and TUSC3 protein expression in zebrafish embryos results in early developmental arrest; excess Mg(2+) or supplementation with mammalian mRNAs can rescue the effects. We conclude that MagT1 and TUSC3 are indispensable members of the vertebrate plasma membrane Mg(2+) transport system.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41026912",
+    "pmid": "41026912",
+    "pmcid": "PMC7619124",
+    "doi": "10.1152/physrev.00001.2024",
+    "year": "2026",
+    "first_publication_date": "2025-09-30",
+    "journal": "Physiological reviews",
+    "title": "The SLC-ome of membrane transport: from molecular discovery to physiology and clinical applications.",
+    "abstract": "Membrane transporters are essential for human health, mediating the movement of nutrients, electrolytes, metabolites, and other molecules across cellular and organellar membranes. Genes encoding these proteins account for approximately 5.2% of the human protein-coding genome. Nearly half of these belong to the solute carriers (SLC) supergroup, the largest class of membrane transport proteins, collectively termed the \"SLC-ome.\" The current SLC-ome comprises 464 SLCs organized into 76 SLC families, of which 24% (111 SLCs) remain orphan transporters with unknown or incompletely characterized function. An additional 52 SLC-like proteins bring the total to 516 membrane transport proteins. SLCs function as molecular gatekeepers, and their dysfunction contributes to a wide spectrum of human diseases, including cancer, diabetes, and immunological, cardiovascular, and neurodegenerative disorders. Pathological consequences of SLC defects include hypertension, hyperglycemia, hypercholesterolemia, nutritional deficiencies, metal ion imbalance, oxidative stress, and dysfunction of mitochondria, lysosomes, endoplasmic reticulum, and Golgi apparatus. In addition, genetic defects in SLCs are the cause of many rare diseases. Several SLCs require additional subunits to form functional heteromeric complexes, while others exhibit additional or alternative roles, such as acting as transceptors. In this review, we provide updated physiological, structural, mechanistic, and pharmacological insights for each of the 516 human SLC and SLC-like proteins. We also summarize their classification, structural architecture, transport mechanisms, and pharmaceutical relevance and present the most recent SLC gene nomenclature assignments approved by the HUGO Gene Nomenclature Committee (HGNC).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28450803",
+    "pmid": "28450803",
+    "pmcid": "PMC5382885",
+    "doi": "10.5114/ceji.2016.65139",
+    "year": "2016",
+    "first_publication_date": "2016-01-01",
+    "journal": "Central-European journal of immunology",
+    "title": "Diagnostic value of selected markers and apoptotic pathways for pancreatic cancer.",
+    "abstract": "Pancreatic cancer occupies the fourth place as a cause of death from cancer, and the mortality rate is similar to the number of newly detected cases. Due to the late diagnosis, only 5-6% of patients with pancreatic cancer survive for five years. Given that early diagnosis is critical for improving patients' survival rates, there is an urgent need for the discovery and validation of new biomarkers with sufficient sensitivity and specificity to help diagnose pancreatic cancer early. Detection of serum tumor markers (CA19-9, CEA, CA125 and CA242) is conducive to the early diagnosis of pancreatic cancer. The combination of miR-16, miR-196a and CA19-9 plasma level was more effective, especially in early tumor screening. Furthermore, recent studies reported that mainly miR-21, miR-155 and miR-196 were dysregulated in IPMN (intraductal papillary mucinous neoplasms) and PanIN (pancreatic intraepithelial neoplasia) lesions, suggesting their usefulness as early biomarkers of these diseases. The reduced rate of apoptosis plays a crucial role in carcinogenesis, and it is one of the most important characteristics acquired by pancreatic cancer cells, which protects them from attack by the immune system and reduces the effectiveness of pharmacological treatment. This review summarizes the data concerning the clinical utility of selected biomarkers in pancreatic cancer patients. The review mainly focuses on the genetic aspects of signaling pathway disorders associated with apoptosis in the pathogenesis and diagnosis of pancreatic cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28810912",
+    "pmid": "28810912",
+    "pmcid": "PMC5558780",
+    "doi": "10.1186/s12964-017-0187-9",
+    "year": "2017",
+    "first_publication_date": "2017-08-15",
+    "journal": "Cell communication and signaling : CCS",
+    "title": "Inhibition of TRPM7 suppresses cell proliferation of colon adenocarcinoma in vitro and induces hypomagnesemia in vivo without affecting azoxymethane-induced early colon cancer in mice.",
+    "abstract": "Background Magnesium (Mg2+) is an essential cation implicated in carcinogenesis, solid tumor progression and metastatic potential. The Transient Receptor Potential Melastatin Member 7 (TRPM7) is a divalent ion channel involved in cellular and systemic Mg2+ homeostasis. Abnormal expression of TRPM7 is found in numerous cancers, including colon, implicating TRPM7 in this process. Methods To establish a possible link between systemic magnesium (Mg2+) status, the Mg2+ conducting channel TRPM7 in colon epithelial cells, and colon carcinogenesis, in vitro whole-cell patch clamp electrophysiology, qPCR, and pharmacological tools were used probing human colorectal adenocarcinoma HT-29 as well as normal primary mouse colon epithelial cells. This was extended to and combined with aberrant crypt foci development in an azoxymethane-induced colorectal cancer mouse model under hypomagnesemia induced by diet or pharmacologic intervention. Results We find that TRPM7 drives colon cancer cell proliferation in human HT-29 and expresses in normal primary mouse colon epithelia. This is linked to TRPM7's dominant role as Mg2+ transporter, since high extracellular Mg2+ supplementation cannot rescue inhibition of cell proliferation caused by suppressing TRPM7 either genetically or pharmacologically. In vivo experiments in mice provide evidence that the specific TRPM7 inhibitor waixenicin A, given as a single bolus injection, induces transient hypomagnesemia and increases intestinal absorption of calcium. Repeated injections of waixenicin A over 3 weeks cause hypomagnesemia via insufficient Mg2+ absorption by the colon. However, neither waixenicin A, nor a diet low in Mg2+, affect aberrant crypt foci development in an azoxymethane-induced colorectal cancer mouse model. Conclusion Early stage colon cancer proceeds independent of systemic Mg2+ status and TRPM7, and waixenicin A is a useful pharmacological tool to study of TRPM7 in vitro and in vivo.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27573243",
+    "pmid": "27573243",
+    "pmcid": "PMC5063983",
+    "doi": "10.1074/jbc.m116.747121",
+    "year": "2016",
+    "first_publication_date": "2016-08-29",
+    "journal": "The Journal of biological chemistry",
+    "title": "Bacterial N-Glycosylation Efficiency Is Dependent on the Structural Context of Target Sequons.",
+    "abstract": "Site selectivity of protein N-linked glycosylation is dependent on many factors, including accessibility of the modification site, amino acid composition of the glycosylation consensus sequence, and cellular localization of target proteins. Previous studies have shown that the bacterial oligosaccharyltransferase, PglB, of Campylobacter jejuni favors acceptor proteins with consensus sequences ((D/E)X1NX2(S/T), where X1,2 ≠ proline) in flexible, solvent-exposed motifs; however, several native glycoproteins are known to harbor consensus sequences within structured regions of the acceptor protein, suggesting that unfolding or partial unfolding is required for efficient N-linked glycosylation in the native environment. To derive insight into these observations, we generated structural homology models of the N-linked glycoproteome of C. jejuni This evaluation highlights the potential diversity of secondary structural conformations of previously identified N-linked glycosylation sequons. Detailed assessment of PglB activity with a structurally characterized acceptor protein, PEB3, demonstrated that this natively folded substrate protein is not efficiently glycosylated in vitro, whereas structural destabilization increases glycosylation efficiency. Furthermore, in vivo glycosylation studies in both glyco-competent Escherichia coli and the native system, C. jejuni, revealed that efficient glycosylation of glycoproteins, AcrA and PEB3, depends on translocation to the periplasmic space via the general secretory pathway. Our studies provide quantitative evidence that many acceptor proteins are likely to be N-linked-glycosylated before complete folding and suggest that PglB activity is coupled to general secretion-mediated translocation to the periplasm. This work extends our understanding of the molecular mechanisms underlying N-linked glycosylation in bacteria.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34550006",
+    "pmid": "34550006",
+    "pmcid": "PMC8550092",
+    "doi": "10.1128/msphere.00641-21",
+    "year": "2021",
+    "first_publication_date": "2021-09-22",
+    "journal": "mSphere",
+    "title": "The Vancomycin Resistance-Associated Regulatory System VraSR Modulates Biofilm Formation of Staphylococcus epidermidis in an ica-Dependent Manner.",
+    "abstract": "The two-component system VraSR responds to the cell wall-active antibiotic stress in Staphylococcus epidermidis. To study its regulatory function in biofilm formation, a vraSR deletion mutant (ΔvraSR) was constructed using S. epidermidis strain 1457 (SE1457) as the parent strain. Compared to SE1457, the ΔvraSR mutant showed impaired biofilm formation both in vitro and in vivo with a higher ratio of dead cells within the biofilm. Consistently, the ΔvraSR mutant produced much less polysaccharide intercellular adhesin (PIA). The ΔvraSR mutant also showed increased susceptibility to the cell wall inhibitor and SDS, and its cell wall observed under a transmission electron microscope (TEM) appeared to be thinner and interrupted, which is in accordance with higher susceptibility to the stress. Complementation of vraSR in the ΔvraSR mutant restored the biofilm formation and the cell wall thickness to wild-type levels. Transcriptome sequencing (RNA-Seq) showed that the vraSR deletion affected the transcription levels of 73 genes, including genes involved in biofilm formation, bacterial programmed cell death (CidA-LrgAB system), glycolysis/gluconeogenesis, the pentose phosphate pathway (PPP), and the tricarboxylic acid (TCA) cycle, etc. The results of RNA-Seq were confirmed by quantitative real-time reverse transcription-PCR (qRT-PCR). In the ΔvraSR mutant, the expression of icaA and lrgAB was downregulated and the expression of icaR and cidA was upregulated, in comparison to that of SE1457. The transcriptional levels of antibiotic-resistant genes (pbp2, serp1412, murAA, etc.) had no significant changes. An electrophoretic mobility shift assay further revealed that phosphorylated VraR bound to the promoter regions of the ica operon, as well as its own promoter region. This study demonstrates that in S. epidermidis, VraSR is an autoregulator and directly regulates biofilm formation in an ica-dependent manner. Upon cell wall stress, it indirectly regulates cell death and drug resistance in association with alterations to multiple metabolism pathways. IMPORTANCE S. epidermidis is a leading cause of hospital-acquired catheter-related infections, and its pathogenicity depends mostly on its ability to form biofilms on implants. The biofilm formation is a complex procedure that involves multiple regulating factors. Here, we show that a vancomycin resistance-associated two-component regulatory system, VraSR, plays an important role in modulating S. epidermidis biofilm formation and tolerance to stress. We demonstrate that S. epidermidis VraSR is an autoregulated system that selectively responds to stress targeting cell wall synthesis. Besides, phosphorylated VraR can bind to the promoter region of the ica operon and directly regulates polysaccharide intercellular adhesin production and biofilm formation in S. epidermidis. Furthermore, VraSR may indirectly modulate bacterial cell death and extracellular DNA (eDNA) release in biofilms through the CidA-LrgAB system. This work provides a new molecular insight into the mechanisms of VraSR-mediated modulation of the biofilm formation and cell death of S. epidermidis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "21209903",
+    "pmid": "21209903",
+    "pmcid": "PMC3012715",
+    "doi": "10.1371/journal.pone.0015647",
+    "year": "2010",
+    "first_publication_date": "2010-12-30",
+    "journal": "PloS one",
+    "title": "Gene expression profiling reveals new aspects of PIK3CA mutation in ERalpha-positive breast cancer: major implication of the Wnt signaling pathway.",
+    "abstract": "Background The PI3K/AKT pathway plays a pivotal role in breast cancer development and maintenance. PIK3CA, encoding the PI3K catalytic subunit, is the oncogene exhibiting a high frequency of gain-of-function mutations leading to PI3K/AKT pathway activation in breast cancer. PIK3CA mutations have been observed in 30% to 40% of ERα-positive breast tumors. However the physiopathological role of PIK3CA mutations in breast tumorigenesis remains largely unclear. Methodology/principal findings To identify relevant downstream target genes and signaling activated by aberrant PI3K/AKT pathway in breast tumors, we first analyzed gene expression with a pangenomic oligonucleotide microarray in a series of 43 ERα-positive tumors with and without PIK3CA mutations. Genes of interest were then investigated in 249 ERα-positive breast tumors by real-time quantitative RT-PCR. A robust collection of 19 genes was found to be differently expressed in PIK3CA-mutated tumors. PIK3CA mutations were associated with over-expression of several genes involved in the Wnt signaling pathway (WNT5A, TCF7L2, MSX2, TNFRSF11B), regulation of gene transcription (SEC14L2, MSX2, TFAP2B, NRIP3) and metal ion binding (CYP4Z1, CYP4Z2P, SLC40A1, LTF, LIMCH1). Conclusion/significance This new gene set should help to understand the behavior of PIK3CA-mutated cancers and detailed knowledge of Wnt signaling activation could lead to novel therapeutic strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "25888100",
+    "pmid": "25888100",
+    "pmcid": "PMC4407426",
+    "doi": "10.1186/s12870-015-0471-z",
+    "year": "2015",
+    "first_publication_date": "2015-04-08",
+    "journal": "BMC plant biology",
+    "title": "Comparative proteome analysis of embryo and endosperm reveals central differential expression proteins involved in wheat seed germination.",
+    "abstract": "Background Wheat seeds provide a staple food and an important protein source for the world's population. Seed germination is vital to wheat growth and development and directly affects grain yield and quality. In this study, we performed the first comparative proteomic analysis of wheat embryo and endosperm during seed germination. Results The proteomic changes in embryo and endosperm during the four different seed germination stages of elite Chinese bread wheat cultivar Zhengmai 9023 were first investigated. In total, 74 and 34 differentially expressed protein (DEP) spots representing 63 and 26 unique proteins were identified in embryo and endosperm, respectively. Eight common DEP were present in both tissues, and 55 and 18 DEP were specific to embryo and endosperm, respectively. These identified DEP spots could be sorted into 13 functional groups, in which the main group was involved in different metabolism pathways, particularly in the reserves necessary for mobilization in preparation for seed germination. The DEPs from the embryo were mainly related to carbohydrate metabolism, proteometabolism, amino acid metabolism, nucleic acid metabolism, and stress-related proteins, whereas those from the endosperm were mainly involved in protein storage, carbohydrate metabolism, inhibitors, stress response, and protein synthesis. During seed germination, both embryo and endosperm had a basic pattern of oxygen consumption, so the proteins related to respiration and energy metabolism were up-regulated or down-regulated along with respiration of wheat seeds. When germination was complete, most storage proteins from the endosperm began to be mobilized, but only a small amount was degraded during germination. Transcription expression of six representative DEP genes at the mRNA level was consistent with their protein expression changes. Conclusion Wheat seed germination is a complex process with imbibition, stirring, and germination stages, which involve a series of physiological, morphological, and proteomic changes. The first process is a rapid water uptake, in which the seed coat becomes softer and the physical state of storage materials change gradually. Then the germinated seed enters the second process (a plateau phase) and the third process (the embryonic axes elongation). Seed embryo and endosperm display distinct differentially expressed proteins, and their synergistic expression mechanisms provide a basis for the normal germination of wheat seeds.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29150511",
+    "pmid": "29150511",
+    "pmcid": "PMC5772230",
+    "doi": "10.1128/aem.01273-17",
+    "year": "2018",
+    "first_publication_date": "2018-01-17",
+    "journal": "Applied and environmental microbiology",
+    "title": "Sulfolobus acidocaldarius Transports Pentoses via a Carbohydrate Uptake Transporter 2 (CUT2)-Type ABC Transporter and Metabolizes Them through the Aldolase-Independent Weimberg Pathway.",
+    "abstract": "Sulfolobus spp. possess a great metabolic versatility and grow heterotrophically on various carbon sources, such as different sugars and peptides. Known sugar transporters in Archaea predominantly belong to ABC transport systems. Although several ABC transporters for sugar uptake have been characterized in the crenarchaeon Sulfolobus solfataricus, only one homologue of these transporters, the maltose/maltooligomer transporter, could be identified in the closely related Sulfolobus acidocaldarius Comparison of the transcriptome of S. acidocaldarius MW001 grown on peptides alone and peptides in the presence of d-xylose allowed for the identification of the ABC transporter for d-xylose and l-arabinose transport and the gaining of deeper insights into pentose catabolism under the respective growth conditions. The d-xylose/l-arabinose substrate binding protein (SBP) (Saci_2122) of the ABC transporter is unique in Archaea and shares more similarity to bacterial SBPs of the carbohydrate uptake transporter-2 (CUT2) family than to any characterized archaeal one. The identified pentose transporter is the first CUT2 family ABC transporter analyzed in the domain of Archaea Single-gene deletion mutants of the ABC transporter subunits exemplified the importance of the transport system for d-xylose and l-arabinose uptake. Next to the transporter operon, enzymes of the aldolase-independent pentose catabolism branch were found to be upregulated in N-Z-Amine and d-xylose medium. The α-ketoglutarate semialdehyde dehydrogenase (KGSADH; Saci_1938) seemed not to be essential for growth on pentoses. However, the deletion mutant of the 2-keto-3-deoxyarabinoate/xylonate dehydratase (KDXD [also known as KDAD]; Saci_1939) was no longer able to catabolize d-xylose or l-arabinose, suggesting the absence of the aldolase-dependent branch in S. acidocaldariusIMPORTANCE Thermoacidophilic microorganisms are emerging model organisms for biotechnological applications, as their optimal growth conditions resemble conditions used in certain biotechnologies such as industrial plant waste degradation. Because of its high genome stability, Sulfolobus acidocaldarius is especially suited as a platform organism for such applications. For use in (ligno)cellulose degradation, it was important to understand pentose uptake and metabolism in S. acidocaldarius This study revealed that only the aldolase-independent Weimberg pathway is required for growth of S. acidocaldarius MW001 on d-xylose and l-arabinose. Moreover, S. acidocaldarius employs a CUT2 ABC transporter for pentose uptake, which is more similar to bacterial than to archaeal ABC transporters. The identification of pentose-inducible promoters will expedite the metabolic engineering of S. acidocaldarius for its development into a platform organism for (ligno)cellulose degradation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29163222",
+    "pmid": "29163222",
+    "pmcid": "PMC5672155",
+    "doi": "10.3389/fphys.2017.00887",
+    "year": "2017",
+    "first_publication_date": "2017-11-01",
+    "journal": "Frontiers in physiology",
+    "title": "An Update on Sec61 Channel Functions, Mechanisms, and Related Diseases.",
+    "abstract": "The membrane of the endoplasmic reticulum (ER) of nucleated human cells harbors the protein translocon, which facilitates membrane integration or translocation of almost every newly synthesized polypeptide targeted to organelles of the endo- and exocytotic pathway. The translocon comprises the polypeptide-conducting Sec61 channel and several additional proteins and complexes that are permanently or transiently associated with the heterotrimeric Sec61 complex. This ensemble of proteins facilitates ER targeting of precursor polypeptides, modification of precursor polypeptides in transit through the Sec61 complex, and Sec61 channel gating, i.e., dynamic regulation of the pore forming subunit to mediate precursor transport and calcium efflux. Recently, cryoelectron tomography of translocons in native ER membrane vesicles, derived from human cell lines or patient fibroblasts, and even intact cells has given unprecedented insights into the architecture and dynamics of the native translocon and the Sec61 channel. These structural data are discussed in light of different Sec61 channel activities including ribosome receptor function, membrane insertion, and translocation of newly synthesized polypeptides as well as the putative physiological roles of the Sec61 channel as a passive ER calcium leak channel. Furthermore, the structural insights into the Sec61 channel are incorporated into an overview and update on Sec61 channel-related diseases-the Sec61 channelopathies-and novel therapeutic concepts for their treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC2666253",
+    "pmid": "",
+    "pmcid": "PMC2666253",
+    "doi": "",
+    "year": "2008",
+    "first_publication_date": "2008-10-01",
+    "journal": "Neuro-oncology",
+    "title": "Abstracts for the Thirteenth Annual Meeting of the Society for Neuro-Oncology: November 20–23, 2008",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 13
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TUSC3\" OR \"Intellectual developmental disorder, autosomal recessive 7\"",
+    "query.intr": "\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c7d97f562b168d4f5740ee20633f21da56c2bcc5593aaad31db9b4062aabb39a",
+   "fetched_at_utc": "2026-11-20T17:55:54Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

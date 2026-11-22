@@ -1,0 +1,423 @@
+{
+ "pair_id": "Q0204",
+ "gene": "GALM",
+ "intervention_id": "N:1544",
+ "intervention_name": "UDP-galactose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q96C23",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Aldose 1-epimerase"
+   ],
+   "alternative_short": [],
+   "recommended": "Galactose mutarotase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Galactosemia 4"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:67119",
+  "chebi_label": "UDP-alpha-D-galactose",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALM",
+   "Galactose mutarotase",
+   "Aldose 1-epimerase"
+  ],
+  "intervention_terms": [
+   "UDP-galactose",
+   "UDP-alpha-D-galactose",
+   "Udp galactose",
+   "UDP-D-galactopyranose",
+   "Uridinediphosphogalactose",
+   "Uridine diphosphogalactose",
+   "UDP-alpha-D-galactopyranose",
+   "Uridine pyrophosphogalactose",
+   "Uridine diphosphate galactose"
+  ],
+  "condition_terms": [
+   "GALM",
+   "Galactosemia 4"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALM\" OR \"Galactose mutarotase\" OR \"Aldose 1-epimerase\") AND TITLE_ABS:(\"UDP-galactose\" OR \"UDP-alpha-D-galactose\" OR \"Udp galactose\" OR \"UDP-D-galactopyranose\" OR \"Uridinediphosphogalactose\" OR \"Uridine diphosphogalactose\" OR \"UDP-alpha-D-galactopyranose\" OR \"Uridine pyrophosphogalactose\" OR \"Uridine diphosphate galactose\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 10,
+   "n_returned": 10,
+   "message": "",
+   "cache_key": "f9c58eaae0495a549b100534b0a7e62aafb25d292971a018899009d0f08d60d8",
+   "fetched_at_utc": "2026-11-20T18:00:14Z"
+  },
+  "q2": {
+   "query": "(\"GALM\" OR \"Galactose mutarotase\" OR \"Aldose 1-epimerase\") AND (\"UDP-galactose\" OR \"UDP-alpha-D-galactose\" OR \"Udp galactose\" OR \"UDP-D-galactopyranose\" OR \"Uridinediphosphogalactose\" OR \"Uridine diphosphogalactose\" OR \"UDP-alpha-D-galactopyranose\" OR \"Uridine pyrophosphogalactose\" OR \"Uridine diphosphate galactose\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 355,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "490747fddb5c005f7e8d0d1fd68c2ddd7fc05e57587e40c8755d3610a4796e4d",
+   "fetched_at_utc": "2026-11-20T18:00:19Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "35028268",
+    "pmid": "35028268",
+    "pmcid": "PMC8743342",
+    "doi": "10.1002/jmd2.12263",
+    "year": "2022",
+    "first_publication_date": "2021-11-29",
+    "journal": "JIMD reports",
+    "title": "Two siblings with galactose mutarotase deficiency: Clinical differences.",
+    "abstract": "Galactose mutarotase (GALM) deficiency is an inherited metabolic disease caused by the deficiency of the first enzyme in the Leloir pathway. GALM deficiency was first reported in 2018. To date, eight cases have been reported. We are presenting two siblings with GALM deficiency; one patient presented with cataracts and her brother was asymptomatic. We evaluated the first case due to a cataract at 3 months old. She had elevated galactose and galactose-1-phosphate and normal galactose-1-phosphate uridylyltransferase (GALT) activity. Genetic analysis and other laboratory and clinical findings excluded galactokinase-1 (GALK1) and UDP-galactose 4'-epimerase (GALE) deficiencies. She had a homozygous mutation p. Gly277Arg (c.829G>A) in the GALM (NM_138801) gene. She was 3 years old at the last visit, and her physical examination was normal, except for cataracts. The same mutation was found to be homozygous in the patient's asymptomatic sibling during family screening. He had normal blood galactose and galactose-1-phosphate. This study highlights the importance of evaluating the whole galactose metabolism in terms of GALM deficiency in patients with cataracts.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "34842598",
+    "pmid": "34842598",
+    "pmcid": "PMC8628924",
+    "doi": "10.3390/ijns7040068",
+    "year": "2021",
+    "first_publication_date": "2021-10-25",
+    "journal": "International journal of neonatal screening",
+    "title": "The Discovery of GALM Deficiency (Type IV Galactosemia) and Newborn Screening System for Galactosemia in Japan.",
+    "abstract": "The Leloir pathway, which consists of highly conserved enzymes, metabolizes galactose. Deficits in three enzymes in this pathway, namely galactose-1-phosphate uridylyltransferase (GALT), galactokinase (GALK1), and UDP-galactose-4'-epimerase (GALE), are associated with genetic galactosemia. We recently identified patients with galactosemia and biallelic variants in GALM, encoding galactose epimerase (GALM), an enzyme that is directly upstream of GALK1. GALM deficiency was subsequently designated as type IV galactosemia. Currently, all the published patients with biallelic GALM variants were found through newborn screening in Japan. Here, we review GALM deficiency and describe how we discovered this relatively mild but not rare disease through the newborn screening system in Japan.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "21712421",
+    "pmid": "21712421",
+    "pmcid": "PMC3119520",
+    "doi": "10.1128/mbio.00053-11",
+    "year": "2011",
+    "first_publication_date": "2011-06-28",
+    "journal": "mBio",
+    "title": "Structure and function of the D-galactose network in enterobacteria.",
+    "abstract": "Galactose is important for the survival and virulence of bacteria. In Escherichia coli, galactose is utilized by the Leloir pathway, which is controlled by a complex network. To shed light on the potential functions the galactose network could perform, we performed bioinformatical analysis of reference genome sequences belonging to the Enterobacteriaceae family. We found that several genomes have reduced numbers of components compared to the E. coli galactose system, suggesting that the network can be optimized for different environments. Typically, genes are removed by deletions; however, in Yersinia pestis, the galactose mutarotase (galM) gene is inactivated by a single-base-pair deletion. Lack of GalM activity indicates that the two anomers of D-galactose are used for different purposes, α-D-galactose as a carbon source and β-D-galactose for induction of UDP-galactose synthesis for biosynthetic glycosylation. We demonstrate that activity of the galM gene can be restored by different single-base-pair insertions. During the evolution of Y. pestis to become a vector-transmitted systemic pathogen, many genes were converted to pseudogenes. It is not clear whether pseudogenes are present to maintain meiotrophism or are in the process of elimination. Our results suggest that the galM pseudogene has not been deleted because its reactivation may be beneficial in certain environments.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "17253981",
+    "pmid": "17253981",
+    "pmcid": "",
+    "doi": "10.1111/j.1567-1364.2006.00204.x",
+    "year": "2007",
+    "first_publication_date": "2007-01-24",
+    "journal": "FEMS yeast research",
+    "title": "Characterization of the Saccharomyces cerevisiae galactose mutarotase/UDP-galactose 4-epimerase protein, Gal10p.",
+    "abstract": "Saccharomyces cerevisiae and some related yeasts are unusual in that two of the enzyme activities (galactose mutarotase and UDP-galactose 4-epimerase) required for the Leloir pathway of d-galactose catabolism are contained within a single protein-Gal10p. The recently solved structure of the protein shows that the two domains are separate and have similar folds to the separate enzymes from other species. The biochemical properties of Gal10p have been investigated using recombinant protein expressed in, and purified from, Escherichia coli. Protein-protein crosslinking confirmed that Gal10p is a dimer in solution and this state is unaffected by the presence of substrates. The steady-state kinetic parameters of the epimerase reaction are similar to those of the human enzyme, and are not affected by simultaneous activity at the mutarotase active site. The mutarotase active site has a strong preference for galactose over glucose, and is not affected by simultaneous epimerase activity. This absence of reciprocal kinetic effects between the active sites suggests that they act independently and do not influence or regulate each other.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "15795221",
+    "pmid": "15795221",
+    "pmcid": "",
+    "doi": "10.1074/jbc.m502411200",
+    "year": "2005",
+    "first_publication_date": "2005-03-28",
+    "journal": "The Journal of biological chemistry",
+    "title": "The molecular architecture of galactose mutarotase/UDP-galactose 4-epimerase from Saccharomyces cerevisiae.",
+    "abstract": "The metabolic pathway by which beta-D-galactose is converted to glucose 1-phosphate is known as the Leloir pathway and consists of four enzymes. In most organisms, these enzymes appear to exist as soluble entities in the cytoplasm. In yeast such as Saccharomyces cerevisiae, however, the first and last enzymes of the pathway, galactose mutarotase and UDP-galactose 4-epimerase, are contained within a single polypeptide chain referred to as Gal10p. Here we report the three-dimensional structure of Gal10p in complex with NAD(+), UDP-glucose, and beta-D-galactose determined to 1.85-A resolution. The enzyme is dimeric with dimensions of approximately 91 A x 135 A x 108 A and assumes an almost V-shaped appearance. The overall architecture of the individual subunits can be described in terms of two separate N- and C-terminal domains connected by a Type II turn formed by Leu-357 to Val-360. The first 356 residues of Gal10p fold into the classical bilobal topology observed for all other UDP-galactose 4-epimerases studied thus far. This N-terminal domain contains the binding sites for NAD(+) and UDP-glucose. The polypeptide chain extending from Glu-361 to Ser-699 adopts a beta-sandwich motif and harbors the binding site for beta-D-galactose. The two active sites of Gal10p are separated by over 50 A. This investigation represents the first structural analysis of a dual function enzyme in the Leloir pathway.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "15932984",
+    "pmid": "15932984",
+    "pmcid": "PMC1151869",
+    "doi": "10.1128/aem.71.6.2902-2909.2005",
+    "year": "2005",
+    "first_publication_date": "2005-06-01",
+    "journal": "Applied and environmental microbiology",
+    "title": "Identification of a gene cluster for the formation of extracellular polysaccharide precursors in the chemolithoautotroph Acidithiobacillus ferrooxidans.",
+    "abstract": "A cluster of five genes, proposed to be involved in the formation of extracellular polysaccharide (EPS) precursors via the Leloir pathway, have been identified in the acidophilic autotroph Acidithiobacillus ferrooxidans. The order of the genes is luxA-galE-galK-pgm-galM, encoding a LuxA-like protein, UDP-glucose 4-epimerase, galactokinase, phosphoglucomutase, and galactose mutarotase, respectively. The gal cluster forms a single transcriptional unit and is therefore an operon. Two other putative genes of the Leloir pathway, galU, potentially encoding UDP-glucose pyrophosphorylase, and a gene designated galT-like, which may encode a galactose-1-phosphate uridylyltransferase-like activity, were found unlinked in the genome. Using semiquantitative reverse transcription-PCR, the genes of the gal operon were shown to be expressed more during growth in iron medium than in growth in sulfur medium. The functions of galE, pgm, galU, and the galT-like gene were validated by complementation of Escherichia coli mutants and by in vitro enzyme assays. The data suggest that A. ferrooxidans is capable of synthesizing the EPS precursors UDP-glucose and UDP-galactose. In addition, genes rfbA, -B, -C, and -D were identified in the genome of A. ferrooxidans, suggesting that it can also synthesize the EPS precursor dTDP-rhamnose. Since EPSs constitute the major bulk of biofilms, this study may provide an initial model for the metabolic pathways involved in biofilm formation in A. ferrooxidans and aid in understanding the role of biofilms in mineral leaching and the formation of acid mine drainage.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "18779058",
+    "pmid": "18779058",
+    "pmcid": "",
+    "doi": "10.1016/s1937-6448(08)01003-4",
+    "year": "2008",
+    "first_publication_date": "2008-01-01",
+    "journal": "International review of cell and molecular biology",
+    "title": "Galactose metabolism in yeast-structure and regulation of the leloir pathway enzymes and the genes encoding them.",
+    "abstract": "The enzymes of the Leloir pathway catalyze the conversion of galactose to a more metabolically useful version, glucose-6-phosphate. This pathway is required as galactose itself cannot be used for glycolysis directly. In most organisms, including the yeast Saccharomyces cerevisiae, five enzymes are required to catalyze this conversion: a galactose mutarotase, a galactokinase, a galactose-1-phosphate uridyltransferase, a UDP-galactose-4-epimerase, and a phosphoglucomutase. In yeast, the genes encoding these enzymes are tightly controlled at the level of transcription and are only transcribed under specific sets of conditions. In the presence of glucose, the genes encoding the Leloir pathway enzymes (often called the GAL genes) are repressed through the action of a transcriptional repressor Mig1p. In the presence of galactose, but in the absence of glucose, the concerted actions of three other proteins Gal4p, Gal80p, and Gal3p, and two small molecules (galactose and ATP) enable the rapid and high-level activation of the GAL genes. The precise molecular mechanism of the GAL genetic switch is controversial. Recent work on solving the three-dimensional structures of the various GAL enzymes proteins and the GAL transcriptional switch proteins affords a unique opportunity to delve into the precise, and potentially unambiguous, molecular mechanism of a highly exploited transcriptional circuit. Understanding the details of the transcriptional and metabolic events that occur in this pathway can be used as a paradigm for understanding the integration of metabolism and transcriptional control more generally, and will assist our understanding of fundamental biochemical processes and how these might be exploited.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "15128544",
+    "pmid": "15128544",
+    "pmcid": "PMC404391",
+    "doi": "10.1128/aem.70.5.2861-2866.2004",
+    "year": "2004",
+    "first_publication_date": "2004-05-01",
+    "journal": "Applied and environmental microbiology",
+    "title": "Heterologous expression of lactose- and galactose-utilizing pathways from lactic acid bacteria in Corynebacterium glutamicum for production of lysine in whey.",
+    "abstract": "The genetic determinants for lactose utilization from Lactobacillus delbrueckii subsp. bulgaricus ATCC 11842 and galactose utilization from Lactococcus lactis subsp. cremoris MG 1363 were heterologously expressed in the lysine-overproducing strain Corynebacterium glutamicum ATCC 21253. The C. glutamicum strains expressing the lactose permease and beta-galactosidase genes of L. delbrueckii subsp. bulgaricus exhibited beta-galactosidase activity in excess of 1000 Miller units/ml of cells and were able to grow in medium in which lactose was the sole carbon source. Similarly, C. glutamicum strains containing the lactococcal aldose-1-epimerase, galactokinase, UDP-glucose-1-P-uridylyltransferase, and UDP-galactose-4-epimerase genes in association with the lactose permease and beta-galactosidase genes exhibited beta-galactosidase levels in excess of 730 Miller units/ml of cells and were able to grow in medium in which galactose was the sole carbon source. When grown in whey-based medium, the engineered C. glutamicum strain produced lysine at concentrations of up to 2 mg/ml, which represented a 10-fold increase over the results obtained with the lactose- and galactose-negative control, C. glutamicum 21253. Despite their increased catabolic flexibility, however, the modified corynebacteria exhibited slower growth rates and plasmid instability.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Evaluation Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "9603808",
+    "pmid": "9603808",
+    "pmcid": "PMC106272",
+    "doi": "10.1128/aem.64.6.2013-2019.1998",
+    "year": "1998",
+    "first_publication_date": "1998-06-01",
+    "journal": "Applied and environmental microbiology",
+    "title": "The gal genes for the Leloir pathway of Lactobacillus casei 64H.",
+    "abstract": "The gal genes from the chromosome of Lactobacillus casei 64H were cloned by complementation of the galK2 mutation of Escherichia coli HB101. The pUC19 derivative pKBL1 in one complementation-positive clone contained a 5.8-kb DNA HindIII fragment. Detailed studies with other E. coli K-12 strains indicated that plasmid pKBL1 contains the genes coding for a galactokinase (GalK), a galactose 1-phosphate-uridyltransferase (GalT), and a UDP-galactose 4-epimerase (GalE). In vitro assays demonstrated that the three enzymatic activities are expressed from pKBL1. Sequence analysis revealed that pKBL1 contained two additional genes, one coding for a repressor protein of the LacI-GalR-family and the other coding for an aldose 1-epimerase (mutarotase). The gene order of the L. casei gal operon is galKETRM. Because parts of the gene for the mutarotase as well as the promoter region upstream of galK were not cloned on pKBL1, the regions flanking the HindIII fragment of pKBL1 were amplified by inverse PCR. Northern blot analysis showed that the gal genes constitute an operon that is transcribed from two promoters. The galKp promoter is inducible by galactose in the medium, while galEp constitutes a semiconstitutive promoter located in galK.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "8647345",
+    "pmid": "8647345",
+    "pmcid": "",
+    "doi": "10.1096/fasebj.10.4.8647345",
+    "year": "1996",
+    "first_publication_date": "1996-03-01",
+    "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+    "title": "The Leloir pathway: a mechanistic imperative for three enzymes to change the stereochemical configuration of a single carbon in galactose.",
+    "abstract": "The biological interconversion of galactose and glucose takes place only by way of the Leloir pathway and requires the three enzymes galactokinase, galactose-1-P uridylyltransferase, and UDP-galactose 4-epimerase. The only biological importance of these enzymes appears to be to provide for the interconversion of galactosyl and glucosyl groups. Galactose mutarotase also participates by producing the galactokinase substrate alpha-D-galactose from its beta-anomer. The galacto/gluco configurational change takes place at the level of the nucleotide sugar by an oxidation/reduction mechanism in the active site of the epimerase NAD+ complex. The nucleotide portion of UDP-galactose and UDP-glucose participates in the epimerization process in two ways: 1) by serving as a binding anchor that allows epimerization to take place at glycosyl-C-4 through weak binding of the sugar, and 2) by inducing a conformational change in the epimerase that destabilizes NAD+ and increases its reactivity toward substrates. Reversible hydride transfer is thereby facilitated between NAD+ and carbon-4 of the weakly bound sugars. The structure of the enzyme reveals many details of the binding of NAD+ and inhibitors at the active site. The essential roles of the kinase and transferase are to attach the UDP group to galactose, allowing for its participation in catalysis by the epimerase. The transferase is a Zn/Fe metalloprotein, in which the metal ions stabilize the structure rather than participating in catalysis. The structure is interesting in that it consists of single beta-sheet with 13 antiparallel strands and 1 parallel strand connected by 6 helices. The mechanism of UMP attachment at the active site of the transferase is a double displacement, with the participation of a covalent UMP-His 166-enzyme intermediate in the Escherichia coli enzyme. The evolution of this mechanism appears to have been guided by the principle of economy in the evolution of binding sites.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41386340",
+    "pmid": "41386340",
+    "pmcid": "PMC12925824",
+    "doi": "10.1016/j.ymben.2025.12.001",
+    "year": "2026",
+    "first_publication_date": "2025-12-11",
+    "journal": "Metabolic engineering",
+    "title": "Lacto-N-tetraose biosynthesis from lactose via metabolically rewired Escherichia coli.",
+    "abstract": "Human milk oligosaccharides (HMOs), such as lacto-N-tetraose (LNT), play critical roles in infant health by shaping gut microbiota and modulating immune function. While LNT is already produced at industrial scales, efficient microbial routes to more complex HMOs derived from LNT remain limited. Here, we established a simplified microbial platform in Escherichia coli that produces LNT directly from lactose as the sole carbon and precursor source. A key innovation was construction of a strain library with tunable β-galactosidase (LacZ) activity, enabling controlled lactose hydrolysis to generate glucose and galactose for UDP-sugar biosynthesis while preserving sufficient intact lactose as the scaffold for LNT assembly. Quantitative profiling of intracellular UDP-sugars further guided identification of metabolic bottlenecks. The optimized strain achieved co-production of 2.4 g/L LNT and 2.0 g/L lacto-N-triose II (LNT II) from 10 g/L lactose. This streamlined strategy demonstrates the feasibility of producing LNT from a single substrate and provides a versatile foundation for scalable microbial biosynthesis of more complex HMOs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39350089",
+    "pmid": "39350089",
+    "pmcid": "PMC11441068",
+    "doi": "10.1186/s12887-024-05074-6",
+    "year": "2024",
+    "first_publication_date": "2024-09-30",
+    "journal": "BMC pediatrics",
+    "title": "Clinical and biochemical evolution after partial dietary liberalization of two cases of galactosemia due to galactose mutarotase deficiency.",
+    "abstract": "Background The recommended diet attitude in the recently described galactose mutarotase (GALM) deficiency is not yet established. We describe two 9-years twins who remain asymptomatic despite prolonged partial dietary liberalization from 18 months of age, after two periods of galactose-free diet. It represents the second report in Europe of GALM deficiency. Case presentation Two male monochorionic diamniotic twins were detected through newborn screening by galactosuria and increased total blood galactose. They started galactose dietary restriction with biochemical normalization. After exclusion of the three previously described types of galactosemia, a progressively galactose reintroduction was initiated. The clinical follow-up developed include neurological assessment and intelligence quotient, annual ophthalmological evaluation and biannual abdominal ultrasound; whereas the biochemical assessment comprises quarterly determinations of galactose 1-phosphate and galactosuria and annual determination of liver and renal function, 25-OH-vitamin D and calcium levels. Sanger sequencing of GALM gene was complemented by the study of gene dose using SNPs array and a protein modeling to study the conformational changes induced in GALM protein. In both siblings a novel and complete deletion of exon 4 in GALM gene was detected. Both remained asymptomatic, with normal growth and intellectual development, despite dietary liberalization. Evolutionarily, the biochemical profile in blood remained normal with intermittent galactosuria. Conclusions The absence of clinical involvement after 7 years of dietary liberalization is interesting to expand the knowledge about the recommended dietary management in this pathology.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39297619",
+    "pmid": "39297619",
+    "pmcid": "PMC11500514",
+    "doi": "10.1128/jb.00155-24",
+    "year": "2024",
+    "first_publication_date": "2024-09-19",
+    "journal": "Journal of bacteriology",
+    "title": "Characterization of galactose catabolic pathways in Streptococcus agalactiae and identification of a major galactose: phosphotransferase importer.",
+    "abstract": "We identified and characterized genomic regions of Streptococcus agalactiae that are involved in the Leloir and the tagatose-6-phosphate pathways for D-galactose catabolism. The accumulation of mutations in genes coding the Leloir pathway and the absence of these genes in a significant proportion of the strains suggest that this pathway may no longer be necessary for S. agalactiae and is heading toward extinction. In contrast, a genomic region containing genes coding for intermediates of the tagatose-6-phosphate pathway, a Gat family PTS transporter, and a DeoR/GlpR family regulator is present in the vast majority of strains. By deleting genes that code for intermediates of each of these two pathways in three selected strains, we demonstrated that the tagatose-6-phosphate pathway is their sole route for galactose catabolism. Furthermore, we showed that the Gat family PTS transporter acts as the primary importer of galactose in S. agalactiae. Finally, we proved that the DeoR/GlpR family regulator is a repressor of the tagatose-6-phosphate pathway and that galactose triggers the induction of this biochemical mechanism.IMPORTANCES. agalactiae, a significant pathogen for both humans and animals, encounters galactose and galactosylated components within its various ecological niches. We highlighted the capability of this bacterium to metabolize D-galactose and showed the role of the tagatose-6-phosphate pathway and of a PTS importer in this biochemical process. Since S. agalactiae relies on carbohydrate fermentation for energy production, its ability to uptake and metabolize D-galactose could enhance its persistence and its competitiveness within the microbiome.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40265446",
+    "pmid": "40265446",
+    "pmcid": "PMC12015779",
+    "doi": "10.3390/ijns11020025",
+    "year": "2025",
+    "first_publication_date": "2025-04-11",
+    "journal": "International journal of neonatal screening",
+    "title": "Rethinking Newborn Screening: A Case of GALM Deficiency.",
+    "abstract": "Galactosemia is a group of hereditary disorders of galactose metabolism. A new type of galactosemia was discovered, caused by a deficiency in galactose mutarotase (GALM), which catalyzes the epimerization between beta- and alpha-D-galactose. All GALM-deficient patients reported in the literature (n = 44) had abnormal newborn screening (NBS) results or did not receive NBS (n = 2). We present the first patient with GALM deficiency who had negative NBS in the Netherlands and was identified at age 1.5 years during broad metabolic screening because of her global developmental delay, nystagmus, and a history of jaundice. Biochemical evaluation showed a significantly increased excretion of galactose (13,167 mmol/mol creatinine, upper limit of normal (ULN) 326) and galactitol (427 mmol/mol creatinine, ULN 71). Whole exome sequencing showed homozygous variants in GALM (c.424G>A p.(Gly142Arg)). A galactose-restricted diet was started, resulting in biochemical normalization. We present a comprehensive review of GALM-deficient patients, NBS data, and treatment. Different designs of galactosemia screening may lead to overlooking patients with GALM deficiency. Although the effects of lactose-restricted diet are largely unknown, a diet might prevent cataract in some patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42724461",
+    "pmid": "42724461",
+    "pmcid": "PMC13559650",
+    "doi": "10.21037/tcr-2026-0696",
+    "year": "2026",
+    "first_publication_date": "2026-08-27",
+    "journal": "Translational cancer research",
+    "title": "Development and internal validation of a six-gene prognostic model based on galactose metabolism for overall survival in lung adenocarcinoma.",
+    "abstract": "Background Lung cancer remains a leading cause of cancer incidence and mortality globally. Metabolic reprogramming promotes tumor progression and shapes an immunosuppressive tumor microenvironment. Galactose metabolism is involved in multiple malignancies, but its prognostic value in lung adenocarcinoma (LUAD) remains unclear. This study aimed to develop and internally validate a galactose metabolism-related multigene prognostic model for LUAD. Methods A retrospective prognostic model development and internal validation study was performed using RNA sequencing (RNA-seq) and clinical data from 585 LUAD patients in The Cancer Genome Atlas (TCGA). Differential expression, functional enrichment, univariate and multivariate Cox regression were applied to construct a prognostic gene signature. Internal validation was performed using bootstrap resampling. Model performance was evaluated by time-dependent receiver operating characteristic (ROC), C-index, calibration, and Kaplan-Meier analysis. Associations between the model and immune infiltration, immunotherapy responsiveness, and tumor stemness were also analyzed. Results A six-gene prognostic model (GALT, GANC, PGM1, GALM, B4GALT1, PGM2) was developed. The model showed good discrimination with 1-, 3-, and 5-year area under the curve (AUC) values of 0.719, 0.693, and 0.684, respectively. The low-risk group exhibited significantly longer survival, increased antitumor immune infiltration (CD8+ T cells, M1 macrophages, activated CD4+ memory T cells), higher expression of T cell proliferation-related genes, lower immune checkpoint expression, better predicted immunotherapy response, and lower tumor stemness compared with the high-risk group. Conclusions We developed and internally validated a six-gene prognostic model for LUAD based on galactose metabolism. The model shows moderate prognostic performance and is associated with antitumor immunity and tumor stemness. It may be used for prognostic risk stratification and to guide personalized immunotherapy in LUAD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALM\" OR \"Galactosemia 4\"",
+    "query.intr": "\"UDP-galactose\" OR \"UDP-alpha-D-galactose\" OR \"Udp galactose\" OR \"UDP-D-galactopyranose\" OR \"Uridinediphosphogalactose\" OR \"Uridine diphosphogalactose\" OR \"UDP-alpha-D-galactopyranose\" OR \"Uridine pyrophosphogalactose\" OR \"Uridine diphosphate galactose\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c22e27e1820a44706f30aa458eba15338d8070039a2481d8be16eeeef0f252ff",
+   "fetched_at_utc": "2026-11-20T18:00:19Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

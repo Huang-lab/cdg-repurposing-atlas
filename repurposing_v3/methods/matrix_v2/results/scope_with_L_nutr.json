@@ -1,0 +1,17 @@
+{
+ "genes_file": "universe_genes.txt",
+ "libraries": [
+  "L_drug",
+  "L_nutr"
+ ],
+ "mechanism_classes": [
+  "product_replacement_or_bypass",
+  "cofactor_or_vitamin_responsive",
+  "substrate_reduction_or_blocking",
+  "detox_or_scavenger",
+  "chaperone_or_stabilizer",
+  "transport_or_uptake_support",
+  "other"
+ ],
+ "notes": "Every Cure MATRIX scores (matrix-scores commit 4a53314d0d, KG v0.15.0 + ARPA 5.5), unsigned knowledge-graph model, frozen first-program logic; gene -> causal disease nodes (Orphadata + Monarch bulk file, MONDO) that MATRIX scores -> max transformed_treat_score; genes listed are the universe genes with at least one mapped, scored disease; possible train-test leakage (see LEAKAGE_NOTE.md); scores for L_nutr members that MATRIX scores are in scores_long.csv.gz but L_nutr is not declared (see scope_with_L_nutr.json); the declared mechanism classes are informational; VARIANT: L_nutr declared, so nutrient truth pairs that MATRIX cannot score count as covered and tie at the minimum"
+}

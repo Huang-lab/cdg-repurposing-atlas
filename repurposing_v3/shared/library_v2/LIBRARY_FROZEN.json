@@ -1,0 +1,103 @@
+{
+  "frozen_utc": "2026-11-19T22:08:27Z",
+  "builder": "truth_v2",
+  "rules": "truth_v2/LIBRARY_RULES.md",
+  "files": {
+    "gene_universe.csv": {
+      "sha256": "5694ebf542fb19ddff2e679055fe6db04b3467e8c2834f79f96b96336a5ab083",
+      "rows": 3395
+    },
+    "L_nutr.csv": {
+      "sha256": "28b4ca1bdb7db489fa8c992bdfe3ea01d5762ae5ccd7873bb36dac74936ce87f",
+      "rows": 1613
+    },
+    "L_drug.csv": {
+      "sha256": "91c024e2019ab0d24941510c9601226704e1da1a59b07845fb26940f5d46b71b",
+      "rows": 11155
+    }
+  },
+  "counts": {
+    "genes": 3395,
+    "in_cdg198": 198,
+    "in_humangem": 2870,
+    "imd_gene": 1153,
+    "L_nutr": 1613,
+    "L_nutr_humangem_exchange": 822,
+    "L_drug": 11155,
+    "L_drug_without_pubchem_cid": 563
+  },
+  "sources": {
+    "Human-GEM": "v2.1.1 (cached in metabolic/data/humangem_v2.1.1)",
+    "ChEBI": "release 257 (chebi_lite.obo cached in cofactors/data/chebi; flat files downloaded)",
+    "MONDO": "releases/2026-11-03",
+    "Orphadata": "product 3 classification 150 and product 6, files dated 23 Jun 2026 on the server listing",
+    "HGNC": "complete set, downloaded",
+    "RepurposingHub": "repo-drug-annotation-20250818 and repo-sample-annotation-20250818",
+    "ChEMBL": "REST API, molecule endpoint, max_phase__gte=1, Small molecule",
+    "UniChem": "wholeSourceMapping src1src22 and src7src22",
+    "Treatable-ID 2021": "PMC8042729 Table 2, gene column only",
+    "download_manifest": [
+      {
+        "url": "https://storage.googleapis.com/public-download-files/hgnc/tsv/tsv/hgnc_complete_set.txt",
+        "retrieved_utc": "2026-11-19T21:45:29Z"
+      },
+      {
+        "url": "https://www.orphadata.com/data/xml/en_product3_150.xml",
+        "retrieved_utc": "2026-11-19T21:45:30Z"
+      },
+      {
+        "url": "https://repo-hub.broadinstitute.org/public/data/repo-drug-annotation-20250818.txt",
+        "retrieved_utc": "2026-11-19T21:45:31Z"
+      },
+      {
+        "url": "https://repo-hub.broadinstitute.org/public/data/repo-sample-annotation-20250818.txt",
+        "retrieved_utc": "2026-11-19T21:45:35Z"
+      },
+      {
+        "url": "https://purl.obolibrary.org/obo/mondo.obo",
+        "retrieved_utc": "2026-11-19T21:45:53Z"
+      },
+      {
+        "url": "https://www.orphadata.com/data/xml/en_product6.xml",
+        "retrieved_utc": "2026-11-19T21:46:22Z"
+      },
+      {
+        "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/flat_files/compounds.tsv.gz",
+        "retrieved_utc": "2026-11-19T21:46:25Z"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json (paged)",
+        "retrieved_utc": "2026-11-19T21:48:48Z"
+      },
+      {
+        "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/flat_files/structures.tsv.gz",
+        "retrieved_utc": "2026-11-19T21:54:52Z"
+      },
+      {
+        "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/flat_files/database_accession.tsv.gz",
+        "retrieved_utc": "2026-11-19T21:55:19Z"
+      },
+      {
+        "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/flat_files/chemical_data.tsv.gz",
+        "retrieved_utc": "2026-11-19T21:55:40Z"
+      },
+      {
+        "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/flat_files/relation.tsv.gz",
+        "retrieved_utc": "2026-11-19T21:55:56Z"
+      },
+      {
+        "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/flat_files/names.tsv.gz",
+        "retrieved_utc": "2026-11-19T21:56:50Z"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json (paged)",
+        "retrieved_utc": "2026-11-19T21:58:53Z"
+      },
+      {
+        "url": "https://www.ebi.ac.uk/chembl/api/data/molecule.json (paged)",
+        "retrieved_utc": "2026-11-19T21:59:01Z"
+      }
+    ]
+  },
+  "sha256_data_manifest": "24e2ffcce3584ef9c75e38a518aadf155ce076741da3502d6d67762d00f57a7a"
+}

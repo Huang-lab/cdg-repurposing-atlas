@@ -1,0 +1,27 @@
+<section id="val-cdg" class="light" data-transition="fade">
+<div class="head"><p class="eyebrow">Validation · Application to CDG</p><h2>Most CDG lists are generic; a few gene-specific leads stand out</h2></div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div class="col" style="gap:20px; width:560px">
+<div class="card" style="gap:6px"><p class="cnt blue">151 of 198</p><p class="sm">CDG genes have a gene-specific lead; 59 of them a mechanistic one (cofactor, product or transport)</p></div>
+<p class="sm">Textbook enzyme bypasses (MPI mannose, PGM1 galactose, CAD uridine) are seen only by the flux model, which did not validate.</p>
+<p class="sm">Without a gene-specific lead, the top 10 is the base-rate list of treatable metabolic disorders: glucose, arginine, <span style="white-space:nowrap">L-carnitine</span>, folate, pyridoxine, thiamin, <span style="white-space:nowrap">L-dopa</span>, riboflavin.</p>
+</div>
+<div class="col f1" style="gap:12px">
+<table class="tbl">
+<tr style="background:#14232F"><th style="width:30%; color:#F5F3EC">Gene</th><th style="width:31%; color:#F5F3EC">Nutrient</th><th style="width:11%; color:#F5F3EC">Rank</th><th style="width:28%; color:#F5F3EC">Prior art</th></tr>
+<tr><td>SLC39A8</td><td>manganese</td><td>3</td><td>Established</td></tr>
+<tr style="background:#ECE8DC"><td>TMEM165</td><td>manganese</td><td>1</td><td>Case level (E4)</td></tr>
+<tr><td>SLC35A2</td><td>galactose</td><td>1</td><td>Established</td></tr>
+<tr style="background:#ECE8DC"><td>SLC35C1</td><td>fucose</td><td>3</td><td>Established</td></tr>
+<tr><td>B4GALT1, LARGE1, MGAT2</td><td>manganese</td><td>1</td><td>Mechanism only (E2)</td></tr>
+<tr style="background:#ECE8DC"><td>B4GALT7, GALNT2</td><td>manganese</td><td>1</td><td>Nothing found (E0)</td></tr>
+<tr><td>CAD</td><td>zinc</td><td>2</td><td>Mechanism only (E2)</td></tr>
+<tr style="background:#ECE8DC"><td>PGM1</td><td>glucose-1,6-bisphosphate</td><td>20</td><td>Mechanism only (E2)</td></tr>
+<tr><td>GFPT1, GNPNAT1</td><td>N-acetylglucosamine</td><td>87, 89</td><td>Mechanism only (E2)</td></tr>
+</table>
+<p class="small">Rank is among 1,572 items. Pairs already in the 33-row CDG truth are in-sample, because the release ranker was refit on every labelled block. Sialic acid and glucosamine are not in the nutrient library, so those leads cannot be ranked.</p>
+</div>
+</div>
+<p class="src">Sources: benchmark_v2/release, coord/shortlist_ranks.csv, evidence/results/evidence_table.csv</p>
+<p class="pg"></p>
+</section>

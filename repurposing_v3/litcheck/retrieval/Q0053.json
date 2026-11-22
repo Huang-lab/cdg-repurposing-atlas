@@ -1,0 +1,144 @@
+{
+ "pair_id": "Q0053",
+ "gene": "CHST6",
+ "intervention_id": "N:1195",
+ "intervention_name": "lipoic acid",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9GZX3",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Corneal N-acetylglucosamine-6-O-sulfotransferase",
+    "Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 4-beta",
+    "N-acetylglucosamine 6-O-sulfotransferase 5"
+   ],
+   "alternative_short": [
+    "C-GlcNAc6ST",
+    "hCGn6ST",
+    "GST4-beta",
+    "GlcNAc6ST-5",
+    "Gn6st-5"
+   ],
+   "recommended": "Carbohydrate sulfotransferase 6",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Macular dystrophy, corneal"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16494",
+  "chebi_label": "lipoic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "CHST6",
+   "Carbohydrate sulfotransferase 6",
+   "Corneal N-acetylglucosamine-6-O-sulfotransferase",
+   "Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 4-beta",
+   "N-acetylglucosamine 6-O-sulfotransferase 5",
+   "C-GlcNAc6ST",
+   "hCGn6ST",
+   "GST4-beta",
+   "GlcNAc6ST-5",
+   "Gn6st-5"
+  ],
+  "intervention_terms": [
+   "lipoic acid",
+   "alpha-lipoic acid",
+   "Biletan",
+   "liponic acid",
+   "Thioctsaeure",
+   "Thioktsaeure",
+   "Thioctic acid",
+   "Thioctansaeure",
+   "alpha-Liponsaeure"
+  ],
+  "condition_terms": [
+   "CHST6",
+   "Macular dystrophy, corneal"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"CHST6\" OR \"Carbohydrate sulfotransferase 6\" OR \"Corneal N-acetylglucosamine-6-O-sulfotransferase\" OR \"Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 4-beta\" OR \"N-acetylglucosamine 6-O-sulfotransferase 5\" OR \"C-GlcNAc6ST\" OR \"hCGn6ST\" OR \"GST4-beta\" OR \"GlcNAc6ST-5\" OR \"Gn6st-5\") AND TITLE_ABS:(\"lipoic acid\" OR \"alpha-lipoic acid\" OR \"Biletan\" OR \"liponic acid\" OR \"Thioctsaeure\" OR \"Thioktsaeure\" OR \"Thioctic acid\" OR \"Thioctansaeure\" OR \"alpha-Liponsaeure\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "39506ca34597e77983dd1c4aefae880f24554b103e864eb370a195f4d2ae168b",
+   "fetched_at_utc": "2026-11-20T17:50:27Z"
+  },
+  "q2": {
+   "query": "(\"CHST6\" OR \"Carbohydrate sulfotransferase 6\" OR \"Corneal N-acetylglucosamine-6-O-sulfotransferase\" OR \"Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 4-beta\" OR \"N-acetylglucosamine 6-O-sulfotransferase 5\" OR \"C-GlcNAc6ST\" OR \"hCGn6ST\" OR \"GST4-beta\" OR \"GlcNAc6ST-5\" OR \"Gn6st-5\") AND (\"lipoic acid\" OR \"alpha-lipoic acid\" OR \"Biletan\" OR \"liponic acid\" OR \"Thioctsaeure\" OR \"Thioktsaeure\" OR \"Thioctic acid\" OR \"Thioctansaeure\" OR \"alpha-Liponsaeure\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "09796ac5c91fbf30d80373d8d1190c7943a5145fb9fff048f0de5c0e39339529",
+   "fetched_at_utc": "2026-11-20T17:50:28Z"
+  },
+  "n_records": 1,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37217505",
+    "pmid": "37217505",
+    "pmcid": "PMC10203365",
+    "doi": "10.1038/s41439-023-00238-9",
+    "year": "2023",
+    "first_publication_date": "2023-05-22",
+    "journal": "Human genome variation",
+    "title": "Clinical diagnosis of genetic disorders at both single-nucleotide and chromosomal levels based on BGISEQ-500 platform.",
+    "abstract": "Most variations in the human genome refer to single-nucleotide variation (SNV), small fragment insertions and deletions, and genomic copy number variation (CNV). Many human diseases including genetic disorders are associated with variations in the genome. These disorders are often difficult to be diagnosed because of their complex clinical conditions, therefore, an effective detection method is needed to facilitate clinical diagnosis and prevent birth defects. With the development of high-throughput sequencing technology, the method of targeted sequence capture chip has been extensively used owing to its high throughput, high accuracy, fast speed, and low cost. In this study, we designed a chip that potentially captured the coding region of 3043 genes associated with 4013 monogenic diseases, with an addition of 148 chromosomal abnormalities that can be identified by targeting specific regions. To assess the efficiency, a strategy of combining the BGISEQ500 sequencing platform with the designed chip was utilized to screen variants in 63 patients. Eventually, 67 disease-associated variants were found, 31 of which were novel. The results of the evaluation test also show that this combined strategy complies with the requirements of clinical testing and has proper clinical application value.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"CHST6\" OR \"Macular dystrophy, corneal\"",
+    "query.intr": "\"lipoic acid\" OR \"alpha-lipoic acid\" OR \"Biletan\" OR \"liponic acid\" OR \"Thioctsaeure\" OR \"Thioktsaeure\" OR \"Thioctic acid\" OR \"Thioctansaeure\" OR \"alpha-Liponsaeure\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "587f4208e4679541967fed3e94797c7412d06e1c7288cb947d89b00e475a862d",
+   "fetched_at_utc": "2026-11-20T17:50:28Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

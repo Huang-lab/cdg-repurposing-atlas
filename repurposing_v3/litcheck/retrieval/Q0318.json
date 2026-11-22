@@ -1,0 +1,107 @@
+{
+ "pair_id": "Q0318",
+ "gene": "TGDS",
+ "intervention_id": "N:717",
+ "intervention_name": "achromobactin",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "O95455",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "dTDP-D-glucose 4,6-dehydratase"
+   ],
+   "alternative_short": [],
+   "recommended": "UDP-D-glucose 4,6-dehydratase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Catel-Manzke syndrome"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:61346",
+  "chebi_label": "achromobactin",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TGDS",
+   "UDP-D-glucose 4,6-dehydratase",
+   "dTDP-D-glucose 4,6-dehydratase"
+  ],
+  "intervention_terms": [
+   "achromobactin",
+   "1-[1-carboxylato-3-({(3R)-3-carboxylato-5-[2-(2-carboxylato-2-hydroxy-5-oxopyrrolidin-1-yl)ethoxy]-3-hydroxy-5-oxopentanoyl}amino)propyl]-2-hydroxy-5-oxopyrrolidine-2-carboxylate"
+  ],
+  "condition_terms": [
+   "TGDS",
+   "Catel-Manzke syndrome"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TGDS\" OR \"UDP-D-glucose 4,6-dehydratase\" OR \"dTDP-D-glucose 4,6-dehydratase\") AND TITLE_ABS:(\"achromobactin\" OR \"1-[1-carboxylato-3-({(3R)-3-carboxylato-5-[2-(2-carboxylato-2-hydroxy-5-oxopyrrolidin-1-yl)ethoxy]-3-hydroxy-5-oxopentanoyl}amino)propyl]-2-hydroxy-5-oxopyrrolidine-2-carboxylate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "9cd8bd9f3b08aaacd2385f27832dfacc01003391df97d0902e70c15282cb6b9b",
+   "fetched_at_utc": "2026-11-20T18:07:21Z"
+  },
+  "q2": {
+   "query": "(\"TGDS\" OR \"UDP-D-glucose 4,6-dehydratase\" OR \"dTDP-D-glucose 4,6-dehydratase\") AND (\"achromobactin\" OR \"1-[1-carboxylato-3-({(3R)-3-carboxylato-5-[2-(2-carboxylato-2-hydroxy-5-oxopyrrolidin-1-yl)ethoxy]-3-hydroxy-5-oxopentanoyl}amino)propyl]-2-hydroxy-5-oxopyrrolidine-2-carboxylate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "4e4cfe42211737bd79808877b67b9539911a13e39e24b77b4bfa13e569fdca09",
+   "fetched_at_utc": "2026-11-20T18:07:21Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TGDS\" OR \"Catel-Manzke syndrome\"",
+    "query.intr": "\"achromobactin\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "cebeede6c300d883cf27c1f87ae35878a4a92af1cb89b5292391913cd12d6125",
+   "fetched_at_utc": "2026-11-20T18:07:22Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "1-[1-carboxylato-3-({(3R)-3-carboxylato-5-[2-(2-carboxylato-2-hydroxy-5-oxopyrrolidin-1-yl)ethoxy]-3-hydroxy-5-oxopentanoyl}amino)propyl]-2-hydroxy-5-oxopyrrolidine-2-carboxylate",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

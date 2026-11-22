@@ -1,0 +1,429 @@
+{
+ "pair_id": "Q0181",
+ "gene": "B3GALT6",
+ "intervention_id": "N:1478",
+ "intervention_name": "sucrose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q96L58",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GAG GalTII",
+    "Galactosyltransferase II",
+    "Galactosylxylosylprotein 3-beta-galactosyltransferase",
+    "UDP-Gal:betaGal beta 1,3-galactosyltransferase polypeptide 6"
+   ],
+   "alternative_short": [],
+   "recommended": "Beta-1,3-galactosyltransferase 6",
+   "recommended_short": [
+    "Beta-1,3-GalTase 6",
+    "Beta3Gal-T6",
+    "Beta3GalT6"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Ehlers-Danlos syndrome, spondylodysplastic type, 2",
+   "Spondyloepimetaphyseal dysplasia with joint laxity, 1, with or without fractures",
+   "Al-Gazali syndrome"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17992",
+  "chebi_label": "sucrose",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "B3GALT6",
+   "Beta-1,3-galactosyltransferase 6",
+   "Beta-1,3-GalTase 6",
+   "Beta3Gal-T6",
+   "Beta3GalT6",
+   "GAG GalTII",
+   "Galactosyltransferase II",
+   "Galactosylxylosylprotein 3-beta-galactosyltransferase",
+   "UDP-Gal:betaGal beta 1,3-galactosyltransferase polypeptide 6"
+  ],
+  "intervention_terms": [
+   "sucrose",
+   "beta-D-fructofuranosyl alpha-D-glucopyranoside",
+   "sacarosa",
+   "Sacharose",
+   "Cane sugar",
+   "Saccharose",
+   "table sugar",
+   "White sugar",
+   "beta-D-Fruf-(21)-alpha-D-Glcp"
+  ],
+  "condition_terms": [
+   "B3GALT6",
+   "Ehlers-Danlos syndrome, spondylodysplastic type, 2",
+   "Spondyloepimetaphyseal dysplasia with joint laxity, 1, with or without fractures",
+   "Al-Gazali syndrome"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"B3GALT6\" OR \"Beta-1,3-galactosyltransferase 6\" OR \"Beta-1,3-GalTase 6\" OR \"Beta3Gal-T6\" OR \"Beta3GalT6\" OR \"GAG GalTII\" OR \"Galactosyltransferase II\" OR \"Galactosylxylosylprotein 3-beta-galactosyltransferase\" OR \"UDP-Gal:betaGal beta 1,3-galactosyltransferase polypeptide 6\") AND TITLE_ABS:(\"sucrose\" OR \"beta-D-fructofuranosyl alpha-D-glucopyranoside\" OR \"sacarosa\" OR \"Sacharose\" OR \"Cane sugar\" OR \"Saccharose\" OR \"table sugar\" OR \"White sugar\" OR \"beta-D-Fruf-(21)-alpha-D-Glcp\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "2ac59021a5b8e340a6e624fb2d5c02467a9c52b67589520f6e02de0c762c1599",
+   "fetched_at_utc": "2026-11-20T17:58:46Z"
+  },
+  "q2": {
+   "query": "(\"B3GALT6\" OR \"Beta-1,3-galactosyltransferase 6\" OR \"Beta-1,3-GalTase 6\" OR \"Beta3Gal-T6\" OR \"Beta3GalT6\" OR \"GAG GalTII\" OR \"Galactosyltransferase II\" OR \"Galactosylxylosylprotein 3-beta-galactosyltransferase\" OR \"UDP-Gal:betaGal beta 1,3-galactosyltransferase polypeptide 6\") AND (\"sucrose\" OR \"beta-D-fructofuranosyl alpha-D-glucopyranoside\" OR \"sacarosa\" OR \"Sacharose\" OR \"Cane sugar\" OR \"Saccharose\" OR \"table sugar\" OR \"White sugar\" OR \"beta-D-Fruf-(21)-alpha-D-Glcp\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 395,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "c495424f59c467cde79cd4ae8ec48fa7181c7d711598f01626008b4be372f689",
+   "fetched_at_utc": "2026-11-20T17:58:47Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39913180",
+    "pmid": "39913180",
+    "pmcid": "PMC11801798",
+    "doi": "10.7554/elife.86931",
+    "year": "2025",
+    "first_publication_date": "2025-02-06",
+    "journal": "eLife",
+    "title": "The Mycobacterium ulcerans toxin mycolactone causes destructive Sec61-dependent loss of the endothelial glycocalyx and vessel basement membrane to drive skin necrosis.",
+    "abstract": "The drivers of tissue necrosis in Mycobacterium ulcerans infection (Buruli ulcer disease) have historically been ascribed solely to the directly cytotoxic action of the diffusible exotoxin, mycolactone. However, its role in the clinically evident vascular component of disease aetiology remains poorly explained. We have now dissected mycolactone's effects on human primary vascular endothelial cells in vitro. We show that mycolactone-induced changes in endothelial morphology, adhesion, migration, and permeability are dependent on its action at the Sec61 translocon. Unbiased quantitative proteomics identified a profound effect on proteoglycans, driven by rapid loss of type II transmembrane proteins of the Golgi, including enzymes required for glycosaminoglycan (GAG) synthesis, combined with a reduction in the core proteins themselves. Loss of the glycocalyx is likely to be of particular mechanistic importance, since knockdown of galactosyltransferase II (beta-1,3-galactotransferase 6; B3GALT6), the GAG linker-building enzyme, phenocopied the permeability and phenotypic changes induced by mycolactone. Additionally, mycolactone depleted many secreted basement membrane components and microvascular basement membranes were disrupted in vivo during M. ulcerans infection in the mouse model. Remarkably, exogenous addition of laminin-511 reduced endothelial cell rounding, restored cell attachment and reversed the defective migration caused by mycolactone. Hence supplementing mycolactone-depleted extracellular matrix may be a future therapeutic avenue, to improve wound healing rates.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR619041",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2023.02.21.529382",
+    "year": "2023",
+    "first_publication_date": "2023-02-21",
+    "journal": "bioRxiv",
+    "title": "Mycolactone causes destructive Sec61-dependent loss of the endothelial glycocalyx and vessel basement membrane: a new indirect mechanism driving tissue necrosis in Mycobacterium ulcerans infection",
+    "abstract": "The drivers of tissue necrosis in Mycobacterium ulcerans infection (Buruli ulcer disease) have historically been ascribed solely to the directly cytotoxic action of the diffusible exotoxin, mycolactone. However, its role in the clinically-evident vascular component of disease aetiology remains poorly explained. We have now dissected mycolactone’s effects on primary vascular endothelial cells in vitro and in vivo . We show that mycolactone-induced changes in endothelial morphology, adhesion, migration, and permeability are dependent on its action at the Sec61 translocon. Unbiased quantitative proteomics identified a profound effect on proteoglycans, driven by rapid loss of type II transmembrane proteins of the Golgi, including enzymes required for glycosaminoglycan (GAG) synthesis, combined with a reduction in the core proteins themselves. Loss of the glycocalyx is likely to be of particular mechanistic importance, since knockdown of galactosyltransferase II (beta-1,3-galactotransferase 6; B3GALT6), the GAG linker-building enzyme, phenocopied the permeability and phenotypic changes induced by mycolactone. Additionally, mycolactone depleted many secreted basement membrane components and microvascular basement membranes were disrupted in vivo . Remarkably, exogenous addition of laminin-511 reduced endothelial cell rounding, restored cell attachment and reversed the defective migration caused by mycolactone. Hence supplementing mycolactone-depleted extracellular matrix may be a future therapeutic avenue, to improve wound healing rates.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38065100",
+    "pmid": "38065100",
+    "pmcid": "PMC10872305",
+    "doi": "10.1016/j.ccell.2023.11.008",
+    "year": "2024",
+    "first_publication_date": "2023-12-07",
+    "journal": "Cancer cell",
+    "title": "B3GALT6 promotes dormant breast cancer cell survival and recurrence by enabling heparan sulfate-mediated FGF signaling.",
+    "abstract": "Breast cancer mortality results from incurable recurrences thought to be seeded by dormant, therapy-refractory residual tumor cells (RTCs). Understanding the mechanisms enabling RTC survival is therefore essential for improving patient outcomes. Here, we derive a dormancy-associated RTC signature that mirrors the transcriptional response to neoadjuvant therapy in patients and is enriched for extracellular matrix-related pathways. In vivo CRISPR-Cas9 screening of dormancy-associated candidate genes identifies the galactosyltransferase B3GALT6 as a functional regulator of RTC fitness. B3GALT6 is required for glycosaminoglycan (GAG) linkage to proteins to generate proteoglycans, and its germline loss of function in patients causes skeletal dysplasias. We find that B3GALT6-mediated biosynthesis of heparan sulfate GAGs predicts poor patient outcomes and promotes tumor recurrence by enhancing dormant RTC survival in multiple contexts, and does so via a B3GALT6-heparan sulfate/HS6ST1-heparan 6-O-sulfation/FGF1-FGFR2 signaling axis. These findings implicate B3GALT6 in cancer and nominate FGFR2 inhibition as a promising approach to eradicate dormant RTCs and prevent recurrence.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36936701",
+    "pmid": "36936701",
+    "pmcid": "PMC10020679",
+    "doi": "10.1016/j.sjbs.2023.103612",
+    "year": "2023",
+    "first_publication_date": "2023-03-02",
+    "journal": "Saudi journal of biological sciences",
+    "title": "Isolation and characterization of Lactobacillus casei A14.2, a strain with immunomodulating activity on Apis mellifera.",
+    "abstract": "Considering the economic and environmental role played by bees and their present threats it is necessary to develop food supplements favoring their health. The aim of this work was to isolate and characterize an immunomodulating probiotic capable to improve the health of honeybee colonies. For this purpose, bacterial strains were isolated from Apis mellifera bees (N = 180) obtained at three apiaries. A total of 44 strains were isolated and 9 of them were identified as Lactobacillus having the capacity to grow under saccharose osmotic stress, at pH 4.0 and possessing a wide susceptibility to antibiotics. Results allowed to select two strains but finally only one of them, strain A14.2 showed a very significant immunomodulating activity. This strain increased the expression of mRNA codifying the antimicrobial peptides 24 h post-administration. We evaluated its growth kinetics under aerobic and microaerobic conditions and its survival in the presence of high concentrations of saccharose. Results demonstrated that Lactobacillus casei A14.2 strain was highly tolerant to oxygen and that it was able to adapt to saccharose enriched environments (50% and 100% w/v). Finally, L. casei A14.2 strain was administered monthly during summer and early fall to 4 honeybee colonies (2 controls and 2 treatments). The results showed a gradual sustained decrease of infestation (p < 0.05) by the pathogenic Nosema spp. but no reduction in the infestation by the mite Varroa destructor. These results suggest that the administration of this potential probiotic, may increase the resistance of honeybee colonies to infectious diseases caused by Nosema spp.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40450047",
+    "pmid": "40450047",
+    "pmcid": "PMC12126501",
+    "doi": "10.1038/s41598-025-02215-4",
+    "year": "2025",
+    "first_publication_date": "2025-05-31",
+    "journal": "Scientific reports",
+    "title": "Transcriptomic profiles reveal hormonal regulation of sugar-induced stolon initiation in potato.",
+    "abstract": "Potato (Solanum tuberosum L.) is one of the world's most important non-cereal food crops, with stolon development playing a crucial role in determining tuber yield. While some studies have examined the effects of sugars on potato stolon growth, their influence-particularly that of sucrose-on early stolon development remains unclear. Furthermore, the regulatory role of plant hormones in this process has yet to be established. Using a combination of in vitro culture, transcriptomics, gene expression analysis, and biochemical approaches, we investigated the contribution of sucrose (3% or 8%) on potato seedling stem nodes and stolon initials through phenotypic observation, RNA sequencing (RNA-seq), comparison of expression patterns, and hormone quantification. Firstly, compared to other types of sugars, we found that high concentrations of sucrose were the most effective in inducing stolon initial formation in potato seedlings. Furthermore, RNA-seq data showed that high sucrose levels significantly up-regulated the expression of genes involved in sugar metabolism and plant hormone metabolism. Additionally, the development of stem nodes and stolon initials under high sucrose conditions was also closely linked to hormone metabolism. Notably, high sucrose concentrations contributed to stem node and stolon initial development by modulating the IAA, CK, and GA signaling pathways. Based on the endogenous hormone measurement, and exogenous hormone application, together with heterologous overexpression of a potato Auxin response factor 9 (StARF9), we concluded that the early development of potato stolons was regulated by plant hormones, particularly auxin. In summary, this study elucidates the hormonal regulation of stolon initiation under high sucrose concentrations, offering a theoretical foundation and potential targets for in vitro culture and genetic improvement of potato.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41370830",
+    "pmid": "41370830",
+    "pmcid": "PMC12848863",
+    "doi": "10.1158/2159-8290.cd-25-0919",
+    "year": "2026",
+    "first_publication_date": "2026-04-01",
+    "journal": "Cancer discovery",
+    "title": "Residual Breast Cancer Cells Co-opt SOX5-Driven Endochondral Ossification to Maintain Dormancy.",
+    "abstract": "Recurrent breast cancer accounts for most disease-associated mortality and can develop decades after primary tumor therapy. Recurrences arise from residual tumor cells (RTC) that can evade therapy in a dormant state; however, the mechanisms enforcing dormancy in RTCs are poorly understood. CRISPR-Cas9 screening identified the transcription factors SOX5 and SOX6 as functional regulators of tumor recurrence. Loss of SOX5 accelerated recurrence at both local and metastatic sites and promoted dormancy escape in both therapy-associated and microenvironment-induced contexts. Remarkably, SOX5 drove dormant RTCs to adopt a cartilage-dependent bone development program, termed endochondral ossification, which was confirmed by [18F]NaF-positron emission tomography (PET) imaging and reversed in recurrent tumors escaping dormancy. Consistent with findings in mice, osteochondrogenic expression signatures in patients were enriched in residual disease following neoadjuvant therapy, and their enrichment in primary breast cancers predicted improved recurrence-free survival. These findings identify SOX5-dependent mesodermal transdifferentiation as an adaptive mechanism that prevents recurrence by reinforcing tumor cell dormancy. Significance Our study reveals a SOX5-mediated endochondral ossification program that maintains transdifferentiated breast cancer RTCs in a dormant state and predicts recurrence risk. Incorporating [18F]NaF-PET as an imaging-based readout of this process could stratify patients for minimal residual disease-targeting or dormancy-enforcing treatments, offering a transformative approach to personalize care for breast cancer survivors. See related commentary by Gonçalves and Correia, p. 626.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41470747",
+    "pmid": "41470747",
+    "pmcid": "PMC12736556",
+    "doi": "10.3390/plants14243868",
+    "year": "2025",
+    "first_publication_date": "2025-12-18",
+    "journal": "Plants (Basel, Switzerland)",
+    "title": "Integrated Multi-Omics Reveals the Molecular Basis Underlying Wheat Grain Development and Identifies TaYAK1-2D as a Positive Grain Weight Regulator.",
+    "abstract": "Grain weight, a highly heritable yield component, is a primary breeding target for enhancing wheat productivity. Unraveling the molecular dynamics underlying grain development is essential for identifying key regulators controlling this trait. In this study, we employed an integrated multi-omics approach to analyze transcriptomic and proteomic profiles in developing grains using pairwise near-isogenic lines with contrasting grain weight across four grain developmental stages. Our analysis revealed that early grain development, particularly at 7 days post-anthesis, serves as a critical window during which differential regulation of genes and proteins involved in carbohydrate biosynthesis and metabolic pathways establishes the final grain weight. By combining weighted gene co-expression network analysis (WGCNA) and K-means clustering, we identified a grain weight-associated module and pinpointed four high-confidence candidate genes. Among these, TaYAK1-2D, which encodes a YAK family protein kinase, was functionally validated as a positive regulator of grain weight through mutational analysis. Sequence analysis revealed two major natural haplotypes of TaYAK1-2D, with TaYAK1-2D-Hap2 being significantly associated with higher grain weight across multiple environments. Our findings not only delineate a crucial metabolic window governing grain weight but also provide both a novel genetic target and a practical haplotype marker for molecular breeding aimed at yield improvement in wheat.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42539848",
+    "pmid": "42539848",
+    "pmcid": "PMC13424727",
+    "doi": "10.1016/j.pld.2026.04.006",
+    "year": "2026",
+    "first_publication_date": "2026-04-28",
+    "journal": "Plant diversity",
+    "title": "The first telomere-to-telomere genome assembly of the soybean male-sterile germplasm 88-428BY by massive parallel sequencing.",
+    "abstract": "Soybean (Glycine max) is a key source of plant protein and oil, yet genomic resources for male-sterile germplasms remain scarce. This study addresses this gap by presenting the first telomere-to-telomere (T2T) genome assembly of the landrace soybean 88-428BY, a Chinese photoperiod-sensitive genic male sterility (PGMS) germplasm with photoperiod-dependent fertility. Using a hybrid strategy combining PacBio HiFi, Oxford Nanopore ultra-long reads, and Hi-C scaffolding, we generated a high-quality reference genome of 1.01 Gb (N50 = 52.05 Mb), achieving 99.88% BUSCO completeness and assembling telomeres at both ends of 80% of the chromosomes. Annotation revealed 55,292 protein-coding genes and a high repetitive content (63.03%), which was dominated by LTR retrotransposons. Comparative genomics identified 35,236 structural variations (SVs), with hotspot regions harboring genes showing suppressed expression. Transcriptomic analysis under long-day and short-day conditions uncovered co-expression modules enriched in flavonoid biosynthesis and protease inhibitors, alongside key transcription factors (e.g., NAC25, ERF113) potentially associated with fertility regulation. This T2T genome provides a critical resource for elucidating the molecular basis of photoperiod-sensitive male sterility and advancing functional genomics and molecular breeding in soybean.",
+    "has_abstract": true,
+    "pub_types": [
+     "brief-report",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38104635",
+    "pmid": "38104635",
+    "pmcid": "PMC10923008",
+    "doi": "10.1016/j.jhep.2023.11.030",
+    "year": "2024",
+    "first_publication_date": "2023-12-15",
+    "journal": "Journal of hepatology",
+    "title": "Battle of the biopsies: Role of tissue and liquid biopsy in hepatocellular carcinoma.",
+    "abstract": "The diagnosis and management of hepatocellular carcinoma (HCC) have improved significantly in recent years. With the introduction of immunotherapy-based combination therapy, there has been a notable expansion in treatment options for patients with unresectable HCC. Simultaneously, innovative molecular tests for early detection and management of HCC are emerging. This progress prompts a key question: as liquid biopsy techniques rise in prominence, will they replace traditional tissue biopsies, or will both techniques remain relevant? Given the ongoing challenges of early HCC detection, including issues with ultrasound sensitivity, accessibility, and patient adherence to surveillance, the evolution of diagnostic techniques is more relevant than ever. Furthermore, the accurate stratification of HCC is limited by the absence of reliable biomarkers which can predict response to therapies. While the advantages of molecular diagnostics are evident, their potential has not yet been fully harnessed, largely because tissue biopsies are not routinely performed for HCC. Liquid biopsies, analysing components such as circulating tumour cells, DNA, and extracellular vesicles, provide a promising alternative, though they are still associated with challenges related to sensitivity, cost, and accessibility. The early results from multi-analyte liquid biopsy panels are promising and suggest they could play a transformative role in HCC detection and management; however, comprehensive clinical validation is still ongoing. In this review, we explore the challenges and potential of both tissue and liquid biopsy, highlighting that these diagnostic methods, while distinct in their approaches, are set to jointly reshape the future of HCC management.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41331913",
+    "pmid": "41331913",
+    "pmcid": "PMC12781580",
+    "doi": "10.1186/s12864-025-12386-z",
+    "year": "2025",
+    "first_publication_date": "2025-12-03",
+    "journal": "BMC genomics",
+    "title": "Rice miRNA-mediated trans-kingdom gene regulation in pathogenic and symbiotic fungal interactions.",
+    "abstract": "BACKGROUND: The trans-kingdom movement of microRNAs (miRNAs) is a key regulatory mechanism in plant biotic interactions, influencing and modulating both pathogenic virulence and symbiotic relationships. This study employed bioinformatic analysis to predict the role of rice (Oryza sativa L.) miRNAs in regulating gene expression during interactions with the pathogenic fungi Rhizoctonia solani (R. solani) and Magnaporthe oryzae (M. oryzae), as well as the symbiotic fungus Rhizophagus irregularis (R. irregularis). RESULTS: Previously reported and up-regulated rice miRNAs were identified from the literature during inoculation, and their target genes were predicted in the fungal transcriptomes. The KEGG pathway and GO enrichment analyses revealed that rice miRNAs could target genes crucial for pathogen metabolism (e.g., carbohydrate, amino acid, lipid, and xenobiotic), genetic information processing, and essential cellular processes (e.g., signal transduction, transport, catabolism, and cell growth and death), potentially impairing fungal virulence and survival. The osa-miR171 family is predicted to regulate R. irregularis genes involved in protein serine/threonine kinase activity, antiporter activity, cell division, TAP complex binding, and O-acetylhomoserine sulfhydrylase activity during symbiosis. Additionally, the osa-miR171 family targets key rice genes such as phosphate transporter, NSP2, and SCR, involved in nutrient transport, common symbiosis signaling, and root development, respectively, which are likely important for forming and regulating a symbiotic relationship. The qRT‒PCR results confirmed the up-regulation of osa-miR171h (symbiosis-related) and osa-miR167d-5p (pathogen-responsive) in rice roots inoculated with R. irregularis. CONCLUSIONS: These findings highlight the significant role of trans-kingdom RNA regulation in plant–microbe interactions, contributing to understanding the molecular regulation, distinctions, and similarities between pathogenic and symbiotic relationships in plants. This initial study performs the first comparative trans-kingdom sRNA analysis in rice, successfully predicting and distinguishing the molecular mechanisms that drive virulence versus mutualism. This work also lays the groundwork for developing novel strategies to enhance plant disease resistance, foster beneficial symbiotic interactions, and ultimately boost agricultural yields.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42092952",
+    "pmid": "42092952",
+    "pmcid": "PMC13317211",
+    "doi": "10.1186/s13062-026-00778-4",
+    "year": "2026",
+    "first_publication_date": "2026-05-06",
+    "journal": "Biology direct",
+    "title": "Multi-omics analysis of deep brain stimulation associated with brain-gut axis modulation and symptom amelioration in a Parkinson's disease mouse model.",
+    "abstract": "This study aimed to systematically elucidate the molecular mechanisms underlying PD-associated brain-gut dysfunction through multi-omics analyses and to evaluate the therapeutic potential of combined Deep Brain Stimulation (DBS) and Brain-Computer Interface (BCI) interventions. Transcriptomic and 16S rRNA datasets from Gene Expression Omnibus (GEO) and Sequence Read Archive (SRA) were integrated and analyzed using DESeq2, limma, Gene Set Enrichment Analysis (GSEA), and PICRUSt2 to identify disrupted pathways and microbial functional features. In the 1-Methyl-4-phenyl-1,2,3,6-tetrahydropyridine (MPTP)-induced PD mouse model, four groups (Normal, MPTP, MPTP + DBS, and MPTP + DBS+BCI) were assessed using behavioral testing, Local Field Potentials (LFP) recordings, molecular assays, and histological analysis. The findings revealed synaptic damage and metabolic pathway disruptions in PD brains, accompanied by reduced abundance of Short-Chain Fatty Acid (SCFA)-producing gut microbes. Combined DBS and BCI markedly improved motor deficits, suppressed aberrant β oscillations, restored gut barrier integrity and microbial homeostasis, and reduced pathological α-synuclein (αSyn) aggregation. Collectively, these results demonstrate that DBS + BCI is associated with improvements across neural, microbial and inflammatory readouts, supporting a correlative brain-gut-immune framework.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40722782",
+    "pmid": "40722782",
+    "pmcid": "PMC12292389",
+    "doi": "10.3390/biomedicines13071712",
+    "year": "2025",
+    "first_publication_date": "2025-07-14",
+    "journal": "Biomedicines",
+    "title": "High-Fat-Diet-Induced Metabolic Disorders: An Original Cause for Neurovascular Uncoupling Through the Imbalance of Glutamatergic Pathways.",
+    "abstract": "Backgrounds/Objective: The impact of metabolic disturbances induced by an unbalanced diet on cognitive decline in mid-life is now widely observed, although the mechanisms are not well identified. Here we report that glutamatergic vasoactive pathways are a key feature of high-fat-diet (HFD)-induced neurogliovascular uncoupling in mice. Methods: C57Bl6/J mice are fed either with normal diet (ND) or high-fat diet (HFD) during 6 or 12 months and characterized for metabolic status. Cerebral vascular tree from pial to intraparenchymal arteries, is investigated with Halpern's arteriography and with differential interference contrast infrared imaging of brain slices. Results: A 70% alteration in the myogenic tone of the basilar artery is observed as early as 6 months (M6) after the HFD. Infrared imaging revealed a 77% reduction in the glutamate-induced vasodilation of intraparenchymal arterioles appearing after 12 months (M12) of the HFD. The respective contributions of enzymes involved in glutamatergic pathways were altered as a function of HFD and time. The decrease in astrocytic COX I observed at M6 was followed by a loss of neuronal COX II and a compensatory action of NOS at M12. Conclusions: This HFD-induced neurogliovascular uncoupling pathway offers therapeutic targets to consider for improving cerebral vasoactive functions while preventing peripheral metabolic disturbances.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32703234",
+    "pmid": "32703234",
+    "pmcid": "PMC7379813",
+    "doi": "10.1186/s12974-020-01895-1",
+    "year": "2020",
+    "first_publication_date": "2020-07-23",
+    "journal": "Journal of neuroinflammation",
+    "title": "The glycosyltransferase EXTL2 promotes proteoglycan deposition and injurious neuroinflammation following demyelination.",
+    "abstract": "Background Chondroitin sulfate proteoglycans (CSPGs) are potent inhibitors of axonal regrowth and remyelination. More recently, they have also been highlighted as a modulator of macrophage infiltration into the central nervous system in experimental autoimmune encephalomyelitis, an inflammatory model of multiple sclerosis. Methods We interrogated results from single nucleotide polymorphisms (SNPs) lying in or close to genes regulating CSPG metabolism in the summary results from two publicly available systematic studies of multiple sclerosis (MS) genetics. A demyelinating injury model in the spinal cord of exostosin-like 2 deficient (EXTL2-/-) mice was used to investigate the effects of dysregulation of EXTL2 on remyelination. Cell cultures of bone marrow-derived macrophages and primary oligodendrocyte precursor cells and neurons were supplemented with purified CSPGs or conditioned media to assess potential mechanisms of action. Results The strongest evidence for genetic association was seen for SNPs mapping to the region containing the glycosyltransferase exostosin-like 2 (EXTL2), an enzyme that normally suppresses CSPG biosynthesis. Six of these SNPs showed genome-wide significant evidence for association in one of the studies with concordant and nominally significant effects in the second study. We then went on to show that a demyelinating injury to the spinal cord of EXTL2-/- mice resulted in excessive deposition of CSPGs in the lesion area. EXTL2-/- mice had exacerbated axonal damage and myelin disruption relative to wild-type mice, and increased representation of microglia/macrophages within lesions. In tissue culture, activated bone marrow-derived macrophages from EXTL2-/- mice overproduce tumor necrosis factor α (TNFα) and matrix metalloproteinases (MMPs). Conclusions These results emphasize CSPGs as a prominent modulator of neuroinflammation and they highlight CSPGs accumulating in lesions in promoting axonal injury.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42249280",
+    "pmid": "42249280",
+    "pmcid": "PMC13628809",
+    "doi": "10.1186/s12870-026-09110-8",
+    "year": "2026",
+    "first_publication_date": "2026-06-05",
+    "journal": "BMC plant biology",
+    "title": "Molecular and physiological characterization of two sunflower near-isogenic lines with contrasting haplotypes for leaf senescence.",
+    "abstract": "Background Leaf senescence is regulated by several genetic mechanisms and environmental factors. During senescence, cellular organelles are degraded and chlorophylls are lost. Concomitantly, macromolecules are broken down into smaller molecules that are transported into tissues like seeds, a process called nutrient remobilization. By reducing photosynthesis and increasing nutrient remobilization, senescence affects seed yield and seed protein. Moreover, its understanding is relevant for agro-ecology, because it could increase nitrogen use efficiency. Sunflower, the fourth oilseed worldwide, is characterized by low water and nitrogen requirements. It shows rapid onset of senescence after anthesis, which hinders its productivity. In this crop, the interaction among senescence, water stress and cover crops for green manure has already been explored from an agronomic perspective. Here, we studied this interaction at the molecular level by comparing morpho-physiological traits and biochemical responses, transcriptome and metabolome of two sunflower near-isogenic lines with contrasting haplotypes for the senescence related LES10.179 QTL. We characterized our plants under water stress and in presence of residues of two cover crops, namely vetch and rye. Results The overall response to drought in our findings revealed several novel insights, such as the global decrease of secondary metabolites and the involvement of potentially antioxidant minor compounds. The characterization of the LES10.179 QTL, instead, suggested that senescence was likely controlled by a homolog to NYC1, a gene involved in chlorophyll degradation. The LES10.179 QTL also affected seed protein content: the haplotype associated with early senescence lowered it, the other one acting the opposite way. Cover crops had a minor impact on molecular profiles, and no interactive effects were observed between drought and the LES10.179 QTL. Conclusions This is the first characterization of a QTL associated with leaf senescence in sunflower. This QTL has also an impact on seed protein content and it is not affected by drought. Therefore, it could prove especially useful for breeding applications. Anyway, further evidence is needed to precisely state whether the observed stay-green phenotype is functional or cosmetic.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41798743",
+    "pmid": "41798743",
+    "pmcid": "PMC12960541",
+    "doi": "10.3389/fcimb.2026.1752304",
+    "year": "2026",
+    "first_publication_date": "2026-02-19",
+    "journal": "Frontiers in cellular and infection microbiology",
+    "title": "The pathogenicity and future treatment strategies of Candida albicans.",
+    "abstract": "Candida albicans (C. albicans) is a major pathogenic fungus that severely impacts on human health. This review systematically elaborates on the key pathogenic processes of C. albicans, starting with its colonization, morphological transformation and biofilm formation under different carbon sources. The interaction between C. albicans and host immunity, including the role of PRRs, host genetics and immune polymorphisms, and trained immunity. Candidalysin regulating cAMP/PKA signaling pathway of C. albicans hyphae-biofilm transformation, the interaction between C. albicans and bacteria, as well as mucosal and invasive C. albicans infections, persister cells in anti-C. albicans therapy, emerging biology and pathogenicity aspects, epigenetic and chromatin regulation of host-drug adaptation, and strain-specific heterogeneity in pathogenicity, biofilm traits and drug susceptibility. Additionally, it summarizes novel therapeutic strategies, emphasizing probiotics and antimicrobial peptides (AMPs), and combination strategies with novel targeted therapy and traditional anti-fungal therapy to improve the survival of patients with Candida albicans infection. It systematically and comprehensively summarizes the pathogenicity of C. albicans and the possible therapeutic targets, providing new ideas for the development of novel antifungal drugs in the future.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"B3GALT6\" OR \"Ehlers-Danlos syndrome, spondylodysplastic type, 2\" OR \"Spondyloepimetaphyseal dysplasia with joint laxity, 1, with or without fractures\" OR \"Al-Gazali syndrome\"",
+    "query.intr": "\"sucrose\" OR \"beta-D-fructofuranosyl alpha-D-glucopyranoside\" OR \"sacarosa\" OR \"Sacharose\" OR \"Cane sugar\" OR \"Saccharose\" OR \"table sugar\" OR \"White sugar\" OR \"beta-D-Fruf-(21)-alpha-D-Glcp\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "3177e1bad23d3483433c7c7c503c42f29ca449dd63d9408da2511b9151942c9f",
+   "fetched_at_utc": "2026-11-20T17:58:47Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

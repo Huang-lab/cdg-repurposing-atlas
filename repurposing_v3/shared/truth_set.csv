@@ -1,0 +1,34 @@
+truth_id,gene,intervention,aliases,intervention_class,mechanism_class,evidence_tier,label,source_table_id,notes
+T01,MPI,D-mannose,mannose;alpha-D-mannose,nutrient,bypass_supplementation (hexokinase route),A,positive_strict,B01,guideline-supported oral mannose; IV not equivalent
+T02,PGM1,D-galactose,galactose,nutrient,bypass_supplementation (UDP-Gal/UDP-Glc supply),A,positive_strict,B02,prospective and case evidence
+T03,SLC35A2,D-galactose,galactose,nutrient,substrate_augmentation (residual transport),B,positive_strict,B03,open-label series; heterogeneous; mosaicism confounds
+T04,SLC35C1,L-fucose,fucose;alpha-L-fucose;beta-L-fucose,nutrient,substrate_augmentation (residual transport),B,positive_strict,B04,human case evidence; variable response
+T05,GFUS,L-fucose,fucose;alpha-L-fucose;beta-L-fucose,nutrient,bypass_supplementation (fucose salvage),B,positive_strict,B05,case-based
+T06,SLC39A8,manganese,Mn;manganese(II);manganese sulfate,cofactor,cofactor_replacement,B,positive_strict,B06,case-based; neurotoxicity risk
+T07,TMEM165,manganese;D-galactose,Mn;galactose,cofactor,cofactor_replacement,B,positive_strict,B07,patient report plus cell models; combination
+T08,CAD,uridine,uridine triacetate;uridine monophosphate,nutrient,bypass_supplementation (pyrimidine salvage),B,positive_strict,B08,small human series; CAD-CDG classification debated
+T09,G6PC3,empagliflozin,,repurposed_drug,"metabolite_lowering (1,5-anhydroglucitol)",A,positive_strict,C01,human observational; mechanism specific
+T10,SLC37A4,empagliflozin,,repurposed_drug,"metabolite_lowering (1,5-anhydroglucitol)",A,positive_strict,C01,recessive SLC37A4 only
+T11,PIGM,sodium phenylbutyrate,phenylbutyrate;4-phenylbutyric acid;sodium butyrate;butyrate;glycerol phenylbutyrate,repurposed_drug,"transcriptional_rescue (promoter variant, HDAC inhibition)",B,positive_strict,C02,single patient plus molecular rescue; promoter-specific
+T12,DHDDS,miglustat,N-butyldeoxynojirimycin,repurposed_drug,substrate_reduction_or_downstream (GM1/lysosomal),B,positive_strict,C03,partial patient-cell rescue; exposure not bridged
+T13,FKRP,ribitol,,investigational_nutrient,bypass_supplementation (CDP-ribitol),C,positive_weak,B09,mouse efficacy; human PK only
+T14,SRD5A3,atorvastatin,,repurposed_drug,substrate_balance (polyprenol:dolichol),C,positive_weak,C04,weak patient-cell and animal signal
+T15,DPAGT1,prochlorperazine,,repurposed_drug,downstream_modifier (D2 pathway),C,positive_weak,C05,fly genetic and pharmacological support
+T16,NGLY1,lithium,lithium carbonate;lithium citrate,repurposed_drug,downstream_modifier (GSK3),C,positive_weak,C06,fly and genetic modifier
+T17,NGLY1,trimipramine,,repurposed_drug,downstream_modifier,C,positive_weak,C07,fly only
+T18,MAN1B1,ibuprofen,,repurposed_drug,downstream_modifier,C,positive_weak,C08,"conference abstract, fly"
+T19,PIGA,quetiapine,,repurposed_drug,downstream_modifier,C,positive_weak,C09,fly eye only
+T20,NUS1,hydroxypropyl-beta-cyclodextrin,HPBCD;cyclodextrin,repurposed_drug,downstream_modifier (lipid trafficking),C,positive_weak,C10,zebrafish plus patient-cell pathology
+T21,PMM2,govorestat,AT-007,investigational_drug,aldose_reductase_inhibition,C,positive_weak,C11,uncontrolled single patient
+T22,GFPT1,pyridostigmine,,repurposed_drug,symptomatic_neuromuscular,S,symptomatic,C15,CMS phenotype only
+T23,DPAGT1,pyridostigmine,,repurposed_drug,symptomatic_neuromuscular,S,symptomatic,C15,CMS phenotype only
+T24,ALG2,pyridostigmine,,repurposed_drug,symptomatic_neuromuscular,S,symptomatic,C15,CMS phenotype only
+T25,ALG14,pyridostigmine,,repurposed_drug,symptomatic_neuromuscular,S,symptomatic,C15,CMS phenotype only
+T26,GMPPB,pyridostigmine,,repurposed_drug,symptomatic_neuromuscular,S,symptomatic,C15,CMS phenotype only
+T27,GFPT1,salbutamol,albuterol,repurposed_drug,symptomatic_neuromuscular,S,symptomatic,C16,CMS adjunct
+T28,DPAGT1,salbutamol,albuterol,repurposed_drug,symptomatic_neuromuscular,S,symptomatic,C16,CMS adjunct
+T29,PMM2,epalrestat,,repurposed_drug,aldose_reductase_inhibition,N,negative,C12,phase 3 terminated for futility (42 enrolled)
+T30,PMM2,acetazolamide,,repurposed_drug,carbonic_anhydrase_inhibition (ataxia),N,negative,C13,newer randomized primary comparison null (P=.84)
+T31,EXT1,palovarotene,,repurposed_drug,retinoid_receptor_agonist,N,negative,C14,negative randomized trial (MHE)
+T32,EXT2,palovarotene,,repurposed_drug,retinoid_receptor_agonist,N,negative,C14,negative randomized trial (MHE)
+T33,PMM2,D-mannose,mannose,nutrient,no_bypass (PMM2 is the Man-6-P to Man-1-P step),K,negative_knowledge,general literature,oral mannose does not bypass PMM2; NOT from project tables

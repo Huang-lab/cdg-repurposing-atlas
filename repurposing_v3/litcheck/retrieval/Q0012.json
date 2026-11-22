@@ -1,0 +1,281 @@
+{
+ "pair_id": "Q0012",
+ "gene": "PIGW",
+ "intervention_id": "N:1328",
+ "intervention_name": "pantothenate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q7Z7B1",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Phosphatidylinositol-glycan biosynthesis class W protein"
+   ],
+   "alternative_short": [
+    "PIG-W"
+   ],
+   "recommended": "Glucosaminyl-phosphatidylinositol-acyltransferase PIGW",
+   "recommended_short": [
+    "GlcN-PI-acyltransferase"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Glycosylphosphatidylinositol biosynthesis defect 11"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:7916",
+  "chebi_label": "pantothenic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGW",
+   "Glucosaminyl-phosphatidylinositol-acyltransferase PIGW",
+   "GlcN-PI-acyltransferase",
+   "Phosphatidylinositol-glycan biosynthesis class W protein",
+   "PIG-W"
+  ],
+  "intervention_terms": [
+   "pantothenate",
+   "pantothenic acid",
+   "3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid",
+   "N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine"
+  ],
+  "condition_terms": [
+   "PIGW",
+   "Glycosylphosphatidylinositol biosynthesis defect 11"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGW\" OR \"Glucosaminyl-phosphatidylinositol-acyltransferase PIGW\" OR \"GlcN-PI-acyltransferase\" OR \"Phosphatidylinositol-glycan biosynthesis class W protein\" OR \"PIG-W\") AND TITLE_ABS:(\"pantothenate\" OR \"pantothenic acid\" OR \"3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid\" OR \"N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "1a3921e19e4b4619cf3ae9409ecbb94fb1c6d745633a82278c83255e40a689c6",
+   "fetched_at_utc": "2026-11-20T17:48:16Z"
+  },
+  "q2": {
+   "query": "(\"PIGW\" OR \"Glucosaminyl-phosphatidylinositol-acyltransferase PIGW\" OR \"GlcN-PI-acyltransferase\" OR \"Phosphatidylinositol-glycan biosynthesis class W protein\" OR \"PIG-W\") AND (\"pantothenate\" OR \"pantothenic acid\" OR \"3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid\" OR \"N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 8,
+   "n_returned": 8,
+   "message": "",
+   "cache_key": "bf8fa9a815fd09521fe04ffc76344aec8760661421da013613e5727dca7e8c59",
+   "fetched_at_utc": "2026-11-20T17:48:17Z"
+  },
+  "n_records": 8,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40752577",
+    "pmid": "40752577",
+    "pmcid": "PMC12423673",
+    "doi": "10.1016/j.jbc.2025.110546",
+    "year": "2025",
+    "first_publication_date": "2025-08-05",
+    "journal": "The Journal of biological chemistry",
+    "title": "Structural unification of diverse transmembrane acyltransferases reveals a conserved fold for the transmembrane acyl transferase (TmAT) superfamily.",
+    "abstract": "The movement of acyl groups across biological membranes is essential for many cellular processes. One major family of proteins catalysing this reaction are the acyl transferase family 3 (AT3) proteins, which form a pore to allow acyl-CoA to penetrate the membrane for transfer onto an extracytosolic acceptor molecule. Recent structures of the sequence-unrelated human heparan-α-glucosaminide N-acetyltransferase (HGSNAT) support a similar transmembrane acyl-group transfer mechanism. Here we demonstrate that both protein families contain a conserved 10-transmembrane helical fold with high structural and detectable sequence conservation around the acyl-CoA pore, supporting the previously proposed Transmembrane Acyl Transferase (TmAT) protein superfamily. In addition, we identify TmAT proteins, including the human Golgi sialate-O-acetyltransferase (CASD1), the human/fungal PIG-W/GWT1 enzymes and the bacterial vancomycin resistance protein VanTG, where the TmAT domain's function has been largely unrecognised. We conclude that the TmAT fold represents an ancient architecture for transmembrane acyl-group transfer with important roles in the dynamic modification of glycans in diverse processes across the three domains of life.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35952902",
+    "pmid": "35952902",
+    "pmcid": "PMC9490103",
+    "doi": "10.1016/j.jlr.2022.100262",
+    "year": "2022",
+    "first_publication_date": "2022-08-08",
+    "journal": "Journal of lipid research",
+    "title": "Inositol acylation of phosphatidylinositol mannosides: a rapid mass response to membrane fluidization in mycobacteria.",
+    "abstract": "Mycobacteria share an unusually complex, multilayered cell envelope, which contributes to adaptation to changing environments. The plasma membrane is the deepest layer of the cell envelope and acts as the final permeability barrier against outside molecules. There is an obvious need to maintain the plasma membrane integrity, but the adaptive responses of the plasma membrane to stress exposure remain poorly understood. Using chemical treatment and heat stress to fluidize the membrane, we show here that phosphatidylinositol (PI)-anchored plasma membrane glycolipids known as PI mannosides (PIMs) are rapidly remodeled upon membrane fluidization in Mycobacterium smegmatis. Without membrane stress, PIMs are predominantly in a triacylated form: two acyl chains of the PI moiety plus one acyl chain modified at one of the mannose residues. Upon membrane fluidization, we determined the fourth fatty acid is added to the inositol moiety of PIMs, making them tetra-acylated variants. Additionally, we show that PIM inositol acylation is a rapid response independent of de novo protein synthesis, representing one of the fastest mass conversions of lipid molecules found in nature. Strikingly, we found that M. smegmatis is more resistant to the bactericidal effect of a cationic detergent after benzyl alcohol pre-exposure. We further demonstrate that fluidization-induced PIM inositol acylation is conserved in pathogens such as Mycobacterium tuberculosis and Mycobacterium abscessus. Our results demonstrate that mycobacteria possess a mechanism to sense plasma membrane fluidity change. We suggest that inositol acylation of PIMs is a novel membrane stress response that enables mycobacterial cells to resist membrane fluidization.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27931183",
+    "pmid": "27931183",
+    "pmcid": "PMC5146892",
+    "doi": "10.1186/s12864-016-3343-5",
+    "year": "2016",
+    "first_publication_date": "2016-12-08",
+    "journal": "BMC genomics",
+    "title": "Evolution of mitosome metabolism and invasion-related proteins in Cryptosporidium.",
+    "abstract": "Background The switch from photosynthetic or predatory to parasitic life strategies by apicomplexans is accompanied with a reductive evolution of genomes and losses of metabolic capabilities. Cryptosporidium is an extreme example of reductive evolution among apicomplexans, with losses of both the mitosome genome and many metabolic pathways. Previous observations on reductive evolution were largely based on comparative studies of various groups of apicomplexans. In this study, we sequenced two divergent Cryptosporidium species and conducted a comparative genomic analysis to infer the reductive evolution of metabolic pathways and differential evolution of invasion-related proteins within the Cryptosporidium lineage. Results In energy metabolism, Cryptosporidium species differ from each other mostly in mitosome metabolic pathways. Compared with C. parvum and C. hominis, C. andersoni possesses more aerobic metabolism and a conventional electron transport chain, whereas C. ubiquitum has further reductions in ubiquinone and polyisprenoid biosynthesis and has lost both the conventional and alternative electron transport systems. For invasion-associated proteins, similar to C. hominis, a reduction in the number of genes encoding secreted MEDLE and insulinase-like proteins in the subtelomeric regions of chromosomes 5 and 6 was also observed in C. ubiquitum and C. andersoni, whereas mucin-type glycoproteins are highly divergent between the gastric C. andersoni and intestinal Cryptosporidium species. Conclusions Results of the study suggest that rapidly evolving mitosome metabolism and secreted invasion-related proteins could be involved in tissue tropism and host specificity in Cryptosporidium spp. The finding of progressive reduction in mitosome metabolism among Cryptosporidium species improves our knowledge of organelle evolution within apicomplexans.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31117941",
+    "pmid": "31117941",
+    "pmcid": "PMC6532270",
+    "doi": "10.1186/s12864-019-5788-9",
+    "year": "2019",
+    "first_publication_date": "2019-05-22",
+    "journal": "BMC genomics",
+    "title": "Comparative analysis reveals conservation in genome organization among intestinal Cryptosporidium species and sequence divergence in potential secreted pathogenesis determinants among major human-infecting species.",
+    "abstract": "Background Cryptosporidiosis is a major cause of gastrointestinal diseases in humans and other vertebrates. Previous analyses of invasion-related proteins revealed that Cryptosporidium parvum, Cryptosporidium hominis, and Cryptosporidium ubiquitum mainly differed in copy numbers of secreted MEDLE proteins and insulinase-like proteases and sequences of mucin-type glycoproteins. Recently, Cryptosporidium chipmunk genotype I was identified as a novel zoonotic pathogen in humans. In this study, we sequenced its genome and conducted a comparative genomic analysis. Results The genome of Cryptosporidium chipmunk genotype I has gene content and organization similar to C. parvum and other intestinal Cryptosporidium species sequenced to date. A total of 3783 putative protein-encoding genes were identified in the genome, 3525 of which are shared by Cryptosporidium chipmunk genotype I and three major human-pathogenic Cryptosporidium species, C. parvum, C. hominis, and Cryptosporidium meleagridis. The metabolic pathways are almost identical among these four Cryptosporidium species. Compared with C. parvum, a major reduction in gene content in Cryptosporidium chipmunk genotype I is in the number of telomeric genes encoding MEDLE proteins (two instead of six) and insulinase-like proteases (one instead of two). Highly polymorphic genes between the two species are mostly subtelomeric ones encoding secretory proteins, most of which have higher dN/dS ratios and half are members of multiple gene families. In particular, two subtelomeric ABC transporters are under strong positive selection. Conclusions Cryptosporidium chipmunk genotype I possesses genome organization, gene content, metabolic pathways and invasion-related proteins similar to the common human-pathogenic Cryptosporidium species, reaffirming its human-pathogenic nature. The loss of some subtelomeric genes encoding insulinase-like proteases and secreted MEDLE proteins and high sequence divergence in secreted pathogenesis determinants could contribute to the biological differences among human-pathogenic Cryptosporidium species.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29205472",
+    "pmid": "29205472",
+    "pmcid": "PMC5847115",
+    "doi": "10.1002/ana.25110",
+    "year": "2017",
+    "first_publication_date": "2017-12-01",
+    "journal": "Annals of neurology",
+    "title": "Progressive deafness-dystonia due to SERAC1 mutations: A study of 67 cases.",
+    "abstract": "Objective 3-Methylglutaconic aciduria, dystonia-deafness, hepatopathy, encephalopathy, Leigh-like syndrome (MEGDHEL) syndrome is caused by biallelic variants in SERAC1. Methods This multicenter study addressed the course of disease for each organ system. Metabolic, neuroradiological, and genetic findings are reported. Results Sixty-seven individuals (39 previously unreported) from 59 families were included (age range = 5 days-33.4 years, median age = 9 years). A total of 41 different SERAC1 variants were identified, including 20 that have not been reported before. With the exception of 2 families with a milder phenotype, all affected individuals showed a strikingly homogeneous phenotype and time course. Severe, reversible neonatal liver dysfunction and hypoglycemia were seen in >40% of all cases. Starting at a median age of 6 months, muscular hypotonia (91%) was seen, followed by progressive spasticity (82%, median onset = 15 months) and dystonia (82%, 18 months). The majority of affected individuals never learned to walk (68%). Seventy-nine percent suffered hearing loss, 58% never learned to speak, and nearly all had significant intellectual disability (88%). Magnetic resonance imaging features were accordingly homogenous, with bilateral basal ganglia involvement (98%); the characteristic \"putaminal eye\" was seen in 53%. The urinary marker 3-methylglutaconic aciduria was present in virtually all patients (98%). Supportive treatment focused on spasticity and drooling, and was effective in the individuals treated; hearing aids or cochlear implants did not improve communication skills. Interpretation MEGDHEL syndrome is a progressive deafness-dystonia syndrome with frequent and reversible neonatal liver involvement and a strikingly homogenous course of disease. Ann Neurol 2017;82:1004-1015.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Multicenter Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27129308",
+    "pmid": "27129308",
+    "pmcid": "PMC4851813",
+    "doi": "10.1186/s12864-016-2632-3",
+    "year": "2016",
+    "first_publication_date": "2016-04-30",
+    "journal": "BMC genomics",
+    "title": "Comparative genomics reveals Cyclospora cayetanensis possesses coccidia-like metabolism and invasion components but unique surface antigens.",
+    "abstract": "Background Cyclospora cayetanensis is an apicomplexan that causes diarrhea in humans. The investigation of foodborne outbreaks of cyclosporiasis has been hampered by a lack of genetic data and poor understanding of pathogen biology. In this study we sequenced the genome of C. cayetanensis and inferred its metabolism and invasion components based on comparative genomic analysis. Results The genome organization, metabolic capabilities and potential invasion mechanism of C. cayetanensis are very similar to those of Eimeria tenella. Propanoyl-CoA degradation, GPI anchor biosynthesis, and N-glycosylation are some apparent metabolic differences between C. cayetanensis and E. tenella. Unlike Eimeria spp., there are no active LTR-retrotransposons identified in C. cayetanensis. The similar repertoire of host cell invasion-related proteins possessed by all coccidia suggests that C. cayetanensis has an invasion process similar to the one in T. gondii and E. tenella. However, the significant reduction in the number of identifiable rhoptry protein kinases, phosphatases and serine protease inhibitors indicates that monoxenous coccidia, especially C. cayetanensis, have limited capabilities or use a different system to regulate host cell nuclear activities. C. cayetanensis does not possess any cluster of genes encoding the TA4-type SAG surface antigens seen in E. tenella, and may use a different family of surface antigens in initial host cell interactions. Conclusions Our findings indicate that C. cayetanensis possesses coccidia-like metabolism and invasion components but unique surface antigens. Amino acid metabolism and post-translation modifications of proteins are some major differences between C. cayetanensis and other apicomplexans. The whole genome sequence data of C. cayetanensis improve our understanding of the biology and evolution of this major foodborne pathogen and facilitate the development of intervention measures and advanced diagnostic tools.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "21408619",
+    "pmid": "21408619",
+    "pmcid": "PMC3048360",
+    "doi": "10.1371/journal.ppat.1001314",
+    "year": "2011",
+    "first_publication_date": "2011-03-03",
+    "journal": "PLoS pathogens",
+    "title": "Global functional analyses of cellular responses to pore-forming toxins.",
+    "abstract": "Here we present the first global functional analysis of cellular responses to pore-forming toxins (PFTs). PFTs are uniquely important bacterial virulence factors, comprising the single largest class of bacterial protein toxins and being important for the pathogenesis in humans of many Gram positive and Gram negative bacteria. Their mode of action is deceptively simple, poking holes in the plasma membrane of cells. The scattered studies to date of PFT-host cell interactions indicate a handful of genes are involved in cellular defenses to PFTs. How many genes are involved in cellular defenses against PFTs and how cellular defenses are coordinated are unknown. To address these questions, we performed the first genome-wide RNA interference (RNAi) screen for genes that, when knocked down, result in hypersensitivity to a PFT. This screen identifies 106 genes (∼0.5% of genome) in seven functional groups that protect Caenorhabditis elegans from PFT attack. Interactome analyses of these 106 genes suggest that two previously identified mitogen-activated protein kinase (MAPK) pathways, one (p38) studied in detail and the other (JNK) not, form a core PFT defense network. Additional microarray, real-time PCR, and functional studies reveal that the JNK MAPK pathway, but not the p38 MAPK pathway, is a key central regulator of PFT-induced transcriptional and functional responses. We find C. elegans activator protein 1 (AP-1; c-jun, c-fos) is a downstream target of the JNK-mediated PFT protection pathway, protects C. elegans against both small-pore and large-pore PFTs and protects human cells against a large-pore PFT. This in vivo RNAi genomic study of PFT responses proves that cellular commitment to PFT defenses is enormous, demonstrates the JNK MAPK pathway as a key regulator of transcriptionally-induced PFT defenses, and identifies AP-1 as the first cellular component broadly important for defense against large- and small-pore PFTs.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29264374",
+    "pmid": "29264374",
+    "pmcid": "PMC5726758",
+    "doi": "10.1016/j.dib.2017.11.067",
+    "year": "2018",
+    "first_publication_date": "2017-11-22",
+    "journal": "Data in brief",
+    "title": "Time course gene expression data in colon of mice after exposure to food-grade E171.",
+    "abstract": "We investigated gene expression responses in BALB/c mice exposed by gavage to 5 mg/kg bw/day of E171 for 2, 7, 14 and 21 days. Food additive E171 (titanium dioxide) has been shown to induce oxidative stress and DNA damage in vitro as well as facilitating growth of colorectal tumours in vivo. Full genome expression changes of the colon of mice were investigated by using Agilent SurePrint G3 mouse Gene exp 60kv2 microarrays slides. The data presented in this DiB include all differentially expressed for each time point with EntrezGeneID, gene symbols, gene names and Log2FC as well as genes included in pathways after over-representation analysis in ConsensusPathDataBase. The functions of these genes in relation to the colon were described in our associated article (Proquin et al., 2017 in press) [1]. Raw and normalized gene expression data are available through NCBI GEO (GEO accession: GSE92563).",
+    "has_abstract": true,
+    "pub_types": [
+     "other",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGW\" OR \"Glycosylphosphatidylinositol biosynthesis defect 11\"",
+    "query.intr": "\"pantothenate\" OR \"pantothenic acid\" OR \"3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid\" OR \"N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0056834e51447ff2b42c2f6e1a456bc945c7f965ea21ab526a76e88488ac5366",
+   "fetched_at_utc": "2026-11-20T17:48:17Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

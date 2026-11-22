@@ -1,0 +1,19 @@
+<section id="omics" class="light" data-transition="fade">
+<div class="head"><p class="eyebrow neg">Computation · Expression signatures</p><h2>Three expression contrasts fail the reversal gate</h2></div>
+<div class="row" style="align-items:center">
+<img src="assets/cdg_omics_volcano.png" alt="Volcano plots of the PMM2, ALG6 and DPM1 patient-versus-control contrasts; almost no genes pass the significance and fold-change thresholds" style="width:1100px; height:364px; object-fit:contain; background:#FFFFFF; border:1px solid #D8D3C4; border-radius:8px">
+<div class="col f1" style="gap:16px">
+<p class="sm"><b>Gate.</b> BH q below .05, absolute log2 fold change of at least 1, and at least 10 genes up and 10 down.</p>
+<p class="sm"><b>Result.</b> No LINCS scores or permutations were generated; thresholds were not relaxed.</p>
+<p class="sm"><b>Limit.</b> Few donors and transformed cells limit power; no signal is not no biology.</p>
+</div>
+</div>
+<table class="tbl">
+<tr style="background:#14232F"><th style="width:28%; color:#F5F3EC">Contrast</th><th style="width:24%; color:#F5F3EC">Donors, patient / control</th><th style="width:16%; color:#F5F3EC">Genes tested</th><th style="width:16%; color:#F5F3EC">BH q below .05</th><th style="width:16%; color:#F5F3EC">Gate</th></tr>
+<tr><td>PMM2 (GSE145082)</td><td>7 / 7</td><td>21,771</td><td>0</td><td>Failed</td></tr>
+<tr style="background:#ECE8DC"><td>ALG6 (GSE8440)</td><td>4 / 3</td><td>12,469</td><td>1</td><td>Failed</td></tr>
+<tr><td>DPM1 (GSE8440)</td><td>3 / 3</td><td>12,469</td><td>1</td><td>Failed</td></tr>
+</table>
+<p class="src">Sources: omics/expression_signature_gates.csv, figures/cdg_omics_volcano.png</p>
+<p class="pg"></p>
+</section>

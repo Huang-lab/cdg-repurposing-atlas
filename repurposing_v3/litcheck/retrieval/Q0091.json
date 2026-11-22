@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0091",
+ "gene": "GALNT2",
+ "intervention_id": "N:1243",
+ "intervention_name": "methionine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q10471",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 2",
+    "Protein-UDP acetylgalactosaminyltransferase 2",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2"
+   ],
+   "alternative_short": [
+    "GalNAc-T2",
+    "pp-GaNTase 2"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16643",
+  "chebi_label": "L-methionine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT2",
+   "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "Polypeptide GalNAc transferase 2",
+   "Protein-UDP acetylgalactosaminyltransferase 2",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2",
+   "GalNAc-T2",
+   "pp-GaNTase 2"
+  ],
+  "intervention_terms": [
+   "methionine",
+   "L-methionine",
+   "L-Methionin",
+   "L-alpha-amino-gamma-methylmercaptobutyric acid",
+   "(S)-methionine",
+   "L-(-)-methionine",
+   "(S)-2-amino-4-(methylthio)butyric acid",
+   "(S)-2-amino-4-(methylthio)butanoic acid",
+   "(2S)-2-amino-4-(methylsulfanyl)butanoic acid"
+  ],
+  "condition_terms": [
+   "GALNT2",
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND TITLE_ABS:(\"methionine\" OR \"L-methionine\" OR \"L-Methionin\" OR \"L-alpha-amino-gamma-methylmercaptobutyric acid\" OR \"(S)-methionine\" OR \"L-(-)-methionine\" OR \"(S)-2-amino-4-(methylthio)butyric acid\" OR \"(S)-2-amino-4-(methylthio)butanoic acid\" OR \"(2S)-2-amino-4-(methylsulfanyl)butanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "b8d8bb77585fada1e688f577871edd39e937d8a138653db049615f4d869c221c",
+   "fetched_at_utc": "2026-11-20T17:53:50Z"
+  },
+  "q2": {
+   "query": "(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND (\"methionine\" OR \"L-methionine\" OR \"L-Methionin\" OR \"L-alpha-amino-gamma-methylmercaptobutyric acid\" OR \"(S)-methionine\" OR \"L-(-)-methionine\" OR \"(S)-2-amino-4-(methylthio)butyric acid\" OR \"(S)-2-amino-4-(methylthio)butanoic acid\" OR \"(2S)-2-amino-4-(methylsulfanyl)butanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 165,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "ebb2b45a7fb0c80c3bb6256df352b789a5c0889ad74a7306c930829c85a19027",
+   "fetched_at_utc": "2026-11-20T17:54:04Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39613794",
+    "pmid": "39613794",
+    "pmcid": "PMC11607353",
+    "doi": "10.1038/s41598-024-80276-7",
+    "year": "2024",
+    "first_publication_date": "2024-11-30",
+    "journal": "Scientific reports",
+    "title": "GalNT2-mediated O-glycosylation affects pancreas development and function in mice.",
+    "abstract": "GALNT2, also known as polypeptide N-acetylgalactosaminyltransferase 2, is an enzyme that catalyzes the initial step of O-linked glycosylation, a crucial posttranslational modification that affects protein folding, stability, and function. Alterations in GALNT2 activity have been implicated in various diseases, such as cancer, metabolic disorders, and cardiovascular diseases, highlighting its importance in maintaining normal physiological functions. To investigate the impact of GalNT2 overexpression in vivo for the first time, we generated a conditional transgenic mouse line in which GalNT2 was expressed specifically in the pancreas. Heterozygous overexpression leads to a loss of acinar mass and pancreatic steatosis, whereas homozygous overexpression causes complete pancreatic loss and results in a lethal phenotype. Using a reporter gene mouse line, we demonstrated that adipocytes originate through transdifferentiation from pancreatic cells. GalNT2 overexpression results in additional O-glycosylation sites, which we analyzed through PNA lectin enrichment and mass spectrometric proteome analysis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41696008",
+    "pmid": "41696008",
+    "pmcid": "PMC12896223",
+    "doi": "10.3389/fvets.2026.1758076",
+    "year": "2026",
+    "first_publication_date": "2026-01-29",
+    "journal": "Frontiers in veterinary science",
+    "title": "Genome-wide association study of nutrient composition in meat from three two-way crossbred pig populations using whole-genome resequencing.",
+    "abstract": "Pork is a major source of animal protein for humans, and as living standards have improved, consumer demand has shifted from quantity to quality. Amino acid and fatty acid compositions determine the nutritional value and flavor of pork. However, the genetic mechanisms underlying variation in these parameters have not been fully elucidated. In this study, we quantified 17 amino acids and 42 fatty acids in the longissimus dorsi muscle from three crossbred pig populations, namely Yorkshire × Tibetan (YT), Yorkshire × Neijiang (YN), and Duroc × Tibetan (DT). YT and YN pigs exhibited higher amino acid concentrations, while DT pigs showed elevated fatty acid levels. Subsequently, whole-genome resequencing of 73 pigs identified 24,125,658 high-quality SNPs, among which 146 were significantly associated with fatty acid traits, leading to the identification of 19 candidate genes linked to palmitic acid (i.e., GALNT2, RET, RHOU, PHYHIPL, FAM13C, BICC1, and TAF5L), oleic acid (i.e., ABCB10, LRP1B, ZNF37A, RHOBTB1, HNRNPF, TMEM26, URB2, FXYD4, PGBD5, LOC110256649, and LOC110256821), and total fatty acids (i.e., UBE2E2). Functional annotation revealed that these candidate genes participate primarily in pathways related to lipid metabolism, glucose homeostasis, and energy balance. The identified SNPs and candidate genes provide valuable insights into the genetic architecture of the fatty acid composition in pork and may serve as molecular targets for improving meat quality through breeding.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40700271",
+    "pmid": "40700271",
+    "pmcid": "PMC12285994",
+    "doi": "10.3390/proteomes13030027",
+    "year": "2025",
+    "first_publication_date": "2025-07-01",
+    "journal": "Proteomes",
+    "title": "Proteoform Patterns in Hepatocellular Carcinoma Tissues: Aspects of Oncomarkers.",
+    "abstract": "Background Human proteins exist in numerous modifications-proteoforms-which are promising targets for biomarker studies. In this study, we aimed to generate comparative proteomics data, including proteoform patterns, from hepatocellular carcinoma (HCC) and nonmalignant liver tissues. Methods To investigate protein profiles and proteoform patterns, we employed a panoramic, integrative top-down proteomics approach: two-dimensional gel electrophoresis (2DE) coupled with liquid chromatography-electrospray ionization-tandem mass spectrometry (LC-ESI-MS/MS). Results We visualized over 2500 proteoform patterns per sample type, enabling the identification of distinct protein signatures and common patterns differentiating nonmalignant and malignant liver cells. Among these, 1270 protein patterns were uniformly observed across all samples. Additionally, 38 proteins-including pyruvate kinase PKM (KPYM), annexin A2 (ANXA2), and others-exhibited pronounced differences in proteoform patterns between nonmalignant and malignant tissues. Conclusions Most proteoform patterns of the same protein were highly similar, with the dominant peak corresponding to theoretical (unmodified) protein parameters. However, certain proteins displayed altered proteoform patterns and additional proteoforms in cancer compared to controls. These proteins were prioritized for further characterization.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37924809",
+    "pmid": "37924809",
+    "pmcid": "PMC10722380",
+    "doi": "10.1016/j.ajhg.2023.10.009",
+    "year": "2023",
+    "first_publication_date": "2023-11-03",
+    "journal": "American journal of human genetics",
+    "title": "RAB1A haploinsufficiency phenocopies the 2p14-p15 microdeletion and is associated with impaired neuronal differentiation.",
+    "abstract": "Hereditary spastic parapareses (HSPs) are clinically heterogeneous motor neuron diseases with variable age of onset and severity. Although variants in dozens of genes are implicated in HSPs, much of the genetic basis for pediatric-onset HSP remains unexplained. Here, we re-analyzed clinical exome-sequencing data from siblings with HSP of unknown genetic etiology and identified an inherited nonsense mutation (c.523C>T [p.Arg175Ter]) in the highly conserved RAB1A. The mutation is predicted to produce a truncated protein with an intact RAB GTPase domain but without two C-terminal cysteine residues required for proper subcellular protein localization. Additional RAB1A mutations, including two frameshift mutations and a mosaic missense mutation (c.83T>C [p.Leu28Pro]), were identified in three individuals with similar neurodevelopmental presentations. In rescue experiments, production of the full-length, but not the truncated, RAB1a rescued Golgi structure and cell proliferation in Rab1-depleted cells. In contrast, the missense-variant RAB1a disrupted Golgi structure despite intact Rab1 expression, suggesting a dominant-negative function of the mosaic missense mutation. Knock-down of RAB1A in cultured human embryonic stem cell-derived neurons resulted in impaired neuronal arborization. Finally, RAB1A is located within the 2p14-p15 microdeletion syndrome locus. The similar clinical presentations of individuals with RAB1A loss-of-function mutations and the 2p14-p15 microdeletion syndrome implicate loss of RAB1A in the pathogenesis of neurodevelopmental manifestations of this microdeletion syndrome. Our study identifies a RAB1A-related neurocognitive disorder with speech and motor delay, demonstrates an essential role for RAB1a in neuronal differentiation, and implicates RAB1A in the etiology of the neurodevelopmental sequelae associated with the 2p14-p15 microdeletion syndrome.",
+    "has_abstract": true,
+    "pub_types": [
+     "brief-report",
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42553782",
+    "pmid": "42553782",
+    "pmcid": "PMC13436088",
+    "doi": "10.2147/dmso.s604906",
+    "year": "2026",
+    "first_publication_date": "2026-07-31",
+    "journal": "Diabetes, metabolic syndrome and obesity : targets and therapy",
+    "title": "Recent Updates on the Role of Genetic and Epigenetic Factors in the Pathogenesis of the Metabolic Syndrome.",
+    "abstract": "Background Metabolic syndrome (MetS) is a multifactorial disorder characterized by obesity, hypertension, dyslipidemia, and diabetes, all of which contribute to the global burden of cardiovascular diseases. Growing evidence highlights the interplay between genetic predisposition and epigenetic modifications in shaping susceptibility to MetS and its complications. Scope of review This systematic review analyzed 55 relevant studies published in the last decade, exploring genetic polymorphisms, DNA methylation, and non-coding RNAs (ncRNAs) associated with MetS. Result and conclusion Our findings reveal that MetS arises from the convergence of inherited genomic risk and environmentally driven epigenetic reprogramming in the forms of DNA methylation changes and ncRNAs involvement, which affect important genes related to crucial biological functions such as neuroendocrine, adipogenesis and insulin signaling, glucose and lipid metabolism, and immune response and inflammatory signaling. Understanding these interactions may facilitate the development of predictive biomarkers and targeted interventions to mitigate cardiometabolic risks.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42276998",
+    "pmid": "42276998",
+    "pmcid": "PMC13408441",
+    "doi": "10.1038/s41467-026-74133-6",
+    "year": "2026",
+    "first_publication_date": "2026-06-11",
+    "journal": "Nature communications",
+    "title": "Molecular regulation and physiological role of GOLPH3-mediated Golgi retention.",
+    "abstract": "The Golgi complex serves as the central hub of the biosynthetic pathway, where anterograde and retrograde trafficking converge. How cargo and Golgi-resident proteins traverse this organelle has long been debated. Recent studies have identified a molecular machinery that sorts resident proteins into retrograde-directed COPI vesicles during cisternal maturation. Golgi phosphoprotein 3 (GOLPH3) is a key component of this system; however, its physiological relevance and regulatory mechanisms remain poorly defined. Here, we show that GOLPH3 depletion in mice alters both protein and lipid glycosylation, causes partially penetrant embryonic lethality, and severely impairs growth and bone mineralization. At the molecular level, we find that GOLPH3 is regulated by functionally antagonistic S-acylation events that control the topology of its membrane association. To mediate retrograde trafficking of Golgi-resident glycosyltransferases, GOLPH3 must bind their cytosolic tails. This occurs via a negatively charged surface region, which is correctly oriented only in one of the S-acylated GOLPH3 conformations. Together, these findings reveal a lipid-mediated regulatory mechanism for intra-Golgi trafficking and establish the critical role of GOLPH3 in vertebrate development.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38757972",
+    "pmid": "38757972",
+    "pmcid": "PMC11237518",
+    "doi": "10.1128/jvi.00524-24",
+    "year": "2024",
+    "first_publication_date": "2024-05-17",
+    "journal": "Journal of virology",
+    "title": "Targeting host O-linked glycan biosynthesis affects Ebola virus replication efficiency and reveals differential GalNAc-T acceptor site preferences on the Ebola virus glycoprotein.",
+    "abstract": "Ebola virus glycoprotein (EBOV GP) is one of the most heavily O-glycosylated viral glycoproteins, yet we still lack a fundamental understanding of the structure of its large O-glycosylated mucin-like domain and to what degree the host O-glycosylation capacity influences EBOV replication. Using tandem mass spectrometry, we identified 47 O-glycosites on EBOV GP and found similar glycosylation signatures on virus-like particle- and cell lysate-derived GP. Furthermore, we performed quantitative differential O-glycoproteomics on proteins produced in wild-type HEK293 cells and cell lines ablated for the three key initiators of O-linked glycosylation, GalNAc-T1, -T2, and -T3. The data show that 12 out of the 47 O-glycosylated sites were regulated, predominantly by GalNAc-T1. Using the glycoengineered cell lines for authentic EBOV propagation, we demonstrate the importance of O-linked glycan initiation and elongation for the production of viral particles and the titers of progeny virus. The mapped O-glycan positions and structures allowed to generate molecular dynamics simulations probing the largely unknown spatial arrangements of the mucin-like domain. The data highlight targeting GALNT1 or C1GALT1C1 as a possible way to modulate O-glycan density on EBOV GP for novel vaccine designs and tailored intervention approaches.IMPORTANCEEbola virus glycoprotein acquires its extensive glycan shield in the host cell, where it is decorated with N-linked glycans and mucin-type O-linked glycans. The latter is initiated by a family of polypeptide GalNAc-transferases that have different preferences for optimal peptide substrates resulting in a spectrum of both very selective and redundant substrates for each isoform. In this work, we map the exact locations of O-glycans on Ebola virus glycoprotein and identify subsets of sites preferentially initiated by one of the three key isoforms of GalNAc-Ts, demonstrating that each enzyme contributes to the glycan shield integrity. We further show that altering host O-glycosylation capacity has detrimental effects on Ebola virus replication, with both isoform-specific initiation and elongation playing a role. The combined structural and functional data highlight glycoengineered cell lines as useful tools for investigating molecular mechanisms imposed by specific glycans and for steering the immune responses in future vaccine designs.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36270990",
+    "pmid": "36270990",
+    "pmcid": "PMC9587226",
+    "doi": "10.1038/s41467-022-33806-8",
+    "year": "2022",
+    "first_publication_date": "2022-10-21",
+    "journal": "Nature communications",
+    "title": "Global mapping of GalNAc-T isoform-specificities and O-glycosylation site-occupancy in a tissue-forming human cell line.",
+    "abstract": "Mucin-type-O-glycosylation on proteins is integrally involved in human health and disease and is coordinated by an enzyme family of 20 N-acetylgalactosaminyltransferases (GalNAc-Ts). Detailed knowledge on the biological effects of site-specific O-glycosylation is limited due to lack of information on specific glycosylation enzyme activities and O-glycosylation site-occupancies. Here we present a systematic analysis of the isoform-specific targets of all GalNAc-Ts expressed within a tissue-forming human skin cell line, and demonstrate biologically significant effects of O-glycan initiation on epithelial formation. We find over 300 unique glycosylation sites across a diverse set of proteins specifically regulated by one of the GalNAc-T isoforms, consistent with their impact on the tissue phenotypes. Notably, we discover a high variability in the O-glycosylation site-occupancy of 70 glycosylated regions of secreted proteins. These findings revisit the relevance of individual O-glycosylation sites in the proteome, and provide an approach to establish which sites drive biological functions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40355756",
+    "pmid": "40355756",
+    "pmcid": "PMC12130317",
+    "doi": "10.1038/s44320-025-00109-1",
+    "year": "2025",
+    "first_publication_date": "2025-05-12",
+    "journal": "Molecular systems biology",
+    "title": "The solute carrier superfamily interactome.",
+    "abstract": "Solute carrier (SLC) transporters form a protein superfamily that enables transmembrane transport of diverse substrates including nutrients, ions and drugs. There are about 450 different SLCs, residing in a variety of subcellular membranes. Loss-of-function of an unusually high proportion of SLC transporters is genetically associated with a plethora of human diseases, making SLCs a rapidly emerging but challenging drug target class. Knowledge of their protein environment may elucidate the molecular basis for their functional integration with metabolic and cellular pathways and help conceive pharmacological interventions based on modulating proteostatic regulation. We aimed at obtaining a global survey of the SLC-protein interaction landscape and mapped the protein-protein interactions of 396 SLCs by interaction proteomics. We employed a functional assessment based on RNA interference of interactors in combination with measurement of protein stability and localization. As an example, we detail the role of a SLC16A6 phospho-degron and the contributions of PDZ-domain proteins LIN7C and MPP1 to the trafficking of SLC43A2. Overall, our work offers a resource for SLC-protein interactions for the scientific community.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40602528",
+    "pmid": "40602528",
+    "pmcid": "PMC12335992",
+    "doi": "10.1016/j.mcpro.2025.101025",
+    "year": "2025",
+    "first_publication_date": "2025-06-30",
+    "journal": "Molecular & cellular proteomics : MCP",
+    "title": "Proteome Profiling of Cerebrospinal Fluid and Machine Learning Reveal Protein Classifiers of Two Forms of Alzheimer's Disease Characterized by Increased or Not Altered Levels of Tau.",
+    "abstract": "Alzheimer's disease (AD) is a multifactorial neurodegenerative disorder that presents with heterogeneous clinical and pathological features, necessitating improved biomarkers for accurate diagnosis and patient stratification. In this study, we applied a data-independent acquisition-based proteomics workflow to cerebrospinal fluid (CSF) samples from 138 individuals, including AD patients with high (Aβ+/tau+) or normal (Aβ+/tau-) CSF tau levels, and non-AD controls. Analysis using an Astral mass spectrometer enabled unprecedented proteome depth, identifying 2661 proteins with high data completeness. Comparative proteomic profiling revealed distinct protein signatures for Aβ+/tau+ and Aβ+/tau- subtypes. These findings were validated using an independent internal cohort and further corroborated with publicly available datasets from larger external AD cohorts, demonstrating the robustness and reproducibility of our results. Using machine learning, we identified a panel of 15 protein classifiers that accurately distinguished the two AD subtypes and controls across datasets. Notably, several of these proteins were elevated in the preclinical stage, underscoring their potential utility for early diagnosis and stratification. Together, our results demonstrate the power of data-independent acquisition proteomics on the Astral platform, combined with machine learning, to uncover subtype-specific biomarkers of AD and support the development of personalized diagnostic strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40195294",
+    "pmid": "40195294",
+    "pmcid": "PMC11977240",
+    "doi": "10.1038/s41467-025-58118-5",
+    "year": "2025",
+    "first_publication_date": "2025-04-07",
+    "journal": "Nature communications",
+    "title": "RNA G-quadruplexes control mitochondria-localized mRNA translation and energy metabolism.",
+    "abstract": "Cancer cells rely on mitochondria for their bioenergetic supply and macromolecule synthesis. Central to mitochondrial function is the regulation of mitochondrial protein synthesis, which primarily depends on the cytoplasmic translation of nuclear-encoded mitochondrial mRNAs whose protein products are imported into mitochondria. Despite the growing evidence that mitochondrial protein synthesis contributes to the onset and progression of cancer, and can thus offer new opportunities for cancer therapy, knowledge of the underlying molecular mechanisms remains limited. Here, we show that RNA G-quadruplexes (RG4s) regulate mitochondrial function by modulating cytoplasmic mRNA translation of nuclear-encoded mitochondrial proteins. Our data support a model whereby the RG4 folding dynamics, under the control of oncogenic signaling and modulated by small molecule ligands or RG4-binding proteins, modifies mitochondria-localized cytoplasmic protein synthesis. Ultimately, this impairs mitochondrial functions, affecting energy metabolism and consequently cancer cell proliferation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30327431",
+    "pmid": "30327431",
+    "pmcid": "PMC6295722",
+    "doi": "10.1074/jbc.ra118.004516",
+    "year": "2018",
+    "first_publication_date": "2018-10-16",
+    "journal": "The Journal of biological chemistry",
+    "title": "Probing the contribution of individual polypeptide GalNAc-transferase isoforms to the O-glycoproteome by inducible expression in isogenic cell lines.",
+    "abstract": "The GalNAc-type O-glycoproteome is orchestrated by a large family of polypeptide GalNAc-transferase isoenzymes (GalNAc-Ts) with partially overlapping contributions to the O-glycoproteome besides distinct nonredundant functions. Increasing evidence indicates that individual GalNAc-Ts co-regulate and fine-tune specific protein functions in health and disease, and deficiencies in individual GALNT genes underlie congenital diseases with distinct phenotypes. Studies of GalNAc-T specificities have mainly been performed with in vitro enzyme assays using short peptide substrates, but recently quantitative differential O-glycoproteomics of isogenic cells with and without GALNT genes has enabled a more unbiased exploration of the nonredundant contributions of individual GalNAc-Ts. Both approaches suggest that fairly small subsets of O-glycosites are nonredundantly regulated by specific GalNAc-Ts, but how these isoenzymes orchestrate regulation among competing redundant substrates is unclear. To explore this, here we developed isogenic cell model systems with Tet-On inducible expression of two GalNAc-T genes, GALNT2 and GALNT11, in a knockout background in HEK293 cells. Using quantitative O-glycoproteomics with tandem-mass-tag (TMT) labeling, we found that isoform-specific glycosites are glycosylated in a dose-dependent manner and that induction of GalNAc-T2 or -T11 produces discrete glycosylation effects without affecting the major part of the O-glycoproteome. These results support previous findings indicating that individual GalNAc-T isoenzymes can serve in fine-tuned regulation of distinct protein functions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13675746",
+    "pmid": "",
+    "pmcid": "PMC13675746",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-10-17",
+    "journal": "Molecular oncology",
+    "title": "Tumour‐proximal deep serum proteomics identifies biomarkers associated with ovarian cancer",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42344920",
+    "pmid": "42344920",
+    "pmcid": "PMC13287023",
+    "doi": "10.3389/fimmu.2026.1813019",
+    "year": "2026",
+    "first_publication_date": "2026-06-09",
+    "journal": "Frontiers in immunology",
+    "title": "Cross-species systems analysis distinguishes inflammatory remodeling from primary mucus secretory failure in inflammatory bowel disease.",
+    "abstract": "Introduction Intestinal mucus and epithelial barrier dysfunction are central features of inflammatory bowel disease (IBD), yet the regulatory mechanisms underlying mucus disruption remain inconsistent across individual studies. Anterior gradient 2 (AGR2) is an endoplasmic reticulum chaperone required for mucin folding, and its loss in mice causes primary mucus secretory failure and spontaneous colitis. Here, we integrated cross-cohort human transcriptomics with a genetic model of mucus secretory collapse to determine whether mucus dysfunction in IBD reflects intrinsic mucin-folding defects or secondary inflammatory remodeling. Methods We performed a meta-analysis of 26 independent human colonic transcriptomic datasets comprising 1,302 active, untreated samples to derive a consensus mucus-barrier regulatory program in Crohn's disease (CD) and ulcerative colitis (UC). Random-effects modeling identified differentially expressed genes, which were evaluated using gene set enrichment for biological processes relevant to mucus regulation. To provide a mechanistic benchmark for primary secretory failure, we generated an orthogonal colon proteome from Agr2 -/- mice. Results Across human cohorts, 3,129 genes in CD and 3,729 in UC were differentially expressed, with substantial overlap between diseases. Both conditions showed coordinated upregulation of pathways linked to goblet-cell differentiation, mucin transcription, post-translational glycosylation, secretion, microbial sensing, and endoplasmic reticulum quality control. MUC1, MUC4, MUC5AC, and MUC5B were consistently upregulated in active IBD relative to healthy controls. MUC2 was strongly elevated in CD. Glycosyltransferases, including ST3GAL1 and FUT8, were upregulated, and secretion-associated immune regulators, such as NOD2 and CASP1, increased, whereas the barrier lectin ZG16 decreased. ER stress components HSPA5, XBP1, and AGR2 were also upregulated compared with controls. Discussion Cross-species comparison revealed convergence between IBD and Agr2 deficiency in unfolded-protein response and microbial sensing pathways, including lipopolysaccharide and Toll-like receptor signaling. However, cytokine-driven regulatory programs prominent in IBD, including IL-6-STAT3 and IL-17 pathways, were not recapitulated in Agr2 -/- mice. These findings indicate that mucus barrier dysfunction in human IBD reflects inflammatory remodeling of epithelial programs rather than primary secretory collapse alone, while sharing conserved ER-stress and microbial response signatures. Integrating human and murine datasets identifies candidate pathways that may stabilize mucin folding, refine glycan composition, and preserve host-microbe spatial segregation in intestinal disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Meta-Analysis",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40449597",
+    "pmid": "40449597",
+    "pmcid": "PMC12269846",
+    "doi": "10.1016/j.jbc.2025.110313",
+    "year": "2025",
+    "first_publication_date": "2025-05-29",
+    "journal": "The Journal of biological chemistry",
+    "title": "Map of the neuronal O-glycoproteome reveals driver functions in the regulated secretory pathway.",
+    "abstract": "Impairments in protein glycosylation, including O-GalNAc-type glycosylation, are linked to severe developmental disorders with prominent neurological involvement. However, the role of this glycosylation pathway at a cellular level is not yet fully understood. Here, we report a comprehensive map of GalNAc-type O-glycoproteins (>800) and O-glycosites (>4000) from neuronal tissues and cell lines and identify abundant O-glycosites within major classes of proteins involved in neuroplasticity, including axon guidance, membrane remodeling, and regulated vesicular secretion. Applying the map, we demonstrate that the regulated secretory pathway constitutes highly O-glycosylated proteins including Chromogranin A, a key player in dense core granulogenesis, and that correct O-glycosylation is important for its multimerization. Concurrently, genetically engineered neuronal cell lines deficient in O-glycosylation exhibit altered capacity for storing neurotransmitter noradrenaline and present enlarged neurotransmitter-containing dense core granules. Collectively, this map provides the foundation for uncovering critical roles for O-glycosylation in regulating neuroplasticity and provides evidence that dense core granule content is regulated by this pathway. Subjects: Granin, glycosylation, glycosaminoglycans, dense core granules (DCG), perineuronal net (PNN), mucin, central nervous system (CNS), neuron, neuroplasticity, neurotransmitter.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT2\" OR \"Congenital disorder of glycosylation 2T\"",
+    "query.intr": "\"methionine\" OR \"L-methionine\" OR \"L-Methionin\" OR \"L-alpha-amino-gamma-methylmercaptobutyric acid\" OR \"(S)-methionine\" OR \"L-(-)-methionine\" OR \"(S)-2-amino-4-(methylthio)butyric acid\" OR \"(S)-2-amino-4-(methylthio)butanoic acid\" OR \"(2S)-2-amino-4-(methylsulfanyl)butanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0dad5193fa82b15866103edda13aeb11b31f3db1c5ad38d4ca3860781026bcec",
+   "fetched_at_utc": "2026-11-20T17:54:04Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

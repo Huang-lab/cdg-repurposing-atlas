@@ -1,0 +1,23 @@
+<section id="alt-metabolic" class="light" data-transition="fade">
+<div class="head"><p class="eyebrow">Hit finding · Metabolic model</p><h2>The metabolic model recovers 4 of 5 in-scope positives</h2></div>
+<div class="row">
+<div class="card f1" style="gap:8px"><p class="cnt blue">134 of 198</p><p class="sm">genes are in Human-GEM; 64 are absent, among them all 22 trafficking genes</p></div>
+<div class="card f1" style="gap:8px"><p class="cnt blue">52</p><p class="sm">modelled genes lose a precursor when deficient; 82 have another route</p></div>
+<div class="card f1" style="gap:8px"><p class="cnt blue">9</p><p class="sm">have a restoring supplement: 7 absorbable, 2 prodrug-class only</p></div>
+</div>
+<div class="row">
+<div class="panel f1" style="gap:10px">
+<p class="chip keep">Benchmark: 7 of 33 rows in scope</p>
+<p class="sm">Rank 1 for MPI with mannose, PGM1 with galactose and GFUS with fucose; CAD with uridine is rank 2. PMM2 with govorestat is missed.</p>
+<p class="sm">No negative is flagged, and mannose cannot pass the PMM2 step. GFUS depends on an added fucose uptake route (3 of 5 without it).</p>
+</div>
+<div class="panel f1" style="gap:10px">
+<p class="chip arch">Hypotheses beyond the truth set</p>
+<p class="sm">GFPT1 and GNPNAT1: N-acetylglucosamine through NAGK, and glucosamine too for GFPT1.</p>
+<p class="sm">GALE: galactose. PMM2: only a mannose-1-phosphate prodrug. ALG5, GALE and UGDH: UGCG inhibitors, the weakest.</p>
+</div>
+</div>
+<p class="small">Cannot see: manganese and other metals, saturation kinetics, trafficking genes, tissue exposure and dose. A flux cap is not a dose.</p>
+<p class="src">Human-GEM 2.1.1 with COBRApy; four of the genes were inspected in development, so recall shows coverage, not skill</p>
+<p class="pg"></p>
+</section>

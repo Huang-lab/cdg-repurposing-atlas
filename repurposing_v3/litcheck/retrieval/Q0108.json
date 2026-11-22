@@ -1,0 +1,434 @@
+{
+ "pair_id": "Q0108",
+ "gene": "B4GAT1",
+ "intervention_id": "N:1158",
+ "intervention_name": "L-carnitine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "O43505",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "I-beta-1,3-N-acetylglucosaminyltransferase",
+    "N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase",
+    "Poly-N-acetyllactosamine extension enzyme",
+    "UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1"
+   ],
+   "alternative_short": [
+    "iGnT"
+   ],
+   "recommended": "Beta-1,4-glucuronyltransferase 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "B3GNT1",
+   "B3GNT6"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16347",
+  "chebi_label": "(R)-carnitine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "B4GAT1",
+   "Beta-1,4-glucuronyltransferase 1",
+   "B3GNT1",
+   "B3GNT6",
+   "I-beta-1,3-N-acetylglucosaminyltransferase",
+   "N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase",
+   "Poly-N-acetyllactosamine extension enzyme",
+   "UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1",
+   "iGnT"
+  ],
+  "intervention_terms": [
+   "L-carnitine",
+   "(R)-carnitine",
+   "levocarnitine",
+   "Carnicor",
+   "Carnitor",
+   "Karnitin",
+   "Carnitene",
+   "Carnitine",
+   "Vitamin BT"
+  ],
+  "condition_terms": [
+   "B4GAT1",
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"B4GAT1\" OR \"Beta-1,4-glucuronyltransferase 1\" OR \"B3GNT1\" OR \"B3GNT6\" OR \"I-beta-1,3-N-acetylglucosaminyltransferase\" OR \"N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase\" OR \"Poly-N-acetyllactosamine extension enzyme\" OR \"UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1\" OR \"iGnT\") AND TITLE_ABS:(\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "3428dbbd73787b73af4af7912c2e12b415bb44c3030f58f82dd9c1cdb40c82d6",
+   "fetched_at_utc": "2026-11-20T17:55:06Z"
+  },
+  "q2": {
+   "query": "(\"B4GAT1\" OR \"Beta-1,4-glucuronyltransferase 1\" OR \"B3GNT1\" OR \"B3GNT6\" OR \"I-beta-1,3-N-acetylglucosaminyltransferase\" OR \"N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase\" OR \"Poly-N-acetyllactosamine extension enzyme\" OR \"UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1\" OR \"iGnT\") AND (\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 25,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "6921af3a60f493a8a26a043fd43ca84a48fa230faeab255ac47dcda72d8f9b1d",
+   "fetched_at_utc": "2026-11-20T17:55:23Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39906564",
+    "pmid": "39906564",
+    "pmcid": "PMC11791300",
+    "doi": "10.1016/j.isci.2025.111758",
+    "year": "2025",
+    "first_publication_date": "2025-01-04",
+    "journal": "iScience",
+    "title": "Multilevel plasticity and altered glycosylation drive aggressiveness in hypoxic and glucose-deprived bladder cancer cells.",
+    "abstract": "Bladder tumors with aggressive characteristics often present microenvironmental niches marked by low oxygen levels (hypoxia) and limited glucose supply due to inadequate vascularization. The molecular mechanisms facilitating cellular adaptation to these stimuli remain largely elusive. Employing a multi-omics approach, we discovered that hypoxic and glucose-deprived cancer cells enter a quiescent state supported by mitophagy, fatty acid β-oxidation, and amino acid catabolism, concurrently enhancing their invasive capabilities. Reoxygenation and glucose restoration efficiently reversed cell quiescence without affecting cellular viability, highlighting significant molecular plasticity in adapting to microenvironmental challenges. Furthermore, cancer cells exhibited substantial perturbation of protein O-glycosylation, leading to simplified glycophenotypes with shorter glycosidic chains. Exploiting glycoengineered cell models, we established that immature glycosylation contributes to reduced cell proliferation and increased invasion. Our findings collectively indicate that hypoxia and glucose deprivation trigger cancer aggressiveness, reflecting an adaptive escape mechanism underpinned by altered metabolism and protein glycosylation, providing grounds for clinical intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39380077",
+    "pmid": "39380077",
+    "pmcid": "PMC11462706",
+    "doi": "10.1186/s13046-024-03203-8",
+    "year": "2024",
+    "first_publication_date": "2024-10-09",
+    "journal": "Journal of experimental & clinical cancer research : CR",
+    "title": "Hepatocyte-derived Igκ promotes HCC progression by stabilizing electron transfer flavoprotein subunit α to facilitate fatty acid β-oxidation.",
+    "abstract": "Background Lipid metabolism dysregulation is a key characteristic of hepatocellular carcinoma (HCC) onset and progression. Elevated expression of immunoglobulin (Ig), especially the Igκ free light chain with a unique Vκ4-1/Jκ3 rearrangement in cancer cells, is linked to increased malignancy and has been implicated in colon cancer tumorigenesis. However, the role of Igκ in HCC carcinogenesis remains unclear. The aim of this study was to elucidate the pivotal roles of hepatocyte-derived Igκ in HCC development. Methods The rearrangement sequence and expression level of hepatocyte-derived Igκ in HCC cells were determined via RT-PCR, Sanger sequencing, immunohistochemistry, and western blot analysis. The function of Igκ in HCC tumorigenesis was assessed by silencing Igκ using siRNA or gRNA in various HCC cell lines. To assess the role of Igκ in HCC pathogenesis in vivo, a mouse model with hepatocyte-specific Igκ knockout and diethylnitrosamine (DEN) and carbon tetrachloride (CCL4)-induced HCC was utilized. The molecular mechanism by which Igκ affects HCC tumorigenesis was investigated through multiomics analyses, quantitative real-time PCR, immunoprecipitation, mass spectrometry, immunofluorescence, and metabolite detection. Results We confirmed that Igκ, especially Vκ4-1/Jκ3-Igκ, is highly expressed in human HCC cells. Igκ depletion inhibited HCC cell proliferation and migration in vitro, and hepatocyte-specific Igκ deficiency ameliorated HCC progression in mice with DEN and CCL4-induced HCC in vivo. Mechanistically, Vκ4-1/Jκ3-Igκ interacts with electron transfer flavoprotein subunit α (ETFA), delaying its protein degradation. Loss of Igκ led to a decrease in the expression of mitochondrial respiratory chain complexes III and IV, resulting in aberrant fatty acid β-oxidation (FAO) and lipid accumulation, which in turn inhibited HCC cell proliferation and migration. Conclusion Our findings indicate that the Igκ/ETFA axis deregulates fatty acid β-oxidation, contributing to HCC progression, which suggests that targeting fatty acid metabolism may be an effective HCC treatment strategy. The results of this study suggest that hepatocyte-derived Vκ4-1/Jκ3-Igκ may serve as a promising therapeutic target for HCC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36899372",
+    "pmid": "36899372",
+    "pmcid": "PMC10007826",
+    "doi": "10.1186/s12931-023-02349-x",
+    "year": "2023",
+    "first_publication_date": "2023-03-11",
+    "journal": "Respiratory research",
+    "title": "Proteomics and metabolomics profiling reveal panels of circulating diagnostic biomarkers and molecular subtypes in stable COPD.",
+    "abstract": "Background Chronic obstructive pulmonary disease (COPD) is a complex and heterogeneous disease with high morbidity and mortality, especially in advanced patients. We aimed to develop multi-omics panels of biomarkers for the diagnosis and explore its molecular subtypes. Methods A total of 40 stable patients with advanced COPD and 40 controls were enrolled in the study. Proteomics and metabolomics techniques were applied to identify potential biomarkers. An additional 29 COPD and 31 controls were enrolled for validation of the obtained proteomic signatures. Information on demographic, clinical manifestation, and blood test were collected. The ROC analyses were carried out to evaluate the diagnostic performance, and experimentally validated the final biomarkers on mild-to-moderate COPD. Next, molecular subtyping was performed using proteomics data. Results Theophylline, palmitoylethanolamide, hypoxanthine, and cadherin 5 (CDH5) could effectively diagnose advanced COPD with high accuracy (auROC = 0.98, sensitivity of 0.94, and specificity of 0.95). The performance of the diagnostic panel was superior to that of other single/combined results and blood tests. Proteome based stratification of COPD revealed three subtypes (I-III) related to different clinical outcomes and molecular feature: simplex COPD, COPD co-existing with bronchiectasis, and COPD largely co-existing with metabolic syndrome, respectively. Two discriminant models were established using the auROC of 0.96 (Principal Component Analysis, PCA) and 0.95 (the combination of RRM1 + SUPV3L1 + KRT78) in differentiating COPD and COPD with co-morbidities. Theophylline and CDH5 were exclusively elevated in advanced COPD but not in its mild form. Conclusions This integrative multi-omics analysis provides a more comprehensive understanding of the molecular landscape of advanced COPD, which may suggest molecular targets for specialized therapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40626683",
+    "pmid": "40626683",
+    "pmcid": "PMC12250588",
+    "doi": "10.36185/2532-1900-787",
+    "year": "2025",
+    "first_publication_date": "2025-06-01",
+    "journal": "Acta myologica : myopathies and cardiomyopathies : official journal of the Mediterranean Society of Myology",
+    "title": "ZASP/LDB3-related atypical distal myopathy with subtle cardiac impairment unveiled after COVID-19 infection: a short report.",
+    "abstract": "Case presentation A 34-year-old male with congenital clubfoot, post-exertional rhabdomyolysis, and a family history of sudden cardiac death in mid-life was evaluated for a severe rhabdomyolysis requiring multiple hemodialyses. Clinical evaluation showed mild distal myopathy signs, with CK levels around 3000 IU/L and muscle biopsy revealing desmin- and dystrophin-positive cytosolic protein aggregates/fibre splitting. After a minor SARS-CoV-2 infection at 55, modest signs of cardiomyopathy were observed via cardiac MRI, without patterns indicative of myocarditis. Subsequently, NGS analysis identified a variant in the LDB3 gene, potentially correlated with the clinical-histological-radiological picture, thus broadening the phenotypic spectrum of LDB3-related distal myopathies. Additionally, a possible link was suggested between the viral infection and the exacerbation of the otherwise subtle cardiomyopathy. In the context of hyperCKemia and positive family history for unexplained cardiac abnormalities, broad-spectrum NGS testing, and cardiac MRI in selected cases, should be considered for timely diagnosis and interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39052308",
+    "pmid": "39052308",
+    "pmcid": "PMC11301693",
+    "doi": "10.1021/acs.jproteome.3c00771",
+    "year": "2024",
+    "first_publication_date": "2024-07-25",
+    "journal": "Journal of proteome research",
+    "title": "Development of a Global Metabo-Lipid-Prote-omics Workflow to Compare Healthy Proximal and Distal Colonic Epithelium in Mice.",
+    "abstract": "A multimetabo-lipid-prote-omics workflow was developed to characterize the molecular interplay within proximal (PC) and distal (DC) colonic epithelium of healthy mice. This multiomics data set lays the foundation to better understand the two tissue types and can be used to study, for example, colon-related diseases like colorectal cancer or inflammatory bowel disease. First, the methyl tert-butyl ether extraction method was optimized, so that from a single tissue biopsy >350 reference-matched metabolites, >1850 reference-matched lipids, and >4500 proteins were detected by using targeted and untargeted metabolomics, untargeted lipidomics, and proteomics. Next, each omics-data set was analyzed individually and then merged with the additional omics disciplines to generate a deep understanding of the underlying complex regulatory network within the colon. Our data demonstrates, for example, differences in mucin formation, detected on substrate level as well as on enzyme level, and altered lipid metabolism by the detection of phospholipases hydrolyzing sphingomyelins to ceramides. In conclusion, the combination of the three mass spectrometry-based omics techniques can better entangle the functional and regional differences between PC and DC tissue compared to each single omics technique.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38982523",
+    "pmid": "38982523",
+    "pmcid": "PMC11232146",
+    "doi": "10.1186/s41021-024-00310-y",
+    "year": "2024",
+    "first_publication_date": "2024-07-09",
+    "journal": "Genes and environment : the official journal of the Japanese Environmental Mutagen Society",
+    "title": "Mapping the influence of hydrocarbons mixture on molecular mechanisms, involved in breast and lung neoplasms: in silico toxicogenomic data-mining.",
+    "abstract": "Background Exposure to chemical mixtures inherent in air pollution, has been shown to be associated with the risk of breast and lung cancers. However, studies on the molecular mechanisms of exposure to a mixture of these pollutants, such as hydrocarbons, in the development of breast and lung cancers are scarce. We utilized in silico toxicogenomic analysis to elucidate the molecular pathways linked to both cancers that are influenced by exposure to a mixture of selected hydrocarbons. The Comparative Toxicogenomics Database and Cytoscape software were used for data mining and visualization. Results Twenty-five hydrocarbons, common in air pollution with carcinogenicity classification of 1 A/B or 2 (known/presumed or suspected human carcinogen), were divided into three groups: alkanes and alkenes, halogenated hydrocarbons, and polyaromatic hydrocarbons. The in silico data-mining revealed 87 and 44 genes commonly interacted with most of the investigated hydrocarbons are linked to breast and lung cancer, respectively. The dominant interactions among the common genes are co-expression, physical interaction, genetic interaction, co-localization, and interaction in shared protein domains. Among these genes, only 16 are common in the development of both cancers. Benzo(a)pyrene and tetrachlorodibenzodioxin interacted with all 16 genes. The molecular pathways potentially affected by the investigated hydrocarbons include aryl hydrocarbon receptor, chemical carcinogenesis, ferroptosis, fluid shear stress and atherosclerosis, interleukin 17 signaling pathway, lipid and atherosclerosis, NRF2 pathway, and oxidative stress response. Conclusions Within the inherent limitations of in silico toxicogenomics tools, we elucidated the molecular pathways associated with breast and lung cancer development potentially affected by hydrocarbons mixture. Our findings indicate adaptive responses to oxidative stress and inflammatory damages are instrumental in the development of both cancers. Additionally, ferroptosis-a non-apoptotic programmed cell death driven by lipid peroxidation and iron homeostasis-was identified as a new player in these responses. Finally, AHR potential involvement in modulating IL-8, a critical gene that mediates breast cancer invasion and metastasis to the lungs, was also highlighted. A deeper understanding of the interplay between genes associated with these pathways, and other survival signaling pathways identified in this study, will provide invaluable knowledge in assessing the risk of inhalation exposure to hydrocarbons mixture. The findings offer insights into future in vivo and in vitro laboratory investigations that focus on inhalation exposure to the hydrocarbons mixture.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32764642",
+    "pmid": "32764642",
+    "pmcid": "PMC7413390",
+    "doi": "10.1038/s41598-020-69281-8",
+    "year": "2020",
+    "first_publication_date": "2020-08-06",
+    "journal": "Scientific reports",
+    "title": "Novel protein pathways in development and progression of pulmonary sarcoidosis.",
+    "abstract": "Pulmonary involvement occurs in up to 95% of sarcoidosis cases. In this pilot study, we examine lung compartment-specific protein expression to identify pathways linked to development and progression of pulmonary sarcoidosis. We characterized bronchoalveolar lavage (BAL) cells and fluid (BALF) proteins in recently diagnosed sarcoidosis cases. We identified 4,306 proteins in BAL cells, of which 272 proteins were differentially expressed in sarcoidosis compared to controls. These proteins map to novel pathways such as integrin-linked kinase and IL-8 signaling and previously implicated pathways in sarcoidosis, including phagosome maturation, clathrin-mediated endocytic signaling and redox balance. In the BALF, the differentially expressed proteins map to several pathways identified in the BAL cells. The differentially expressed BALF proteins also map to aryl hydrocarbon signaling, communication between innate and adaptive immune response, integrin, PTEN and phospholipase C signaling, serotonin and tryptophan metabolism, autophagy, and B cell receptor signaling. Additional pathways that were different between progressive and non-progressive sarcoidosis in the BALF included CD28 signaling and PFKFB4 signaling. Our studies demonstrate the power of contemporary proteomics to reveal novel mechanisms operational in sarcoidosis. Application of our workflows in well-phenotyped large cohorts maybe beneficial to identify biomarkers for diagnosis and prognosis and therapeutically tenable molecular mechanisms.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37634035",
+    "pmid": "37634035",
+    "pmcid": "PMC10460388",
+    "doi": "10.1038/s41598-023-40497-8",
+    "year": "2023",
+    "first_publication_date": "2023-08-26",
+    "journal": "Scientific reports",
+    "title": "Role of mucin glycosylation in the gut microbiota-brain axis of core 3 O-glycan deficient mice.",
+    "abstract": "Alterations in intestinal mucin glycosylation have been associated with increased intestinal permeability and sensitivity to inflammation and infection. Here, we used mice lacking core 3-derived O-glycans (C3GnT-/-) to investigate the effect of impaired mucin glycosylation in the gut-brain axis. C3GnT-/- mice showed altered microbial metabolites in the caecum associated with brain function such as dimethylglycine and N-acetyl-L-tyrosine profiles as compared to C3GnT+/+ littermates. In the brain, polysialylated-neural cell adhesion molecule (PSA-NCAM)-positive granule cells showed an aberrant phenotype in the dentate gyrus of C3GnT-/- mice. This was accompanied by a trend towards decreased expression levels of PSA as well as ZO-1 and occludin as compared to C3GnT+/+. Behavioural studies showed a decrease in the recognition memory of C3GnT-/- mice as compared to C3GnT+/+ mice. Combined, these results support the role of mucin O-glycosylation in the gut in potentially influencing brain function which may be facilitated by the passage of microbial metabolites through an impaired gut barrier.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40702573",
+    "pmid": "40702573",
+    "pmcid": "PMC12288357",
+    "doi": "10.1186/s13578-025-01446-2",
+    "year": "2025",
+    "first_publication_date": "2025-07-23",
+    "journal": "Cell & bioscience",
+    "title": "Genetic influences on the association between DNA methylation and obesity measures: insights from a twin study design.",
+    "abstract": "Background Both obesity and DNA methylation (DNAm) are influenced by genetic factors. Despite more than a thousand of obesity-related DNAm sites (CpGs) being identified, studies that account for genetic influences in these associations are limited. Results Using data from 1,074 twins in the Chinese National Twin Registry and bivariate structural equation models (SEMs), we investigated the phenotypic (Rph), genetic (Ra), and environmental (Re) correlations between genome-wide DNAm and three obesity indices: BMI, waist circumference (WC), and waist-to-hip ratio (WHR). Genome-wide, correlations between DNAm and obesity were small (Rph = 0.04, Ra = 0.08-0.09, Re = 0.02-0.03). For CpGs with high phenotypic correlation (Rph > 0.1), the mean genetic and environmental correlations were 0.23-0.24 and 0.03-0.05, respectively, indicating significant genetic influence on the DNAm-obesity associations. To further investigate the role of genetic influences, we then categorized the CpGs into different groups: high phenotypic correlation (Rph ≥ 0.2); high phenotypic and genetic correlations (Rph > 0.1 and Ra > 0.5); high phenotypic and low genetic correlations (Rph > 0.1 and Ra < 0.5). Association studies were conducted in the full population and in the monozygotic (MZ) twin-paired design, where genetic influences were controlled. For CpGs with Rph ≥ 0.2, 9, 8, and 22 were associated with BMI, WC, and WHR in the full population, but only 6, 1, and 1 CpGs remained significant after controlling for genetic effects in MZ twin-pair analyses. For CpGs with Rph > 0.1 and Ra > 0.5, genetic factors predominantly drove the association, and none of the 155/155/189 CpGs associated with BMI/WC/WHR in the full population were significant in MZ-paired analyses. For CpGs with Rph > 0.1 and Ra < 0.1, genetic effects were minimal or confounding, with 89, 4, and 17 significant in both full population and MZ-paired analyses. Conclusions Our results highlight the significant genetic influences on the DNAm-obesity relationships, which may explain the low replicability of obesity-related DNAm markers. This indicates that genetic influences should be carefully considered in DNAm-related studies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "24222897",
+    "pmid": "24222897",
+    "pmcid": "PMC3814056",
+    "doi": "10.1155/2013/187509",
+    "year": "2013",
+    "first_publication_date": "2013-10-05",
+    "journal": "BioMed research international",
+    "title": "Reconstruction and analysis of human kidney-specific metabolic network based on omics data.",
+    "abstract": "With the advent of the high-throughput data production, recent studies of tissue-specific metabolic networks have largely advanced our understanding of the metabolic basis of various physiological and pathological processes. However, for kidney, which plays an essential role in the body, the available kidney-specific model remains incomplete. This paper reports the reconstruction and characterization of the human kidney metabolic network based on transcriptome and proteome data. In silico simulations revealed that house-keeping genes were more essential than kidney-specific genes in maintaining kidney metabolism. Importantly, a total of 267 potential metabolic biomarkers for kidney-related diseases were successfully explored using this model. Furthermore, we found that the discrepancies in metabolic processes of different tissues are directly corresponding to tissue's functions. Finally, the phenotypes of the differentially expressed genes in diabetic kidney disease were characterized, suggesting that these genes may affect disease development through altering kidney metabolism. Thus, the human kidney-specific model constructed in this study may provide valuable information for the metabolism of kidney and offer excellent insights into complex kidney diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33514355",
+    "pmid": "33514355",
+    "pmcid": "PMC7844980",
+    "doi": "10.1186/s12883-021-02050-w",
+    "year": "2021",
+    "first_publication_date": "2021-01-29",
+    "journal": "BMC neurology",
+    "title": "Acute recurrent rhabdomyolysis in a Chinese boy associated with a novel compound heterozygous LPIN1 variant: a case report.",
+    "abstract": "Background LPIN1-related acute recurrent rhabdomyolysis (RM), first reported in 2008, is an autosomal recessive inherited metabolic disease. In recent years, LPIN1 gene variants have been identified as one of the main causes of severe RM in children in Western countries. The disease is extremely rare in China, and we report a case of acute recurrent RM caused by a novel compound heterozygous LPIN1 variant. Case presentation A 15-year-old Chinese boy presented with myalgia after strenuous exercise, accompanied by transient increases in serum creatine kinase and myoglobin and persistent hyperuricaemia and hyperbilirubinaemia. Genetic analysis using high-throughput genomic sequencing and Sanger sequencing revealed that there was a compound heterozygous variant in the LPIN1 gene of the proband: the paternal c.2047A > G(p.I683V) was an unreported missense variant, and the maternal c.2107_2108 insAGG(p.Q703delin sQE) was an unreported in-frame variant. Conclusions In children with RM, LPIN1 variants should always be considered in the differential diagnosis. The clinical features of our case are atypical, which highlights the importance of an accurate diagnosis by genetic testing. If detected early, the condition may be controlled, and the prognosis may be improved.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36766431",
+    "pmid": "36766431",
+    "pmcid": "PMC9913514",
+    "doi": "10.3390/ani13030544",
+    "year": "2023",
+    "first_publication_date": "2023-02-03",
+    "journal": "Animals : an open access journal from MDPI",
+    "title": "African Elephant Milk Short Saccharide and Metabolite Composition and Their Changes over Lactation.",
+    "abstract": "Elephant milk composition is unique, as are its changes over lactation. Presented here is the milk non-dedicated metabolite composition of three African elephants. Their lactation times are overlapping and span day one to thirty months. Metabolites were identified and quantified by 1H nuclear magnetic resonance spectroscopy. Lactose and short oligosaccharides are a large component of the metabolites, with lacto-N-difucohexaose I as the major oligosaccharide. These were followed by metabolites of lipids, amino acids, and the citric acid cycle. The content of lactose, lacto-N-difucohexaose I, 2'-fucosyllactose, and some unidentified oligosaccharides decrease over lactation, while that of difucosyllactose and other unidentified ones increase. The high content of glutamate, as a glucogenic amino acid, supported the uprated synthesis of saccharides by the milk gland cells. The content of succinate and choline increase over lactation, indicating higher energy expenditure and phospholipid synthesis during later lactation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37131163",
+    "pmid": "37131163",
+    "pmcid": "PMC10152607",
+    "doi": "10.1186/s12967-023-04133-3",
+    "year": "2023",
+    "first_publication_date": "2023-05-02",
+    "journal": "Journal of translational medicine",
+    "title": "Mitochondria-derived vesicles and their potential roles in kidney stone disease.",
+    "abstract": "Recent evidence has shown significant roles of mitochondria-derived vesicles (MDVs) in mitochondrial quality control (MQC) system. Under mild stress condition, MDVs are formed to carry the malfunctioned mitochondrial components, such as mitochondrial DNA (mtDNA), peptides, proteins and lipids, to be eliminated to restore normal mitochondrial structure and functions. Under severe oxidative stress condition, mitochondrial dynamics (fission/fusion) and mitophagy are predominantly activated to rescue mitochondrial structure and functions. Additionally, MDVs generation can be also triggered as the major MQC machinery to cope with unhealthy mitochondria when mitophagy is unsuccessful for eliminating the damaged mitochondria or mitochondrial fission/fusion fail to recover the mitochondrial structure and functions. This review summarizes the current knowledge on MDVs and discuss their roles in physiologic and pathophysiologic conditions. In addition, the potential clinical relevance of MDVs in therapeutics and diagnostics of kidney stone disease (KSD) are emphasized.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27576556",
+    "pmid": "27576556",
+    "pmcid": "PMC5006267",
+    "doi": "10.1186/s13052-016-0289-9",
+    "year": "2016",
+    "first_publication_date": "2016-08-31",
+    "journal": "Italian journal of pediatrics",
+    "title": "Congenital muscular dystrophy: from muscle to brain.",
+    "abstract": "Congenital muscular dystrophies (CMDs) are a wide group of muscular disorders that manifest with very early onset of muscular weakness, sometime associated to severe brain involvement.The histologic pattern of muscle anomalies is typical of dystrophic lesions but quite variable depending on the different stages and on the severity of the disorder.Recent classification of CMDs have been reported most of which based on the combination of clinical, biochemical, molecular and genetic findings, but genotype/phenotype correlation are in constant progression due to more diffuse utilization of the molecular analysis.In this article, the Authors report on CMDs belonging to the group of dystroglycanopathies and in particular on the most severe forms represented by the Fukuyama CMD, Muscle-Eye-Brain disease and Walker Walburg syndrome.Clinical diagnosis of infantile hypotonia is particularly difficult considering the different etiologic factors causing the lesions, the difficulty in localizing the involved CNS area (central vs. peripheral) and the limited role of the diagnostic procedures at this early age.The diagnostic evaluation is not easy mainly in differentiating the various types of CMDs, and represents a challenge for the neonatologists and pediatricians. Suggestions are reported on the way to reach a correct diagnosis with the appropriate use of the diagnostic means.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"B4GAT1\" OR \"Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13\"",
+    "query.intr": "\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "964e73eeb46ee872e874a3fe02a39f7b57fc7a9dae2880ed16a033456e6716e0",
+   "fetched_at_utc": "2026-11-20T17:55:24Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

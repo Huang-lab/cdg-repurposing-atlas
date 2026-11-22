@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0278",
+ "gene": "MAN2B2",
+ "intervention_id": "N:1243",
+ "intervention_name": "methionine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9Y2E5",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Alpha-1,6-mannosidase",
+    "Core-specific lysosomal alpha-1,6-Mannosidase",
+    "Mannosidase alpha class 2B member 2"
+   ],
+   "alternative_short": [],
+   "recommended": "Epididymis-specific alpha-mannosidase",
+   "recommended_short": [
+    "Epman"
+   ]
+  },
+  "gene_synonyms": [
+   "KIAA0935"
+  ],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1EE with or without immunodeficiency"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16643",
+  "chebi_label": "L-methionine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "MAN2B2",
+   "Epididymis-specific alpha-mannosidase",
+   "KIAA0935",
+   "Epman",
+   "Alpha-1,6-mannosidase",
+   "Core-specific lysosomal alpha-1,6-Mannosidase",
+   "Mannosidase alpha class 2B member 2"
+  ],
+  "intervention_terms": [
+   "methionine",
+   "L-methionine",
+   "L-Methionin",
+   "L-alpha-amino-gamma-methylmercaptobutyric acid",
+   "(S)-methionine",
+   "L-(-)-methionine",
+   "(S)-2-amino-4-(methylthio)butyric acid",
+   "(S)-2-amino-4-(methylthio)butanoic acid",
+   "(2S)-2-amino-4-(methylsulfanyl)butanoic acid"
+  ],
+  "condition_terms": [
+   "MAN2B2",
+   "Congenital disorder of glycosylation 1EE with or without immunodeficiency"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"MAN2B2\" OR \"Epididymis-specific alpha-mannosidase\" OR \"KIAA0935\" OR \"Epman\" OR \"Alpha-1,6-mannosidase\" OR \"Core-specific lysosomal alpha-1,6-Mannosidase\" OR \"Mannosidase alpha class 2B member 2\") AND TITLE_ABS:(\"methionine\" OR \"L-methionine\" OR \"L-Methionin\" OR \"L-alpha-amino-gamma-methylmercaptobutyric acid\" OR \"(S)-methionine\" OR \"L-(-)-methionine\" OR \"(S)-2-amino-4-(methylthio)butyric acid\" OR \"(S)-2-amino-4-(methylthio)butanoic acid\" OR \"(2S)-2-amino-4-(methylsulfanyl)butanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e1019c1f86c95ac4434c1c686cee7ba088895600a831f2ee30ad14e5aa8cf249",
+   "fetched_at_utc": "2026-11-20T18:05:37Z"
+  },
+  "q2": {
+   "query": "(\"MAN2B2\" OR \"Epididymis-specific alpha-mannosidase\" OR \"KIAA0935\" OR \"Epman\" OR \"Alpha-1,6-mannosidase\" OR \"Core-specific lysosomal alpha-1,6-Mannosidase\" OR \"Mannosidase alpha class 2B member 2\") AND (\"methionine\" OR \"L-methionine\" OR \"L-Methionin\" OR \"L-alpha-amino-gamma-methylmercaptobutyric acid\" OR \"(S)-methionine\" OR \"L-(-)-methionine\" OR \"(S)-2-amino-4-(methylthio)butyric acid\" OR \"(S)-2-amino-4-(methylthio)butanoic acid\" OR \"(2S)-2-amino-4-(methylsulfanyl)butanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 125,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "8c944d4e7732bdc5dcadf0c35ebab7b06fa52b109c871b68e34efc01330acffe",
+   "fetched_at_utc": "2026-11-20T18:05:41Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "43017832",
+    "pmid": "43017832",
+    "pmcid": "PMC13756202",
+    "doi": "10.1002/rcm.70186",
+    "year": "2027",
+    "first_publication_date": "2027-01-01",
+    "journal": "Rapid communications in mass spectrometry : RCM",
+    "title": "Of Patients Like No Other: High-Resolution Paleoproteomic Analysis of Biological Residues on Garments Attributed to Marie-Antoinette and Louis XVII.",
+    "abstract": "Rationale Paleoproteomic analysis of biological traces present on the clothing of Queen Marie-Antoinette » (1755 -1793) and Louis Charles de France, Duke of Normandie and future Louis XVII (1785-1795) has made it possible to precisely identify the composition of these residues and to better understand the health status of these two \"patients from the past.\" Methods Proteins were extracted from 16 samples collected from six different clothing items, proteolyzed with trypsin, and the resulting peptides were analyzed by tandem mass spectrometry using an Orbitrap Astral instrument. An initial proteotyping analysis, performed without any prior assumptions regarding species origin, unambiguously confirmed the proteins to be of human origin. A subsequent targeted database search was then conducted for protein identification and label-free quantification. Results A total of 76 421 peptide-to-spectrum matches were obtained, and 3457 proteotypic peptides were listed, allowing the identification of 361 proteins with at least two specific peptide sequences per protein in each individual sample. PAUF and STIP1 peptides were detected in residues attributed to Marie-Antoinette, whereas proteins associated with male urogenital tissues and inflammatory responses were detected in residues attributed to Louis XVII. These findings are compatible with blood- or urine-containing residues and nonspecific neoplastic or inflammatory contexts, respectively. Conclusion This study demonstrates the potential of paleoproteomics for reconstructing paleopathological profiles from biological traces on ancient materials, opening new perspectives in the study of disease history, paleoepidemiology, and retrospective diagnosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Historical Article",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42642022",
+    "pmid": "42642022",
+    "pmcid": "PMC13506238",
+    "doi": "10.1002/jimd.70245",
+    "year": "2026",
+    "first_publication_date": "2026-09-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "A Contemporary Pathomechanistic Nosology of Inherited Lysosomal Disorders.",
+    "abstract": "Lysosomal disorders (LDs) have traditionally been defined by intra-lysosomal substrate accumulation resulting from deficiencies of lysosomal enzymes or associated proteins. Advances in lysosomal biology have demonstrated that lysosomes function as central regulators of cellular signalling, membrane trafficking, autophagy, nutrient sensing, organelle communication and cellular homeostasis, expanding the spectrum of inherited disorders associated with lysosomal dysfunction beyond classical storage phenotypes. We developed a contemporary pathomechanistic nosology of inherited LDs through expert curation and targeted review of databases and published literature. Disorders were included when pathogenic variants resulted in lysosomal dysfunction as a major disease mechanism through defects affecting lysosomal degradation, membrane function, intracellular trafficking, biogenesis, autophagy-lysosome pathways or lysosome-related organelles. A total of 108 inherited lysosomal disorders caused by defects in 102 genes were identified and organised into 11 major disease categories. Neurologic and eye involvement were the most frequently affected organ-system categories, occurring in 80.6% and 68.5% of disorders, respectively. Digestive (including hepatosplenomegaly), dysmorphic, skeletal and haematological involvement occurred in 48.1%, 45.4%, 40.7% and 38.9% of disorders, respectively. Distinct phenotypic signatures were observed across disease categories despite substantial mechanistic overlap involving impaired autophagy, vesicular trafficking, lysosomal stress and altered organelle homeostasis. This proposed nosology extends disease classification beyond substrate accumulation alone and provides a biologically informed framework for disease classification, genomic interpretation, biomarker development, patient stratification and the development of mechanism-based therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41440013",
+    "pmid": "41440013",
+    "pmcid": "PMC12731601",
+    "doi": "10.3390/cells14241993",
+    "year": "2025",
+    "first_publication_date": "2025-12-15",
+    "journal": "Cells",
+    "title": "Loss of Atoh8 Impairs Macroautophagy.",
+    "abstract": "The basic helix-loop-helix (bHLH) transcription factor 'Atoh8' is involved in the regulation of several developmental processes and pathologies. It regulates organogenesis, reprogramming, stem cell fate determination, and cancer development. However, the mechanisms underlying these observations remain unclear. Unlike many tissue-specific bHLH factors, Atoh8 is ubiquitously expressed during development as well as in adult tissues. In this study, we explored whether Atoh8 modulates basic cellular functions, which may reveal a common mechanism that could explain the diverse observations reported in the literature. Our findings demonstrate that the loss of Atoh8 impairs autophagy. In both primary myoblasts and mouse embryonic stem cells lacking Atoh8, we observed differential expression of LC3B-II, TFEB, and accumulation of p62, indicating impairment of autophagy. Furthermore, mass spectrometric analysis performed on C2C12 and Atoh8 overexpressing C2C12 myoblasts revealed significant alterations in the expression of proteins associated with mitochondrial and lysosomal functions. Finally, Cut&Tag sequencing performed in Atoh8 overexpressing C2C12 cells revealed that Atoh8 binds to multiple genes involved in autophagosome assembly. Overall, this study underscores that Atoh8 is a critical regulator of macroautophagy, and its reduction disrupts the autophagic process, whereas its overexpression results in increased autophagic flux.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37433822",
+    "pmid": "37433822",
+    "pmcid": "PMC10336116",
+    "doi": "10.1038/s41598-023-37750-5",
+    "year": "2023",
+    "first_publication_date": "2023-07-11",
+    "journal": "Scientific reports",
+    "title": "One-year longitudinal study of the stratum corneum proteome of retinol and all-trans-retinoic acid treated human skin: an orchestrated molecular event.",
+    "abstract": "Topically applied all-trans-retinoic acid (RA) is a gold-standard anti-aging molecule used in dermatology. As its cosmetic counterpart used in anti-aging, Retinol (ROL) is also a known metabolic precursor of RA. Despite this metabolic link, they haven't been compared exhaustively in vivo at a mechanistic level. Therefore, to highlight the effect of a topical application of both molecules on in vivo skin, we undertook a longitudinal 1-year study and performed an untargeted proteomic analysis to get a more holistic view on the underlying biological mechanisms of action. The generation of the temporal proteomics signatures of retinol and all-trans-retinoic acid reveals the impact of these molecules on biological functions related to the aging of skin. New biological functions impacted by retinoids were discovered: glycan metabolism and protein biosynthesis. In addition, the temporal analysis reveals highest modulations at early time points while the physical measures, such as epidermal thickening, was mostly observed at the latest time point, demonstrating a strong time lapse between molecular and morphological impacts. Finally, these global temporal signatures could be used to identify new cosmetic compounds of interest.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40774382",
+    "pmid": "40774382",
+    "pmcid": "PMC12368835",
+    "doi": "10.1021/acs.analchem.5c02612",
+    "year": "2025",
+    "first_publication_date": "2025-08-07",
+    "journal": "Analytical chemistry",
+    "title": "Untargeted Discovery and Localization of Isomerized Residues in Neuropeptides.",
+    "abstract": "A reliable and effective analytical method for discovering and characterizing isomerized residues in physiologically active peptides is essential for their comprehensive characterization. Complete structural detail facilitates the determination of a peptide's biological roles and meets the increasingly stringent demands for peptide-based therapeutics. Here, a comprehensive untargeted analytical workflow predicts possible peptide isomers from peptidomics data and then localizes the isomerized residues by using collision-induced dissociation-trapped ion mobility spectrometry (CID-TIMS) and protein isoaspartyl methyltransferase (PIMT) activity. The approach allows for the discovery and characterization of isomerized isoaspartate (isoAsp) residues and D-amino acids within the peptide. Potential isomeric peptide candidates are first identified from peptide-spectrum matches (PSMs) obtained after a database search by applying a defined retention-time window and comparing the differential ion-mobility values of precursor ions corresponding to nominally identical peptides. CID-TIMS is then utilized to locate the isomerized amino acid(s) within the predicted isomers by comparing the mobilities of fragment ions detected at those retention times. Finally, PIMT is used to label isoAsp residues for confirmation. This integrated workflow enabled the localization of isoAsp residues in eight peptides from the rat hypothalamus. These peptides are from six prohormones, including proenkephalin, promelanin-concentrating hormone, secretogranin II, pituitary adenylate cyclase-activating polypeptide, and prosomatostatin. To show its broad utility, our workflow successfully identified a D-amino acid-containing form of small cardioactive peptide B, FMRFamide, and another D-amino acid-containing peptide from an uncharacterized protein in the sea slug A. californica. The presented discovery workflow effectively discovered novel isomerized residues in endogenous peptides directly from complex biological samples.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Evaluation Study",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37552208",
+    "pmid": "37552208",
+    "pmcid": "PMC10469356",
+    "doi": "10.1021/acs.analchem.3c01461",
+    "year": "2023",
+    "first_publication_date": "2023-08-08",
+    "journal": "Analytical chemistry",
+    "title": "Count Dracula Resurrected: Proteomic Analysis of Vlad III the Impaler's Documents by EVA Technology and Mass Spectrometry.",
+    "abstract": "The interest of scientists in analyzing items of World Cultural Heritage has been exponentially increasing since the beginning of the new millennium. These studies have grown considerably in tandem with the development and use of sophisticated and sensitive technologies such as high-resolution mass spectrometry (MS) and the non-invasive and non-damaging technique, known under the acronym EVA (ethylene-vinyl acetate). Here, we report the results of the MS characterization of the peptides and proteins harvested by the EVA technology applied to three letters written in 1457 and 1475 by the voivode of Wallachia, Vlad III, also known as Vlad the Impaler, or Vlad Dracula. The discrimination of the \"original\" endogenous peptides from contaminant ones was obtained by monitoring their different levels of deamidation and of other diagenetic chemical modifications. The characterization of the ancient proteins extracted from these documents allowed us to explore the environmental conditions, in the second half of the 15th century, of the Wallachia, a region considered as a meeting point for soldiers, migrants, and travelers that probably carried not only trade goods and cultural traditions but also diseases and epidemics. In addition, the identification of many human peptides and proteins harvested from the letters allowed us to uncover more about Vlad Dracula the Impaler. Particularly, the experimental data show that he probably suffered from inflammatory processes of the respiratory tract and/or of the skin. In addition, proteomics data, although not exhaustive, suggest that, according to some stories, he might also have suffered from a pathological condition called hemolacria, that is, he could shed tears admixed with blood. It is worth noting that more medieval people may have touched these documents, which cannot be denied, but it is also presumable that the most prominent ancient proteins should be related to Prince Vlad the Impaler, who wrote and signed these letters. The data have been deposited to the ProteomeXchange with the identifier ⟨PXD041350⟩.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39596842",
+    "pmid": "39596842",
+    "pmcid": "PMC11591906",
+    "doi": "10.3390/biology13110887",
+    "year": "2024",
+    "first_publication_date": "2024-10-30",
+    "journal": "Biology",
+    "title": "Label-Free Quantitative Proteomics Analysis of Nasal Lavage Fluid in Chronic Rhinosinusitis with Nasal Polyposis.",
+    "abstract": "(1) Background: Chronic rhinosinusitis (CRS) is a common chronic inflammation of the nasal mucosa and the paranasal sinuses. The pathogenesis of chronic rhinosinusitis (CRS) is multifactorial and, as of yet, not well understood. (2) Methods: Nasal lavage fluid samples were collected from patients diagnosed with chronic sinusitis with nasal polyposis (CRSwNP) (n = 10) and individuals without sinusitis (control group) (n = 10) who had no nasal complaints. In the present study, we used an untargeted label-free LC-MS/MS mass spectrometric approach combined with bioinformatics and network pathway analysis to compare the changes in the proteomic profiles of the CRSwNP group and the control group. Data from LC-MS/MS underwent univariate and multivariate analyses. (3) Results: The proteomic analyses revealed distinct differences in the abundances of nasal lavage fluid proteins between the CRSwNP and control groups: a total of 234 proteins, 151 up- and 83 down-regulated in CRSwNP. Functional Gene Ontology (GO) analysis showed that dysregulated proteins were involved in airway inflammatory reaction, immune response, and oxidative stress. The biomarkers were evaluated using the Receiver Operating Characteristic (ROC) curve; an Area Under the Curve (AUC) of 0.999 (95% CI) identified potential biomarkers between the CRSwNP and control group. EMILIN-3 and RAB11-binding protein RELCH were down-regulated, and Macrophage migration inhibitory factor and deoxyribonuclease-1 were up-regulated, in CRSwNP compared to the control group. (4) Conclusions: These differentially expressed proteins identified in CRSwNP are involved in airway inflammatory reaction, immune response, and oxidative stress. In particular, the identification of increased interleukin-36 gamma (IL-36γ), which contributes to inflammatory response, and a decrease in SOD, in this group are notable findings. In the future, several of these proteins may prove useful for exploring the pathogenesis of nasal polyps and chronic sinusitis or as objective biomarkers for quantitatively monitoring disease progression or response to therapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13671337",
+    "pmid": "",
+    "pmcid": "PMC13671337",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-08-21",
+    "journal": "Animal nutrition (Zhongguo xu mu shou yi xue hui)",
+    "title": "Nutritional solutions for appetite regulation in livestock and poultry: A review",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37910662",
+    "pmid": "37910662",
+    "pmcid": "PMC10872962",
+    "doi": "10.1021/acs.jproteome.3c00496",
+    "year": "2023",
+    "first_publication_date": "2023-11-01",
+    "journal": "Journal of proteome research",
+    "title": "Identifying Sex-Specific Serum Patterns of Alzheimer's Mice through Deep TMT Profiling and a Concentration-Dependent Concatenation Strategy.",
+    "abstract": "Alzheimer's disease (AD) is the most prevalent form of dementia, disproportionately affecting women in disease prevalence and progression. Comprehensive analysis of the serum proteome in a common AD mouse model offers potential in identifying possible AD pathology- and gender-associated biomarkers. Here, we introduce a multiplexed, nondepleted mouse serum proteome profiling via tandem mass-tag (TMTpro) labeling. The labeled sample was separated into 475 fractions using basic reversed-phase liquid chromatography (RPLC), which were categorized into low-, medium-, and high-concentration fractions for concatenation. This concentration-dependent concatenation strategy resulted in 128 fractions for acidic RPLC-tandem mass spectrometry (MS/MS) analysis, collecting ∼5 million MS/MS scans and identifying 3972 unique proteins (3413 genes) that cover a dynamic range spanning at least 6 orders of magnitude. The differential expression analysis between wild type and the commonly used AD model (5xFAD) mice exhibited minimal significant protein alterations. However, we detected 60 statistically significant (FDR < 0.05), sex-specific proteins, including complement components, serpins, carboxylesterases, major urinary proteins, cysteine-rich secretory protein 1, pregnancy-associated murine protein 1, prolactin, amyloid P component, epidermal growth factor receptor, fibrinogen-like protein 1, and hepcidin. The results suggest that our platform possesses the sensitivity and reproducibility required to detect sex-specific differentially expressed proteins in mouse serum samples.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36233020",
+    "pmid": "36233020",
+    "pmcid": "PMC9569918",
+    "doi": "10.3390/ijms231911718",
+    "year": "2022",
+    "first_publication_date": "2022-10-03",
+    "journal": "International journal of molecular sciences",
+    "title": "Recombinant Humanized IgG1 Antibody Protects against oxLDL-Induced Oxidative Stress and Apoptosis in Human Monocyte/Macrophage THP-1 Cells by Upregulation of MSRA via Sirt1-FOXO1 Axis.",
+    "abstract": "Oxidized low-density lipoprotein (oxLDL)-induced oxidative stress and apoptosis are considered as critical contributors to cardiovascular diseases. Methionine sulfoxide reductase A (MSRA) is a potent intracellular oxidoreductase and serves as an essential factor that protects cells against oxidative damage. Here, we firstly provide evidence that recombinant humanized IgG1 antibody treatment upregulated the expression of MSRA in THP-1 cells to defend against oxLDL-induced oxidative stress and apoptosis. It was also observed that the upregulation of MSRA is regulated by the forkhead box O transcription factor (FOXO1), and the acetylation of FOXO1 increased when exposed to oxLDL but declined when treated with recombinant humanized IgG1 antibody. In addition, we identified that silent information regulator 1 (SIRT1) suppresses FOXO1 acetylation. Importantly, SIRT1 or FOXO1 deficiency impaired the anti-oxidative stress and anti-apoptotic effect of recombinant humanized IgG1 antibody. Together, our results suggest that recombinant humanized IgG1 antibody exerts its anti-oxidative stress and anti-apoptotic function by upregulation of MSRA via the Sirt1-FOXO1 axis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40683250",
+    "pmid": "40683250",
+    "pmcid": "PMC12320751",
+    "doi": "10.1016/j.cub.2025.06.031",
+    "year": "2025",
+    "first_publication_date": "2025-07-18",
+    "journal": "Current biology : CB",
+    "title": "Reprogramming of endolysosomes for melanogenesis in BLOC-1-deficient melanocytes.",
+    "abstract": "Photoprotective melanins in the skin are synthesized by epidermal melanocytes within specialized lysosome-related organelles called melanosomes. Melanosomes coexist with lysosomes; thus, melanocytes employ trafficking machineries that possess cell-type-specific functions to ensure correct cargo delivery to either the endolysosomal system or maturing melanosomes. Mutations in some of the protein complexes required for melanogenic cargo delivery, such as biogenesis of lysosome-related organelles complex 1 (BLOC-1), result in hypopigmentation due to mistrafficking of cargo to endolysosomes. We show that hypopigmented BLOC-1-deficient melanocytes retain melanogenic capacity that can be enhanced by treatment with cyclic adenosine monophosphate (cAMP)-elevating agents despite the mislocalization of melanogenic proteins. The melanin formed in BLOC-1-deficient melanocytes is not generated in melanosomes but rather within late endosomes/lysosomes to which some cargoes mislocalize. Although these organelles generally are acidic, a cohort of late endosomes/lysosomes have a sufficiently neutral pH to facilitate melanogenesis, perhaps due to mislocalized melanosomal transporters and melanogenic enzymes. Modulation of the pH of late endosomes/lysosomes by genetic manipulation or via treatment with lysosomotropic agents significantly enhances the melanin content of BLOC-1-deficient melanocytes. Our data suggest that upregulated expression of mistargeted cargoes leads to both increased tyrosinase expression and subsequent activity due to pH modulation facilitating the reprogramming of a subset of endolysosomes to replicate some functions of lysosome-related organelles.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39389361",
+    "pmid": "39389361",
+    "pmcid": "PMC11617723",
+    "doi": "10.1016/j.mcpro.2024.100854",
+    "year": "2024",
+    "first_publication_date": "2024-10-09",
+    "journal": "Molecular & cellular proteomics : MCP",
+    "title": "Proteomic Characterization of Ubiquitin Carboxyl-Terminal Hydrolase 19 Deficient Cells Reveals a Role for USP19 in the Secretion of Lysosomal Proteins.",
+    "abstract": "Ubiquitin carboxyl-terminal hydrolase 19 (USP19) is a unique deubiquitinase, characterized by multiple variants generated by alternative splicing. Several variants bear a C-terminal transmembrane domain that anchors them to the endoplasmic reticulum. Other than regulating protein stability by preventing proteasome degradation, USP19 has been reported to rescue substrates from endoplasmic reticulum-associated protein degradation in a catalytic-independent manner, promote autophagy, and address proteins to lysosomal degradation via endosomal microautophagy. USP19 has recently emerged as the protein responsible for the unconventional secretion of misfolded proteins including Parkinson's disease-associated protein α-synuclein. Despite mounting evidence that USP19 plays crucial roles in several biological processes, the underlying mechanisms are unclear due to lack of information on the physiological substrates of USP19. Herein, we used high-resolution quantitative proteomics to analyze changes in the secretome and cell proteome induced by the loss of USP19 to identify proteins whose secretion or turnover is regulated by USP19. We found that ablation of USP19 induced significant proteomic alterations both in and out of the cell. Loss of USP19 impaired the release of several lysosomal proteins, including legumain (LGMN) and several cathepsins. In order to understand the underlaying mechanism, we dissected the USP19-regulated secretion of LGMN in several cell types. We found that LGMN was not a deubiquitinase substrate of USP19 and that its USP19-dependent release did not require their direct interaction. LGMN secretion occurred by a mechanism that involved the Golgi apparatus, autophagosome formation, and lysosome function. This mechanism resembled the recently described \"lysosomal exocytosis,\" by which lysosomal hydrolases are secreted, when ubiquitination of p62 is increased in cells lacking deubiquitinases such as USP15 and USP17. In conclusion, our proteomic characterization of USP19 has identified a collection of proteins in the secretome and within the cell that are regulated by USP19, which link USP19 to the secretion of lysosomal proteins, including LGMN.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40386516",
+    "pmid": "40386516",
+    "pmcid": "PMC12085184",
+    "doi": "10.5937/jomb0-52483",
+    "year": "2025",
+    "first_publication_date": "2025-03-01",
+    "journal": "Journal of medical biochemistry",
+    "title": "Predictive value of pre-delivery serum b-human chorionic gonadotropin, fibrinogen, and homocysteine for pregnancy-induced hypertension.",
+    "abstract": "Background We aimed to investigate the relationship between pre-delivery serum b-human chorionic gonado - tropin (b-HCG), fibrinogen (FIB), and homocysteine (HCY) with hypertensive disorder complicating pregnancy (HDCP). Methods This was a case-control study. 200 HDCP patients and 150 normal pregnant women were selected as study subjects. Fasting cubital venous blood samples were collected to measure serum triglycerides (TG), total cholesterol (TC), high-density lipoprotein (HDL), and lowdensity lipoprotein (LDL), as well as b-HCG, FIB, and HCY levels. Pearson correlation analysis examined the relationship between b-HCG, FIB, HCY, and HDCP. Receiver operating characteristic (ROC) curve analysis evaluated the predictive value of these indicators for HDCP. Multiple logistic regression analysis identified risk factors (RFs) for HDCP. Results Serum TG, TC, HDL, LDL, FIB, b-HCG, and HCY were greatly elevated in the HDCP group versus the control group (CG) (P<0.05). Serum b-HCG, FIB, and HCY showed notable positive correlations with HDCP (r=0.935, 0.547, 0.811; P<0.05), and the areas under the ROC curve (AUC) for predicting HDCP based on serum b-HCG, FIB, HCY, and their combination were 0.743, 0.659, 0.801, and 0.886, respectively (P<0.05). Lipid indicators and serum levels of FIB, b-HCG, and HCY were RFs for HDCP. Conclusions Pregnant women with HDCP exhibited markedly elevated serum lipid levels and FIB, b-HCG, and HCY levels before delivery, which can serve as predictive indicators for HDCP.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39802121",
+    "pmid": "39802121",
+    "pmcid": "PMC11717767",
+    "doi": "10.1007/s43188-024-00267-8",
+    "year": "2025",
+    "first_publication_date": "2024-11-05",
+    "journal": "Toxicological research",
+    "title": "Imatinib mesylate promotes melanogenesis through the modulation of p38 and MITF in murine cells.",
+    "abstract": "Imatinib mesylate is a targeted anti-cancer drug with skin pigmentation as a side effect. The action mechanism of imatinib mesylate on melanogenesis remains unclear. The purpose of this study was to elucidate the mechanism of imatinib mesylate on melanogenesis associated with the microphthalmia-associated transcription factor (MITF) signaling pathway in murine melanoma cells. This study revealed that imatinib mesylate increased tyrosinase activity but decreased hydrogen peroxide generation in B16F1 cells. Additionally, imatinib mesylate at 0.3-5 μM was nontoxic to the cells and promoted melanin production. Moreover, imatinib mesylate at 5 μM increased the expression levels of TRP-2 and p38 related to melanogenesis compared with the blank group in western blot and immunofluorescence staining analyses. The expression level of p-MITF in the nucleus was increased in the presence of imatinib mesylate compared with the blank group. These results suggest that imatinib mesylate could promote melanogenesis through the modulation of p38 and MITF.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38601964",
+    "pmid": "38601964",
+    "pmcid": "PMC11002443",
+    "doi": "10.17113/ftb.62.01.24.8120",
+    "year": "2024",
+    "first_publication_date": "2024-03-01",
+    "journal": "Food technology and biotechnology",
+    "title": "Putrescine Upregulates Melanogenesis Through Modulation of MITF Transcription Factor in B16F1 Mouse Melanoma Cells.",
+    "abstract": "Research background Ageing is a biochemical, metabolic and genetic physiological phenomenon. The suppression of melanin biosynthesis, evident in the greying of the hair, is a hallmark of ageing resulting from translation failure, reduced enzyme activity and cellular senescence. Putrescine, the smallest member of the polyamine family and an organic chemical, is present in living mammalian cells and plays a crucial role in regulating skin melanogenesis. Therefore, the purpose of this study is to explore the effect of putrescine on the signalling pathways of melanogenesis in melanoma cells. Experimental approach Melanin production capacity of putrescine was analysed using a tyrosinase activity assay. To assess the cell viability of B16F1 cells exposed to putrescine, a tetrazolium dye MTT assay was performed. The effect of putrescine on melanin synthesis in the presence of H2O2 was evaluated using various in vitro assays in B16F1 cells. The effect of putrescine on melanin production in B16F1 cells was determined using a specific melanin production assay. Gene expression was analysed using real-time polymerase chain reaction (RT-PCR). Furthermore, the effect of putrescine on the expression of proteins related to melanin production in the cells treated with H2O2 was analysed by immunofluorescence and Western blot analysis. Results and conclusions Putrescine increased tyrosinase activity and showed no cytotoxicity in B16F1 cells. In addition, putrescine effectively scavenged H2O2, as shown by the reduction of intracellular H2O2 amounts in 2',7'-dichlorofluorescin diacetate analysis, and promoted melanin production in living cells. The stimulation of melanogenesis by putrescine was attributed to the increased expression of Mitf, Tyr, Trp-1 and Trp-2 genes. Immunofluorescence assays revealed that putrescine enhanced the expression of proteins associated with melanogenesis and upregulated TYR, TRP-1 and TRP-2 via the microphthalmia-associated transcription factor (MITF) and increased the expression of methionine sulfoxide reductases A (MSRA) and B (MSRB) in the cells treated with H2O2, effectively promoting melanogenesis. These results suggest that putrescine can be used to stimulate melanin synthesis. Novelty and scientific contribution This is the first study to investigate the effect of putrescine on the signalling pathways of melanogenesis in B16F1 melanoma cells. The results confirm that putrescine can promote melanogenesis through the expression of TYR, TRP-1 and TRP-2 via the MITF in cells treated with H2O2. Putrescine can be used exclusively as a cosmetic product to prevent premature greying of hair.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"MAN2B2\" OR \"Congenital disorder of glycosylation 1EE with or without immunodeficiency\"",
+    "query.intr": "\"methionine\" OR \"L-methionine\" OR \"L-Methionin\" OR \"L-alpha-amino-gamma-methylmercaptobutyric acid\" OR \"(S)-methionine\" OR \"L-(-)-methionine\" OR \"(S)-2-amino-4-(methylthio)butyric acid\" OR \"(S)-2-amino-4-(methylthio)butanoic acid\" OR \"(2S)-2-amino-4-(methylsulfanyl)butanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d68126af13fb6929f660ebe0b89ea6c8a9d4f85ac30b512279ab4d7b01684bba",
+   "fetched_at_utc": "2026-11-20T18:05:41Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

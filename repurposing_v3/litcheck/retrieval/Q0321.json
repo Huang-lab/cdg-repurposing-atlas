@@ -1,0 +1,499 @@
+{
+ "pair_id": "Q0321",
+ "gene": "TREX1",
+ "intervention_id": "N:1055",
+ "intervention_name": "GMP",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NSU2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "3'-5' exonuclease TREX1",
+    "Deoxyribonuclease III"
+   ],
+   "alternative_short": [
+    "DNase III"
+   ],
+   "recommended": "Three-prime repair exonuclease 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Aicardi-Goutieres syndrome 1",
+   "Systemic lupus erythematosus",
+   "Chilblain lupus 1",
+   "Vasculopathy, retinal, with cerebral leukoencephalopathy and systemic manifestations"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17345",
+  "chebi_label": "guanosine 5'-monophosphate",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TREX1",
+   "Three-prime repair exonuclease 1",
+   "3'-5' exonuclease TREX1",
+   "Deoxyribonuclease III",
+   "DNase III"
+  ],
+  "intervention_terms": [
+   "guanosine 5'-monophosphate",
+   "Guanylic acid",
+   "Guanosine monophosphate",
+   "5'-guanylic acid",
+   "[(2R,3S,4R,5R)-5-(2-amino-6-oxo-1,6-dihydro-9H-purin-9-yl)-3,4-dihydroxytetrahydrofuran-2-yl]methyl dihydrogen phosphate",
+   "Guanosine 5'-phosphate",
+   "guanosine-5'-monophosphate"
+  ],
+  "condition_terms": [
+   "TREX1",
+   "Aicardi-Goutieres syndrome 1",
+   "Systemic lupus erythematosus",
+   "Chilblain lupus 1",
+   "Vasculopathy, retinal, with cerebral leukoencephalopathy and systemic manifestations"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TREX1\" OR \"Three-prime repair exonuclease 1\" OR \"3'-5' exonuclease TREX1\" OR \"Deoxyribonuclease III\" OR \"DNase III\") AND TITLE_ABS:(\"guanosine 5'-monophosphate\" OR \"Guanylic acid\" OR \"Guanosine monophosphate\" OR \"5'-guanylic acid\" OR \"[(2R,3S,4R,5R)-5-(2-amino-6-oxo-1,6-dihydro-9H-purin-9-yl)-3,4-dihydroxytetrahydrofuran-2-yl]methyl dihydrogen phosphate\" OR \"Guanosine 5'-phosphate\" OR \"guanosine-5'-monophosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "4934bb9a316570e27e3af94e770c8f2e386d74ffcc6460e0b0bb92184149d4b6",
+   "fetched_at_utc": "2026-11-20T18:07:32Z"
+  },
+  "q2": {
+   "query": "(\"TREX1\" OR \"Three-prime repair exonuclease 1\" OR \"3'-5' exonuclease TREX1\" OR \"Deoxyribonuclease III\" OR \"DNase III\") AND (\"guanosine 5'-monophosphate\" OR \"Guanylic acid\" OR \"Guanosine monophosphate\" OR \"5'-guanylic acid\" OR \"[(2R,3S,4R,5R)-5-(2-amino-6-oxo-1,6-dihydro-9H-purin-9-yl)-3,4-dihydroxytetrahydrofuran-2-yl]methyl dihydrogen phosphate\" OR \"Guanosine 5'-phosphate\" OR \"guanosine-5'-monophosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 707,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "f7718395ec4be10ff7d7ed593e0fa64df5204bc8efcf675a4cd222b237f89f80",
+   "fetched_at_utc": "2026-11-20T18:07:39Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41634380",
+    "pmid": "41634380",
+    "pmcid": "PMC12979681",
+    "doi": "10.1038/s44319-026-00708-5",
+    "year": "2026",
+    "first_publication_date": "2026-02-03",
+    "journal": "EMBO reports",
+    "title": "SIRT4 regulates antiviral and autoimmune responses by promoting cGAS-mediated signaling pathways.",
+    "abstract": "Cyclic guanosine monophosphate (GMP)-AMP synthase (cGAS) is a critical cytosolic DNA sensor, whose activity can be regulated by acetylation. Here, we show that nicotinamide adenine dinucleotide (NAD+)-dependent lysine deacetylase SIRT4 interacts with cGAS and positively regulates innate immune responses triggered by DNA viruses or cytoplasmic DNA. Overexpression of SIRT4 inhibits HSV-1 infection, whereas knockdown of SIRT4 has the opposite effect. Deficiency of SIRT4, or treatment with a SIRT4 inhibitor, impairs antiviral innate immune signaling in response to DNA viruses or cytoplasmic DNA, both in vitro and in vivo. Moreover, SIRT4 inhibitor treatment attenuates type I interferon signaling in Trex1-deficient cells and in peripheral blood mononuclear cells (PBMCs) from patients with systemic lupus erythematosus (SLE). Mechanistically, SIRT4 deacetylates cGAS and enhances its association with double‑stranded DNA. Collectively, our study identifies SIRT4 as a positive regulator of cGAS-mediated innate immune signaling pathways, which advances the understanding of the regulation of cGAS activity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41290486",
+    "pmid": "41290486",
+    "pmcid": "",
+    "doi": "10.1016/j.ard.2025.10.023",
+    "year": "2026",
+    "first_publication_date": "2025-11-24",
+    "journal": "Annals of the rheumatic diseases",
+    "title": "A human-STING specific macrocyclic peptide suppresses cGAS-STING-induced inflammation.",
+    "abstract": "Suppression of hyperactive stimulator of interferon genes (STING) may provide therapeutic benefits to treat inflammatory diseases. We identified a macrocyclic peptide, named P1, which binds to human STING (hSTING) by a new platform for the discovery of pseudonatural macrocyclic peptides. In cellular experiments, P1 effectively blocked the translocation of hSTING from endoplasmic reticulum (ER) to the trans-Golgi network, increasing the accumulation of hSTING on ER, and thus interrupted the downstream STING signalling transduction, which resulted in reduced production of interferon-β (IFN-β) and proinflammatory cytokines, the major effectors of the STING pathway. Mechanistically, the crystallographic structure of P1-bound hSTING reveals that P1 binds to the cyclic nucleotides binding domain of hSTING dimers, the same domain as 2'3'-cyclic guanosine monophosphate-adenosine monophosphate (GMP-AMP) (2'3'-cGAMP) binds, and that P1-bound hSTING dimers are trapped in an 'open' conformation due to 38°-rotated wings compared with the 'closed' conformation associated with 2'3'-cGAMP-mediated hSTING activation. Nano-P1, the nanoparticle form to increase its cellular membrane permeability, dampened the infectious inflammation induced by herpes simplex virus type 1 both in human cells and in humanised-STING (hSTING+/+) mice. Trex1-deficient hSTING+/+ mice, which develop uncontrolled type I interferon-driven inflammation with growth failure and early lethality, were used to assess the effects of STING inhibition. Treatment with Nano-P1 suppressed the systemic inflammation, restored the regular growth, and substantially extended the survival of the otherwise runt and short-lived mice. Furthermore, neither in vitro nor in vivo experiments showed toxicity of Nano-P1, proving its safety for potential clinical application. Therefore, the macrocyclic peptide-based Nano-P1, an hSTING inhibitor, has great potential for treating the inflammation resulting from hyperactive STING.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42034062",
+    "pmid": "42034062",
+    "pmcid": "",
+    "doi": "10.1016/j.immuni.2026.03.025",
+    "year": "2026",
+    "first_publication_date": "2026-04-24",
+    "journal": "Immunity",
+    "title": "Modular double-stranded DNA recognition defines specificity of the exonuclease TREX1 in cGAS-STING control.",
+    "abstract": "TREX1, but not other DEDDh exonucleases, restrains cyclic GMP-AMP synthase- stimulator of interferon genes (cGAS-STING) activation by cytosolic DNA. Here, we examined the mechanisms underlying this specificity. Biochemical comparison of TREX1 and TREX2 mapped TREX1's ability to degrade dsDNA and suppress cGAS signaling to a single amino acid, R128. Metazoan TREX proteins containing an R128-equivalent functioned as double-stranded DNA (dsDNA) nucleases, often alongside cGAS-like receptors, defining an evolutionarily conserved family. Structurally, TREX1-R128 contacted the non-substrate strand to enable efficient dsDNA binding and cleavage. Examination of conserved structural features of the R128-containing TREX family further identified a substrate-sensing loop that inserted into the active-site cleft and stabilized the substrate strand. In human TREX1, a distinct auxiliary DNA-binding surface (B-site) strengthened DNA engagement and cGAS restraint independent of DNase activity, suggesting a competitive function. Autoimmune-associated TREX1 mutations mapped to TREX1-dsDNA interfaces, and mutations disrupting these interactions increased cGAS-STING signaling and antitumor immunity in murine models. Thus, a modular dsDNA-recognition architecture defines TREX1 specificity and regulation of the cGAS-STING pathway.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42743285",
+    "pmid": "42743285",
+    "pmcid": "",
+    "doi": "10.1073/pnas.2608171123",
+    "year": "2026",
+    "first_publication_date": "2026-09-15",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "title": "ACTA2-directed actin filaments license STING trafficking and activation for antiviral immunity and autoimmune pathogenesis.",
+    "abstract": "The cyclic GMP-AMP synthase-stimulator of interferon genes (STING) pathway is essential for antiviral immunity, and its dysregulation causes inflammatory disease. The mechanism underlying STING activation, including its essential endoplasmic reticulum-to-Golgi translocation, has remained elusive. Here, we identify a dedicated actin-based transport system licensed by the smooth muscle actin isoform ACTA2 via in vitro reconstitution. Superresolution live imaging reveals STING becomes punctate and activated while moving along ACTA2 filaments. This ACTA2-directed network is required for antiviral interferon responses against HSV-1. Strikingly, it also drives pathological interferon production and lethal autoimmunity in Trex1-/- mice, where its genetic or pharmacological disruption rescues disease. Furthermore, ACTA2 expression correlates with proinflammatory cytokine levels in peripheral blood mononuclear cells from systemic lupus erythematosus patients, and its downregulation ameliorates this inflammatory signature. Our work defines a specific cytoskeletal network that governs STING-dependent inflammatory responses to both foreign and self-DNA, thereby establishing stimulus-directed organelle trafficking as a central control point in innate immune signaling.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41861785",
+    "pmid": "41861785",
+    "pmcid": "",
+    "doi": "10.1016/j.molcel.2026.02.012",
+    "year": "2026",
+    "first_publication_date": "2026-03-01",
+    "journal": "Molecular cell",
+    "title": "ER-tethering directs TREX1 penetration of a BAF-dependent barrier at micronuclei.",
+    "abstract": "Micronuclei are membrane-encapsulated nuclear aberrations that form following chromosome segregation errors. Micronuclear membrane collapse permits access of the pattern recognition receptor cGAS and its antagonist, the TREX1 exonuclease. TREX1 endoplasmic reticulum tethering is essential for invasion into ruptured micronuclei, but the mechanisms underlying this dependency are unknown. Here, we identify BAF as a key regulator of TREX1 activity at micronuclei. BAF accumulates at micronuclei following membrane collapse and augments TREX1 recruitment via interactions with LEM-domain proteins. Despite delayed entry, TREX1 exhibits enhanced micronuclear DNA degradation and independence from ER-tethering in BAF-deficient cells. Recombinant BAF inhibits TREX1-mediated DNA degradation in vitro via DNA-binding. BAF similarly outcompetes cGAS for micronuclear DNA and limits cGAS-dependent immune signaling. These findings reveal a BAF-dependent protective barrier to the diffusive entry of DNA-binding proteins into ruptured micronuclei that explains TREX1 ER-tethering requirements for suppressing innate immune responses in chromosomally unstable cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40746069",
+    "pmid": "40746069",
+    "pmcid": "",
+    "doi": "10.1158/0008-5472.can-25-1272",
+    "year": "2025",
+    "first_publication_date": "2025-08-01",
+    "journal": "Cancer research",
+    "title": "Unlocking the Therapeutic Potential of the cGAS-STING Pathway through TREX1 Targeting.",
+    "abstract": "Given the limitations observed during the development of stimulator of IFN gene (STING) agonists, investigators have searched for alternative strategies to promote IFN signaling and augment antitumor immunity. Upstream pathways that promote the accumulation of cytosolic cyclic dinucleotides trigger STING activation, revealing a critical role for the three-prime repair exonuclease 1 (TREX1) enzyme, which serves to degrade cytosolic cyclic dinucleotides. In this issue of Cancer Research, Xing and colleagues describe the discovery and immunologic testing of a novel TREX1 inhibitor that augments IFN signaling in situ while promoting CD8+ T-cell immunity and suppressing tumor progression in preclinical tumor models. Utilizing an engineered inducible Trex1 knockout mouse model, the authors show that systemic TREX1 ablation in adult mice induces only modest inflammatory pathology. These studies demonstrate that systemic delivery of a small-molecule inhibitor of TREX1 enhances anti-PD-1 efficacy and suggest that TREX1 targeting may represent an effective strategy for activating the cyclic GMP-AMP synthase-STING pathway in future clinical trials. See related article by Xing et al., p. 2858.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comment",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41512867",
+    "pmid": "41512867",
+    "pmcid": "",
+    "doi": "10.1016/j.ccell.2025.12.013",
+    "year": "2026",
+    "first_publication_date": "2026-01-08",
+    "journal": "Cancer cell",
+    "title": "Ubiquitination-directed cytosolic DNA degradation governs cGAS-STING-mediated immune response to DNA damage.",
+    "abstract": "Activation of cGAS-STING signaling in cancer cells requires cytosolic DNA produced by intrinsic or treatment-induced DNA damage. However, clinical efforts to exploit this pathway to improve immunotherapy have yielded limited success, highlighting gaps in understanding the link between DNA damage and immunotherapy. Here, we identify ubiquitination-directed cytosolic DNA degradation as a critical determinant for cGAS-STING activation following DNA damage. Mechanistically, the cytosolic DNA exonuclease TREX1 is degraded by the E3 ubiquitin ligase SPOP but is reversely stabilized by the deubiquitinase USP7. Cancer-associated SPOP mutations or USP7 overexpression elevate TREX1 levels, promoting cytosolic DNA degradation and impairing cGAS-STING-mediated immune activation. Notably, elevated USP7 expression correlates with reduced tumor-infiltrating lymphocytes and accelerated disease progression in patients undergoing chemoradiotherapy. Furthermore, USP7 inhibitors reduce TREX1 levels and restore immune responses following radiation. These findings elucidate the mechanisms linking DNA damage to immune activation and highlight USP7 inhibitors as potential enhancers of radioimmunotherapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41055714",
+    "pmid": "41055714",
+    "pmcid": "",
+    "doi": "10.1084/jem.20250265",
+    "year": "2025",
+    "first_publication_date": "2025-10-07",
+    "journal": "The Journal of experimental medicine",
+    "title": "Tumors with microsatellite instability upregulate TREX1 to escape antitumor immunity.",
+    "abstract": "Currently, it remains largely unclear how MSI-H/dMMR tumors, despite heightened immune pathway activation and antigenic mutation accumulation, evade immune elimination and promote tumorigenesis. Our study showed that dMMR tumors accumulate cytosolic double-stranded DNA, activating the cGAS-IFN pathway and upregulating DNA-digesting enzyme TREX1. In immunocompetent mice, Trex1 depletion in MSI-H/dMMR tumors abolished tumor formation in a CD8+ T cell-dependent manner, suggesting its critical role in enabling these tumors to evade immune attack. Mechanistically, Trex1 loss amplified tumor-intrinsic cGAS-STING signaling, promoted the activation of CD8+ T cells, and triggered systemic antitumor immunity. Critically, ablating cGAS-STING signaling in MSI-H/dMMR tumors abolished the immune boost from TREX1 deletion, revealing the critical role MSI-H/dMMR tumor-intrinsic cGAS-STING pathway. Furthermore, Trex1 inhibition specifically reduced MSI-H/dMMR tumors growth in vivo, highlighting its clinical potential. Together, we identify the cGAS-STING-TREX1 loop as a key immune escape mechanism in MSI-H/dMMR cancers, suggesting TREX1 inhibition could enhance immunotherapy for these patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "43027672",
+    "pmid": "43027672",
+    "pmcid": "PMC13762812",
+    "doi": "10.3390/ijms27219417",
+    "year": "2026",
+    "first_publication_date": "2026-10-22",
+    "journal": "International journal of molecular sciences",
+    "title": "Molecular Checkpoints of Nucleic Acid Sensing in Tumor Cells: Linking Innate Immune Evasion to Precision Cancer Immunotherapy.",
+    "abstract": "Tumor cells possess nucleic-acid sensing systems that detect aberrant DNA and RNA arising from genomic and transcriptomic dysregulation. Cytosolic DNA and RNA sensors, together with endosomal nucleic acid sensors, can induce type I interferons, inflammatory chemokines, antigen presentation programs, and immune cell recruitment. Yet many tumors remain immunologically silent despite harboring potentially immunostimulatory nucleic acids, indicating that malignant cells can restrain these pathways at multiple levels. Nucleic acid clearance, selective RNA editing and remodeling, extracellular second messenger degradation, and epigenetic silencing can suppress these responses. These regulatory layers may favor immune-poor tumor states and limit responsiveness to immune checkpoint blockade. Therapeutic reactivation must be spatially and temporally controlled, because persistent signaling can undergo maladaptive rewiring. We review these molecular brakes, therapeutic strategies to restore innate sensing, and a proposed biomarker framework integrating sensor competence, suppressor activity, and functional immune output. We distinguish the effects arising within tumor cells from those mediated by sensing mechanisms in neighboring host cells and discuss cellular and spatial context, signaling dynamics, and safety. The proposed framework for matching treatments to patients remains investigational and requires prospective clinical validation.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40268028",
+    "pmid": "40268028",
+    "pmcid": "",
+    "doi": "10.1016/j.ijbiomac.2025.143414",
+    "year": "2025",
+    "first_publication_date": "2025-04-21",
+    "journal": "International journal of biological macromolecules",
+    "title": "The induction of type I interferonopathy in Trex1-P212fs mice is mediated by activation of the cGAS-STING pathway.",
+    "abstract": "The cGAS-STING pathway is crucial for immune tolerance, pathogen resistance, and tumor immunity. Knocking out the cGAS gene can reverse the type I interferonopathy seen in Trex1-/- and Trex1D18N/D18N mice. TREX1, a key DNA-specific exonuclease in mammalian cells, degrades cytoplasmic DNA to prevent excessive immune activation. Mutations in TREX1 are linked to various autoimmune diseases. In prior research, we generated a Trex1-P212fs mouse model associated with systemic lupus erythematosus (SLE) using CRISPR-Cas9 gene editing. This model displays systemic inflammation that mirrors numerous characteristics of both Aicardi-Goutières syndrome (AGS) and SLE in humans. In this study, we found that the TREX1-P212fs mutation resulted in reduced dsDNA enzyme activity. DNA accumulation was present in the cytoplasm of Trex1P212fs/P212fs MEFs. Nonetheless, the role of the cGAS-STING pathway in mediating the disease phenotype in Trex1-P212fs mice associated with SLE has yet to be elucidated. We observed that cGas knockout mitigated systemic inflammation, lymphocyte proliferation, vasculitis, renal disease, and spontaneous T cell activation in Trex1-P212fs mice. Similarly, inhibition of STING with C-176 treatment ameliorated the disease phenotype in Trex1-P212fs mice. These findings elucidate the pathogenesis of TREX1-P212fs-associated type I interferonopathy and offer potential therapeutic targets for their treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42222883",
+    "pmid": "42222883",
+    "pmcid": "PMC13221239",
+    "doi": "10.1172/jci204549",
+    "year": "2026",
+    "first_publication_date": "2026-06-01",
+    "journal": "The Journal of clinical investigation",
+    "title": "Autoinflammatory syndromes of STING and TREX1 dysfunction.",
+    "abstract": "Breakthroughs in rare genetic disease research elucidate the relationships among cytosolic DNA sensing, genome instability, and autoimmune disease phenotypes. Cytosolic self-DNA is a potent trigger of innate immunity, activating the DNA sensor cyclic GMP-AMP synthase (cGAS) and its downstream effector stimulator of interferon genes (STING). This pathway is negatively regulated by the DNA-degrading enzyme three-prime repair exonuclease 1 (TREX1); loss-of-function TREX1 variants lead to accumulation of cytosolic DNA, resulting in STING-mediated autoinflammation. Similarly, STING gain-of-function mutations cause STING-associated vasculopathy with onset in infancy, another disease characterized by multi-organ damage, disability, and premature death. The TREX1-cGAS-STING pathway has also been implicated in regulation of genome stability. Indeed, DNA damage lies at the heart of a separate TREX1-mediated disease, known as retinal vasculopathy with cerebral leukoencephalopathy, where the aberrant nuclear activity of mislocalized TREX1 damages genomic DNA, resulting in multi-organ degeneration syndrome with features of autoimmunity. Thus, monogenic autoimmune diseases and DNA damage syndromes sometimes overlap clinically, and the study of these diseases has created pathways for developing first-in-class small molecule therapeutics.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40674068",
+    "pmid": "40674068",
+    "pmcid": "PMC13344424",
+    "doi": "10.1093/jmcb/mjaf018",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Journal of molecular cell biology",
+    "title": "cGAS: bridging immunity and metabolic regulation.",
+    "abstract": "Recent advances have revealed that cyclic guanosine monophosphate-adenosine monophosphate (AMP) synthase (cGAS), classically recognized as a cytosolic DNA sensor, plays crucial roles beyond innate immunity. Particularly in the adipose tissue, cGAS functions as a metabolic sentinel, responding to mitochondrial stress and contributing to inflammation, insulin resistance, and energy imbalance. These effects occur through both stimulator of interferon genes (STING)-dependent and STING-independent pathways, involving autophagy, chromatin remodeling, and transcriptional reprogramming. Here, we propose a paradigm shift positioning cGAS at the intersection of immunity and metabolism. We explore its multifaceted roles in adipocytes and other metabolic tissues, highlighting emerging therapeutic opportunities and future research directions.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40319749",
+    "pmid": "40319749",
+    "pmcid": "",
+    "doi": "10.1016/j.intimp.2025.114742",
+    "year": "2025",
+    "first_publication_date": "2025-05-03",
+    "journal": "International immunopharmacology",
+    "title": "Repurposing oxiconazole to inhibit STING trafficking via OSBP and alleviate autoimmune pathology in Trex1-/- mice.",
+    "abstract": "The cGAS-STING pathway is a critical component of the innate immune response to cytosolic DNA, driving the production of type I interferons (IFNs) and pro-inflammatory cytokines. However, excessive activation of this pathway is associated with various autoimmune and inflammatory diseases. In this study, we evaluated the regulation of FDA-approved azole antifungal drugs on the cGAS-STING pathway. Among these drugs, oxiconazole, miconazole, and itraconazole demonstrate significant inhibitory effects, with oxiconazole showing the strongest activity. Our data demonstrates that oxiconazole significantly suppressed type I IFN production and downstream inflammatory responses in macrophages and fibroblasts stimulated with synthetic DNA or infected with HSV-1. Mechanistically, oxiconazole hindered STING trafficking via oxysterol-binding protein OSBP. Using the Listeria monocytogenes infection model and the Trex1-/- mouse disease model, both representing in vivo models of inflammation driven by excessive cGAS-STING activation, we demonstrate that oxiconazole enhanced bacterial clearance and reduced tissue damage in the Listeria monocytogenes infection model. Moreover, oxiconazole treatment significantly alleviated multi-organ inflammation and normalized aberrant IFN responses in the Trex1-/- autoimmune disease mouse model. These findings highlight the potential of oxiconazole as a promising therapeutic agent for STING-driven autoimmune and inflammatory diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40252465",
+    "pmid": "40252465",
+    "pmcid": "",
+    "doi": "10.1016/j.intimp.2025.114659",
+    "year": "2025",
+    "first_publication_date": "2025-04-18",
+    "journal": "International immunopharmacology",
+    "title": "Tanshinone IIA alleviates myocarditis in Trex1-D18N lupus-like mice by inhibiting the interaction between STING and SEC24C.",
+    "abstract": "The cyclic GMP-AMP synthase-stimulator of interferon genes (cGAS-STING) signaling pathway serves as a crucial component of the innate immune defense, playing a vital role in combating pathogen invasion. However, its dysregulation or abnormal activation can trigger the development of autoimmune diseases. This study demonstrated that Tanshinone IIA, a major lipid-soluble component of Salvia miltiorrhiza Bunge, can effectively inhibit the activation of the cGAS-STING signaling pathway. Mechanistically, Tanshinone IIA inhibits the transport of STING from the ER to the Golgi apparatus by weakening the interaction between STING and SEC24C, thereby preventing the activation of the cGAS-STING signaling pathway. Furthermore, Tanshinone IIA significantly ameliorated myocardial inflammation in WT and Trex1D18N/D18N mice. Our research indicates that Tanshinone IIA shows potential therapeutic value in alleviating autoimmune diseases by effectively inhibiting the abnormal activation of the cGAS-STING pathway.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38944022",
+    "pmid": "38944022",
+    "pmcid": "",
+    "doi": "10.1016/j.prp.2024.155432",
+    "year": "2024",
+    "first_publication_date": "2024-06-26",
+    "journal": "Pathology, research and practice",
+    "title": "The cGAS-STING pathway drives inflammation in Usual Interstitial Pneumonia, phagocytosis could prevent inflammation but is inhibited by the don't eat me signal CD47.",
+    "abstract": "Background Usual Interstitial Pneumonia (UIP) a fibrosing pneumonia is associated with idiopathic pulmonary fibrosis, chronic autoimmune disease (AID), or hypersensitivity pneumonia. Oxygen radicals, due to tobacco smoke, can damage DNA and might upregulate PARP1. Cytosolic DNA from dying pneumocytes activate cytosolic GMP-AMP-synthase-stimulator of interferon genes (cGAS-STING) pathway and TREX1. Prolonged inflammation induces senescence, which might be inhibited by phagocytosis, eliminating nuclear debris. We aimed to evaluate activation of cGAS-STING-TREX1 pathway in UIP, and if phagocytosis and anti-phagocytosis might counteract inflammation. Methods 44 cases of UIP with IPF or AID were studied for the expression of cGAS, pSTING, TREX1 and PARP1. LAMP1 and Rab7 expression served as phagocytosis markers. CD47 protecting phagocytosis and p16 to identify senescent cells were also studied. Results Epithelial cells in remodeled areas and macrophages expressed cGAS-pSTING, TREX1; epithelia but not macrophages stained for PARP1. Myofibroblasts, endothelia, and bronchial/bronchiolar epithelial cells were all negative except early myofibroblastic foci expressing cGAS. Type II pneumocytes expressed cGAS and PARP1, but less pSTING. TREX1 although expressed was not activated. Macrophages and many regenerating epithelial cells expressed LAMP1 and Rab7. CD47, the 'don't-eat-me-signal', was expressed by macrophages and epithelial cells including senescence cells within the remodeled areas. Conclusions The cGAS-STING pathway is activated in macrophages and epithelial cells within remodeled areas. LikelyTREX1 because not activated cannot sufficiently degrade DNA fragments. PARP1 activation points to smoking-induced oxygen radical release, prolonging inflammation and leading to fibrosis. By expressing CD47 epithelial cells within remodeled areas protect themselves from being eliminated by phagocytosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TREX1\" OR \"Aicardi-Goutieres syndrome 1\" OR \"Systemic lupus erythematosus\" OR \"Chilblain lupus 1\" OR \"Vasculopathy, retinal, with cerebral leukoencephalopathy and systemic manifestations\"",
+    "query.intr": "\"guanosine 5'-monophosphate\" OR \"Guanylic acid\" OR \"Guanosine monophosphate\" OR \"5'-guanylic acid\" OR \"Guanosine 5'-phosphate\" OR \"guanosine-5'-monophosphate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 3,
+   "n_returned": 3,
+   "message": "",
+   "cache_key": "799120585883cc8ce8037c120b71d149fea27752189463dccf70fc22ab5e4fd4",
+   "fetched_at_utc": "2026-11-20T18:07:40Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "[(2R,3S,4R,5R)-5-(2-amino-6-oxo-1,6-dihydro-9H-purin-9-yl)-3,4-dihydroxytetrahydrofuran-2-yl]methyl dihydrogen phosphate",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 3,
+  "studies": [
+   {
+    "nct_id": "NCT07659704",
+    "title": "CD19-Directed CAR-T Cell Therapy in Refractory Systemic Lupus Erythematosus",
+    "official_title": "CD19-targeted Lymphocyte Engineering Validation for the trEatment of Refractory Systemic Lupus Erythematosus",
+    "overall_status": "NOT_YET_RECRUITING",
+    "why_stopped": "",
+    "start_date": "2026-10-01",
+    "conditions": [
+     "Lupus Erythematosus, Systemic"
+    ],
+    "interventions": [
+     {
+      "type": "BIOLOGICAL",
+      "name": "Autologous CD19-Directed CAR-T Cells Manufactured at Ribeirão Preto Blood Center"
+     }
+    ],
+    "has_results": false,
+    "phases": [
+     "PHASE1",
+     "PHASE2"
+    ],
+    "study_type": "INTERVENTIONAL",
+    "brief_summary": "Systemic lupus erythematosus (SLE) is a chronic autoimmune disease in which the immune system mistakenly attacks the body's own tissues and organs. The disease can affect the skin, joints, kidneys, blood cells, brain, and other organs, leading to significant health problems and reduced quality of life. Although several treatments are available, some patients continue to have active disease despite receiving standard therapies. Recent research has shown that B cells, a type of immune cell, play a central role in the development and persistence of SLE. CD19-directed chimeric antigen receptor T-cell (CAR-T) therapy is an innovative treatment that uses a patient's own immune cells, genetically modified to recognize and eliminate B cells. This approach has already shown remarkable success in certain blood cancers and has recently produced encouraging results in patients with severe autoimmune diseases, including SLE. The CLEVER-SLE study is a Phase I/II clinical trial designed to evaluate the safety and potential effectiveness of CD19-directed CAR-T cell therapy produced at Ribeirao Preto Blood Bank in patients with SLE who have not responded adequately to conventional treatments. Participants will undergo the collection of their own immune cells, which will be modified in a specialized laboratory to produce CAR-T cells. After receiving preparatory chemotherapy, participants will receive a single intravenous infusion of these CAR-T cells. The main goal of this study is to evaluate the safety of this treatment. Researchers will also assess its effects on disease activity, symptoms, organ involvement, medication requirements, immune system markers, and the duration of clinical responses. The study aims to determine whether CD19-directed CAR-T cell therapy can provide a new treatment option for patients with refractory SLE and contribute to the development of CAR-T therapies for autoimmune diseases."
+   },
+   {
+    "nct_id": "NCT03626311",
+    "title": "Omega-3 Replacement With Krill Oil in Disease Management of SLE",
+    "official_title": "A Double-Blind, Placebo-Controlled Randomized, Multicenter Study to Assess Changes in Omega-3 Index in Erythrocytes and Health Benefit After 24 Weeks of Daily Consumption of AKBM-3031 (Omega-3 Phospholipids From Krill), Followed by a 24 Week Open-Label Extension, in Patients With Systemic Lupus Erythematosus (SLE)",
+    "overall_status": "COMPLETED",
+    "why_stopped": "",
+    "start_date": "2018-10-23",
+    "conditions": [
+     "Systemic Lupus Erythematosus (SLE)"
+    ],
+    "interventions": [
+     {
+      "type": "DIETARY_SUPPLEMENT",
+      "name": "AKBM-3031"
+     },
+     {
+      "type": "OTHER",
+      "name": "Placebo"
+     }
+    ],
+    "has_results": false,
+    "phases": [
+     "NA"
+    ],
+    "study_type": "INTERVENTIONAL",
+    "brief_summary": "A randomized, double-blind controlled, multicenter study in SLE patients given AKBM-3031or placebo for 24 weeks (randomized period) and followed by an open label extension (OLE) treatment with AKBM-3031 for the next 24 weeks. Patients will be maintained on stable doses of background medications, except for glucocorticoids. Decreases in doses of glucocorticoids will be encouraged during the first 20 weeks of both the randomized and open label extension portions of the trial. Stable doses of glucocorticoids and other background medications are required during weeks 20-22 and 44-48.If indicated by the PI, brief increases in corticosteroids are permitted during the first 20 weeks of both the blinded and open label extension portion of the trial. The increase in prednisone (or equivalent) dose is limited to 2X the back-ground level to a maximum of20 mg/day for a maximum of 1 week (7 days) or to a single administration of intravenous methylprednisolone or equivalent at a maximum dose of 500mg. Stable doses of glucocorticoids and other background medications are required during weeks 20-22 and 44-48"
+   },
+   {
+    "nct_id": "NCT03673748",
+    "title": "Treatment of Lupus Nephritis With Allogeneic Mesenchymal Stem Cells",
+    "official_title": "Phase II, Double-Blind, Placebo-Controlled Clinical Trial to Evaluate Safety and Efficacy of Mesenchymal Stem Cells (MSV-allo) in the Treatment of Lupus Nephritis",
+    "overall_status": "RECRUITING",
+    "why_stopped": "",
+    "start_date": "2022-12-27",
+    "conditions": [
+     "Lupus Nephritis",
+     "Lupus Erythematosus"
+    ],
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Mesenchymal stem cells (MSC)"
+     },
+     {
+      "type": "DRUG",
+      "name": "Placebo"
+     }
+    ],
+    "has_results": false,
+    "phases": [
+     "PHASE2"
+    ],
+    "study_type": "INTERVENTIONAL",
+    "brief_summary": "The purpose of this study is to evaluate the safety and efficacy of mesenchymal stem cells (MSCs) obtained from bone marrow for the treatment of adults with active proliferative lupus nephritis. The objective of this study is to evaluate the efficacy of mesenchymal stem cells (MSCs) in achieving a full or partial response in the treatment of Lupus Nephritis (LN) during its induction period."
+   }
+  ]
+ }
+}

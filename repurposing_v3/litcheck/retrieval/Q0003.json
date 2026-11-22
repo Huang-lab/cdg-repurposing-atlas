@@ -1,0 +1,113 @@
+{
+ "pair_id": "Q0003",
+ "gene": "SLC26A2",
+ "intervention_id": "N:680",
+ "intervention_name": "D-kynurenine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "P50443",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Diastrophic dysplasia protein",
+    "Solute carrier family 26 member 2"
+   ],
+   "alternative_short": [],
+   "recommended": "Sulfate transporter",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "DTD",
+   "DTDST"
+  ],
+  "uniprot_disorders": [
+   "Diastrophic dysplasia",
+   "Achondrogenesis 1B",
+   "Atelosteogenesis 2",
+   "Multiple epiphyseal dysplasia 4"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:86262",
+  "chebi_label": "D-kynurenine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "SLC26A2",
+   "Sulfate transporter",
+   "DTDST",
+   "Diastrophic dysplasia protein",
+   "Solute carrier family 26 member 2"
+  ],
+  "intervention_terms": [
+   "D-kynurenine",
+   "(2R)-2-amino-4-(2-aminophenyl)-4-oxobutanoic acid"
+  ],
+  "condition_terms": [
+   "SLC26A2",
+   "Diastrophic dysplasia",
+   "Achondrogenesis 1B",
+   "Atelosteogenesis 2",
+   "Multiple epiphyseal dysplasia 4"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"SLC26A2\" OR \"Sulfate transporter\" OR \"DTDST\" OR \"Diastrophic dysplasia protein\" OR \"Solute carrier family 26 member 2\") AND TITLE_ABS:(\"D-kynurenine\" OR \"(2R)-2-amino-4-(2-aminophenyl)-4-oxobutanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "017b9c978b1dccb2d09f10b0af9e7f38683b12c16eaeb08cb6bc69c0379fe774",
+   "fetched_at_utc": "2026-11-20T17:47:43Z"
+  },
+  "q2": {
+   "query": "(\"SLC26A2\" OR \"Sulfate transporter\" OR \"DTDST\" OR \"Diastrophic dysplasia protein\" OR \"Solute carrier family 26 member 2\") AND (\"D-kynurenine\" OR \"(2R)-2-amino-4-(2-aminophenyl)-4-oxobutanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "5732bfde5720c0a4243f06a4dcb7b20fe9b4f07bf6b3c4b0afbf9d16a287ff04",
+   "fetched_at_utc": "2026-11-20T17:47:53Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"SLC26A2\" OR \"Diastrophic dysplasia\" OR \"Achondrogenesis 1B\" OR \"Atelosteogenesis 2\" OR \"Multiple epiphyseal dysplasia 4\"",
+    "query.intr": "\"D-kynurenine\" OR \"(2R)-2-amino-4-(2-aminophenyl)-4-oxobutanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "1a781c81546e46fc9689b2b7dac34c258f6a2cfcf133057b2578d7ae647fc778",
+   "fetched_at_utc": "2026-11-20T17:47:54Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

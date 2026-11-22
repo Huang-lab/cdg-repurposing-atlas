@@ -1,0 +1,417 @@
+{
+ "pair_id": "Q0296",
+ "gene": "PMM2",
+ "intervention_id": "N:1062",
+ "intervention_name": "H+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "O15305",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Phosphomannomutase 2",
+   "recommended_short": [
+    "PMM 2"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1A"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:24636",
+  "chebi_label": "proton",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PMM2",
+   "Phosphomannomutase 2",
+   "PMM 2"
+  ],
+  "intervention_terms": [
+   "proton",
+   "protium",
+   "protium(1+)"
+  ],
+  "condition_terms": [
+   "PMM2",
+   "Congenital disorder of glycosylation 1A"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PMM2\" OR \"Phosphomannomutase 2\" OR \"PMM 2\") AND TITLE_ABS:(\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "6bb4c3040972428157c1d3638556484419189c75d7996e109bbb0dfda9cc80c1",
+   "fetched_at_utc": "2026-11-20T18:06:32Z"
+  },
+  "q2": {
+   "query": "(\"PMM2\" OR \"Phosphomannomutase 2\" OR \"PMM 2\") AND (\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 146,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "4a86bf3abebbb301a573f98b328560964566bec0b7b6331d275150f3b9452025",
+   "fetched_at_utc": "2026-11-20T18:06:38Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41968365",
+    "pmid": "41968365",
+    "pmcid": "PMC13071126",
+    "doi": "10.1002/iub.70101",
+    "year": "2026",
+    "first_publication_date": "2026-04-01",
+    "journal": "IUBMB life",
+    "title": "Lipo-Glc-1,6-P2: A Bioprecursor Prodrug for Phosphomannomutase-2 Congenital Disorder of Glycosylation.",
+    "abstract": "Phosphomannomutase-2 (PMM2) deficiency leads to the prominent Congenital Disorder of Glycosylation (CDG), a rare disease currently lacking effective treatment options. The complete absence of PMM2 activity is incompatible with life, and all patients carry at least one missense destabilising variant that allows residual enzymatic function. This makes PMM2-CDG amenable to pharmacological chaperone treatment. Glucose-1,6-bisphosphate (Glc-1,6-P2) is PMM2's natural activator and stabiliser, but its clinical application is severely limited due to its unfavourable physicochemical profile. Here, we applied the bioprecursor prodrug strategy to design and synthesise Lipo-Glc-1,6-P2, a novel prodrug with good stability and oral bioavailability. Its advantageous physicochemical profile was confirmed through metabolomics-based studies in fibroblasts derived from PMM2-CDG patient.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41578032",
+    "pmid": "41578032",
+    "pmcid": "PMC13672061",
+    "doi": "10.1038/s41551-025-01553-y",
+    "year": "2026",
+    "first_publication_date": "2026-01-23",
+    "journal": "Nature biomedical engineering",
+    "title": "Human gastric multi-regional assembloids for functional parietal maturation and patient-specific modelling of antral foveolar hyperplasia.",
+    "abstract": "Patient-derived human organoids have the capacity to self-organize into more complex structures. However, to what extent gastric organoids can recapitulate differentiated cell types and mucosal functions remains unexplored. Here we report on how region-specific gastric organoids can self-assemble into complex multi-regional assembloids. These assembloids show increased complexity and cross-communication between different gastric regions, allowing for the emergence of the elusive parietal cell type that is responsible for the production of gastric acid and shows a functional response to drugs targeting the H+/K+ ATPase pump. We generate assembloids from paediatric patients with a genetic condition found to be associated with unusual antral foveolar hyperplasia and hyperplastic polyposis. Our multi-regional assembloid efficiently recapitulates hyperplastic-like antral regions, with decreased mucin secretion and glycosylated H+/K+ ATPase subunit beta, which results in impaired gastric acid secretion. Multi-regional gastric assembloids, generated using paediatric-stem-cell-derived organoids, successfully recapitulate the structural and functional characteristics of the human stomach, offering a promising tool for studying gastric epithelial interactions and disease mechanisms that were previously challenging to investigate in primary models.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42190908",
+    "pmid": "42190908",
+    "pmcid": "PMC13273484",
+    "doi": "10.1016/j.molmet.2026.102386",
+    "year": "2026",
+    "first_publication_date": "2026-05-25",
+    "journal": "Molecular metabolism",
+    "title": "Phosphomannomutase 1 restrains adipose thermogenic programming via inosine signaling.",
+    "abstract": "Objectives Phosphomannomutase 1 (PMM1) is an evolutionarily conserved metabolic enzyme classically linked to mannose metabolism, but its physiological role in adipose tissue remains unknown. This study aimed to define the function of PMM1 in thermogenic regulation and systemic metabolism. Methods An unbiased, integrative transcriptomic analysis of human subcutaneous adipose tissue was performed to relate PMM1 expression to clinical measures. Functional studies in mice and in primary murine and human adipocytes with PMM1 loss- and gain-of-function were conducted to investigate PMM1's role in the thermogenic program, assessed by metabolic phenotyping, RNA sequencing, targeted metabolomics, and signaling assays. Results PMM1 expression was inversely associated with obesity-related anthropometric and biochemical measures and was markedly induced by thermogenic stimulation. Adipocyte-specific Pmm1 knockdown promoted adipose thermogenic remodeling, increased energy expenditure, and protected mice from diet-induced obesity and insulin resistance. Mechanistically, PMM1 deficiency rerouted glucose metabolism into the pentose phosphate pathway, increasing inosine monophosphate and extracellular inosine. The elevated inosine engaged adenosine A2A/A2B receptors, activated the PKA-CREB signaling cascade, and enhanced a thermogenic program in both murine and human adipocytes. Pharmacologic blockade of A2A/A2B receptors or PKA abrogated these effects, confirming the requirement of inosine signaling. In contrast, PMM1 overexpression in primary adipocytes blunted thermogenic activation. Conclusions PMM1 functions as a key metabolic brake on the adipose thermogenic program by limiting inosine production and downstream A2A/A2B-PKA signaling. These findings reveal a previously unrecognized PMM1-inosine regulatory pathway linking purine metabolism to energy homeostasis and identify PMM1 as a potential therapeutic target for obesity and related metabolic disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39619217",
+    "pmid": "39619217",
+    "pmcid": "PMC11607999",
+    "doi": "10.2147/dmso.s482056",
+    "year": "2024",
+    "first_publication_date": "2024-11-26",
+    "journal": "Diabetes, metabolic syndrome and obesity : targets and therapy",
+    "title": "Genetic Variations in Hyperinsulinemic Hypoglycemia: Active versus Inactive Mutations.",
+    "abstract": "Hyperinsulinemic Hypoglycemia (HH) is a rare condition that affects newborn children in the postnatal period, represented by dangerously low levels of blood glucose in a persistent manner, which puts the baby at high risk of multiple issues, especially regarding the brain cells if the baby does not take the appropriate medication or have the correct diagnosis. Hyperinsulinemic Hypoglycemia can happen due to an active or inactive mutation in 16 genes responsible for glucose metabolism and insulin secretion (GLUD1, GCK, SLC16A1, HK1, CACNA1D, KCNJ11, ABCC8, FOXA2, HNF1A, HNF4A, HADH, PGM1, UCP2, KCNQ1, PMM2, EIF2S3). These mutations can take place in many forms, either defused or local, affecting several or all pancreatic beta cells respectively. This review summarizes genetic variations diagnosis and treatment of Hyperinsulinemic Hypoglycemia.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37392701",
+    "pmid": "37392701",
+    "pmcid": "",
+    "doi": "10.1016/j.ymgme.2023.107629",
+    "year": "2023",
+    "first_publication_date": "2023-06-19",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Metabolic adaptation of human skin fibroblasts to ER stress caused by glycosylation defect in PMM2-CDG.",
+    "abstract": "PMM2-CDG is the most prevalent type of congenital disorders of glycosylation (CDG). It is caused by pathogenic variants in the gene encoding phosphomannomutase 2 (PMM2), which converts mannose-6-phosphate to mannose-1-phosphate and thus activates this saccharide for further glycosylation processes. Defective glycosylation can lead to an abnormal accumulation of unfolded proteins in endoplasmic reticulum (ER) and cause its stress. The ER is a key compartment for glycosylation, and its connection and communication with mitochondria has been described extensively in literature. Their crosstalk is important for cell proliferation, calcium homeostasis, apoptosis, mitochondrial fission regulation, bioenergetics, autophagy, lipid metabolism, inflammasome formation and unfolded protein response. Therefore, in the present study we posed a question, whether defective glycosylation leads to bioenergetic disruption. Our data reveal possible chronic stress in ER and activated unfolded protein response via PERK pathway in PMM2-CDG fibroblasts. Presumably, it leads to bioenergetic reorganization and increased assembly of respiratory chain complexes into supercomplexes together with suppressed glycolysis in PMM2-CDG patient cells. These changes cause alterations in Krebs cycle, which is tightly connected to electron transport system in mitochondria. In summary, we present data showing metabolic adaptation of cells to glycosylation defect caused by various pathogenic variants in PMM2.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37274081",
+    "pmid": "37274081",
+    "pmcid": "PMC10234699",
+    "doi": "10.1055/s-0043-1769494",
+    "year": "2023",
+    "first_publication_date": "2023-06-01",
+    "journal": "Global medical genetics",
+    "title": "PMM2 -CDG T237M Mutation in a Patient with Cerebral Palsy-Like Phenotypes Reported from South India.",
+    "abstract": "Congenital disorder of glycosylation (CDG) is an autosomal recessively inherited disorder. Hypotonia, stroke-like episodes, and peripheral neuropathy are also associated with the condition that typically develops during infancy. The patient, a 12-year-old girl born to healthy consanguineous parents, was diagnosed with cerebral palsy as a child. The affected patient has hypotonia, inadequate speech, strabismus, and developmental delay with mild mental retardation, which are key symptoms of CDG. Whole-exome sequencing (WES) identified the known missense pathogenic variant PMM2 c.710 C > T, p.T237M in the patient coding for the phosphomannomutase 2 (PMM2) confirming molecular testing of CDG. The patient's parents carried heterozygous PMM2 c.710 C > T variants. This study highlights the importance of WES in patients with a developmental disability or other neurological conditions, which is also useful in screening risk factors in couples with infertility or miscarriage issues.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39931184",
+    "pmid": "39931184",
+    "pmcid": "PMC11808201",
+    "doi": "10.5702/massspectrometry.a0169",
+    "year": "2025",
+    "first_publication_date": "2025-02-08",
+    "journal": "Mass spectrometry (Tokyo, Japan)",
+    "title": "Mass Spectrometry as a First-Line Diagnostic Aid for Congenital Disorders of Glycosylation.",
+    "abstract": "Congenital disorders of glycosylation (CDG) constitute a group of rare inherited metabolic disorders resulting from mutations in genes involved in the biosynthesis of glycan chains that are covalently attached to proteins or lipids. To date, nearly 200 genes have been identified as responsible for these disorders, with approximately half implicated in N-glycosylation defects. Diagnosis of CDG is primarily achieved through genetic analysis and the identification of glycan abnormalities, referred to as molecular phenotypes. With the increasing use of whole exome and genome sequencing in the investigation of diseases with unknown etiology, the number of cases suspected of CDG is increasing, highlighting the necessity for glycan analysis. Molecular phenotyping in CDG typically targets glycoproteins, with transferrin and apolipoprotein CIII being key representatives of N- and mucin-type O-glycosylation, respectively. Mass spectrometry (MS) provides rapid analysis and yields moderately detailed information, establishing it as a first-line molecular diagnostic tool that complements genetic analysis. Structural anomalies detected by MS can be classified into distinct patterns, which may indicate specific defects within the glycosylation pathway. In cases of CDG types that lack clear molecular phenotypes, characteristic metabolites can often be identified and quantified by MS, further aiding in the diagnostic process. Molecular diagnosis of CDG using MS can be performed with a standard mass spectrometer and a dried blood spot on filter paper, enabling its application in population-based mass screening.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41719223",
+    "pmid": "41719223",
+    "pmcid": "PMC12923065",
+    "doi": "10.1371/journal.pone.0326554",
+    "year": "2026",
+    "first_publication_date": "2026-02-20",
+    "journal": "PloS one",
+    "title": "Short report: Targeted analysis of whole exome sequencing data in Indian cryptogenic stroke patients.",
+    "abstract": "Cryptogenic stroke (CS) is an ischemic stroke of unknown cause with increasing incidence in India. Common and rare genetic variants have been associated with the risk of stroke. We carried out targeted analysis of whole exome sequencing on a small cohort of 16 CS patients compared to 16 healthy unaffected relatives to determine whether rare coding variants in genes previously associated with stroke could play a role in India. Variants were filtered for coverage (≥20x) and minor allele frequency (≤0.01). Putative deleterious variants were identified using a range of bioinformatic tools. Targeted analysis was performed by filtering for those variants present in a panel of 220 stroke-related genes. Phenotypes, pathways and cell compartments to which genes carrying putative deleterious (PHRED-scaled CADD scores ≥15) variants belonged were determined using Enrichr. STRING was employed to identify interacting proteins. We identified 17 potentially damaging variants specific to Indian CS patients in 15 genes contributing to phenotypes (e.g., hemorrhage; abnormal blood coagulation; dilated aorta, increased heart weight) and pathways (e.g., platelet degranulation, common pathway of fibrin clot formation; response to elevated platelet cytosolic Ca2+) that were not observed in unaffected relatives. STRING analysis identified 6 genes (ITGA2B, F13A1, F5, ATP7A, GLA, ABCC6) encoding interacting proteins that could be prioritised for follow-up studies. This should include secondary sequence validation, as well as extended pedigree and functional laboratory-based gene-editing studies to validate the clinical relevance of specific variants to CS. Although limited by small sample size, our study provides novel data on CS in a geographical region and ethnic group not well studied to date.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38550576",
+    "pmid": "38550576",
+    "pmcid": "PMC10972870",
+    "doi": "10.3389/fimmu.2024.1350101",
+    "year": "2024",
+    "first_publication_date": "2024-03-14",
+    "journal": "Frontiers in immunology",
+    "title": "Revisiting the immunopathology of congenital disorders of glycosylation: an updated review.",
+    "abstract": "Glycosylation is a critical post-translational modification that plays a pivotal role in several biological processes, such as the immune response. Alterations in glycosylation can modulate the course of various pathologies, such as the case of congenital disorders of glycosylation (CDG), a group of more than 160 rare and complex genetic diseases. Although the link between glycosylation and immune dysfunction has already been recognized, the immune involvement in most CDG remains largely unexplored and poorly understood. In this study, we provide an update on the immune dysfunction and clinical manifestations of the 12 CDG with major immune involvement, organized into 6 categories of inborn errors of immunity according to the International Union of Immunological Societies (IUIS). The immune involvement in phosphomannomutase 2 (PMM2)-CDG - the most frequent CDG - was comprehensively reviewed, highlighting a higher prevalence of immune issues during infancy and childhood and in R141H-bearing genotypes. Finally, using PMM2-CDG as a model, we point to links between abnormal glycosylation patterns in host cells and possibly favored interactions with microorganisms that may explain the higher susceptibility to infection. Further characterizing immunopathology and unusual host-pathogen adhesion in CDG can not only improve immunological standards of care but also pave the way for innovative preventive measures and targeted glycan-based therapies that may improve quality of life for people living with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42940750",
+    "pmid": "42940750",
+    "pmcid": "PMC13702925",
+    "doi": "10.3390/children13101431",
+    "year": "2026",
+    "first_publication_date": "2026-10-18",
+    "journal": "Children (Basel, Switzerland)",
+    "title": "Congenital Hyperinsulinism in the Era of Precision Medicine: Genetically Driven Diagnosis and Novel Therapies.",
+    "abstract": "Background/objectives Congenital hyperinsulinism (CHI) is the leading cause of persistent hypoglycaemia in infancy and childhood characterized by dysregulated insulin secretion despite low plasma glucose concentrations. Early recognition and treatment are essential to reduce the risk of neurological injury. Advances in molecular genetics have revealed substantial genetic and phenotypic heterogeneity beyond classical KATP-channel disorders. This review examines the expanding genetic landscape of CHI and the translation of molecular discoveries into precision clinical care. Methods This narrative review, based on targeted literature searches of PubMed/MEDLINE, Scopus and Embase and expert selection of key publications, synthesizes current evidence on the genetic mechanisms, genotype-phenotype relationships, molecular diagnosis, and clinical management of CHI, with emphasis on established and emerging genetic subtypes and their implications for therapeutic decision-making. Results More than 30 disease-associated genes have been identified, involving ion channels, metabolic enzymes, transcription factors, membrane transport proteins, mitochondrial pathways, and developmental mechanisms. Major genetic forms involving ABCC8, KCNJ11, GLUD1, GCK, HK1, HADH, SLC16A1, HNF4A, HNF1A, and FOXA2 illustrate diverse mechanisms of dysregulated β-cell insulin secretion. Recognition of non-coding regulatory variants has further expanded the molecular spectrum and provided new insights into tissue-specific gene regulation. Molecular diagnosis increasingly informs prediction of diazoxide responsiveness, selection for 18F-DOPA PET/CT, identification of patients at high risk of focal disease, surgical planning, genetic counselling, and long-term surveillance. Conclusions Precision medicine is increasingly transforming CHI from a predominantly phenotype-based disorder into a genetically informed clinical entity. Integration of genomic testing with clinical phenotyping and functional assessment can improve diagnostic classification and individualize management. Continued genomic discovery, functional validation, and international collaboration will be important for patients who remain without a molecular diagnosis and for developing mechanism-based therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41425985",
+    "pmid": "41425985",
+    "pmcid": "PMC12711851",
+    "doi": "10.3389/fcvm.2025.1648010",
+    "year": "2025",
+    "first_publication_date": "2025-12-04",
+    "journal": "Frontiers in cardiovascular medicine",
+    "title": "An overview on cardiac involvement in Inborn Errors of Metabolism: from clinical clues to nutritional management strategies.",
+    "abstract": "Inborn Errors of Metabolism (IEMs) account for a significant proportion of cardiomyopathies presenting with a wide spectrum of cardiac involvement, from isolated manifestations to multisystem syndromes. The manuscript explores the primary forms of cardiac complications linked to various IEMs, underlining the pathophysiological mechanisms and proposing a diagnostic framework guided by specific clinical features. Early diagnosis, especially in forms not captured by newborn screening, relies on careful clinical and metabolic evaluation. Thus, a multidisciplinary approach to address IEMs is essential, with the paediatric cardiologist contributing to both differential diagnosis and treatment. In addition, this review examines nutritional strategies for managing patients affected by IEMs with cardiac involvement, providing clinicians with research-backed guidance to support cardiological care, since specific nutritional strategies have shown promise in reversing or improving cardiac function in specific IEMs. Further research is needed to clarify the long-term safety of dietary interventions, particularly in pediatric populations, and to better define the role of nutrition in managing cardiomyopathies associated with IEMs, in order to develop evidence-based clinical protocols.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39414782",
+    "pmid": "39414782",
+    "pmcid": "PMC11484934",
+    "doi": "10.1038/s41467-024-53238-w",
+    "year": "2024",
+    "first_publication_date": "2024-10-16",
+    "journal": "Nature communications",
+    "title": "Thermal proteome profiling reveals fructose-1,6-bisphosphate as a phosphate donor to activate phosphoglycerate mutase 1.",
+    "abstract": "Deep understanding of sugar metabolite-protein interactions should provide implications on sugar metabolic reprogramming in human physiopathology. Although tremendous efforts have been made for determining individual event, global profiling of such interactome remains challenging. Here we describe thermal proteome profiling of glycolytic metabolite fructose-1,6-bisphosphate (FBP)-interacting proteins. Our results reveal a chemical signaling role of FBP which acts as a phosphate donor to activate phosphoglycerate mutase 1 (PGAM1) and contribute an intrapathway feedback for glycolysis and cell proliferation. At molecular level, FBP donates either C1-O-phosphate or C6-O-phosphate to the catalytic histidine of PGAM1 to form 3-phosphate histidine (3-pHis) modification. Importantly, structure-activity relationship studies facilitate the discovery of PGAM1 orthostatic inhibitors which can potentially restrain cancer cell proliferation. Collectively we have profiled a spectrum of FBP interactome, and discovered a unique covalent signaling function of FBP that supports Warburg effect via histidine phosphorylation which inspires the development of pharmacological tools targeting sugar metabolism.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33407696",
+    "pmid": "33407696",
+    "pmcid": "PMC7789416",
+    "doi": "10.1186/s13023-020-01657-5",
+    "year": "2021",
+    "first_publication_date": "2021-01-06",
+    "journal": "Orphanet journal of rare diseases",
+    "title": "Clinical, biochemical and molecular phenotype of congenital disorders of glycosylation: long-term follow-up.",
+    "abstract": "Background Congenital disorders of glycosylation (CDG) result from defects in the synthesis of glycans and the attachment of glycans to proteins and lipids. Our study aimed to describe the clinical, biochemical, and molecular findings of CDG patients, and to present the long-term follow-up. Material and methods A single-center study (1995-2019 years) of patients with congenital disorders of N-glycosylation and combined N- and O-hypoglycosylation was performed. Results Among 32 patients included into the study, there were 12 PMM2-CDG, 3 ALG13-CDG, 3 ALG1-CDG, 1 ALG3-CDG, 3 MPI-CDG, 1 PGM1-CDG, 4 SRD5A3-CDG, 1 DPAGT1-CDG, 3 ATP6AP1-CDG, 1 ATP6V0A2-CDG. The phenotypic and genotypic spectrum during long-term (in some cases over 20 years) observation was characterised and several measurements of serum Tf isoforms taken. Statistical analysis revealed strong negative correlation between asialo-Tf and tetrasialo-Tf, as well as between disialo-Tf and tetrasialo-Tf. Within CDG type I, no difference in % Tf isoforms was revealed between PMM2-CDG and non-PMM2-CDG patients. However, these two groups differed significantly in such diagnostic features as: cerebellar ataxia, failure to thrive, hypothyroidism, pericardial effusion, cardiomyopathy, inverted nipples, prolonged INR. The effect of treatment with mannose in 2 patients with MPI-CDG was assessed and we found that % of asialo-Tf, monosialo-Tf, and disialo-Tf was significantly lowered, whereas tetrasialo-Tf and pentasialo-Tf rose, coming closer or falling into the reference range. Conclusions The novel finding was an abnormal Tf IEF pattern in two ALG13-CDG patients and normal in one ALG1-CDG patient. Clinical manifestation of presented CDG patients was similar to that reported in the literature. Mannose supplementation in MPI-CDG patients, as well as galactose supplementation in PGM1-CDG patient, improved patients' clinical picture and Tf isoform profiles.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40051854",
+    "pmid": "40051854",
+    "pmcid": "PMC11883395",
+    "doi": "10.1016/j.heliyon.2025.e42668",
+    "year": "2025",
+    "first_publication_date": "2025-02-13",
+    "journal": "Heliyon",
+    "title": "Multimodal insights into adult neurogenesis: An integrative review of multi-omics approaches.",
+    "abstract": "Adult neural stem cells divide to produce neurons that migrate to preexisting neuronal circuits in a process named adult neurogenesis. Adult neurogenesis is one of the most exciting areas of current neuroscience, and it may be involved in a range of brain functions, including cognition, learning, memory, and social and behavior changes. While there is a growing number of multi-omics studies on adult neurogenesis, generalized analyses from a multi-omics perspective are lacking. In this review, we summarize studies related to genomics, metabolomics, proteomics, epigenomics, transcriptomics, and microbiomics of adult neurogenesis, and then discuss their future research priorities and potential neighborhoods. This will provide theoretical guidance and new directions for future research on adult neurogenesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34788024",
+    "pmid": "34788024",
+    "pmcid": "PMC9126425",
+    "doi": "10.1021/acschembio.1c00601",
+    "year": "2022",
+    "first_publication_date": "2021-11-17",
+    "journal": "ACS chemical biology",
+    "title": "Chemical Therapies for Congenital Disorders of Glycosylation.",
+    "abstract": "Congenital disorders of glycosylation (CDG) are ultrarare, genetically and clinically heterogeneous metabolic disorders. Although the number of identified CDG is growing rapidly, there are few therapeutic options. Most treatments involve dietary supplementation with monosaccharides or other precursors. These approaches are relatively safe, but in many cases, the molecular and biochemical underpinnings are incomplete. Recent studies demonstrate that yeast, worm, fly, and zebrafish models of CDG are powerful tools in screening repurposed drugs, ushering a new avenue to search for novel therapeutic options. Here we present a perspective on compounds that are currently in use for CDG treatment or have a potential to be applied as therapeutics in the near future.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PMM2\" OR \"Congenital disorder of glycosylation 1A\"",
+    "query.intr": "\"proton\" OR \"protium\" OR \"protium(1+)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "734947c9d9fdd7be8c57a8dc17451a84fe3739bf1c6f257332a6bfc39c49eb2f",
+   "fetched_at_utc": "2026-11-20T18:06:39Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,13 @@
+{
+ "genes_file": "universe_genes.txt",
+ "libraries": [
+  "L_nutr"
+ ],
+ "unlisted_score": 0.0,
+ "mechanism_classes": [
+  "cofactor_or_vitamin_responsive",
+  "transport_or_uptake_support",
+  "product_replacement_or_bypass"
+ ],
+ "notes": "cofactor_sweep_v2: every universe gene with a UniProt entry is attempted; pairs with a non-zero additive score are listed; unlisted pairs score 0, so negative evidence (substrates, inhibitors) ranks below no evidence. Weights: {\"keyword\": 1.0, \"km\": 0.5, \"pathway\": 0.5, \"pathway_product\": 4.0, \"pathway_substrate\": 1.0, \"product\": 1.0, \"substrate\": 0.0, \"tier\": 0.5, \"transported\": 1.0}"
+}

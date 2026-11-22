@@ -1,0 +1,437 @@
+{
+ "pair_id": "Q0288",
+ "gene": "B3GALT6",
+ "intervention_id": "N:1444",
+ "intervention_name": "selenium atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q96L58",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GAG GalTII",
+    "Galactosyltransferase II",
+    "Galactosylxylosylprotein 3-beta-galactosyltransferase",
+    "UDP-Gal:betaGal beta 1,3-galactosyltransferase polypeptide 6"
+   ],
+   "alternative_short": [],
+   "recommended": "Beta-1,3-galactosyltransferase 6",
+   "recommended_short": [
+    "Beta-1,3-GalTase 6",
+    "Beta3Gal-T6",
+    "Beta3GalT6"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Ehlers-Danlos syndrome, spondylodysplastic type, 2",
+   "Spondyloepimetaphyseal dysplasia with joint laxity, 1, with or without fractures",
+   "Al-Gazali syndrome"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27568",
+  "chebi_label": "selenium atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "B3GALT6",
+   "Beta-1,3-galactosyltransferase 6",
+   "Beta-1,3-GalTase 6",
+   "Beta3Gal-T6",
+   "Beta3GalT6",
+   "GAG GalTII",
+   "Galactosyltransferase II",
+   "Galactosylxylosylprotein 3-beta-galactosyltransferase",
+   "UDP-Gal:betaGal beta 1,3-galactosyltransferase polypeptide 6"
+  ],
+  "intervention_terms": [
+   "selenium atom",
+   "selenium",
+   "Selen",
+   "selenio",
+   "B-traxim se",
+   "Selsaf 2000"
+  ],
+  "condition_terms": [
+   "B3GALT6",
+   "Ehlers-Danlos syndrome, spondylodysplastic type, 2",
+   "Spondyloepimetaphyseal dysplasia with joint laxity, 1, with or without fractures",
+   "Al-Gazali syndrome"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"B3GALT6\" OR \"Beta-1,3-galactosyltransferase 6\" OR \"Beta-1,3-GalTase 6\" OR \"Beta3Gal-T6\" OR \"Beta3GalT6\" OR \"GAG GalTII\" OR \"Galactosyltransferase II\" OR \"Galactosylxylosylprotein 3-beta-galactosyltransferase\" OR \"UDP-Gal:betaGal beta 1,3-galactosyltransferase polypeptide 6\") AND TITLE_ABS:(\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "3dc687c1e0c7b11692af0df744a05d8fda16017f8befd7bee18cb0e03050f0aa",
+   "fetched_at_utc": "2026-11-20T18:06:05Z"
+  },
+  "q2": {
+   "query": "(\"B3GALT6\" OR \"Beta-1,3-galactosyltransferase 6\" OR \"Beta-1,3-GalTase 6\" OR \"Beta3Gal-T6\" OR \"Beta3GalT6\" OR \"GAG GalTII\" OR \"Galactosyltransferase II\" OR \"Galactosylxylosylprotein 3-beta-galactosyltransferase\" OR \"UDP-Gal:betaGal beta 1,3-galactosyltransferase polypeptide 6\") AND (\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 36,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "cacd931f1253fb70875307e7553c3d851088ca8878d69b80681e66acba0327fd",
+   "fetched_at_utc": "2026-11-20T18:06:11Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40981152",
+    "pmid": "40981152",
+    "pmcid": "PMC12452550",
+    "doi": "10.3390/medsci13030155",
+    "year": "2025",
+    "first_publication_date": "2025-08-25",
+    "journal": "Medical sciences (Basel, Switzerland)",
+    "title": "The Expanding Genetic Architecture of Arteriopathies: From Canonical TAAD Genes to Emerging Connective Tissue and Signaling Pathways.",
+    "abstract": "Thoracic aortic aneurysm and dissection (TAAD) encompasses a clinically heterogeneous group of diseases characterized by high morbidity and mortality. Genetic studies over the past two decades have significantly expanded our understanding of the molecular landscape underlying heritable TAAD, revealing contributions from multiple interconnected biological pathways. This review systematically summarizes more than 75 genes implicated in TAAD pathogenesis, categorizing them according to major mechanistic roles including TGF-β signaling, extracellular matrix remodeling, smooth muscle cell contractility and cytoskeletal regulation, cell-matrix and cell-cell adhesion, metabolic processes, ion transport, and transcriptional regulation. Special emphasis is placed on emerging genes with variable or overlapping clinical phenotypes, dual-mechanism candidates, and their implications for personalized clinical management, including surveillance and surgical intervention thresholds. The integration of molecular insights into clinical practice, along with cautious consideration of genes of uncertain significance, promises to enhance diagnostic precision and risk stratification in individuals and families affected by heritable aortic disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41838451",
+    "pmid": "41838451",
+    "pmcid": "PMC13087882",
+    "doi": "10.1530/ec-26-0011",
+    "year": "2026",
+    "first_publication_date": "2026-04-08",
+    "journal": "Endocrine connections",
+    "title": "Additional treatment strategies for hypothyroidism: a network meta-analysis.",
+    "abstract": "Background Hypothyroidism often impairs quality of life (QoL). This network meta-analysis (NMA) evaluated the efficacy and safety of additional interventions alongside levothyroxine (LT4). Methods This study adhered to the PRISMA guidelines and is registered on PROSPERO (CRD420251085765). PubMed, Embase, Cochrane Library, and Web of Science databases were systematically searched for randomized controlled trials (RCTs) on the treatment of hypothyroidism. A Bayesian NMA was performed, reporting standardized mean differences (SMDs) or risk ratios (RRs) with 95% credible intervals (CrIs). Evidence certainty was assessed using the CINeMA framework. Results Thirty-five RCTs involving 3,508 patients were included. Compared with placebo, levothyroxine (LT4) + aerobic training (AT) + resistance training (RT) significantly reduced thyroid-stimulating hormone (TSH) levels (SMD = -3.97, 95% CrI: -5.76, -2.18, CINeMA: high certainty); LT4 + zinc (Zn) + magnesium (Mg) + vitamin A (VA) raised free thyroxine (FT4) (SMD = 1.95, 95% CrI: 1.37, 2.53, CINeMA: high certainty); and LT4 + Zn increased free triiodothyronine (FT3) (SMD = 1.46, 95% CrI: 0.40, 2.51, CINeMA: low certainty). In addition, LT4 + AT + RT significantly improved QoL score (SMD = 1.62, 95% CrI: 0.78, 2.46) and mental health score (MHS) (SMD = 2.1, 95% CrI: 1.19, 3.01, CINeMA: low certainty) compared with LT4 alone. LT4 + RT significantly improved physical function score (SMD = 1.59, 95% CrI: 0.76, 2.43). Liothyronine (LT3) increased adverse events versus placebo (RR = 15.54, 95% CrI: 2.68, 501.14, CINeMA: very low certainty). Conclusion The combination of LT4, AT, and RT may be the preferred strategy for reducing TSH, enhancing QoL, and improving MHS. Clinical interventions should be tailored based on individual patient profiles.",
+    "has_abstract": true,
+    "pub_types": [
+     "Systematic Review",
+     "systematic-review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41491704",
+    "pmid": "41491704",
+    "pmcid": "PMC12772100",
+    "doi": "10.1186/s13044-025-00282-3",
+    "year": "2026",
+    "first_publication_date": "2026-01-05",
+    "journal": "Thyroid research",
+    "title": "Another pleiotropic effect of SGLT2 inhibitors: Is it a new frontier in thyroid function regulation?",
+    "abstract": "In our review, we present possible hypotheses that might explain how sodium glucose cotransporter 2 (SGLT2) inhibitors affect thyroid function. We describe mutual interactions between thyroid hormones and the development of diabetes and obesity. We show the effects of other antihyperglycemic drugs on thyroid hormone changes. We demonstrate how endocrine-disrupting chemicals (EDCs) may act as potential triggers for the development of thyroid disease, obesity and diabetes, and how SGLT2 inhibitors may constitute a potential protective barrier against their negative effects. We describe mechanisms of the immunomodulatory and antioxidant effects of flozins, that may reduce the risk of autoimmune thyroid disease (AITD). We describe beneficial effects of flozins on heart and kidney function, that may also contribute to thyroid protection. Finally, we present a hypothesis of a possible favourable effect of SGLT2 inhibitors on Graves' orbitopathy (GO), myocardial protection in hyperthyroidism, and a reduction in the risk of thyroid cancer. Aim of our work is to summarise current evidence and hypotheses regarding SGLT2 inhibitors and thyroid function. However, it should be borne in mind that there are still limited clinical evidence about impact of flozins on thyroid metabolism.Clinical trial number Not applicable.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38791433",
+    "pmid": "38791433",
+    "pmcid": "PMC11121374",
+    "doi": "10.3390/ijms25105395",
+    "year": "2024",
+    "first_publication_date": "2024-05-15",
+    "journal": "International journal of molecular sciences",
+    "title": "Promising Role of Alkaloids in the Prevention and Treatment of Thyroid Cancer and Autoimmune Thyroid Disease: A Comprehensive Review of the Current Evidence.",
+    "abstract": "Thyroid cancer (TC) and thyroid autoimmune disorders (AITD) are among the most common diseases in the general population, with higher incidence in women. Chronic inflammation and autoimmunity play a pivotal role in carcinogenesis. Some studies, indeed, have pointed out the presence of AITD as a risk factor for TC, although this issue remains controversial. Prevention of autoimmune disease and cancer is the ultimate goal for clinicians and scientists, but it is not always feasible. Thus, new treatments, that overcome the current barriers to prevention and treatment of TC and AITD are needed. Alkaloids are secondary plant metabolites endowed with several biological activities including anticancer and immunomodulatory properties. In this perspective, alkaloids may represent a promising source of prophylactic and therapeutic agents for TC and AITD. This review encompasses the current published literature on alkaloids effects on TC and AITD, with a specific focus on the pathways involved in TC and AITD development and progression.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27606974",
+    "pmid": "27606974",
+    "pmcid": "",
+    "doi": "10.1016/j.etap.2016.08.018",
+    "year": "2016",
+    "first_publication_date": "2016-08-31",
+    "journal": "Environmental toxicology and pharmacology",
+    "title": "The toxicology mechanism of endophytic fungus and swainsonine in locoweed.",
+    "abstract": "Locoweed is a perennial herbaceous plant included in Astragalus spp. and Oxytropis spp. that contains the toxic indolizidine alkaloid swainsonine. The livestock that consume locoweed can suffer from a type of toxicity called locoism. There are aliphaticnitro compounds, selenium, selenium compounds, and alkaloids in locoweed. The toxic component in locoweed has been identified as swainsonine, an indolizidine alkaloid. Swainsonine inhibits lysosomal a-mannosidase and mannosidase II, resulting in altered oligosaccharide degradation and incomplete glycoprotein processing. Corresponding studies on endophytic fungi producing swainsonine have been isolated from a variety of locoweed, and these endophytic fungi and locoweed have a close relationship. Endophytic fungi can promote the growth of locoweed and increase swainsonine production. As a result, livestock that consume locoweed exhibit several symptoms, including dispirited behavior, staggering gait, chromatopsia, trembling, ataxia, and cellular vacuolar degeneration of most tissues by pathological observation. Locoism results in significant annual economic losses. Therefore, in this paper, we review the current research on locoweed, including that on locoweed species distribution in China, endophyte fungus in locoweed, the toxicology mechanism of locoweed, and the swainsonine effect on reproduction.",
+    "has_abstract": true,
+    "pub_types": [
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41202120",
+    "pmid": "41202120",
+    "pmcid": "PMC13142048",
+    "doi": "10.1126/sciadv.adx9755",
+    "year": "2025",
+    "first_publication_date": "2025-11-07",
+    "journal": "Science advances",
+    "title": "Human stem cell-derived β cells expressing an optimized CD155 reduce cytotoxic immune cell function for application in type 1 diabetes.",
+    "abstract": "Insulin-producing β cell replacement therapies show promise for treating type 1 diabetes (T1D), but challenges such as donor shortages and immune rejection persist. Stem cell-derived β cells (sBC) provide a renewable source but remain susceptible to immune attack. We engineered human pluripotent stem cells to express either the wild type (WT) or a high-affinity mutant (Mut) variant (rs1058402, G>A; Ala67Thr) of the natural killer (NK) and T cell checkpoint inhibitor CD155 before differentiation into sBC. Modified sBC maintained up-regulated CD155 expression and showed enhanced binding to co-receptor ligands. Co-culture studies revealed CD155-expressing sBC suppressed autoreactive CD8+ T cell and NK cell activation, reducing immune cell-mediated sBC destruction and cytotoxic molecule secretion by preferentially engaging the coinhibitory receptor TIGIT. This protection was lost with TIGIT blockade, affirming the role of CD155-TIGIT signaling in antagonizing immune cell cytotoxicity. Our findings suggest that high-affinity CD155 expression enhances immune evasion of sBC, improving their potential as a therapy for T1D.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38672488",
+    "pmid": "38672488",
+    "pmcid": "PMC11048254",
+    "doi": "10.3390/biom14040472",
+    "year": "2024",
+    "first_publication_date": "2024-04-12",
+    "journal": "Biomolecules",
+    "title": "Joint Hypermobility Syndrome and Membrane Proteins: A Comprehensive Review.",
+    "abstract": "Ehlers-Danlos syndromes (EDSs) constitute a heterogeneous group of connective tissue disorders characterized by joint hypermobility, skin hyperextensibility, and tissue fragility. Asymptomatic EDSs, joint hypermobility without associated syndromes, EDSs, and hypermobility spectrum disorders are the commonest phenotypes associated with joint hypermobility. Joint hypermobility syndrome (JHS) is a connective tissue disorder characterized by extreme flexibility of the joints, along with pain and other symptoms. JHS can be a sign of a more serious underlying genetic condition, such as EDS, which affects the cartilage, bone, fat, and blood. The exact cause of JHS could be related to genetic changes in the proteins that add flexibility and strength to the joints, ligaments, and tendons, such as collagen. Membrane proteins are a class of proteins embedded in the cell membrane and play a crucial role in cell signaling, transport, and adhesion. Dysregulated membrane proteins have been implicated in a variety of diseases, including cancer, cardiovascular disease, and neurological disorders; recent studies have suggested that membrane proteins may also play a role in the pathogenesis of JHS. This article presents an exploration of the causative factors contributing to musculoskeletal pain in individuals with hypermobility, based on research findings. It aims to provide an understanding of JHS and its association with membrane proteins, addressing the clinical manifestations, pathogenesis, diagnosis, and management of JHS.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29229987",
+    "pmid": "29229987",
+    "pmcid": "PMC5725491",
+    "doi": "10.1038/s41598-017-17494-9",
+    "year": "2017",
+    "first_publication_date": "2017-12-11",
+    "journal": "Scientific reports",
+    "title": "Identification of ARNT-regulated BIRC3 as the target factor in cadmium renal toxicity.",
+    "abstract": "Cadmium (Cd) is an environmental contaminant that exhibits renal toxicity. The target transcription factors involved in Cd renal toxicity are still unknown. In this study, we demonstrated that Cd decreased the activity of the ARNT transcription factor, and knockdown of ARNT significantly decreased the viability of human proximal tubular HK-2 cells. Microarray analysis in ARNT knockdown cells revealed a decrease in the expression of a number of genes, including a known apoptosis inhibitor, BIRC3, whose gene and protein expression level was also decreased by Cd treatment. Although the BIRC family consists of 8 members, Cd suppressed only BIRC3 gene expression. BIRC3 is known to suppress apoptosis through the inhibition effect on caspase-3. Knockdown of BIRC3 by siRNA as well as Cd treatment increased the level of active caspase-3. Moreover, knockdown of BIRC3 not only triggered cell toxicity and apoptosis but also strengthened Cd toxicity in HK-2 cells. Meanwhile, the activation of caspase-3 by suppression of BIRC3 gene expression was mostly specific to Cd and to proximal tubular cells. These results suggest that Cd induces apoptosis through the inhibition of ARNT-regulated BIRC3 in human proximal tubular cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37301818",
+    "pmid": "37301818",
+    "pmcid": "PMC10257838",
+    "doi": "10.1186/s12931-023-02465-8",
+    "year": "2023",
+    "first_publication_date": "2023-06-10",
+    "journal": "Respiratory research",
+    "title": "Crosstalk between diacylglycerol kinase and protein kinase A in the regulation of airway smooth muscle cell proliferation.",
+    "abstract": "Background Diacylglycerol kinase (DGK) regulates intracellular signaling and functions by converting diacylglycerol (DAG) into phosphatidic acid. We previously demonstrated that DGK inhibition attenuates airway smooth muscle (ASM) cell proliferation, however, the mechanisms mediating this effect are not well established. Given the capacity of protein kinase A (PKA) to effect inhibition of ASM cells growth in response to mitogens, we employed multiple molecular and pharmacological approaches to examine the putative role of PKA in the inhibition of mitogen-induced ASM cell proliferation by the small molecular DGK inhibitor I (DGK I). Methods We assayed cell proliferation using CyQUANT™ NF assay, protein expression and phosphorylation using immunoblotting, and prostaglandin E2 (PGE2) secretion by ELISA. ASM cells stably expressing GFP or PKI-GFP (PKA inhibitory peptide-GFP chimera) were stimulated with platelet-derived growth factor (PDGF), or PDGF + DGK I, and cell proliferation was assessed. Results DGK inhibition reduced ASM cell proliferation in cells expressing GFP, but not in cells expressing PKI-GFP. DGK inhibition increased cyclooxygenase II (COXII) expression and PGE2 secretion over time to promote PKA activation as demonstrated by increased phosphorylation of (PKA substrates) VASP and CREB. COXII expression and PKA activation were significantly decreased in cells pre-treated with pan-PKC (Bis I), MEK (U0126), or ERK2 (Vx11e) inhibitors suggesting a role for PKC and ERK in the COXII-PGE2-mediated activation of PKA signaling by DGK inhibition. Conclusions Our study provides insight into the molecular pathway (DAG-PKC/ERK-COXII-PGE2-PKA) regulated by DGK in ASM cells and identifies DGK as a potential therapeutic target for mitigating ASM cell proliferation that contributes to airway remodeling in asthma.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37408640",
+    "pmid": "37408640",
+    "pmcid": "PMC10318148",
+    "doi": "10.3389/fmicb.2023.1140249",
+    "year": "2023",
+    "first_publication_date": "2023-06-20",
+    "journal": "Frontiers in microbiology",
+    "title": "In-depth genome and pan-genome analysis of a metal-resistant bacterium Pseudomonas parafulva OS-1.",
+    "abstract": "A metal-resistant bacterium Pseudomonas parafulva OS-1 was isolated from waste-contaminated soil in Ranchi City, India. The isolated strain OS-1 showed its growth at 25-45°C, pH 5.0-9.0, and in the presence of ZnSO4 (upto 5 mM). Phylogenetic analysis based on 16S rRNA gene sequences revealed that strain OS-1 belonged to the genus Pseudomonas and was most closely related to parafulva species. To unravel the genomic features, we sequenced the complete genome of P. parafulva OS-1 using Illumina HiSeq 4,000 sequencing platform. The results of average nucleotide identity (ANI) analysis indicated the closest similarity of OS-1 to P. parafulva PRS09-11288 and P. parafulva DTSP2. The metabolic potential of P. parafulva OS-1 based on Clusters of Othologous Genes (COG) and Kyoto Encyclopedia of Genes and Genomes (KEGG) indicated a high number of genes related to stress protection, metal resistance, and multiple drug-efflux, etc., which is relatively rare in P. parafulva strains. Compared with other parafulva strains, P. parafulva OS-1 was found to have the unique β-lactam resistance and type VI secretion system (T6SS) gene. Additionally, its genomes encode various CAZymes such as glycoside hydrolases and other genes associated with lignocellulose breakdown, suggesting that strain OS-1 have strong biomass degradation potential. The presence of genomic complexity in the OS-1 genome indicates that horizontal gene transfer (HGT) might happen during evolution. Therefore, genomic and comparative genome analysis of parafulva strains is valuable for further understanding the mechanism of resistance to metal stress and opens a perspective to exploit a newly isolated bacterium for biotechnological applications.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "24388907",
+    "pmid": "24388907",
+    "pmcid": "",
+    "doi": "10.1016/j.etap.2013.11.013",
+    "year": "2014",
+    "first_publication_date": "2013-11-17",
+    "journal": "Environmental toxicology and pharmacology",
+    "title": "Pathogenesis and preventive treatment for animal disease due to locoweed poisoning.",
+    "abstract": "Locoweeds are perennial herbaceous plants included in Astragalus spp. and Oxytropis spp. that contain the toxic indolizidine alkaloid swainsonine. The livestock that consume locoweed feeding can suffer from a type of toxicity called \"locoism.\" There are aliphatic nitro compounds, selenium, selenium compounds and alkaloids in locoweed. The toxic component in locoweeds has been identified as swainsonine, an indolizidine alkaloid. Swainsonine inhibits lysosomal α-mannosidase and mannosidase II, resulting in altered oligosaccharide degradation and incomplete glycoprotein processing. As a result, livestock that consume locoweeds exhibit several symptoms, including dispirited behavior, staggering gait, chromatopsia, trembling, ataxia, and cellular vacuolar degeneration of most tissues by pathological observation. Locoism results in significant annual economic losses. Recently, locoweed populations have increased domestically in China and abroad, resulting in an increase in the incidence of poisoning. Therefore, in this paper, we review the current research on locoweed, including on species variation, pathogenesis, damage and poisoning prevention measures.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31406543",
+    "pmid": "31406543",
+    "pmcid": "PMC6684415",
+    "doi": "10.3889/oamjms.2019.582",
+    "year": "2019",
+    "first_publication_date": "2019-06-29",
+    "journal": "Open access Macedonian journal of medical sciences",
+    "title": "A Rare Case of Partial Peripheral Thyroid Hormone Resistance Due to a Point Mutation in the Membrane Integrin Α(V)Β(3) and Concomitant Hashimoto`s Thyroiditis.",
+    "abstract": "Background Peripheral resistance to thyroid hormones is a type of unresponsiveness of the peripheral cells or tissues to FT3 and/or FT4. Generalised resistance to thyroid hormones affects the pituitary gland and most of the peripheral tissues. Selective pituitary resistance or central resistance to thyroid hormones include unresponsiveness of the pituitary gland, but the peripheral tissues are responsive. Selective peripheral resistance involves peripheral tissue or cellular resistance to thyroid hormones, but the pituitary gland is responsive. Case presentation We present a rare case of a female patient with partial peripheral resistance to thyroid hormones due to a point mutation coding for the beta subunit of the integrin molecule α(V)β(3) and concomitant Hashimoto`s thyroiditis. Clinically, the patient`s symptoms were in favour of hypothyroidism, and the laboratory results were in favour of the secondary hyperthyroid state. PCR protein amplification detected a point mutation coding for the membrane receptor, which mediates a signal via the MAPK pathway when bonded with thyroid hormones. Conclusion Peripheral resistance to thyroid hormones is a very rare condition and can often be misdiagnosed due to the broad spectrum of clinically similar differential diagnostic entities. Molecular analysis is required to confirm the exact underlying cause for the impaired peripheral sensitivity to thyroid hormones syndrome.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34576312",
+    "pmid": "34576312",
+    "pmcid": "PMC8469247",
+    "doi": "10.3390/ijms221810149",
+    "year": "2021",
+    "first_publication_date": "2021-09-20",
+    "journal": "International journal of molecular sciences",
+    "title": "Biomarkers for Ehlers-Danlos Syndromes: There Is a Role?",
+    "abstract": "Ehlers-Danlos syndromes (EDS) are an inherited heterogeneous group of connective tissue disorders characterized by an abnormal collagen synthesis affecting skin, ligaments, joints, blood vessels, and other organs. It is one of the oldest known causes of bruising and bleeding, and it was described first by Hippocrates in 400 BC. In the last years, multiple gene variants involved in the pathogenesis of specific EDS subtypes have been identified; moreover, new clinical diagnostic criteria have been established. New classification models have also been studied in order to differentiate overlapping conditions. Moreover, EDS shares many characteristics with other similar disorders. Although distinguishing between these seemingly identical conditions is difficult, it is essential in ensuring proper patient care. Currently, there are many genetic and molecular studies underway to clarify the etiology of some variants of EDS. However, the genetic basis of the hypermobile type of EDS (hEDS) is still unknown. In this review, we focused on the study of two of the most common forms of EDS-classic and hypermobile-by trying to identify possible biomarkers that could be of great help to confirm patients' diagnosis and their follow up.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36358894",
+    "pmid": "36358894",
+    "pmcid": "PMC9688007",
+    "doi": "10.3390/biom12111545",
+    "year": "2022",
+    "first_publication_date": "2022-10-22",
+    "journal": "Biomolecules",
+    "title": "Redox Impact on Bacterial Macromolecule: A Promising Avenue for Discovery and Development of Novel Antibacterials.",
+    "abstract": "Antibiotic resistance in bacteria has remained a serious public health concern, resulting in substantial deaths and morbidity each year. Factors such as mutation and abuse of currently available antibiotics have contributed to the bulk of the menace. Hence, the introduction and implementation of new therapeutic strategies are imperative. Of these strategies, data supporting the role of reactive oxygen species (ROS) in bacterial lethality are intriguing, with several antimicrobials, including antibiotics such as fluoroquinolones, β-lactams, and aminoglycosides, as well as natural plant compounds, being remarkably implicated. Following treatment with ROS-inducing antimicrobials, ROS such as O2•-, •OH, and H2O2 generated in bacteria, which the organism is unable to detoxify, damage cellular macromolecules such as proteins, lipids, and nucleic acids and results in cell death. Despite the unique mechanism of action of ROS-inducing antibacterials and significant studies on ROS-mediated means of bacterial killing, the field remains a topical one, with contradicting viewpoints that require frequent review. Here, we appraised the antibacterial agents (antibiotics, natural and synthetic compounds) implicated in ROS generation and the safety concerns associated with their usage. Further, background information on the sources and types of ROS in bacteria, the mechanism of bacterial lethality via oxidative stress, as well as viewpoints on the ROS hypothesis undermining and solidifying this concept are discussed.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34624379",
+    "pmid": "34624379",
+    "pmcid": "PMC12372993",
+    "doi": "10.1016/j.ijbiomac.2021.09.164",
+    "year": "2021",
+    "first_publication_date": "2021-10-05",
+    "journal": "International journal of biological macromolecules",
+    "title": "Biochemical and structural studies of two tetrameric nucleoside 2'-deoxyribosyltransferases from psychrophilic and mesophilic bacteria: Insights into cold-adaptation.",
+    "abstract": "Nucleoside 2'-deoxyribosyltransferases (NDTs) catalyze the cleavage of glycosidic bonds of 2'-deoxynucleosides and the following transfer of the 2'-deoxyribose moiety to acceptor nucleobases. Here, we report the crystal structures and biochemical properties of the first tetrameric NDTs: the type I NDT from the mesophilic bacterium Enterococcus faecalis V583 (EfPDT) and the type II NDT from the bacterium Desulfotalea psychrophila (DpNDT), the first psychrophilic NDT. This novel structural and biochemical data permitted an exhaustive comparative analysis aimed to shed light into the basis of the high global stability of the psychrophilic DpNDT, which has a higher melting temperature than EfPDT (58.5 °C versus 54.4 °C) or other mesophilic NDTs. DpNDT possesses a combination of unusual structural motifs not present neither in EfPDT nor any other NDT that most probably contribute to its global stability, in particular, a large aliphatic isoleucine-leucine-valine (ILV) bundle accompanied by a vicinal disulfide bridge and also an intersubunit disulfide bridge, the first described for an NDT. The functional and structural features of DpNDT do not fit the standard features of psychrophilic enzymes, which lead us to consider the implication of (sub)cellular levels together with the protein level in the adaptation of enzymatic activity to low temperatures.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"B3GALT6\" OR \"Ehlers-Danlos syndrome, spondylodysplastic type, 2\" OR \"Spondyloepimetaphyseal dysplasia with joint laxity, 1, with or without fractures\" OR \"Al-Gazali syndrome\"",
+    "query.intr": "\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "88f39f0559ed015b43600525f195f39215cd122d740e99078f2581dee0288960",
+   "fetched_at_utc": "2026-11-20T18:06:11Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

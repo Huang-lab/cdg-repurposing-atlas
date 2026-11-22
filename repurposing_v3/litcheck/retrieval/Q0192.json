@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0192",
+ "gene": "SEC63",
+ "intervention_id": "N:1280",
+ "intervention_name": "NADP+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9UGP8",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "DnaJ homolog subfamily C member 23"
+   ],
+   "alternative_short": [],
+   "recommended": "Translocation protein SEC63 homolog",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "DNAJC23",
+   "SEC63L"
+  ],
+  "uniprot_disorders": [
+   "Polycystic liver disease 2 with or without kidney cysts"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:58349",
+  "chebi_label": "NADP(3-)",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "SEC63",
+   "Translocation protein SEC63 homolog",
+   "DNAJC23",
+   "SEC63L",
+   "DnaJ homolog subfamily C member 23"
+  ],
+  "intervention_terms": [
+   "NADP+",
+   "NADP",
+   "NADP(3-)",
+   "NADP trianion",
+   "2'-O-phosphonatoadenosine 5'-{3-[1-(3-carbamoylpyridinio)-1,4-anhydro-D-ribitol-5-yl] diphosphate}",
+   "NADP(+)"
+  ],
+  "condition_terms": [
+   "SEC63",
+   "Polycystic liver disease 2 with or without kidney cysts"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"SEC63\" OR \"Translocation protein SEC63 homolog\" OR \"DNAJC23\" OR \"SEC63L\" OR \"DnaJ homolog subfamily C member 23\") AND TITLE_ABS:(\"NADP+\" OR \"NADP\" OR \"NADP(3-)\" OR \"NADP trianion\" OR \"2'-O-phosphonatoadenosine 5'-{3-[1-(3-carbamoylpyridinio)-1,4-anhydro-D-ribitol-5-yl] diphosphate}\" OR \"NADP(+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d60d3e53c18f74baed8fe50160ed6ef1e0667880ca419d7e38d5121b49ba4299",
+   "fetched_at_utc": "2026-11-20T17:59:39Z"
+  },
+  "q2": {
+   "query": "(\"SEC63\" OR \"Translocation protein SEC63 homolog\" OR \"DNAJC23\" OR \"SEC63L\" OR \"DnaJ homolog subfamily C member 23\") AND (\"NADP+\" OR \"NADP\" OR \"NADP(3-)\" OR \"NADP trianion\" OR \"2'-O-phosphonatoadenosine 5'-{3-[1-(3-carbamoylpyridinio)-1,4-anhydro-D-ribitol-5-yl] diphosphate}\" OR \"NADP(+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 60,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "6f1e924d4c857aaeaa2e3ad91cd7f20e9ac5c26d1f1013cecd7c260703da5f81",
+   "fetched_at_utc": "2026-11-20T17:59:42Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39155517",
+    "pmid": "39155517",
+    "pmcid": "PMC12021308",
+    "doi": "10.1111/odi.15109",
+    "year": "2025",
+    "first_publication_date": "2024-08-18",
+    "journal": "Oral diseases",
+    "title": "Pleomorphic adenoma and carcinoma ex-pleomorphic adenoma tumorigenesis: A proteomic analysis.",
+    "abstract": "Objectives To conduct a comprehensive proteomic analysis of normal salivary gland tissue, pleomorphic adenoma (PA), and carcinoma ex-pleomorphic adenoma (CXPA), and validate the proteomic findings using immunohistochemistry. Methods Six normal salivary gland tissues, seven PA and seven CXPA samples underwent laser microdissection followed by liquid chromatography coupled to mass spectrometry. Protein identification and quantification were performed using MaxQuant software. Statistical analysis and functional enrichment were conducted using the Perseus platform and STRING tool, respectively. Immunohistochemistry was used for validation. Results Comparative proteomic analysis revealed 2680 proteins across the three tissue types, with 799 significantly altered between groups. Translocation protein SEC63 homolog, Annexin A6 and Biglycan were up-regulated in CXPA compared to PA. Decorin was markedly up-regulated in both PA and CXPA compared to normal salivary gland (log2 fold changes of 7.58 and 7.38, respectively). Validation confirmed elevated levels of Biglycan and Decorin in the extracellular matrix of CXPA compared to PA. Conclusions Proteomic analysis identified differential protein expression patterns associated with malignant transformation of PA into CXPA. Findings indicate a crucial role for extracellular matrix proteins, specifically Biglycan and Decorin, in the tumorigenic progression of PA and CXPA.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13648197",
+    "pmid": "",
+    "pmcid": "PMC13648197",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-10-08",
+    "journal": "The Journal of cell biology",
+    "title": "Lipid remodeling enables adaptation to chronic hyperosmotic stress",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41386819",
+    "pmid": "41386819",
+    "pmcid": "PMC12861963",
+    "doi": "10.1016/j.jgeb.2025.100548",
+    "year": "2025",
+    "first_publication_date": "2025-08-20",
+    "journal": "Journal, genetic engineering & biotechnology",
+    "title": "Transcriptome profiling by RNA sequencing reveals novel targets of Gemini nano curcumin on p53-mutant HT-29 colorectal cancer cells.",
+    "abstract": "Introduction Colorectal cancer is considered as an aggressive tumor with high mortality in the world. It has been shown that Gemini Nano-Curcumin (Gemini-Cur) affects viability of colorectal cancer cells. Nevertheless, the cellular and molecular mechanisms underlying its toxicity are debatable. Here, we planned to untangle the potential novel targets for nanocurcumin on p53-mutant HT-29 cancer cells by employing RNA sequencing. Methods After cultivation, HT-29 cell were incubated with appropriate doses of Gemini-Cur for 24 h. Total RNA was extracted, cDNA library was constructed and sequenced. The DESeq2 tool were employed to normalize reads and detect differentially expressed genes (DEGs). The enrichR tool was employed to do Gene Ontology (GO) & identify biological processes (BP), cellular components (CC) and molecular functions (MF) that are impacted in the condition. The PPI network was constructed of 1200 DEGs using STRING, visualized by Cytoacape and analyzed with MCODE. Results After DEGs screening, 1309 genes between untreated and treated cancer cells were obtained including 479 upregulated with P-value < 0.05 & log2 FC > 1) as well as 63 downregulated genes with P-value < 0.05 and log2 FC < -1). Then, DEGs were assigned to 207 GO terms including numerous cellular pathways such as endoplasmic reticulum (ER)-related processes. Finally, 542 up and downregulated genes were mapped to 67 reactome pathways. The pathway analysis illustrated that Gemini-Cur modulates numerous pathways including ER stress response- and transporter-related genes. Using MCODE, Three modules were significantly identified with scores ≥ 1 and nodes ≥ 1. Conclusion Our data reveal that nanocurcumin might affects HT-29 colorectal cancer cells through modulating different pathways such as endoplasmic reticulum response, and transporter-related genes. More studies necessitate to unravel the molecular mechanisms and proteins involved in these pathways that could be considered as novel therapeutic targets in colorectal cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41961897",
+    "pmid": "41961897",
+    "pmcid": "PMC13068346",
+    "doi": "10.1371/journal.pone.0346148",
+    "year": "2026",
+    "first_publication_date": "2026-04-10",
+    "journal": "PloS one",
+    "title": "The impact of high fat diet on global protein abundance and fractional synthetic rate in liver and mammary gland of peak lactation ICR mice.",
+    "abstract": "Maternal metabolic environment creates the developmental environment for offspring. Previous studies demonstrated high fat (HF) diet increased neonate growth rate during lactation, which related to increased milk lactose content and increased fatty acyl chain length and unsaturation of milk lipids. To understand how HF diet alters maternal metabolism, we measured liver and mammary gland global protein abundance and fractional synthetic rate (FSR) of peak lactation mice after enriching body water with deuterium oxide for 24 h. In both tissues, HF altered abundance of proteins that reflected less dependence on glycolysis and a greater dependence on fatty acid degradation for energy production. Alterations in fatty acid profiles of milk due to HF diet linked to decreased abundance of enzymes that mediate de novo fatty acid synthesis and mono-unsaturation, and increased abundance of enzymes that function in the elongation and desaturation of polyunsaturated fatty acids. In the liver, HF diet increased ketogenic and gluconeogenic enzymes, indicating higher production of ketones and glucose, the former potentially linked to reduction in mammalian target of rapamycin (mTOR) abundance and the latter potentially explaining increased milk lactose content. The higher abundance of ribosomal proteins in the mammary gland of HF mice may promote greater milk production capacity and thus partly explain greater growth rate of offspring. Among proteins with significantly different FSR, HF diet decreased FSR of ~82% of the proteins in liver and ~80% in mammary. These findings enhance understanding of the impacts of diets on maternal metabolism and milk production during lactation, and expand the general understanding of how HF diet impacts metabolic pathways and proteostatic processes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41134884",
+    "pmid": "41134884",
+    "pmcid": "PMC12551693",
+    "doi": "10.1126/sciadv.ady7184",
+    "year": "2025",
+    "first_publication_date": "2025-10-24",
+    "journal": "Science advances",
+    "title": "Enhancing cross-organelle coordination to advance plant cytochrome P450 functionality in yeast.",
+    "abstract": "Sustainable production of plant secondary metabolites remains a substantial challenge. Microbial cell factories offer a promising solution, yet reconstituting plant cytochrome P450s, key enzymes in these pathways, remains a major hurdle. In this study, we investigated a plant membrane protein, AtMSBP1, for its ability to broadly enhance P450 functionality in engineered yeast. Unlike in plants, interactions with cytochrome P450s are not essential for AtMSBP1's function in yeast. Specifically, AtMSBP1 orchestrates interorganelle communication, involving not only the endoplasmic reticulum but also mitochondria and vacuoles, supporting cytochrome P450s functionality in yeast. This study highlights the critical role of cross-organelle coordination in supporting cytochrome P450s functionality, emphasizing a shift from traditional ER-based approaches to engineering cross-organelle interactions and tailoring the cellular microenvironment to enhance plant cytochrome P450s functionality in yeast.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41806079",
+    "pmid": "41806079",
+    "pmcid": "PMC12976272",
+    "doi": "10.1186/s43556-026-00427-2",
+    "year": "2026",
+    "first_publication_date": "2026-03-10",
+    "journal": "Molecular biomedicine",
+    "title": "Metabolic reprogramming in cancer: dysregulation of glucose, lipid, and amino acid pathways and therapeutic opportunities.",
+    "abstract": "Metabolic reprogramming is a hallmark of cancer, including hepatocellular carcinoma (HCC). Cancer cells exhibit enhanced glucose and glutamine uptake, increased glycolysis, pentose phosphate pathway activity, de novo lipogenesis, and altered amino acid metabolism. However, the metabolic crosstalk underlying cancer progression and the strategic directions for drug development remain insufficiently synthesized. This review systematically summarizes the functional mechanisms of key signaling regulators involved in cancer metabolic reprogramming, including mammalian target of rapamycin complex 1 (mTORC1), myelocytomatosis viral oncogene homolog (c-Myc), hypoxia-inducible factor-1α (HIF-1α), activating transcription factor 4 (ATF4), nuclear factor erythroid 2-related factor 2 (NRF2), and sterol regulatory element-binding protein 1 (SREBP1). Notably, we highlight the interconnections among metabolic pathways in cancer cells and the signaling hubs that orchestrate metabolic crosstalk, which together constitute an integrated network of metabolic pathways and their regulatory signals. Metabolic targets and metabolism-directed therapeutic agents with substantial developmental potential are comprehensively summarized, providing up-to-date insights and concrete directions for metabolism-targeted cancer therapy. Encouragingly, agents such as the fatty acid synthase inhibitor TVB-2640 and the glutaminase inhibitor CB-839 have already entered clinical trials. We recognize that adverse effects on normal tissues and drug resistance driven by metabolic plasticity represent major challenges for metabolism-targeted therapies. Accordingly, we systematically summarize innovative strategies that offer new therapeutic possibilities, including targeting multiple metabolic pathways through combination therapy to enhance efficacy, combining metabolic inhibitors to overcome resistance to conventional anticancer agents, leveraging metabolic reprogramming for early cancer detection, and exploring emerging approaches such as immunometabolism and metabolomics.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32054832",
+    "pmid": "32054832",
+    "pmcid": "PMC7018843",
+    "doi": "10.1038/s41467-020-14525-4",
+    "year": "2020",
+    "first_publication_date": "2020-02-13",
+    "journal": "Nature communications",
+    "title": "FMN reduces Amyloid-β toxicity in yeast by regulating redox status and cellular metabolism.",
+    "abstract": "Alzheimer's disease (AD) is defined by progressive neurodegeneration, with oligomerization and aggregation of amyloid-β peptides (Aβ) playing a pivotal role in its pathogenesis. In recent years, the yeast Saccharomyces cerevisiae has been successfully used to clarify the roles of different human proteins involved in neurodegeneration. Here, we report a genome-wide synthetic genetic interaction array to identify toxicity modifiers of Aβ42, using yeast as the model organism. We find that FMN1, the gene encoding riboflavin kinase, and its metabolic product flavin mononucleotide (FMN) reduce Aβ42 toxicity. Classic experimental analyses combined with RNAseq show the effects of FMN supplementation to include reducing misfolded protein load, altering cellular metabolism, increasing NADH/(NADH + NAD+) and NADPH/(NADPH + NADP+) ratios and increasing resistance to oxidative stress. Additionally, FMN supplementation modifies Htt103QP toxicity and α-synuclein toxicity in the humanized yeast. Our findings offer insights for reducing cytotoxicity of Aβ42, and potentially other misfolded proteins, via FMN-dependent cellular pathways.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39938884",
+    "pmid": "39938884",
+    "pmcid": "PMC12174308",
+    "doi": "10.1152/physrev.00018.2024",
+    "year": "2025",
+    "first_publication_date": "2025-02-12",
+    "journal": "Physiological reviews",
+    "title": "Physiologic mechanisms underlying polycystic kidney disease.",
+    "abstract": "Polycystic kidney disease (PKD) encompasses a class of disorders presenting with bilateral cyst formation in the kidney. PKD can be inherited as a dominant (ADPKD) or a recessive (ARPKD) trait, due to mutations into multiple genes, the most frequent being PKD1, PKD2, and PKHD1. The protein products of these genes (polycystin-1, polycystin-2, and fibrocystin, respectively) have been shown to reside within the primary cilium or to be important for the maturation and trafficking of proteins to the primary cilium. The primary cilium is an organelle protruding from the apical surfaces of renal epithelial cells that functions to sense extracellular signals and translate them into intracellular biochemical information. PKD represents the most common monogenic disorder affecting the kidney and the most common manifestation of human ciliopathies. The precise functions of the polycystin and fibrocystin proteins have not yet been fully elucidated nor have the molecular basis underlying the renal tubule cyst formation that occurs in the absence of sufficient functional expression of these proteins. The genes that are muted in PKD were cloned three decades ago, and since their identification, a wealth of information regarding their structure, cell biology, and physiological properties has been developed. Here, we provide a broad review of the relevant literature and summarize a large body of experimental evidence, while focusing particularly on more recent findings that are poised to change our understanding of the field.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39769069",
+    "pmid": "39769069",
+    "pmcid": "PMC11679888",
+    "doi": "10.3390/ijms252413304",
+    "year": "2024",
+    "first_publication_date": "2024-12-11",
+    "journal": "International journal of molecular sciences",
+    "title": "Stress on the Endoplasmic Reticulum Impairs the Photosynthetic Efficiency of Chlamydomonas.",
+    "abstract": "Stress on the Endoplasmic reticulum (ER) can severely disrupt cellular function by impairing protein folding and post-translational modifications, thereby leading to the accumulation of poor-quality proteins. However, research on its impact on photosynthesis remains limited. In this study, we investigated the impact of ER stress on the photosynthetic efficiency of Chlamydomonas reinhardtii using pharmacological inducers, tunicamycin (TM) and brefeldin A (BFA), which specifically target the ER. Our measurements of photosynthetic parameters showed that these ER stress-inducing compounds caused a significant decline in photosynthetic efficiency. A proteomic analysis confirmed that TM and BFA effectively induce ER stress, as evidenced by the upregulation of ER stress-related proteins. Furthermore, we observed a widespread downregulation of photosynthesis-related proteins, which is consistent with the results obtained from our measurements of photosynthetic parameters. These findings suggest that the stress on ER has a profound impact on chloroplast function, disrupting photosynthetic processes. This study highlights the critical interdependence between the ER and chloroplasts, and it underscores the broader implications of ER stress on the cellular metabolism and energy efficiency of photosynthetic organisms.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31672920",
+    "pmid": "31672920",
+    "pmcid": "PMC6937575",
+    "doi": "10.1074/jbc.rev119.009635",
+    "year": "2019",
+    "first_publication_date": "2019-10-31",
+    "journal": "The Journal of biological chemistry",
+    "title": "Resolving the topological enigma in Ca2+ signaling by cyclic ADP-ribose and NAADP.",
+    "abstract": "Cyclic ADP-ribose (cADPR) and nicotinic acid adenine dinucleotide phosphate (NAADP) are two structurally distinct messengers that mobilize the endoplasmic and endolysosomal Ca2+ stores, respectively. Both are synthesized by the CD38 molecule (CD38), which has long been thought to be a type II membrane protein whose catalytic domain, intriguingly, faces to the outside of the cell. Accordingly, for more than 20 years, it has remained unresolved how CD38 can use cytosolic substrates such as NAD and NADP to produce messengers that target intracellular Ca2+ stores. The discovery of type III CD38, whose catalytic domain faces the cytosol, has now begun to clarify this topological conundrum. This article reviews the ideas and clues leading to the discovery of the type III CD38; highlights an innovative approach for uncovering its natural existence; and discusses the regulators of its activity, folding, and degradation. We also review the compartmentalization of cADPR and NAADP biogenesis. We further discuss the possible mechanisms that promote type III CD38 expression and appraise a proposal of a Ca2+-signaling mechanism based on substrate limitation and product translocation. The surprising finding of another enzyme that produces cADPR and NAADP, sterile α and TIR motif-containing 1 (SARM1), is described. SARM1 regulates axonal degeneration and has no sequence similarity with CD38 but can catalyze the same set of multireactions and has the same cytosolic orientation as the type III CD38. The intriguing finding that SARM1 is activated by nicotinamide mononucleotide to produce cADPR and NAADP suggests that it may function as a regulated Ca2+-signaling enzyme like CD38.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33355106",
+    "pmid": "33355106",
+    "pmcid": "PMC8090871",
+    "doi": "10.1128/aem.02614-20",
+    "year": "2021",
+    "first_publication_date": "2020-12-18",
+    "journal": "Applied and environmental microbiology",
+    "title": "Integrated RNA-seq and Proteomic Studies Reveal Resource Reallocation towards Energy Metabolism and Defense in Skeletonema marinoi in Response to CO2 Increase.",
+    "abstract": "Rising atmospheric CO2 concentrations are causing ocean acidification (OA) with significant consequences for marine organisms. Because CO2 is essential for photosynthesis, the effect of elevated CO2 on phytoplankton is more complex and the mechanism is poorly understood. Here we applied RNA-seq and iTRAQ proteomics to investigate the impacts of CO2 increase (from ∼400 to 1000 ppm) on the temperate coastal marine diatom Skeletonema marinoi We identified 32,389 differentially expressed genes (DEGs) and 1,826 differentially expressed proteins (DEPs) from elevated CO2 conditions, accounting for 48.5% of total genes and 25.9% of total proteins we detected, respectively. Elevated pCO2 significantly inhibited the growth of S marinoi, and the 'omic' data suggested that this might be due to compromised photosynthesis in the chloroplast and raised mitochondrial energy metabolism. Furthermore, many genes/proteins associated with nitrogen metabolism, transcriptional regulation, and translational regulation were markedly up-regulated, suggesting enhanced protein synthesis. In addition, S marinoi exhibited higher capacity of ROS production and resistance to oxidative stress. Overall, elevated pCO2 seems to repress photosynthesis and growth of S marinoi, and through massive gene expression reconfiguration induce cells to increase investment in protein synthesis, energy metabolism and antioxidative stress defense, likely to maintain pH homeostasis and population survival. This survival strategy may deprive this usually dominant diatom in temperate coastal waters of its competitive advantages in acidified environments.Importance Rising atmospheric CO2 concentrations are causing ocean acidification with significant consequences for marine organisms. Chain-forming centric diatoms of Skeletonema is one of the most successful groups of eukaryotic primary producers with widespread geographic distribution. Among the recognized 28 species, S. marinoi can be a useful model for investigating the ecological, genetic, physiological, and biochemical characteristics of diatoms in temperate coastal regions. In this study, we found that the elevated pCO2 seems to repress photosynthesis and growth of S. marinoi, and through massive gene expression reconfiguration induce cells to increase investment in protein synthesis, energy metabolism and antioxidative stress defense, likely to maintain pH homeostasis and population survival. This survival strategy may deprive this usually dominant diatom in temperate coastal waters of its competitive advantages in acidified environments.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32432107",
+    "pmid": "32432107",
+    "pmcid": "PMC7214817",
+    "doi": "10.3389/fcell.2020.00251",
+    "year": "2020",
+    "first_publication_date": "2020-05-05",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "Non-AUG Translation Initiation Generates Peroxisomal Isoforms of 6-Phosphogluconate Dehydrogenase in Fungi.",
+    "abstract": "Proteins destined for transport to specific organelles usually contain targeting information, which are embedded in their sequence. Many enzymes are required in more than one cellular compartment and different molecular mechanisms are used to achieve dual localization. Here we report a cryptic type 2 peroxisomal targeting signal encoded in the 5' untranslated region of fungal genes coding for 6-phosphogluconate dehydrogenase (PGD), a key enzyme of the oxidative pentose phosphate pathway. The conservation of the cryptic PTS2 motif suggests a biological function. We observed that translation from a non-AUG start codon generates an N-terminally extended peroxisomal isoform of Ustilago maydis PGD. Non-canonical initiation occurred at the sequence AGG AUU, consisting of two near-cognate start codons in tandem. Taken together, our data reveal non-AUG translation initiation as an additional mechanism to achieve the dual localization of a protein required both in the cytosol and the peroxisomes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38750793",
+    "pmid": "38750793",
+    "pmcid": "PMC11214414",
+    "doi": "10.1016/j.jbc.2024.107368",
+    "year": "2024",
+    "first_publication_date": "2024-05-14",
+    "journal": "The Journal of biological chemistry",
+    "title": "ASCC1 structures and bioinformatics reveal a novel helix-clasp-helix RNA-binding motif linked to a two-histidine phosphodiesterase.",
+    "abstract": "Activating signal co-integrator complex 1 (ASCC1) acts with ASCC-ALKBH3 complex in alkylation damage responses. ASCC1 uniquely combines two evolutionarily ancient domains: nucleotide-binding K-Homology (KH) (associated with regulating splicing, transcriptional, and translation) and two-histidine phosphodiesterase (PDE; associated with hydrolysis of cyclic nucleotide phosphate bonds). Germline mutations link loss of ASCC1 function to spinal muscular atrophy with congenital bone fractures 2 (SMABF2). Herein analysis of The Cancer Genome Atlas (TCGA) suggests ASCC1 RNA overexpression in certain tumors correlates with poor survival, Signatures 29 and 3 mutations, and genetic instability markers. We determined crystal structures of Alvinella pompejana (Ap) ASCC1 and Human (Hs) PDE domain revealing high-resolution details and features conserved over 500 million years of evolution. Extending our understanding of the KH domain Gly-X-X-Gly sequence motif, we define a novel structural Helix-Clasp-Helix (HCH) nucleotide binding motif and show ASCC1 sequence-specific binding to CGCG-containing RNA. The V-shaped PDE nucleotide binding channel has two His-Φ-Ser/Thr-Φ (HXT) motifs (Φ being hydrophobic) positioned to initiate cyclic phosphate bond hydrolysis. A conserved atypical active-site histidine torsion angle implies a novel PDE substrate. Flexible active site loop and arginine-rich domain linker appear regulatory. Small-angle X-ray scattering (SAXS) revealed aligned KH-PDE RNA binding sites with limited flexibility in solution. Quantitative evolutionary bioinformatic analyses of disease and cancer-associated mutations support implied functional roles for RNA binding, phosphodiesterase activity, and regulation. Collective results inform ASCC1's roles in transactivation and alkylation damage responses, its targeting by structure-based inhibitors, and how ASCC1 mutations may impact inherited disease and cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40693803",
+    "pmid": "40693803",
+    "pmcid": "PMC12379596",
+    "doi": "10.1128/msphere.00095-25",
+    "year": "2025",
+    "first_publication_date": "2025-07-22",
+    "journal": "mSphere",
+    "title": "Comprehensive characterization of the impairing effects of Nosema bombycis on the host digestive integrity and function.",
+    "abstract": "Nosema bombycis (N. bombycis) infection causes growth retardation and indigestion of silkworms (Bombyx mori). The digestive tract is the primary infection route; thereby, in this study, we comprehensively investigated the disturbances of the digestive tract upon N. bombycis infection. Electron microscopy demonstrated the structure and integrity impairments of the peritrophic membrane and midgut after infection. A quantitative proteomic approach identified approximately 2,893 dysregulated proteins in the midgut after infection. Next, 16S rRNA and ITS analysis of the digestive juice and stool samples revealed that the gut microbiome profiles were significantly disturbed, such as bacterial genus Acinetobacter, Staphylococcus, as well as eukaryotic Penicillium, Chaetasbolisia, and so on. In addition, various digestive enzyme expressions were also disturbed upon N. bombycis infection. More interestingly, we found that chitin deacetylase BmCDA8, one of the top dysregulated host proteins, functioned as the key protective enzyme against N. bombycis since knocking down BmCDA8 leads to increased barrier permeability and higher N. bombycis loads. We also identified 24 N. bombycis proteins that would potentially interact with BmCDA8. Taken together, our investigation will help to fully elucidate the impairing effects of N. bombycis on host and to identify novel pathogen control targets.IMPORTANCEThe digestive tract is the major infection route of many pathogens. A comprehensive view of the impairing effects of N. bombycis on B. mori's digestive tract integrity, microbiome, and enzyme compositions is greatly needed. Therefore, we applied electron microscopy, quantitative proteomics, and microbiome analysis to clearly demonstrate that N. bombycis infections did impair host intestinal integrity, changed the gut microbiome composition, and dysregulated digestive enzymes. Interestingly, we found that the chitin deacetylase of B. mori exerts an essential protective role, and N. bombycis effector proteins may interact directly with it to facilitate the impairing effects. Our findings provide a comprehensive view and decode the phenomena of silkworm indigestion and growth retardation after N. bombycis infection and will provide potential targets for disease prevention and control.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29843597",
+    "pmid": "29843597",
+    "pmcid": "PMC5975684",
+    "doi": "10.1186/s12864-018-4808-5",
+    "year": "2018",
+    "first_publication_date": "2018-05-29",
+    "journal": "BMC genomics",
+    "title": "Understanding the regulatory mechanisms of milk production using integrative transcriptomic and proteomic analyses: improving inefficient utilization of crop by-products as forage in dairy industry.",
+    "abstract": "Background Bovine milk is an important nutrient source for humans. Forage plays a vital role in dairy husbandry via affecting milk quality and quantity. However, the differences in mammary metabolism of dairy cows fed different forages remain elucidated. In this study, we utilized transcriptomic RNA-seq and iTRAQ proteomic techniques to investigate and integrate the differences of molecular pathways and biological processes in the mammary tissues collected from 12 lactating cows fed corn stover (CS, low-quality, n = 6) and alfalfa hay (AH, high-quality, n = 6). Results A total of 1631 differentially expressed genes (DEGs; 1046 up-regulated and 585 down-regulated) and 346 differentially expressed proteins (DEPs; 138 increased and 208 decreased) were detected in the mammary glands between the CS- and AH-fed animals. Expression patterns of 33 DEPs (18 increased and 15 decreased) were consistent with the expression of their mRNAs. Compared with the mammary gland of AH-fed cows, the marked expression changes found in the mammary gland of CS group were for genes involved in reduced mammary growth/development (COL4A2, MAPK3, IKBKB, LGALS3), less oxidative phosphorylation (ATPsynGL, ATP6VOA1, ATP5H, ATP6VOD1, NDUFC1), enhanced lipid uptake/metabolism (SLC27A6, FABP4, SOD2, ACADM, ACAT1, IDH1, SCP2, ECHDC1), more active fatty acid beta-oxidation (HMGCS1), less amino acid/protein transport (SLC38A2, SLC7A8, RAB5a, VPS18), reduced protein translation (RPS6, RPS12, RPS16, RPS19, RPS20, RPS27), more proteasome- (PSMC2, PSMC6, PSMD14, PSMA2, PSMA3) and ubiquitin-mediated protein degradation (UBE2B, UBE2H, KLHL9, HSPH1, DNAJA1 and CACYBP), and more protein disassembly-related enzymes (SEC63, DNAJC3, DNAJB1, DNAJB11 and DNAJC12). Conclusion Our results indicate that the lower milk production in the CS-fed dairy cows compared with the AH-fed cows was associated with a network of mammary gene expression changes, importantly, the prime factors include decreased energy metabolism, attenuated protein synthesis, enhanced protein degradation, and the lower mammary cell growth. The present study provides insights into the effects of the varying quality of forages on mammary metabolisms, which can help the improvement of strategies in feeding dairy cows with CS-based diet.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"SEC63\" OR \"Polycystic liver disease 2 with or without kidney cysts\"",
+    "query.intr": "\"NADP+\" OR \"NADP\" OR \"NADP(3-)\" OR \"NADP trianion\" OR \"NADP(+)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7b3c42519c769e767ebba97f9aa50d7bcd6a3eb45d790b9f80ce29e90f111d2a",
+   "fetched_at_utc": "2026-11-20T17:59:42Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "2'-O-phosphonatoadenosine 5'-{3-[1-(3-carbamoylpyridinio)-1,4-anhydro-D-ribitol-5-yl] diphosphate}",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

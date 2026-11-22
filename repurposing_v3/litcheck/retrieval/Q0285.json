@@ -1,0 +1,111 @@
+{
+ "pair_id": "Q0285",
+ "gene": "UGP2",
+ "intervention_id": "N:1298",
+ "intervention_name": "O-[(11E)-octadecenoyl]-D-carnitine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q16851",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "UDP-glucose pyrophosphorylase"
+   ],
+   "alternative_short": [
+    "UDPGP",
+    "UGPase"
+   ],
+   "recommended": "UTP--glucose-1-phosphate uridylyltransferase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "UGP1"
+  ],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 83"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:136372",
+  "chebi_label": "O-[(11E)-octadecenoyl]-D-carnitine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "UGP2",
+   "UTP--glucose-1-phosphate uridylyltransferase",
+   "UGP1",
+   "UDP-glucose pyrophosphorylase",
+   "UDPGP",
+   "UGPase"
+  ],
+  "intervention_terms": [
+   "O-[(11E)-octadecenoyl]-D-carnitine",
+   "(3S)-3-{[(11E)-octadec-11-enoyl]oxy}-4-(trimethylazaniumyl)butanoate",
+   "O-[(E)-vaccenoyl]-D-carnitine",
+   "O-(trans-vaccenoyl)-D-carnitine"
+  ],
+  "condition_terms": [
+   "UGP2",
+   "Developmental and epileptic encephalopathy 83"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"UGP2\" OR \"UTP--glucose-1-phosphate uridylyltransferase\" OR \"UGP1\" OR \"UDP-glucose pyrophosphorylase\" OR \"UDPGP\" OR \"UGPase\") AND TITLE_ABS:(\"O-[(11E)-octadecenoyl]-D-carnitine\" OR \"(3S)-3-{[(11E)-octadec-11-enoyl]oxy}-4-(trimethylazaniumyl)butanoate\" OR \"O-[(E)-vaccenoyl]-D-carnitine\" OR \"O-(trans-vaccenoyl)-D-carnitine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "fcfe1cdaebfc4b0a6f4e3df03e7f2e97118be2b99d800f1860eecea66d7ecde7",
+   "fetched_at_utc": "2026-11-20T18:05:59Z"
+  },
+  "q2": {
+   "query": "(\"UGP2\" OR \"UTP--glucose-1-phosphate uridylyltransferase\" OR \"UGP1\" OR \"UDP-glucose pyrophosphorylase\" OR \"UDPGP\" OR \"UGPase\") AND (\"O-[(11E)-octadecenoyl]-D-carnitine\" OR \"(3S)-3-{[(11E)-octadec-11-enoyl]oxy}-4-(trimethylazaniumyl)butanoate\" OR \"O-[(E)-vaccenoyl]-D-carnitine\" OR \"O-(trans-vaccenoyl)-D-carnitine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "08117a1c3756a4e7c5cdd9e6b1c66b3925fb251d1a3da00ab512686737e534e4",
+   "fetched_at_utc": "2026-11-20T18:06:04Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"UGP2\" OR \"Developmental and epileptic encephalopathy 83\"",
+    "query.intr": "\"O-[(11E)-octadecenoyl]-D-carnitine\" OR \"(3S)-3-{[(11E)-octadec-11-enoyl]oxy}-4-(trimethylazaniumyl)butanoate\" OR \"O-[(E)-vaccenoyl]-D-carnitine\" OR \"O-(trans-vaccenoyl)-D-carnitine\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "661a6c8cd69a2a97efa6336f96fe5524cd122d26c1f605630eda53ec7a9296b0",
+   "fetched_at_utc": "2026-11-20T18:06:04Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

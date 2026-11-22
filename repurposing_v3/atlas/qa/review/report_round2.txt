@@ -1,0 +1,210 @@
+# Round 2 review of packet_round2.json (96 records: 68 regenerated, 28 fresh)
+
+Basis: my own biochemical judgement. Web lookups only for public gene, enzyme and metabolite facts: round 1 lookups reused, plus URAT1/OAT10/OAT2 and orotate, human HPRT1 and xanthine, NPL deficiency, SLC26A2 and iodide.
+
+Notes
+- Ids were renumbered. New ids 854, 1450 and 2057 are different records from round 1 ids 854, 1450 and 2057 (those are now 855, 1453 and 2060). Rows read "new id (r1 id)".
+- Residual terms. "Km label": evidence lines prefixed "Km:" for a structural proximity test, not a Michaelis constant. "hop": a path species that is only the leaving group or co-product of a co-substrate reaction. "UPRT leg": human uracil phosphoribosyltransferase is unproven, and the real route is UPP1 + UCK via uridine.
+- "fixed" means no substantive issue left. Cosmetic leftovers are noted in the reason.
+
+## A. The 68 regenerated records
+
+| id (r1 id) item | route | explanation | caution | reason | vs round 1 |
+|---|---|---|---|---|---|
+| 380 (380) CAD / (S)-dihydroorotate | ok | ok | none known (uridine remains the established CAD therapy) | NME1/2/3 now named; the wrong "DHO is a substrate of CAD" caveat is gone; all steps canonical | fixed |
+| 388 (388) CAD / orotate | ok | ok | none known | URAT1, OAT10 and OAT2 each carry orotate in vitro (kidney/liver; reach into brain unknown, unsure); NME fixed | fixed |
+| 389 (389) CAD / cytidine | ok | ok | none known | CDP -> CTP now by NME | fixed |
+| 391 (391) CAD / deoxycytidine | questionable | ok | in dCK-rich cells most dCyd is phosphorylated into dNTP pools and excess dCTP feeds back on ribonucleotide reductase; not stated | DCK hop replaced by CDA -> dUrd -> UPP -> uracil; UPRT leg remains (caveated) | improved |
+| 392 (392) CAD / deoxyuridine | questionable | ok | none known | PK step fixed; UPRT leg remains (caveated) | improved |
+| 393 (393) CAD / uracil | questionable | ok | none known | as 392 | improved |
+| 394 (394) CAD / uridine | ok | ok | none known | all canonical; established therapy, true positive | fixed |
+| 395 (395) CAD / 5,6-dihydrouracil | n/a | ok | none known | reversed DPYD step removed; honest "no route"; an empty tier B "bypass" lead is still listed | fixed |
+| 845 (845) GALE / nicotinate | ok | ok | none known for GALE | p = 0.22 now "no enrichment"; vitamin-family link disclosed; pool caveat added; Km label remains | fixed |
+| 855 (854) GALE / lactose | ok | ok | contraindicated (galactose/lactose restriction is standard care); now stated in caveats | endpoint corrected to UDP-Gal via the galactose half; gut hydrolysis disclosed. Residuals: positive "restores UDP-Gal" headline for a harmful item, "1 objectives", evidence level E0 here vs E3 on fresh 854, and the generic "galactose is the more direct supplement" line sits beside "restricted or harmful" | fixed |
+| 856 (855) GALE / galactitol | n/a | ok | toxic dead-end polyol (cataract); now stated | reversed AKR1B1 route removed; still listed as a tier C "bypass" lead | fixed |
+| 857 (856) GALE / galactosylglycerol | questionable | ok | contraindicated (releases galactose); now stated | endpoint now UDP-Gal; non-nutrient (gap-fill caveat duplicated); GLA and GLB1 still lumped; same contradictory "more direct supplement" line | improved |
+| 858 (857) GALE / lactose-6-P | n/a | ok | n/a (bacterial, not absorbed; stated) | impossible dephosphorylation route removed | fixed |
+| 984 (983) GFPT1 / GlcNAc | ok | ok | none known (no GlcNAc trial found in GFPT1-CMS) | CEMP1/AMDHD2 detour gone; endpoint UDP-GlcNAc via NAGK, PGM3, UAP1; UNC93A now caveated (unsure) | fixed |
+| 985 (984) GFPT1 / Neu5Ac | questionable | overclaim | none known | sialin caveat added, but the route step still says SLC17A5 imports. Text says it "restores 12 objectives" (EGF-O-GlcNAc, GPI anchor, LLO...) which a route ending at CMP-Neu5Ac cannot reach (needs an undisplayed NPL/RENBP/NAGK detour) | improved |
+| 986 (985) GFPT1 / chitobiose | questionable | ok | none known | CEMP1 detour gone; non-absorption disclosed; HEXA/B/D still named although the caveat says the canonical chitobiase is lysosomal (CTBS) | improved |
+| 989 (988) GFPT1 / ManNAc | ok | overclaim | none known | route is now the canonical GNE/NANS/NANP/CMAS sialic acid pathway (uptake gap-fill caveated), but "restores 12 objectives" (GPI anchor, LLO, EGF-O-GlcNAc) is not reachable by it (needs RENBP to GlcNAc, not shown) | new problem |
+| 997 (996) GFUS / nicotinate | ok | ok | none known | "annotated ligand is NADP+, nicotinate listed by vitamin family" and the NADK step now stated | fixed |
+| 1000 (999) GFUS / nicotinamide | ok | ok | none known | as 997 | fixed |
+| 1065 (1063) GNPNAT1 / pantothenate | ok | ok | none known | pool-limit caveat added; only the minor acetyl-CoA nuance remains | fixed |
+| 1067 (1065) GNPNAT1 / GlcNAc | ok | ok | none known | endpoint now UDP-GlcNAc; UNC93A caveated | unchanged (still ok) |
+| 1068 (1066) GNPNAT1 / Neu5Ac | questionable | overclaim | none known | as 985 | improved |
+| 1069 (1067) GNPNAT1 / chitobiose | questionable | ok | none known | as 986 | improved |
+| 1071 (1069) GNPNAT1 / ManNAc | ok | overclaim | none known | as 989 | new problem |
+| 1308 (1306) MPI / mannose | ok | ok | none known | route now runs through PMM1/2 and GMPPA/B to GDP-Man; true positive | unchanged (still ok) |
+| 1453 (1450) PGM1 / lactose | ok | ok | none known (galactose is the established PGM1-CDG therapy; lactose supplies it) | wrong G6P endpoint replaced by UDP-Gal via the galactose half; gut hydrolysis and gap-filled uptake disclosed | fixed |
+| 1455 (1452) PGM1 / galactitol | n/a | ok | toxic dead end, cannot return to galactose; stated | route removed, caveats added; still listed (tier C) | fixed |
+| 1456 (1453) PGM1 / galactosylglycerol | questionable | ok | none known | PGM1/PGM2 contradiction and GALT hop gone; still a non-nutrient, GLA/GLB1 lumped, duplicate gap-fill caveat | improved |
+| 1457 (1454) PGM1 / lactose-6-P | n/a | ok | n/a | as 858 | fixed |
+| 1844 (1841) SLC26A2 / sulfate | n/a | ok | none known | "use or release" repairs the STS clause | fixed |
+| 1847 (1844) SLC26A2 / oxalate | n/a | wrong | covered by caveat (toxic end product, competes with sulfate, not needed) | tier lowered and caveat added, but the explanation text still says a higher outside concentration "can partly compensate"; the record contradicts itself and still lists a toxic waste product | improved |
+| 1855 (1852) SLC35A1 / ribitol | questionable | overclaim | none known | unchanged: "enzyme unknown" not caveated; CDP-ribitol transport by SLC35A1 is redundant with SLC35A4 per a 2021 report and SLC35A1-CDG lacks dystroglycanopathy (not stated); evidence is "non-experimental" yet stated as fact | unchanged (problem open) |
+| 1862 (1859) SLC35A1 / Neu5Ac | questionable | ok | none known | false "paralog" caveat replaced by a correct sialin note, which contradicts the route's importer step | improved |
+| 1865 (1862) SLC35A2 / galactose | ok | ok | none known | uptake step added; "variable for SLC35A2" matches the literature | unchanged (still ok) |
+| 1875 (1872) SLC35A2 / GlcNAc | ok | overclaim | none known | UNC93A now caveated, but UDP-GlcNAc is still stated as an SLC35A2 substrate (it is SLC35A3's; sources conflict; "experimental" tag unsupported) | unchanged (problem open) |
+| 1888 (1885) SLC35A3 / GlcNAc | ok | ok | none known | UNC93A caveated | unchanged (still ok) |
+| 1902 (1899) SLC35C1 / fucose | ok | ok | none known | true positive | unchanged (still ok) |
+| 1911 (1908) SLC35D1 / galactose | ok | overclaim (minor) | none known | UDP-Gal is a weak SLC35D1 substrate; the disease is UDP-GlcA/UDP-GalNAc (see fresh 1913) | unchanged (problem open) |
+| 1921 (1918) SLC35D1 / GlcNAc | ok | ok | none known | UNC93A caveated | unchanged (still ok) |
+| 1962 (1959) SRD5A3 / nicotinate | ok | ok | none known | as 997 (NADPH) | fixed |
+| 2152 (2149) UGDH / nicotinate | ok | ok | none known | p = 0.66 now "no enrichment"; Km label remains | fixed |
+| 2257 (2254) XYLT2 / Mn | n/a | ok | neurotoxicity and bile retention now stated; EFSA adult figure still cited for paediatric disease | caution added | fixed |
+| 293 (293) B4GALT1 / Mn | n/a | ok | as 2257 | | fixed |
+| 917 (916) GALNT3 / Mn | n/a | ok | as 2257 | stats sentence correct for p = 0.0043 | fixed |
+| 2160 (2157) UGGT1 / Mn | n/a | ok | as 2257 | Ca2+ cofactor still unmentioned (minor) | fixed |
+| 1936 (1933) SLC39A8 / zinc | n/a | ok | SLC39A8-CDG is a Mn-deficiency disorder (Mn, then galactose, are the published therapies); zinc is off-target and may compete with Mn (unsure); not stated | direction fixed (extracellular -> cytosol); copper-deficiency caveat added | improved |
+| 905 (904) GALNT2 / Mn | n/a | ok | as 2257 | new wording defect: "no enrichment" beside p = 0.00067 (n = 4; should say too few variants) | new problem (minor) |
+| 244 (244) B3GALT6 / Mn | n/a | ok | as 2257 | | fixed |
+| 2060 (2057) TMEM165 / Mn | n/a | ok | as 2257 (excess Mn may degrade TMEM165: unsure) | caution added | fixed |
+| 404 (404) CAD / UDP | questionable | ok | none known | cytidine leg now CDA -> uridine -> UCK (hop fixed); uracil leg still UPRT (caveated) | improved |
+| 1244 (1242) MAN2B2 / mannose | n/a | ok | none known | unchanged; a product of a catabolic enzyme is not a rescue, and unlike fresh 1014 it does not say so | unchanged (still ok) |
+| 1853 (1850) SLC35A1 / CMP-Neu5Ac | n/a | ok | none known | direction right | unchanged (still ok) |
+| 1963 (1960) SRD5A3 / nicotinamide riboside | n/a | overclaim | none known | says "UniProt lists it as a cofactor" about a nutrient that is not the annotated ligand (NADPH); the vitamin-family clarification used elsewhere is missing (model_species null) | unchanged (problem open) |
+| 1812 (1809) SEC23B / zinc | n/a | ok | covered (copper deficiency, anaemia) | "metal may be structural, a supplement cannot load it" now stated | fixed |
+| 1323 (1321) NDST1 / acetate | n/a | ok | none known | unchanged; honest "no route"; acetate is the leaving group; empty lead | unchanged (still ok) |
+| 1334 (1332) NGLY1 / zinc | n/a | ok | covered (copper deficiency) | stats sentence corrected; no structural-metal note (unsure whether structural) | fixed |
+| 636 (636) DHRSX / NAD+ | ok | ok | none known | misapplied "NAD+ is also a substrate: worsens the block" caveat removed; new loose wording "no enrichment" beside p = 0.032 (n = 2) | improved |
+| 2057 (2054) TGDS / NADP+ | n/a | ok | none known | species mismatch now disclosed ("annotated ligand is NAD+; NADP+ listed by vitamin family") | fixed |
+| 390 (390) CAD / cytosine | n/a | ok | none known | unchanged; empty lead | unchanged (still ok) |
+| 428 (428) CANT1 / GDP | questionable | ok | GDP is CANT1's substrate; the round 1 warning "raising it can worsen the block" has been dropped | uridine/cytidine hops replaced by guanine, deoxyguanosine and xanthosine legs; the xanthosine leg uses HPRT1 on xanthine (not documented for human HPRT1) | new problem (warning dropped) |
+| 1332 (1330) NDST1 / sulfite | n/a | wrong | covered (toxic stated) | toxicity and "only Human-GEM, not UniProt" caveats added, but the false statement "sulfite is itself a product of NDST1" remains | improved |
+| 681 (681) DPM1 / Mg | n/a | ok | none known | "cofactor, not a substrate pool" now stated; SLC41A1 route removed | fixed |
+| 807 (807) FKRP / Mg | n/a | ok | none known | as 681 | fixed |
+| 125 (125) ALG5 / UDP-glucuronate | n/a | wrong | none (nucleotide sugar) | false statement that UDP-glucuronate is an ALG5 substrate remains (ALG5 uses UDP-glucose); "only Human-GEM" caveat added | improved |
+| 1718 (1715) POMGNT1 / UDP | questionable | ok | UDP is the leaving group and a glycosyltransferase product inhibitor; not stated | cytidine hop fixed; uracil leg still UPRT | improved |
+| 2017 (2014) STT3A / selenium | n/a | ok | covered (selenosis, UL) | selenosis sentence added | unchanged (still ok) |
+| 304 (304) B4GALT1 / cobalt | n/a | ok | covered (cardio-, thyroid- and neurotoxic; no role beyond B12) | toxicity now stated | fixed |
+| 282 (282) B4GALNT1 / copper | n/a | ok | covered | | unchanged (still ok) |
+
+## B. The 28 fresh records
+
+| id item | route | explanation | caution | reason |
+|---|---|---|---|---|
+| 1001 GFUS / fucose | ok | ok | none known | FCSK/FPGT salvage bypasses GFUS, true positive. Gap-fill caveat here but absent on the identical route in 1902 |
+| 1347 NPL / ManNAc | ok | wrong | unsure (see reason) | says ManNAc "reaches Neu5Ac, the product NPL normally makes". Direction reversed: Neu5Ac is NPL's substrate, ManNAc its product (the record's own function text says cleavage). The route builds NPL's substrate. The lead may still be valid (NPL-knockdown zebrafish rescued by ManNAc/GlcNAc per a JCI report seen via search; human NPL defect = sialic aciduria with myopathy), but converting ManNAc to Neu5Ac may raise the accumulating substrate (unsure). No ManNAc gap-fill caveat unlike 989/1071; tier A |
+| 1450 PGM1 / galactose | ok | ok | none known | established PGM1-CDG therapy; route and objectives consistent |
+| 396 CAD / dCMP | n/a | ok | none known | honest "cannot be given, nothing reaches it", but a tier B "bypass" with nothing shown; a deoxyribonucleotide cannot feed ribonucleotide objectives except via degradation to the base. Empty lead |
+| 1864 SLC35A1 / CMP | n/a | wrong | raising cytosolic CMP would competitively inhibit CMP-Sia import (the record's own function text: higher affinity for CMP); not stated | CMP is the counter-substrate that leaves the Golgi lumen in exchange for CMP-Sia. Text says it moves cytosol -> lumen and that loss "starves the lumen" of CMP: direction and logic reversed |
+| 938 GALT / glucose-1-P | n/a | ok | none known; no rationale (a product of a blocked step is not limiting; sugar phosphates are not absorbed; not stated) | statement true (Gal-1-P + UDP-Glc -> UDP-Gal + Glc-1-P). Empty lead |
+| 1913 SLC35D1 / UDP-GlcA | n/a | ok | none known | direction and use (UGTs in ER lumen) correct; UDP-GlcA is a main SLC35D1 substrate and the disease-relevant one. Good lead |
+| 2050 TGDS / nicotinamide riboside | n/a | overclaim | none known | "UniProt lists it as a cofactor" about nicotinamide riboside; the annotated ligand is NAD+; the vitamin-family clarification is missing (model_species null), as in 1963 |
+| 180 ATP6AP1 / ATP | n/a | wrong | none known; ATP cannot be supplied (bulk energy species; caveat missing) | ATP6AP1 is a V-ATPase accessory subunit (proton pump), not an ATP transporter. PI4KA, PI4KB, PIK3C3 and PIP5K1A use cytosolic-face ATP, not luminal. The template misreads ATP hydrolysis as transport |
+| 998 GFUS / nicotinamide riboside | n/a | overclaim | none known | as 2050 (annotated ligand is NADP) |
+| 670 DPM1 / Mn | n/a | ok | covered (neurotoxic, bile retention) | "non-experimental" disclosed; hedged |
+| 830 G6PC3 / glucose | n/a | ok | none known; the mechanism-based therapy is lowering 1,5-anhydroglucitol (SGLT2 inhibitor), not a nutrient | true product; base-rate caveat honest. Empty lead |
+| 1014 GLS / glutamate | n/a | ok | unsure (glutamate is an excitatory neurotransmitter in a neurological disease; oral glutamate barely reaches brain) | honest "not a rescue claim". The caveat "only Human-GEM, not UniProt, lists this species" looks wrong for the canonical product of glutaminase (unsure which UniProt field was checked) |
+| 2185 UGP2 / UDP-glucose | n/a | ok | none known | true; nucleotide-sugar caveat present |
+| 641 DHRSX / nicotinate | ok | ok | none known | family link disclosed; NAD+ correct for the dehydrogenase half; "no enrichment" beside p = 0.032 (n = 2) is loose wording |
+| 1277 MGAT2 / UDP | questionable | ok | UDP is the leaving group of the UDP-GlcNAc donor (product inhibitor); not stated | UPRT leg caveated; other legs fine |
+| 294 B4GALT1 / glucose | n/a | ok | none known | glucose is an acceptor only for lactose synthase (B4GALT1 + alpha-lactalbumin, lactating mammary gland); irrelevant in B4GALT1-CDG; caveats honest |
+| 102 ALG2 / GDP | questionable | ok | GDP is the leaving group of the GDP-Man donor; only "not a rescue" is stated | guanine and deoxyguanosine legs fine; xanthosine leg needs HPRT1 on xanthine (not documented for human HPRT1) |
+| 1040 GMPPB / GTP | questionable | ok | none known | NME legs fine; xanthosine leg as 102; GTP is a co-substrate, not a rescue |
+| 353 BPNT2 / Pi | n/a | ok | none known | true product; "not a rescue" stated; the pathogenic metabolite is PAP, not Pi shortage |
+| 746 EXT1 / UDP | questionable | ok | as 1277 | UPRT leg caveated |
+| 633 DHDDS / Mg | n/a | ok | none known | honest "cofactor, not a substrate pool" |
+| 782 FAM20B / ADP | wrong | wrong | none known | pyrimidine nucleosides "reach" ADP by hopping through ribonucleotide reductase's thioredoxin couple ("CDP -> oxidized thioredoxin -> ADP"); a pyrimidine cannot become adenine. The "ADP -> ADP" carrier steps are compartment hops; UPRT leg also caveated |
+| 485 CHSY1 / Mn | n/a | ok | covered | hedged |
+| 318 B4GALT7 / Mn | n/a | ok | covered | hedged |
+| 1179 LARGE1 / Mn | n/a | ok | covered | hedged |
+| 1846 SLC26A2 / iodide | n/a | wrong | excess iodide disturbs the thyroid; no caveat; item_class "metal" is wrong | "moves iodide from the cytosol into the Golgi lumen" contradicts its own evidence line (iodide leaves the cell in exchange for chloride) and SLC26A2's plasma-membrane role. Iodide is not a documented SLC26A2 substrate in what I could find (family-level only; unsure). "Starves the lumen" is meaningless |
+| 854 GALE / galactose | ok | ok | covered (restricted or harmful stated) | handled correctly; but evidence level "E3" here vs "E0" on lactose (855) for the same contraindication, and "1 objectives" grammar |
+
+## 1. Tallies
+
+| | round 1 (same 68) | round 2, 68 regenerated | round 2, 28 fresh |
+|---|---|---|---|
+| route ok | 12 | 24 | 5 |
+| route questionable | 24 | 14 | 4 |
+| route wrong | 9 | 0 | 1 (782) |
+| route n/a | 23 | 30 | 18 |
+| explanation ok | 31 | 57 | 21 |
+| explanation overclaim | 20 | 8 | 2 |
+| explanation wrong | 17 | 3 (1847, 1332, 125) | 5 (1347, 1864, 180, 782, 1846) |
+| vs round 1: fixed | - | 31 | - |
+| vs round 1: improved | - | 17 | - |
+| vs round 1: unchanged | - | 16 (12 still ok, 4 with an open problem: 1855, 1875, 1911, 1963) | - |
+| vs round 1: worse | - | 0 | - |
+| vs round 1: new problem | - | 4 (989, 1071, 905, 428) | - |
+
+- Seven route n/a entries in the 68 (395, 856, 858, 1455, 1457, 681, 807) were achieved by deleting the route, not correcting it.
+- The fixes did not fully generalise. Fresh explanations: 25% overclaim or wrong (7 of 28), against 16% (11 of 68) for the regenerated records. Fresh routes: 1 wrong. The fresh set is not type-matched, so this is indicative only.
+
+## 2. Remaining patterns of error
+
+1. **Transporter template still produces false mechanisms.**
+   - A counter-substrate is written as a supply in the same direction (1864 CMP).
+   - An enzyme complex subunit is read as a transporter (180 ATP6AP1).
+   - A family-level substrate is given the wrong compartment and direction (1846 iodide; item_class "metal").
+   - 1847 oxalate: the new caveat contradicts the unchanged explanation text.
+2. **Direction reversal for "product" mechanism.** 1347 NPL/ManNAc calls Neu5Ac (NPL's substrate) the product, and the route shown builds the substrate.
+3. **Co-substrate hops not fully excluded.** 782 (ribonucleotide reductase thioredoxin hop; pyrimidine -> ADP; compartment hop ADP -> ADP). The xanthosine legs use HPRT1 on xanthine (428, 102, 1040; not documented for human HPRT1).
+4. **UPRT legs remain.** 391, 392, 393, 404, 1718, 1277, 746, 782. Caveated, but the physiological UPP1 + UCK route is never shown.
+5. **"Restores N objectives" not matched by the displayed route.**
+   - 985 and 1068 (Neu5Ac) and 989 and 1071 (ManNAc) list EGF-O-GlcNAc, GPI anchor and LLO, which a route ending at CMP-Neu5Ac cannot reach.
+   - Grammar glitch "1 objectives" in 855, 857, 854.
+6. **Nicotinamide riboside records.** 1963, 2050, 998 say "UniProt lists it as a cofactor" about a nutrient that is not the annotated ligand. The family clarification is missing wherever model_species is null.
+7. **Model-only artefacts still stated as fact** despite the new "only Human-GEM" caveat.
+   - 125 (ALG5 and UDP-glucuronate) and 1332 (NDST1 and sulfite).
+   - 1875 (UDP-GlcNAc as an SLC35A2 substrate), tagged "experimental".
+   - 294 is true only for lactose synthase.
+   - The 1014 caveat is doubtful.
+8. **Contraindicated or toxic items still listed with positive or contradictory text.**
+   - GALE galactose-derived leads (855, 857, 854) keep "restores UDP-Gal" beside "restricted or harmful", and the generic "galactose is the more direct supplement" line is not suppressed.
+   - Galactitol (856, 1455), oxalate (1847) and sulfite (1332) remain listed.
+   - Evidence level E0 (855) vs E3 (854).
+9. **Empty or non-rescue leads still listed as bypass or product.** 395, 390, 396, 1244, 1323, 938, 830, 353, 1014, 2185, 856, 1455, 858, 1457. The texts are honest; the listing is noise.
+10. **Statistics wording.**
+    - The Km label persists in 845, 2152, 917, 905, 1334, 636, 2057, 2050, 641.
+    - "No enrichment" is printed beside p < 0.05 when n <= 4 (905, 636, 641).
+11. **Safety text gaps.**
+    - The EFSA adult figure is still cited for paediatric disease (all Mn, Zn, Se and Cu records).
+    - SLC39A8 zinc is off-target; Mn is the disease ion (1936).
+    - The CANT1 "GDP is a substrate, raising it can worsen" warning was dropped (428).
+    - UDP and GDP product inhibition is not stated (1718, 1277, 746, 102).
+    - CMP competitive inhibition (1864); iodide and the thyroid (1846); glutamate (1014, unsure); dCyd and dCTP (391).
+12. **Enzyme identity leftovers in routes.**
+    - SLC17A5 named as importer although the caveat says it exports (985, 1068, 1862).
+    - HEXA/B/D for chitobiose (986, 1069); GLA and GLB1 lumped (857, 1456).
+    - UNC93A (984, 1067, 1875, 1888, 1921), now caveated and unverified.
+13. **SLC35 premises unchanged.** 1855 (off-target; redundancy with SLC35A4; unknown first enzyme), 1875, 1911. The generic sentence "shown for some SLC35C1 variants, variable for SLC35A2" is pasted verbatim onto unrelated transporters (TMEM165, ATP6AP1, SLC26A2 iodide, CMP, SLC35D1), where it is irrelevant. For TMEM165 there is direct Mn rescue evidence.
+14. **Caveat inconsistency across same-route records.**
+    - Fucose gap-fill caveat on 1001 but not 1902.
+    - ManNAc uptake caveat missing on 1347.
+    - A "not a rescue" sentence only on 1014 among product records.
+    - Sugar-phosphate and bulk-species caveats missing for 938 and 180.
+    - A structural-metal note only on 1812, not 1334.
+
+## 3. Five most serious remaining problems
+
+1. **Fresh transporter records generate false mechanisms.**
+   - 1864: CMP direction reversed and the rescue logic inverted, since raising CMP would inhibit CMP-Sia import.
+   - 180: a proton-pump subunit presented as an ATP transporter.
+   - 1846: iodide with the wrong compartment and direction against its own evidence, and no thyroid caution.
+   - 1847: oxalate text still claims compensation.
+2. **1347 NPL/ManNAc (tier A).** The explanation reverses substrate and product, and the route shown builds NPL's substrate. The lead itself may be good (zebrafish rescue reported), so the wrong mechanism could mis-direct dosing logic and hide a valid lead.
+3. **782 FAM20B/ADP.** An impossible pyrimidine -> ADP route through a ribonucleotide reductase thioredoxin hop. The co-substrate-hop exclusion is incomplete, so any path crossing redox or currency pairs can recur.
+4. **Contraindicated and toxic items keep positive headlines or contradictory caveats.** 855, 857, 854, 856/1455, 1847, 1332, plus the E0/E3 mismatch. The harm is now disclosed, but a reader can still be steered toward galactose in GALE.
+5. **Unsupported claims still stated as fact.**
+   - "Restores 12 objectives" beyond the displayed route (985, 1068, 989, 1071).
+   - NR "UniProt lists it" (1963, 2050, 998).
+   - UDP-glucuronate as an ALG5 substrate (125), sulfite as an NDST1 product (1332), UDP-GlcNAc as an SLC35A2 substrate (1875).
+
+## 4. Could not judge or unsure
+
+- **UNC93A** as a GlcNAc transporter: a GO direct-assay term exists but I could not see its source.
+- **Flux-model claims.** Whether the claimed 12 restored objectives for Neu5Ac and ManNAc come from an undisplayed NPL/RENBP/NAGK path in the model. I cannot see the model.
+- **Iodide.** Whether iodide is a real SLC26A2 substrate; the function text is truncated at "Mediates".
+- **1014.** Whether UniProt lists glutamate for GLS.
+- **Evidence levels.** What E0 and E3 denote; the scheme is not in the packet.
+- **Human NPL deficiency (1347).** Free Neu5Ac was reported normal in patient fibroblasts while urinary sialic acid is raised, so whether ManNAc to Neu5Ac conversion helps or harms is unclear.
+- **HPRT1 and xanthine.** No kinetic data found; xanthine is at most a minor substrate.
+- **Orotate delivery.** Orotate uptake into brain via URAT1, OAT10 and OAT2.
+- **Zn and Mn.** Zn/Mn competition at ZIP8 in SLC39A8-CDG.
+- **TMEM165.** Mn-induced degradation of TMEM165.
+- **UGGT1.** Whether UGGT1 has a human disease.
+- **dCyd (391).** The DCK vs CDA split is cell-type dependent.
+- **SLC35A2 and SLC35D1.** Whether SLC35A2 carries UDP-GlcNAc (sources conflict); SLC35D1 kinetics were read only from a UniProt summary.

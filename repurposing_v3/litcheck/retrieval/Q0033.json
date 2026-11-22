@@ -1,0 +1,161 @@
+{
+ "pair_id": "Q0033",
+ "gene": "GNPTAB",
+ "intervention_id": "N:509",
+ "intervention_name": "5-hydroxy-L-tryptophan",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q3T906",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GlcNAc-1-phosphotransferase subunits alpha/beta",
+    "Stealth protein GNPTAB",
+    "UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta"
+   ],
+   "alternative_short": [],
+   "recommended": "N-acetylglucosamine-1-phosphotransferase subunits alpha/beta",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GNPTA",
+   "KIAA1208"
+  ],
+  "uniprot_disorders": [
+   "Mucolipidosis type II",
+   "Mucolipidosis type III complementation group A"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28171",
+  "chebi_label": "5-hydroxytryptophan",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GNPTAB",
+   "N-acetylglucosamine-1-phosphotransferase subunits alpha/beta",
+   "GNPTA",
+   "KIAA1208",
+   "GlcNAc-1-phosphotransferase subunits alpha/beta",
+   "Stealth protein GNPTAB",
+   "UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta"
+  ],
+  "intervention_terms": [
+   "5-hydroxy-L-tryptophan",
+   "5-hydroxytryptophan",
+   "2-amino-3-(5-hydroxy-1H-indol-3-yl)propanoic acid",
+   "DL-5-hydroxytryptophan",
+   "5-hydroxy-DL-tryptophan",
+   "(+-)-5-hydroxytryptophan",
+   "5-hydroxytryptophan DL-form"
+  ],
+  "condition_terms": [
+   "GNPTAB",
+   "Mucolipidosis type II",
+   "Mucolipidosis type III complementation group A"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GNPTAB\" OR \"N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\" OR \"GNPTA\" OR \"KIAA1208\" OR \"GlcNAc-1-phosphotransferase subunits alpha/beta\" OR \"Stealth protein GNPTAB\" OR \"UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\") AND TITLE_ABS:(\"5-hydroxy-L-tryptophan\" OR \"5-hydroxytryptophan\" OR \"2-amino-3-(5-hydroxy-1H-indol-3-yl)propanoic acid\" OR \"DL-5-hydroxytryptophan\" OR \"5-hydroxy-DL-tryptophan\" OR \"(+-)-5-hydroxytryptophan\" OR \"5-hydroxytryptophan DL-form\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "4d29e8cf479dc9626a1b419f9dfe1c38e66c2da4775dd34e93d630576a516f5f",
+   "fetched_at_utc": "2026-11-20T17:49:01Z"
+  },
+  "q2": {
+   "query": "(\"GNPTAB\" OR \"N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\" OR \"GNPTA\" OR \"KIAA1208\" OR \"GlcNAc-1-phosphotransferase subunits alpha/beta\" OR \"Stealth protein GNPTAB\" OR \"UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\") AND (\"5-hydroxy-L-tryptophan\" OR \"5-hydroxytryptophan\" OR \"2-amino-3-(5-hydroxy-1H-indol-3-yl)propanoic acid\" OR \"DL-5-hydroxytryptophan\" OR \"5-hydroxy-DL-tryptophan\" OR \"(+-)-5-hydroxytryptophan\" OR \"5-hydroxytryptophan DL-form\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "5ccca2b94efa8b9f3e7a3acad20d2b47b76d9e2712a58cd52cfa98659bb6e7f4",
+   "fetched_at_utc": "2026-11-20T17:49:01Z"
+  },
+  "n_records": 2,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "20821054",
+    "pmid": "20821054",
+    "pmcid": "PMC3026677",
+    "doi": "10.1007/s10545-010-9178-3",
+    "year": "2011",
+    "first_publication_date": "2010-09-07",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Determination of cystathionine beta-synthase activity in human plasma by LC-MS/MS: potential use in diagnosis of CBS deficiency.",
+    "abstract": "Cystathionine β-synthase (CBS) deficiency is usually confirmed by assaying the enzyme activity in cultured skin fibroblasts. We investigated whether CBS is present in human plasma and whether determination of its activity in plasma could be used for diagnostic purposes. We developed an assay to measure CBS activity in 20 μL of plasma using a stable isotope substrate - 2,3,3-(2)H serine. The activity was determined by measurement of the product of enzyme reaction, 3,3-(2)H-cystathionine, using LC-MS/MS. The median enzyme activity in control plasma samples was 404 nmol/h/L (range 66-1,066; n = 57). In pyridoxine nonresponsive CBS deficient patients, the median plasma activity was 0 nmol/ho/L (range 0-9; n = 26), while in pyridoxine responsive patients the median activity was 16 nmol/hour/L (range 0-358; n = 28); this overlapped with the enzyme activity from control subject. The presence of CBS in human plasma was confirmed by an in silico search of the proteome database, and was further evidenced by the activation of CBS by S-adenosyl-L-methionine and pyridoxal 5'-phosphate, and by configuration of the detected reaction product, 3,3-(2)H-cystathionine, which was in agreement with the previously observed CBS reaction mechanism. We hypothesize that the CBS enzyme in plasma originates from liver cells, as the plasma CBS activities in patients with elevated liver aminotransferase activities were more than 30-fold increased. In this study, we have demonstrated that CBS is present in human plasma and that its catalytic activity is detectable by LC-MS/MS. CBS assay in human plasma brings new possibilities in the diagnosis of pyridoxine nonresponsive CBS deficiency.",
+    "has_abstract": true,
+    "pub_types": [
+     "calendar",
+     "Research Support, Non-U.S. Gov't",
+     "Validation Study",
+     "Evaluation Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41188416",
+    "pmid": "41188416",
+    "pmcid": "PMC12588389",
+    "doi": "10.1038/s41431-025-01934-6",
+    "year": "2025",
+    "first_publication_date": "2025-11-01",
+    "journal": "European journal of human genetics : EJHG",
+    "title": "Abstracts from the 58th European Society of Human Genetics (ESHG) Conference: ePosters.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "abstract",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GNPTAB\" OR \"Mucolipidosis type II\" OR \"Mucolipidosis type III complementation group A\"",
+    "query.intr": "\"5-hydroxy-L-tryptophan\" OR \"5-hydroxytryptophan\" OR \"2-amino-3-(5-hydroxy-1H-indol-3-yl)propanoic acid\" OR \"DL-5-hydroxytryptophan\" OR \"5-hydroxy-DL-tryptophan\" OR \"(+-)-5-hydroxytryptophan\" OR \"5-hydroxytryptophan DL-form\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c9dc58bdb46ceb53c80963762dc807c0dc9433436e5ee1ae6207d6380b0bb6aa",
+   "fetched_at_utc": "2026-11-20T17:49:01Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

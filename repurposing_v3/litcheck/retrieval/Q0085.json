@@ -1,0 +1,434 @@
+{
+ "pair_id": "Q0085",
+ "gene": "TREX1",
+ "intervention_id": "N:863",
+ "intervention_name": "copper atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NSU2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "3'-5' exonuclease TREX1",
+    "Deoxyribonuclease III"
+   ],
+   "alternative_short": [
+    "DNase III"
+   ],
+   "recommended": "Three-prime repair exonuclease 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Aicardi-Goutieres syndrome 1",
+   "Systemic lupus erythematosus",
+   "Chilblain lupus 1",
+   "Vasculopathy, retinal, with cerebral leukoencephalopathy and systemic manifestations"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28694",
+  "chebi_label": "copper atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TREX1",
+   "Three-prime repair exonuclease 1",
+   "3'-5' exonuclease TREX1",
+   "Deoxyribonuclease III",
+   "DNase III"
+  ],
+  "intervention_terms": [
+   "copper atom",
+   "copper",
+   "cobre",
+   "cuivre",
+   "cuprum",
+   "Kupfer"
+  ],
+  "condition_terms": [
+   "TREX1",
+   "Aicardi-Goutieres syndrome 1",
+   "Systemic lupus erythematosus",
+   "Chilblain lupus 1",
+   "Vasculopathy, retinal, with cerebral leukoencephalopathy and systemic manifestations"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TREX1\" OR \"Three-prime repair exonuclease 1\" OR \"3'-5' exonuclease TREX1\" OR \"Deoxyribonuclease III\" OR \"DNase III\") AND TITLE_ABS:(\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "44e92ef9961622ff8fc22ca63c13d7ee2f980a059e6f2f15fac4c557124927f5",
+   "fetched_at_utc": "2026-11-20T17:53:08Z"
+  },
+  "q2": {
+   "query": "(\"TREX1\" OR \"Three-prime repair exonuclease 1\" OR \"3'-5' exonuclease TREX1\" OR \"Deoxyribonuclease III\" OR \"DNase III\") AND (\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 345,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "716943d374b524cbe6c54582758bca685c8247e960997649f0df80d62722fba4",
+   "fetched_at_utc": "2026-11-20T17:53:09Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42286644",
+    "pmid": "42286644",
+    "pmcid": "PMC13488244",
+    "doi": "10.1186/s12964-026-02974-1",
+    "year": "2026",
+    "first_publication_date": "2026-06-12",
+    "journal": "Cell communication and signaling : CCS",
+    "title": "From energy metabolic homeostasis to immune remodeling: the role and therapeutic potential of STING signaling in the tumor microenvironment.",
+    "abstract": "The stimulator of interferon genes (STING) pathway is a core regulatory axis of innate immunity. By sensing cytoplasmic DNA, it activates the transcription of type I interferons and pro-inflammatory cytokines, playing a pivotal role in mediating anti-tumor immune responses. Accumulating evidence indicates that the biological functions of STING signaling extend well beyond immune regulation, engaging in extensive and dynamic crosstalk with energy metabolic homeostasis within the tumor microenvironment (TME). The bidirectional interplay forms a central mechanism that shapes the overall immune landscape of the TME. Here, we systematically review the mechanisms by which STING signaling interacts with four core energy metabolic pathways-glycolysis, oxidative phosphorylation, lipid metabolism, and glutamine metabolism-as well as key metabolic regulators. We clarify the critical role of STING as a hub that integrates cellular metabolic stress, energy status, and innate immune responses. Building on these findings, we further elaborate on the pathological significance of crosstalk between STING signaling and the energy metabolic network in TME remodeling. Finally, we highlight combinatorial anti-tumor therapeutic strategies that target key metabolic-immune intersections within this regulatory network, offering a theoretical framework and practical insights for developing novel therapies. In conclusion, the intricate and dynamic crosstalk between STING signaling and the core energy metabolic network establishes it as a critical node linking innate immunity with metabolic homeostasis, and strategically targeting these metabolic-immune intersections represents a promising avenue for developing more effective, combination-based anti-tumor therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42929843",
+    "pmid": "42929843",
+    "pmcid": "PMC13703128",
+    "doi": "10.3390/cells15201872",
+    "year": "2026",
+    "first_publication_date": "2026-10-15",
+    "journal": "Cells",
+    "title": "Membraneless Organelles and Organ Fibrosis: New Perspectives and Therapeutic Opportunities.",
+    "abstract": "Organ fibrosis is a maladaptive repair outcome in which persistent injury drives extracellular matrix (ECM) accumulation, distortion of tissue architecture, and progressive loss of organ function. Although major fibrotic pathways are well established, it remains less clear how mechanical, inflammatory, oxidative, metabolic, and other stress signals are spatially organized and converted into persistent cell-state changes. Many biomolecular condensates, also known as membraneless organelles (MLOs), are organized through liquid-liquid phase separation (LLPS), which can alter signaling efficiency, transcriptional output, RNA handling, and stress responses. Increasing evidence links this mode of molecular organization to fibrosis-relevant pathways across the kidney, liver, cardiovascular system, and lung. In this review, we summarize current evidence for MLO-mediated regulation of organ fibrosis, discuss the potential to therapeutically modulate assembly, client recruitment, and material properties, and highlight key translational challenges, including in vivo causality, cell-type and disease-stage selectivity, delivery, and safety. Overall, MLOs provide a useful framework for understanding how fibrotic signals are organized and sustained, while also opening therapeutic opportunities beyond conventional single-node inhibition.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42745275",
+    "pmid": "42745275",
+    "pmcid": "PMC13579896",
+    "doi": "10.1186/s13020-026-01494-x",
+    "year": "2026",
+    "first_publication_date": "2026-09-16",
+    "journal": "Chinese medicine",
+    "title": "The bidirectional immunoregulatory effects of Traditional Chinese Medicine on the cGAS-STING signaling pathway and their translational prospects.",
+    "abstract": "The cyclic GMP-AMP synthase-stimulator of interferon genes (cGAS-STING) pathway is a central component of innate immunity, mediating host defense against pathogens, antitumor responses, and inflammation. Aberrant activation of this pathway is implicated in a spectrum of diseases, including autoimmune disorders, chronic inflammation, organ injury, and metabolic dysregulation. Traditional Chinese Medicine (TCM), with its multi-component and multi-target characteristics, presents a promising strategy for modulating cGAS-STING signaling. Emerging evidence indicates that bioactive compounds, single herbs, herbal formulas, and related nanomedicines can bidirectionally regulate this pathway, either by directly targeting cGAS or STING or by influencing upstream processes such as DNA damage, mitochondrial dysfunction, and mitochondrial DNA (mtDNA) release. These interventions modulate inflammatory responses, immune cell activity, and disease progression. TCM does not regulate cGAS-STING signaling through a single pathway alone. The cGAS-STING pathway interacts with NF-κB signaling, NLRP3 inflammasome activation, MAPK pathways, oxidative stress, autophagy, ferroptosis, and pyroptosis. These interactions may help explain the multi-target and multi-pathway effects of TCM in immune regulation. Here, we review recent advances in understanding TCM-cGAS-STING interactions, highlighting their roles in infection, cancer, autoimmune disorders, and other complex diseases, and discuss the mechanistic insights and translational potential of TCM in immune modulation.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38129659",
+    "pmid": "38129659",
+    "pmcid": "PMC11153041",
+    "doi": "10.1038/s41380-023-02348-w",
+    "year": "2024",
+    "first_publication_date": "2023-12-21",
+    "journal": "Molecular psychiatry",
+    "title": "TREX1 is required for microglial cholesterol homeostasis and oligodendrocyte terminal differentiation in human neural assembloids.",
+    "abstract": "Three Prime Repair Exonuclease 1 (TREX1) gene mutations have been associated with Aicardi-Goutières Syndrome (AGS) - a rare, severe pediatric autoimmune disorder that primarily affects the brain and has a poorly understood etiology. Microglia are brain-resident macrophages indispensable for brain development and implicated in multiple neuroinflammatory diseases. However, the role of TREX1 - a DNase that cleaves cytosolic nucleic acids, preventing viral- and autoimmune-related inflammatory responses - in microglia biology remains to be elucidated. Here, we leverage a model of human embryonic stem cell (hESC)-derived engineered microglia-like cells, bulk, and single-cell transcriptomics, optical and transmission electron microscopy, and three-month-old assembloids composed of microglia and oligodendrocyte-containing organoids to interrogate TREX1 functions in human microglia. Our analyses suggest that TREX1 influences cholesterol metabolism, leading to an active microglial morphology with increased phagocytosis in the absence of TREX1. Notably, regulating cholesterol metabolism with an HMG-CoA reductase inhibitor, FDA-approved atorvastatin, rescues these microglial phenotypes. Functionally, TREX1 in microglia is necessary for the transition from gliogenic intermediate progenitors known as pre-oligodendrocyte precursor cells (pre-OPCs) to precursors of the oligodendrocyte lineage known as OPCs, impairing oligodendrogenesis in favor of astrogliogenesis in human assembloids. Together, these results suggest routes for therapeutic intervention in pathologies such as AGS based on microglia-specific molecular and cellular mechanisms.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42474944",
+    "pmid": "42474944",
+    "pmcid": "PMC13669281",
+    "doi": "10.1007/s13402-026-01254-x",
+    "year": "2026",
+    "first_publication_date": "2026-07-20",
+    "journal": "Cellular oncology (Dordrecht, Netherlands)",
+    "title": "Mitochondrial stress-induced cuproptosis: a metabolic bridge to reprogramming the GBM immune microenvironment.",
+    "abstract": "Glioblastoma (GBM) remains the most lethal primary brain malignancy, characterized by profound metabolic heterogeneity and an immunosuppressive tumor immune microenvironment (TIME) that severely limits the efficacy of immune checkpoint blockade. While cuproptosis has recently been defined as a distinct form of regulated cell death driven by copper-induced mitochondrial proteotoxicity, its non-cell-autonomous roles in remodeling the immune landscape remain poorly understood. This review synthesizes emerging evidence to position cuproptosis not merely as a metabolic collapse, but as a potent driver of immunogenic cell death (ICD). We propose a potential \"metabolic-immune\" signaling axis wherein copper-triggered aggregation of lipoylated TCA cycle enzymes leads to mitochondrial membrane rupture and the subsequent leakage of mitochondrial DNA (mtDNA) into the cytosol. This danger signal is sensed by the cyclic GMP-AMP synthase (cGAS), activating the STING pathway to stimulate type I interferon production. We discuss how this cascade orchestrates a systemic immune response, including the recruitment of cytotoxic CD8 + T cells and the repolarization of tumor-associated macrophages from a pro-tumor M2 to an anti-tumor M1 phenotype. Furthermore, we highlight the translational potential of copper ionophores and bioengineered nanomedicines as next generation immunomodulators. By integrating copper metabolism with innate immunity, this review provides a strategic roadmap for exploiting mitochondrial stress to reverse immune exclusion and overcome therapy resistance in GBM.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41888103",
+    "pmid": "41888103",
+    "pmcid": "PMC13022493",
+    "doi": "10.1038/s41392-025-02538-8",
+    "year": "2026",
+    "first_publication_date": "2026-03-26",
+    "journal": "Signal transduction and targeted therapy",
+    "title": "Micronuclei: origins, assays, mechanisms, diseases and treatments.",
+    "abstract": "Micronuclei are small, independent cytoplasmic structures containing nuclear material. They typically form during cell division due to DNA damage or division abnormalities, serve as biomarkers of genetic damage, and are closely associated with chromosomal instability (CIN). Emerging evidence suggests that micronuclei actively promote and exacerbate CIN, with significant implications in disease pathology and potential therapeutic applications. This review provides a comprehensive overview of micronuclei by exploring their origins, formation mechanisms, and functional consequences, and detailing the fate of micronuclei post-formation, which is essential for elucidating their role in genomic instability and potential therapeutic implications. Furthermore, micronuclei can contribute to extreme chromosomal shattering and genomic instability. These processes are increasingly recognized as critical contributors to disease progression, particularly in cancer. Although micronuclei have traditionally been viewed as markers of genomic instability, recent evidence suggests that they may also serve functional roles. Their potential use as treatments for certain diseases appears theoretically feasible; however, challenges remain in selectively targeting cells to induce the formation of favorable micronuclei and maintain optimal immune responses. Addressing these questions could open new avenues for therapeutic interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38824133",
+    "pmid": "38824133",
+    "pmcid": "PMC11144269",
+    "doi": "10.1038/s41467-024-49066-7",
+    "year": "2024",
+    "first_publication_date": "2024-06-01",
+    "journal": "Nature communications",
+    "title": "Inherited C-terminal TREX1 variants disrupt homology-directed repair to cause senescence and DNA damage phenotypes in Drosophila, mice, and humans.",
+    "abstract": "Age-related microangiopathy, also known as small vessel disease (SVD), causes damage to the brain, retina, liver, and kidney. Based on the DNA damage theory of aging, we reasoned that genomic instability may underlie an SVD caused by dominant C-terminal variants in TREX1, the most abundant 3'-5' DNA exonuclease in mammals. C-terminal TREX1 variants cause an adult-onset SVD known as retinal vasculopathy with cerebral leukoencephalopathy (RVCL or RVCL-S). In RVCL, an aberrant, C-terminally truncated TREX1 mislocalizes to the nucleus due to deletion of its ER-anchoring domain. Since RVCL pathology mimics that of radiation injury, we reasoned that nuclear TREX1 would cause DNA damage. Here, we show that RVCL-associated TREX1 variants trigger DNA damage in humans, mice, and Drosophila, and that cells expressing RVCL mutant TREX1 are more vulnerable to DNA damage induced by chemotherapy and cytokines that up-regulate TREX1, leading to depletion of TREX1-high cells in RVCL mice. RVCL-associated TREX1 mutants inhibit homology-directed repair (HDR), causing DNA deletions and vulnerablility to PARP inhibitors. In women with RVCL, we observe early-onset breast cancer, similar to patients with BRCA1/2 variants. Our results provide a mechanistic basis linking aberrant TREX1 activity to the DNA damage theory of aging, premature senescence, and microvascular disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41993208",
+    "pmid": "41993208",
+    "pmcid": "PMC13081731",
+    "doi": "10.3389/fimmu.2026.1637129",
+    "year": "2026",
+    "first_publication_date": "2026-03-27",
+    "journal": "Frontiers in immunology",
+    "title": "Rational modulation of immune mechanisms synergizes the anti-tumor effects of targeted radiation therapy in pre-clinical models.",
+    "abstract": "Immunotherapy has revolutionized cancer treatment, offering new hope for many patients. However, while some individuals show remarkable responses, the overall success rate remains limited. This has spurred interest in combination therapies, particularly with established treatments like radiation therapy (RT), to improve outcomes. RT is a cornerstone of cancer therapy and known to influence the immune landscape, yet a systematic characterization of its effects on tumor-infiltrating leukocytes (TILs) and a rationale-based therapy is still lacking. In this study, we employed a diverse set of pre-clinical syngeneic murine tumor models with varying immune profiles to investigate the immunological impact of tumor targeted RT. We observed that immunologically 'hot' tumors showed stronger tumor growth inhibition (TGI) after RT compared to 'cold' tumors. Additionally, RT induced both pro- and anti-inflammatory shifts within the tumor immune microenvironment. Importantly, RT led to an intra-tumoral increase in proliferating CD8+ T cells, while the population of proliferating macrophages was notably reduced. To identify immune-modulatory pathways that shape the response to RT across different tumor immune contexts, we tested RT in HPK1 (Hematopoietic Progenitor Kinase 1) and STING (Stimulator of Interferon Genes) deficient mice. These experiments revealed that STING deficiency compromises TGI in tumors with a high baseline population of myeloid cells expressing an interferon response signature. Moreover, we identified a synergistic effect on survival in tumor-bearing mice when combining HPK1 deficiency with RT. Thus, RT promotes expansion of cytotoxic T cells while limiting macrophage proliferation, with therapeutic outcomes strongly influenced by STING and HPK1 pathways. Collectively, these results highlight the complex interplay between RT, tumor immune microenvironment and response to therapy, offering potential avenues for novel therapeutic combinations.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38982049",
+    "pmid": "38982049",
+    "pmcid": "PMC11233569",
+    "doi": "10.1038/s41467-024-50045-1",
+    "year": "2024",
+    "first_publication_date": "2024-07-09",
+    "journal": "Nature communications",
+    "title": "Self-powered triboelectric-responsive microneedles with controllable release of optogenetically engineered extracellular vesicles for intervertebral disc degeneration repair.",
+    "abstract": "Excessive exercise is an etiological factor of intervertebral disc degeneration (IVDD). Engineered extracellular vesicles (EVs) exhibit excellent therapeutic potential for disease-modifying treatments. Herein, we fabricate an exercise self-powered triboelectric-responsive microneedle (MN) assay with the sustainable release of optogenetically engineered EVs for IVDD repair. Mechanically, exercise promotes cytosolic DNA sensing-mediated inflammatory activation in senescent nucleus pulposus (NP) cells (the master cell population for IVD homeostasis maintenance), which accelerates IVDD. TREX1 serves as a crucial nuclease, and disassembly of TRAM1-TREX1 complex disrupts the subcellular localization of TREX1, triggering TREX1-dependent genomic DNA damage during NP cell senescence. Optogenetically engineered EVs deliver TRAM1 protein into senescent NP cells, which effectively reconstructs the elimination function of TREX1. Triboelectric nanogenerator (TENG) harvests mechanical energy and triggers the controllable release of engineered EVs. Notably, an optogenetically engineered EV-based targeting treatment strategy is used for the treatment of IVDD, showing promising clinical potential for the treatment of degeneration-associated disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40956962",
+    "pmid": "40956962",
+    "pmcid": "PMC13437114",
+    "doi": "10.14336/ad.2025.0769",
+    "year": "2025",
+    "first_publication_date": "2025-07-22",
+    "journal": "Aging and disease",
+    "title": "Mechanisms and Pathogenesis of Diabetic Cognitive Impairment: A Comprehensive Review.",
+    "abstract": "Diabetic cognitive impairment (DCI) is a form of cognitive dysfunction that affects individuals with diabetes, marking it as one of the complications linked to this disease. This condition typically presents as deficits in various cognitive abilities, such as memory, learning, language, motor skills, perception, and attention. Studies show that around 13% of diabetic individuals aged 65 to 74 experience cognitive impairment, with this figure rising to 24% for those over 75. As the global incidence of DCI increases, the economic and caregiving challenges for both individuals and society are also growing. The specific mechanisms underlying DCI remain unclear, and the relationships among various pathological processes are still under investigation. The study of DCI mechanisms continues to present numerous unresolved mysteries, such as unclear causal relationships: does metabolic disorder (e.g., hyperglycemia) directly damage neurons, or does it indirectly affect cognition through vascular lesions? Additionally, the mechanisms of individual heterogeneity pose further questions: why do some diabetic patients experience cognitive decline (CD) while others do not? Therefore, understanding the pathological alterations and the fundamental reason behind DCI is essential for improving early prevention and treatment strategies for individuals exhibiting clinical symptoms of this disorder. Furthermore, DCI represents a significant intersection between metabolic and neurodegenerative diseases, which encourages the integration of cognitive assessments into routine diabetes management. This article not only provides a systematic review of existing research but also serves as a bridge connecting basic science with clinical practice, offering theoretical support for the precise prevention and early diagnosis of DCI in patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "Systematic Review",
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13651051",
+    "pmid": "",
+    "pmcid": "PMC13651051",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-01-01",
+    "journal": "Biomarker research",
+    "title": "Low-dose radiotherapy as an immunomodulator in cancer: dose-specific mechanisms and hybrid high-dose/low-dose strategies",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39765769",
+    "pmid": "39765769",
+    "pmcid": "PMC11672511",
+    "doi": "10.3390/antiox13121440",
+    "year": "2024",
+    "first_publication_date": "2024-11-22",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Neuroinflammation in Age-Related Neurodegenerative Diseases: Role of Mitochondrial Oxidative Stress.",
+    "abstract": "A shared hallmark of age-related neurodegenerative diseases is the chronic activation of innate immune cells, which actively contributes to the neurodegenerative process. In Alzheimer's disease, this inflammatory milieu exacerbates both amyloid and tau pathology. A similar abnormal inflammatory response has been reported in Parkinson's disease, with elevated levels of cytokines and other inflammatory intermediates derived from activated glial cells, which promote the progressive loss of nigral dopaminergic neurons. Understanding the causes that support this aberrant inflammatory response has become a topic of growing interest and research in neurodegeneration, with high translational potential. It has been postulated that the phenotypic shift of immune cells towards a proinflammatory state combined with the presence of immunogenic cell death fuels a vicious cycle in which mitochondrial dysfunction plays a central role. Mitochondria and mitochondria-generated reactive oxygen species are downstream effectors of different inflammatory signaling pathways, including inflammasomes. Dysfunctional mitochondria are also recognized as important producers of damage-associated molecular patterns, which can amplify the immune response. Here, we review the major findings highlighting the role of mitochondria as a checkpoint of neuroinflammation and immunogenic cell deaths in neurodegenerative diseases. The knowledge of these processes may help to find new druggable targets to modulate the inflammatory response.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40486289",
+    "pmid": "40486289",
+    "pmcid": "PMC12143610",
+    "doi": "10.1016/j.adro.2025.101783",
+    "year": "2025",
+    "first_publication_date": "2025-04-07",
+    "journal": "Advances in radiation oncology",
+    "title": "Induction of Cytoplasmic dsDNA and cGAS-STING Immune Signaling After Exposure of Breast Cancer Cells to X-ray or High-Energetic Carbon Ions.",
+    "abstract": "Purpose Radiation therapy can trigger activation of the cyclic GMP-AMP synthase (cGAS)- Stimulator of interferon genes (STING) axis via cytoplasmic dsDNA fragment induction. The activation of cGAS-STING initiates innate immune signaling mediated by interferon type I that can contribute to eradicate the malignancy. The effect was shown to depend on the fractionation scheme employed. We hypothesized that the innate immune response can also depend on radiation quality because densely ionizing radiation, such as carbon ions, have different effects on DNA lesion quality. Methods and materials We exposed an in vitro 4T1 breast cancer model to either photons or carbon ions and measured the clonogenic survival of cells with the colony-forming assay. The occurrence of cytosolic dsDNA fragments was assessed via immunofluorescence, whereas the expression and release of interferon-β by quantitative reverse transcription polymerase chain reaction and enzyme-linked immunosorbent assay. Bulk RNA sequencing was used to investigate global radiation-induced changes in gene expression. Results We show here that carbon ions induced a significantly higher yield of cytosolic dsDNA fragments per unit dose as compared to photons. The higher efficiency also translated in expression and release of interferon-β by the tumor cells. The rate of cytoplasmic dsDNA foci as well as interferon-β release increased with doses up to 20 Gy and no differences for a fractionation scheme (3 × 8 Gy) were found as compared to the single high doses (20 or 24 Gy) of photons. Conclusions In conclusion, we found that the release of interferon-β after radiation increases with the radiation dose up to 20 Gy and that carbon ions have the potential to elicit a strong innate immune signaling.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41426784",
+    "pmid": "41426784",
+    "pmcid": "PMC12712446",
+    "doi": "10.7759/cureus.97119",
+    "year": "2025",
+    "first_publication_date": "2025-11-17",
+    "journal": "Cureus",
+    "title": "Engineered Extracellular Vesicles for Intervertebral Disc Regeneration: Mechanisms, Strategies, and Translational Potential.",
+    "abstract": "Intervertebral disc degeneration (IVDD) is a primary contributor to chronic low back pain and disability, yet current treatment strategies remain largely palliative, with limited regenerative potential. Engineered extracellular vesicles (EVs) have emerged as a promising class of bio-nanocarriers, offering low immunogenicity, high biocompatibility, and precise therapeutic cargo delivery. This review systematically summarizes recent advancements in EV engineering approaches, including cargo loading techniques, surface functionalization, and integration with stimuli-responsive biomaterials, and delineates their mechanistic roles in modulating inflammation, cellular senescence, and extracellular matrix remodeling in the degenerated disc microenvironment. Furthermore, we structure the discussion around a \"carrier-mechanism-application\" axis, providing a conceptual and technical framework to guide the development of EV-based regenerative therapies. Finally, we address current translational challenges and propose future directions to bridge the gap between bench and bedside in the context of IVDD treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40498018",
+    "pmid": "40498018",
+    "pmcid": "PMC12155111",
+    "doi": "10.3390/cells14110842",
+    "year": "2025",
+    "first_publication_date": "2025-06-04",
+    "journal": "Cells",
+    "title": "Brain Organoids and Assembloids-From Disease Modeling to Drug Discovery.",
+    "abstract": "Brain organoids are self-organized, three-dimensional (3D) aggregates derived from human embryonic stem cells, induced pluripotent stem cells, or primary organs with cell types and cellular architectures resembling those of the developing human brain. Recent studies have shown the use of region-specific brain organoids for modeling various diseases ranging from neurodevelopmental and neurodegenerative diseases to different brain cancers, which have numerous applications in fundamental research and the development of new drugs, personalized treatment, and regenerative medicine. Consequently, the use of brain organoids in drug discovery is complex and challenging and still an emerging area in this field. This review article summarizes the primary stem cells used in brain organoid generation, region-specific brain organoids, and the functional assays used in their characterization. In addition, we discuss the use of brain organoids in modeling neurodevelopmental and neurodegenerative diseases and pediatric brain cancers, as well as the application of organoids, assembloids, and tumoroids in cancer neuroscience. We further explore the recent advances in using brain organoids in high-throughput screening to improve their use for drug discovery.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TREX1\" OR \"Aicardi-Goutieres syndrome 1\" OR \"Systemic lupus erythematosus\" OR \"Chilblain lupus 1\" OR \"Vasculopathy, retinal, with cerebral leukoencephalopathy and systemic manifestations\"",
+    "query.intr": "\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c96ea05767c88e8dd892cec1387bb62ebabb91adcf15480b5d8dabf6e192a84f",
+   "fetched_at_utc": "2026-11-20T17:53:10Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

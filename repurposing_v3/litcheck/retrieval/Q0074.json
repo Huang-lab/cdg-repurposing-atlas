@@ -1,0 +1,430 @@
+{
+ "pair_id": "Q0074",
+ "gene": "B4GAT1",
+ "intervention_id": "N:1023",
+ "intervention_name": "glucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "O43505",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "I-beta-1,3-N-acetylglucosaminyltransferase",
+    "N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase",
+    "Poly-N-acetyllactosamine extension enzyme",
+    "UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1"
+   ],
+   "alternative_short": [
+    "iGnT"
+   ],
+   "recommended": "Beta-1,4-glucuronyltransferase 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "B3GNT1",
+   "B3GNT6"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4167",
+  "chebi_label": "D-glucopyranose",
+  "equivalence_group": "D-glucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "B4GAT1",
+   "Beta-1,4-glucuronyltransferase 1",
+   "B3GNT1",
+   "B3GNT6",
+   "I-beta-1,3-N-acetylglucosaminyltransferase",
+   "N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase",
+   "Poly-N-acetyllactosamine extension enzyme",
+   "UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1",
+   "iGnT"
+  ],
+  "intervention_terms": [
+   "glucose",
+   "D-glucose",
+   "D-glucopyranose",
+   "dextrose",
+   "Capd",
+   "D-Glcp",
+   "Clintec",
+   "Rapilose",
+   "Dextrogel",
+   "Gambrosol"
+  ],
+  "condition_terms": [
+   "B4GAT1",
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"B4GAT1\" OR \"Beta-1,4-glucuronyltransferase 1\" OR \"B3GNT1\" OR \"B3GNT6\" OR \"I-beta-1,3-N-acetylglucosaminyltransferase\" OR \"N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase\" OR \"Poly-N-acetyllactosamine extension enzyme\" OR \"UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1\" OR \"iGnT\") AND TITLE_ABS:(\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "4748684fb72b330a49423bae25635d08f1c2692d45ab43f391af0caa752b87c0",
+   "fetched_at_utc": "2026-11-20T17:52:52Z"
+  },
+  "q2": {
+   "query": "(\"B4GAT1\" OR \"Beta-1,4-glucuronyltransferase 1\" OR \"B3GNT1\" OR \"B3GNT6\" OR \"I-beta-1,3-N-acetylglucosaminyltransferase\" OR \"N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase\" OR \"Poly-N-acetyllactosamine extension enzyme\" OR \"UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1\" OR \"iGnT\") AND (\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 389,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "04f568a05d4e2258a283f6705ebc53cfbd959bce14daaf1c8a5b921abc50111e",
+   "fetched_at_utc": "2026-11-20T17:52:57Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "40085221",
+    "pmid": "40085221",
+    "pmcid": "PMC11909034",
+    "doi": "10.1007/s00415-025-12984-7",
+    "year": "2025",
+    "first_publication_date": "2025-03-14",
+    "journal": "Journal of neurology",
+    "title": "Long-term CSF responses in adult patients with spinal muscular atrophy type 2 or 3 on treatment with nusinersen.",
+    "abstract": "Background 5q-associated spinal muscular atrophy (SMA) is a monogenic disease causing progressive alpha motor neuron degeneration, muscle atrophy, and weakness. Intrathecal therapy with the antisense oligonucleotide nusinersen modifies the disease course. However, biomarkers for understanding underlying molecular pathomechanisms and monitoring therapy are not yet known. Methods A total of 130 cerebrospinal fluid (CSF) samples from 24 adult patients with SMA type 2 or 3 were collected over 3.5 years, and CSF proteome was analyzed using mass spectrometry (MS). By applying two complementary MS protein quantification methods, label-free quantification (LFQ) and tandem mass tag (TMT) isotopic labeling, specific protein patterns reflecting changes in the CSF in response to nusinersen therapy were identified. These results were combined with cellular and metabolic profiles. Results Nusinersen therapy led to a median motor function improvement of 2.2 Hammersmith Functional Motor Scale-Expanded points after 10 months and 2.6 points after 34 months. CSF macrophages increased in number and showed an altered morphology. Albumin quotient (qAlb), glucose, and lactate concentrations were inversely correlated with clinical improvement. MS analysis of CSF identified 1,674 (TMT) and 441 (LFQ) proteins. Protein profiles reflected reduced inhibition of \"nervous system development\" and \"axogenesis\" pathways under therapy. In addition, clinical improvement was associated with upregulation of the interacting proteins α-dystroglycan and beta-1,4-glucuronyltransferase 1, reduction of complement factors, negative correlation in immunoglobulin- and B cell-related pathways, and reduction of cellular mediators such as lymphocytes. Conclusion The present multi-proteomic analysis contributes to the understanding of the molecular mechanisms underlying nusinersen's therapeutic effects and offers potential biomarkers for monitoring treatment response in SMA.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42575931",
+    "pmid": "42575931",
+    "pmcid": "PMC13458581",
+    "doi": "10.1038/s41598-026-66227-4",
+    "year": "2026",
+    "first_publication_date": "2026-08-11",
+    "journal": "Scientific reports",
+    "title": "Transcriptome, glycome, and mucinome analysis reveal zinc is essential for the composition of mucus in the human goblet cell model HT-29-MTX.",
+    "abstract": "Zinc (Zn) deficiency affects approximately 1 billion people worldwide with severe consequences for their health, including increased intestinal infections, inflammation, and diarrhea. Accordingly, the intestinal defense barrier is compromised, leading to epithelial destruction and alteration of mucus. However, the processes and the extent to which Zn deficiency affects mucin synthesis in intestinal goblet cells (GCs) remain poorly understood. To this end, we investigated the impact of Zn deficiency on mucin expression and glycosylation in the human GC model HT-29-MTX. Zn deprivation altered the GC transcriptome, affecting genes involved in Zn transport, mucin synthesis and glycosylation. Accordingly, mucus composition was changed in Zn-deficient GCs, significantly increasing MUC2 and MUC17 on the mRNA and protein level. Several Zn transporters, mostly those associated with the early secretory pathway (ESP), were dysregulated, indicating an adaptive response of cellular Zn homeostasis. Additionally, free Zn was markedly reduced in the ESP, a critical location for glycosylation. Zn deficit substantially changed mucin glycosylation, characterized by an increase in sialylation and a strong decrease in complex N-glycans. All these changes involved widespread dysregulation of glycosyltransferase expression, including an increase in COSMC, a Zn-binding chaperone essential for the core 1 O-glycan formation. Collectively, our in vitro findings demonstrate that Zn is a critical regulator of mucin production and glycosylation in GCs. Zn deficiency might weaken the protective and functional qualities of intestinal mucus, increasing the risk of infections and potentially disrupting host-microbiome interactions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40539266",
+    "pmid": "40539266",
+    "pmcid": "PMC12369747",
+    "doi": "10.1097/cm9.0000000000003525",
+    "year": "2025",
+    "first_publication_date": "2025-06-20",
+    "journal": "Chinese medical journal",
+    "title": "Hub biomarkers and their clinical relevance in glycometabolic disorders: A comprehensive bioinformatics and machine learning approach.",
+    "abstract": "Background Gluconeogenesis is a critical metabolic pathway for maintaining glucose homeostasis, and its dysregulation can lead to glycometabolic disorders. This study aimed to identify hub biomarkers of these disorders to provide a theoretical foundation for enhancing diagnosis and treatment. Methods Gene expression profiles from liver tissues of three well-characterized gluconeogenesis mouse models were analyzed to identify commonly differentially expressed genes (DEGs). Weighted gene co-expression network analysis (WGCNA), machine learning techniques, and diagnostic tests on transcriptome data from publicly available datasets of type 2 diabetes mellitus (T2DM) patients were employed to assess the clinical relevance of these DEGs. Subsequently, we identified hub biomarkers associated with gluconeogenesis-related glycometabolic disorders, investigated potential correlations with immune cell types, and validated expression using quantitative polymerase chain reaction in the mouse models. Results Only a few common DEGs were observed in gluconeogenesis-related glycometabolic disorders across different contributing factors. However, these DEGs were consistently associated with cytokine regulation and oxidative stress (OS). Enrichment analysis highlighted significant alterations in terms related to cytokines and OS. Importantly, osteomodulin ( OMD ), apolipoprotein A4 ( APOA4 ), and insulin like growth factor binding protein 6 ( IGFBP6 ) were identified with potential clinical significance in T2DM patients. These genes demonstrated robust diagnostic performance in T2DM cohorts and were positively correlated with resting dendritic cells. Conclusions Gluconeogenesis-related glycometabolic disorders exhibit considerable heterogeneity, yet changes in cytokine regulation and OS are universally present. OMD , APOA4 , and IGFBP6 may serve as hub biomarkers for gluconeogenesis-related glycometabolic disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39998573",
+    "pmid": "39998573",
+    "pmcid": "PMC11861012",
+    "doi": "10.1007/s12031-025-02320-z",
+    "year": "2025",
+    "first_publication_date": "2025-02-25",
+    "journal": "Journal of molecular neuroscience : MN",
+    "title": "Malformations of Core M3 on α-Dystroglycan Are the Leading Cause of Dystroglycanopathies.",
+    "abstract": "Dystroglycanopathies (DGPs) are a group of autosomal recessive neuromuscular diseases with significant clinical and genetic heterogeneity. They originate due to defects in the O-mannosyl glycosylation of α-dystroglycan (α-DG), a prominent linker between the intracellular cytoskeleton and the extracellular matrix (ECM). Fundamentally, such interactions are crucial for the integrity of muscle fibers and neuromuscular synapses, where their defects are mainly associated with muscle and brain dysfunction. To date, biallelic variants in 18 genes have been associated with DGPs, where the underlying cause is still undefined in a significant proportion of patients. Glycosylation of α-DG generates three core motifs where the core M3 is responsible for interaction with the basement membrane. Consistently, all gene defects that corrupt core M3 maturation have been identified as causes of DGPs. POMGNT1 which stimulates the generation of core M1 is also associated with DGPs, as it plays a central role in core M3 processing. Other genes involved in the glycosylation of α-DG seem unrelated to DPGs. The current review illustrates the O-mannosylation pathway of α-DG highlighting the functional properties of related genes and their contribution to the progression of DPGs. Different classes of DPGs are also elaborated characterizing the clinical features of each distinct type and phenotypes associated with each single gene. Finally, current therapeutic approaches with favorable outcomes are addressed. Potential achievements of preclinical and clinical studies would introduce effective curative therapies for this group of disorders in the near future.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "43027438",
+    "pmid": "43027438",
+    "pmcid": "PMC13763209",
+    "doi": "10.3390/foods15213806",
+    "year": "2026",
+    "first_publication_date": "2026-10-23",
+    "journal": "Foods (Basel, Switzerland)",
+    "title": "Galacto-Oligosaccharides Preserve the Colonic Mucus Barrier Against Dietary Advanced Glycation End Products Through Modulation of Mucin Glycosylation and ERK Signaling.",
+    "abstract": "Advanced glycation end products (AGEs) are prevalent in thermally processed foods. Long-term intake of AGEs has been linked to intestinal barrier damage, contributing to the development of chronic diseases. Galacto-oligosaccharides (GOS) restored mucus barrier damage induced by dietary AGEs, but the underlying mechanisms remained unclear. This study focused on investigating the effects of GOS on mucin synthesis-related glycosyltransferases, as well as differentiation and apoptosis of goblet cells (GCs) in dietary AGEs-fed C57BL/6 mice. Fecal microbiota transplantation (FMT) was used to probe a possible contribution of the intestinal microbiota. The findings demonstrated that GOS upregulated the mRNA expression of glycosyltransferases (St3gal1 and St3gal3) while inhibiting p-ERK signaling. In addition, no marked changes in mRNA expression of the Wnt, BMP, Notch, and CHOP pathways (which are involved in GC proliferation, differentiation, and apoptosis) were observed following GOS intervention. FMT data suggested the hypothesis that the gut microbiota may participate in mediating changes in St3gal1 and p-ERK/ERK in response to GOS. These findings provided valuable insights into potential interventions for intestinal mucus barrier damage induced by AGEs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42020444",
+    "pmid": "42020444",
+    "pmcid": "PMC13103387",
+    "doi": "10.1038/s41467-026-72151-y",
+    "year": "2026",
+    "first_publication_date": "2026-04-22",
+    "journal": "Nature communications",
+    "title": "An in vitro approach for simulating divergent Golgi O-glycosylation of tumor-associated MUC1 from normal MUC1.",
+    "abstract": "Peptide O-glycosylation relies on the coordinated action of glycosyltransferases across the endoplasmic reticulum (ER) and Golgi apparatus. However, the molecular mechanisms driving aberrant glycosylation in cancer remain poorly understood. Here we show an in vitro one-pot synthetic biology approach that simulates divergent glycosylation pathways to map the synthesis of mucin 1 (MUC1) tumor-associated antigens. By modeling the cancer-associated relocation of initiation enzymes (GALNTs) to the ER, we demonstrate that this spatial shift leads to complete GalNAc (Tn antigen) occupancy. This occurs because ER localization extends reaction times and prevents inhibition by downstream Golgi enzymes. Furthermore, combined kinetic and computer reaction dynamic simulations reveal that ST6GALNAC1 exclusively drives α-2-6 sialylation, with a strict preference for the T13 site on fully glycosylated MUC1. This suggests that cancer-associated sTn upregulation is directly linked to T13 occupancy. Ultimately, this systems modeling approach decodes the enzyme localization and substrate specificities fundamental to tumourigenesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42337646",
+    "pmid": "42337646",
+    "pmcid": "PMC13295522",
+    "doi": "10.1186/s12967-026-08495-2",
+    "year": "2026",
+    "first_publication_date": "2026-06-23",
+    "journal": "Journal of translational medicine",
+    "title": "Exploring epigenome-proteome interactions underlying post-surgical progression of non-functioning pituitary adenomas using hypernetwork modelling.",
+    "abstract": "Background Non-functioning pituitary adenomas (NFPAs) present a complex clinical challenge due to their indolent and invasive growth patterns, and critical anatomical location. Post-surgical tumor progression is frequent in patients with NFPAs, which often necessitates additional therapeutic interventions. The molecular mechanisms underlying post-surgical progression remain poorly understood and there are currently no reliable methods to stratify patients according to risk of tumor progression. The aim of this study was to comprehensively characterize the molecular alterations, together with an integrated understanding of their interactions, that could potentially uncover the biological processes driving post-surgical tumor progression of NFPAs. Methods We performed an integrated analysis of genome-wide DNA methylation and proteomics in 25 progressive and 15 indolent NFPAs using hypernetwork modelling linking CpG sites to the differentially expressed proteins to identify functional alterations associated with tumor progression. In addition, we investigated cis-regulatory relationships by examining CpG sites located within or in close proximity to the genes encoding the corresponding proteins, allowing assessment of the direct impact of DNA methylation changes on protein expression levels. Results Hypernetwork analysis uncovered extensive indirect and higher-order associations, capturing coordinated epigenetic influences on protein networks in indolent and progressive NFPAs. Progressive NFPAs were characterized by a compact and highly interconnected hub network with proteins primarily involved in DNA replication and transcription regulation (MCM6 and HDGFL2), chromatin organization (SAFB, HDGFL2, KDM3B, and TAF7), and cytoskeleton organization and cell structure maintenance (AJM1 and SYNE2). In contrast, indolent adenomas exhibited a broader and more diffuse network architecture with hub proteins linked to protein processing and transport (PSMD6, APMAP, B4GAT1, and COPE), extracellular matrix organization (LAMB2), and oxidative stress response (CISD2). Hub proteins in progressive NFPAs were enriched for metabolic pathways including glycolysis and tricarboxylic acid cycle, while enriched pathways for hub proteins in the indolent group were associated with genome maintenance and cellular stress responses. Conclusions Hypernetwork analysis highlighted distinct epigenetic-proteomic regulatory mechanisms linked to tumor behavior that were not detected through cis-acting correlation analysis. Collectively, this integrative approach provides insight beyond direct regulation effects and offers a framework for identifying network-informed candidate markers with mechanistic relevance in tumor progression.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40218273",
+    "pmid": "40218273",
+    "pmcid": "PMC11988380",
+    "doi": "10.3390/diagnostics15070923",
+    "year": "2025",
+    "first_publication_date": "2025-04-03",
+    "journal": "Diagnostics (Basel, Switzerland)",
+    "title": "Analytical Validation of MyProstateScore 2.0.",
+    "abstract": "Background/Objectives: Prostate cancer (PCa) is a leading cause of cancer-related deaths among men, with early detection playing a crucial role in improving outcomes. MyProstateScore 2.0 (MPS2), a novel urinary biomarker test, predicts clinically significant PCa to reduce invasive biopsy procedures. This study evaluates the analytical performance of MPS2 using both a post-digital rectal exam (DRE) and non-DRE urine samples. Methods: We assessed the reproducibility, precision, and detection limits of the eighteen MPS2 analytes. Analytical parameters including the linear range, upper and lower limits of quantification (ULOQ and LLOQ), and interference from substances commonly present in urine were evaluated. The reproducibility of the MPS2 scores was evaluated across post-DRE and non-DRE clinical urine samples. Results: MPS2 analytes demonstrated high linearity (R2 ≥ 0.975) across defined quantification ranges, with PCR efficiencies of 97-105%. The limits of detection (LOD) ranged from 40 to 160 copies/reaction, while the ULOQ was determined to be 106-107 copies/reaction for each analyte. Precision studies showed intra-run, inter-run, and inter-instrument standard deviations ≤0.5 Crt. Among the 12 potential interfering substances, only whole blood affected the performance of MPS2. The reproducibility of the MPS2 scores was consistent across post-DRE and non-DRE urine samples, meeting the acceptance criteria. Conclusions: The analytical validation confirms that MPS2 is robust and reliable in detecting biomarkers for clinically significant PCa. These findings, coupled with previous clinical validations, support the clinical use of MPS2 as a non-invasive diagnostic tool.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40004202",
+    "pmid": "40004202",
+    "pmcid": "PMC11855517",
+    "doi": "10.3390/ijms26041740",
+    "year": "2025",
+    "first_publication_date": "2025-02-18",
+    "journal": "International journal of molecular sciences",
+    "title": "Distinct Urinary Proteome Changes Across Estimated Glomerular Filtration Rate Stages in a Cohort of Black South Africans.",
+    "abstract": "Kidney function parameters including estimated glomerular filtration rate (eGFR) and urine albumin excretion are commonly used to diagnose chronic kidney disease (CKD). However, these parameters are relatively insensitive, limiting their utility for screening and early detection of kidney disease. Studies have suggested that urinary proteomic profiles differ by eGFR stage, offering potential insights into kidney disease pathogenesis alongside opportunities to increase the sensitivity of current testing strategies. In this study, we characterized and compared the urinary proteome across different eGFR stages in a Black African cohort from rural Mpumalanga Province, South Africa. We stratified 81 urine samples by eGFR stage (mL/min/1.73 m2): Stage G1 (eGFR ≥ 90; n = 36), Stage G2 (eGFR 60-89; n = 35), and Stage G3-G5 (eGFR < 60; n = 10). Urine proteomic analysis was performed using an Evosep One liquid chromatography system coupled to a Sciex 5600 TripleTOF in data-independent acquisition mode. Nonparametric multivariate analysis and receiver operating characteristic (ROC) curves were used to assess the performance of differentially abundant proteins (DAPs). Pathway analysis was performed on DAPs. Creatinine-based eGFR was calculated using the Chronic Kidney Disease Epidemiology Collaboration (CKD-EPI) equation. In this study, thirty-eight urinary proteins were differentially abundant for eGFR Stages 3-5 when compared to Stages G1 (AUC = 0.95; CI: 0.86-1) and G2 (AUC = 0.84; CI: 0.64-0.98). Notably, only six urinary proteins (Cystatin M (CST6), glutathione hydrolase 6 (GGT6), sushi domain containing 2 (SUSD2), insulin-like growth factor binding protein 6 (IGFBP6), heat shock protein 90 beta family member 1 (HSP90B1), and mannosidase alpha class 1A member 1 (MAN1A1)) were differentially abundant when comparing Stage G1 and Stage G2 with a modest AUC = 0.81 (CI: 0.67-0.92). Pathway analysis indicated that DAPs were associated with haemostasis and fibrin clot formation. In a rural cohort from South Africa, the urinary proteome differed by eGFR stage, and we identified six differentially abundant proteins which, in combination, could help to differentiate earlier eGFR stages with higher predictive accuracy than the currently available tests.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39254732",
+    "pmid": "39254732",
+    "pmcid": "PMC11387582",
+    "doi": "10.1007/s00018-024-05426-6",
+    "year": "2024",
+    "first_publication_date": "2024-09-10",
+    "journal": "Cellular and molecular life sciences : CMLS",
+    "title": "Proteomics profiling and machine learning in nusinersen-treated patients with spinal muscular atrophy.",
+    "abstract": "Aim The availability of disease-modifying therapies and newborn screening programs for spinal muscular atrophy (SMA) has generated an urgent need for reliable prognostic biomarkers to classify patients according to disease severity. We aim to identify cerebrospinal fluid (CSF) prognostic protein biomarkers in CSF samples of SMA patients collected at baseline (T0), and to describe proteomic profile changes and biological pathways influenced by nusinersen before the sixth nusinersen infusion (T302). Methods In this multicenter retrospective longitudinal study, we employed an untargeted liquid chromatography mass spectrometry (LC-MS)-based proteomic approach on CSF samples collected from 61 SMA patients treated with nusinersen (SMA1 n=19, SMA2 n=19, SMA3 n=23) at T0 at T302. The Random Forest (RF) machine learning algorithm and pathway enrichment analysis were applied for analysis. Results The RF algorithm, applied to the protein expression profile of naïve patients, revealed several proteins that could classify the different types of SMA according to their differential abundance at T0. Analysis of changes in proteomic profiles identified a total of 147 differentially expressed proteins after nusinersen treatment in SMA1, 135 in SMA2, and 289 in SMA3. Overall, nusinersen-induced changes on proteomic profile were consistent with i) common effects observed in allSMA types (i.e. regulation of axonogenesis), and ii) disease severity-specific changes, namely regulation of glucose metabolism in SMA1, of coagulation processes in SMA2, and of complement cascade in SMA3. Conclusions This untargeted LC-MS proteomic profiling in the CSF of SMA patients revealed differences in protein expression in naïve patients and showed nusinersen-related modulation in several biological processes after 10 months of treatment. Further confirmatory studies are needed to validate these results in larger number of patients and over abroader timeframe.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Multicenter Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42524620",
+    "pmid": "42524620",
+    "pmcid": "PMC13412187",
+    "doi": "10.7150/ijbs.133650",
+    "year": "2026",
+    "first_publication_date": "2026-07-13",
+    "journal": "International journal of biological sciences",
+    "title": "Intracellular PD-L1: Functions, Regulation, and Therapeutic Implications.",
+    "abstract": "Programmed death-ligand 1 (PD-L1) has long been characterized as a membrane-bound immune checkpoint ligand that suppresses antitumor immunity through engagement with PD-1 on T cells. This canonical understanding has underpinned the development of therapeutic antibodies that have revolutionized cancer treatment. However, PD-1/PD-L1 immunotherapy still has limitations such as poor response rates and post-treatment resistance. Notably, emerging evidence reveals that the roles of PD-L1 extend beyond its membrane-bound form, with substantial pools residing in the cytoplasm, nucleus, organelles, and extracellular vesicles. These intracellular PD-L1 populations perform distinct, often immune-independent functions including transcriptional regulation, mRNA stability control, DNA damage response modulation, and metabolic reprogramming. This review examines the subcellular localization of PD-L1, the mechanisms governing its trafficking and compartmentalization, its compartment-specific biological functions, and the corresponding clinical significance. Understanding the full spectrum of PD-L1 biology is essential for developing more effective immunotherapeutic approaches and promoting individualized treatment strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39819313",
+    "pmid": "39819313",
+    "pmcid": "PMC11740365",
+    "doi": "10.1186/s12014-024-09520-6",
+    "year": "2025",
+    "first_publication_date": "2025-01-17",
+    "journal": "Clinical proteomics",
+    "title": "Medwakh smoking induces alterations in salivary proteins and cytokine expression: a clinical exploratory proteomics investigation.",
+    "abstract": "Background Medwakh smoking has radically expanded among youth in the Middle East and around the world. The rising popularity of medwakh/dokha usage is linked to the onset of several chronic illnesses including cardiovascular diseases and cancers. Medwakh smoking is reported to increase the risk of inflammation in the lower respiratory tract owing to oxidative burden. To date, there are no reported studies investigating the impact of medwakh smoking on salivary protein profile. The current study aims to elucidate alterations in the salivary proteome profile of medwakh smokers. Methods Saliva samples collected from 33 medwakh smokers and 30 non-smokers were subjected to proteomic analysis using UHPLC-ESI-QTOF-MS. Saliva samples were further subjected to validatory experiments involving analysis of inflammatory cytokine profile using LEGENDplex™ Human Essential Immune Response Panel. Results Statistical analysis revealed alterations in the abundance of 74 key proteins including immune mediators and inflammatory markers in medwakh smokers (Accession: PXD045901). Proteins involved in building oxidative stress, alterations in cell anchorage, and cell metabolic processes were enhanced in medwakh smokers. Salivary immune response evaluation further validated the proteome findings, revealing significantly higher levels of IL-1β, IL-12p70, IL-23, IFN-γ (Th1 cytokines), IL-6 (Th2 cytokine), and MCP-1 (chemokine) in medwakh smokers. In addition, a substantial increase in abundance of involucrin suggesting a plausible stratified squamous cell differentiation and increased cell lysis in the oral cavity of medwakh smokers akin to chronic obstructive pulmonary diseases (COPD). The protein-metabolite joint pathway analysis further showed significantly enriched differentially expressed proteins and metabolites of glycolysis/gluconeogenesis, pentose phosphate, fructose and mannose, nicotinate and nicotinamide, and glutathione metabolism pathways among medwakh smokers. Conclusions The findings of the study provide valuable insights on potential perturbations in various key immune molecules, cytokines, and signaling pathways among medwakh smokers. Medwakh smokers displayed elevated inflammation, increased oxidative stress and defective antioxidant responses, dysregulated energy metabolism, and alterations in proteins related to cell adhesion, migration, differentiation, and proliferation. The findings of study underscore the urgent need for comprehensive public health interventions among youth by raising awareness, implementing effective smoking cessation programs, and promoting healthy lifestyle to safeguard the well-being of individuals and communities worldwide.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39823538",
+    "pmid": "39823538",
+    "pmcid": "PMC11904997",
+    "doi": "10.1002/advs.202410414",
+    "year": "2025",
+    "first_publication_date": "2025-01-17",
+    "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+    "title": "ABCA6 Regulates Chondrogenesis and Inhibits Joint Degeneration via Orchestrated Cholesterol Efflux and Cellular Senescence.",
+    "abstract": "Patellar dysplasia (PD) can cause patellar dislocation and subsequent osteoarthritis (OA) development. Herein, a novel ABCA6 mutation contributing to a four-generation family with familiar patellar dysplasia (FPD) is identified. In this study, whole exome sequencing (WES) and genetic linkage analysis across a four-generation lineage presenting with six cases of FPD are conducted. A disease-causing mutation in ABCA6 is identified for FPD. Further analyses reveal a consistent correlation between ABCA6 expression downregulation and PD occurrence, chondrocyte degeneration, and OA onset. Moreover, ABCA6-KO mice demonstrate severe knee joint degeneration and accelerated OA progression. Besides, synovial mesenchymal stem cells (SMSCs) are extracted from WT, ABCA6-/+, and ABCA6-/- mice to create chondrogenic organoids in vitro, confirming ABCA6 deficiency can lead to chondrocyte degeneration via modulating cell cycle and activating cellular senescence. Moreover, transcriptome and metabolomic sequencing analysis on ABCA6-KO chondrocytes unveils that the ABCA6 deficiency inhibits cholesterol efflux, leading to intracellular cholesterol accumulation and subsequent cellular senescence and impaired chondrogenesis.A disease-causing mutation of ABCA6 is identified for FPD. ABCA6 is correlated with PD occurrence and subsequent OA progression. ABCA6 can serve as a potential target in chondrogenesis and OA treatment by orchestrated intracellular cholesterol efflux and delayed cellular senescence.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42375780",
+    "pmid": "42375780",
+    "pmcid": "PMC13311079",
+    "doi": "10.3389/fnut.2026.1816715",
+    "year": "2026",
+    "first_publication_date": "2026-06-15",
+    "journal": "Frontiers in nutrition",
+    "title": "Dynamics and compositional profiles of human milk oligosaccharides in mothers with gestational diabetes mellitus across lactation.",
+    "abstract": "Purpose This study aimed to systematically clarify the changes in the concentrations of human milk oligosaccharides (HMOs) in mothers with gestational diabetes mellitus (GDM) and the differences from healthy mothers. Methods A total of 156 human milk samples were collected from 50 mothers (26 healthy mothers and 24 GDM mothers) in Danyang City at different lactation stages (0-7 days, 8-14 days, 1 month, and 3 months postpartum). By using the method of UPLC-MS/MS to analyse the concentration of HMOs, comparing the changes and the differences of HMO concentrations between healthy mothers and GDM mothers. Results Intergroup comparisons of the concentrations of total HMO and 32 individual HMOs were performed at 0-7 days, 8-14 days, 1 month, and 3 months postpartum. After adjusting for covariates (age, BMI, gestational days, mid-trimester blood glucose, and gestational weight gain) by using the generalized estimating equation (GEE), it was found that GDM was significantly correlated with specific HMOs, with the specific results showing that 7 HMOs, including 2'-fucosyllactose (2'-FL), lacto-N-difucohexaose I (LNDFH-I) and 3'-Sialyl-N-acetyllactosamine (3'-SLN), differed significantly in relation to GDM (P all < 0.05). Time was closely associated with the total HMOs concentration and other individual HMOs. The total HMOs concentration at 1 month and 3 months postpartum was significantly lower than that in colostrum (p < 0.05); Specific HMOs exhibited distinct temporal variation patterns: for example, three kinds of HMOs including 2'-FL showed a downward trend starting from 8-14 days postpartum; the concentrations of eight kinds of HMOs such as lacto-N-fucopentaose II (LNFP-II) and Lacto-N-triose II (LNT-2) decreased significantly at 1 month and 3 months postpartum; HMOs such as 6-sialyllactose (6'-SL) and lacto-N-tetraose (LNT) showed a significant reduction only at 3 months postpartum. Analysis of the interaction between GDM and time indicated that the magnitude of the decrease in the concentrations of 3 HMOs including Disialyllacto-N-tetraose (DSLNT) and N-Acetyllactosamine (LacNAC) in the GDM group at 8-14 days postpartum was significantly greater than that in the healthy mother group. Conclusion The total concentration of HMOs in GDM mothers was lower than that in healthy mothers at all time points and showed a downward trend. Meanwhile, the study found that GDM is associated with the concentrations of individual HMOs, and the HMO concentrations in GDM mothers differ from that in healthy mothers at different lactation stages, with all being lower than those in healthy mothers.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40565658",
+    "pmid": "40565658",
+    "pmcid": "PMC12191726",
+    "doi": "10.3390/foods14122049",
+    "year": "2025",
+    "first_publication_date": "2025-06-10",
+    "journal": "Foods (Basel, Switzerland)",
+    "title": "Heterologous Expression of Recombinant Ginseng Tetradecapeptide in Saccharomyces cerevisiae and Evaluation of Its Biological Activity.",
+    "abstract": "Ginseng peptides, as bioactive components of ginseng, have attracted increasing attention. In this study, a 14-amino acid ginseng peptide was selected and heterologously expressed in Saccharomyces cerevisiae using a multicopy tandem fusion strategy, named 7RS14α. The secondary structure of the recombinant ginseng tetradecapeptide (7RS14α) was analyzed, and a high-glucose model was established in mouse adipocytes to evaluate its biological activity. Transcriptomic profiling was further performed to elucidate its potential mechanisms. Results demonstrated that 7RS14α significantly enhanced glucose uptake in high-glucose model cells, likely by modulating lipid metabolism pathways and insulin signaling cascades, thereby influencing energy homeostasis in adipocytes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"B4GAT1\" OR \"Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13\"",
+    "query.intr": "\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a09b3c4bc6681bd4d00824ba19b49d9a6b930221ff893d63291f9cde196b690f",
+   "fetched_at_utc": "2026-11-20T17:52:57Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

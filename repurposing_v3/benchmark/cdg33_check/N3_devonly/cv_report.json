@@ -1,0 +1,64 @@
+{
+  "cv_by_C": {
+    "0.003": {
+      "n": 123,
+      "mpr": 0.13095016446347668,
+      "mpr_cluster_balanced": 0.09978251886648834,
+      "top10": 0.2682926829268293
+    },
+    "0.01": {
+      "n": 123,
+      "mpr": 0.13052090444568568,
+      "mpr_cluster_balanced": 0.09941250190295993,
+      "top10": 0.2601626016260163
+    },
+    "0.03": {
+      "n": 123,
+      "mpr": 0.13037609383727425,
+      "mpr_cluster_balanced": 0.09877742980796417,
+      "top10": 0.23577235772357724
+    },
+    "0.1": {
+      "n": 123,
+      "mpr": 0.13069157409131346,
+      "mpr_cluster_balanced": 0.0998005426154281,
+      "top10": 0.23577235772357724
+    },
+    "0.3": {
+      "n": 123,
+      "mpr": 0.13080535385506528,
+      "mpr_cluster_balanced": 0.09991716687327373,
+      "top10": 0.23577235772357724
+    },
+    "1.0": {
+      "n": 123,
+      "mpr": 0.13077949481784898,
+      "mpr_cluster_balanced": 0.099889438028751,
+      "top10": 0.23577235772357724
+    }
+  },
+  "popularity_only_cv": {
+    "n": 123,
+    "mpr": 0.2129233124392313,
+    "mpr_cluster_balanced": 0.19634435962680238,
+    "top10": 0.06504065040650407
+  },
+  "best_C": 0.03,
+  "n_dev_genes": 56,
+  "n_clusters": 30,
+  "features": [
+    "cofactors_v2:rank",
+    "cofactors_v2:listed",
+    "cofactors_v2:attempted",
+    "metabolic_v2:rank",
+    "metabolic_v2:listed",
+    "metabolic_v2:attempted",
+    "prior:popularity",
+    "prior:contraindicated",
+    "baseline:adjacency"
+  ],
+  "in_sample_dev": {
+    "note": "final model, dev positives, all items",
+    "mpr": null
+  }
+}

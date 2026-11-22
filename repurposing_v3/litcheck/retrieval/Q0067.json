@@ -1,0 +1,427 @@
+{
+ "pair_id": "Q0067",
+ "gene": "GALNT2",
+ "intervention_id": "N:757",
+ "intervention_name": "arginine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q10471",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 2",
+    "Protein-UDP acetylgalactosaminyltransferase 2",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2"
+   ],
+   "alternative_short": [
+    "GalNAc-T2",
+    "pp-GaNTase 2"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16467",
+  "chebi_label": "L-arginine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT2",
+   "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "Polypeptide GalNAc transferase 2",
+   "Protein-UDP acetylgalactosaminyltransferase 2",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2",
+   "GalNAc-T2",
+   "pp-GaNTase 2"
+  ],
+  "intervention_terms": [
+   "arginine",
+   "L-arginine",
+   "L-Arginin",
+   "L-(+)-arginine",
+   "(S)-2-Amino-5-guanidinovaleric acid",
+   "(S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-(carbamimidamido)pentanoic acid"
+  ],
+  "condition_terms": [
+   "GALNT2",
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND TITLE_ABS:(\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "cc02dd5f26659dd61f04cbdb0ab56a446dce657c52f42d09697ad8809b0ce585",
+   "fetched_at_utc": "2026-11-20T17:52:08Z"
+  },
+  "q2": {
+   "query": "(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND (\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 181,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "5c0bbf99b079232d2bdea2a2cddfd0a17ee02df030419f836a69b1f509f1d9ac",
+   "fetched_at_utc": "2026-11-20T17:52:17Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35304331",
+    "pmid": "35304331",
+    "pmcid": "PMC9019398",
+    "doi": "10.1016/j.molmet.2022.101472",
+    "year": "2022",
+    "first_publication_date": "2022-03-15",
+    "journal": "Molecular metabolism",
+    "title": "A novel role for GalNAc-T2 dependent glycosylation in energy homeostasis.",
+    "abstract": "Objective GALNT2, encoding polypeptide N-acetylgalactosaminyltransferase 2 (GalNAc-T2), was initially discovered as a regulator of high-density lipoprotein metabolism. GalNAc-T2 is known to exert these effects through post-translational modification, i.e., O-linked glycosylation of secreted proteins with established roles in plasma lipid metabolism. It has recently become clear that loss of GALNT2 in rodents, cattle, nonhuman primates, and humans should be regarded as a novel congenital disorder of glycosylation that affects development and body weight. The role of GALNT2 in metabolic abnormalities other than plasma lipids, including insulin sensitivity and energy homeostasis, is poorly understood. Methods GWAS data from the UK Biobank was used to study variation in the GALNT2 locus beyond changes in high-density lipoprotein metabolism. Experimental data were obtained through studies in Galnt2-/- mice and wild-type littermates on both control and high-fat diet. Results First, we uncovered associations between GALNT2 gene variation, adiposity, and body mass index in humans. In mice, we identify the insulin receptor as a novel substrate of GalNAc-T2 and demonstrate that Galnt2-/- mice exhibit decreased adiposity, alterations in insulin signaling and a shift in energy substrate utilization in the inactive phase. Conclusions This study identifies a novel role for GALNT2 in energy homeostasis, and our findings suggest that the local effects of GalNAc-T2 are mediated through posttranslational modification of the insulin receptor.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42291274",
+    "pmid": "42291274",
+    "pmcid": "PMC13264260",
+    "doi": "10.1016/j.isci.2026.116167",
+    "year": "2026",
+    "first_publication_date": "2026-06-05",
+    "journal": "iScience",
+    "title": "The lysophosphatidylcholine-HIF-1α axis enhances apolipoprotein E sialylation and promotes electronegative LDL accumulation.",
+    "abstract": "Electronegative low-density lipoprotein (L5-LDL) drives vascular injury in metabolic syndrome (MetS), yet its hepatic origin remains undefined. Here, we identify a lysophosphatidylcholine (LPC)-hypoxia-inducible factor-1α (HIF-1α) axis that governs apolipoprotein E (apoE) glycosylation and lipoprotein electronegativity. LPC activates HIF-1α in hepatocytes, inducing polypeptide N-acetylgalactosaminyltransferase (GALNT2) and ST3 β-galactodise α-2,3-sialyltransferase 1 (ST3GAL1) to promote apoE O-glycosylation and sialylation. This remodeling redirects lipoprotein uptake from the LDL receptor (LDLR) to lectin-like oxidized LDL receptor-1 (LOX-1), facilitating the formation of electronegative very low-density lipoprotein (V5-VLDL) and L5-LDL. Consistently, V5-VLDL from MetS subjects exhibits hyperglycosylated apoE mirroring L5-LDL. Disruption of this pathway attenuates apoE modification and LOX-1 engagement. These findings establish a mechanistic link between hepatic lipid remodeling and vascular inflammation and suggest a therapeutic strategy for targeting residual cardiovascular risk.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38938083",
+    "pmid": "38938083",
+    "pmcid": "PMC11231950",
+    "doi": "10.1093/glycob/cwae045",
+    "year": "2024",
+    "first_publication_date": "2024-06-01",
+    "journal": "Glycobiology",
+    "title": "A hierarchical structure in the N-glycosylation process governs the N-glycosylation output: prolonged cultivation induces glycoenzymes expression variations that are reflected in the cellular N-glycome but not in the protein and site-specific glycoprofile of CHO cells.",
+    "abstract": "N-glycosylation is a central component in the modification of secretory proteins. One characteristic of this process is a heterogeneous output. The heterogeneity is the result of both structural constraints of the glycoprotein as well as the composition of the cellular glycosylation machinery. Empirical data addressing correlations between glycosylation output and glycosylation machinery composition are seldom due to the low abundance of glycoenzymes. We assessed how differences in the glycoenzyme expression affected the N-glycosylation output at a cellular as well as at a protein-specific level. Our results showed that cellular N-glycome changes could be correlated with the variation of glycoenzyme expression, whereas at the protein level differential responses to glycoenzymes alterations were observed. We therefore identified a hierarchical structure in the N-glycosylation process: the enzyme levels in this complex pathway determine its capacity (reflected in the N-glycome), while protein-specific parameters determine the glycosite-specificity. What emerges is a highly variable and adaptable protein modification system that represents a hallmark of eukaryotic cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40700271",
+    "pmid": "40700271",
+    "pmcid": "PMC12285994",
+    "doi": "10.3390/proteomes13030027",
+    "year": "2025",
+    "first_publication_date": "2025-07-01",
+    "journal": "Proteomes",
+    "title": "Proteoform Patterns in Hepatocellular Carcinoma Tissues: Aspects of Oncomarkers.",
+    "abstract": "Background Human proteins exist in numerous modifications-proteoforms-which are promising targets for biomarker studies. In this study, we aimed to generate comparative proteomics data, including proteoform patterns, from hepatocellular carcinoma (HCC) and nonmalignant liver tissues. Methods To investigate protein profiles and proteoform patterns, we employed a panoramic, integrative top-down proteomics approach: two-dimensional gel electrophoresis (2DE) coupled with liquid chromatography-electrospray ionization-tandem mass spectrometry (LC-ESI-MS/MS). Results We visualized over 2500 proteoform patterns per sample type, enabling the identification of distinct protein signatures and common patterns differentiating nonmalignant and malignant liver cells. Among these, 1270 protein patterns were uniformly observed across all samples. Additionally, 38 proteins-including pyruvate kinase PKM (KPYM), annexin A2 (ANXA2), and others-exhibited pronounced differences in proteoform patterns between nonmalignant and malignant tissues. Conclusions Most proteoform patterns of the same protein were highly similar, with the dominant peak corresponding to theoretical (unmodified) protein parameters. However, certain proteins displayed altered proteoform patterns and additional proteoforms in cancer compared to controls. These proteins were prioritized for further characterization.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37107704",
+    "pmid": "37107704",
+    "pmcid": "PMC10137529",
+    "doi": "10.3390/genes14040945",
+    "year": "2023",
+    "first_publication_date": "2023-04-20",
+    "journal": "Genes",
+    "title": "RNA-Sequencing Characterization of lncRNA and mRNA Functions in Septic Pig Liver Injury.",
+    "abstract": "We assessed differentially expressed (DE) mRNAs and lncRNAs in the liver of septic pigs to explore the key factors regulating lipopolysaccharide (LPS)-induced liver injury. We identified 543 DE lncRNAs and 3642 DE mRNAs responsive to LPS. Functional enrichment analysis revealed the DE mRNAs were involved in liver metabolism and other pathways related to inflammation and apoptosis. We also found significantly upregulated endoplasmic reticulum stress (ERS)-associated genes, including the receptor protein kinase receptor-like endoplasmic reticulum kinase (PERK), the eukaryotic translation initiation factor 2α (EIF2S1), the transcription factor C/EBP homologous protein (CHOP), and activating transcription factor 4 (ATF4). In addition, we predicted 247 differentially expressed target genes (DETG) of DE lncRNAs. The analysis of protein-protein interactions (PPI) and Kyoto Encyclopedia of Genes and Genomes (KEGG) pathway detected key DETGs that are involved in metabolic pathways, such as N-Acetylgalactosaminyltransferase 2 (GALNT2), argininosuccinate synthetase 1 (ASS1), and fructose 1,6-bisphosphatase 1 (FBP1). LNC_003307 was the most abundant DE lncRNA in the pig liver, with a marked upregulation of >10-fold after LPS stimulation. We identified three transcripts for this gene using the rapid amplification of the cDNA ends (RACE) technique and obtained the shortest transcript sequence. This gene likely derives from the nicotinamide N-methyltransferase (NNMT) gene in pigs. According to the identified DETGs of LNC_003307, we hypothesize that this gene regulates inflammation and endoplasmic reticulum stress in LPS-induced liver damage in pigs. This study provides a transcriptomic reference for further understanding of the regulatory mechanisms underlying septic hepatic injury.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38627282",
+    "pmid": "38627282",
+    "pmcid": "PMC11329529",
+    "doi": "10.1007/s00592-024-02280-7",
+    "year": "2024",
+    "first_publication_date": "2024-04-17",
+    "journal": "Acta diabetologica",
+    "title": "GALNT2 expression is associated with glucose control and serum metabolites in patients with type 2 diabetes.",
+    "abstract": "Aims Aim of this study was to investigate in type 2 diabetes whether expression level of GALNT2, a positive modulator of insulin sensitivity, is associated with a metabolic signature. Methods Five different metabolite families, including acylcarnitines, aminoacids, biogenic amines, phospholipids and sphingolipids were investigated in fasting serum of 70 patients with type 2 diabetes, by targeted metabolomics. GALNT2 expression levels were measured in peripheral white blood cells by RT-PCR. The association between GALNT2 expression and serum metabolites was assessed using false discovery rate followed by stepwise selection and, finally, multivariate model including several clinical parameters as confounders. The association between GALNT2 expression and the same clinical parameters was also investigated. Results GALNT2 expression was independently correlated with HbA1c levels (P value = 0.0052), a finding that is the likely consequence of the role of GALNT2 on insulin sensitivity. GALNT2 expression was also independently associated with serum levels of the aminoacid glycine (P value = 0.014) and two biogenic amines phenylethylamine (P value = 0.0065) and taurine (P value = 0.0011). The association of GALNT2 expression with HbA1c was not mediated by these three metabolites. Conclusions Our data indicate that in type 2 diabetes the expression of GALNT2 is associated with several serum metabolites. This association needs to be further investigated to understand in depth its role in mediating the effect of GALNT2 on insulin sensitivity, glucose control and other clinical features in people with diabetes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39098533",
+    "pmid": "39098533",
+    "pmcid": "PMC11402288",
+    "doi": "10.1016/j.jbc.2024.107628",
+    "year": "2024",
+    "first_publication_date": "2024-08-02",
+    "journal": "The Journal of biological chemistry",
+    "title": "In vivo mapping of the mouse Galnt3-specific O-glycoproteome.",
+    "abstract": "The UDP-N-acetylgalactosamine polypeptide:N-acetylgalactosaminyltransferase (GalNAc-T) family of enzymes initiates O-linked glycosylation by catalyzing the addition of the first GalNAc sugar to serine or threonine on proteins destined to be membrane-bound or secreted. Defects in individual isoforms of the GalNAc-T family can lead to certain congenital disorders of glycosylation (CDG). The polypeptide N-acetylgalactosaminyltransferase 3 (GALNT)3-CDG, is caused by mutations in GALNT3, resulting in hyperphosphatemic familial tumoral calcinosis due to impaired glycosylation of the phosphate-regulating hormone fibroblast growth factor 23 (FGF23) within osteocytes of the bone. Patients with hyperphosphatemia present altered bone density, abnormal tooth structure, and calcified masses throughout the body. It is therefore important to identify all potential substrates of GalNAc-T3 throughout the body to understand the complex disease phenotypes. Here, we compared the Galnt3-/- mouse model, which partially phenocopies GALNT3-CDG, with WT mice and used a multicomponent approach using chemoenzymatic conditions, a product-dependent method constructed using EThcD triggered scans in a mass spectrometry workflow, quantitative O-glycoproteomics, and global proteomics to identify 663 Galnt3-specific O-glycosites from 269 glycoproteins across multiple tissues. Consistent with the mouse and human phenotypes, functional networks of glycoproteins that contain GalNAc-T3-specific O-glycosites involved in skeletal morphology, mineral level maintenance, and hemostasis were identified. This library of in vivo GalNAc-T3-specific substrate proteins and O-glycosites will serve as a valuable resource to understand the functional implications of O-glycosylation and to unravel the underlying causes of complex human GALNT3-CDG phenotypes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40786940",
+    "pmid": "40786940",
+    "pmcid": "PMC12331695",
+    "doi": "10.3389/fpls.2025.1624949",
+    "year": "2025",
+    "first_publication_date": "2025-07-25",
+    "journal": "Frontiers in plant science",
+    "title": "Trafficking and localization of Golgi-resident N-glycan processing enzymes in plants.",
+    "abstract": "Asparagine (N)-linked glycosylation is a fundamental co- and post-translational modification of proteins, playing a crucial role in protein folding, stability and function, protein-protein interactions, biotic and abiotic stress response as well as glycan-dependent quality control processes in the endoplasmic reticulum (ER). Protein N-glycosylation is initiated in the ER and continued in the Golgi apparatus by N-glycan-processing glycosyltransferases and glycosidases, which are compartmentalized in a highly organized manner reflecting their function in the sequential modification of glycans. Therefore, the precise localization of these enzymes is crucial for the optimal functioning of the glycosylation process and the secretory pathway and hence must be tightly regulated to maintain protein function, cellular health, and overall organismal development. Here, we highlight recent developments that contribute to a better understanding of the localization mechanisms of this important class of Golgi residents and discuss future directions to move the field forward.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41829853",
+    "pmid": "41829853",
+    "pmcid": "PMC12986673",
+    "doi": "10.3390/plants15050822",
+    "year": "2026",
+    "first_publication_date": "2026-03-07",
+    "journal": "Plants (Basel, Switzerland)",
+    "title": "Interaction with COPII Member SAR1 Is Critical for the Delivery of Arabidopsis Xyloglucan Xylosyltransferases XXT2 and XXT5 to the Golgi Apparatus.",
+    "abstract": "Transport of Golgi-localized proteins from the ER is mediated by the coat protein complex II (COPII) and its members, COPII inner coat subunit Sec24 and Secretion-associated Ras-related GTPase 1 (Sar1). Sar1 and Sec24 recognize cytosolic N-termini of glycosyltransferases (GTs) that contain peptide signals required for incorporation into COPII-coated vesicles. Xyloglucan Xylosyltransferases (XXTs) are required for xyloglucan (XyGs) biosynthesis and must be transported to the Golgi for proper function. In this study, we demonstrated that XXTs interact with AtSar1 in the COPII complex but not with AtSec24, which was previously reported to be the main recruiter of cargo proteins into COPII-coated vesicles. The mutation of the arginine to glutamine residues of di-arginine motifs in the N-termini of XXTs caused protein mislocalization and significantly reduced the strength of the interaction with AtSar1. These mutations caused 90% of XXTs to either remain in the ER or localize to small non-Golgi compartments. In turn, such mislocalization significantly suppressed the recovery of XyGs biosynthesis in Arabidopsis thaliana (Arabidopsis) mutants (xxt1xxt2 and xxt3xxt4xxt5), failing to restore their root phenotypes to normal. Our results demonstrate the interaction between cargo and AtSar1, highlighting the critical role of di-arginine motifs in this interaction. These results provide new insights into the mechanism of ER-to-Golgi delivery of plant GTs, which significantly advances our understanding of polysaccharide biosynthesis in the Golgi and the enzymes responsible for it.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37795435",
+    "pmid": "37795435",
+    "pmcid": "PMC10546021",
+    "doi": "10.3389/fonc.2023.1240115",
+    "year": "2023",
+    "first_publication_date": "2023-09-19",
+    "journal": "Frontiers in oncology",
+    "title": "Post-translational modifications and their implications in cancer.",
+    "abstract": "Post-translational modifications (PTMs) are crucial regulatory mechanisms that alter the properties of a protein by covalently attaching a modified chemical group to some of its amino acid residues. PTMs modulate essential physiological processes such as signal transduction, metabolism, protein localization, and turnover and have clinical relevance in cancer and age-related pathologies. Majority of proteins undergo post-translational modifications, irrespective of their occurrence in or after protein biosynthesis. Post-translational modifications link to amino acid termini or side chains, causing the protein backbone to get cleaved, spliced, or cyclized, to name a few. These chemical modifications expand the diversity of the proteome and regulate protein activity, structure, locations, functions, and protein-protein interactions (PPIs). This ability to modify the physical and chemical properties and functions of proteins render PTMs vital. To date, over 200 different protein modifications have been reported, owing to advanced detection technologies. Some of these modifications include phosphorylation, glycosylation, methylation, acetylation, and ubiquitination. Here, we discuss about the existing as well as some novel post-translational protein modifications, with their implications in aberrant states, which will help us better understand the modified sites in different proteins and the effect of PTMs on protein functions in core biological processes and progression in cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37555669",
+    "pmid": "37555669",
+    "pmcid": "PMC10629720",
+    "doi": "10.1093/glycob/cwad066",
+    "year": "2023",
+    "first_publication_date": "2023-10-01",
+    "journal": "Glycobiology",
+    "title": "Polypeptide N-acetylgalactosaminyltransferase (GalNAc-T) isozyme surface charge governs charge substrate preferences to modulate mucin type O-glycosylation.",
+    "abstract": "A large family of polypeptide N-acetylgalactosaminyltransferases (GalNAc-Ts) initiate mucin type O-glycosylation transferring α-GalNAc from a UDP-GalNAc donor to the hydroxyl groups of Ser and Thr residues of peptides and proteins, thereby defining sites of O-glycosylation. Mutations and differential expression of several GalNAc-Ts are associated with many disease states including cancers. The mechanisms by which these isozymes choose their targets and their roles in disease are not fully understood. We previously showed that the GalNAc-Ts possess common and unique specificities for acceptor type, peptide sequence and prior neighboring, and/or remote substrate GalNAc glycosylation. In the present study, the role of flanking charged residues was investigated using a library of charged peptide substrates containing the central -YAVTPGP- acceptor sequence. Eleven human and one bird GalNAc-T were initially characterized revealing a range of preferences for net positive, net negative, or unique combinations of flanking N- and/or C-terminal charge, correlating to each isozyme's different electrostatic surface potential. It was further found that isoforms with high sequence identity (>70%) within a subfamily can possess vastly different charge specificities. Enzyme kinetics, activities obtained at elevated ionic strength, and molecular dynamics simulations confirm that the GalNAc-Ts differently recognize substrate charge outside the common +/-3 residue binding site. These electrostatic interactions impact how charged peptide substrates bind/orient on the transferase surface, thus modulating their activities. In summary, we show the GalNAc-Ts utilize more extended surfaces than initially thought for binding substrates based on electrostatic, and likely other hydrophobic/hydrophilic interactions, furthering our understanding of how these transferases select their target.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38921470",
+    "pmid": "38921470",
+    "pmcid": "PMC11206077",
+    "doi": "10.3390/metabo14060335",
+    "year": "2024",
+    "first_publication_date": "2024-06-15",
+    "journal": "Metabolites",
+    "title": "Intra-Individual Variations in How Insulin Sensitivity Responds to Long-Term Exercise: Predictions by Machine Learning Based on Large-Scale Serum Proteomics.",
+    "abstract": "Physical activity is effective for preventing and treating type 2 diabetes, but some individuals do not achieve metabolic benefits from exercise (\"non-responders\"). We investigated non-responders in terms of insulin sensitivity changes following a 12-week supervised strength and endurance exercise program. We used a hyperinsulinaemic euglycaemic clamp to measure insulin sensitivity among 26 men aged 40-65, categorizing them into non-responders or responders based on their insulin sensitivity change scores. The exercise regimen included VO2max, muscle strength, whole-body MRI scans, muscle and fat biopsies, and serum samples. mRNA sequencing was performed on biopsies and Olink proteomics on serum samples. Non-responders showed more visceral and intramuscular fat and signs of dyslipidaemia and low-grade inflammation at baseline and did not improve in insulin sensitivity following exercise, although they showed gains in VO2max and muscle strength. Impaired IL6-JAK-STAT3 signalling in non-responders was suggested by serum proteomics analysis, and a baseline serum proteomic machine learning (ML) algorithm predicted insulin sensitivity responses with high accuracy, validated across two independent exercise cohorts. The ML model identified 30 serum proteins that could forecast exercise-induced insulin sensitivity changes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39129673",
+    "pmid": "39129673",
+    "pmcid": "PMC11441981",
+    "doi": "10.1242/jcs.262160",
+    "year": "2024",
+    "first_publication_date": "2024-09-06",
+    "journal": "Journal of cell science",
+    "title": "The FAM114A proteins are adaptors for the recycling of Golgi enzymes.",
+    "abstract": "Golgi-resident enzymes remain in place while their substrates flow through from the endoplasmic reticulum to elsewhere in the cell. COPI-coated vesicles bud from the Golgi to recycle Golgi residents to earlier cisternae. Different enzymes are present in different parts of the stack, and one COPI adaptor protein, GOLPH3, acts to recruit enzymes into vesicles in part of the stack. Here, we used proximity biotinylation to identify further components of intra-Golgi vesicles and found FAM114A2, a cytosolic protein. Affinity chromatography with FAM114A2, and its paralogue FAM114A1, showed that they bind to Golgi-resident membrane proteins, with membrane-proximal basic residues in the cytoplasmic tail being sufficient for the interaction. Deletion of both proteins from U2OS cells did not cause substantial defects in Golgi function. However, a Drosophila orthologue of these proteins (CG9590/FAM114A) is also localised to the Golgi and binds directly to COPI. Drosophila mutants lacking FAM114A have defects in glycosylation of glue proteins in the salivary gland. Thus, the FAM114A proteins bind Golgi enzymes and are candidate adaptors to contribute specificity to COPI vesicle recycling in the Golgi stack.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40195294",
+    "pmid": "40195294",
+    "pmcid": "PMC11977240",
+    "doi": "10.1038/s41467-025-58118-5",
+    "year": "2025",
+    "first_publication_date": "2025-04-07",
+    "journal": "Nature communications",
+    "title": "RNA G-quadruplexes control mitochondria-localized mRNA translation and energy metabolism.",
+    "abstract": "Cancer cells rely on mitochondria for their bioenergetic supply and macromolecule synthesis. Central to mitochondrial function is the regulation of mitochondrial protein synthesis, which primarily depends on the cytoplasmic translation of nuclear-encoded mitochondrial mRNAs whose protein products are imported into mitochondria. Despite the growing evidence that mitochondrial protein synthesis contributes to the onset and progression of cancer, and can thus offer new opportunities for cancer therapy, knowledge of the underlying molecular mechanisms remains limited. Here, we show that RNA G-quadruplexes (RG4s) regulate mitochondrial function by modulating cytoplasmic mRNA translation of nuclear-encoded mitochondrial proteins. Our data support a model whereby the RG4 folding dynamics, under the control of oncogenic signaling and modulated by small molecule ligands or RG4-binding proteins, modifies mitochondria-localized cytoplasmic protein synthesis. Ultimately, this impairs mitochondrial functions, affecting energy metabolism and consequently cancer cell proliferation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42369572",
+    "pmid": "42369572",
+    "pmcid": "PMC13309221",
+    "doi": "10.20517/jca.2025.36",
+    "year": "2026",
+    "first_publication_date": "2026-02-12",
+    "journal": "The journal of cardiovascular aging",
+    "title": "Epigenetic regulation of cardiac physiology and pathophysiology: biological sex matters.",
+    "abstract": "Cardiovascular disease (CVD) is the leading cause of global morbidity and mortality, with epigenetic mechanisms playing a pivotal role in its pathogenesis. This review synthesizes current evidence on sex-specific epigenetic regulation in cardiac health and disease, highlighting DNA methylation, histone modifications, and non-coding RNAs as key mediators. Epigenetic processes govern cardiac development, remodeling, and responses to injury, with sex chromosomes, sex hormones, and environmental factors contributing to dimorphic patterns. Developmental programming establishes early sex biases in chromatin architecture while aging and clonal hematopoiesis amplify these differences via mutations in epigenetic modulators. Therapeutic strategies targeting epigenetic regulators hold promise but require sex-tailored approaches to optimize efficacy and minimize off-target effects. This review underscores the critical need for sex-stratified research to advance precision medicine for CVD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT2\" OR \"Congenital disorder of glycosylation 2T\"",
+    "query.intr": "\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "464c81449d8d25ad4acba1eb98ea226174f9363359cfe0209150d700c622130a",
+   "fetched_at_utc": "2026-11-20T17:52:17Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

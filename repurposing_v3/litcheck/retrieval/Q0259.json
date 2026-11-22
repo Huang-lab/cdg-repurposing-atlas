@@ -1,0 +1,417 @@
+{
+ "pair_id": "Q0259",
+ "gene": "GALK1",
+ "intervention_id": "N:679",
+ "intervention_name": "D-glyceraldehyde",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "P51570",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Galactose kinase"
+   ],
+   "alternative_short": [],
+   "recommended": "Galactokinase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GALK"
+  ],
+  "uniprot_disorders": [
+   "Galactosemia 2"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17378",
+  "chebi_label": "D-glyceraldehyde",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALK1",
+   "Galactokinase",
+   "GALK",
+   "Galactose kinase"
+  ],
+  "intervention_terms": [
+   "D-glyceraldehyde",
+   "D-glycerose",
+   "D-aldotriose",
+   "GLYCERALDEHYDE",
+   "(2R)-2,3-dihydroxypropanal",
+   "D-(+)-glyceraldehyde",
+   "D-2,3-dihydroxypropanal",
+   "D-2,3-dihydroxypropionaldehyde"
+  ],
+  "condition_terms": [
+   "GALK1",
+   "Galactosemia 2"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALK1\" OR \"Galactokinase\" OR \"GALK\" OR \"Galactose kinase\") AND TITLE_ABS:(\"D-glyceraldehyde\" OR \"D-glycerose\" OR \"D-aldotriose\" OR \"GLYCERALDEHYDE\" OR \"(2R)-2,3-dihydroxypropanal\" OR \"D-(+)-glyceraldehyde\" OR \"D-2,3-dihydroxypropanal\" OR \"D-2,3-dihydroxypropionaldehyde\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 5,
+   "n_returned": 5,
+   "message": "",
+   "cache_key": "54dd8dbf10f38e691d2874a8661d3b6fd00a2133751adb0b562fa15150355701",
+   "fetched_at_utc": "2026-11-20T18:04:36Z"
+  },
+  "q2": {
+   "query": "(\"GALK1\" OR \"Galactokinase\" OR \"GALK\" OR \"Galactose kinase\") AND (\"D-glyceraldehyde\" OR \"D-glycerose\" OR \"D-aldotriose\" OR \"GLYCERALDEHYDE\" OR \"(2R)-2,3-dihydroxypropanal\" OR \"D-(+)-glyceraldehyde\" OR \"D-2,3-dihydroxypropanal\" OR \"D-2,3-dihydroxypropionaldehyde\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 686,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "d3400d33073691c7977fe9551c273ec09484f671f8db18dc141cc1c7fbb8cbc5",
+   "fetched_at_utc": "2026-11-20T18:04:47Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "AGR",
+    "id": "IND607834938",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1016/j.fbp.2022.07.006",
+    "year": "2022",
+    "first_publication_date": "2022-09-01",
+    "journal": "Food and Bioproducts Processing.",
+    "title": "Engineering Saccharomyces cerevisiae for the one-step production of a functional sweetening mixture towards food applications",
+    "abstract": "Fructooligosaccharides (FOS) are recognized prebiotics with proven beneficial effects, usually produced by two-step processes. In this work, an in vivo bioprocess was developed for the one-step production of a functional sweetening mixture containing FOS. Sucrose was directly fermented by yeast towards process simplification and cost reduction. Saccharomyces cerevisiae YIL162W lacking the gene responsible for sucrose hydrolysis (SUC2) was transformed to express β-fructofuranosidase FTase inv gene from Schwanniomyces occidentalis (clone GAL1_S196), and its mutated version (clone GAL1_L196), under the inducible galactokinase (GAL1) promotor. The FTase inv mutated gene was also expressed under the glyceraldehyde-3-phosphate dehydrogenase (GPD) constitutive promoter (clone GPD_L196). GPD_L196 clone showed the highest potential for FOS production, achieving a maximum productivity of 8.9 ± 0.4 mg.g⁻¹.h⁻¹ after 60 h, with sucrose supplementation by two pulses, 150 g.L⁻¹ at 0 and 24 h. When co-cultured with S. cerevisiae wild type (WT), GPD_L196 clone achieved the maximum productivity of 10.9 ± 0.5 mg.g⁻¹.h⁻¹ (48 h) with an 1:200 inoculum ratio (WT:GPD_L196) and 150 g.L⁻¹ of sucrose added at 0 and 24 h. After partial purification, a sweetening mixture composed by 75 ± 2 % of FOS and 24 ± 2 % of sucrose was obtained. This bioprocess approach presents high potential for industrial production of functional sweetening mixtures towards food applications.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "31178853",
+    "pmid": "31178853",
+    "pmcid": "PMC6543838",
+    "doi": "10.3389/fmicb.2019.01162",
+    "year": "2019",
+    "first_publication_date": "2019-05-24",
+    "journal": "Frontiers in microbiology",
+    "title": "Assessing Cofactor Usage in Pseudoclostridium thermosuccinogenes via Heterologous Expression of Central Metabolic Enzymes.",
+    "abstract": "Pseudoclostridium thermosuccinogenes and Hungateiclostridium thermocellum are being studied for their potential to contribute to a more sustainable bio-based economy. Both species were shown previously to rely on GTP or pyrophosphate instead of ATP as cofactors in specific reactions of central energy metabolism for reasons that are not well understood yet. Since it is often impossible to predict cofactor specificity from the primary protein structure, thirteen enzymes from P. thermosuccinogenes were cloned and heterologous expressed in Escherichia coli to assess the cofactor usage in vitro and paint a more complete picture of the cofactor usage in the central metabolism of P. thermosuccinogenes. The assays were conducted with heat-treated E. coli cell-free extract devoid of background activity to allow the quick assessment of a relatively large number of (thermophilic) enzymes. Selected enzymes were also purified to allow the determination of the enzyme kinetics for competing cofactors. Following the results of the glucokinase (GK), galactokinase, xylulokinase (XK), and ribokinase assays, it seems that phosphorylation of monosaccharides by and large is mainly GTP-dependent. Some possible implications of this relating to the adenylate/guanylate energy charge are discussed here. Besides the highly expressed pyrophosphate-dependent 6-phosphofructokinase, another 6-phosphofructokinase was found to be equally dependent on ATP and GTP, while no 6-phosphofructokinase activity could be demonstrated for a third. Both type I glyceraldehyde 3-phosphate dehydrogenases were found to be NAD+-dependent, and further, acetate kinase, isocitrate dehydrogenase, and three enzymes predicted to be responsible for the interconversion of phosphoenolpyruvate and pyruvate (i.e., pyruvate kinase; pyruvate, phosphate dikinase; phosphoenolpyruvate synthase), were also assessed.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "ETH",
+    "id": "675417",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "",
+    "year": "2014",
+    "first_publication_date": "2014-01-01",
+    "journal": "Queen's University Belfast",
+    "title": "Biochemical characterization of metabolic enzymes from the liver fluke, Fasciola hepatica",
+    "abstract": "The common liver fluke, Fasciola hepatica, infects both human and animals causing fasciolosis. The World Health Organization estimates that ~2 .4 million people are infected with fasciolosis and another 180 million are at risk of being infected. It is thought to be the most economically damaging livestock disease compared to any other helminth parasite diseases. An important influence on the biochemistry of the parasite is its changing environment throughout its life cycle, requiring its metabolism to move from aerobic to anaerobic as it matures. The fluke's metabolic adaptations permit energy extraction to occur even in an anaerobic environment using a variation on the CA cycle. is thesis explores five enzymes from Fasciola hepatica concerned witl~ energy production - citrate synthase (FhCS), triose-phosphate isomerase (FhTPI), glyceraldehyde-3-phosphate dehydrogenase (FhG3PDH), and galactokinase (FhGALK), and UDP-galactose 4-epimerase (FhGALE). FhCS was cloned and sequenced; however, expression and purification proved difficult. Nevertheless, extracts from bacterial cells expressing the protein showed additional CS activity. FhTPI, FhG3PDH, FhGALK and FhGALE have been successfully cloned, sequenced, expressed, ... (continues)",
+    "has_abstract": true,
+    "pub_types": [
+     "Dissertation"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "10570138",
+    "pmid": "10570138",
+    "pmcid": "PMC24130",
+    "doi": "10.1073/pnas.96.24.13714",
+    "year": "1999",
+    "first_publication_date": "1999-11-01",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "title": "Isopentenyl diphosphate biosynthesis via a mevalonate-independent pathway: isopentenyl monophosphate kinase catalyzes the terminal enzymatic step.",
+    "abstract": "In plants, the biosynthesis of isopentenyl diphosphate, the central precursor of all isoprenoids, proceeds via two separate pathways. The cytosolic compartment harbors the mevalonate pathway, whereas the newly discovered deoxyxylulose 5-phosphate pathway, which also operates in certain eubacteria, including Escherichia coli, is localized to plastids. Only the first two steps of the plastidial pathway, which involve the condensation of pyruvate and glyceraldehyde 3-phosphate to deoxyxylulose 5-phosphate followed by intramolecular rearrangement and reduction to 2-C-methylerythritol 4-phosphate, have been established. Here we report the cloning from peppermint (Mentha x piperita) and E. coli, and expression, of a kinase that catalyzes the phosphorylation of isopentenyl monophosphate as the last step of this biosynthetic sequence to isopentenyl diphosphate. The plant gene defines an ORF of 1,218 bp that, when the proposed plastidial targeting sequence is excluded, corresponds to approximately 308 aa with a mature size of approximately 33 kDa. The E. coli gene (ychB), which is located at 27.2 min of the chromosomal map, consists of 852 nt, encoding a deduced enzyme of 283 aa with a size of 31 kDa. These enzymes represent a conserved class of the GHMP family of kinases, which includes galactokinase, homoserine kinase, mevalonate kinase, and phosphomevalonate kinase, with homologues in plants and several eubacteria. Besides the preferred substrate isopentenyl monophosphate, the recombinant peppermint and E. coli kinases also phosphorylate isopentenol, and, much less efficiently, dimethylallyl alcohol, but dimethylallyl monophosphate does not serve as a substrate. Incubation of secretory cells isolated from peppermint glandular trichomes with isopentenyl monophosphate resulted in the rapid production of monoterpenes and sesquiterpenes, confirming that isopentenyl monophosphate is the physiologically relevant, terminal intermediate of the deoxyxylulose 5-phosphate pathway.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "18609567",
+    "pmid": "18609567",
+    "pmcid": "",
+    "doi": "10.1002/bit.260410402",
+    "year": "1993",
+    "first_publication_date": "1993-02-01",
+    "journal": "Biotechnology and bioengineering",
+    "title": "Variation and modeling of the probability of plasmid loss as a function of growth rate of plasmid-bearing cells of Escherichia coli during continuous cultures.",
+    "abstract": "A large number of models concerning cultures of genetically engineered bacteria have been described. Among them, some are specifically adapted to continuous cultures and lead to the determination of two variables: (i) the difference in the specific growth rates between plasmid-carrying cell and plasmid-free cells (deltamicro) and (ii) the frequency of plasmid loss by plasmid-containing cells (p(r)micro(+)). Until now, studies have been performed on the global expression p(r)micro(+) and deltamicro, whose value during continuous assays have been supposed approximately constant (mean value) and not on separate values of both terms p(r) and micro(+), respectively, probability of plasmid loss and specific growth rate of the plasmid-carrying cells. So far these studies do not allow examination of the relationship between these two last parameters. Experimental results were obtained with Escherichia coli C600 galk (GAPDH), a genetically engineered strain that synthetizes an elevated quantity of glyceraldehyde-3-phosphate dehydrogenase (GAPDH). From data obtained during continuous cultures, it is shown that during an assay, deltamicro, and p(r)micro(+) do not remain constant. An appropriate mathematical analysis of the expression of micro(-) (specific growth rate of the plasmid-free cells) and micro(+) has been built up. This allows the evaluation of the values of micro(+) and micro(-) during the continuous cultures carried out at different dilution rates. Values of p(r) have been calculated from these data. Indeed our results show that p(r) increases with micro(+). A modeling approach which allows correct simulation of this variation is also proposed. This model is derived from the Hill equation regarding cooperative binding of enzymic type reaction.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42939714",
+    "pmid": "42939714",
+    "pmcid": "PMC13702459",
+    "doi": "10.3390/biom16101460",
+    "year": "2026",
+    "first_publication_date": "2026-10-07",
+    "journal": "Biomolecules",
+    "title": "Citrin Deficiency: Biochemical Mechanisms Underlying a Complex Hepatic Metabolic Disorder.",
+    "abstract": "Citrin Deficiency (CD), caused by pathogenic variants in SLC25A13, is a rare inherited metabolic disorder with age-dependent manifestations ranging from neonatal intrahepatic cholestasis to adult-onset citrullinemia. Although the genetic basis of CD is well established, the mechanisms linking loss of the mitochondrial aspartate/glutamate carrier (citrin) to the CD phenotype remain incompletely understood. This review examines current evidence from patients and available cellular and animal models supporting the biochemical mechanisms underlying CD. We discuss how disruption of the malate-aspartate shuttle alters cytosolic redox homeostasis and its consequences for interconnected pathways of carbohydrate, lipid, and nitrogen metabolism, including glycolysis, gluconeogenesis, galactose metabolism, fatty acid oxidation, lipogenesis, and ureagenesis. We also distinguish mechanisms supported by experimental evidence from those that remain hypothetical and highlight major unresolved questions regarding metabolic adaptation, disease progression, and the transition to the adult phenotype.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41852946",
+    "pmid": "41852946",
+    "pmcid": "PMC12992531",
+    "doi": "10.1016/j.crfs.2026.101370",
+    "year": "2026",
+    "first_publication_date": "2026-03-03",
+    "journal": "Current research in food science",
+    "title": "Engineering of Escherichia coli for D-tagatose production from lactose and whey permeate via the tagatose-6-phosphate pathway.",
+    "abstract": "D-tagatose is a low-calorie natural rare sugar with significant potential in the food and pharmaceutical industries. Conventional production relies on the enzymatic isomerization of D-galactose, a process limited by an unfavorable thermodynamic equilibrium and high substrate costs. This study presents a novel whole-cell biocatalytic approach for direct production of D-tagatose from lactose, an inexpensive and abundant sugar in dairy waste streams, such as whey permeate. The main lactose permease (lacY) of Escherichia coli BL21(DE3) was deleted, creating a clean host chassis that, due to its native galactose auxotrophy, was incapable of utilizing galactose. Subsequently, genes from the tagatose-6-phosphate (T6P) pathway of Lactococcus lactis, comprising a lactose-specific phosphotransferase system (PTS), a 6-phospho-β-galactosidase, a galactose-6-phosphate isomerase and the general PTS proteins, were modularly introduced, which allowed for the functional validation of each component. The crucial final step involved the expression of a sugar phosphatase to convert the intracellular intermediate, tagatose-6-phosphate, into D-tagatose. The fully engineered strain yielded a 35% conversion ratio of the galactose moiety of lactose to tagatose. This demonstrates the repurposing of the tagatose-6-phosphate pathway in E. coli to enable direct lactose utilization and growth-coupled production of D-tagatose from both lactose and whey permeate, without prior hydrolysis or substrate enrichment. Fermentation and tagatose production using whey permeate as the sole carbon source was also demonstrated, highlighting the potential of this system for the valorization of dairy byproducts into a high-value low calorie sweetener.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40607347",
+    "pmid": "40607347",
+    "pmcid": "PMC12213335",
+    "doi": "10.3389/fvets.2025.1620128",
+    "year": "2025",
+    "first_publication_date": "2025-06-18",
+    "journal": "Frontiers in veterinary science",
+    "title": "Effects of dietary glycerol, vitamin C and niacinamide supplementation on liver of growing-finishing pigs.",
+    "abstract": "The influence of supplementing glycerol, vitamin C and niacinamide on the liver of growing-finishing pigs has not yet been examined. This study investigated the effect of 10% glycerol, 0.06% vitamin C and 0.05% niacinamide supplementation at single or combination on liver of growing-finishing pigs. Compared with pigs supplemented with 0% glycerol, 0% vitamin C and 0% niacinamide, pigs supplemented only with 10% glycerol had higher (p < 0.05) TNF-α concentration, partially hepatic steatosis, higher (p < 0.05) relative abundances of Escherichia_shigella, Prevotellaceae_UCG_003, Lachnospiraceae_XPB1014_group, Coprococcus, Lactococcus and Megamonas, lower (p < 0.05) solute carrier family 7 member 11 (SLC7A11) expression in liver tissue. However, pigs offered the diet with a mixture of 0.06% vitamin C and 0.05% niacinamide had higher (p < 0.05) relative abundance of Faecalibaculum and expression of SLC7A11, lower (p < 0.05) relative abundances of Staphylococcus and Clostridium_sensu_stricto_1 in liver tissue. Supplementation of 10% glycerol, 0.06% vitamin C and 0.05% niacinamide simultaneously to pigs increased (p < 0.05) the ferrous ion level, the relative abundances of Escherichia_Shigella, Lactococcus and Desulfobacterota, the expressions of gene Cryptochrome-1(CRY1) and SLC7A11, but decreased (p < 0.05) the expressions of gene C-reactive protein (CRP) and galactokinase 1 (GALK1) in liver tissue. Supplementation with 0.06% vitamin C and 0.05% niacinamide can alleviate the damage in liver of pigs fed a diet containing 10% glycerol.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42359789",
+    "pmid": "42359789",
+    "pmcid": "PMC13313206",
+    "doi": "10.1080/19490976.2026.2691334",
+    "year": "2026",
+    "first_publication_date": "2026-06-26",
+    "journal": "Gut microbes",
+    "title": "Mucin-derived sugars act as metabolic brakes controlling growth initiation in Akkermansia muciniphila.",
+    "abstract": "Akkermansia muciniphila is a key member of the gut microbiota and plays important roles in host metabolism and health. In the colon, A. muciniphila extracts nutrients from oligosaccharide-rich mucin glycans that comprise the mucosa. However, this environment is complex and shaped by dietary inputs, microbiome metabolism, and mucin glycan composition varying across hosts, gastrointestinal regions, and physiological states. How strains of A. muciniphila integrate these nutrient signals into growth initiation and niche colonization remains unclear. Here, we compare physiological responses of a human- and mouse-derived strain of A. muciniphila, finding that dietary sugars differentially affect these isolates, suggesting host-associated tuning of metabolic capacity. In contrast, several mucin-derived sugars impose a conserved, concentration-dependent delay in growth initiation, implicating the lag phase as a critical metabolic checkpoint for growth. Genetic suppressor analysis identified sugar kinases and a component of the tricarboxylic acid cycle as genetically encoded control points linking glycan sugar exposure to the energy balance required for growth. These findings demonstrate that mucin-derived sugars function as both nutrients and metabolic stressors, regulating growth initiation. We propose that A. muciniphila employs metabolic \"brakes\" to coordinate growth with mucin composition, putatively linking host glycan landscapes to microbial physiology and ecological fitness within the mucus layer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38954014",
+    "pmid": "38954014",
+    "pmcid": "PMC11219438",
+    "doi": "10.1007/s00253-024-13235-x",
+    "year": "2024",
+    "first_publication_date": "2024-07-02",
+    "journal": "Applied microbiology and biotechnology",
+    "title": "Catabolism of 2-keto-3-deoxy-galactonate and the production of its enantiomers.",
+    "abstract": "2-Keto-3-deoxy-galactonate (KDGal) serves as a pivotal metabolic intermediate within both the fungal D-galacturonate pathway, which is integral to pectin catabolism, and the bacterial DeLey-Doudoroff pathway for D-galactose catabolism. The presence of KDGal enantiomers, L-KDGal and D-KDGal, varies across these pathways. Fungal pathways generate L-KDGal through the reduction and dehydration of D-galacturonate, whereas bacterial pathways produce D-KDGal through the oxidation and dehydration of D-galactose. Two distinct catabolic routes further metabolize KDGal: a nonphosphorolytic pathway that employs aldolase and a phosphorolytic pathway involving kinase and aldolase. Recent findings have revealed that L-KDGal, identified in the bacterial catabolism of 3,6-anhydro-L-galactose, a major component of red seaweeds, is also catabolized by Escherichia coli, which is traditionally known to be catabolized by specific fungal species, such as Trichoderma reesei. Furthermore, the potential industrial applications of KDGal and its derivatives, such as pyruvate and D- and L-glyceraldehyde, are underscored by their significant biological functions. This review comprehensively outlines the catabolism of L-KDGal and D-KDGal across different biological systems, highlights stereospecific methods for discriminating between enantiomers, and explores industrial application prospects for producing KDGal enantiomers. KEY POINTS: • KDGal is a metabolic intermediate in fungal and bacterial pathways • Stereospecific enzymes can be used to identify the enantiomeric nature of KDGal • KDGal can be used to induce pectin catabolism or produce functional materials.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40361067",
+    "pmid": "40361067",
+    "pmcid": "PMC12076931",
+    "doi": "10.1186/s12896-025-00973-7",
+    "year": "2025",
+    "first_publication_date": "2025-05-13",
+    "journal": "BMC biotechnology",
+    "title": "Metabolic engineering for microbial production of sugar acids.",
+    "abstract": "Carbohydrates including sugar acids are commonly used as carbon sources in microbial biotechnology. These sugar acids are themselves desirable and often overlooked targets for biobased production since they find applications in a broad range of industries, examples include food, construction, medical, textile, and polymer industries. Different stages of oxidation for natural sugar acids can be distinguished. Oxidation of the aldehyde group yields aldonic acids, oxidation of the primary hydroxy group leads to uronic acids, and both oxidations combined yield aldaric acids. While the chemical oxidation of sugars to their acid forms often is a one-pot reaction under harsh conditions, their biosynthesis is much more delicate. Bio-based production can involve enzymatic conversion, whole-cell biotransformation, and fermentation. Generally, the in vivo approaches are preferred because they are less resource-intensive than enzymatic conversion. Metabolic engineering plays a crucial role in optimizing microbial strains for efficient sugar acid production. Strategies include pathway engineering to overexpress key enzymes involved in sugar oxidation, deletion of competing pathways to enhance the precursor availability and eliminate the product consumption, cofactor balancing for efficient redox reactions, and transporter engineering to facilitate precursor import or sugar acid export. Synthetic biology tools, such as CRISPR-Cas and dynamic regulatory circuits, have further improved strain development by enabling precise genetic modifications and adaptive control of metabolic fluxes. The usage of plant biomass hydrolysates for bio-based production further adds to the environmental friendliness of the in vivo approaches. This review highlights the different approaches for the production of C5 and C6 sugar acids, their applications, and their catabolism in microbes.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39297619",
+    "pmid": "39297619",
+    "pmcid": "PMC11500514",
+    "doi": "10.1128/jb.00155-24",
+    "year": "2024",
+    "first_publication_date": "2024-09-19",
+    "journal": "Journal of bacteriology",
+    "title": "Characterization of galactose catabolic pathways in Streptococcus agalactiae and identification of a major galactose: phosphotransferase importer.",
+    "abstract": "We identified and characterized genomic regions of Streptococcus agalactiae that are involved in the Leloir and the tagatose-6-phosphate pathways for D-galactose catabolism. The accumulation of mutations in genes coding the Leloir pathway and the absence of these genes in a significant proportion of the strains suggest that this pathway may no longer be necessary for S. agalactiae and is heading toward extinction. In contrast, a genomic region containing genes coding for intermediates of the tagatose-6-phosphate pathway, a Gat family PTS transporter, and a DeoR/GlpR family regulator is present in the vast majority of strains. By deleting genes that code for intermediates of each of these two pathways in three selected strains, we demonstrated that the tagatose-6-phosphate pathway is their sole route for galactose catabolism. Furthermore, we showed that the Gat family PTS transporter acts as the primary importer of galactose in S. agalactiae. Finally, we proved that the DeoR/GlpR family regulator is a repressor of the tagatose-6-phosphate pathway and that galactose triggers the induction of this biochemical mechanism.IMPORTANCES. agalactiae, a significant pathogen for both humans and animals, encounters galactose and galactosylated components within its various ecological niches. We highlighted the capability of this bacterium to metabolize D-galactose and showed the role of the tagatose-6-phosphate pathway and of a PTS importer in this biochemical process. Since S. agalactiae relies on carbohydrate fermentation for energy production, its ability to uptake and metabolize D-galactose could enhance its persistence and its competitiveness within the microbiome.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42420316",
+    "pmid": "42420316",
+    "pmcid": "PMC13478208",
+    "doi": "10.1038/s41467-026-75135-0",
+    "year": "2026",
+    "first_publication_date": "2026-07-08",
+    "journal": "Nature communications",
+    "title": "A portable Cas6f-based system for multiplex translational repression in bacteria.",
+    "abstract": "Engineered small RNAs (sRNAs) enable programmable gene knockdowns and support metabolic engineering and multiplex regulation in model bacteria. Still, precise, tunable, and multiplex gene repression remains a challenge in synthetic biology. Common tools can impose genetic burden, depend on host RNA factors, or do not transfer well across species. Here we present MORTISE (Multiplex, ORthogonal Translation Interference SystEm), a compact Cas6f-based platform for programmable translational repression in Gram-negative bacteria. The system functions without host Hfq or RNases and operates robustly in Escherichia coli and Pseudomonas putida. We demonstrate repression in both species using chromosomal reporter assays, with performance improving when guide and target transcription are matched and when the translation initiation region is targeted. Single-promoter multiplexing enables simultaneous knockdowns and a cloning toolbox facilitates assembly of up to nine guides in a single step. Finally, MORTISE is leveraged to boost malonyl-coenzyme A-dependent production in P. putida, supporting pathway balancing.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40415338",
+    "pmid": "40415338",
+    "pmcid": "PMC12118421",
+    "doi": "10.1080/19490976.2025.2510462",
+    "year": "2025",
+    "first_publication_date": "2025-05-25",
+    "journal": "Gut microbes",
+    "title": "New insights in amino sugar metabolism by the gut microbiome.",
+    "abstract": "Gut microorganisms inhabiting the intestinal tract play key roles in host's health and disease. A properly functioning gut microbiome requires the availability of adequate carbon, nitrogen and energy sources. One of the main sources of energy for intestinal bacteria are glycans, of which amino sugars are important components. Amino sugars are a class of carbohydrates in which one or more hydroxyl groups are substituted with amino groups. However, bacterial utilization of amino sugars and their impact on the gut microbiome and host health have not been thoroughly assessed. In this review, we summarize the latest discoveries about amino sugar metabolism by gut microbes, paying particular attention to the metabolism of N-acetyl-galactosamine (GalNAc), one of the most abundant amino sugars in the intestine, and its potential implications for microbial functionality and host health.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40887473",
+    "pmid": "40887473",
+    "pmcid": "PMC12399764",
+    "doi": "10.1038/s41392-025-02395-5",
+    "year": "2025",
+    "first_publication_date": "2025-09-01",
+    "journal": "Signal transduction and targeted therapy",
+    "title": "Focal adhesion kinase/Src family kinase axis-mediated tyrosine phosphorylation of metabolic enzymes facilitates tumor metastasis.",
+    "abstract": "Lymph node metastasis is crucial for esophageal squamous cell carcinoma (ESCC) malignancy. However, the molecular drivers and related mechanisms of lymph node metastasis in ESCC cells are unclear. In the present study, we found that the tyrosine kinase complex-focal adhesion kinase (FAK)/Src family kinase (SFK) axis specifically contributes to metabolic reprogramming by inducing the phosphorylation of ATP-citrate synthase (ACLY) Tyr542, Tyr652, and fructose-bisphosphate aldolase A (ALDOA) Tyr174, Tyr302, or Tyr328 sites in both primary and metastatic ESCC cells. Mechanistically, activated ACLY and ALDOA and their metabolites drive a transcriptional program in primary tumors that induces cyclin-dependent kinase 7/9 (CDK7/9) complex-mediated expression of DNA replication- and cell proliferation-related molecules. This process functions as an enabler of tumor malignancy. In metastatic tumor cells, metabolic enzymes and their products facilitate the transcriptional activity of Yamanaka factors to induce the activation of downstream plasticity-related molecules, fueling ESCC cell survival within metastatic lymph nodes. FAK/SFK axis-controlled ACLY and ALDOA tyrosine phosphorylation and downstream transcription factors and effectors in primary and metastatic ESCC cells are strongly associated with poor patient outcomes. We discovered a lead compound, quercetagitrin, that inhibits the phosphorylation of ALDOA at Tyr174, 302, and 328. Moreover, it has been shown to have antitumor effects alone or in combination with FAK/SFK inhibitors both in vivo and in vitro. The inhibition of tyrosine kinase-regulated metabolic enzyme activities and related signaling networks may be a potential strategy for the treatment and diagnosis of metastatic ESCC.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALK1\" OR \"Galactosemia 2\"",
+    "query.intr": "\"D-glyceraldehyde\" OR \"D-glycerose\" OR \"D-aldotriose\" OR \"GLYCERALDEHYDE\" OR \"(2R)-2,3-dihydroxypropanal\" OR \"D-(+)-glyceraldehyde\" OR \"D-2,3-dihydroxypropanal\" OR \"D-2,3-dihydroxypropionaldehyde\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c986b6b841780146ed5df81d295a1c8ba5d02297d7c15cb262f5de53b56c1def",
+   "fetched_at_utc": "2026-11-20T18:04:47Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,427 @@
+{
+ "pair_id": "Q0317",
+ "gene": "GANAB",
+ "intervention_id": "N:871",
+ "intervention_name": "creatine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q14697",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Alpha-glucosidase 2",
+    "Glucosidase II subunit alpha"
+   ],
+   "alternative_short": [],
+   "recommended": "Neutral alpha-glucosidase AB",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "G2AN",
+   "KIAA0088"
+  ],
+  "uniprot_disorders": [
+   "Polycystic kidney disease 3 with or without polycystic liver disease"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16919",
+  "chebi_label": "creatine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GANAB",
+   "Neutral alpha-glucosidase AB",
+   "G2AN",
+   "KIAA0088",
+   "Alpha-glucosidase 2",
+   "Glucosidase II subunit alpha"
+  ],
+  "intervention_terms": [
+   "creatine",
+   "N-Methyl-N-guanylglycine",
+   "Creatin",
+   "Kreatin",
+   "Neotine",
+   "Kreatinum",
+   "Methylglycocyamine",
+   "N-amidinosarcosine",
+   "N-carbamimidoyl-N-methylglycine"
+  ],
+  "condition_terms": [
+   "GANAB",
+   "Polycystic kidney disease 3 with or without polycystic liver disease"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GANAB\" OR \"Neutral alpha-glucosidase AB\" OR \"G2AN\" OR \"KIAA0088\" OR \"Alpha-glucosidase 2\" OR \"Glucosidase II subunit alpha\") AND TITLE_ABS:(\"creatine\" OR \"N-Methyl-N-guanylglycine\" OR \"Creatin\" OR \"Kreatin\" OR \"Neotine\" OR \"Kreatinum\" OR \"Methylglycocyamine\" OR \"N-amidinosarcosine\" OR \"N-carbamimidoyl-N-methylglycine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "6d9cff48910565788ce7754f5ca413cab8b6b8bf60faa51ee2efc364e727a53b",
+   "fetched_at_utc": "2026-11-20T18:07:22Z"
+  },
+  "q2": {
+   "query": "(\"GANAB\" OR \"Neutral alpha-glucosidase AB\" OR \"G2AN\" OR \"KIAA0088\" OR \"Alpha-glucosidase 2\" OR \"Glucosidase II subunit alpha\") AND (\"creatine\" OR \"N-Methyl-N-guanylglycine\" OR \"Creatin\" OR \"Kreatin\" OR \"Neotine\" OR \"Kreatinum\" OR \"Methylglycocyamine\" OR \"N-amidinosarcosine\" OR \"N-carbamimidoyl-N-methylglycine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 86,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "d819aa639c6e31058e8e0c6c2a51e8476485eb539b159b19f5a4f2268777ed9b",
+   "fetched_at_utc": "2026-11-20T18:07:29Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41300696",
+    "pmid": "41300696",
+    "pmcid": "PMC12652568",
+    "doi": "10.3390/genes16111244",
+    "year": "2025",
+    "first_publication_date": "2025-10-22",
+    "journal": "Genes",
+    "title": "Atypical Liver Ultrasound Image in a Boy with Autosomal Recessive Polycystic Kidney Disease (ARPKD) and New PKD1 Variant-A Case Report.",
+    "abstract": "Background: Autosomal recessive polycystic kidney disease (ARPKD) is a rare form of PKD that leads to the development of multiple renal cysts and hepatic fibrosis. Aim: The first documented case of large hepatic cyst associated with dual PKHD1-PKD1 variants. Case report: We present the case of a 5-year-old boy with a kidney US image typical of ARPKD and numerous large cysts in the liver not typical for this disease. Genetic analysis revealed heterozygous missense mutations in the PKHD1 gene (maternally, c.107C>T/p.Thr36Met in exon 3; paternally, c.4870C>T/p.Arg1624Rrp in exon 32) and an additional new variant in PKD1 (maternally, c.5323G>A/p.Gly1775Ser in exon 32). Genetic tests excluded mutations in genes responsible for polycystic liver disease (PCLD). However, the presence of the PKD1 mutation is clinically not clear due to the normal abdominal US image in the mother; it seems to be the most likely explanation for unusual phenotype in our patient. Conclusions: This case may contribute to the understanding of the phenotypic variability in ARPKD and the potential modifying role of mutations in other PKD-related genes. Comprehensive genetic panels are crucial for explaining atypical phenotypes and prognosis in patients with PKD.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41695778",
+    "pmid": "41695778",
+    "pmcid": "PMC12893986",
+    "doi": "10.3389/fmolb.2025.1745925",
+    "year": "2025",
+    "first_publication_date": "2026-01-29",
+    "journal": "Frontiers in molecular biosciences",
+    "title": "Pompe disease: a country-wide molecular screening in a cohort of 15,068 study participants.",
+    "abstract": "Introduction Pompe disease (PD) is a rare inherited recessive autosomal disorder caused by pathogenic nucleotide variants within the gene GAA, encoding Acid alpha-glucosidase (GAA), the lysosomal enzyme catalyzing glycogen breakdown to glucose. Methods We performed molecular screening in a cohort of 15,068 participants with suspected PD of a wide range of age from several regions of Russia. Two screenings had been undertaken from 2014 to 2025, and 2021 to 2025, respectively: 13,128 patients were screened using \"two-tier one-gene\" algorithm (measurement of GAA activity in dried blood spots followed by Sanger sequencing of the GAA) and 1940 patients were screened using Next-Generation Sequencing (NGS)-based algorithm (NGS of the panel of genes linked to neuromuscular disorders, ANO5, CAPN3, DYSF, FKRP, SGCA, SGCB, SGCD, SGCG, TCAP, and GAA, followed by measurement of GAA activity when needed). Results 63 causative nucleotide variants in the GAA gene were detected, the most common being c.-32-13T>G (28 patients) followed by c.2662G>T (10 patients). 25 novel nucleotide variants in the GAA gene were described. Of 1,940 patients screened using an NGS-based algorithm, 138 patients (7.1%) were diagnosed with various muscular dystrophies, myopathies, or PD. The majority of these individuals had biallelic variants in the CAPN3 gene (30%), indicative of calpainopathy. Total 57 (0.47%) and 8 (0.41%) patients were diagnosed with PD as a result of \"two-tier one-gene\" or NGS-based algorithms, respectively. Discussion Overall, our study is the first large-scale country-wide selective screening for PD in Russia based on sequencing and GAA activity measurement and providing the most comprehensive overview of genetics of PD in this study population.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42224304",
+    "pmid": "42224304",
+    "pmcid": "PMC13225635",
+    "doi": "10.1371/journal.pone.0350646",
+    "year": "2026",
+    "first_publication_date": "2026-06-01",
+    "journal": "PloS one",
+    "title": "Proteome analysis refines molecular processes underlying metamorphosis in the ascidian Ciona intestinalis.",
+    "abstract": "Tunicates, including ascidians, are recognized as the true 'sister group' of vertebrates and are emerging as models to study larval and post-larval development, including degeneration of central nervous system (CNS), in chordates. Ascidian larvae have the typical chordate body plan that includes a dorsal neural tube. During their metamorphosis, a deep tissue reorganization takes place, with some tissues that degenerate while others develop to become functional during the adult life. The larval CNS also degenerates, and most neurons disappear, making room for the formation of adult CNS. The genome of the ascidian Ciona intestinalis has been sequenced and annotated, with several CNS specific genes that have been characterized. These features make ascidian metamorphosis a good model to study the mechanisms underlying physiological CNS degeneration. To shed light on the molecular determinants of C. intestinalis metamorphosis, we analyzed the proteome at three stages of development: swimming larva (SwL, Hotta stage 28), settled larva (SetL, Hotta stage 32) and metamorphosing larva (MetL, Hotta stage 34). A total of 405 modulated proteins were identified by mass spectrometry by comparing the three stages. Enrichment and network analysis showed the involvement of several processes/pathways, including autophagy and mTOR pathways, and actin cytoskeleton organization and remodeling among the most significant ones. This study helps to elucidate the molecular processes underlying ascidian metamorphosis and provides insight into mechanisms of physiological neurodegeneration in ascidians.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37724330",
+    "pmid": "37724330",
+    "pmcid": "PMC10388787",
+    "doi": "10.1515/mr-2022-0016",
+    "year": "2022",
+    "first_publication_date": "2022-08-01",
+    "journal": "Medical review (2021)",
+    "title": "Proteomics research of SARS-CoV-2 and COVID-19 disease.",
+    "abstract": "Currently, coronavirus disease 2019 (COVID-19) is still spreading in a global scale, exerting a massive health and socioeconomic crisis. Deep insights into the molecular functions of the viral proteins and the pathogenesis of this infectious disease are urgently needed. In this review, we comprehensively describe the proteome of severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2) and summarize their protein interaction map with host cells. In the protein interaction network between the virus and the host, a total of 787 host prey proteins that appeared in at least two studies or were verified by co-immunoprecipitation experiments. Together with 29 viral proteins, a network of 1762 proximal interactions were observed. We also review the proteomics results of COVID-19 patients and proved that SARS-CoV-2 hijacked the host's translation system, post-translation modification system, and energy supply system via viral proteins, resulting in various immune disorders, multiple cardiomyopathies, and cholesterol metabolism diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32887899",
+    "pmid": "32887899",
+    "pmcid": "PMC7473860",
+    "doi": "10.1038/s41598-020-70803-7",
+    "year": "2020",
+    "first_publication_date": "2020-09-04",
+    "journal": "Scientific reports",
+    "title": "Proteins involved in the endoplasmic reticulum stress are modulated in synovitis of osteoarthritis, chronic pyrophosphate arthropathy and rheumatoid arthritis, and correlate with the histological inflammatory score.",
+    "abstract": "It is now well recognized that osteoarthritis (OA) synovial membrane presents inflammatory components. The aim of this work is to provide evidence that similar inflammatory mechanisms exist in synovial membrane (n = 24) obtained from three pathologies presenting altogether an inflammatory gradient: OA, chronic pyrophosphate arthropathy (CPPA) and rheumatoid arthritis (RA). Synovial biopsies were first characterized by a histological score based on synovial hyperplasia and infiltration of lymphocytes, plasma cells, polymorphonuclear and macrophages. All biopsies were also analyzed by 2D-nano-UPLC-ESI-Q-Orbitrap for protein identification and quantification. Protein levels were correlated with the histological score. Histological score was in the range of 3 to 8 for OA, 5 to 13 for CPPA and 12 to 17 for RA. Of the 4,336 proteins identified by mass spectrometry, 51 proteins were selected for their strong correlation (p < 0.001) with the histological score of which 11 proteins (DNAJB11, CALR, ERP29, GANAB, HSP90B1, HSPA1A, HSPA5, HYOU1, LMAN1, PDIA4, and TXNDC5) were involved in the endoplasmic reticulum (ER) stress. Protein levels of S100A8 and S100A9 were significantly higher in RA compared to OA (for both) or to CPPA (for S100A8 only) and also significantly correlated with the histological score. Eighteen complement component proteins were identified, but only C1QB and C1QBP were weakly correlated with the histological score. This study highlights the inflammatory gradient existing between OA, CPPA and RA synovitis either at the protein level or at the histological level. Inflamed synovitis was characterized by the overexpression of ER stress proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40615520",
+    "pmid": "40615520",
+    "pmcid": "PMC12227711",
+    "doi": "10.1038/s41598-025-06810-3",
+    "year": "2025",
+    "first_publication_date": "2025-07-04",
+    "journal": "Scientific reports",
+    "title": "Expression of urinary exosomal miR-136-5p in diabetic kidney disease and evaluation of its clinical diagnostic value.",
+    "abstract": "Diabetic kidney disease (DKD) has become a major cause of chronic kidney disease and end-stage renal disease. Numerous studies have indicated that exosomal miRNAs play a crucial role in the pathophysiological processes of DKD. We screened differentially expressed miRNAs in urinary exosomes from patients with DKD using the GEO database and performed PCR validation both in patients who were pathologically diagnosed and clinically diagnosed. We assessed the clinical diagnostic value of urinary exosomal miRNAs using ROC curves, analyzed the correlation between miRNAs and clinical indicators, predicted the target genes using the miRTarBase database and explored the potential signaling pathways involved through functional enrichment analysis. Screening results showed that the expression of miR-136-5p was significantly elevated in the DKD group compared to the DM group, with significance maintained in validation samples. The sensitivity and specificity of miR-136-5p for diagnosing DKD were 72.2% and 78.4%, respectively, with an area under the curve of 0.722. Additionally, the expression of miR-136-5p was positively correlated with UACR, urea nitrogen, cystatin C, chronic kidney disease progression risk stratification indicators, and negatively correlated with eGFR. 152 target genes of miR-136-5p were predicted and enriched in 25 pathways, including insulin secretion, cAMP signaling pathway, and sphingolipid signaling pathway.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35908790",
+    "pmid": "35908790",
+    "pmcid": "PMC9339292",
+    "doi": "10.1093/jas/skac061",
+    "year": "2022",
+    "first_publication_date": "2022-08-01",
+    "journal": "Journal of animal science",
+    "title": "Poor maternal diet during gestation alters offspring muscle proteome in sheep.",
+    "abstract": "Poor maternal nutrition during gestation can result in reduced offspring muscle growth and altered muscle metabolism. We hypothesized that over- or restricted-nutrition during gestation would alter the longissimus dorsi muscle (LM) proteome of offspring. Pregnant ewes were fed 60% (restricted), 100% (control), or 140% (over) of National Research Council requirements for total digestible nutrients from day 30 of gestation until parturition. Fetal (RES, CON, OVER) LM were collected at days 90 and 135 of gestation, or from offspring within 24 h of birth. Sarcoplasmic proteins were isolated, trypsin digested, and subjected to multiplexed, label-based quantitative mass spectrometry analysis integrating tandem mass tag technology. Differential expression of proteins was identified by ANOVA followed by Tukey's HSD post hoc tests, and regularized regression via the elastic net. Significance was set at P < 0.05. Over-represented pathways containing differentially expressed proteins were identified by Reactome and included metabolism of proteins, immune system, cellular response to stress/external stimuli, developmental biology, and infectious disease. As a result of maternal diet, a total of 312 proteins were differentially expressed (day 90 = 89 proteins; day 135 = 115 proteins; birth = 131 proteins). Expression of eukaryotic initiation factor (EIF) 2S3, EIF3L, and EIF4G2 was lower in OVER fetuses at day 90 of gestation (P < 0.05). Calcineurin A and mitogen-activated protein kinase 1 were greater in RES fetuses at day 90 (P < 0.04). At day 135 of gestation, pyruvate kinase and lactate dehydrogenase A expression were greater in OVER fetuses than CON (P < 0.04). Thioredoxin expression was greater in RES fetuses relative to CON at day 135 (P = 0.05). At birth, proteins of the COP9 signalosome complex were greater in RES offspring relative to OVER (P < 0.05). Together, these data indicate that protein degradation and synthesis, metabolism, and oxidative stress are altered in a time and diet-specific manner, which may contribute to the phenotypic and metabolic changes observed during fetal development and postnatal growth.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34207917",
+    "pmid": "34207917",
+    "pmcid": "PMC8230108",
+    "doi": "10.3390/ijms22126241",
+    "year": "2021",
+    "first_publication_date": "2021-06-09",
+    "journal": "International journal of molecular sciences",
+    "title": "Decellularized Porcine Cartilage Scaffold; Validation of Decellularization and Evaluation of Biomarkers of Chondrogenesis.",
+    "abstract": "Osteoarthritis is a major concern in the United States and worldwide. Current non-surgical and surgical approaches alleviate pain but show little evidence of cartilage restoration. Cell-based treatments may hold promise for the regeneration of hyaline cartilage-like tissue at the site of injury or wear. Cell-cell and cell-matrix interactions have been shown to drive cell differentiation pathways. Biomaterials for clinically relevant applications can be generated from decellularized porcine auricular cartilage. This material may represent a suitable scaffold on which to seed and grow chondrocytes to create new cartilage. In this study, we used decellularization techniques to create an extracellular matrix scaffold that supports chondrocyte cell attachment and growth in tissue culture conditions. Results presented here evaluate the decellularization process histologically and molecularly. We identified new and novel biomarker profiles that may aid future cartilage decellularization efforts. Additionally, the resulting scaffold was characterized using scanning electron microscopy, fluorescence microscopy, and proteomics. Cellular response to the decellularized scaffold was evaluated by quantitative real-time PCR for gene expression analysis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Validation Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37043156",
+    "pmid": "37043156",
+    "pmcid": "PMC10611859",
+    "doi": "10.1007/s11255-023-03551-y",
+    "year": "2023",
+    "first_publication_date": "2023-04-12",
+    "journal": "International urology and nephrology",
+    "title": "Parasympathetic activity and total fibrotic kidney in autosomal-dominant polycystic kidney disease patients: a pilot study.",
+    "abstract": "Purpose Renin-angiotensin system hyperactivation in autosomal-dominant polycystic kidney disease (ADPKD) patients leads to early hypertension. Cystic enlargement probably causes parenchymal hypoxia, renin secretion, and endothelial dysfunction. Sympathetic and parasympathetic balance is altered in this condition, especially during the night, also affecting blood pressure circadian rhythm. Aim of this study was to evaluate sympathetic/parasympathetic balance using heart rate variability (HRV) parameters and find a correlation between HRV and renal damage progression, as total kidney volume enlargement, in ADPKD patients. Methods Sixteen adult ADPKD patients were enrolled in the study. Eleven patients (68.8%) were male, and the median age was 42 years (IQR 36-47.5). HRV parameters were calculated using 24 h-ECG Holter. A kidney magnetic resonance imaging (MRI) scan 3 Tesla was performed to evaluate total kidney volume (TKV) and total fibrotic volume (TFV). Results A statistically significant positive linear correlation was observed between length of kidneys and frequency domain parameters as low frequency (LF) (r = 0.595, p < 0.05) and LFday (r = 0.587, p < 0.05). Moreover, a statistically significant positive linear correlation exists between high frequency (HF) and TFV (r = 0.804, p < 0.01) or height-adjusted (ha) TFV (r = 0.801, p < 0.01). Finally, we found a statistically significant positive linear correlation between HFnight and TKV (r = 0.608, p < 0.05), ha-TKV (r = 0.685, p < 0.01), TFV (r = 0.594, p < 0.05), and ha-TFV (r = 0.615, p < 0.05). Conclusion We suppose that the increase in TKV and TFV could lead to a parasympathetic tone hyperactivation, probably in response to hypoxic stress and vasoconstriction due to cystic enlargement.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37892154",
+    "pmid": "37892154",
+    "pmcid": "PMC10604898",
+    "doi": "10.3390/biom13101471",
+    "year": "2023",
+    "first_publication_date": "2023-09-30",
+    "journal": "Biomolecules",
+    "title": "Newborns with Favourable Outcomes after Perinatal Asphyxia Have Upregulated Glucose Metabolism-Related Proteins in Plasma.",
+    "abstract": "Hypoxic-ischaemic encephalopathy (HIE) is an important cause of morbidity and mortality globally. Although mild therapeutic hypothermia (TH) may improve outcomes in selected babies, the mechanism of action is not fully understood. A proteomics discovery study was carried out to analyse proteins in the plasma of newborns with HIE. Proteomic analysis of plasma from 22 newborns with moderate-severe HIE that had initially undergone TH, and relative controls including 10 newborns with mild HIE who did not warrant TH and also cord blood from 10 normal births (non-HIE) were carried out using the isobaric Tandem Mass Tag (TMT®) 10plexTM labelling with tandem mass spectrometry. A total of 7818 unique peptides were identified in all TMT10plexTM samples, translating to 3457 peptides representing 405 proteins, after applying stringent filter criteria. Apart from the unique protein signature from normal cord blood, unsupervised analysis revealed several significantly regulated proteins in the TH-treated moderate-severe HIE group. GO annotation and functional clustering revealed various proteins associated with glucose metabolism: the enzymes fructose-bisphosphate aldolase A, glyceraldehyde-3-phosphate dehydrogenase, phosphoglycerate mutase 1, phosphoglycerate kinase 1, and pyruvate kinase PKM were upregulated in newborns with favourable (sHIE+) outcomes compared to newborns with unfavourable (sHIE-) outcomes. Those with favourable outcomes had normal MR imaging or mild abnormalities not predictive of adverse outcomes. However, in comparison to mild HIE and the sHIE- groups, the sHIE+ group had the additional glucose metabolism-related enzymes upregulated, including triosephosphate isomerase, α-enolase, 6-phosphogluconate dehydrogenase, transaldolase, and mitochondrial glutathione reductase. In conclusion, our plasma proteomic study demonstrates that TH-treated newborns with favourable outcomes have an upregulation in glucose metabolism. These findings may open new avenues for more effective neuroprotective therapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41286670",
+    "pmid": "41286670",
+    "pmcid": "PMC12641947",
+    "doi": "10.1186/s12014-025-09562-4",
+    "year": "2025",
+    "first_publication_date": "2025-11-24",
+    "journal": "Clinical proteomics",
+    "title": "Advances in mucopolysaccharidosis research: the impact of mass spectrometry-based approaches.",
+    "abstract": "Glycosaminoglycans (GAGs) are linear polysaccharide chains that are usually linked to proteins to create proteoglycans and play an essential role in the extracellular matrix (ECM). Mucopolysaccharidoses (MPS) are a group of rare disorders that arise due to impairment in the breakdown of glycosaminoglycans (GAGs). Key technological advances in mass spectrometry (MS) have had a significant impact on the study and diagnosis of MPS, as well as its clinical management. This review summarizes the current applications of mass spectrometry-based approaches in MPS, emphasizing its role in the understanding of pathophysiological disease mechanisms, and towards improved patient care. Mass spectrometry-based proteomics and metabolomics have identified novel biomarkers and metabolic perturbations related to the pathophysiology of MPS. In addition, mass spectrometry-based glycomics analyses have been employed for the structural characterization of GAGs to reveal their heterogeneity. The sensitivity and specificity of liquid chromatography tandem mass spectrometry (LC-MS/MS) as compared to conventional methods for the quantitation of GAGs have revolutionized diagnostics. High-resolution mass spectrometers such as Orbitrap and Fourier transform ion cyclotron resonance, permit more accurate GAG characterization. Mass spectrometry has also proven valuable in monitoring patients undergoing treatment, thereby allowing the sensitive monitoring of the therapeutic efficacy of both enzyme replacement and gene therapies. Mass spectrometry has enabled improved newborn screening and multiplex assays for screening multiple MPS types. Despite the important contributions of mass spectrometry to enhance MPS research and clinical management, there still remain challenges related to long and complex sample preparation processes, lack of standardization and lack of accessibility in routine clinical settings. We envision that future initiatives will incorporate multiple omics technologies to obtain a more holistic view of the pathophysiology of MPS. Fortunately, mass spectrometry technologies and methods continue to evolve rapidly, promising further advancements in MPS diagnosis, monitoring of patients on therapy and research that should ultimately lead to improved patient outcomes and quality of life.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36158009",
+    "pmid": "36158009",
+    "pmcid": "PMC9353930",
+    "doi": "10.12998/wjcc.v10.i21.7397",
+    "year": "2022",
+    "first_publication_date": "2022-07-01",
+    "journal": "World journal of clinical cases",
+    "title": "Updated clinical and glycomic features of mannosyl-oligosaccharide glucosidase deficiency: Two case reports.",
+    "abstract": "Background Mannosyl-oligosaccharide glucosidase (MOGS) deficiency is an extremely rare type of congenital disorder of glycosylation (CDG), with only 12 reported cases. Its clinical, genetic, and glycomic features are still expanding. Our aim is to update the novel clinical and glycosylation features of 2 previously reported patients with MOGS-CDG. Case summary We collected comprehensive clinical information, and conducted the immunoglobulin G1 glycosylation assay using nano-electrospray ionization source quadruple time-of-flight mass spectrometry. Novel dysmorphic features included an enlarged tongue, forwardly rotated earlobes, a birth mark, overlapped toes, and abnormal fat distribution. Novel imaging findings included pericardial effusion, a deep interarytenoid groove, mild congenital subglottic stenosis, and laryngomalacia. Novel laboratory findings included peripheral leukocytosis with neutrophil predominance, elevated C-reactive protein and creatine kinase, dyslipidemia, coagulopathy, complement 3 and complement 4 deficiencies, decreased proportions of T lymphocytes and natural killer cells, and increased serum interleukin 6. Glycosylation studies showed a significant increase of hypermannosylated glycopeptides (Glc3Man7GlcNAc2/N2H10 and Man5GlcNAc2/N2H5) and hypersialylated glycopeptides. A compensatory glycosylation pathway leading to an increase in Man5GlcNAc2/N2H5 was indicated with the glycosylation profile. Conclusion We confirmed abnormal glycomics in 1 patient, expanding the clinical and glycomic spectrum of MOGS-CDG. We also postulated a compensatory glycosylation pathway, leading to a possible serum biomarker for future diagnosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34173795",
+    "pmid": "34173795",
+    "pmcid": "PMC9255677",
+    "doi": "10.1097/mpg.0000000000003209",
+    "year": "2021",
+    "first_publication_date": "2021-10-01",
+    "journal": "Journal of pediatric gastroenterology and nutrition",
+    "title": "Liver Involvement in Congenital Disorders of Glycosylation: A Systematic Review.",
+    "abstract": "Abstract An ever-increasing number of disturbances in glycosylation have been described to underlie certain unexplained liver diseases presenting either almost isolated or in a multi-organ context. We aimed to update previous literature screenings which had identified up to 23 forms of congenital disorders of glycosylation (CDG) with associated liver disease. We conducted a comprehensive literature search of three scientific electronic databases looking at articles published during the last 20 years (January 2000-October 2020). Eligible studies were case reports/series reporting liver involvement in CDG patients. Our systematic review led us to point out 41 forms of CDG where the liver is primarily affected (n = 7) or variably involved in a multisystem disease with mandatory neurological abnormalities (n = 34). Herein we summarize individual clinical and laboratory presentation characteristics of these 41 CDG and outline their main presentation and diagnostic cornerstones with the aid of two synoptic tables. Dietary supplementation strategies have hitherto been investigated only in seven of these CDG types with liver disease, with a wide range of results. In conclusion, the systematic review recognized a liver involvement in a somewhat larger number of CDG variants corresponding to about 30% of the total of CDG so far reported, and it is likely that the number may increase further. This information could assist in an earlier correct diagnosis and a possibly proper management of these disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Systematic Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39975416",
+    "pmid": "39975416",
+    "pmcid": "PMC12989901",
+    "doi": "10.4274/jcrpe.galenos.2025.2024-10-7",
+    "year": "2026",
+    "first_publication_date": "2025-02-20",
+    "journal": "Journal of clinical research in pediatric endocrinology",
+    "title": "Endocrine Implications of Congenital Disorders of Glycosylation",
+    "abstract": "Glycosylation, attachment of monosaccharides or glycans to specific residues of proteins and lipids, is the most common post-translational modification. Defects among glycoprotein synthesis or modification pathways result in a genetically and clinically heterogenous group of metabolic disorders, congenital disorders of glycosylation (CDGs) with an estimated prevalence of 1/10,000. CDGs have multisystem involvement in which significant neurological dysfunction is frequent, with variable impairment of other organ functions. Most of the proteins responsible for endocrine homeostasis are essentially glycoproteins so disorders of glycosylation have an impact on hormone secretory pathways, changing hormone and carrier protein stability, circulatory half-live and abundance, alternating receptor configuration, activation, hormone-substrate affinity, and resetting endocrine control and feedback loops. Endocrine implications of CDGs are extensive and are described in up to 55% of all patients with CDGs during the natural course of the disease. This frequency is increased up to 85% in some CDG subgroups. Impacts on growth and growth factors, thyroid hormones, hypothalamo-pituitary-adrenal axis, hypothalamo-pituitary-gonadal axis, glucose metabolism, bone health and prolactin have been reported, yet clinical studies are scarce, with data mostly derived from case series. The aim of this review is to describe the current understanding of the endocrine implications of CDGs, focusing on both preclinical and clinical studies, highlighting the broad spectrum of findings. Clinical and laboratory findings of CDGs and the effect of current treatment strategies on endocrine function will be briefly discussed.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40282368",
+    "pmid": "40282368",
+    "pmcid": "PMC12027001",
+    "doi": "10.3390/genes16040408",
+    "year": "2025",
+    "first_publication_date": "2025-03-31",
+    "journal": "Genes",
+    "title": "Genetic Testing in Adults over 50 Years with Chronic Kidney Disease: Diagnostic Yield and Clinical Implications in a Specialized Kidney Genetics Clinic.",
+    "abstract": "Background: Genetic causes of chronic diseases, once considered rare in adult-onset disease, now account for between 10 and 20% of cases of chronic kidney disease (CKD). Confirming a genetic diagnosis can influence disease management; however, the utility of genetic testing in older adults remains poorly understood, partly due to age-based restrictions on testing access. To better evaluate the diagnostic yield and clinical utility of genetic testing in this population, we analyzed data from adults aged ≥50 years with CKD who were assessed in a specialized kidney genetics clinic. Methods: We studied a cohort of 125 adults with CKD aged ≥50 years at the time of genetic testing. Genetic testing included gene panels targeting disease-related genes based on clinical phenotype, and/or exome sequencing for additional monogenic causes if the initial panel testing was inconclusive. Results: Pathogenic variants in disease-related genes were identified in 38% of patients. The highest diagnostic yield (48%) was in patients aged 50-54 years. The most common diagnosis post-testing was glomerulopathies (32%). Clinical utility, shown through the case series, included modifications to treatment and clinical management, as well as a reduction in the diagnostic odyssey. Conclusions: Our findings from a dedicated Kidney Genetics Clinic show that genetic testing in adults ≥50 years with CKD has significant diagnostic and clinical utility. These results support guideline recommendations that there should be no upper age limit for genetic testing. Future research in unselected CKD populations is needed to establish the broader applicability and feasibility of genetic testing in older adults.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GANAB\" OR \"Polycystic kidney disease 3 with or without polycystic liver disease\"",
+    "query.intr": "\"creatine\" OR \"N-Methyl-N-guanylglycine\" OR \"Creatin\" OR \"Kreatin\" OR \"Neotine\" OR \"Kreatinum\" OR \"Methylglycocyamine\" OR \"N-amidinosarcosine\" OR \"N-carbamimidoyl-N-methylglycine\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "2d6fc5ce39d607c87bfb2d70f4e3b432063275bb5973d5910009c8cb4eb275d8",
+   "fetched_at_utc": "2026-11-20T18:07:29Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

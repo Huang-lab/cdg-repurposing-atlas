@@ -1,0 +1,266 @@
+{
+ "pair_id": "Q0113",
+ "gene": "GALNT2",
+ "intervention_id": "N:498",
+ "intervention_name": "5-formyl-THF",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q10471",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 2",
+    "Protein-UDP acetylgalactosaminyltransferase 2",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2"
+   ],
+   "alternative_short": [
+    "GalNAc-T2",
+    "pp-GaNTase 2"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:15640",
+  "chebi_label": "5-formyltetrahydrofolic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT2",
+   "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "Polypeptide GalNAc transferase 2",
+   "Protein-UDP acetylgalactosaminyltransferase 2",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2",
+   "GalNAc-T2",
+   "pp-GaNTase 2"
+  ],
+  "intervention_terms": [
+   "5-formyl-THF",
+   "5-formyltetrahydrofolic acid",
+   "folinate",
+   "Leucovorin",
+   "Folinic acid",
+   "Leucovorinum",
+   "Acide folinique",
+   "N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid",
+   "5-Formyltetrahydrofolate"
+  ],
+  "condition_terms": [
+   "GALNT2",
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND TITLE_ABS:(\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid\" OR \"5-Formyltetrahydrofolate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "17ef743524c5f435a2ab4d54ea7b4635cefb5bc2e579f90edf36e9b692f5600a",
+   "fetched_at_utc": "2026-11-20T17:55:31Z"
+  },
+  "q2": {
+   "query": "(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND (\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid\" OR \"5-Formyltetrahydrofolate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 7,
+   "n_returned": 7,
+   "message": "",
+   "cache_key": "a6ffcb571ffb22cd0b4ccf3fd24aaee45831ec3a66ecb081f94608391ac5653a",
+   "fetched_at_utc": "2026-11-20T17:55:32Z"
+  },
+  "n_records": 7,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42387192",
+    "pmid": "42387192",
+    "pmcid": "PMC13597477",
+    "doi": "10.1007/s00432-026-06533-6",
+    "year": "2026",
+    "first_publication_date": "2026-07-02",
+    "journal": "Journal of cancer research and clinical oncology",
+    "title": "GALNT5 drives colorectal cancer progression and chemoresistance via PI3K/Akt/ABCC1 axis.",
+    "abstract": "Background Polypeptide N-acetylgalactosaminyltransferase 5 (GALNT5), a member of the GALNT enzyme family, has been implicated in the pathogenesis of various malignancies. However, its precise role in colorectal cancer (CRC) progression and its contribution to acquired resistance to the FOLFOX components (oxaliplatin and 5-fluorouracil) remains poorly understood. This study aimed to elucidate the biological functions of GALNT5 in CRC pathogenesis and chemoresistance. Methods GALNT5 expression in CRC cell lines was evaluated through integrated bioinformatics analyses, RNA sequencing (RNA-Seq), RT-qPCR, and Western blotting. Isogenic CRC sublines resistant to oxaliplatin (LoVo/L) or 5-fluorouracil (LoVo/5FU) were established separately by chronic exposure to each drug. RNA-Seq was employed to identify downstream signaling pathways and effector genes modulated by GALNT5. VVL lectin pull-down assays were performed to confirm that GALNT5 mediates O-GalNAc glycosylation of EGFR-an upstream activator of the PI3K/Akt signaling pathway. Functional assays, including CCK-8 and Transwell, were conducted to assess cell proliferation, apoptosis, and invasion. The involvement of the PI3K pathway was examined using the PI3K agonist 740Y-P, while expression changes of the downstream effector ABCC1 were analyzed both in vitro and in vivo. Results GALNT5 was significantly upregulated in CRC cell lines compared to the normal colonic epithelial cell line NCM460. Knockdown of GALNT5 markedly suppressed proliferation and invasion, while promoting apoptosis in both parental and chemoresistant CRC cells. Silencing GALNT5 enhanced the sensitivity of resistant cells to oxaliplatin (L-OHP) and 5-fluorouracil (5FU), an effect that was reversible upon PI3K pathway activation, indicating the involvement of the PI3K/Akt axis. Mechanistically, GALNT5 activated the PI3K/Akt axis through O-GalNAc glycosylation of EGFR. Furthermore, GALNT5 depletion led to downregulation of the multidrug resistance-associated protein ABCC1 in vitro and in vivo. Conclusion GALNT5 facilitates malignant progression in CRC by promoting O-GalNAc glycosylation of EGFR and thereby activating the PI3K/Akt pathway, and confers resistance to L-OHP and 5FU through upregulation of ABCC1. These findings suggest GALNT5 as a potential diagnostic biomarker and a promising therapeutic target for overcoming chemoresistance in CRC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33889542",
+    "pmid": "33889542",
+    "pmcid": "PMC8056263",
+    "doi": "10.3389/fonc.2021.612171",
+    "year": "2021",
+    "first_publication_date": "2021-04-06",
+    "journal": "Frontiers in oncology",
+    "title": "Case Report: Cetuximab in Combination With Chemotherapy for the Treatment of Multifocal Hepatic Metastases From Colorectal Cancer Guided by Genetic Tests.",
+    "abstract": "Hepatic metastases were reported in up to 70% of colorectal cancer patients, among which multifocal hepatic metastasis represents one of the complications that lead to poor prognosis. The majority of the patients carrying multifocal hepatic metastases required pharmaceutical treatments to reduce the tumor size prior to surgical resection. However, the clinical responses to pharmaceutical agents were difficult to predict due to the heterogeneous nature of the multifocal tumors. Here, we report a case with multifocal hepatic metastases from colorectal cancer that was resistant to the primary chemotherapy and Bevacizumab plus chemotherapy, but responded to the combined therapy of Cetuximab and FOLFOX. Genetic tests had revealed that the tumor was highly metastatic due to the mutations of the WNT signaling pathway, and the metastatic tumors might be sensitive to Cetuximab. Consistent with the molecular characterizations, the metastatic tumors continue to emerge after chemotherapy, and rapidly relapsed in great numbers after liver resection. However, the combined therapy of Cetuximab and FOLFOX guided by the genetic tests significantly reduced the size and number of metastatic tumors. To conclude, deciphering the mutation profiles of multifocal metastatic tumors may guide the determination of treatment tactics, which may benefit the patients with non-resectable advanced carcinoma.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38601677",
+    "pmid": "38601677",
+    "pmcid": "PMC11004819",
+    "doi": "10.1016/j.heliyon.2024.e28983",
+    "year": "2024",
+    "first_publication_date": "2024-03-29",
+    "journal": "Heliyon",
+    "title": "Pharmacogenomics-based systematic review of coronary artery disease based on personalized medicine procedure.",
+    "abstract": "Background Coronary artery disease (CAD) is the most common reason for mortality and disability-adjusted life years (DALYs) lost globally. This study aimed to suggest a new gene list for the treatment of CAD by a systematic review of bioinformatics analyses of pharmacogenomics impacts of potential genes and variants. Methods PubMed search was filtered by the title including Coronary Artery Disease during 2020-2023. To find the genes with pharmacogenetic impact on the CAD, additional filtrations were considered according to the variant annotations. Protein-Protein Interactions (PPIs), Gene-miRNA Interactions (GMIs), Protein-Drug Interactions (PDIs), and variant annotation assessments (VAAs) performed by STRING-MODEL (ver. 12), Cytoscape (ver. 3.10), miRTargetLink.2., NetworkAnalyst (ver 0.3.0), and PharmGKB. Results Results revealed 5618 publications, 1290 papers were qualified, and finally, 650 papers were included. 4608 protein-coding genes were extracted, among them, 1432 unique genes were distinguished and 530 evidence-based repeated genes remained. 71 genes showed a pharmacogenetics-related variant annotation in at least (entirely 6331 annotations). Variant annotation assessment (VAA) showed 532 potential variants for the final report, and finally, the concluding PGs list represented 175 variants. Based on the function and MAF, 57 nonsynonymous variants of 29 Pharmacogenomics-related genes were associated with CAD. Conclusion Conclusively, evaluating circulating miR33a in individuals' plasma with CAD, and genotyping of rs2230806, rs2230808, rs2487032, rs12003906, rs2472507, rs2515629, and rs4149297 (ABCA1 variants) lead to precisely prescribing of well-known drugs. Also, the findings of this review can be used in both whole-genome sequencing (WGS) and whole-exome sequencing (WES) analysis in the prognosis and diagnosis of CAD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38374498",
+    "pmid": "38374498",
+    "pmcid": "PMC7615923",
+    "doi": "10.1111/cge.14495",
+    "year": "2024",
+    "first_publication_date": "2024-02-19",
+    "journal": "Clinical genetics",
+    "title": "Genetic and phenotypic landscape of pediatric-onset epilepsy in 142 Indian families: Counseling and therapeutic implications.",
+    "abstract": "The application of genomic technologies has led to unraveling of the complex genetic landscape of disorders of epilepsy, gaining insights into their underlying disease mechanisms, aiding precision medicine, and providing informed genetic counseling. We herein present the phenotypic and genotypic insights from 142 Indian families with epilepsy with or without comorbidities. Based on the electroclinical findings, epilepsy syndrome diagnosis could be made in 44% (63/142) of the families adopting the latest proposal for the classification by the ILAE task force (2022). Of these, 95% (60/63) of the families exhibited syndromes with developmental epileptic encephalopathy or progressive neurological deterioration. A definitive molecular diagnosis was achieved in 74 of 142 (52%) families. Infantile-onset epilepsy was noted in 81% of these families (61/74). Fifty-five monogenic, four chromosomal, and one imprinting disorder were identified in 74 families. The genetic variants included 65 (96%) single-nucleotide variants/small insertion-deletions, 1 (2%) copy-number variant, and 1 (2%) triplet-repeat expansion in 53 epilepsy-associated genes causing monogenic disorders. Of these, 35 (52%) variants were novel. Therapeutic implications were noted in 51% of families (38/74) with definitive diagnosis. Forty-one out of 66 families with monogenic disorders exhibited autosomal recessive and inherited autosomal dominant disorders with high risk of recurrence.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33116950",
+    "pmid": "33116950",
+    "pmcid": "PMC7547764",
+    "doi": "10.2147/jep.s242958",
+    "year": "2020",
+    "first_publication_date": "2020-10-06",
+    "journal": "Journal of experimental pharmacology",
+    "title": "MET Inhibitors for the Treatment of Gastric Cancer: What's Their Potential?",
+    "abstract": "Gastric cancer remains a disease with a dismal prognosis. Extensive efforts to find targetable disease drivers in gastric cancer were implemented to improve patient outcomes. Beyond anti-HER2 therapy, MET pathway seems to be culprit of cancer invasiveness with MET-overexpressing tumors having poorer prognosis. Tyrosine kinase inhibitors targeting the HGF/MET pathway were studied in MET-positive gastric cancer, but no substantial benefit was proven. Some patients responded in early phase trials but later developed resistance. Others failed to show any benefit at all. Etiologies of resistance may entail inappropriate patient selection with a lack of MET detection standardization, tumor alternative pathways, variable MET amplification, and genetic variation. Optimizing MET detection techniques and better understanding the MET pathway, as well as tumor bypass mechanisms, are an absolute need to devise means to overcome resistance using targeted therapy alone, or in combination with other synergistic agents to improve outcomes of patients with MET-positive GC.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7672684",
+    "pmid": "",
+    "pmcid": "PMC7672684",
+    "doi": "",
+    "year": "2017",
+    "first_publication_date": "2017-10-01",
+    "journal": "United European gastroenterology journal",
+    "title": "UEG Week 2017 Oral Presentations",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7104552",
+    "pmid": "",
+    "pmcid": "PMC7104552",
+    "doi": "",
+    "year": "2011",
+    "first_publication_date": "2011-03-01",
+    "journal": "Reproductive sciences (Thousand Oaks, Calif.)",
+    "title": "Scientific Abstracts",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 7
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT2\" OR \"Congenital disorder of glycosylation 2T\"",
+    "query.intr": "\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"5-Formyltetrahydrofolate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a64f2cb38723c34c16a74cea46569bef71f8e47b7099624dc598ff5800f2da69",
+   "fetched_at_utc": "2026-11-20T17:55:32Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

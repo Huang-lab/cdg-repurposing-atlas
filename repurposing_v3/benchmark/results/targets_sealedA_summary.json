@@ -1,0 +1,212 @@
+{
+  "n_library": 11155,
+  "n_universe_genes": 3395,
+  "seed": 20261119,
+  "nboot": 10000,
+  "nperm": 10000,
+  "coverage": {
+    "positives_total": 162,
+    "positives_covered": 71,
+    "fraction": 0.4382716049382716,
+    "uncovered_reasons": {
+      "intervention_outside_method_library": 85,
+      "intervention_not_in_library": 6
+    },
+    "by_class": {
+      "chaperone_or_stabilizer": {
+        "total": 5,
+        "covered": 5
+      },
+      "cofactor_or_vitamin_responsive": {
+        "total": 24,
+        "covered": 0
+      },
+      "detox_or_scavenger": {
+        "total": 22,
+        "covered": 12
+      },
+      "other": {
+        "total": 24,
+        "covered": 9
+      },
+      "product_replacement_or_bypass": {
+        "total": 49,
+        "covered": 16
+      },
+      "substrate_reduction_or_blocking": {
+        "total": 30,
+        "covered": 29
+      },
+      "transport_or_uptake_support": {
+        "total": 8,
+        "covered": 0
+      }
+    },
+    "strict_only": {
+      "total": 23,
+      "covered": 12
+    }
+  },
+  "skill": {
+    "n_covered_positives": 71,
+    "n_genes": 31,
+    "n_clusters": 17,
+    "mpr": 0.45085195169222414,
+    "mpr_ci": [
+      0.3684863211367729,
+      0.5000035858359481
+    ],
+    "mpr_cluster_balanced": 0.4679550028723441,
+    "auc_equivalent": 0.5491480483077759,
+    "gene_shuffle": {
+      "p": 9.999000099990002e-05,
+      "null_mean": 0.4991629073680091,
+      "null_ci": [
+        0.49307073503323845,
+        0.5002544175857474
+      ]
+    },
+    "topk": {
+      "1": {
+        "recall": 0.014084507042253521,
+        "ci": [
+          0.0,
+          0.05263157894736842
+        ],
+        "expected_random": 8.964589870013447e-05,
+        "fold": 157.11267605633805
+      },
+      "5": {
+        "recall": 0.08450704225352113,
+        "ci": [
+          0.0,
+          0.2222222222222222
+        ],
+        "expected_random": 0.00044822949350067237,
+        "fold": 188.53521126760563
+      },
+      "10": {
+        "recall": 0.09859154929577464,
+        "ci": [
+          0.0,
+          0.2631578947368421
+        ],
+        "expected_random": 0.0008964589870013447,
+        "fold": 109.97887323943661
+      },
+      "25": {
+        "recall": 0.09859154929577464,
+        "ci": [
+          0.0,
+          0.2716049382716049
+        ],
+        "expected_random": 0.0022411474675033617,
+        "fold": 43.99154929577465
+      },
+      "100": {
+        "recall": 0.09859154929577464,
+        "ci": [
+          0.0,
+          0.2702702702702703
+        ],
+        "expected_random": 0.008964589870013447,
+        "fold": 10.997887323943662
+      }
+    },
+    "mpr_strict_only": 0.5,
+    "n_strict_covered": 12
+  },
+  "baselines": {
+    "popularity": {
+      "baseline_mpr": 0.33942904400856044,
+      "mean_diff": 0.11142290768366363,
+      "diff_ci": [
+        -0.026230375952487655,
+        0.31886954280591656
+      ],
+      "p_better": 0.940905909409059
+    },
+    "adjacency": {
+      "baseline_mpr": 0.49296027171545637,
+      "mean_diff": -0.04210832002323218,
+      "diff_ci": [
+        -0.12720673566684323,
+        0.021274712227128373
+      ],
+      "p_better": 0.1608839116088391
+    }
+  },
+  "by_class": {
+    "chaperone_or_stabilizer": {
+      "n": 5,
+      "mpr": 0.00024204392649036305,
+      "top10": 1.0
+    },
+    "detox_or_scavenger": {
+      "n": 12,
+      "mpr": 0.5,
+      "top10": 0.0
+    },
+    "other": {
+      "n": 9,
+      "mpr": 0.5,
+      "top10": 0.0
+    },
+    "product_replacement_or_bypass": {
+      "n": 16,
+      "mpr": 0.5,
+      "top10": 0.0
+    },
+    "substrate_reduction_or_blocking": {
+      "n": 29,
+      "mpr": 0.46583718450053324,
+      "top10": 0.06896551724137931
+    }
+  },
+  "by_library": {
+    "D": {
+      "n": 71,
+      "mpr": 0.45085195169222414,
+      "top10": 0.09859154929577464
+    }
+  },
+  "contraindicated": {
+    "n_covered": 29,
+    "assessable": true,
+    "mean_pct": 0.5001143758017899,
+    "fraction_in_top10pct": 0.0,
+    "mannwhitney_p": 0.3084547372303099
+  },
+  "gate": {
+    "G1_power": true,
+    "G2_skill": false,
+    "G3_beats_baselines": false,
+    "G4_enrichment": true,
+    "G5_safety": false,
+    "min_covered": 20,
+    "verdict": "not validated"
+  },
+  "label": "targets frozen, sealed A",
+  "inputs": {
+    "scores": "<build-tree>/baselines_v2/targets/results/scores_long.csv.gz",
+    "scope": {
+      "genes_file": "universe_genes.txt",
+      "libraries": [
+        "L_drug"
+      ],
+      "mechanism_classes": [
+        "product_replacement_or_bypass",
+        "cofactor_or_vitamin_responsive",
+        "substrate_reduction_or_blocking",
+        "detox_or_scavenger",
+        "chaperone_or_stabilizer",
+        "transport_or_uptake_support",
+        "other"
+      ],
+      "notes": "direction-aware target pharmacology (ChEMBL, Open Targets, DGIdb, SIGNOR via OmniPath), frozen first-program logic on the 3,395-gene universe; lists only agents with a recorded action on the gene's protein, a same-reaction paralog or a signed SIGNOR regulator, direction compatible (score 1x) or unresolved (score 0.25x); direction-incompatible agents are not listed; the declared mechanism classes are informational (the scorer reads libraries and genes only)"
+    },
+    "truth": [
+      "<build-tree>/benchmark_v2/private/truth_v2_sealed_A.csv"
+    ]
+  }
+}

@@ -1,0 +1,419 @@
+{
+ "pair_id": "Q0199",
+ "gene": "OGT",
+ "intervention_id": "N:821",
+ "intervention_name": "chloride",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "O15294",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": true,
+  "protein_names": {
+   "alternative": [
+    "O-GlcNAc transferase subunit p110",
+    "O-linked N-acetylglucosamine transferase 110 kDa subunit"
+   ],
+   "alternative_short": [
+    "OGT"
+   ],
+   "recommended": "UDP-N-acetylglucosamine--peptide N-acetylglucosaminyltransferase 110 kDa subunit",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Intellectual developmental disorder, X-linked 106"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17996",
+  "chebi_label": "chloride",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "OGT gene",
+   "OGT deficiency",
+   "UDP-N-acetylglucosamine--peptide N-acetylglucosaminyltransferase 110 kDa subunit",
+   "O-GlcNAc transferase subunit p110",
+   "O-linked N-acetylglucosamine transferase 110 kDa subunit"
+  ],
+  "intervention_terms": [
+   "chloride",
+   "CHLORIDE ION",
+   "Chlorine anion",
+   "chloride(1-)"
+  ],
+  "condition_terms": [
+   "OGT gene",
+   "OGT deficiency",
+   "Intellectual developmental disorder, X-linked 106"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"OGT gene\" OR \"OGT deficiency\" OR \"UDP-N-acetylglucosamine--peptide N-acetylglucosaminyltransferase 110 kDa subunit\" OR \"O-GlcNAc transferase subunit p110\" OR \"O-linked N-acetylglucosamine transferase 110 kDa subunit\") AND TITLE_ABS:(\"chloride\" OR \"CHLORIDE ION\" OR \"Chlorine anion\" OR \"chloride(1-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0fdffcd40d9877e0a0bbfc5b0a13b3026fafa451fde0d7bea64e45f5e2778c90",
+   "fetched_at_utc": "2026-11-20T18:00:02Z"
+  },
+  "q2": {
+   "query": "(\"OGT gene\" OR \"OGT deficiency\" OR \"UDP-N-acetylglucosamine--peptide N-acetylglucosaminyltransferase 110 kDa subunit\" OR \"O-GlcNAc transferase subunit p110\" OR \"O-linked N-acetylglucosamine transferase 110 kDa subunit\") AND (\"chloride\" OR \"CHLORIDE ION\" OR \"Chlorine anion\" OR \"chloride(1-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 50,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "15dfaba9c5dc92779e3cd622652b6bd343c63ee1eb3b93c578cc78387e3b8be5",
+   "fetched_at_utc": "2026-11-20T18:00:14Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39365288",
+    "pmid": "39365288",
+    "pmcid": "PMC11452177",
+    "doi": "10.7554/elife.94849",
+    "year": "2024",
+    "first_publication_date": "2024-10-04",
+    "journal": "eLife",
+    "title": "Inhibition of O-GlcNAc transferase activates type I interferon-dependent antitumor immunity by bridging cGAS-STING pathway.",
+    "abstract": "The O-GlcNAc transferase (OGT) is an essential enzyme that mediates protein O-GlcNAcylation, a unique form of posttranslational modification of many nuclear and cytosolic proteins. Recent studies observed increased OGT and O-GlcNAcylation levels in a broad range of human cancer tissues compared to adjacent normal tissues, indicating a universal effect of OGT in promoting tumorigenesis. Here, we show that OGT is essential for tumor growth in immunocompetent mice by repressing the cyclic GMP-AMP synthase (cGAS)-dependent DNA sensing pathway. We found that deletion of OGT (Ogt-/-) caused a marked reduction in tumor growth in both syngeneic mice tumor models and a genetic mice colorectal cancer (CRC) model induced by mutation of the Apc gene (Apcmin). Pharmacological inhibition or genetic deletion of OGT induced a robust genomic instability (GIN), leading to cGAS-dependent production of the type I interferon (IFN-I) and IFN-stimulated genes (ISGs). As a result, deletion of Cgas or Sting from Ogt-/- cancer cells restored tumor growth, and this correlated with impaired CD8+ T-cell-mediated antitumor immunity. Mechanistically, we found that OGT-dependent cleavage of host cell factor C1 (HCF-1) is required for the avoidance of GIN and IFN-I production in tumors. In summary, our results identify OGT-mediated genomic stability and activate cGAS-STING pathway as an important tumor-cell-intrinsic mechanism to repress antitumor immunity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37225434",
+    "pmid": "37225434",
+    "pmcid": "PMC10286951",
+    "doi": "10.1523/jneurosci.1962-22.2023",
+    "year": "2023",
+    "first_publication_date": "2023-05-24",
+    "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+    "title": "Ogt Deficiency Induces Abnormal Cerebellar Function and Behavioral Deficits of Adult Mice through Modulating RhoA/ROCK Signaling.",
+    "abstract": "Previous studies have shown the essential roles of O-GlcNAc transferase (Ogt) and O-GlcNAcylation in neuronal development, function and neurologic diseases. However, the function of Ogt and O-GlcNAcylation in the adult cerebellum has not been well elucidated. Here, we have found that cerebellum has the highest level of O-GlcNAcylation relative to cortex and hippocampus of adult male mice. Specific deletion of Ogt in granule neuron precursors (GNPs) induces abnormal morphology and decreased size of the cerebellum in adult male Ogt deficient [conditional knock-out (cKO)] mice. Adult male cKO mice show the reduced density and aberrant distribution of cerebellar granule cells (CGCs), the disrupted arrangement of Bergman glia (BG) and Purkinje cells. In addition, adult male cKO mice exhibit aberrant synaptic connection, impaired motor coordination, and learning and memory abilities. Mechanistically, we have identified G-protein subunit α12 (Gα12) is modified by Ogt-mediated O-GlcNAcylation. O-GlcNAcylation of Gα12 facilitates its binding to Rho guanine nucleotide exchange factor 12 (Arhgef12) and consequently activates RhoA/ROCK signaling. RhoA/ROCK pathway activator LPA can rescue the developmental deficits of Ogt deficient CGCs. Therefore, our study has revealed the critical function and related mechanisms of Ogt and O-GlcNAcylation in the cerebellum of adult male mice.SIGNIFICANCE STATEMENT Cerebellar function are regulated by diverse mechanisms. To unveil novel mechanisms is critical for understanding the cerebellar function and the clinical therapy of cerebellum-related diseases. In the present study, we have shown that O-GlcNAc transferase gene (Ogt) deletion induces abnormal cerebellar morphology, synaptic connection, and behavioral deficits of adult male mice. Mechanistically, Ogt catalyzes O-GlcNAcylation of Gα12, which promotes the binding to Arhgef12, and regulates RhoA/ROCK signaling pathway. Our study has uncovered the important roles of Ogt and O-GlcNAcylation in regulating cerebellar function and cerebellum-related behavior. Our results suggest that Ogt and O-GlcNAcylation could be potential targets for some cerebellum-related diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39659899",
+    "pmid": "39659899",
+    "pmcid": "PMC11626777",
+    "doi": "10.1016/j.jot.2024.10.004",
+    "year": "2025",
+    "first_publication_date": "2024-11-25",
+    "journal": "Journal of orthopaedic translation",
+    "title": "OGT mediated HDAC5 O-GlcNAcylation promotes osteogenesis by regulating the homeostasis of epigenetic modifications and proteolysis.",
+    "abstract": "Background O-GlcNAc transferase (OGT) is responsible for attaching O-linked N-acetylglucosamine (O-GlcNAc) to proteins, regulating diverse cellular processes ranging from transcription and translation to signaling and metabolism. This study focuses on the role and mechanisms of OGT in osteogenesis. Materials and methods We found that OGT is downregulated in osteoporosis by bioinformatics analysis, determined its role in osteogenic differentiation by using OGT inhibitors (or OGA inhibitors) as well as conditional knockout OGT mice in vitro and in vivo, and explored and specific mechanisms by quantitative proteomic analysis and RNA-seq, qRT-PCR, western blotting, immunofluorescence, H&E, ALP, ARS, Masson staining, IHC, micro CT, etc. Results we revealed that OGT positively influenced osteogenesis and osteoblast differentiation in vitro as well as ovariectomy (OVX) mice in vivo. Consistently, mice with conditionally depleted OGT exhibited a reduction in bone mass, while O-GlcNAcylation enhancer could partially recover bone mass in ovariectomy (OVX) mice. Mechanistically, quantitative proteomic analysis and high-throughput RNAseq further reveals that HDAC5 is one of the endogenous O-GlcNAcylation substrates, and O-GlcNAcylation of HDAC5 on Thr934 promotes its translocation to lysosomes and subsequent degradation, thus, elevating the O-GlcNAcylation level of HDAC5 leads to its cytoplasmic cleavage, consequently diminished its nuclear entry and enhanced DNA transcription. The OGT-mediated O-GlcNAcylation of HDAC5 modulates the balance between its cytoplasmic proteolysis and nuclear entry, thereby impacting the Notch signaling pathway and DNA epigenetic modifications then playing a role in osteogenesis. Conclusion OGT is a regulator that promotes osteoblast differentiation and bone regeneration. Additionally, it highlights the critical function of HDAC5 O-GlcNAcylation in controlling epigenetics. This study offers fresh perspectives on osteogenesis and O-GlcNAcylation, proposing that the OGT-mediated O-GlcNAcylation of HDAC5 could be a promising target for osteoporosis treatment. The translational potential of this article On one side, OGT might potentially be used as a new biomarker for clinical diagnosis of osteoporosis (OP) in the future. On the other side, small molecule inhibitors of HDAC5, a glycosylation substrate of OGT, or OGT agonists such as silymarin, could all potentially serve as therapeutic targets for the prevention or treatment of OP in the future.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35159198",
+    "pmid": "35159198",
+    "pmcid": "PMC8834516",
+    "doi": "10.3390/cells11030389",
+    "year": "2022",
+    "first_publication_date": "2022-01-24",
+    "journal": "Cells",
+    "title": "The Transglutaminase-2 Interactome in the APP23 Mouse Model of Alzheimer's Disease.",
+    "abstract": "Amyloid-beta (Aβ) deposition in the brain is closely linked with the development of Alzheimer's disease (AD). Unfortunately, therapies specifically targeting Aβ deposition have failed to reach their primary clinical endpoints, emphasizing the need to broaden the search strategy for alternative targets/mechanisms. Transglutaminase-2 (TG2) catalyzes post-translational modifications, is present in AD lesions and interacts with AD-associated proteins. However, an unbiased overview of TG2 interactors is lacking in both control and AD brain. Here we aimed to identify these interactors using a crossbreed of the AD-mimicking APP23 mouse model with wild type and TG2 knock-out (TG2-/-) mice. We found that absence of TG2 had no (statistically) significant effect on Aβ pathology, soluble brain levels of Aβ1-40 and Aβ1-42, and mRNA levels of TG family members compared to APP23 mice at 18 months of age. Quantitative proteomics and network analysis revealed a large cluster of TG2 interactors involved in synaptic transmission/assembly and cell adhesion in the APP23 brain typical of AD. Comparative proteomics of wild type and TG2-/- brains revealed a TG2-linked pathological proteome consistent with alterations in both pathways. Our data show that TG2 deletion leads to considerable network alterations consistent with a TG2 role in (dys)regulation of synaptic transmission and cell adhesion in APP23 brains.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36058931",
+    "pmid": "36058931",
+    "pmcid": "PMC9443036",
+    "doi": "10.1186/s12929-022-00851-w",
+    "year": "2022",
+    "first_publication_date": "2022-09-04",
+    "journal": "Journal of biomedical science",
+    "title": "Protein O-GlcNAcylation and the regulation of energy homeostasis: lessons from knock-out mouse models.",
+    "abstract": "O-GlcNAcylation corresponds to the addition of N-Acetylglucosamine (GlcNAc) on serine or threonine residues of cytosolic, nuclear and mitochondrial proteins. This reversible modification is catalysed by a unique couple of enzymes, O-GlcNAc transferase (OGT) and O-GlcNAcase (OGA). OGT uses UDP-GlcNAc produced in the hexosamine biosynthesis pathway, to modify proteins. UDP-GlcNAc is at the cross-roads of several cellular metabolisms, including glucose, amino acids and fatty acids. Therefore, OGT is considered as a metabolic sensor that post-translationally modifies proteins according to nutrient availability. O-GlcNAcylation can modulate protein-protein interactions and regulate protein enzymatic activities, stability or subcellular localization. In addition, it can compete with phosphorylation on the same serine or threonine residues, or regulate positively or negatively the phosphorylation of adjacent residues. As such, O-GlcNAcylation is a major actor in the regulation of cell signaling and has been implicated in numerous physiological and pathological processes. A large body of evidence have indicated that increased O-GlcNAcylation participates in the deleterious effects of glucose (glucotoxicity) in metabolic diseases. However, recent studies using mice models with OGT or OGA knock-out in different tissues have shown that O-GlcNAcylation protects against various cellular stresses, and indicate that both increase and decrease in O-GlcNAcylation have deleterious effects on the regulation of energy homeostasis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33670203",
+    "pmid": "33670203",
+    "pmcid": "PMC7916958",
+    "doi": "10.3390/insects12020152",
+    "year": "2021",
+    "first_publication_date": "2021-02-11",
+    "journal": "Insects",
+    "title": "Sublethal Exposure Effects of the Neonicotinoid Clothianidin Strongly Modify the Brain Transcriptome and Proteome in the Male Moth Agrotis ipsilon.",
+    "abstract": "Insect pest management relies mainly on neurotoxic insecticides, including neonicotinoids such as clothianidin. The residual accumulation of low concentrations of these insecticides can have positive effects on target pest insects by enhancing various life traits. Because pest insects often rely on sex pheromones for reproduction and olfactory synaptic transmission is cholinergic, neonicotinoid residues could indeed modify chemical communication. We recently showed that treatments with low doses of clothianidin could induce hormetic effects on behavioral and neuronal sex pheromone responses in the male moth, Agrotis ipsilon. In this study, we used high-throughput RNAseq and proteomic analyses from brains of A. ipsilon males that were intoxicated with a low dose of clothianidin to investigate the molecular mechanisms leading to the observed hormetic effect. Our results showed that clothianidin induced significant changes in transcript levels and protein quantity in the brain of treated moths: 1229 genes and 49 proteins were differentially expressed upon clothianidin exposure. In particular, our analyses highlighted a regulation in numerous enzymes as a possible detoxification response to the insecticide and also numerous changes in neuronal processes, which could act as a form of acclimatization to the insecticide-contaminated environment, both leading to enhanced neuronal and behavioral responses to sex pheromone.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41936590",
+    "pmid": "41936590",
+    "pmcid": "PMC13050799",
+    "doi": "10.1038/s41368-026-00431-w",
+    "year": "2026",
+    "first_publication_date": "2026-04-06",
+    "journal": "International journal of oral science",
+    "title": "OGT mediates O-GlcNAcylation of MEIS2 and affects palatal osteogenic development.",
+    "abstract": "Post-translational modifications (PTMs) have been gradually elucidated in congenital malformations such as cleft palate. Among them, O-GlcNAcylation as a dynamic PTM of proteins regulates various critical biological processes including transcription, translation, and cell fate determination. In this study, a substantial decline in O-linked β-D-N-acetylglucosamine (O-GlcNAc) levels was detected within the palatine plates of all-trans retinoic acid (atRA)-induced cleft palate mice. The role of O-GlcNAc transferase (OGT), the sole enzyme responsible for catalyzing O-GlcNAcylation, was investigated in the process of palatal development. In a zebrafish model, the loss of O-GlcNAc resulted in an elevated prevalence of cleft palate and compromised palatal bone formation. Mechanistically, O-GlcNAcylation of myeloid ecotropic viral integration site 2 (MEIS2), which is mediated by OGT, was found to maintain osteogenic homeostasis by modulating its protein stability through inhibition of ubiquitination. Notably, the serine 237 residue (Ser237) was identified as a critical site for MEIS2 O-GlcNAcylation. Together, the present study uncovers the important function of MEIS2 O-GlcNAcylation in palatal bone development and establishes a novel theoretical framework for understanding the regulatory network of palatal development. This finding may provide novel avenues for the future diagnosis and prevention of cleft palate.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42759512",
+    "pmid": "42759512",
+    "pmcid": "PMC13685718",
+    "doi": "10.1016/j.cmet.2026.08.018",
+    "year": "2026",
+    "first_publication_date": "2026-09-18",
+    "journal": "Cell metabolism",
+    "title": "Glutamine metabolism as a rheostat of CD4+ T cell pathogenic function in metabolic dysfunction-associated steatotic liver disease.",
+    "abstract": "Metabolic dysfunction-associated steatotic liver disease (MASLD) severity is independently linked with pathogenic CD4+ T cell responses and skewed hepatic glutamine (Gln) metabolism. Whether these processes interact to drive disease progression remains unclear. Here, we identify hepatic Gln depletion as a key feature of steatohepatitis that is linked with increased hepatic CD4+ T cell inflammation and hepatocellular damage in humans. In complementary mouse models, both total hepatic and hepatic CD4+ T cell Gln levels were similarly reduced. Restoration of hepatic Gln through supplementation selectively restrained hepatic CD4+ T cell inflammatory programs and alleviated hepatocellular damage and disease severity. Mechanistically, T cell-intrinsic Gls1-mediated glutaminolysis limited O-GlcNAcylation to dampen pathogenic CD4+ T cell inflammation. Importantly, Gln treatment dampened CD4+ T cell-mediated injury in human liver organoids. Together, these findings establish hepatic CD4+ T cell-intrinsic Gln metabolism as a critical rheostat of pathogenic inflammation in MASLD and invoke metabolism-targeted strategies to restrict disease progression.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37453647",
+    "pmid": "37453647",
+    "pmcid": "PMC10382944",
+    "doi": "10.1016/j.molmet.2023.101776",
+    "year": "2023",
+    "first_publication_date": "2023-07-13",
+    "journal": "Molecular metabolism",
+    "title": "Hepatocyte-specific O-GlcNAc transferase downregulation ameliorates nonalcoholic steatohepatitis by improving mitochondrial function.",
+    "abstract": "Objective O-GlcNAcylation is a post-translational modification that directly couples the processes of nutrient sensing, metabolism, and signal transduction, affecting protein function and localization, since the O-linked N-acetylglucosamine moiety comes directly from the metabolism of glucose, lipids, and amino acids. The addition and removal of O-GlcNAc of target proteins are mediated by two highly conserved enzymes: O-linked N-acetylglucosamine (O-GlcNAc) transferase (OGT) and O-GlcNAcase (OGA), respectively. Deregulation of O-GlcNAcylation has been reported to be associated with various human diseases such as cancer, diabetes, and cardiovascular diseases. The contribution of deregulated O-GlcNAcylation to the progression and pathogenesis of NAFLD remains intriguing, and a better understanding of its roles in this pathophysiological context is required to uncover novel avenues for therapeutic intervention. By using a translational approach, our aim is to describe the role of OGT and O-GlcNAcylation in the pathogenesis of NAFLD. Methods We used primary mouse hepatocytes, human hepatic cell lines and in vivo mouse models of steatohepatitis to manipulate O-GlcNAc transferase (OGT). We also studied OGT and O-GlcNAcylation in liver samples from different cohorts of people with NAFLD. Results O-GlcNAcylation was upregulated in the liver of people and animal models with steatohepatitis. Downregulation of OGT in NAFLD-hepatocytes improved diet-induced liver injury in both in vivo and in vitro models. Proteomics studies revealed that mitochondrial proteins were hyper-O-GlcNAcylated in the liver of mice with steatohepatitis. Inhibition of OGT is able to restore mitochondrial oxidation and decrease hepatic lipid content in in vitro and in vivo models of NAFLD. Conclusions These results demonstrate that deregulated hyper-O-GlcNAcylation favors NAFLD progression by reducing mitochondrial oxidation and promoting hepatic lipid accumulation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40830102",
+    "pmid": "40830102",
+    "pmcid": "PMC12365020",
+    "doi": "10.1038/s41467-025-63085-y",
+    "year": "2025",
+    "first_publication_date": "2025-08-19",
+    "journal": "Nature communications",
+    "title": "O-GlcNAc transferase plays dual antiviral roles by integrating innate immunity and lipid metabolism.",
+    "abstract": "Viral infection induces robust reprogramming of metabolic pathways in host cells. However, whether host metabolic enzymes detect viral components remains unknown. Our group and others previously identified O-GlcNAc transferase (OGT), an important glucose metabolic enzyme, as a crucial mediator of the antiviral immune responses. Here, by studying a mouse model with a catalytically impaired OGT, we discover a catalytic activity-independent function of OGT in restraining influenza A virus (IAV) infection in addition to its catalytic activity-dependent effect on MAVS-mediated antiviral immunity. Biochemical studies reveal a critical antiviral effect based on OGT interacting with IAV genomic RNA that requires its N-terminal tetracopeptide repeat-4 motif. This interaction causes the translocation of nuclear OGT to cytosolic lipid droplets (LDs) to destabilize LDs-coating perilipin 2, thereby limiting LDs accumulation and in turn virus replication. In sum, our findings reveal OGT as a multifaceted metabolic sensor that integrates MAVS signaling and lipid metabolism to combat viral infection.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36040257",
+    "pmid": "36040257",
+    "pmcid": "PMC9387208",
+    "doi": "10.1002/pro.4408",
+    "year": "2022",
+    "first_publication_date": "2022-09-01",
+    "journal": "Protein science : a publication of the Protein Society",
+    "title": "Compendium of proteins containing segments that exhibit zero-tolerance to amino acid variation in humans.",
+    "abstract": "Genetic missense tolerance ratio (MTR) analysis systematically evaluates all possible segments in a given protein-encoding transcript found in the human population. This method scores each segment for the number of observed missense variants versus the number of silent mutations in that same segment. An MTR score of 0 indicates that no missense mutations are observed within a given segment. This is indicative of evolutionary purifying selection, which excludes mutations in that segment from the general human population. Here, we conducted MTR analysis on each of the roughly 20,000 protein-encoding human genes. It was seen that there are 257 genes with at least one 31-residue encoding segment with MTR = 0 (1.3% of all human genes). The proteins encoded by these 257 genes were tabulated along with information regarding the sequence location of each intolerant segment, the likely function of the protein, and so forth. The most functionally-enriched family among these proteins is a collection of several dozen proteins that are directly involved in RNA splicing. Some of the other proteins with zero-tolerance segments have thus far escaped significant characterization. Indeed, while a number of these proteins have previously been genetically linked to human disorders, many have not. We hypothesize that this compendium of human proteins with zero-tolerance segments can be used to complement disease mutation data as a pointer to genes and proteins that are associated with interesting and underexplored human biology.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32442087",
+    "pmid": "32442087",
+    "pmcid": "PMC8033973",
+    "doi": "10.2174/1570159x18666200522202319",
+    "year": "2021",
+    "first_publication_date": "2021-01-01",
+    "journal": "Current neuropharmacology",
+    "title": "The Dawn of Mitophagy: What Do We Know by Now?",
+    "abstract": "Mitochondria are essential organelles for healthy eukaryotic cells. They produce energyrich phosphate bond molecules (ATP) through oxidative phosphorylation using ionic gradients. The presence of mitophagy pathways in healthy cells enhances cell protection during mitochondrial damage. The PTEN-induced putative kinase 1 (PINK1)/Parkin-dependent pathway is the most studied for mitophage. In addition, there are other mechanisms leading to mitophagy (FKBP8, NIX, BNIP3, FUNDC1, BCL2L13). Each of these provides tethering of a mitochondrion to an autophagy apparatus via the interaction between receptor proteins (Optineurin, p62, NDP52, NBR1) or the proteins of the outer mitochondrial membrane with ATG9-like proteins (LC3A, LC3B, GABARAP, GABARAPL1, GATE16). Another pathogenesis of mitochondrial damage is mitochondrial depolarization. Reactive oxygen species (ROS) antioxidant responsive elements (AREs) along with antioxidant genes, including pro-autophagic genes, are all involved in mitochondrial depolarization. On the other hand, mammalian Target of Rapamycin Complex 1 (mTORC1) and AMP-dependent kinase (AMPK) are the major regulatory factors modulating mitophagy at the post-translational level. Protein-protein interactions are involved in controlling other mitophagy processes. The objective of the present review is to analyze research findings regarding the main pathways of mitophagy induction, recruitment of the autophagy machinery, and their regulations at the levels of transcription, post-translational modification and protein-protein interaction that appeared to be the main target during the development and maturation of neurodegenerative disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34547820",
+    "pmid": "34547820",
+    "pmcid": "PMC11648924",
+    "doi": "10.1111/jgh.15690",
+    "year": "2021",
+    "first_publication_date": "2021-10-10",
+    "journal": "Journal of gastroenterology and hepatology",
+    "title": "O-GlcNAcylation inhibits hepatic stellate cell activation.",
+    "abstract": "Background and aim Protein O-GlcNAcylation is a critical post-translational modification regulating gene expression and fundamental cell functions. O-GlcNAc transferase (OGT) emerged as a key regulator of liver pathophysiology and disease. In this study, we aimed to evaluate the role of OGT in hepatic stellate cells (HSCs) and its consequent role in liver fibrosis. Methods Primary HSCs were isolated from C57/B6 mice. Cell morphology and α-SMA immunofluorescence staining were observed under scanning confocal microscope. Transcriptomic profile was evaluated by RNAseq (Illumina). Promoter activity was examined by luciferase and β--Galactosidase reporter assays. Liver fibrosis mouse models were induced either by intraperitoneal injection of CCl4 at 3 times/week for 4 weeks or by feeding with methionine and choline deficient (MCD) diet for 4 weeks. Results OGT protein expression and protein O-GlcNAcylation were significantly decreased in CCl4 - or MCD diet-induced liver fibrosis as compared with normal liver in mice. OGT expression and protein O-GlcNAcylation were also decreased in primary HSCs isolated from liver with CCl4 -induced fibrosis compared with those from normal liver. RNA-seq showed that OGT knockdown in HSCs modulated key signaling pathways involved in HSC activation. Promoter sequence analysis of the differentially expressed genes predicted serum response factor (SRF) as a key transcription factor regulated by OGT. Luciferase reporter assay confirmed that OGT repressed activity of SRF to induce α-SMA transcription. Mutations of specific O-GlcNAcylation sites on SRF increased its transcriptional activity, validating negative regulation of SRF by OGT-mediated O-GlcNAcylation. Conclusions Our results suggest that OGT functions as a negative regulator of HSC activation by promoting SRF O-GlcNAcylation to protect against liver fibrosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40852041",
+    "pmid": "40852041",
+    "pmcid": "PMC12368498",
+    "doi": "10.1093/pcmedi/pbaf017",
+    "year": "2025",
+    "first_publication_date": "2025-07-11",
+    "journal": "Precision clinical medicine",
+    "title": "Glycosylation in kidney diseases.",
+    "abstract": "Protein glycosylation is a critical post-translational modification that influences protein folding, localization, stability, and functional interactions by attaching glycans to specific sites. This process is crucial for biological functions of glycoproteins, and aberrant glycosylation can lead to genetic disorders, immune system issues, and multi-organ pathologies. Recent advancements in glycoproteomic technologies have made the study of protein glycosylation a key focus for understanding the pathogenesis of kidney diseases. This review provides a comprehensive overview of protein glycosylation mechanisms, its biological roles, molecular pathways, and significant functions in renal physiology and pathology. It specifically highlights the dynamic changes and regulatory networks associated with aberrant glycosylation in kidney diseases such as immunoglobulin A nephropathy, diabetic kidney disease, autosomal dominant polycystic kidney disease, renal cell carcinoma, and acute kidney injury. It also evaluates the clinical applications of related technologies and biomarkers. Additionally, it discusses the challenges in developing glycosylation-targeted therapeutic strategies. Future research should focus on clarifying cell-specific glycosylation regulatory networks in the kidney, integrating glycobiology with multi-omics approaches, and improving precision diagnostics and treatment for kidney diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27629714",
+    "pmid": "27629714",
+    "pmcid": "PMC5039245",
+    "doi": "10.1523/jneurosci.1235-16.2016",
+    "year": "2016",
+    "first_publication_date": "2016-09-01",
+    "journal": "The Journal of neuroscience : the official journal of the Society for Neuroscience",
+    "title": "Schwann Cell O-GlcNAc Glycosylation Is Required for Myelin Maintenance and Axon Integrity.",
+    "abstract": "Unlabelled Schwann cells (SCs), ensheathing glia of the peripheral nervous system, support axonal survival and function. Abnormalities in SC metabolism affect their ability to provide this support and maintain axon integrity. To further interrogate this metabolic influence on axon-glial interactions, we generated OGT-SCKO mice with SC-specific deletion of the metabolic/nutrient sensing protein O-GlcNAc transferase that mediates the O-linked addition of N-acetylglucosamine (GlcNAc) moieties to Ser and Thr residues. The OGT-SCKO mice develop tomaculous demyelinating neuropathy characterized by focal thickenings of the myelin sheath (tomacula), progressive demyelination, axonal loss, and motor and sensory nerve dysfunction. Proteomic analysis identified more than 100 O-GlcNAcylated proteins in rat sciatic nerve, including Periaxin (PRX), a myelin protein whose mutation causes inherited neuropathy in humans. PRX lacking O-GlcNAcylation is mislocalized within the myelin sheath of these mutant animals. Furthermore, phenotypes of OGT-SCKO and Prx-deficient mice are very similar, suggesting that metabolic control of PRX O-GlcNAcylation is crucial for myelin maintenance and axonal integrity. Significance statement The nutrient sensing protein O-GlcNAc transferase (OGT) mediates post-translational O-linked N-acetylglucosamine (GlcNAc) modification. Here we find that OGT functions in Schwann cells (SCs) to maintain normal myelin and prevent axonal loss. SC-specific deletion of OGT (OGT-SCKO mice) causes a tomaculous demyelinating neuropathy accompanied with progressive axon degeneration and motor and sensory nerve dysfunction. We also found Periaxin (PRX), a myelin protein whose mutation causes inherited neuropathy in humans, is O-GlcNAcylated. Importantly, phenotypes of OGT-SCKO and Prx mutant mice are very similar, implying that compromised PRX function contributes to the neuropathy of OGT-SCKO mice. This study will be useful in understanding how SC metabolism contributes to PNS function and in developing new strategies for treating peripheral neuropathy by targeting SC function.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"OGT gene\" OR \"OGT deficiency\" OR \"Intellectual developmental disorder, X-linked 106\"",
+    "query.intr": "\"chloride\" OR \"CHLORIDE ION\" OR \"Chlorine anion\" OR \"chloride(1-)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "65ecb66b4ae1853a2d8b1146e7a73ea09579d5b05ee0f59fe9faff955ba61f01",
+   "fetched_at_utc": "2026-11-20T18:00:14Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,41 @@
+    truth_id     gene            drug                     pct                accumulating_metabolite                           lever_genes steps
+17  TV2-0458      HGD      NITISINONE   4.482294935006723e-05                       homogentisate[c]                                   HPD     1
+45       T10  SLC37A4   EMPAGLIFLOZIN  0.00031376064545047064  1,5-anhydro-D-glucitol 6-phosphate[c]  SLC5A1;SLC5A9;SLC5A2;SLC5A10;SLC5A11     2
+44       T09    G6PC3   EMPAGLIFLOZIN  0.00031376064545047064  1,5-anhydro-D-glucitol 6-phosphate[r]  SLC5A1;SLC5A9;SLC5A2;SLC5A10;SLC5A11     3
+1   TV2-0029    ABCG5       EZETIMIBE                     0.5                                                                                   
+46       T12    DHDDS       MIGLUSTAT                     0.5                                                                                   
+35  TV2-0860     NPC1       MIGLUSTAT                     0.5                                                                                   
+33  TV2-0610     MMUT   METRONIDAZOLE                     0.5                                                                                   
+31  TV2-0571     MMAB   METRONIDAZOLE                     0.5                                                                                   
+30  TV2-0558     MMAA   METRONIDAZOLE                     0.5                                                                                   
+29  TV2-0544     MCEE   METRONIDAZOLE                     0.5                                                                                   
+23  TV2-0522     LDLR      LOMITAPIDE                     0.5                                                                                   
+22  TV2-0521     LDLR       EZETIMIBE                     0.5                                                                                   
+19  TV2-0518     LDLR  BEMPEDOIC ACID                     0.5                                                                                   
+15  TV2-0368     GBA1      VENGLUSTAT                     0.5                                                                                   
+14  TV2-0365     GBA1       MIGLUSTAT                     0.5                                                                                   
+13  TV2-0364     GBA1      ELIGLUSTAT                     0.5                                                                                   
+12  TV2-0084     APRT      FEBUXOSTAT                     0.5                                                                                   
+11  TV2-0083     APRT     ALLOPURINOL                     0.5                                                                                   
+10  TV2-0081     APOB      LOMITAPIDE                     0.5                                                                                   
+9   TV2-0080     APOB       EZETIMIBE                     0.5                                                                                   
+6   TV2-0077     APOB  BEMPEDOIC ACID                     0.5                                                                                   
+4   TV2-0053     AGXT     STIRIPENTOL                     0.5                                                                                   
+3   TV2-0033    ABCG8       EZETIMIBE                     0.5                                                                                   
+47       T14   SRD5A3    ATORVASTATIN                     0.5                                                                                   
+48       T21     PMM2      GOVORESTAT                     0.5                                                                                   
+gene     dev_truth_label 
+FAH      not in dev truth     1
+FH       not in dev truth     1
+G6PC3    not in dev truth    13
+         positive_strict      1
+HGD      positive_strict      1
+SLC37A4  not in dev truth    13
+         positive_strict      1
+dtype: int64
+  cluster_id            view  n_positives  mean_pct  gain_sum                genes  share_of_total_gain
+0      CL070  declared_class            1  0.000045  0.500029                  HGD             0.346663
+1      G6PC3  declared_class            1  0.000314  0.470296                G6PC3             0.326049
+2    SLC37A4  declared_class            1  0.000314  0.470296              SLC37A4             0.326049
+3      CL017  declared_class            6  0.500000  0.000487            APOB;LDLR             0.000338
+4      CL004  declared_class            4  0.500000  0.000371  MCEE;MMAA;MMAB;MMUT             0.000257

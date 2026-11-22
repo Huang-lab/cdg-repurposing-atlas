@@ -1,0 +1,77 @@
+{
+ "run_date_utc": "2026-11-19",
+ "open_targets": {
+  "api": {
+   "x": "26",
+   "y": "9",
+   "z": "0"
+  },
+  "data_version": {
+   "year": "26",
+   "month": "09",
+   "iteration": null
+  },
+  "endpoint": "https://api.platform.opentargets.org/api/v4/graphql",
+  "retrieved_utc": "2026-11-19T22:28:19Z"
+ },
+ "dgidb": {
+  "service": {
+   "version": "v.5.0.13",
+   "dataVersion": "202610"
+  },
+  "endpoint": "https://dgidb.org/api/graphql",
+  "source_versions_used": {
+   "CGI": "2022-02-01",
+   "CIViC": "01-September-2026",
+   "CKB-CORE": "2024-11-27",
+   "COSMIC": "4-Sep-2020",
+   "CancerCommons": "25-Jul-2013",
+   "ChEMBL": "37",
+   "ClearityFoundationBiomarkers": "26-July-2013",
+   "ClearityFoundationClinicalTrial": "15-June-2013",
+   "ClinPGx": "20260831",
+   "DTC": "2020-09-02",
+   "DoCM": "2024-10-02",
+   "Drug Repurposing Hub": "20250818",
+   "FDA": "01-September-2026",
+   "GuideToPharmacology": "2026.2",
+   "MOAlmanac": "2026-08-02",
+   "MyCancerGenome": "20-Jun-2017",
+   "MyCancerGenomeClinicalTrial": "30-Feburary-2014",
+   "NCI": "14-September-2017",
+   "OncoKB": "23-July-2020",
+   "PRISM": "20-Jan-2020",
+   "TALC": "12-May-2016",
+   "TEND": "01-Aug-2011",
+   "TTD": "2020.06.01",
+   "TdgClinicalTrial": "Jan-2014"
+  },
+  "retrieved_utc": "2026-11-19T22:32:26Z"
+ },
+ "chembl_rest": {
+  "endpoint": "https://www.ebi.ac.uk/chembl/api/data",
+  "release": "ChEMBL_37",
+  "release_date": "2026-05-01",
+  "cached_responses": 638
+ },
+ "uniprot": {
+  "endpoint": "https://rest.uniprot.org/uniprotkb/search",
+  "release": "2026_04",
+  "release_date": "04-November-2026",
+  "fetched_utc": "2026-11-19T22:31:55Z"
+ },
+ "pubchem": {
+  "endpoint": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/protein/accession/{acc}/concise/JSON",
+  "retrieved_utc": null
+ },
+ "pharos": {
+  "endpoint": "https://pharos-api.ncats.io/graphql",
+  "retrieved_utc": null
+ },
+ "omnipath": {
+  "endpoint": "https://omnipathdb.org/interactions",
+  "server": "omnipath-server 0.1.5 (as reported on 2026-11-19)",
+  "retrieved_utc": "2026-11-19T22:38:21Z",
+  "signor_via": "OmniPath (SIGNOR is one integrated resource)"
+ }
+}

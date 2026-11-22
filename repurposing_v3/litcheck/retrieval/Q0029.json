@@ -1,0 +1,192 @@
+{
+ "pair_id": "Q0029",
+ "gene": "DPM2",
+ "intervention_id": "N:1286",
+ "intervention_name": "nickel atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "O94777",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Dolichol-phosphate mannose synthase subunit 2"
+   ],
+   "alternative_short": [
+    "DPM synthase subunit 2"
+   ],
+   "recommended": "Dolichol phosphate-mannose biosynthesis regulatory protein",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1U"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28112",
+  "chebi_label": "nickel atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "DPM2",
+   "Dolichol phosphate-mannose biosynthesis regulatory protein",
+   "Dolichol-phosphate mannose synthase subunit 2",
+   "DPM synthase subunit 2"
+  ],
+  "intervention_terms": [
+   "nickel atom",
+   "nickel",
+   "niquel",
+   "niccolum",
+   "Raney alloy"
+  ],
+  "condition_terms": [
+   "DPM2",
+   "Congenital disorder of glycosylation 1U"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"DPM2\" OR \"Dolichol phosphate-mannose biosynthesis regulatory protein\" OR \"Dolichol-phosphate mannose synthase subunit 2\" OR \"DPM synthase subunit 2\") AND TITLE_ABS:(\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a7903117ce318005044e510d5b19a71c52588808310d4b07a82a3ac9cb490fe5",
+   "fetched_at_utc": "2026-11-20T17:48:55Z"
+  },
+  "q2": {
+   "query": "(\"DPM2\" OR \"Dolichol phosphate-mannose biosynthesis regulatory protein\" OR \"Dolichol-phosphate mannose synthase subunit 2\" OR \"DPM synthase subunit 2\") AND (\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 4,
+   "n_returned": 4,
+   "message": "",
+   "cache_key": "bde01d520ca9f700a919bcc13695a4e8a53469884d19c85d3ba549d7d97e6a16",
+   "fetched_at_utc": "2026-11-20T17:48:59Z"
+  },
+  "n_records": 4,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37859764",
+    "pmid": "37859764",
+    "pmcid": "PMC10583573",
+    "doi": "10.3389/fnins.2023.1172016",
+    "year": "2023",
+    "first_publication_date": "2023-10-04",
+    "journal": "Frontiers in neuroscience",
+    "title": "Intracellular traffic and polarity in brain development.",
+    "abstract": "Neurons forming the human brain are generated during embryonic development by neural stem and progenitor cells via a process called neurogenesis. A crucial feature contributing to neural stem cell morphological and functional heterogeneity is cell polarity, defined as asymmetric distribution of cellular components. Cell polarity is built and maintained thanks to the interplay between polarity proteins and polarity-generating organelles, such as the endoplasmic reticulum (ER) and the Golgi apparatus (GA). ER and GA affect the distribution of membrane components and work as a hub where glycans are added to nascent proteins and lipids. In the last decades our knowledge on the role of polarity in neural stem and progenitor cells have increased tremendously. However, the role of traffic and associated glycosylation in neural stem and progenitor cells is still relatively underexplored. In this review, we discuss the link between cell polarity, architecture, identity and intracellular traffic, and highlight how studies on neurons have shaped our knowledge and conceptual framework on traffic and polarity. We will then conclude by discussing how a group of rare diseases, called congenital disorders of glycosylation (CDG) offers the unique opportunity to study the contribution of traffic and glycosylation in the context of neurodevelopment.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28743912",
+    "pmid": "28743912",
+    "pmcid": "PMC5526996",
+    "doi": "10.1038/s41467-017-00187-2",
+    "year": "2017",
+    "first_publication_date": "2017-07-25",
+    "journal": "Nature communications",
+    "title": "Structural basis for dolichylphosphate mannose biosynthesis.",
+    "abstract": "Protein glycosylation is a critical protein modification. In biogenic membranes of eukaryotes and archaea, these reactions require activated mannose in the form of the lipid conjugate dolichylphosphate mannose (Dol-P-Man). The membrane protein dolichylphosphate mannose synthase (DPMS) catalyzes the reaction whereby mannose is transferred from GDP-mannose to the dolichol carrier Dol-P, to yield Dol-P-Man. Failure to produce or utilize Dol-P-Man compromises organism viability, and in humans, several mutations in the human dpm1 gene lead to congenital disorders of glycosylation (CDG). Here, we report three high-resolution crystal structures of archaeal DPMS from Pyrococcus furiosus, in complex with nucleotide, donor, and glycolipid product. The structures offer snapshots along the catalytic cycle, and reveal how lipid binding couples to movements of interface helices, metal binding, and acceptor loop dynamics to control critical events leading to Dol-P-Man synthesis. The structures also rationalize the loss of dolichylphosphate mannose synthase function in dpm1-associated CDG.The generation of glycolipid dolichylphosphate mannose (Dol-P-Man) is a critical step for protein glycosylation and GPI anchor synthesis. Here the authors report the structure of dolichylphosphate mannose synthase in complex with bound nucleotide and donor to provide insight into the mechanism of Dol-P-Man synthesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "19214747",
+    "pmid": "19214747",
+    "pmcid": "PMC4608381",
+    "doi": "10.1007/s10719-008-9214-9",
+    "year": "2009",
+    "first_publication_date": "2009-02-12",
+    "journal": "Glycoconjugate journal",
+    "title": "Cloning and expression of mannosylphospho dolichol synthase from bovine adrenal medullary capillary endothelial cells.",
+    "abstract": "Mannosylphospho dolichol synthase (DPMS) is a critical enzyme in the biosynthesis of lipid-linked oligosaccharide (LLO; Glc(3)Man(9)GlcNAc(2)-PP-Dol), a pre-requisite for asparagine-linked (N-linked) protein glycosylation. We have shown earlier that DPMS is important for angiogenesis, i.e., endothelial cell proliferation. This is true when cAMP is used for intracellular signaling. During cAMP signaling, DPMS is activated and ER stress is reduced. To understand the activation of DPMS at the molecular level we have isolated a cDNA clone for the DPMS gene (bDPMS) from the capillary endothelial cells of bovine adrenal medulla. DNA sequencing and the deduced amino acid sequence have established that bDPMS has a motif to be phosphorylated by cAMP-dependent protein kinase (PKA). Based on the sequence information Serine 165 has been found to be the phosphorylation target in bDPMS. Hydropathy Index when plotted against amino acid number indicates the presence of a hydrophobic region around the amino acid residues 120-160, supporting that bDPMS has one membrane spanning region. The recombinant bDPMS has now been purified as His-tag protein with an apparent molecular weight of M (r) 33 kDa. Additionally, we show here that overexpression of DPMS is indeed angiogenic. The capillary endothelial cells proliferate at a higher rate carrying the DPMS overexpression plasmid over the parental cells or the vector.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7166345",
+    "pmid": "",
+    "pmcid": "PMC7166345",
+    "doi": "",
+    "year": "2009",
+    "first_publication_date": "2009-06-15",
+    "journal": "Journal of thrombosis and haemostasis : JTH",
+    "title": "Posters",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 4
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"DPM2\" OR \"Congenital disorder of glycosylation 1U\"",
+    "query.intr": "\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0e12440e5934dd2e6c4f5a478cec3d5400c782e0202c5f31db77f662aaea47b5",
+   "fetched_at_utc": "2026-11-20T17:48:59Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

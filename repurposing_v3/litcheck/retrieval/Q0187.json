@@ -1,0 +1,414 @@
+{
+ "pair_id": "Q0187",
+ "gene": "PIGM",
+ "intervention_id": "N:1062",
+ "intervention_name": "H+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9H3S5",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GPI mannosyltransferase I",
+    "Phosphatidylinositol-glycan biosynthesis class M protein"
+   ],
+   "alternative_short": [
+    "GPI-MT-I",
+    "PIG-M"
+   ],
+   "recommended": "GPI alpha-1,4-mannosyltransferase I, catalytic subunit",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Glycosylphosphatidylinositol biosynthesis defect 1"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:24636",
+  "chebi_label": "proton",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGM",
+   "GPI alpha-1,4-mannosyltransferase I, catalytic subunit",
+   "GPI mannosyltransferase I",
+   "Phosphatidylinositol-glycan biosynthesis class M protein",
+   "GPI-MT-I",
+   "PIG-M"
+  ],
+  "intervention_terms": [
+   "proton",
+   "protium",
+   "protium(1+)"
+  ],
+  "condition_terms": [
+   "PIGM",
+   "Glycosylphosphatidylinositol biosynthesis defect 1"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGM\" OR \"GPI alpha-1,4-mannosyltransferase I, catalytic subunit\" OR \"GPI mannosyltransferase I\" OR \"Phosphatidylinositol-glycan biosynthesis class M protein\" OR \"GPI-MT-I\" OR \"PIG-M\") AND TITLE_ABS:(\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "dab30c0fbb16b9633613061e7e62e087456d16a073a66a72d6f6e7967f8c0ee1",
+   "fetched_at_utc": "2026-11-20T17:59:13Z"
+  },
+  "q2": {
+   "query": "(\"PIGM\" OR \"GPI alpha-1,4-mannosyltransferase I, catalytic subunit\" OR \"GPI mannosyltransferase I\" OR \"Phosphatidylinositol-glycan biosynthesis class M protein\" OR \"GPI-MT-I\" OR \"PIG-M\") AND (\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 72,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "b255a76d68a4c66dc5ed40b0667f41b6b357974f336689b3e19bd9b077715e04",
+   "fetched_at_utc": "2026-11-20T17:59:14Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "34689094",
+    "pmid": "34689094",
+    "pmcid": "",
+    "doi": "10.1016/j.saa.2021.120496",
+    "year": "2022",
+    "first_publication_date": "2021-10-14",
+    "journal": "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",
+    "title": "Tactfully unveiling the effect of solvent polarity on the ESIPT mechanism and photophysical property of the 3-hydroxylflavone derivative.",
+    "abstract": "In this contribution, the solvent effects on the excited-state intramolecular proton transfer (ESIPT) and photophysical properties of 2-(4-(diphenylamine)phenyl)-3-hydroxy-4H-chromen-4-one (3HF-OH, Dyes Pigm. 2021, 184, 108865) in the dimethylsulfoxide (DMSO), acetonitrile (ACN), dichloromethane (DCM) and cyclohexane (CYH) phases have been comprehensively explored by using the density functional theory (DFT) and time-dependent density functional theory (TD-DFT) methods. The obtained bond lengths, bond angles and infrared (IR) vibration analysis related to the intramolecular hydrogen bond (IHB) reveal that the IHB intensity of 3HF-OH is weakened as the solvent polarity increased. Besides, the ESIPT process changes from the endothermic to the exothermic with the enlargement of solvent polarity, and the reaction barrier increases gradually. It is worth noting that the molecular configuration torsion of 3HF-OH is gradually intensified with the decline of solvent polarity, which aggravates the twisted intramolecular charge transfer (TICT) state and thereby partially attenuates the short-wavelength fluorescence of 3HF-OH in the CYH solvent. In addition to these, the structural torsion has restrained the occurrence of the ESIPT behavior by means of elevating the energy barrier. This theoretical research would provide valuable guidance for regulating and controlling the photophysical behavior of compounds via the strategy of changing solvent polarity.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "31718974",
+    "pmid": "31718974",
+    "pmcid": "",
+    "doi": "10.1016/j.saa.2019.117734",
+    "year": "2020",
+    "first_publication_date": "2019-11-02",
+    "journal": "Spectrochimica acta. Part A, Molecular and biomolecular spectroscopy",
+    "title": "Is excited state intramolecular proton transfer frustrated in 10-hydroxy-11H-benzo[b]fluoren-11-one?",
+    "abstract": "Recently, Piechowska and coworker found that hydroxybenzofluorenone 10-hydroxy11H-benzo[b]fluoren-11-one (10-HHBF) does not show dual fluorescence, which is in contrast to its well-known analogue 1-hydroxy-11H-benzo[b]fluoren-11-one (1-HHBF) [Dyes Pigm. 2019, 165, 346-353.]. Based on the increased donor-acceptor distance and the lower stability of the excited state tautomer of former, they believe that different from 1-HHBF, ESIPT is not occurring in 10-HHBF. In the preset work, in order to clarify whether ESIPT would take place in 10-HHBF, we have optimized the four-state geometrical structures (ground state S0, first singlet excited state S1, transition state S1-TS and after proton transfer S1-PT), carried out the Natural Population Analysis and scanned the ground-state and excited-state potential energy curves of 1-HHBF and 10-HHBF at TD-CAM-B3LYP/6-311 + g(2d,2p)/IEFPCM (cyclohexane) theory level. It is found that ESIPT should take place in both 1-HHBF and 10-HHBF and the Gibbs free energy diagram further indicates that the ESIPT process is more favorable in 10-HHBF than in 1-HHBF.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42273170",
+    "pmid": "42273170",
+    "pmcid": "PMC13249393",
+    "doi": "10.1016/j.dyepig.2026.113701",
+    "year": "2026",
+    "first_publication_date": "2026-03-12",
+    "journal": "Dyes and pigments : an international journal",
+    "title": "Annulated cationic tetramethyl indo(di)carbocyanine dyes exhibit potent dark cytotoxicity in cancer cells.",
+    "abstract": "We report the synthesis, characterization, and biological evaluation of a new series of chain-substituted pentamethine cyanine dyes, including annulated cationic derivatives. Palladium-catalyzed Sonogashira coupling of γ-bromo-substituted pentamethine cyanine (Cy5) dyes with electron-neutral or weakly donating arylalkynes yielded the expected linear products, whereas strongly electron-donating arylalkynes produced annulated dyes with blue-shifted absorption and pH-responsive \"turn-on\" fluorescence with pKa values between 4.9 and 6.3. Anionic sulfonated dyes were biocompatible, while cationic N-methyl derivatives selectively localized to mitochondria and exhibited potent dark cytotoxicity in multiple cancer cell lines, with submicromolar IC50 values and some cases selectivity over a noncancerous cell-line. Fluorescence microscopy confirmed mitochondrial targeting, and reactive oxygen species (ROS) imaging demonstrated dose-dependent induction of oxidative stress. Seahorse Mito-Stress and Glyco-Stress assays revealed mild mitochondrial uncoupling by the cationic annulated dyes, leading to increased basal and maximal respiration and compensatory glycolytic activity. Collectively, these findings highlight the potential of these new annulated cationic cyanine dyes as mitochondria-targeting cytotoxic agents with pH-responsive fluorescence properties.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41657217",
+    "pmid": "41657217",
+    "pmcid": "PMC13148429",
+    "doi": "10.1017/erm.2026.10036",
+    "year": "2026",
+    "first_publication_date": "2026-02-09",
+    "journal": "Expert reviews in molecular medicine",
+    "title": "Protein Lactylation in Liver Disease: A Comprehensive Review.",
+    "abstract": "Background Lactate, generated through glycolysis, plays a dual role as both a metabolic substrate and a signalling molecule, influencing cellular functions in pathophysiological scenarios. Protein lactylation, a recently identified form of post-translational modification mediated by lactate, has garnered significant and increasing attention. Globally, hepatic disorders pose a significant public health burden, frequently involving disruptions in glucose metabolism and consequent lactate buildup. Methods This comprehensive review examines the discovery, regulatory mechanisms and pathogenic roles of lactylation in diverse liver disorders, while critically evaluating emerging lactylation-targeted therapeutics to guide future translational research. Results Lactylation modifications play a pivotal role in various pathophysiological processes, including hepatic inflammation, liver fibrosis, ischaemic injury, tumour growth and metastasis. Conclusions Modulation of lactylation pathways, coupled with pharmacological control of lactate synthesis and shuttling, emerges as a strategic approach to liver disease therapeutics.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39594423",
+    "pmid": "39594423",
+    "pmcid": "PMC11590968",
+    "doi": "10.3390/antiox13111281",
+    "year": "2024",
+    "first_publication_date": "2024-10-23",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Curcumin's Radioprotective Effects on Zebrafish Embryos.",
+    "abstract": "Radiation modifiers are largely studied for their contribution to enlarging the treatment window. Curcumin is already known for its antioxidant properties; however, its role as a radioprotector in preclinical studies is affected by the well-known low absorption and bioavailability of curcumin. In this study, curcumin's radioprotection ability has been evaluated in zebrafish larvae, by taking advantage of quantifying curcumin absorption and evaluating its fluorescence in transparent embryos. A curcumin range of 1-10 μM was tested to select the non-toxic concentrations to be used for a pre-treatment of photon beam irradiation using a 2-15 Gy range of doses. The post-treatment analysis within 120 h post-fertilization (hpf) included an assessment of mortality and malformation rates and behavioral and gene expression analysis. A total of 2.5 and 5 μM of curcumin pre-treatment showed a radioprotective role, significantly reducing the frequency of embryo malformations and damaged entities. This sparing effect disappeared using 15 Gy, showing the radiation effect's prevalence. Gene expression analysis reconducted this radioprotective ability for antioxidant gene network activation. The curcumin-induced activation of the antioxidant gene network promoted radioprotection in zebrafish.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34366501",
+    "pmid": "34366501",
+    "pmcid": "PMC8345024",
+    "doi": "10.1016/j.dyepig.2021.109629",
+    "year": "2021",
+    "first_publication_date": "2021-07-06",
+    "journal": "Dyes and pigments : an international journal",
+    "title": "NIR-emitting styryl dyes with large Stokes' shifts for imaging application: From cellular plasma membrane, mitochondria to Zebrafish neuromast.",
+    "abstract": "Near-infrared (NIR) emitting probes with very large Stokes' shifts play a crucial role in bioimaging applications, as the optical signals in this region exhibit high signal to background ratio and allow deeper tissue penetration. Herein we illustrate NIR-emitting probe 2 with very large Stokes' shifts (Δλ ≈ 260 - 272 nm) by integrating the excited-state intramolecular proton transfer (ESIPT) unit 2-(2'-hydroxyphenyl)benzoxazole (HBO) into a pyridinium derived cyanine. The ESIPT not only enhances the Stokes' shifts but also improves the quantum efficiency of the probe 2 (фfl = 0.27 - 0.40 in DCM). The application of 2 in live cells imaging reveals that compound 2 stains mitochondria in eukaryotic cells, normal human lungs fibroblast (NHLF), Zebrafish's neuromast hair cells, and support cells, and inner plasma membrane in prokaryotic cells, Escherichia coli (E. coli).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41168095",
+    "pmid": "41168095",
+    "pmcid": "PMC13247534",
+    "doi": "10.1093/jxb/eraf481",
+    "year": "2026",
+    "first_publication_date": "2026-06-01",
+    "journal": "Journal of experimental botany",
+    "title": "Mysterious giants in the world of lipids: long linear isoprenoid functions in plant physiology and reproduction.",
+    "abstract": "Isoprenoids, sometimes also called terpenoids, form a large and diversified family of natural compounds. All isoprenoids are synthesized from a branched five-carbon isoprene unit, which is derived in plants in the cytoplasmic/endoplasmic reticulum (ER)/peroxisome mevalonic acid (MVA) pathway and plastidial methylerythritol phosphate (MEP) pathway. The isoprene unit modules in isoprenoid molecules may be arranged in various ways, the relatively simplest being iterative head-to-tail condensation. Long-chain linear polymers derived in this manner are present in plastidial membranes, where they play a role in photosynthesis. Long-chain linear isoprenoid polymers synthesized on the MVA pathway are also found in the ER membrane (dolichols) and mitochondrial inner membrane [all-trans(E)-nonaprenol trivial name solanesol or all-trans(E)-decaprenol trivial name spadicol]. Both dolichol and solanesol play crucial roles in eukaryotic metabolism: dolichol serves as a cofactor in protein glycosylation and glycosylphosphatidylinositol (GPI) anchor synthesis, while solanesol (or spadicol) acts as the side chain of ubiquinone in electron transport during cellular respiration. Some new roles of the long-chain linear isoprenoid compounds in plants may also be anticipated based on in vivo work on yeast and in vitro biophysical experiments. This review focuses on the known and emerging roles of these compounds in the context of plant physiology and sexual reproduction.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38092793",
+    "pmid": "38092793",
+    "pmcid": "PMC10719284",
+    "doi": "10.1038/s41598-023-48925-5",
+    "year": "2023",
+    "first_publication_date": "2023-12-13",
+    "journal": "Scientific reports",
+    "title": "Identification of hub genes and their expression profiling for predicting buffalo (Bubalus bubalis) semen quality and fertility.",
+    "abstract": "Sperm transcriptomics provide insights into subtle differences in sperm fertilization competence. For predicting the success of complex traits like male fertility, identification of hub genes involved in various sperm functions are essential. The bulls from the transcriptome profiled samples (n = 21), were grouped into good and poor progressive motility (PM), acrosome integrity (AI), functional membrane integrity (FMI) and fertility rate (FR) groups. The up-regulated genes identified in each group were 87, 470, 1715 and 36, respectively. Gene networks were constructed using up- and down-regulated genes from each group. The top clusters from the upregulated gene networks of the PM, AI, FMI and FR groups were involved in tyrosine kinase (FDR = 1.61E-11), apoptosis (FDR = 1.65E-8), translation (FDR = 2.2E-16) and ribosomal pathway (FDR = 1.98E-21), respectively. From the clusters, the hub genes were identified and validated in a fresh set of semen samples (n = 12) using RT-qPCR. Importantly, the genes (fold change) RPL36AL (14.99) in AI, EIF5A (54.32) in FMI, and RPLP0 (8.55) and RPS28 (13.42) in FR were significantly (p < 0.05) up-regulated. The study suggests that the expression levels of MAPK3 (PM), RPL36AL + RPS27A or RPL36AL + EXT2 (AI), RPL36AL or RPS27A (FMI) and RPS18 + RPS28 (FR) are potential markers for diagnosing the semen quality and fertility status of bulls which can be used for the breeding program.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32382200",
+    "pmid": "32382200",
+    "pmcid": "PMC7204724",
+    "doi": "10.1016/j.dyepig.2020.108519",
+    "year": "2020",
+    "first_publication_date": "2020-05-07",
+    "journal": "Dyes and pigments : an international journal",
+    "title": "Selenylated-oxadiazoles as promising DNA intercalators: Synthesis, electronic structure, DNA interaction and cleavage.",
+    "abstract": "A series of selenylated-oxadiazoles were prepared and their interaction with DNA was investigated. The photophysical studies showed that all the selenylated compounds presented absorption between 270 and 329 nm, assigned to combined n→π* and π→π* transitions, and an intense blue emission (325-380 nm) with quantum yield in the range of Φ F = 0.1-0.4. DFT and TD-DFT calculations were also performed to study the likely geometry and the excited state of these compounds. Electrochemical studies revealed the ionization potential energies (-5.13 to -6.01 eV) and electron affinity energies (-2.25 to -2.83 eV), depending directly on the electronic effect (electron-donating or electron-withdrawing) of the substituent attached to the product. Finally, the UV-Vis DNA interaction experiments indicated that the compounds can interact with the DNA molecule due to intercalation, except for 3g (which interacted via electrostatic interaction). Plasmid cleavage assay presented positive results only for 3f that presented the strongest interaction results. These results made the tested selenylated-oxadiazoles as suitable structures for the development of drugs and the design of structurally-related therapeutics.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40470109",
+    "pmid": "40470109",
+    "pmcid": "PMC12136068",
+    "doi": "10.2147/ijn.s514937",
+    "year": "2025",
+    "first_publication_date": "2025-05-31",
+    "journal": "International journal of nanomedicine",
+    "title": "Advancing Cancer Treatment: Innovative Materials in PDT and Diagnostic Integration.",
+    "abstract": "The diagnosis and treatment of cancers have become a significant challenge in overcoming malignant diseases. Early detection of tumors and timely targeted therapy can greatly impede the rapid deterioration of cancers. In recent years, nano-systems based on photodynamic materials have shown great progress in tumor diagnosis and treatment applications. With the continuous exploration of tumor-specific targets and the development of photodynamic nanoparticles, the generation of new nanoparticles that are target-specific, highly sensitive, and biosafe for integrated diagnosis and therapy is realistic. This review introduces the rational basis for photosensitizer-based materials for integrating cancer diagnosis and anti-cancer therapy, types and characteristics of organic and inorganic photosensitizers currently used for PDT treatment, photosensitive nano-materials with dual detection and therapeutic properties the advancement in developing photo-dynamic nano-systems showing potential in integrated diagnosis and therapeutic applications. We also introduce current strategies for optimizing nano-systems with the properties for enhancing targeting ROS release and accurate imaging, combining therapeutic efficacy, as well as biosafety of the integrative materials for PDT application, providing references for the coordinated optimization of photosensitizer design and clinical translation.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41614904",
+    "pmid": "41614904",
+    "pmcid": "PMC12840513",
+    "doi": "10.3390/cimb48010075",
+    "year": "2026",
+    "first_publication_date": "2026-01-12",
+    "journal": "Current issues in molecular biology",
+    "title": "Mitochondria-Associated Endoplasmic Reticulum Membrane Biomarkers in Coronary Heart Disease and Atherosclerosis: A Transcriptomic and Mendelian Randomization Study.",
+    "abstract": "Background Coronary heart disease (CHD) remains a leading cause of morbidity and mortality worldwide. Mitochondria-associated endoplasmic reticulum membranes (MAMs) have recently emerged as critical mediators in cardiovascular pathophysiology; however, their specific contributions to CHD pathogenesis remain largely unexplored. Objective This study aimed to identify and validate MAM-related biomarkers in CHD through integrated analysis of transcriptomic sequencing data and Mendelian randomization, and to elucidate their underlying mechanisms. Methods We analyzed two gene expression microarray datasets (GSE113079 and GSE42148) and one genome-wide association study (GWAS) dataset (ukb-d-I9_CHD) to identify differentially expressed genes (DEGs) associated with CHD. MAM-related DEGs were filtered using weighted gene co-expression network analysis (WGCNA). Functional enrichment analysis, Mendelian randomization, and machine learning algorithms were employed to identify biomarkers with direct causal relationships to CHD. A diagnostic model was constructed to evaluate the clinical utility of the identified biomarkers. Additionally, we validated the two hub genes in peripheral blood samples from CHD patients and normal controls, as well as in aortic tissue samples from a low-density lipoprotein receptor-deficient (LDLR-/-) atherosclerosis mouse model. Results We identified 4174 DEGs, from which 3326 MAM-related DEGs (DE-MRGs) were further filtered. Mendelian randomization analysis coupled with machine learning identified two biomarkers, DHX36 and GPR68, demonstrating direct causal relationships with CHD. These biomarkers exhibited excellent diagnostic performance with areas under the receiver operating characteristic (ROC) curve exceeding 0.9. A molecular interaction network was constructed to reveal the biological pathways and molecular mechanisms involving these biomarkers. Furthermore, validation using peripheral blood from CHD patients and aortic tissues from the Ldlr-/- atherosclerosis mouse model corroborated these findings. Conclusions This study provides evidence supporting a mechanistic link between MAM dysfunction and CHD pathogenesis, identifying candidate biomarkers that have the potential to serve as diagnostic tools and therapeutic targets for CHD. While the validated biomarkers offer valuable insights into the molecular pathways underlying disease development, additional studies are needed to confirm their clinical relevance and therapeutic potential in larger, independent cohorts.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35328062",
+    "pmid": "35328062",
+    "pmcid": "PMC8952328",
+    "doi": "10.3390/genes13030508",
+    "year": "2022",
+    "first_publication_date": "2022-03-12",
+    "journal": "Genes",
+    "title": "2022 Overview of Metabolic Epilepsies.",
+    "abstract": "Understanding the genetic architecture of metabolic epilepsies is of paramount importance, both to current clinical practice and for the identification of further research directions. The main goals of our study were to identify the scope of metabolic epilepsies and to investigate their clinical presentation, diagnostic approaches and treatments. The International Classification of Inherited Metabolic Disorders and IEMbase were used as a basis for the identification and classification of metabolic epilepsies. Six hundred metabolic epilepsies have been identified, accounting for as much as 37% of all currently described inherited metabolic diseases (IMD). Epilepsy is a particularly common symptom in disorders of energy metabolism, congenital disorders of glycosylation, neurotransmitter disorders, disorders of the synaptic vesicle cycle and some other IMDs. Seizures in metabolic epilepsies may present variably, and most of these disorders are complex and multisystem. Abnormalities in routine laboratory tests and/or metabolic testing may be identified in 70% of all metabolic epilepsies, but in many cases they are non-specific. In total, 111 metabolic epilepsies (18% of all) have specific treatments that may significantly change health outcomes if diagnosed in time. Although metabolic epilepsies comprise an important and significant group of disorders, their real scope and frequency may have been underestimated.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29702557",
+    "pmid": "29702557",
+    "pmcid": "PMC5983582",
+    "doi": "10.3390/ijms19051304",
+    "year": "2018",
+    "first_publication_date": "2018-04-27",
+    "journal": "International journal of molecular sciences",
+    "title": "CDG Therapies: From Bench to Bedside.",
+    "abstract": "Congenital disorders of glycosylation (CDG) are a group of genetic disorders that affect protein and lipid glycosylation and glycosylphosphatidylinositol synthesis. More than 100 different disorders have been reported and the number is rapidly increasing. Since glycosylation is an essential post-translational process, patients present a large range of symptoms and variable phenotypes, from very mild to extremely severe. Only for few CDG, potentially curative therapies are being used, including dietary supplementation (e.g., galactose for PGM1-CDG, fucose for SLC35C1-CDG, Mn2+ for TMEM165-CDG or mannose for MPI-CDG) and organ transplantation (e.g., liver for MPI-CDG and heart for DOLK-CDG). However, for the majority of patients, only symptomatic and preventive treatments are in use. This constitutes a burden for patients, care-givers and ultimately the healthcare system. Innovative diagnostic approaches, in vitro and in vivo models and novel biomarkers have been developed that can lead to novel therapeutic avenues aiming to ameliorate the patients’ symptoms and lives. This review summarizes the advances in therapeutic approaches for CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33375136",
+    "pmid": "33375136",
+    "pmcid": "PMC7822155",
+    "doi": "10.3390/microorganisms9010011",
+    "year": "2020",
+    "first_publication_date": "2020-12-22",
+    "journal": "Microorganisms",
+    "title": "An Overview on Industrial and Medical Applications of Bio-Pigments Synthesized by Marine Bacteria.",
+    "abstract": "Marine bacterial species contribute to a significant part of the oceanic population, which substantially produces biologically effectual moieties having various medical and industrial applications. The use of marine-derived bacterial pigments displays a snowballing effect in recent times, being natural, environmentally safe, and health beneficial compounds. Although isolating marine bacteria is a strenuous task, these are still a compelling subject for researchers, due to their promising avenues for numerous applications. Marine-derived bacterial pigments serve as valuable products in the food, pharmaceutical, textile, and cosmetic industries due to their beneficial attributes, including anticancer, antimicrobial, antioxidant, and cytotoxic activities. Biodegradability and higher environmental compatibility further strengthen the use of marine bio-pigments over artificially acquired colored molecules. Besides that, hazardous effects associated with the consumption of synthetic colors further substantiated the use of marine dyes as color additives in industries as well. This review sheds light on marine bacterial sources of pigmented compounds along with their industrial applicability and therapeutic insights based on the data available in the literature. It also encompasses the need for introducing bacterial bio-pigments in global pigment industry, highlighting their future potential, aiming to contribute to the worldwide economy.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGM\" OR \"Glycosylphosphatidylinositol biosynthesis defect 1\"",
+    "query.intr": "\"proton\" OR \"protium\" OR \"protium(1+)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e15992398c7a809aaae024dfc08ff4c1575f3104377f3a080bb86c4a82cae00c",
+   "fetched_at_utc": "2026-11-20T17:59:14Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

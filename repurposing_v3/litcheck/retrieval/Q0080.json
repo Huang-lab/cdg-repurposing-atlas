@@ -1,0 +1,417 @@
+{
+ "pair_id": "Q0080",
+ "gene": "ALDOB",
+ "intervention_id": "N:937",
+ "intervention_name": "DHAP",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "P05062",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Liver-type aldolase"
+   ],
+   "alternative_short": [],
+   "recommended": "Fructose-bisphosphate aldolase B",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "ALDB"
+  ],
+  "uniprot_disorders": [
+   "Hereditary fructose intolerance"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16108",
+  "chebi_label": "dihydroxyacetone phosphate",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "ALDOB",
+   "Fructose-bisphosphate aldolase B",
+   "ALDB",
+   "Liver-type aldolase"
+  ],
+  "intervention_terms": [
+   "DHAP",
+   "dihydroxyacetone phosphate",
+   "Glycerone phosphate",
+   "glycerone monophosphate",
+   "Dihydroxyacetone monophosphate",
+   "3-hydroxy-2-oxopropyl dihydrogen phosphate",
+   "dihydroxyacetone 3-phosphate",
+   "3-hydroxy-2-oxopropyl phosphate",
+   "1,3-Dihydroxyacetone 1-phosphate"
+  ],
+  "condition_terms": [
+   "ALDOB",
+   "Hereditary fructose intolerance"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ALDOB\" OR \"Fructose-bisphosphate aldolase B\" OR \"ALDB\" OR \"Liver-type aldolase\") AND TITLE_ABS:(\"DHAP\" OR \"dihydroxyacetone phosphate\" OR \"Glycerone phosphate\" OR \"glycerone monophosphate\" OR \"Dihydroxyacetone monophosphate\" OR \"3-hydroxy-2-oxopropyl dihydrogen phosphate\" OR \"dihydroxyacetone 3-phosphate\" OR \"3-hydroxy-2-oxopropyl phosphate\" OR \"1,3-Dihydroxyacetone 1-phosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "5bdfd03859a55cf937254fad6aad877920ebb764f94bdf45a0825e2d93fbdbc9",
+   "fetched_at_utc": "2026-11-20T17:52:59Z"
+  },
+  "q2": {
+   "query": "(\"ALDOB\" OR \"Fructose-bisphosphate aldolase B\" OR \"ALDB\" OR \"Liver-type aldolase\") AND (\"DHAP\" OR \"dihydroxyacetone phosphate\" OR \"Glycerone phosphate\" OR \"glycerone monophosphate\" OR \"Dihydroxyacetone monophosphate\" OR \"3-hydroxy-2-oxopropyl dihydrogen phosphate\" OR \"dihydroxyacetone 3-phosphate\" OR \"3-hydroxy-2-oxopropyl phosphate\" OR \"1,3-Dihydroxyacetone 1-phosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 321,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "2c7c232a8b69d4e64a65a38c71489892d50a70ea3afa4559fb3d86d5d533ce6b",
+   "fetched_at_utc": "2026-11-20T17:53:00Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "PPR",
+    "id": "PPR1227128",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.64898/2026.01.26.701899",
+    "year": "2026",
+    "first_publication_date": "2026-01-28",
+    "journal": "bioRxiv",
+    "title": "Fructose utilization by GM-CSF-differentiated macrophages aggravates autoimmune inflammation via MG-derived AGE–RAGE signaling",
+    "abstract": "ABSTRACT Excessive fructose intake is increasingly associated with metabolic and inflammatory pathologies; however, the direct impact of fructose metabolism on immune cell function remains insufficiently understood. Here, we demonstrate that GM-CSF–differentiated macrophages markedly upregulate the fructose-specific transporter GLUT5, enabling efficient fructose utilization through two complementary metabolic pathways. Using 13 C-fructose tracing, we identified distinct carbon fluxes via a hexokinase (HK)-dependent glycolytic route and a ketohexokinase (KHK)-ALDOB–mediated fructolytic route. The HK-dependent pathway sustains glycolytic activity under glucose-limiting conditions, stabilizing HIF-1α and preserving pro-inflammatory gene expression. Conversely, the KHK–ALDOB axis increases dihydroxyacetone phosphate (DHAP) production, leading to methylglyoxal-derived advanced glycation end-products (MG-AGEs) that engage receptor for AGE (RAGE) signaling. This activation enhances MMP9 expression in macrophages and drives Th17 differentiation in CD4⁺ T cells, amplifying inflammatory and tissue-remodeling processes. In vivo, fructose intake exacerbates autoimmune arthritis in SKG mice, and elevated fructose-driven glycolysis and MG-AGE accumulation are observed in monocytes from patients with rheumatoid arthritis. These results link fructose-driven carbonyl stress to macrophage effector programs and downstream T cell polarization. Collectively, these findings uncover a dual fructose metabolic program that integrates nutrient stress with persistent inflammation via the MG-AGE–RAGE axis and underscore the immunometabolic risks of excessive fructose exposure.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "38063077",
+    "pmid": "38063077",
+    "pmcid": "PMC10844688",
+    "doi": "10.1111/jcmm.18073",
+    "year": "2024",
+    "first_publication_date": "2023-12-08",
+    "journal": "Journal of cellular and molecular medicine",
+    "title": "Dihydroxyacetone phosphate accumulation leads to podocyte pyroptosis in diabetic kidney disease.",
+    "abstract": "Diabetic kidney disease (DKD) can lead to accumulation of glucose upstream metabolites due to dysfunctional glycolysis. But the effects of accumulated glycolysis metabolites on podocytes in DKD remain unknown. The present study examined the effect of dihydroxyacetone phosphate (DHAP) on high glucose induced podocyte pyroptosis. By metabolomics, levels of DHAP, GAP, glucose-6-phosphate and fructose 1, 6-bisphosphate were significantly increased in glomeruli of db/db mice. Furthermore, the expression of LDHA and PKM2 were decreased. mRNA sequencing showed upregulation of pyroptosis-related genes (Nlrp3, Casp1, etc.). Targeted metabolomics demonstrated higher level of DHAP in HG-treated podocytes. In vitro, ALDOB expression in HG-treated podocytes was significantly increased. siALDOB-transfected podocytes showed less DHAP level, mTORC1 activation, reactive oxygen species (ROS) production, and pyroptosis, while overexpression of ALDOB had opposite effects. Furthermore, GAP had no effect on mTORC1 activation, and mTORC1 inhibitor rapamycin alleviated ROS production and pyroptosis in HG-stimulated podocytes. Our findings demonstrate that DHAP represents a critical metabolic product for pyroptosis in HG-stimulated podocytes through regulation of mTORC1 pathway. In addition, the results provide evidence that podocyte injury in DKD may be treated by reducing DHAP.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42883437",
+    "pmid": "42883437",
+    "pmcid": "PMC13663913",
+    "doi": "10.3390/biology15191764",
+    "year": "2026",
+    "first_publication_date": "2026-10-03",
+    "journal": "Biology",
+    "title": "Triokinase/FMN Cyclase: A Bifunctional Enzyme Linking Metabolism, Stress Responses and Disease.",
+    "abstract": "Triokinase/FMN cyclase (TKFC) is a bifunctional enzyme that catalyzes both ATP-dependent triose phosphorylation and the formation of riboflavin 4',5'-cyclic phosphate (cFMN) from FAD, thereby linking fructose and flavin metabolism through a single protein. Structural modeling supports a model of TKFC as a conformationally dynamic homodimer in which interacting K and L domains cooperate through composite intersubunit active sites to support both kinase and cyclase reactions. Beyond its classical role in fructose metabolism, TKFC has emerged as a determinant of fructose-derived carbon partitioning and has been implicated in nutrient sensing, oxidative stress adaptation, innate immunity, ferroptosis and several inherited human disorders. Recent biochemical and analytical studies have renewed interest in cFMN as a bona fide metabolite and provide evidence consistent with cFMN synthesis and degradation, while its physiological turnover remains to be established. Here, we review the historical development, structural organization, catalytic mechanisms and expanding biological functions of TKFC, highlighting its links with intermediary metabolism, cellular stress adaptation and human disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42712634",
+    "pmid": "42712634",
+    "pmcid": "PMC13550131",
+    "doi": "10.3389/fbioe.2026.1875703",
+    "year": "2026",
+    "first_publication_date": "2026-08-25",
+    "journal": "Frontiers in bioengineering and biotechnology",
+    "title": "Implementation of the synthetic arabinose 5-phosphate dependent glycolaldehyde assimilation (SAGA) pathway in Pseudomonas putida.",
+    "abstract": "Ethylene glycol (EG) is a promising substrate for biochemical product syntheses as it can be sourced sustainably from CO2 or plastic waste. The synthetic, arabinose 5-phosphate dependent glycolaldehyde assimilation (SAGA) pathway has been recently developed to improve carbon efficiency for the conversion of EG to acetyl-CoA. This pathway performs poorly in Escherichia coli, because the initial NAD-dependent EG oxidation is thermodynamically unfavorable (ΔrG'° = +23.7 kJ mol-1), resulting in slow and incomplete consumption of the substrate. Transferring the pathway to Pseudomonas putida KT2440 overcomes this barrier, as its native PQQ-dependent dehydrogenases PedE and PedH oxidize EG irreversibly. Here, the SAGA pathway was extended to enable the formation of mevalonate (MVA). Carbon tracing experiments were used to quantify the contribution of glucose metabolism and synthetic or native EG-assimilating pathways to the formation of acetyl-CoA. Deletion of the two known GA dehydrogenases (aldB-I and aldB-II) resulted in detectable SAGA pathway activity which accounted for 2.5% of acetyl-CoA production but did not prevent its formation through EG assimilation via the native pathway (10.0%). To improve GA assimilation, we identified all GA reductases in KT2440, which when deleted, eliminated GA to EG conversion but did not further improve the performance of the SAGA pathway. Limited regeneration of the GA-acceptor glyceraldehyde-3-phosphate (GA3P) was addressed by supplying glucose as a co-substrate. Deletion of the PQQ-dependent glucose dehydrogenase gcd alleviated competition of Gcd and PedE for the cofactor, permitting simultaneous uptake of EG and glucose. Optimized expression of all SAGA pathway genes raised the contribution of the synthetic pathway to 3.0% of total acetyl-CoA production. Additional removal of the major GA3P dehydrogenase gapA increased the SAGA pathway's contribution by 91% to 5.7%. When glucose was provided at reduced rates using feed beads, the share of EG-derived acetyl-CoA increased to 17.3% out of which 9.3% were channeled through the SAGA pathway. However, under these conditions the total MVA accumulation after 24 h dropped from 2.9 mM observed for the high-glucose condition to 0.3 mM.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42884034",
+    "pmid": "42884034",
+    "pmcid": "PMC13664804",
+    "doi": "10.3390/ijms27198793",
+    "year": "2026",
+    "first_publication_date": "2026-09-30",
+    "journal": "International journal of molecular sciences",
+    "title": "The Role of Glycolysis in Diabetic Kidney Disease.",
+    "abstract": "Diabetic kidney disease (DKD) is a leading cause of end-stage kidney disease worldwide and remains associated with high morbidity and mortality. In DKD, glycolytic reprogramming is triggered by hyperglycemia, hypoxia, oxidative stress, and inflammatory activation, which converge to drive metabolic imbalance. These stimuli promote excessive glycolytic flux, lactate accumulation, and diverse post-translational modifications, thereby reinforcing pathological reactions such as epithelial-mesenchymal transition, inflammation, and renal fibrosis. Accumulating evidence indicates that glycolytic alterations in DKD are highly cell type-specific. In podocytes, impaired glycolysis disrupts actin cytoskeletal integrity, promotes foot process fusion/effacement, and compromises the glomerular filtration barrier, ultimately leading to proteinuria. In tubular epithelial cells, glycolysis drives mesenchymal transformation and fibrogenesis, and engages in crosstalk with macrophages. In mesangial cells, glycolysis promotes mesangial cell hypertrophy and contributes to mesangial expansion. Mechanistically, central regulators including HIF-1α and PKM2, are modulated through glycolysis associated mechanisms, linking glycolysis to mitochondrial dysfunction, pathological cellular phenotypes, and DKD progression. Therapeutically, SGLT2 inhibitors have been clinically applied for DKD and kidney protection. Clinical studies further show that they can suppress maladaptive glycolytic activation in human metabolic analysis. Collectively, current evidence highlights glycolysis as a key driver of DKD and therapeutic targets for DKD management.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39353947",
+    "pmid": "39353947",
+    "pmcid": "PMC11445490",
+    "doi": "10.1038/s41538-024-00318-2",
+    "year": "2024",
+    "first_publication_date": "2024-10-01",
+    "journal": "NPJ science of food",
+    "title": "Fructose shields human colorectal cancer cells from hypoxia-induced necroptosis.",
+    "abstract": "Recent studies have shown that high dietary fructose intake enhances intestinal tumor growth in mice. Our previous work indicated that glucose enables hypoxic colorectal cancer (CRC) cells to resist receptor-interacting protein (RIP)-dependent necroptosis. Despite having the same chemical formula, glucose and fructose are absorbed through different transporters yet both can enter the glycolytic metabolic pathway. The excessive intake of dietary fructose, leading to its overflow into the colon, allows colonic cells to absorb fructose apically. This study explores the mechanisms behind apical fructose-mediated death resistance in CRC cells under hypoxic stress. Utilizing three CRC cell lines (Caco-2, HT29, and T84) under normoxic and hypoxic conditions with varying fructose concentrations, we assessed lactate dehydrogenase (LDH) activity, RIP1/3 complex formation (a necroptosis marker), and cell integrity. We investigated the role of fructose in glycolytic-mediated death resistance using glycolytic inhibitors iodoacetate (IA, a glycolytic inhibitor to glyceraldehyde 3-phosphate dehydrogenase), and UK5099 (UK, an inhibitor to mitochondrial pyruvate carrier). Our findings reveal that apical fructose prevents the hypoxia-induced RIP-dependent necroptosis in Caco-2 and HT29 cells. Fructose exposure under hypoxia also preserved epithelial integrity. IA, but not UK, blocked fructose-mediated glycolytic metabolite production and necrosis, indicating that anaerobic glycolytic metabolites facilitate death resistance. Notably, fructose treatment upregulated pyruvate kinase (PK)-M1 mRNA in hypoxic Caco-2 and HT29 cells, while PKM2 upregulation was exclusive to HT29 cells. In conclusion, apical fructose utilization through glycolysis effectively inhibits hypoxia-induced RIP-dependent necroptosis in CRC cells, shedding light on potential metabolic adaptation mechanisms in the tumor microenvironment and suggesting novel targets for therapeutic intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42178306",
+    "pmid": "42178306",
+    "pmcid": "PMC13199471",
+    "doi": "10.1038/s41392-026-02695-4",
+    "year": "2026",
+    "first_publication_date": "2026-05-25",
+    "journal": "Signal transduction and targeted therapy",
+    "title": "Fructose 1-phosphate inhibits mannose phosphate isomerase to suppress hepatocellular carcinogenesis.",
+    "abstract": "Fructose consumption increases the risk of obesity-related metabolic diseases and some cancers, but its role in hepatocellular carcinogenesis (HCC) remains controversial. Animal studies suggest that high fructose promotes HCC, whereas human data fail to support the positive link between fructose intake and elevated risk of liver cancer. Moreover, fructose metabolism is progressively attenuated in HCC with the loss of key fructolytic enzymes, including fructose-1,6-bisphosphate aldolase B (ALDOB). Here, we report that fructose suppresses HCC through fructose 1-phosphate (F1P)-mediated inhibition of mannose phosphate isomerase (MPI) in the context of ALDOB deficiency. Transcriptomic and metabolic flux analyses using human HCC cells and tissues revealed that liver cancer cells retain a significant ability to metabolize fructose despite the downregulation of fructolytic genes, with ALDOB showing the earliest and most pronounced suppression compared with GLUT2 and KHK. Dietary supplementation with 10% fructose suppressed HCC in liver-specific Aldob knockout mice. Further spatial and single-cell transcriptomic analyses of clinical HCC samples revealed the spatiotemporal dynamics of fructolytic gene expression and identified subsets of cancer cells that retain fructose uptake and phosphorylation capacity (SLC2A2⁺/KHK⁺) but lack ALDOB expression. Upon fructose exposure, accumulated F1P binds to and inhibits MPI, reducing protein N-glycosylation and triggering apoptosis due to maladaptive ER stress. We further performed virtual high-throughput screening of FDA-approved and clinical-trial drugs and identified ebselen as a potent MPI inhibitor. Taken together, the results of our study reveal a novel mechanism by which dietary fructose inhibits HCC through the F1P-MPI axis, suggesting a therapeutic strategy targeting metabolic vulnerabilities in cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13297217",
+    "pmid": "",
+    "pmcid": "PMC13297217",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-06-01",
+    "journal": "Cancers",
+    "title": "Transcription Factor ATF4 Deletion Reprograms Glucose Metabolism in Clear Cell Renal Cell Carcinoma",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41751782",
+    "pmid": "41751782",
+    "pmcid": "PMC12941272",
+    "doi": "10.3390/ijms27041646",
+    "year": "2026",
+    "first_publication_date": "2026-02-08",
+    "journal": "International journal of molecular sciences",
+    "title": "Passion Fruit Seed Oil Modulates the Hepatic Metalloproteomic Profile of Selenium and Zinc in Laying Hens Under Heat Stress.",
+    "abstract": "Due to its antioxidant and immunomodulatory properties, using passion fruit seed oil (PFSO) is a promising strategy to mitigate the effects of heat stress in laying hens, potentially optimizing the absorption of essential minerals such as selenium (Se) and zinc (Zn). Therefore, this study investigated the profile of selenium- and zinc-binding proteins (Se/Zn-BPs) in the hepatic proteome of Lohmann White laying hens (26 weeks old, n = 96) subjected to heat stress and whose diet was supplemented with 0.9% PFSO, using a metalloproteomic approach that combined two-dimensional electrophoresis (2D PAGE), graphite furnace atomic absorption spectrometry (GFAAS), and liquid chromatography-tandem mass spectrometry (LC-MS/MS). The experimental design was a 2 × 2 factorial (temperature: thermoneutral/stress × diet: control/PFSO) design. After 84 days, liver samples were collected and subjected to metalloproteomic analyses. GFAAS analysis showed higher concentrations of Zn and Se in the protein pellets and in 11 specific protein spots of the supplemented groups (thermoneutral/PFSO and stress/PFSO). LC-MS/MS analysis identified 56 Se/Zn-BPs, with a predominance of heat shock chaperones (HSPs) and proteins involved in energy metabolism. In conclusion, PFSO supplementation modulates Se and Zn absorption, promoting a mineral balance that optimizes immune and antioxidant defense processes. This mechanism can lead to a positive impact on the health and productive performance of laying hens under heat stress.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42675041",
+    "pmid": "42675041",
+    "pmcid": "PMC13530255",
+    "doi": "10.1038/s41419-026-09157-3",
+    "year": "2026",
+    "first_publication_date": "2026-08-07",
+    "journal": "Cell death & disease",
+    "title": "Fructose induces PERK-dependent ER stress and mitochondrial dysfunction via nucleotide depletion in clear cell renal cell carcinoma.",
+    "abstract": "Clear cell renal cell carcinoma (ccRCC) exhibits a paradoxical fructose metabolism signature characterized by upregulation of the fructose transporter GLUT5 alongside downregulation of the catabolic enzymes (ketohexokinase, aldolase B, and triokinase), a pattern associated with poor prognosis. Functionally, unlike the pro-survival effect of fructose under glucose deprivation, in the presence of glucose, fructose co-treatment suppresses ccRCC cell proliferation, and induces profound mitochondrial dysfunction, including impaired oxidative phosphorylation, loss of membrane potential, excessive mitochondrial superoxide production, reduced mtDNA copy number, and downregulation of mitochondria-encoded electron transport chain subunits (notably ND2 and ND4 of complex I). Mechanistically, co-treatment with glucose and fructose creates a metabolic trap resulting in fructose-1-phosphate accumulation and ATP depletion. This energy crisis drives profound depletion of purine and pyrimidine nucleotide pools, which selectively triggers the PERK-eIF2S1-ATF4-CHOP axis of the integrated stress response, thereby mediating mitochondrial impairment and ultimately sensitizing ccRCC cells to intrinsic apoptosis via BID cleavage and caspase-3 activation under nutrient stress. Pharmacological treatment with the chemical chaperone 4-phenylbutyric acid (4-PBA) or nucleoside supplementation reverses mitochondrial dysfunction and fructose-induced cytotoxicity. The tumor-suppressive effect of fructose is validated in patient-derived organoids and xenograft mouse models, where fructose administration significantly attenuates tumor growth via ER stress. These findings reveal fructose-driven nucleotide depletion and PERK-dependent ER stress leading to mitochondrial dysfunction, which underlies the tumor-suppressive toxicity of fructose and exposes a targetable metabolic vulnerability in ccRCC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42206297",
+    "pmid": "42206297",
+    "pmcid": "PMC13203788",
+    "doi": "10.1155/carm/9866803",
+    "year": "2026",
+    "first_publication_date": "2026-05-26",
+    "journal": "Case reports in medicine",
+    "title": "When Fruit Turns Harmful: Late Diagnosis of Hereditary Fructose Intolerance in a Pediatric Patient-A Case Report and Literature Review.",
+    "abstract": "Introduction Hereditary fructose intolerance is a rare but potentially severe and fatal disorder if it is not recognized promptly. It is caused by biallelic mutations in the ALDOB gene, which encodes the Aldolase B enzyme. Deficiency leads to intracellular accumulation of fructose-1-phosphate, causing secondary inhibition of gluconeogenesis and glucogenolysis and, consequently, hypoglycemia along with hepatic and renal dysfunction. The clinical presentation is variable and often nonspecific, making diagnosis challenging. Case report A 12-year-old boy, born small for gestational age, with a history of hypotonia, laryngomalacia, and persistent hepatomegaly. During his first year of life, he developed an episode of acute hepatitis that required admission to a high-dependency unit due to acute liver failure. Over the following years, he experienced recurrent episodes of vomiting, pallor, diaphoresis, and malaise following the ingestion of sweet foods. During follow-up, he developed syncope secondary to severe hypoglycemia during a fructose tolerance test. Genetic testing revealed a homozygous pathogenic variant in the ALDOB gene, confirming the diagnosis of HFI. A strict diet excluding fructose, sucrose, and sorbitol was initiated, with close multidisciplinary follow-up. Conclusion HFI represents a diagnostic challenge in pediatrics due to its clinical heterogeneity and its ability to mimic multiple hepatic and metabolic diseases. This case highlights the importance of considering HFI in patients with unexplained gastrointestinal and hepatic symptoms, even beyond infancy. Increased awareness and early diagnosis are critical to prevent misdiagnosis, avoid metabolic decompensation, and ensure excellent long-term outcomes.",
+    "has_abstract": true,
+    "pub_types": [
+     "case-study",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42816337",
+    "pmid": "42816337",
+    "pmcid": "PMC13755633",
+    "doi": "10.1507/endocrj.ej26-0243",
+    "year": "2026",
+    "first_publication_date": "2026-10-01",
+    "journal": "Endocrine journal",
+    "title": "Fructose-1,6-bisphosphatase deficiency: the clinical characteristics, molecular consequences of FBP1 variants, and emerging non-canonical functions of FBP1.",
+    "abstract": "Fructose-1,6-bisphosphatase (FBPase) deficiency is a rare autosomal recessive disorder of gluconeogenesis caused by the biallelic pathogenic variants of FBP1. Recurrent episodes of hypoglycemia and lactic acidosis usually occur during childhood. Because the ketone levels during hypoglycemic attacks may vary in patients with FBPase deficiency, differentiation from fatty acid oxidation disorders can be challenging. A urinary organic acid analysis during hypoglycemic attacks, particularly the detection of glycerol and glycerol-3-phosphate, in conjunction with plasma acylcarnitine profiling, is useful for distinguishing between these disorders. Furthermore, targeted next-generation sequencing-based multigene panels for hypoglycemia and related inherited metabolic disorders have become increasingly valuable diagnostic tools in this field. At the molecular level, a useful working model is to interpret FBP1 variants along three functional dimensions: protein abundance/stability, catalytic activity, and non-canonical restraint of AKT signaling. Within this framework, many missense variants fall into two major classes: variants that preserve protein abundance, but impair the catalytic activity and variants that reduce both protein abundance and the catalytic activity through defective folding. Selected C-terminal variants additionally disrupt the AKT-regulatory scaffolding function. Emerging experimental evidence suggests that FBP1 influences hepatic lipid accumulation, fibrosis, and tumorigenesis through mechanisms beyond its canonical role in gluconeogenesis. This review summarizes the clinical features, diagnosis, genetics, and management of FBPase deficiency, with particular emphasis on the functional interpretation of FBP1 variants and the broader biological roles of FBP1.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41423081",
+    "pmid": "41423081",
+    "pmcid": "PMC12853781",
+    "doi": "10.1016/j.molmet.2025.102310",
+    "year": "2026",
+    "first_publication_date": "2025-12-19",
+    "journal": "Molecular metabolism",
+    "title": "Impaired hepatic metabolism in Hereditary Fructose Intolerance confers fructose-independent risk for steatosis and hypertriglyceridemia.",
+    "abstract": "Objectives Hereditary fructose intolerance (HFI), caused by Aldolase B deficiency, is a rare genetic disorder where fructose exposure leads to severe metabolic pathologies including Type-2 diabetes and liver steatosis. Despite adhering to fructose-free diets, some individuals still present with disease. Using a rat model of HFI we demonstrate that fructose independent pathologies exist and identify the molecular pathways driving disease. Methods Aldob was deleted in Sprague Dawley rats using CRIPSR/Cas9 (AldoB-KO). Phenotypic, metabolomic and transcriptomic studies were conducted to identify mechanisms promoting fructose-independent pathologies. Potential molecular causes were tested using pharmacologic inhibitors and ASOs. Results Deletion of Aldob caused hepatic steatosis, fibrosis and stunted growth in rats weaned on low fructose chow recapitulating human HFI. On fructose-free chow, AldoB-KO rats were phenotypically normal. However, upon fasting, male and female AldoB-KO rats developed hepatic steatosis and hyperlipidemia due to impaired fatty acid oxidation (FAOx) and elevated de novo lipogenesis (DNL). Transcriptional and metabolomic profiling revealed increased hepatic Carbohydrate Response Element Binding Protein (ChREBP) activation in AldoB-KO rats due to glycolytic metabolite accumulation caused by impaired gluconeogenesis. Treatment with Acetyl-CoA Carboxylase (ACC) and Diacylglycerol Acyl Transferase 2 (DGAT2) inhibitors reduced hepatic lipids and plasma triglycerides in AldoB-KO rats. Finally, using electronic health records we observed increased metabolic dysfunction-associated steatohepatitis (MASH) diagnosis in individuals with HFI. Conclusions Aldob deletion caused fructose-independent hyperlipidemia and steatosis upon fasting in rats. Individuals with HFI may have risk for hepatic disease and hyperlipidemia even upon fructose abstinence suggesting additional therapies may be needed to mitigate disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42609525",
+    "pmid": "42609525",
+    "pmcid": "PMC13478118",
+    "doi": "10.3389/fcell.2026.1890663",
+    "year": "2026",
+    "first_publication_date": "2026-08-03",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "Beyond the convergence of metabolic reprogramming in primary liver cancer: a comprehensive review on energy and lipids metabolism.",
+    "abstract": "Hepatocellular carcinoma and cholangiocarcinoma, the most common primary liver cancers, are usually considered quite different pathologies. However, convergent metabolic reprogramming across different progenitor cells can result in similar molecular alterations and, even in a combined form of cancer that is characterized by transitional features and a shared phenotype. In this review, we summarize essential steps in glucose and lipid metabolism to distinguish similarities in glucose and energy metabolism reprogramming from divergent lipid remodeling in different types of primary liver cancers. We show the convergent nature of metabolic alterations in glucose decomposition and related mitochondrial enzymes. Also, we outline the essential role of lactate in promoting cell viability, adaptation to increased biomass synthesis, and fueling surrounding cancer cells to support their growth and proliferation. Lipid metabolism, in contrast, was found to be dramatically different between primary liver cancers. Hepatocellular carcinoma relies on de novo fatty acids synthesis, for which mitochondrial activity shifts from energy production to citrate efflux. Cholangiocarcinoma, in contrast, relies on fatty acids uptake from the extracellular space and, at later stages, even engages in beta-oxidation, which is uncharacteristic of hepatocellular carcinoma. This yields an altered lipid portrait for these pathologies despite the overall convergent alterations in energy metabolism. With this review, we provide not only fundamental insights for further primary liver tumor metabolism investigation, but also an emphasis on the independence of lipid alterations from energy metabolism reprogramming, vital for further basic and translational applications of metabolomics and lipidomics to a broad range of cancers.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41893307",
+    "pmid": "41893307",
+    "pmcid": "PMC13027526",
+    "doi": "10.3390/metabo16030156",
+    "year": "2026",
+    "first_publication_date": "2026-02-26",
+    "journal": "Metabolites",
+    "title": "Extracellular Metabolite Profiling in CO2-Fixing Bacterium Rhodobacter sphaeroides Under Autotrophic Conditions.",
+    "abstract": "Background/Objectives:Rhodobacter sphaeriids is considered a promising biomanufacturing platform due to its capacity to convert CO2 into value-added products. To enhance the yield of CO2-derived products, understanding extracellular metabolite dynamics during autotrophic growth is essential. However, the extracellular metabolite profiles of R. sphaeroides under autotrophic conditions have not been reported. Methods: In this study, we performed a comprehensive analysis of extracellular metabolites produced under autotrophic conditions using capillary electrophoresis time-of-flight mass spectrometry (CE-TOFMS) and liquid chromatography time-of-flight mass spectrometry (LC-TOFMS). Results: A total of 62 putative metabolites were detected, of which 23 were measured above the quantification limit. Metabolites involved in glycolysis and gluconeogenesis constituted the largest proportion of extracellular metabolites, with lactic acid exhibiting the highest accumulation levels. To investigate the transcriptional changes associated with metabolite accumulation, we analyzed gene expression and observed the downregulation of glycolytic genes, including pgi, gapB, and lctB, whereas cfxA, encoding fructose-1,6-bisphosphate aldolase, was upregulated under autotrophic conditions compared to heterotrophic conditions. Conclusions: These results suggest that the carbon assimilation metabolic flux in R. sphaeroides shifts toward the CBB cycle and lactic acid overflow metabolism under autotrophic conditions. Collectively, these findings provide new insights into metabolic regulation during autotrophic growth and offer a basis for reducing extracellular byproduct formation and improving CO2-based biological production in R. sphaeroides.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ALDOB\" OR \"Hereditary fructose intolerance\"",
+    "query.intr": "\"DHAP\" OR \"dihydroxyacetone phosphate\" OR \"Glycerone phosphate\" OR \"glycerone monophosphate\" OR \"Dihydroxyacetone monophosphate\" OR \"3-hydroxy-2-oxopropyl dihydrogen phosphate\" OR \"dihydroxyacetone 3-phosphate\" OR \"3-hydroxy-2-oxopropyl phosphate\" OR \"1,3-Dihydroxyacetone 1-phosphate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "967effaeaa04058dcfcb30d68a0eb8e171ab21be6e86323eb91129f1725b5914",
+   "fetched_at_utc": "2026-11-20T17:53:00Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

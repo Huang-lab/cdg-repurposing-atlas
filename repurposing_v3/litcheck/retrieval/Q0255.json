@@ -1,0 +1,437 @@
+{
+ "pair_id": "Q0255",
+ "gene": "ATP6AP1",
+ "intervention_id": "N:1217",
+ "intervention_name": "manganese atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q15904",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Protein XAP-3",
+    "V-ATPase Ac45 subunit",
+    "V-ATPase S1 accessory protein",
+    "Vacuolar proton pump subunit S1"
+   ],
+   "alternative_short": [],
+   "recommended": "V-type proton ATPase subunit S1",
+   "recommended_short": [
+    "V-ATPase subunit S1"
+   ]
+  },
+  "gene_synonyms": [
+   "ATP6IP1",
+   "ATP6S1",
+   "VATPS1",
+   "XAP3"
+  ],
+  "uniprot_disorders": [
+   "Immunodeficiency 47"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18291",
+  "chebi_label": "manganese atom",
+  "equivalence_group": "manganese"
+ },
+ "terms": {
+  "gene_terms": [
+   "ATP6AP1",
+   "V-type proton ATPase subunit S1",
+   "ATP6IP1",
+   "ATP6S1",
+   "VATPS1",
+   "XAP3",
+   "V-ATPase subunit S1",
+   "Protein XAP-3",
+   "V-ATPase Ac45 subunit",
+   "V-ATPase S1 accessory protein",
+   "Vacuolar proton pump subunit S1"
+  ],
+  "intervention_terms": [
+   "manganese atom",
+   "manganese",
+   "Mangan",
+   "manganum",
+   "manganeso"
+  ],
+  "condition_terms": [
+   "ATP6AP1",
+   "Immunodeficiency 47"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ATP6AP1\" OR \"V-type proton ATPase subunit S1\" OR \"ATP6IP1\" OR \"ATP6S1\" OR \"VATPS1\" OR \"XAP3\" OR \"V-ATPase subunit S1\" OR \"Protein XAP-3\" OR \"V-ATPase Ac45 subunit\" OR \"V-ATPase S1 accessory protein\" OR \"Vacuolar proton pump subunit S1\") AND TITLE_ABS:(\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "2799d35157702b76cd6d307c7d1b8984badc9e795688fc27bf798e3edac52aff",
+   "fetched_at_utc": "2026-11-20T18:04:25Z"
+  },
+  "q2": {
+   "query": "(\"ATP6AP1\" OR \"V-type proton ATPase subunit S1\" OR \"ATP6IP1\" OR \"ATP6S1\" OR \"VATPS1\" OR \"XAP3\" OR \"V-ATPase subunit S1\" OR \"Protein XAP-3\" OR \"V-ATPase Ac45 subunit\" OR \"V-ATPase S1 accessory protein\" OR \"Vacuolar proton pump subunit S1\") AND (\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 49,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "30d40d1b7d0c289df11496b7f1fb8b4440de757a6f5442c0d8b432f23b7149bc",
+   "fetched_at_utc": "2026-11-20T18:04:27Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "32700771",
+    "pmid": "32700771",
+    "pmcid": "",
+    "doi": "10.1002/jimd.12291",
+    "year": "2020",
+    "first_publication_date": "2020-08-07",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Serum bikunin isoforms in congenital disorders of glycosylation and linkeropathies.",
+    "abstract": "Bikunin (Bkn) isoforms are serum chondroitin sulfate (CS) proteoglycans synthesized by the liver. They include two light forms, that is, the Bkn core protein and the Bkn linked to the CS chain (urinary trypsin inhibitor [UTI]), and two heavy forms, that is, pro-α-trypsin inhibitor and inter-α-trypsin inhibitor, corresponding to UTI esterified by one or two heavy chains glycoproteins, respectively. We previously showed that the Western-blot analysis of the light forms could allow the fast and easy detection of patients with linkeropathy, deficient in enzymes involved in the synthesis of the initial common tetrasaccharide linker of glycosaminoglycans. Here, we analyzed all serum Bkn isoforms in a context of congenital disorders of glycosylation (CDG) and showed very specific abnormal patterns suggesting potential interests for their screening and diagnosis. In particular, genetic deficiencies in V-ATPase (ATP6V0A2-CDG, CCDC115-CDG, ATP6AP1-CDG), in Golgi manganese homeostasis (TMEM165-CDG) and in the N-acetyl-glucosamine Golgi transport (SLC35A3-CDG) all share specific abnormal Bkn patterns. Furthermore, for each studied linkeropathy, we show that the light abnormal Bkn could be further in-depth characterized by two-dimensional electrophoresis. Moreover, besides being interesting as a specific biomarker of both CDG and linkeropathies, Bkn isoforms' analyses can provide new insights into the pathophysiology of the aforementioned diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37780174",
+    "pmid": "37780174",
+    "pmcid": "PMC10540612",
+    "doi": "10.1177/20420188231187493",
+    "year": "2023",
+    "first_publication_date": "2023-09-27",
+    "journal": "Therapeutic advances in endocrinology and metabolism",
+    "title": "Exploring the mechanism of metformin action in Alzheimer's disease and type 2 diabetes based on network pharmacology, molecular docking, and molecular dynamic simulation.",
+    "abstract": "Background Metformin, which has been shown to be highly effective in treating type 2 diabetes (T2D), is also believed to be valuable for Alzheimer's disease (AD). Computer simulation techniques have emerged as an innovative approach to explore mechanisms. Objective To study the potential mechanism of metformin action in AD and T2D. Methods The chemical structure of metformin was obtained from PubChem. The targets of metformin were obtained from PubChem, Pharm Mapper, Batman, SwissTargetPrediction, DrugBank, and PubMed. The pathogenic genes of AD and T2D were retrieved from the GeneCards, OMIM, TTD, Drugbank, PharmGKB, and DisGeNET. The intersection of metformin with the targets of AD and T2D is represented by a Venn diagram. The protein-protein interaction (PPI) and core targets networks of intersected targets were constructed by Cytoscape 3.7.1. The enrichment information of GO and Kyoto Encyclopedia of Gene and Genomics (KEGG) pathways obtained by the Metascape was made into a bar chart and a bubble diagram. AutoDockTools, Pymol, and Chem3D were used for the molecular docking. Gromacs software was used to perform molecular dynamics (MD) simulation of the best binding target protein. Results A total of 115 key targets of metformin for AD and T2D were obtained. GO analysis showed that biological process mainly involved response to hormones and the regulation of ion transport. Cellular component was enriched in the cell body and axon. Molecular function mainly involved kinase binding and signal receptor regulator activity. The KEGG pathway was mainly enriched in pathways of cancer, neurodegeneration, and endocrine resistance. Core targets mainly included TP53, TNF, VEGFA, HIF1A, IL1B, IGF1, ESR1, SIRT1, CAT, and CXCL8. The molecular docking results showed best binding of metformin to CAT. MD simulation further indicated that the CAT-metformin complex could bind well and converge relatively stable at 30 ns. Conclusion Metformin exerts its effects on regulating oxidative stress, gluconeogenesis and inflammation, which may be the mechanism of action of metformin to improve the common pathological features of T2D and AD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41126309",
+    "pmid": "41126309",
+    "pmcid": "PMC12542073",
+    "doi": "10.1186/s40959-025-00387-6",
+    "year": "2025",
+    "first_publication_date": "2025-10-22",
+    "journal": "Cardio-oncology (London, England)",
+    "title": "Pathways in the brain, heart and lung influenced by SARS-CoV-2 NSP6 and SARS-CoV-2 regulated miRNAs: an in silico study hinting cancer incidence.",
+    "abstract": "Background SARS-CoV-2 non-structural protein 6 (NSP6) in the host's tissue-specific complexities remains a mystery and needs more in-depth attention because of COVID-19 recurrence and long COVID. Its reported role in immune evasion, viral replication and egress from the cells as well as its gain of function mutations occurring independently in various variants underscores its importance. Methods Here we investigated the influence of SARS-CoV-2 transmembrane protein NSP6 (Non-structural protein 6) in three major organs - the brain, heart, and lung in silico. To elucidate the interplay between NSP6 and host proteins, we analyzed the protein-protein interaction network of regulated host proteins interacting with reported SARS-CoV-2 NSP6 interacting proteins - SIGMAR1, ATP13A3, ATP5MG, and ATP6AP1. Tissue-specific protein interactomes and hub genes in these interactomes were found, and drugs targeting them were sought out. Results Key hub genes in the brain were CCND1, CDK2, CCNA1, CDC6, CDKN1B, SKP1, CCNB1, etc., whereas in the heart were RAB7A, ATP6V0D1, LAMP2, TGFB1, CANX, LGALS3, etc. Lung hub genes were ATP6V0A1, ATP6V0A2, ATP6V0D1, ATP6V1D, ATP6V1B1, ATP6V1E1, TGFB1, EGF, TGFBR2, and LGALS3. Hub gene associated pathways in the brain were iron uptake and transport, G1/S transition, and small cell Lung cancer. Differentiation of dendritic cells and reduction of intraphagosomal pH to 5 - were prominent pathways in lung. In heart, phagosome associated pathways, and regulation of intracellular were prominent. Key therapeutic targets identified in the brain are CDK2, targeted by acetaminophen and raltitrexed; CCNE1 by palbociclib; and CCND1 by palbociclib, acetaminophen, lapatinib, doxorubicin, and methotrexate. In the heart, TGFB1 and APP are targeted by inositol, while LGALS3, upregulated after COVID-19 can be targeted by non-approved drugs (Belapectin, Olitigaltin, Lactose anhydrous, Davanat). In the lungs, TGFB1 and TGFBR2 are targeted by irinotecan, and EGF by cetuximab. Conclusions This study highlights probable hub genes, drugs targeting them, and associated pathways perturbed by SARS-CoV-2 NSP6. Galectin3 (LGALS3) upregulated in both heart and brain after COVID-19 infection is reported to be influencing all the ten hallmarks of cancer. Our bioinformatics and systems study hints probable effect of COVID-19 infection in cancer incidence and warrants in-depth studies for present scenario of long and recurrent COVID-19.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42668699",
+    "pmid": "42668699",
+    "pmcid": "PMC13525243",
+    "doi": "10.22088/cjim.17.2.229",
+    "year": "2026",
+    "first_publication_date": "2026-03-10",
+    "journal": "Caspian journal of internal medicine",
+    "title": "Diagnostic challenges and mimicking disorders of Wilson's Disease: A comprehensive review.",
+    "abstract": "Wilson disease is classically defined as an autosomal recessive disorder of copper metabolism that leads to neurological and hepatic dysfunction. It is one of the most prevalent genetic liver disorders caused by pathogenic mutations in the ATP7B gene, leading to defective copper transport and toxic accumulation in tissues. Without timely diagnosis and appropriate treatment, Wilson disease can progress to life-threatening hepatic failure and severe neurological impairment, ultimately resulting in death. Clinically, Wilson disease exhibits marked phenotypic heterogeneity, presenting with a wide spectrum of hepatic, neurological, and psychiatric symptoms. Differential diagnosis can be complicated by other inherited metabolic disorders with overlapping clinical and biochemical features, collectively referred to as Wilson's mimicry disease. These disorders may contribute to diagnostic uncertainty, potentially delaying the identification of Wilson disease and timely initiation of effective therapy. In this review, we collated pertinent information on Wilson disease and its related differential diagnoses based on a broad review of the scientific literature. Our findings highlight disorders that closely mimic Wilson disease clinically and biochemically, outlining their distinguishing clinical, biochemical, and genetic features, which can be differentiated through specific diagnostic markers and genetic testing. Enhancing awareness and understanding of these entities is essential to improve diagnostic accuracy in pediatric neurology and hepatology.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41896521",
+    "pmid": "41896521",
+    "pmcid": "PMC13031503",
+    "doi": "10.1038/s41413-026-00513-9",
+    "year": "2026",
+    "first_publication_date": "2026-03-27",
+    "journal": "Bone research",
+    "title": "Spectrum and functions of ion channels and transporters in osteoclasts.",
+    "abstract": "Osteoclasts are essential for bone resorption and interact with osteoblasts during bone remodeling. Ion channels and transporters located in the ruffled border or intracellular vesicles coordinate the transport of various ions and substrates, which is fundamental to the primary functions of osteoclasts. Numerous channels and transporters are implicated in bone metabolic disorders and genetic diseases. Among these, the voltage-gated chloride channel 7 (ClC-7) and vacuolar proton ATPases (V-ATPase) represent the most well-characterized examples in osteoclasts. Using the classification system of the Transporter Classification Database, we reviewed nearly 90 osteoclastic ion channels and transporters, categorizing them into six groups: ATPases, cation channels, anion channels, complex transporters, organic substance transporters, and ATP-binding cassette transporters. We summarized recent advances in their subcellular localization, transported substrates, associated diseases, and physiological roles in relevant biological functions and signaling pathways. Notably, transporters for hydrogen, chloride, phosphate, and calcium are particularly critical for osteoclast function. We also reviewed therapeutic candidates targeting these ion channels and discussed strategies for their future development. As transcriptome and other advanced techniques have identified more channels and transporters in osteoclasts, the diversity and unexplored functions of these molecules may exceed previous understanding. Increased attention to their widespread distributions and interactions could reveal new therapeutic targets for osteoclast-related and other bone disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41098741",
+    "pmid": "41098741",
+    "pmcid": "PMC12519372",
+    "doi": "10.3389/fimmu.2025.1642050",
+    "year": "2025",
+    "first_publication_date": "2025-09-30",
+    "journal": "Frontiers in immunology",
+    "title": "Autophagy in doxorubicin resistance: basic concepts, therapeutic perspectives and clinical translation.",
+    "abstract": "Doxorubicin (DOX) is still one of the leading compounds for cancer chemotherapy, but its clinical application has been restricted by the drug resistance. The emerging evidence has demonstrated that autophagy is a meticulously regulated by the lysosomal degradation as a regulator of this drug resistance. Autophagy can exert a pro-survival strategy under therapeutic stress through recycling cellular components, inhibiting apoptosis and remodelling metabolism, thereby enhancing carcinogenesis. The present review aims to highlight the interaction between autophagy and DOX resistance, providing the molecular machinery of autophagy and its control by genetic factors, microenvironmental factors and non-coding RNAs. Mechanistically, autophagy can be considered as protective or cytotoxic, relying on the cellular context, but in most cases, autophagy serves as a survival pathway promoting chemoresistance. The present review will also discuss about the function of DOX in autophagy induction through ROS generation, DNA damage response and AMPK/mTOR axis, whereas providing context-specific adaptations including mitophagy in cancer stem cells and lysosomal remodelling. The pre-clinical studies have highlighted the function of pharmacological compounds and nanoparticles for the regulation of autophagy for improving DOX sensitivity in cancer, accelerating therapeutic index. The strategies have focused on the application of small-molecule inhibitors, natural compounds, nanocarrier-mediated co-delivery of DOX with autophagy modulators and the development of combination therapeites providing the crosstalk of autophagy and cell death mechanisms in DOX resistance. The clinical translation depends on the development of more effective autophagy-targeted drugs in combination therapies. Hence, the present review highlights the role of autophagy as a biomarker and therapeutic factors in reversing DOX resistance. By elucidating the complex biology linking autophagy to drug resistance, it is emphasized that tailored approaches integrating autophagy modulation may yield more effective and less toxic cancer treatments.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32727063",
+    "pmid": "32727063",
+    "pmcid": "PMC7569835",
+    "doi": "10.3390/ani10081279",
+    "year": "2020",
+    "first_publication_date": "2020-07-27",
+    "journal": "Animals : an open access journal from MDPI",
+    "title": "Transcriptome Profiling Associated with Carcass Quality of Loin Muscles in Crossbred Pigs.",
+    "abstract": "Carcass quality traits, such as lean depth and loin depth, are of extreme economic importance for the swine industry. This study aimed to identify the gene expression pattern related to carcass quality in crossbred pigs ((Landrace × Yorkshire) × Duroc). In total, 20 crossbred pigs were used in this study and they were divided into two groups (class I grade, n = 10; class II grade, n = 10) based on the carcass grades. Total RNA samples extracted from the loin muscles of both groups were submitted for RNA-seq. The quality assessment of the sequencing reads resulted in 25,458 unigenes and found 12,795 candidate coding unigenes with homology to other species after annotation. Differentially expressed gene (DEG) analysis of the two groups revealed 282 up-regulated and 189 down-regulated genes (p ≤ 0.01), linked to tissue development, striated muscle tissue development, tissue morphogenesis, and lipid metabolic process gene ontology (GO) terms. Kyoto Encyclopedia of Genes and Genomes (KEGG) enrichment analysis highlighted genes related to the calcium signaling pathway, melanogenesis, the sphingolipid signaling pathway, the apelin signaling pathway, and the mTOR signaling pathway. We constructed an expressed gene profile, which may serve as a resource for genomic studies focused on uncovering the molecular mechanisms underlying carcass quality in crossbred pigs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38850343",
+    "pmid": "38850343",
+    "pmcid": "PMC11282130",
+    "doi": "10.1007/s00011-024-01898-1",
+    "year": "2024",
+    "first_publication_date": "2024-06-08",
+    "journal": "Inflammation research : official journal of the European Histamine Research Society ... [et al.]",
+    "title": "Saccharomyces cerevisiae β-glucan improves the response of trained macrophages to severe P. aeruginosa infections.",
+    "abstract": "OBJECTIVE P. AERUGINOSA: (PA), the major pathogen of lung cystic fibrosis (CF), polarizes macrophages into hyperinflammatory tissue damaging phenotype. The main aim of this study was to verify whether training of macrophages with β-glucan might improve their response to P. aeruginosa infections. Methods To perform this task C57BL/6 mice sensitive to infections with P. aeruginosa were used. Peritoneal macrophages were trained with Saccharomyces cerevisiae β-glucan and exposed to PA57, the strong biofilm-forming bacterial strain isolated from the patient with severe lung CF. The release of cytokines and the expression of macrophage phenotypic markers were measured. A quantitative proteomic approach was used for the characterization of proteome-wide changes in macrophages. The effect of in vivo β-glucan-trained macrophages in the air pouch model of PA57 infection was investigated. In all experiments the effect of trained and naïve macrophages was compared. Results Trained macrophages acquired a specific phenotype with mixed pro-inflammatory and pro-resolution characteristics, however they retained anti-bacterial properties. Most importantly, transfer of trained macrophages into infected air pouches markedly ameliorated the course of infection. PA57 bacterial growth and formation of biofilm were significantly suppressed. The level of serum amyloid A (SAA), a systemic inflammation biomarker, was reduced. Conclusions Training of murine macrophages with S. cerevisiae β-glucan improved macrophage defense properties along with inhibition of secretion of some detrimental inflammatory agents. We suggest that training of macrophages with such β-glucans might be a new therapeutic strategy in P. aeruginosa biofilm infections, including CF, to promote eradication of pathogens and resolution of inflammation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34173795",
+    "pmid": "34173795",
+    "pmcid": "PMC9255677",
+    "doi": "10.1097/mpg.0000000000003209",
+    "year": "2021",
+    "first_publication_date": "2021-10-01",
+    "journal": "Journal of pediatric gastroenterology and nutrition",
+    "title": "Liver Involvement in Congenital Disorders of Glycosylation: A Systematic Review.",
+    "abstract": "Abstract An ever-increasing number of disturbances in glycosylation have been described to underlie certain unexplained liver diseases presenting either almost isolated or in a multi-organ context. We aimed to update previous literature screenings which had identified up to 23 forms of congenital disorders of glycosylation (CDG) with associated liver disease. We conducted a comprehensive literature search of three scientific electronic databases looking at articles published during the last 20 years (January 2000-October 2020). Eligible studies were case reports/series reporting liver involvement in CDG patients. Our systematic review led us to point out 41 forms of CDG where the liver is primarily affected (n = 7) or variably involved in a multisystem disease with mandatory neurological abnormalities (n = 34). Herein we summarize individual clinical and laboratory presentation characteristics of these 41 CDG and outline their main presentation and diagnostic cornerstones with the aid of two synoptic tables. Dietary supplementation strategies have hitherto been investigated only in seven of these CDG types with liver disease, with a wide range of results. In conclusion, the systematic review recognized a liver involvement in a somewhat larger number of CDG variants corresponding to about 30% of the total of CDG so far reported, and it is likely that the number may increase further. This information could assist in an earlier correct diagnosis and a possibly proper management of these disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Systematic Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34584669",
+    "pmid": "34584669",
+    "pmcid": "PMC8450475",
+    "doi": "10.1002/cld.1105",
+    "year": "2021",
+    "first_publication_date": "2021-08-01",
+    "journal": "Clinical liver disease",
+    "title": "Manifestations and Management of Hepatic Dysfunction in Congenital Disorders of Glycosylation.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31534212",
+    "pmid": "31534212",
+    "pmcid": "PMC8720509",
+    "doi": "10.1038/s41436-019-0647-2",
+    "year": "2020",
+    "first_publication_date": "2019-09-19",
+    "journal": "Genetics in medicine : official journal of the American College of Medical Genetics",
+    "title": "Therapeutic approaches in Congenital Disorders of Glycosylation (CDG) involving N-linked glycosylation: an update.",
+    "abstract": "Congenital disorders of glycosylation (CDG) are a group of clinically and genetically heterogeneous metabolic disorders. Over 150 CDG types have been described. Most CDG types are ultrarare disorders. CDG types affecting N-glycosylation are the most common type of CDG with emerging therapeutic possibilities. This review is an update on the available therapies for disorders affecting the N-linked glycosylation pathway. In the first part of the review, we highlight the clinical presentation, general principles of management, and disease-specific therapies for N-linked glycosylation CDG types, organized by organ system. The second part of the review focuses on the therapeutic strategies currently available and under development. We summarize the successful (pre-) clinical application of nutritional therapies, transplantation, activated sugars, gene therapy, and pharmacological chaperones and outline the anticipated expansion of the therapeutic possibilities in CDG. We aim to provide a comprehensive update on the treatable aspects of CDG types involving N-linked glycosylation, with particular emphasis on disease-specific treatment options for the involved organ systems; call for natural history studies; and present current and future therapeutic strategies for CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41718100",
+    "pmid": "41718100",
+    "pmcid": "PMC12921961",
+    "doi": "10.3390/medsci14010053",
+    "year": "2026",
+    "first_publication_date": "2026-01-21",
+    "journal": "Medical sciences (Basel, Switzerland)",
+    "title": "Linking Oxidative Stress to Placental Dysfunction: The Key Role of Mitochondria in Trophoblast Function.",
+    "abstract": "Oxidative stress (OS) is a critical regulator of placental development; however, its specific effects on trophoblast biology remain incompletely elucidated. This narrative review synthesizes evidence derived from studies using human placental tissues and trophoblast cell models to delineate how excessive reactive oxygen species (ROS) disrupt molecular and cellular pathways essential for normal placentation. The literature search was restricted to human-based and in vitro investigations. Across these studies, OS was consistently shown to impair mitochondrial function in trophoblasts, resulting in increased mitochondrial ROS generation, loss of mitochondrial membrane potential, and activation of apoptotic signaling cascades. These mitochondrial disturbances were associated with reduced trophoblast proliferation, migration, and invasion, as well as dysregulation of angiogenic balance. Furthermore, several studies reported alterations in mitophagy, involvement of redox-sensitive pathways such as CYP1A1 and KLF9, and the extracellular release of mitochondrial DNA, which was linked to reduced cell viability and increased necrotic cell death. Collectively, the available evidence indicates that OS interferes with key trophoblast-dependent developmental processes, providing mechanistic insight into the pathogenesis of placental dysfunction observed in pregnancy complications such as preeclampsia (PE) and intrauterine growth restriction (IUGR). Elucidation of these pathways may inform the development of targeted therapeutic strategies aimed at preserving placental function and improving adverse pregnancy outcomes.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29112118",
+    "pmid": "29112118",
+    "pmcid": "PMC5707694",
+    "doi": "10.3390/nu9111222",
+    "year": "2017",
+    "first_publication_date": "2017-11-07",
+    "journal": "Nutrients",
+    "title": "Nutritional Therapies in Congenital Disorders of Glycosylation (CDG).",
+    "abstract": "Congenital disorders of glycosylation (CDG) are a group of more than 130 inborn errors of metabolism affecting N-linked, O-linked protein and lipid-linked glycosylation. The phenotype in CDG patients includes frequent liver involvement, especially the disorders belonging to the N-linked protein glycosylation group. There are only a few treatable CDG. Mannose-Phosphate Isomerase (MPI)-CDG was the first treatable CDG by high dose mannose supplements. Recently, with the successful use of d-galactose in Phosphoglucomutase 1 (PGM1)-CDG, other CDG types have been trialed on galactose and with an increasing number of potential nutritional therapies. Current mini review focuses on therapies in glycosylation disorders affecting liver function and dietary intervention in general in N-linked glycosylation disorders. We also emphasize now the importance of early screening for CDG in patients with mild hepatopathy but also in cholestasis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32629928",
+    "pmid": "32629928",
+    "pmcid": "PMC7369703",
+    "doi": "10.3390/ijms21134654",
+    "year": "2020",
+    "first_publication_date": "2020-06-30",
+    "journal": "International journal of molecular sciences",
+    "title": "Sugary Logistics Gone Wrong: Membrane Trafficking and Congenital Disorders of Glycosylation.",
+    "abstract": "Glycosylation is an important post-translational modification for both intracellular and secreted proteins. For glycosylation to occur, cargo must be transported after synthesis through the different compartments of the Golgi apparatus where distinct monosaccharides are sequentially bound and trimmed, resulting in increasingly complex branched glycan structures. Of utmost importance for this process is the intraorganellar environment of the Golgi. Each Golgi compartment has a distinct pH, which is maintained by the vacuolar H+-ATPase (V-ATPase). Moreover, tethering factors such as Golgins and the conserved oligomeric Golgi (COG) complex, in concert with coatomer (COPI) and soluble N-ethylmaleimide-sensitive factor attachment protein receptor (SNARE)-mediated membrane fusion, efficiently deliver glycosylation enzymes to the right Golgi compartment. Together, these factors maintain intra-Golgi trafficking of proteins involved in glycosylation and thereby enable proper glycosylation. However, pathogenic mutations in these factors can cause defective glycosylation and lead to diseases with a wide variety of symptoms such as liver dysfunction and skin and bone disorders. Collectively, this group of disorders is known as congenital disorders of glycosylation (CDG). Recent technological advances have enabled the robust identification of novel CDGs related to membrane trafficking components. In this review, we highlight differences and similarities between membrane trafficking-related CDGs.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38139841",
+    "pmid": "38139841",
+    "pmcid": "PMC10748332",
+    "doi": "10.3390/ph16121714",
+    "year": "2023",
+    "first_publication_date": "2023-12-11",
+    "journal": "Pharmaceuticals (Basel, Switzerland)",
+    "title": "Metformin: The Winding Path from Understanding Its Molecular Mechanisms to Proving Therapeutic Benefits in Neurodegenerative Disorders.",
+    "abstract": "Metformin, a widely prescribed medication for type 2 diabetes, has garnered increasing attention for its potential neuroprotective properties due to the growing demand for treatments for Alzheimer's, Parkinson's, and motor neuron diseases. This review synthesizes experimental and clinical studies on metformin's mechanisms of action and potential therapeutic benefits for neurodegenerative disorders. A comprehensive search of electronic databases, including PubMed, MEDLINE, Embase, and Cochrane library, focused on key phrases such as \"metformin\", \"neuroprotection\", and \"neurodegenerative diseases\", with data up to September 2023. Recent research on metformin's glucoregulatory mechanisms reveals new molecular targets, including the activation of the LKB1-AMPK signaling pathway, which is crucial for chronic administration of metformin. The pleiotropic impact may involve other stress kinases that are acutely activated. The precise role of respiratory chain complexes (I and IV), of the mitochondrial targets, or of the lysosomes in metformin effects remains to be established by further research. Research on extrahepatic targets like the gut and microbiota, as well as its antioxidant and immunomodulatory properties, is crucial for understanding neurodegenerative disorders. Experimental data on animal models shows promising results, but clinical studies are inconclusive. Understanding the molecular targets and mechanisms of its effects could help design clinical trials to explore and, hopefully, prove its therapeutic effects in neurodegenerative conditions.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ATP6AP1\" OR \"Immunodeficiency 47\"",
+    "query.intr": "\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "25eb7b54c360fafd3c2b8c124ae059c15e93f84c0818bae4678fccd1652949f8",
+   "fetched_at_utc": "2026-11-20T18:04:27Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

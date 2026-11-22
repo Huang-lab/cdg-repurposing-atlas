@@ -1,0 +1,10 @@
+method,positives_total,positives_in_scope,positives_recovered,recovered_ids,negatives_in_scope,negatives_flagged,best_positive_rank,direction_aware,nutrient_aware,recovery_rule,source
+target_pharmacology,21,0,0,,0,0,,yes,no,recorded mechanism of the drug on the gene's own protein or a same-reaction paralog,targets/results/benchmark.csv
+l1000_signatures,21,12,0,,4,0,5144 (T09),yes,no,pair listed as a hit at decoy FDR (arm A or arm B),l1000/results/benchmark.csv
+transcriptome_reversal,21,2,0,,0,0,315 (T16),yes,no,compound in the top 50 reversers of the only passing contrast,transcriptomes/results/benchmark.csv
+proteomic_reversal,21,1,0,,3,0,,yes,no,compound in the top 50 reversers of a passing contrast (Tier 2 is exploratory),proteomics/results/benchmark.csv
+matrix_scores,21,15,0,,4,0,261 (T12),no,no,drug in the top 100 of the disease ranking,kg_controls/results/benchmark.csv#matrix_scores
+orevid_ablation,21,11,0,,3,0,306 (T11),partial,no,"drug in the top 100 of OREVID's eligible candidates (ablated variant, not the production model)",kg_controls/results/orevid_full/benchmark.csv
+orevid_panel,21,13,0,,3,0,,partial,no,drug displayed in the shipped evidence-filtered panel,kg_controls/results/benchmark.csv#orevid
+metabolic_bypass,21,5,4,T01;T02;T05;T08,2,0,1 (T01),yes,yes,supplement listed among the restoring hits for the gene,metabolic/results/benchmark.csv
+cofactor_sweep,21,4,4,T03;T04;T06;T07,0,0,1 (T03),yes,yes,chemical listed among the direction-compatible hits for the gene,cofactors/results/benchmark.csv

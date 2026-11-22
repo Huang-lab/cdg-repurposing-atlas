@@ -1,0 +1,427 @@
+{
+ "pair_id": "Q0196",
+ "gene": "TUSC3",
+ "intervention_id": "N:863",
+ "intervention_name": "copper atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q13454",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Magnesium uptake/transporter TUSC3",
+    "Protein N33",
+    "Tumor suppressor candidate 3"
+   ],
+   "alternative_short": [],
+   "recommended": "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3",
+   "recommended_short": [
+    "Oligosaccharyl transferase subunit TUSC3"
+   ]
+  },
+  "gene_synonyms": [
+   "N33"
+  ],
+  "uniprot_disorders": [
+   "Intellectual developmental disorder, autosomal recessive 7"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28694",
+  "chebi_label": "copper atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TUSC3",
+   "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3",
+   "Oligosaccharyl transferase subunit TUSC3",
+   "Magnesium uptake/transporter TUSC3",
+   "Protein N33",
+   "Tumor suppressor candidate 3"
+  ],
+  "intervention_terms": [
+   "copper atom",
+   "copper",
+   "cobre",
+   "cuivre",
+   "cuprum",
+   "Kupfer"
+  ],
+  "condition_terms": [
+   "TUSC3",
+   "Intellectual developmental disorder, autosomal recessive 7"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TUSC3\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3\" OR \"Oligosaccharyl transferase subunit TUSC3\" OR \"Magnesium uptake/transporter TUSC3\" OR \"Protein N33\" OR \"Tumor suppressor candidate 3\") AND TITLE_ABS:(\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "42f94a3c5b729217908cfc92d7235a536388029f5d098c2ccbd8454c25480d80",
+   "fetched_at_utc": "2026-11-20T17:59:43Z"
+  },
+  "q2": {
+   "query": "(\"TUSC3\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3\" OR \"Oligosaccharyl transferase subunit TUSC3\" OR \"Magnesium uptake/transporter TUSC3\" OR \"Protein N33\" OR \"Tumor suppressor candidate 3\") AND (\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 42,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "481dd4b4c895fbbc65212f1d431cd107d780fb90d9055bc0ee507507defdcc5e",
+   "fetched_at_utc": "2026-11-20T17:59:46Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39200180",
+    "pmid": "39200180",
+    "pmcid": "PMC11351748",
+    "doi": "10.3390/biomedicines12081717",
+    "year": "2024",
+    "first_publication_date": "2024-08-01",
+    "journal": "Biomedicines",
+    "title": "Magnesium Ion: A New Switch in Tumor Treatment.",
+    "abstract": "The magnesium ion is an essential cation in the human body and participates in numerous physiological activities. A deficiency in magnesium ions is closely associated with tumor development, and supplementation with magnesium ions has been shown to partially inhibit tumor growth. However, the specific mechanisms by which magnesium ions suppress tumor proliferation remain unclear. Currently, studies have revealed that mitochondria may serve as a crucial intermediate link in the regulation of tumors by magnesium ions. Mitochondria might intervene in the proliferation and invasion of tumor cells by modulating energy metabolism and oxidative stress levels. Regrettably, there has been no comprehensive review of the role of magnesium in cancer therapy to date. Therefore, this article provides a comprehensive scrutiny of the relationship between magnesium ions and tumors, aiming to offer insights for clinical tumor treatment strategies involving magnesium ion intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37817482",
+    "pmid": "37817482",
+    "pmcid": "PMC10618951",
+    "doi": "10.20892/j.issn.2095-3941.2023.0232",
+    "year": "2023",
+    "first_publication_date": "2023-10-01",
+    "journal": "Cancer biology & medicine",
+    "title": "Targeting endoplasmic reticulum stress signaling in ovarian cancer therapy.",
+    "abstract": "The endoplasmic reticulum (ER), an organelle present in various eukaryotic cells, is responsible for intracellular protein synthesis, post-translational modification, and folding and transport, as well as the regulation of lipid and steroid metabolism and Ca2+ homeostasis. Hypoxia, nutrient deficiency, and a low pH tumor microenvironment lead to the accumulation of misfolded or unfolded proteins in the ER, thus activating ER stress (ERS) and the unfolded protein response, and resulting in either restoration of cellular homeostasis or cell death. ERS plays a crucial role in cancer oncogenesis, progression, and response to therapies. This article reviews current studies relating ERS to ovarian cancer, the most lethal gynecologic malignancy among women globally, and discusses pharmacological agents and possible targets for therapeutic intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40331942",
+    "pmid": "40331942",
+    "pmcid": "PMC12026598",
+    "doi": "10.3390/ijms26083475",
+    "year": "2025",
+    "first_publication_date": "2025-04-08",
+    "journal": "International journal of molecular sciences",
+    "title": "Cell Death Modalities in Therapy of Melanoma.",
+    "abstract": "Melanoma, one of the most lethal cancers, demands urgent and effective treatment strategies. However, a successful therapeutic approach requires a precise understanding of the mechanisms underlying melanoma initiation and progression. This review provides an overview of melanoma pathogenesis, identifies current pathogenic factors contributing to mortality, and explores targeted therapy and checkpoint inhibitor therapy. Furthermore, we examine melanoma classification and corresponding therapies, along with advancements in various cell death mechanisms for melanoma treatment. We also discuss the current treatment status along with some drawbacks encountered during research stages such as resistance and metastasis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41530048",
+    "pmid": "41530048",
+    "pmcid": "PMC13058874",
+    "doi": "10.1021/acs.molpharmaceut.5c00113",
+    "year": "2026",
+    "first_publication_date": "2026-01-13",
+    "journal": "Molecular pharmaceutics",
+    "title": "Panax ginseng-derived Exosome-like Nanoparticles Prevent LPS-induced Septic Shock by Modulating TLR4 Glycosylation in Macrophages.",
+    "abstract": "Macrophages play a crucial role in the pathophysiology of sepsis, serving as central regulators of both disease onset and progression. Among the therapeutic agents investigated to modulate macrophage-driven inflammation, compounds extracted from the roots of Panax ginseng have been distinguished for their potent anti-inflammatory properties. Recently, attention has shifted toward ginseng-derived exosome-like nanoparticles (GDEs) because of their ability to encapsulate diverse bioactive compounds with high stability and biocompatibility. In this study, we investigated the protective effects of GDEs against lipopolysaccharide (LPS)-induced septic shock, with a particular focus on macrophage-mediated mechanisms. GDEs isolated from Korean Panax ginseng exhibited a spherical morphology, high stability, and effective encapsulation of bioactive ginsenosides, including Rb1, Rg1, and Rg3. GDEs significantly attenuated LPS-induced inflammatory responses in macrophages by reducing toll-like receptor 4 (TLR4) glycosylation, thereby inhibiting LPS binding. This suppression of TLR4 glycosylation led to decreased production of nitric oxide and proinflammatory cytokines (interleukin-1β, interleukin-6, and tumor necrosis factor-α), as well as inhibition of intracellular reactive oxygen species accumulation and NF-κB activation. Furthermore, GDE treatment markedly improved survival and alleviated lung, liver, and spleen damage in an LPS-induced sepsis mouse model. In summary, these findings suggest that GDEs represent a promising nanomedicine strategy for sepsis prevention, offering targeted modulation of macrophage activity without apparent adverse effects.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37654727",
+    "pmid": "37654727",
+    "pmcid": "PMC10467207",
+    "doi": "10.1177/15593258231185457",
+    "year": "2023",
+    "first_publication_date": "2023-07-01",
+    "journal": "Dose-response : a publication of International Hormesis Society",
+    "title": "Exposure to Cadmium Telluride Quantum Dots and Gene Expression Profile of Huh-7 Hepatocellular Carcinoma Cell Line.",
+    "abstract": "Nanoparticles have shown promising potential for efficient drug delivery, circumventing biological interferences like immunological and renal clearance and mechanical and enzymatic destruction. However, a handful of research papers have questioned the biomedical use of metal-based nanoparticles like cadmium telluride quantum dots (CdTe-QDs) for their cytotoxic, genotoxic, and carcinogenic potential. Herein, we examined the effects of CdTe-QD NPs on gene expression profile of hepatocellular carcinoma (Huh-7) cell line. Huh-7 cells were treated with CdTe-QD NPs (10 μg/ml for 6, 12, and 24 hours, and 25 μg/ml for 6 and 12 hours), and transcriptomic analysis was performed using microarray to evaluate the global gene expression profile. Differential expressed genes (DEGs) were observed for both the doses (10 and 25 μg/ml) of CdTe-QD NPs at different time points. Gene ontology (GO) analysis revealed that genes involved in molecular function of cell cycle, organizational injury and abnormalities, cell death and survival, gene expression, cancer, organismal survival, and cellular development were differentially expressed. Overall, we have demonstrated differential expression of several genes, involved in maintaining cell survival, metabolism, and genome integrity. These findings were confirmed by RT-qPCR study for some canonical pathway genes signifying possible implication in NP toxicity-mediated cell survival and inhibition of cell death.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39285269",
+    "pmid": "39285269",
+    "pmcid": "PMC11403878",
+    "doi": "10.1186/s40170-024-00355-1",
+    "year": "2024",
+    "first_publication_date": "2024-09-16",
+    "journal": "Cancer & metabolism",
+    "title": "Metabolism of primary high-grade serous ovarian carcinoma (HGSOC) cells under limited glutamine or glucose availability.",
+    "abstract": "Background High-grade serous ovarian carcinoma (HGSOC) is the most common and aggressive subtype of epithelial ovarian carcinoma. It is primarily diagnosed at stage III or IV when the 5-year survival rate ranges between 20% and 40%. Here, we aimed to validate the hypothesis, based on HGSOC cell lines, that proposed the existence of two distinct groups of HGSOC cells with high and low oxidative phosphorylation (OXPHOS) metabolism, respectively, which are associated with their responses to glucose and glutamine withdrawal. Methods We isolated and cultivated primary cancer cell cultures from HGSOC and nontransformed ovarian fibroblasts from the surrounding ovarium of 45 HGSOC patients. We tested the metabolic flexibility of the primary cells, particularly in response to glucose and glutamine depletion, analyzed and modulated endoplasmic reticulum stress, and searched for indices of the existence of previously reported groups of HGSOC cells with high and low OXPHOS metabolism. Results The primary HGSOC cells did not form two groups with high and low OXPHOS that responded differently to glucose and glutamine availabilities in the cell culture medium. Instead, they exhibited a continuum of OXPHOS phenotypes. In most tumor cell isolates, the responses to glucose or glutamine withdrawal were mild and surprisingly correlated with those of nontransformed ovarian fibroblasts from the same patients. The growth of tumor-derived cells in the absence of glucose was positively correlated with the lipid trafficking regulator FABP4 and was negatively correlated with the expression levels of HK2 and HK1. The correlations between the expression of electron transport chain (ETC) proteins and the oxygen consumption rates or extracellular acidification rates were weak. ER stress markers were strongly expressed in all the analyzed tumors. ER stress was further potentiated by tunicamycin but not by the recently proposed ER stress inducers based on copper(II)-phenanthroline complexes. ER stress modulation increased autophagy in tumor cell isolates but not in nontransformed ovarian fibroblasts. Conclusions Analysis of the metabolism of primary HGSOC cells rejects the previously proposed hypothesis that there are distinct groups of HGSOC cells with high and low OXPHOS metabolism that respond differently to glutamine or glucose withdrawal and are characterized by ETC protein levels.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40999920",
+    "pmid": "40999920",
+    "pmcid": "PMC12629870",
+    "doi": "10.1002/cac2.70064",
+    "year": "2025",
+    "first_publication_date": "2025-09-26",
+    "journal": "Cancer communications (London, England)",
+    "title": "Mechanism and role of regulated cell death in tumor immunity and immunotherapy.",
+    "abstract": "Cancer immune checkpoint inhibitors (ICIs) have brought breakthroughs, but only about one-third of cancer patients benefit from ICIs. In recent years, targeting non-apoptotic regulated cell death (RCD) subtypes, such as ferroptosis, necroptosis, autophagy, cuproptosis, and pyroptosis, has emerged as a novel strategy in cancer therapy due to their ability to release damage-associated molecular patterns (DAMPs), enhance antigen presentation, and remodel the tumor immune microenvironment, thereby activating anti-tumor immune responses. A number of studies have shown that precise induction of these pathways by small molecules or nanoparticles can reverse the resistance to chemoradiotherapy and ICIs, promote the transformation of \"cold tumors\" to \"hot tumors,\" and ultimately establish durable immune memory. This article systematically reviewed the key mechanisms and immunomodulatory functions of five types of non-apoptotic RCD (ferroptosis, necroptosis, autophagy, cuproptosis, and pyroptosis), discussed the related treatment strategies, and prospects for the future application in combination with existing immunotherapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39695099",
+    "pmid": "39695099",
+    "pmcid": "PMC11655962",
+    "doi": "10.1038/s41419-024-07297-y",
+    "year": "2024",
+    "first_publication_date": "2024-12-18",
+    "journal": "Cell death & disease",
+    "title": "Exosomal miR-320d promotes angiogenesis and colorectal cancer metastasis via targeting GNAI1 to affect the JAK2/STAT3 signaling pathway.",
+    "abstract": "Colorectal cancer is a common malignant tumor, whose growth and metastasis are influenced by numerous factors. MicroRNAs have garnered increasing attention in recent years due to their involvement in tumor development. Exosomes are involved in intercellular signaling and influence tumor development by promoting tumor cell proliferation and metastasis through activation of angiogenesis and other mechanisms. This study aimed to investigate how the exosomes containing miR-320d from colorectal cancer (CRC) cells promote colorectal cancer metastasis by regulating angiogenesis. CRC-derived exosomes containing miR-320d can be transferred to vascular endothelial cells, facilitating their proliferation, invasion, migration, and angiogenesis. By targeting GNAI1, miR-320d in these exosomes reduces GNAI1 levels in endothelial cells, causing more JAK2/STAT3 activation and VEGFA production. This ultimately enhances the migration and angiogenic capacity of vascular endothelial cells. Moreover, CRC patients with high levels of miR-320d in their blood respond better to treatment with bevacizumab. In vivo experiments further proved the role of miR-320d from CRC exosomes in increasing tumor size, blood vessel formation, and the spread of cancer to the liver. In this study, we have demonstrated that exosomal miR-320d promotes cancer cell metastasis and enhances angiogenesis by downregulating GNAI1 expression and enhancing JAK2/STAT3.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40399771",
+    "pmid": "40399771",
+    "pmcid": "PMC12093822",
+    "doi": "10.1186/s12864-025-11669-9",
+    "year": "2025",
+    "first_publication_date": "2025-05-21",
+    "journal": "BMC genomics",
+    "title": "Identification of key genes and metabolites involved in intramuscular fat deposition in Laiwu pigs through combined transcriptomic and lipidomic analyses.",
+    "abstract": "Pork quality is a key goal in commercial pig farming. Intramuscular fat (IMF) content in pigs serves as a critical determinant of meat quality, yet its regulatory mechanism remains unclear. In this study, two different pig breeds Chinese native breed Laiwu (fatty-type) and Yorkshire (lean-type), were selected as research subjects. The molecular regulatory mechanisms affecting IMF content were investigated through integrated transcriptomic and lipidomic analysis. We identified critical genes, including ACC1, FASN, ELOVL6, SCD, and DGAT2, and elucidated their synergistic interactions in promoting IMF deposition in Laiwu pigs. The findings reveal that the coordinated action of genes such as ACC1 and FASN promotes the increased production of palmitic acid, which was subsequently elongated and desaturated by ELOVL6 and SCD to form long-chain fatty acids necessary for TG synthesis. Additionally, DGAT2 facilitates the extensive synthesis of TG, which is stored in lipid droplets under the regulation of PLIN1. This increased triglyceride synthesis and storage capacities in Laiwu pigs, functioning as one of the key factors contributing to its high IMF content. The study highlights the importance of gene-lipid interactions in IMF deposition and offers novel insights into the genetic and molecular basis of IMF accumulation, particularly in fatty pig breeds like the Laiwu. Our research findings provide new directions for developing targeted genetic or nutritional interventions to enhance IMF content and improve meat quality.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36290667",
+    "pmid": "36290667",
+    "pmcid": "PMC9598479",
+    "doi": "10.3390/antiox11101944",
+    "year": "2022",
+    "first_publication_date": "2022-09-29",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Mercury Induced Tissue Damage, Redox Metabolism, Ion Transport, Apoptosis, and Intestinal Microbiota Change in Red Swamp Crayfish (Procambarus clarkii): Application of Multi-Omics Analysis in Risk Assessment of Hg.",
+    "abstract": "As one of the most toxic elements, mercury (Hg) is a widespread toxicant in aquatic environments. Crayfish are considered suitable for indicating the impact of heavy metals on aquatic crustaceans. Nevertheless, Hg toxicity on Procambarus clarkii is largely unknown. In this research, the acute Hg-induced alterations of biochemical responses, histopathology, hepatopancreatic transcriptome, and intestinal microbiome of Procambarus clarkii were studied. Firstly, Hg induced significant changes in reactive oxygen species (ROS) and malonaldehyde (MDA) content as well as antioxidant enzyme activity. Secondly, Hg exposure caused structural damage to the hepatopancreas (e.g., vacuolization of the epithelium and dilatation of the lumen) as well as to the intestines (e.g., dysregulation of lamina epithelialises and extension of lamina proprias). Thirdly, after treatment with three different concentrations of Hg, RNA-seq assays of the hepatopancreas revealed a large number of differentially expressed genes (DEGs) linked to a specific function. Among the DEGs, a lot of redox metabolism- (e.g., ACOX3, SMOX, GPX3, GLO1, and P4HA1), ion transport- (e.g., MICU3, MCTP, PYX, STEAP3, and SLC30A2), drug metabolism- (e.g., HSP70, HSP90A, CYP2L1, and CYP9E2), immune response- (e.g., SMAD4, HDAC1, and DUOX), and apoptosis-related genes (e.g., CTSL, CASP7, and BIRC2) were identified, which suggests that Hg exposure may perturb the redox equilibrium, disrupt the ion homeostasis, weaken immune response and ability, and cause apoptosis. Fourthly, bacterial 16S rRNA gene sequencing showed that Hg exposure decreased bacterial diversity and dysregulated intestinal microbiome composition. At the phylum level, there was a marked decrease in Proteobacteria and an increase in Firmicutes after exposure to high levels of Hg. With regards to genus, abundances of Bacteroides, Dysgonomonas, and Arcobacter were markedly dysregulated after Hg exposures. Our findings elucidate the mechanisms involved in Hg-mediated toxicity in aquatic crustaceans at the tissue, cellular, molecular as well as microbial levels.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34638233",
+    "pmid": "34638233",
+    "pmcid": "PMC8507559",
+    "doi": "10.3390/cancers13194746",
+    "year": "2021",
+    "first_publication_date": "2021-09-23",
+    "journal": "Cancers",
+    "title": "Defining the Role of GLI/Hedgehog Signaling in Chemoresistance: Implications in Therapeutic Approaches.",
+    "abstract": "Insight into cancer signaling pathways is vital in the development of new cancer treatments to improve treatment efficacy. A relatively new but essential developmental signaling pathway, namely Hedgehog (Hh), has recently emerged as a major mediator of cancer progression and chemoresistance. The evolutionary conserved Hh signaling pathway requires an in-depth understanding of the paradigm of Hh signaling transduction, which is fundamental to provide the necessary means for the design of novel tools for treating cancer related to aberrant Hh signaling. This review will focus substantially on the canonical Hh signaling and the treatment strategies employed in different studies, with special emphasis on the molecular mechanisms and combination treatment in regard to Hh inhibitors and chemotherapeutics. We discuss our views based on Hh signaling's role in regulating DNA repair machinery, autophagy, tumor microenvironment, drug inactivation, transporters, epithelial-to-mesenchymal transition, and cancer stem cells to promote chemoresistance. The understanding of this Achilles' Heel in cancer may improve the therapeutic outcome for cancer therapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41026912",
+    "pmid": "41026912",
+    "pmcid": "PMC7619124",
+    "doi": "10.1152/physrev.00001.2024",
+    "year": "2026",
+    "first_publication_date": "2025-09-30",
+    "journal": "Physiological reviews",
+    "title": "The SLC-ome of membrane transport: from molecular discovery to physiology and clinical applications.",
+    "abstract": "Membrane transporters are essential for human health, mediating the movement of nutrients, electrolytes, metabolites, and other molecules across cellular and organellar membranes. Genes encoding these proteins account for approximately 5.2% of the human protein-coding genome. Nearly half of these belong to the solute carriers (SLC) supergroup, the largest class of membrane transport proteins, collectively termed the \"SLC-ome.\" The current SLC-ome comprises 464 SLCs organized into 76 SLC families, of which 24% (111 SLCs) remain orphan transporters with unknown or incompletely characterized function. An additional 52 SLC-like proteins bring the total to 516 membrane transport proteins. SLCs function as molecular gatekeepers, and their dysfunction contributes to a wide spectrum of human diseases, including cancer, diabetes, and immunological, cardiovascular, and neurodegenerative disorders. Pathological consequences of SLC defects include hypertension, hyperglycemia, hypercholesterolemia, nutritional deficiencies, metal ion imbalance, oxidative stress, and dysfunction of mitochondria, lysosomes, endoplasmic reticulum, and Golgi apparatus. In addition, genetic defects in SLCs are the cause of many rare diseases. Several SLCs require additional subunits to form functional heteromeric complexes, while others exhibit additional or alternative roles, such as acting as transceptors. In this review, we provide updated physiological, structural, mechanistic, and pharmacological insights for each of the 516 human SLC and SLC-like proteins. We also summarize their classification, structural architecture, transport mechanisms, and pharmaceutical relevance and present the most recent SLC gene nomenclature assignments approved by the HUGO Gene Nomenclature Committee (HGNC).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31636360",
+    "pmid": "31636360",
+    "pmcid": "PMC7170768",
+    "doi": "10.1038/s41417-019-0144-4",
+    "year": "2020",
+    "first_publication_date": "2019-10-21",
+    "journal": "Cancer gene therapy",
+    "title": "Application of RNA-sequencing to identify transcriptome modification by DCLK1 in colorectal cancer cells.",
+    "abstract": "Doublecortin-like kinase 1 (DCLK1) is a cancer stem cell marker for the colorectal cancer (CRC). It plays critical roles in the oncogenesis, progression, and metastasis of CRC. DCLK1 can be an intriguing therapeutic target for CRC treatment. However, the molecular mechanism of how DCLK1 functions is unclear currently. In our research, we aim to apply RNA-Sequencing (RNA-Seq) technology, a high throughput massively Next-generation sequencing approach, to monitor transcriptome changes due to DCLK1 overexpression in the CRC cells. In order to achieve our goal, RNA from quadruplicate samples from two clones of isogenic DCLK1 stable overexpression cells and the parental wild-type HCT116 cells was sent for RNA-Seq on the Illumina NextSeq500 platform. Differentially expressed (DE) genes were evaluated by t-test (P < 0.05 and fold-change ± 1.5 or greater) using two methods: (1) FWER; and (2) Benjamani and Hochberg FDR (false discovery rate) which corrects for multiple comparisons. Gene networks and functional analysis were evaluated using Ingenuity Pathways Analysis (IPA). We identified 1463 DE genes common for both DCLK1 overexpression clone A and clone B cells. IPA results indicated that 72 canonical pathways were significantly modified by DCLK1 overexpression (P < 0.05), among which nine out of the top ten pathways are involved in the cell cycle regulation, indicating that DCLK1 might play its tumorigenesis role via activation of pathways facilitating cell proliferation, repression of pathways inhibiting cells proliferation, and function against pathways facilitating cell apoptosis. Cell cycle analysis results confirmed the IPA findings, which demonstrated that DCLK1 overexpression cells had much less G0/G1 cells but much more S and G2/M cells (P < 0.05). In conclusion, DCLK1 overexpression significantly modified transcriptome profile of CRC cancer cells. Control of the cell cycle regulation might be one of the critical mechanism for DCLK1 function. Our findings provide more direct evidence for the development of DCLK1 as a therapeutic target for CRC treatment, and will be of great benefit for the discovery of novel therapeutic target within the DCLK1 molecular network for the treatment of colorectal cancer patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36274037",
+    "pmid": "36274037",
+    "pmcid": "PMC11184919",
+    "doi": "10.1016/j.bpobgyn.2022.09.003",
+    "year": "2022",
+    "first_publication_date": "2022-09-30",
+    "journal": "Best practice & research. Clinical obstetrics & gynaecology",
+    "title": "Environmental toxicants and placental function.",
+    "abstract": "The placenta is a temporary endocrine organ that facilitates gas, nutrient, and waste exchange between maternal and fetal compartments, partially shielding the fetus from potentially hazardous environmental toxicants. However, rather than being \"opaque\", the placenta is translucent or even transparent to some potential fetal developmental hazards, including toxic trace elements (TEs), perfluoroalkyl and polyfluoroalkyl substances (PFAS), and environmental phenols (EPs) to which women with pregnancy are frequently exposed. These agents are both passively and actively transferred to the fetal compartment, where endocrine disruption, oxidative stress, and epigenetic changes may occur. These pathologies may directly impact the fetus or deposit and accumulate in the placenta to indirectly impact fetal development. Thus, it is critical for clinicians to understand the potential placental toxicity and transfer of widely distributed environmental agents ubiquitous during pregnancy. With such knowledge, targeted interventions and clinical recommendations can be developed to limit those risks.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35901096",
+    "pmid": "35901096",
+    "pmcid": "PMC9333335",
+    "doi": "10.1371/journal.pone.0271062",
+    "year": "2022",
+    "first_publication_date": "2022-07-28",
+    "journal": "PloS one",
+    "title": "Systematic in silico discovery of novel solute carrier-like proteins from proteomes.",
+    "abstract": "Solute carrier (SLC) proteins represent the largest superfamily of transmembrane transporters. While many of them play key biological roles, their systematic analysis has been hampered by their functional and structural heterogeneity. Based on available nomenclature systems, we hypothesized that many as yet unidentified SLC transporters exist in the human genome, which await further systematic analysis. Here, we present criteria for defining \"SLC-likeness\" to curate a set of \"SLC-like\" protein families from the Transporter Classification Database (TCDB) and Protein families (Pfam) databases. Computational sequence similarity searches surprisingly identified ~120 more proteins in human with potential SLC-like properties compared to previous annotations. Interestingly, several of these have documented transport activity in the scientific literature. To complete the overview of the \"SLC-ome\", we present an algorithm to classify SLC-like proteins into protein families, investigating their known functions and evolutionary relationships to similar proteins from 6 other clinically relevant experimental organisms, and pinpoint structural orphans. We envision that our work will serve as a stepping stone for future studies of the biological function and the identification of the natural substrates of the many under-explored SLC transporters, as well as for the development of new therapeutic applications, including strategies for personalized medicine and drug delivery.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TUSC3\" OR \"Intellectual developmental disorder, autosomal recessive 7\"",
+    "query.intr": "\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e5b1c012e4d0f4068438f3214fe84650adfdc5a92d3ff27a72329bb3cb3bb3c7",
+   "fetched_at_utc": "2026-11-20T17:59:46Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

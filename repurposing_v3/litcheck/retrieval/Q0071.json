@@ -1,0 +1,425 @@
+{
+ "pair_id": "Q0071",
+ "gene": "CHST3",
+ "intervention_id": "N:1444",
+ "intervention_name": "selenium atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q7LGC8",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Chondroitin 6-O-sulfotransferase 1",
+    "Chondroitin 6-sulfotransferase",
+    "Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0"
+   ],
+   "alternative_short": [
+    "C6ST-1",
+    "C6ST",
+    "GST-0"
+   ],
+   "recommended": "Carbohydrate sulfotransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Spondyloepiphyseal dysplasia with congenital joint dislocations"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27568",
+  "chebi_label": "selenium atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "CHST3",
+   "Carbohydrate sulfotransferase 3",
+   "Chondroitin 6-O-sulfotransferase 1",
+   "Chondroitin 6-sulfotransferase",
+   "Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0",
+   "C6ST-1",
+   "C6ST",
+   "GST-0"
+  ],
+  "intervention_terms": [
+   "selenium atom",
+   "selenium",
+   "Selen",
+   "selenio",
+   "B-traxim se",
+   "Selsaf 2000"
+  ],
+  "condition_terms": [
+   "CHST3",
+   "Spondyloepiphyseal dysplasia with congenital joint dislocations"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"CHST3\" OR \"Carbohydrate sulfotransferase 3\" OR \"Chondroitin 6-O-sulfotransferase 1\" OR \"Chondroitin 6-sulfotransferase\" OR \"Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0\" OR \"C6ST-1\" OR \"C6ST\" OR \"GST-0\") AND TITLE_ABS:(\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "3a7ef4a9947d870b7384372263ef10a7270af23b0d434d42478fe9f877e29e80",
+   "fetched_at_utc": "2026-11-20T17:52:28Z"
+  },
+  "q2": {
+   "query": "(\"CHST3\" OR \"Carbohydrate sulfotransferase 3\" OR \"Chondroitin 6-O-sulfotransferase 1\" OR \"Chondroitin 6-sulfotransferase\" OR \"Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0\" OR \"C6ST-1\" OR \"C6ST\" OR \"GST-0\") AND (\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 22,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "96185aea4c3c8c6c28880cf1810d792936c7fc32f3b7d481d2558d21e1d8c11c",
+   "fetched_at_utc": "2026-11-20T17:52:30Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "30262269",
+    "pmid": "30262269",
+    "pmcid": "",
+    "doi": "10.1016/j.jtemb.2018.06.021",
+    "year": "2018",
+    "first_publication_date": "2018-06-21",
+    "journal": "Journal of trace elements in medicine and biology : organ of the Society for Minerals and Trace Elements (GMS)",
+    "title": "The effects of long-term low selenium diet on the expression of CHST-3, CHST-12 and UST in knee cartilage of growing rats.",
+    "abstract": "Objectives To investigate the effect of low selenium diet on rat´s knee cartilage and expression of chondroitin sulfate (CS) sulfated enzymes in articular and epiphyseal-plate cartilage of rats' femur and tibia. Methods Twenty-four SD rats were randomly divided into two groups with six female and six male in each group: control group (selenium 0.18 mg/kg), and low selenium group (selenium 0.02 mg/kg). After 109 days, the rats were sacrificed. The ultrastructural changes in chondrocytes of rat knee cartilage were observed by transmission electron microscopy (TEM). The morphology and pathology changes of knee cartilage were examined by hematoxylin-eosin (HE) and toluidine blue (TB) staining. The localization and expression of enzymes involved in CS sulfation, including chondroitin 6-O-sulfotransferase 1 (CHST-3), chondroitin 4-O-sulfotransferase 2 (CHST-12) and uronyl 2-O-sulfotransferase (UST) were examined by immunohistochemical staining and semi-quantitative analysis. Results In low selenium group, ultrastructural changes of chondrocytes were observed in articular cartilage of femur (AF), articular cartilage of tibia (AT), epiphyseal-plate cartilage of femur (EF) and epiphyseal-plate cartilage of tibia (ET); however, no significant changes in chondrocytes number were observed in the above AF, AT, EF or ET. Moreover, reduced thickness of cartilage layer in AF, EF and ET was detected along with reduced staining areas of sulfated glycosaminoglycan in EF and ET in low selenium group. In addition, positive staining rate of CHST-3 was lower in AF, AT and EF, while positive staining rates of CHST-12 and UST were lower in AF, AT, EF and ET in low selenium group when compared with control group. Conclusions Low selenium undermines the ultrastructure of chondrocytes, inhibits the normal development of cartilage and the expression of CS sulfated enzymes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "33487067",
+    "pmid": "33487067",
+    "pmcid": "",
+    "doi": "10.1177/0885328220988427",
+    "year": "2021",
+    "first_publication_date": "2021-01-24",
+    "journal": "Journal of biomaterials applications",
+    "title": "Protective effect of chondroitin sulfate nano-selenium on chondrocyte of patients with Kashin-Beck disease.",
+    "abstract": "Objective To investigate the protective effect of chondroitin sulfate nano-selenium (SeCS) on chondrocyte of Kashin-Beck disease (KBD). Methods Chondrocyte samples were isolated from the cartilage of three male KBD patients (54-57 years old). The chondrocytes were respectively divided into four groups: (a) control group, (b) SeCS supplement group (100 ng/mL SeCS), (c) T-2 + SeCS supplement group (20 ng/mL T-2 + 100 ng/mL SeCS), and (d) T-2 group (20 ng/mL T-2). Live/dead staining and transmission electron microscopy (TEM) were used to observe cell viability and ultrastructural changes in chondrocytes respectively. Expressions of Caspase-9, cytochrome C (Cyt-C), and chondroitin sulfate (CS) structure-modifying sulfotransferases including carbohydrate sulfotransferase 3, 15 (CHST-3, CHST-15), and uronyl 2-O-sulfotransferase (UST) were examined by quantitative real-time polymerase chain reaction. Results After one- or three-days intervention, the number of living chondrocytes in the SeCS supplement group was higher than that in the control group, while it is opposite in the T-2 + SeCS supplement group and T-2 group. The cellular villi number in the surface increased in the SeCS supplement group compared with the control group. Mitochondrial morphology density was improved in the T-2 + SeCS supplement group compared with the T-2 group. Expressions of CHST-3, CHST-15, UST, Caspase-9, and Cyt-C on the mRNA level significantly increased in the T-2 + SeCS supplement group and T-2 group compared with the control group. Conclusions SeCS supplement increased the number of living chondrocytes, improved the ultrastructure, and altered the expressions of CS structure-modifying sulfotransferases, Caspase-9, and Cyt-C.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40943300",
+    "pmid": "40943300",
+    "pmcid": "PMC12428540",
+    "doi": "10.3390/ijms26178377",
+    "year": "2025",
+    "first_publication_date": "2025-08-28",
+    "journal": "International journal of molecular sciences",
+    "title": "T Cell Activation Induces Synthesis of CD47 Proteoglycan Isoforms and Their Release in Extracellular Vesicles.",
+    "abstract": "Thrombospondin-1 potently inhibits T cell activation by engaging its cell surface receptor CD47. This inhibitory signal requires glycosaminoglycan modification of CD47. CD47 also regulates the composition of RNAs in extracellular vesicles released by T cells and their functional activities. Because CD47 is also present in extracellular vesicles, we examined the effect of T cell activation on CD47 glycoforms in T cells and extracellular vesicles released by these cells. Activation increased both heparan and chondroitin sulfate biosynthesis by globally inducing mRNA levels of the respective glycosaminoglycan synthases and sulfotransferases. T cell activation in the presence of thrombospondin-1 inhibited induction of these biosynthetic enzymes, but not in cells lacking CD47. Therefore, CD47 signaling controls its own post-translational modification by glycosaminoglycans that are required for thrombospondin-1 signaling. Activation of Jurkat T lymphoblasts and primary CD4 and CD8 T cells increased the release of proteoglycan isoforms of CD47 and amyloid precursor-like protein-2 associated with extracellular vesicles and smaller macromolecular complexes. However, cell surface levels of CD47 were minimally changed during activation. BJAB and RAJI B cell lines also produced CD47+ extracellular vesicles and showed increased release of highly glycosylated CD47 following B cell receptor engagement. Therefore, T and B lymphocyte activation results in a selective increase in the synthesis and release of extracellular vesicles containing proteoglycan isoforms of CD47.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39057434",
+    "pmid": "39057434",
+    "pmcid": "PMC11277713",
+    "doi": "10.3390/md22070325",
+    "year": "2024",
+    "first_publication_date": "2024-07-21",
+    "journal": "Marine drugs",
+    "title": "Proteomics Analysis of the Protective Effect of Polydeoxyribonucleotide Extracted from Sea Cucumber (Apostichopus japonicus) Sperm in a Hydrogen Peroxide-Induced RAW264.7 Cell Injury Model.",
+    "abstract": "Sea cucumber viscera contain various naturally occurring active substances, but they are often underutilized during sea cucumber processing. Polydeoxyribonucleotide (PDRN) is an adenosine A2A receptor agonist that activates the A2A receptor to produce various biological effects. Currently, most studies on the activity of PDRN have focused on its anti-inflammatory, anti-apoptotic, and tissue repair properties, yet relatively few studies have investigated its antioxidant activity. In this study, we reported for the first time that PDRN was extracted from the sperm of Apostichopus japonicus (AJS-PDRN), and we evaluated its antioxidant activity using 2,2-diphenyl-1-picrylhydrazyl (DPPH), 2,2'-azino-bis-3-ethylbenzothiazoline-6-sulphonic acid (ABTS), and hydroxyl radical scavenging assays. An in vitro injury model was established using H2O2-induced oxidative damage in RAW264.7 cells, and we investigated the protective effect of AJS-PDRN on these cells. Additionally, we explored the potential mechanism by which AJS-PDRN protects RAW264.7 cells from damage using iTRAQ proteomics analysis. The results showed that AJS-PDRN possessed excellent antioxidant activity and could significantly scavenge DPPH, ABTS, and hydroxyl radicals. In vitro antioxidant assays demonstrated that AJS-PDRN was cytoprotective and significantly enhanced the antioxidant capacity of RAW264.7 cells. The results of GO enrichment and KEGG pathway analysis indicate that the protective effects of AJS-PDRN pretreatment on RAW264.7 cells are primarily achieved through the regulation of immune and inflammatory responses, modulation of the extracellular matrix and signal transduction pathways, promotion of membrane repair, and enhancement of cellular antioxidant capacity. The results of a protein-protein interaction (PPI) network analysis indicate that AJS-PDRN reduces cellular oxidative damage by upregulating the expression of intracellular selenoprotein family members. In summary, our findings reveal that AJS-PDRN mitigates H2O2-induced oxidative damage through multiple pathways, underscoring its significant potential in the prevention and treatment of diseases caused by oxidative stress.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31845005",
+    "pmid": "31845005",
+    "pmcid": "",
+    "doi": "10.1007/s00418-019-01833-0",
+    "year": "2020",
+    "first_publication_date": "2019-12-16",
+    "journal": "Histochemistry and cell biology",
+    "title": "Abnormal expression of chondroitin sulfate sulfotransferases in the articular cartilage of pediatric patients with Kashin-Beck disease.",
+    "abstract": "The objective of this study is to investigate the expression of enzymes involved in the sulfation of articular cartilage from proximal metacarpophalangeal (PMC) joint cartilage and distal metacarpophalangeal (DMC) joint cartilage in children with Kashin-Beck disease (KBD). The finger cartilage samples of PMC and DMC were collected from KBD and normal children aged 5-14 years old. Hematoxylin and eosin staining as well as immunohistochemical staining were used to observe the morphology and quantitate the expression of carbohydrate sulfotransferase 3 (CHST-3), carbohydrate sulfotransferase 12 (CHST-12), carbohydrate sulfotransferase 13 (CHST-13), uronyl 2-O-sulfotransferase (UST), and aggrecan. In the results, the numbers of chondrocyte decreased in all three zones of PMC and DMC in the KBD group. Less positive staining cells for CHST-3, CHST-12, CHST-13, UST, and aggrecan were observed in almost all three zones of PMC and DMC in KBD. The positive staining cell rates of CHST-12 were higher in superficial and middle zones of PMC and DMC in KBD, and a significantly higher rate of CHST-13 was observed only in superficial zone of PMC in KBD. In conclusion, the abnormal expression of chondroitin sulfate sulfotransferases in chondrocytes of KBD children may provide an explanation for the cartilage damage, and provide therapeutic targets for the treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34151604",
+    "pmid": "34151604",
+    "pmcid": "PMC8804821",
+    "doi": "10.1177/19476035211023555",
+    "year": "2021",
+    "first_publication_date": "2021-06-19",
+    "journal": "Cartilage",
+    "title": "Effect of Low Nutrition and T-2 Toxin on C28/I2 Chondrocytes Cell Line and Chondroitin Sulfate-Modifying Sulfotransferases.",
+    "abstract": "Objective To investigate the effects of low nutrition and trichothecenes-2 toxin (T-2) on human chondrocytes cell line C28/I2 and the gene expression levels of some chondroitin sulfate (CS)-modifying sulfotransferases. Methods The chondrocytes were divided into 4 intervention groups: (a) control group (Dulbecco's modified Eagle's medium/Nutrient Mixture F-12 [DMEM/F-12] with fetal bovine serum [FBS]), (b) low-nutrition group (DMEM/F-12 without FBS), (c) T-2 group (DMEM/F-12 with FBS plus 20 ng/mL T-2), and (d) combined group (DMEM/F-12 without FBS plus 20 ng/mL T-2). Twenty-four hours postintervention, ultrastructural changes in the chondrocytes were observed by transmission electron microscopy (TEM). Live cell staining and methyl thiazolyl tetrazolium (MTT) assay were performed to observe cell viability. The expression of CS-modifying sulfotransferases, including carbohydrate sulfotransferase 3, 12, 13, 15 (CHST-3, CHST-12, CHST-13, and CHST-15, respectively), and uronyl 2-O-sulfotransferase (UST) were examined by quantitative real-time polymerase chain reaction (RT-qPCR) analysis. Results The cells in the T-2 group and combined group had significantly lower live cell counts and relative survival rates than the control group. TEM pictures revealed decreased electron density of mitochondria in the low-nutrition group. The T-2 group and combined group both caused mitochondrial swelling, damage, and reduction in mitochondrial number. RT-qPCR showed a trend of altered expression of CHST and increased expression of UST genes under low-nutrition, T-2 toxin and combined interventions. Conclusions These results show early-stage Kashin-Beck disease chondrocyte pathophysiology, consisting of chondrocyte cell damage and compensatory upregulation of CHST and UST genes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42733772",
+    "pmid": "42733772",
+    "pmcid": "PMC13571536",
+    "doi": "10.1016/j.bioactmat.2026.08.019",
+    "year": "2027",
+    "first_publication_date": "2026-09-03",
+    "journal": "Bioactive materials",
+    "title": "Biomaterials for intervertebral disc regeneration: Niche reprogramming, precision therapeutics, and structural reconstruction.",
+    "abstract": "Intervertebral disc degeneration (IDD) arises from coupled redox imbalance, inflammation, cellular senescence, nutrient limitation, matrix loss, and mechanical failure. Biomaterials can localize therapy within the avascular disc while combining microenvironmental control with structural support. However, many studies still optimize one mechanism or one disc compartment in isolation. We organize current strategies into three interdependent layers. The first is niche reprogramming through redox control, immunomodulation, metabolic rescue, and delivery of extracellular vesicles, cells, genes, or biologics. The second is precision therapeutics through endotype- and stage-matched platform selection, image-guided delivery, and response monitoring. The third is structural reconstruction of the nucleus pulposus, annulus fibrosus, and cartilaginous endplate using compartment-specific hydrogels, fibrous scaffolds, and whole-disc constructs. We critically compare evidence strength, material parameters, animal models, manufacturability, biosafety, regulatory pathways, and clinical applicability. We also propose a dual-axis decision framework that links disease endotype and degeneration stage to treatment choice. Durable regeneration will likely require coordinated control of the pathological niche, patient selection, and compartment-specific mechanics rather than a single universal material. This framework is intended to guide biomaterial design from proof of concept toward clinically relevant restoration of disc function.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39615587",
+    "pmid": "39615587",
+    "pmcid": "PMC11874135",
+    "doi": "10.1016/j.jtos.2024.11.007",
+    "year": "2025",
+    "first_publication_date": "2024-11-28",
+    "journal": "The ocular surface",
+    "title": "Matrix glycosaminoglycans and proteoglycans in human cornea organoids and similarities with fetal corneal stages.",
+    "abstract": "Purpose We developed human cornea organoids (HCOs) from induced pluripotent stem cells (iPSCs) where single-cell RNA-sequence (scRNA-seq) analysis suggested similarity with developing rather than mature human corneas. We performed immunohistology to determine the presence of corneal glycosaminoglycans as an assessment of maturity. We undertook a detailed comparison of the HCO scRNA-seq data with a recent scRNA-seq study of human fetal corneas at different stages to gauge the HCO's maturity. Methods We generated HCOs from a second iPSC line, NCRM-1, to assess the reproducibility of HCO development. We stained sections from both HCO lines with Alcian blue and picrosirius red to determine deposition of sulfated glycosaminoglycans and fibrillar collagens. We immunolocalized glycosaminoglycan biosynthetic enzymes and proteoglycan core proteins. The scRNA-seq data from IMR90.4 HCOs were compared to that of fetal corneas using MetaNeighbor analysis to assess the similarity of HCOs to different stages of human corneal development. Results The MetaNeighbor analysis suggests closer alignment of the IMR90.4 HCOs with 17-18 post-conception week fetal human corneas. HCOs from both iPSC lines deposit sulfated glycosaminoglycans and fibrillar collagens. Immunohistology showed chondroitin/dermatan sulfate (CS/DS) and keratan sulfate in the presumptive stromal and some epithelial layers. The NCRM-1-derived HCOs show increased CS/DS staining compared to the IMR90.4 derived HCOs. Conclusions Both HCO lines show similar developmental patterns and timeline. The NCRM-1 HCO line may have more glycosaminoglycan deposition. Overall, the glycosaminoglycan deposition pattern is consistent with an immature tissue. Optimizations based on our current findings may yield more mature stromal cells and cornea-typical proteoglycans.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36233150",
+    "pmid": "36233150",
+    "pmcid": "PMC9569515",
+    "doi": "10.3390/ijms231911844",
+    "year": "2022",
+    "first_publication_date": "2022-10-06",
+    "journal": "International journal of molecular sciences",
+    "title": "Quantitative Proteomic Analysis Reveals Yeast Cell Wall Products Influence the Serum Proteome Composition of Broiler Chickens.",
+    "abstract": "With an ever-growing market and continual financial pressures associated with the prohibition of antibiotic growth promoters, the poultry industry has had to rapidly develop non-antibiotic alternatives to increase production yields. A possible alternative is yeast and its derivatives, such as the yeast cell wall (YCW), which have been proposed to confer selected beneficial effects on the host animal. Here, the effect of YCW supplementation on the broiler chicken was investigated using a quantitative proteomic strategy, whereby serum was obtained from three groups of broilers fed with distinct YCW-based Gut Health Products (GHP) or a control basal diet. Development of a novel reagent enabled application of ProteoMiner™ technology for sample preparation and subsequent comparative quantitative proteomic analysis revealed proteins which showed a significant change in abundance (n = 167 individual proteins; p < 0.05); as well as proteins which were uniquely identified (n = 52) in, or absent (n = 37) from, GHP-fed treatment groups versus controls. An average of 7.1% of proteins showed changes in abundance with GHP supplementation. Several effects of these GHPs including immunostimulation (via elevated complement protein detection), potential alterations in the oxidative status of the animal (e.g., glutathione peroxidase and catalase), stimulation of metabolic processes (e.g., differential abundance of glyceraldehyde-3-phosphate dehydrogenase), as well as evidence of a possible hepatoprotective effect (attenuated levels of serum α-glutathione s-transferase) by one GHP feed supplement, were observed. It is proposed that specific protein detection may be indicative of GHP efficacy to stimulate broiler immune status, i.e., may be biomarkers of GHP efficacy. In summary, this work has developed a novel technology for the preparation of high dynamic range proteomic samples for LC-MS/MS analysis, is part of the growing area of livestock proteomics and, importantly, provides evidential support for beneficial effects that GHP supplementation has on the broiler chicken.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42964622",
+    "pmid": "42964622",
+    "pmcid": "PMC13721008",
+    "doi": "10.1016/j.bioactmat.2026.10.026",
+    "year": "2027",
+    "first_publication_date": "2026-10-23",
+    "journal": "Bioactive materials",
+    "title": "Breaking the degenerative triad: Microenvironment reprogramming biomaterials for intervertebral disc regeneration.",
+    "abstract": "Intervertebral disc degeneration (IVDD) represents a leading cause of chronic low back pain worldwide, imposing considerable public health and socioeconomic burdens. Current clinical interventions remain largely palliative, unable to reverse the progressive pathological cascade. This cascade is driven by a core self-amplifying triad of oxidative stress, chronic inflammation, and nutrient deprivation within the unique avascular, high-load disc niche, and ultimately progresses to end-stage terminal phenotypes such as biomechanical failure and neurovascular ingrowth. Over recent years, biomaterial-based regenerative strategies have evolved from passive structural fillers toward multifunctional platforms capable of active microenvironmental reprogramming. This review provides a systematic, critical synthesis of state-of-the-art advances in the field, organized within a hierarchical framework spanning immunometabolic modulation of the degenerative niche and targeted delivery of cellular and molecular therapeutics with further elaboration of precision-stratified design and whole-disc tissue engineering. We critically appraise evidence maturity across different strategy classes and dissect disc-specific translational barriers, noting that most candidate platforms remain at preclinical validation stages. Building on this analysis, we outline priority research directions and realistic near-term translational milestones to guide rational development of next-generation regenerative platforms toward durable functional disc repair.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "19156209",
+    "pmid": "19156209",
+    "pmcid": "PMC2626248",
+    "doi": "10.1371/journal.pone.0004221",
+    "year": "2009",
+    "first_publication_date": "2009-01-19",
+    "journal": "PloS one",
+    "title": "Proteomic-based detection of a protein cluster dysregulated during cardiovascular development identifies biomarkers of congenital heart defects.",
+    "abstract": "Background Cardiovascular development is vital for embryonic survival and growth. Early gestation embryo loss or malformation has been linked to yolk sac vasculopathy and congenital heart defects (CHDs). However, the molecular pathways that underlie these structural defects in humans remain largely unknown hindering the development of molecular-based diagnostic tools and novel therapies. Methodology/principal findings Murine embryos were exposed to high glucose, a condition known to induce cardiovascular defects in both animal models and humans. We further employed a mass spectrometry-based proteomics approach to identify proteins differentially expressed in embryos with defects from those with normal cardiovascular development. The proteins detected by mass spectrometry (WNT16, ST14, Pcsk1, Jumonji, Morca2a, TRPC5, and others) were validated by Western blotting and immunoflorescent staining of the yolk sac and heart. The proteins within the proteomic dataset clustered to adhesion/migration, differentiation, transport, and insulin signaling pathways. A functional role for several proteins (WNT16, ADAM15 and NOGO-A/B) was demonstrated in an ex vivo model of heart development. Additionally, a successful application of a cluster of protein biomarkers (WNT16, ST14 and Pcsk1) as a prenatal screen for CHDs was confirmed in a study of human amniotic fluid (AF) samples from women carrying normal fetuses and those with CHDs. Conclusions/significance The novel finding that WNT16, ST14 and Pcsk1 protein levels increase in fetuses with CHDs suggests that these proteins may play a role in the etiology of human CHDs. The information gained through this bed-side to bench translational approach contributes to a more complete understanding of the protein pathways dysregulated during cardiovascular development and provides novel avenues for diagnostic and therapeutic interventions, beneficial to fetuses at risk for CHDs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35530463",
+    "pmid": "35530463",
+    "pmcid": "PMC9071010",
+    "doi": "10.1039/c9ra05546k",
+    "year": "2019",
+    "first_publication_date": "2019-09-06",
+    "journal": "RSC advances",
+    "title": "Chondroitin: a natural biomarker with immense biomedical applications.",
+    "abstract": "Naturally extracted glycosaminoglycan chondroitin sulphate is the reactive product of N-acetylgalactosamine and d-glucuronic acid. Chondroitin sulfate (CS) extracted from Scophthalmus maximus, H. scabra, E. fraudatrix, M. magnum, and H. mexicana has shown remarkable anticoagulant, articular cartilage repair, corneal lesion healing, antidiabetic, and antiproliferative effects. Also, platinum and strontium nanoparticles of chondroitin sulfate are effective in osteoarthritis and exert anti-HSV2 and anti-angiogenic properties. A combination of chondroitin sulfate and RNA lipolexes demonstrates gene silencing effects in liver fibrosis. Chondroitin sulfate has also been used as a carrier for loxoprofen hydrogel preparation. Oligosaccharides of chondroitin sulfate showed effective inhibition of bovine testicular hyaluronidase enzyme as an antibacterial agent during pregnancy. Monoclonal antibody-recognized chondroitin sulfate A was effectively used to treat ameloblastoma. Selenium-chondroitin sulfate nanoparticles demonstrated positive effects in therapy of Kashin-Beck disease (KBD) and osteoarthritis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34356068",
+    "pmid": "34356068",
+    "pmcid": "PMC8305424",
+    "doi": "10.3390/genes12071052",
+    "year": "2021",
+    "first_publication_date": "2021-07-08",
+    "journal": "Genes",
+    "title": "A Genomic Approach to Delineating the Occurrence of Scoliosis in Arthrogryposis Multiplex Congenita.",
+    "abstract": "Arthrogryposis multiplex congenita (AMC) describes a group of conditions characterized by the presence of non-progressive congenital contractures in multiple body areas. Scoliosis, defined as a coronal plane spine curvature of ≥10 degrees as measured radiographically, has been reported to occur in approximately 20% of children with AMC. To identify genes that are associated with both scoliosis as a clinical outcome and AMC, we first queried the DECIPHER database for copy number variations (CNVs). Upon query, we identified only two patients with both AMC and scoliosis (AMC-SC). The first patient contained CNVs in three genes (FBN2, MGF10, and PITX1), while the second case had a CNV in ZC4H2. Looking into small variants, using a combination of Human Phenotype Ontogeny and literature searching, 908 genes linked with scoliosis and 444 genes linked with AMC were identified. From these lists, 227 genes were associated with AMC-SC. Ingenuity Pathway Analysis (IPA) was performed on the final gene list to gain insight into the functional interactions of genes and various categories. To summarize, this group of genes encompasses a diverse group of cellular functions including transcription regulation, transmembrane receptor, growth factor, and ion channels. These results provide a focal point for further research using genomics and animal models to facilitate the identification of prognostic factors and therapeutic targets for AMC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32094233",
+    "pmid": "32094233",
+    "pmcid": "PMC7334064",
+    "doi": "10.1158/1078-0432.ccr-19-2912",
+    "year": "2020",
+    "first_publication_date": "2020-02-24",
+    "journal": "Clinical cancer research : an official journal of the American Association for Cancer Research",
+    "title": "A Novel Splice Variant of HYAL-4 Drives Malignant Transformation and Predicts Outcome in Patients with Bladder Cancer.",
+    "abstract": "Purpose Poor prognosis of patients with muscle-invasive bladder cancer that often metastasizes drives the need for discovery of molecular determinants of bladder cancer progression. Chondroitin sulfate proteoglycans, including CD44, regulate cancer progression; however, the identity of a chondroitinase (Chase) that cleaves chondroitin sulfate from proteoglycans is unknown. HYAL-4 is an understudied gene suspected to encode a Chase, with no known biological function. We evaluated HYAL-4 expression and its role in bladder cancer. Experimental design In clinical specimens, HYAL-4 wild-type (Wt) and V1 expression was evaluated by RT-qPCR, IHC, and/or immunoblotting; a novel assay measured Chase activity. Wt and V1 were stably expressed or silenced in normal urothelial and three bladder cancer cell lines. Transfectants were analyzed for stem cell phenotype, invasive signature and tumorigenesis, and metastasis in four xenograft models, including orthotopic bladder. Results HYAL-4 expression, specifically a novel splice variant (V1), was elevated in bladder tumors; Wt expression was barely detectable. V1 encoded a truncated 349 amino acid protein that was secreted. In bladder cancer tissues, V1 levels associated with metastasis and cancer-specific survival with high efficacy and encoded Chase activity. V1 cleaved chondroitin-6-sulfate from CD44, increasing CD44 secretion. V1 induced stem cell phenotype, motility/invasion, and an invasive signature. CD44 knockdown abrogated these phenotypes. V1-expressing urothelial cells developed angiogenic, muscle-invasive tumors. V1-expressing bladder cancer cells formed tumors at low density and formed metastatic bladder tumors when implanted orthotopically. Conclusions Our study discovered the first naturally-occurring eukaryotic/human Chase and connected it to disease pathology, specifically cancer. V1-Chase is a driver of malignant bladder cancer and potential predictor of outcome in patients with bladder cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "25907862",
+    "pmid": "25907862",
+    "pmcid": "PMC7185739",
+    "doi": "10.1093/brain/awv102",
+    "year": "2015",
+    "first_publication_date": "2015-04-22",
+    "journal": "Brain : a journal of neurology",
+    "title": "Fibroblast growth factor signalling in multiple sclerosis: inhibition of myelination and induction of pro-inflammatory environment by FGF9.",
+    "abstract": "Remyelination failure plays an important role in the pathophysiology of multiple sclerosis, but the underlying cellular and molecular mechanisms remain poorly understood. We now report actively demyelinating lesions in patients with multiple sclerosis are associated with increased glial expression of fibroblast growth factor 9 (FGF9), which we demonstrate inhibits myelination and remyelination in vitro. This inhibitory activity is associated with the appearance of multi-branched 'pre-myelinating' MBP+ / PLP+ oligodendrocytes that interact with axons but fail to assemble myelin sheaths; an oligodendrocyte phenotype described previously in chronically demyelinated multiple sclerosis lesions. This inhibitory activity is not due to a direct effect of FGF9 on cells of the oligodendrocyte lineage but is mediated by factors secreted by astrocytes. Transcriptional profiling and functional validation studies demonstrate that these include effects dependent on increased expression of tissue inhibitor of metalloproteinase-sensitive proteases, enzymes more commonly associated with extracellular matrix remodelling. Further, we found that FGF9 induces expression of Ccl2 and Ccl7, two pro-inflammatory chemokines that contribute to recruitment of microglia and macrophages into multiple sclerosis lesions. These data indicate glial expression of FGF9 can initiate a complex astrocyte-dependent response that contributes to two distinct pathogenic pathways involved in the development of multiple sclerosis lesions. Namely, induction of a pro-inflammatory environment and failure of remyelination; a combination of effects predicted to exacerbate axonal injury and loss in patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"CHST3\" OR \"Spondyloepiphyseal dysplasia with congenital joint dislocations\"",
+    "query.intr": "\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "9f44ce2924db1d3a30d38862a6cc99aaa1e78112b21ffcf3725eed3c6868bf2c",
+   "fetched_at_utc": "2026-11-20T17:52:30Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

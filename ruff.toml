@@ -1,0 +1,17 @@
+# Lint settings of the maintained code (repurposing_v3/atlas).
+# The method folders, the scorer and the truth builder are frozen and hash-checked, so they are not linted and not edited.
+line-length = 400
+extend-exclude = [
+  "repurposing_v3/methods",
+  "repurposing_v3/benchmark",
+  "repurposing_v3/shared",
+  "repurposing_v3/truth_v2",
+  "repurposing_v3/litcheck",
+  "repurposing_v3/validation_package",
+  "repurposing_v3/reviews",
+  "archive",
+]
+
+[lint]
+select = ["E", "F", "W"]
+ignore = ["E741"]

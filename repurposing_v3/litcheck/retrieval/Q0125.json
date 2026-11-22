@@ -1,0 +1,427 @@
+{
+ "pair_id": "Q0125",
+ "gene": "TRAPPC11",
+ "intervention_id": "N:1023",
+ "intervention_name": "glucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q7Z392",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Trafficking protein particle complex subunit 11",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "C4orf41"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy, limb-girdle, autosomal recessive 18"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4167",
+  "chebi_label": "D-glucopyranose",
+  "equivalence_group": "D-glucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "TRAPPC11",
+   "Trafficking protein particle complex subunit 11",
+   "C4orf41"
+  ],
+  "intervention_terms": [
+   "glucose",
+   "D-glucose",
+   "D-glucopyranose",
+   "dextrose",
+   "Capd",
+   "D-Glcp",
+   "Clintec",
+   "Rapilose",
+   "Dextrogel",
+   "Gambrosol"
+  ],
+  "condition_terms": [
+   "TRAPPC11",
+   "Muscular dystrophy, limb-girdle, autosomal recessive 18"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TRAPPC11\" OR \"Trafficking protein particle complex subunit 11\" OR \"C4orf41\") AND TITLE_ABS:(\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "dbabd1d60ef8122b0f834f36efed772106e85766684783252406941644fb3f4f",
+   "fetched_at_utc": "2026-11-20T17:56:09Z"
+  },
+  "q2": {
+   "query": "(\"TRAPPC11\" OR \"Trafficking protein particle complex subunit 11\" OR \"C4orf41\") AND (\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 130,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "c85f376082a3358d45acb36da807f61b44c8c245974311582c2397f03cdadf18",
+   "fetched_at_utc": "2026-11-20T17:56:10Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "32912094",
+    "pmid": "32912094",
+    "pmcid": "PMC7606344",
+    "doi": "10.1161/strokeaha.120.031357",
+    "year": "2020",
+    "first_publication_date": "2020-09-11",
+    "journal": "Stroke",
+    "title": "Exome Array Analysis of Early-Onset Ischemic Stroke.",
+    "abstract": "Background and purpose The genetic contribution to ischemic stroke may include rare- or low-frequency variants of high-penetrance and large-effect sizes. Analyses focusing on early-onset disease, an extreme-phenotype, and on the exome, the protein-coding portion of genes, may increase the likelihood of identifying such rare functional variants. To evaluate this hypothesis, we implemented a 2-stage discovery and replication design, and then addressed whether the identified variants also associated with older-onset disease. Methods Discovery was performed in UMD-GEOS Study (University of Maryland-Genetics of Early-Onset Stroke), a biracial population-based study of first-ever ischemic stroke cases 15 to 49 years of age (n=723) and nonstroke controls (n=726). All participants had prior GWAS (Genome Wide Association Study) and underwent Illumina exome-chip genotyping. Logistic-regression was performed to test single-variant associations with all-ischemic stroke and TOAST (Trial of ORG 10172 in Acute Stroke Treatment) subtypes in Whites and Blacks. Population level results were combined using meta-analysis. Gene-based aggregation testing and meta-analysis were performed using seqMeta. Covariates included age and gender, and principal-components for population structure. Pathway analyses were performed across all nominally associated genes for each stroke outcome. Replication was attempted through lookups in a previously reported meta-analysis of early-onset stroke and a large-scale stroke genetics study consisting of primarily older-onset cases. Results Gene burden tests identified a significant association with NAT10 in small-vessel stroke (P=3.79×10-6). Pathway analysis of the top 517 genes (P<0.05) from the gene-based analysis of small-vessel stroke identified several signaling and metabolism-related pathways related to neurotransmitter, neurodevelopmental notch-signaling, and lipid/glucose metabolism. While no individual SNPs reached chip-wide significance (P<2.05×10-7), several were near, including an intronic variant in LEXM (rs7549251; P=4.08×10-7) and an exonic variant in TRAPPC11 (rs67383011; P=5.19×10-6). Conclusions Exome-based analysis in the setting of early-onset stroke is a promising strategy for identifying novel genetic risk variants, loci, and pathways.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42483769",
+    "pmid": "42483769",
+    "pmcid": "PMC13571812",
+    "doi": "10.1242/jcs.264822",
+    "year": "2026",
+    "first_publication_date": "2026-08-27",
+    "journal": "Journal of cell science",
+    "title": "A subcomplex comprising TRAPPC11, TRAPPC12, TRAPPC13 and the fungal TRAPPC2L homolog, Tca17, directs TRAPPIII to autophagy.",
+    "abstract": "Transport protein particle complexes (TRAPPs) are master regulators of membrane trafficking. TRAPPs are targeted to different locales by pathway-specific subunits decorating a core hetero-heptamer to build TRAPPII (Golgi exit) and TRAPPIII (autophagosomes and ER-Golgi trafficking). Metazoan and Arabidopsis TRAPPIII have three components, TRAPPC11, TRAPPC12 and TRAPPC13 (hereafter denoted TRAPPC11/12/13), that are absent from budding yeast. We studied TRAPPC11/12/13 in the related ascomycete Aspergillus nidulans, where TRAPPC11 and TRAPPC12 localize to pre-autophagosomes and their ablation impairs autophagy. We found that two stable subcomplexes containing Tca17, the homolog of metazoan TRAPPC2L, coexist - one includes the TRAPPII-specific subunits Trs120, Trs130 and Trs65 whereas the other contains the TRAPPIII-specific subunits TRAPPC11/12/13. Both are recruited to core TRAPP by Tca17, which therefore plays a crucial role by determining the physiological role of TRAPP. TRAPPIII also exists in two versions, TRAPPIIIa and TRAPPIIIb, both of which contain Trs85, the homolog of metazoan TRAPPC8, but with only TRAPPIIIb containing TRAPPC11/12/13, which target TRAPPIII to autophagy. This study might help characterize potentially pathogenic mutations affecting human TRAPPC11/12/13, facilitating assessment of their functional consequences in a genetically amenable ascomycete.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41134853",
+    "pmid": "41134853",
+    "pmcid": "PMC12578332",
+    "doi": "10.1371/journal.ppat.1013627",
+    "year": "2025",
+    "first_publication_date": "2025-10-24",
+    "journal": "PLoS pathogens",
+    "title": "The TRAPPIII complex regulates development and virulence of Fusarium graminearum by coordinating autophagy and intracellular transport.",
+    "abstract": "TRAnsport Protein Particle (TRAPP) is a conserved multi-subunit tethering complex known to be involved in intracellular movement of proteins. However, its components and molecular functions in filamentous fungi remain poorly characterized. Here, we identify four TRAPPIII-specific subunits (FgTrs85, TRAPPC11, TRAPPC12, and TRAPPC13) in the phytopathogenic fungus Fusarium graminearum. Genetic and functional analyses reveal that FgTrs85 serves as the core subunit, collaborating with auxiliary subunits TRAPPC11, TRAPPC12, and TRAPPC13 to orchestrate fungal perithecium formation, growth, and virulence. TRAPPIII localizes to the phagophore assembly site and promotes autophagosome biogenesis by recruiting FgAtg9 through interactions involving FgTrs85 and TRAPPC13. Notably, TRAPPIII mutants exhibit more severe growth defects than autophagy-deficient strains, suggesting that the roles of TRAPPIII extend beyond autophagy. TRAPPIII regulates ER-to-Golgi and endosome-to-Golgi transport by ensuring the proper localization of secretory regulators (FgSec22, FgRud3, FgSnc1). Moreover, the overexpression of FgRab1-GTP largely suppresses all phenotypic defects associated with perithecium formation, growth, and virulence in TRAPPIII mutants, suggesting the function of TRAPPIII as a guanine nucleotide exchange factor that activates FgRab1. Altogether, our results demonstrate that TRAPPIII coordinates autophagy and intracellular transport to regulate fungal development, growth and virulence in F. graminearum.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41049514",
+    "pmid": "41049514",
+    "pmcid": "PMC12494399",
+    "doi": "10.1297/cpe.2025-0015",
+    "year": "2025",
+    "first_publication_date": "2025-07-17",
+    "journal": "Clinical pediatric endocrinology : case reports and clinical investigations : official journal of the Japanese Society for Pediatric Endocrinology",
+    "title": "Double 'A' phenotypes with mineralocorticoid deficiency: A rare presentation of Allgrove syndrome.",
+    "abstract": "Allgrove syndrome (AS), an uncommon multisystem disorder, is characterized by the classic clinical triad of alacrimia, achalasia, and adrenal insufficiency, and is typically limited to glucocorticoid deficiency with preserved mineralocorticoid (MC) function. Here, we present the case of a 5-yr-old girl with alacrimia since birth, failure to thrive, and generalized hyperpigmentation for the past two years, who presented to the emergency department with an altered sensorium. Upon admission, the patient was found to have hypoglycemia and hyponatremia. After subsequent evaluation, the patient was diagnosed with phenotypically incomplete AS with mineralocorticoid insufficiency and harbored a novel homozygous mutation in exon 7 of the AAAS gene (c.618del; p.Ser207LeufsTer84). Treatment with hydrocortisone and fludrocortisone yielded remarkable outcomes. Given the variable presentations of this condition, a high index of clinical suspicion and awareness of atypical features are essential for early diagnosis and initiation of coordinated care to prevent unnecessary morbidity and mortality. When AS is suspected, molecular genetic testing should be performed to confirm the diagnosis, plan management, and provide genetic counseling.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40601697",
+    "pmid": "40601697",
+    "pmcid": "PMC12221091",
+    "doi": "10.1371/journal.pone.0326651",
+    "year": "2025",
+    "first_publication_date": "2025-07-02",
+    "journal": "PloS one",
+    "title": "Proteome remodeling in the zoospore-to-vegetative cell transition of the stramenopile Aurantiochytrium limacinum reveals candidate ectoplasmic network proteins.",
+    "abstract": "Thraustochytrids are marine protists of ecological and biotechnological importance. Like many other eukaryotes, their life cycle includes a critical transition from a flagellated, swimming zoospore dispersal stage to a settled, surface-attached, growing vegetative cell. Unlike other eukaryotes, the settling vegetative cells of thraustochytrids (and their labyrinthulomycete relatives) attach to surfaces by producing a unique structure known as the ectoplasmic network, and its associated connection to the cytoplasm, the bothrosome. We conducted time-course proteomics and microscopy to study this transition in the model thraustochytrid Aurantiochytrium limacinum ATCC MYA-1381. We identified 623 proteins significantly differentially expressed between zoospores and samples collected 2, 4, 6, and 8 hours after settlement. Analysis of the differentially expressed proteins revealed broad cellular changes during the transition from zoospore to vegetative cell, including shifts in motility, signaling, and metabolism. A relative enrichment of proteasomal and ribosomal components in the zoospores suggests these proteins are stockpiled, priming the zoospore for rapid protein turnover upon settlement. Flagellar proteins were strongly downregulated upon settlement, coinciding with loss of motility. Environmental sensing systems, such as channelrhodopsins, declined post-settlement. The proteomic changes also suggest that zoospores rely on catabolism of stored lipids by beta-oxidation, whereas settled vegetative cells shift towards anabolic metabolism, including gluconeogenesis (growth media contained glycerol), and the biosynthesis of membrane lipids, amino acids, and nucleic acids. A search for proteins which were upregulated during vegetative cell settlement, and which were phylogenetically divergent in thraustochytrids, yielded a list of potential ectoplasmic network or bothrosome candidates, including potential homologs of micronemal adhesins and membrane-trafficking proteins. Our findings illuminate a critical life-history transition in A. limacinum, and identify targets for understanding the evolutionary origins and functions of unique labyrinthulomycete structures.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37197784",
+    "pmid": "37197784",
+    "pmcid": "PMC10579479",
+    "doi": "10.1136/jmg-2022-109132",
+    "year": "2023",
+    "first_publication_date": "2023-05-16",
+    "journal": "Journal of medical genetics",
+    "title": "Expanding the phenotypic spectrum of TRAPPC11-related muscular dystrophy: 25 Roma individuals carrying a founder variant.",
+    "abstract": "Background Limb-girdle muscular dystrophies (LGMD) are a heterogeneous group of genetically determined muscle disorders. TRAPPC11-related LGMD is an autosomal-recessive condition characterised by muscle weakness and intellectual disability. Methods A clinical and histopathological characterisation of 25 Roma individuals with LGMD R18 caused by the homozygous TRAPPC11 c.1287+5G>A variant is reported. Functional effects of the variant on mitochondrial function were investigated. Results The c.1287+5G>A variant leads to a phenotype characterised by early onset muscle weakness, movement disorder, intellectual disability and elevated serum creatine kinase, which is similar to other series. As novel clinical findings, we found that microcephaly is almost universal and that infections in the first years of life seem to act as triggers for a psychomotor regression and onset of seizures in several individuals with TRAPPC11 variants, who showed pseudometabolic crises triggered by infections. Our functional studies expanded the role of TRAPPC11 deficiency in mitochondrial function, as a decreased mitochondrial ATP production capacity and alterations in the mitochondrial network architecture were detected. Conclusion We provide a comprehensive phenotypic characterisation of the pathogenic variant TRAPPC11 c.1287+5G>A, which is founder in the Roma population. Our observations indicate that some typical features of golgipathies, such as microcephaly and clinical decompensation associated with infections, are prevalent in individuals with LGMD R18.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41869837",
+    "pmid": "41869837",
+    "pmcid": "PMC13184960",
+    "doi": "10.1152/ajpendo.00399.2025",
+    "year": "2026",
+    "first_publication_date": "2026-03-23",
+    "journal": "American journal of physiology. Endocrinology and metabolism",
+    "title": "Maternal exercise during lactation remodels obesity-associated mammary metabolism and milk fatty acids, enhancing offspring lipid oxidation.",
+    "abstract": "Maternal obesity alters breast milk composition in ways that may predispose infants to excess adiposity. Although maternal exercise during lactation has been associated with favorable shifts in milk metabolites in humans, the mechanisms by which exercise remodels the mammary gland and milk lipid profile to influence offspring metabolism remain unclear. We developed a mouse model incorporating daily moderate treadmill exercise only during lactation, using lean (LN) and diet-induced obese (OB) dams, and leveraged indirect calorimetry, stable isotope tracer respirometry, and mammary epithelial cell (MEC) proteomics assays. Maternal obesity broadly remodeled the MEC proteome, decreasing enzymes of de novo fatty acid synthesis and altering lipid transport and oxidative pathways. These molecular adaptations in OB dams corresponded to higher milk triglyceride content and shifts in fatty acid composition, including suppressed medium-chain fatty acids (MCFAs). The exercise (EX) intervention during lactation reset MEC protein networks, enhancing protein translation and vesicle transport pathways, whereas decreasing fatty acid desaturation, relative to the sedentary (SED) group. In OB dams, the exercise intervention increased milk MCFA levels and partially corrected the proinflammatory omega-6 fatty acid bias. Offspring suckling OB-EX dams exhibited enhanced in vivo fatty acid oxidation, partially rescuing obesity-associated impairments in metabolic fuel preference. Together, maternal exercise during lactation remodels mammary metabolism and milk fatty acid composition in obese dams, which in turn, enhances postnatal lipid oxidation. These findings highlight lactation as a modifiable window, wherein maternal activity influences milk composition and early life metabolism.NEW & NOTEWORTHY Maternal obesity alters milk fatty acid composition, with consequences for postnatal metabolism. Maternal exercise during lactation in obese dams remodeled the mammary epithelial cell proteome, increasing medium-chain fatty acids in milk and enhancing offspring lipid oxidation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41124271",
+    "pmid": "41124271",
+    "pmcid": "PMC12542958",
+    "doi": "10.1126/sciadv.ady9758",
+    "year": "2025",
+    "first_publication_date": "2025-10-22",
+    "journal": "Science advances",
+    "title": "Metabolic dysfunction-associated steatotic liver disease alters brain function and behavior: Insights from liver-targeted siRNA therapy.",
+    "abstract": "Metabolic dysfunction-associated steatotic liver disease (MASLD), a liver-centric condition, is associated with cognitive impairment and sensorimotor alterations. However, it remains unclear whether MASLD is sufficient to drive central nervous system deficits. Here, using diet-induced mouse models, we showed that MASLD was associated with alterations in social memory, sensorimotor processing, and hippocampal function, including decreased parvalbumin-positive interneurons, reduced dendritic spine density, and diminished dentate gyrus neurogenesis and neuronal differentiation. Then, we selectively modulated liver metabolism through N-acetylgalactosamine small interfering RNA (siRNA) therapy against Cyclin M4 (CNNM4), a magnesium transporter dysregulated in MASLD. Liver-specific intervention with siRNA-Cnnm4 reversed impaired social memory and sensorimotor processing in association with recovery of hippocampal synaptogenesis and mitochondrial function pathways, alongside activation of neurogenesis-associated transcriptional programs. Our findings demonstrate that liver pathology is sufficient to drive neurobehavioral and hippocampal dysfunction in MASLD. Hepatic-specific intervention restores brain function, strongly supporting the existence of a causal and therapeutically targetable liver-brain axis for MASLD-associated neurological complications.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39756816",
+    "pmid": "39756816",
+    "pmcid": "PMC11700728",
+    "doi": "10.1002/jimd.12839",
+    "year": "2025",
+    "first_publication_date": "2025-01-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Biological Basis of Cell Trafficking: A General Overview.",
+    "abstract": "Cell trafficking is a tightly regulated biological process for the exchange of signals and metabolites between cell compartments, including four main processes: membrane trafficking (transport of membrane-bound vesicles), autophagy, transport along the cytoskeleton, and membrane contact sites. These processes are cross-sectional to cellular functions, ranging from the transportation of membrane proteins, membranes, and organelles to the elimination of damaged proteins and organelles. In consequence, cell trafficking is crucial for cell survival and homeostasis, serving as a cornerstone for cellular communication and facilitating interactions both with the surrounding environment and between different organelles. Disorders of cell trafficking are clinically and pathophysiological diverse and complex and form the largest group in the recent International Classification of Inherited Metabolic Disorders (ICIMD). In this review, we explore the four categories of cell trafficking and the biological principles that drive these processes. Instead of delving profoundly into each pathway, as comprehensive reviews on those topics already exist, we offer a broad overview of the molecular mechanisms behind cell trafficking, providing a foundational understanding to ease their entry into this subject and enhance comprehension of the other articles featured in this Special Issue.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37373143",
+    "pmid": "37373143",
+    "pmcid": "PMC10298283",
+    "doi": "10.3390/ijms24129996",
+    "year": "2023",
+    "first_publication_date": "2023-06-10",
+    "journal": "International journal of molecular sciences",
+    "title": "Non-Alcoholic Fatty Liver Disease: Translating Disease Mechanisms into Therapeutics Using Animal Models.",
+    "abstract": "Nonalcoholic fatty liver disease (NAFLD) is a range of pathologies arising from fat accumulation in the liver in the absence of excess alcohol use or other causes of liver disease. Its complications include cirrhosis and liver failure, hepatocellular carcinoma, and eventual death. NAFLD is the most common cause of liver disease globally and is estimated to affect nearly one-third of individuals in the United States. Despite knowledge that the incidence and prevalence of NAFLD are increasing, the pathophysiology of the disease and its progression to cirrhosis remain insufficiently understood. The molecular pathogenesis of NAFLD involves insulin resistance, inflammation, oxidative stress, and endoplasmic reticulum stress. Better insight into these molecular pathways would allow for therapies that target specific stages of NAFLD. Preclinical animal models have aided in defining these mechanisms and have served as platforms for screening and testing of potential therapeutic approaches. In this review, we will discuss the cellular and molecular mechanisms thought to contribute to NAFLD, with a focus on the role of animal models in elucidating these mechanisms and in developing therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39947185",
+    "pmid": "39947185",
+    "pmcid": "PMC11947179",
+    "doi": "10.1016/j.ajhg.2025.01.017",
+    "year": "2025",
+    "first_publication_date": "2025-02-12",
+    "journal": "American journal of human genetics",
+    "title": "Identification of CNTN2 as a genetic modifier of PIGA-CDG in a family with incomplete penetrance and in Drosophila.",
+    "abstract": "Loss-of-function mutations in the X chromosome gene PIGA lead to phosphatidylinositol glycan class A congenital disorder of glycosylation (PIGA-CDG), an ultra-rare CDG typically presenting with seizures, hypotonia, and neurodevelopmental delay. We identified two brothers (probands) with PIGA-CDG, presenting with epilepsy and mild developmental delay. Both probands carry PIGA c.395C>G (p.Ser132Cys), an ultra-rare variant predicted to be damaging. Strikingly, the maternal grandfather and a great uncle also carry the same PIGA variant, but neither presents with symptoms associated with PIGA-CDG. We hypothesized that genetic modifiers might contribute to this reduced penetrance. Using whole-genome sequencing and pedigree analysis, we identified possible susceptibility variants found in the probands and not in the carriers and possible protective variants found in the carriers and not in the probands. Candidate genetic modifier variants included heterozygous, damaging variants in three genes involved directly in glycosylphosphatidylinositol (GPI)-anchor biosynthesis and additional variants in other glycosylation pathways or encoding GPI-anchored proteins. Using a Drosophila eye-based model, we tested modifiers identified through genome sequencing. Loss of CNTN2, a predicted protective modifier that encodes a GPI-anchored protein responsible for neuron/glial interactions, rescues loss of PIGA in the eye-based model, as we predict in the family. Further testing found that the loss of CNTN2 also rescues PIGA-CDG-specific phenotypes, including seizures and climbing defects in Drosophila neurological models of PIGA-CDG. Using pedigree information, genome sequencing, and in vivo testing, we identified CNTN2 as a strong candidate modifier that could explain the incomplete penetrance in this family. Identifying and studying rare disease modifier genes in families may lead to therapeutic targets.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39838718",
+    "pmid": "39838718",
+    "pmcid": "PMC11751594",
+    "doi": "10.1002/jimd.12841",
+    "year": "2025",
+    "first_publication_date": "2025-01-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Spermidine Recovers the Autophagy Defects Underlying the Pathophysiology of Cell Trafficking Disorders.",
+    "abstract": "Cell trafficking alterations are a growing group of disorders and one of the largest categories of Inherited Metabolic Diseases. They have complex and variable clinical presentation. Regarding neurological manifestations they can present a wide repertoire of symptoms ranging from neurodevelopmental to neurodegnerative disorders. The study of monogenic cell trafficking diseases draws an scenario to understanding this complex group of disorders and to find new therapeutic avenues. Within their pathophysiology, alterations in autophagy outstand as a targetable mechanism of disease, ammended to be modulated through different strategies. In this work we have studied the pathophysiology of two cell trafficking disorders due to mutations in SYNJ1 and NBAS genes. Specifically, we have assesed the autophagic flux in primary fibroblast cultures of the patients and gender/age-matched controls and whether it could be address with a therapeutic purpose. The results have shaped autophagy as one of the hallmarks of the disease. Moreover, we tested in vitro the effect of spermidine, a natural polyamine that acts as an autopagy inductor. Due to the positive results, its efficacy was evaluated later on the patients as well, in a series of n-of-1 clinical trials, achieving improvement in some clinical aspects related to motricity and cognition. Defining autophagy alterations as a common feature in the pathophysiology of cell trafficking disorders is a great step towards their treatment, as it represents a potential actionable target for the personalized treatement of these disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42375853",
+    "pmid": "42375853",
+    "pmcid": "PMC13310670",
+    "doi": "10.3389/fcvm.2026.1818052",
+    "year": "2026",
+    "first_publication_date": "2026-06-15",
+    "journal": "Frontiers in cardiovascular medicine",
+    "title": "Association of serum coiled-coil domain containing protein 11 levels with coronary artery disease.",
+    "abstract": "Objective This study aimed to assess the association between circulating levels of coiled coil domain containing protein 11 (CCDC11) and coronary artery disease (CAD). Methods A total of 266 patients diagnosed with CAD and 95 controls were enrolled in our center from January 2024 to December 2024. The CAD cohort was further stratified into three subgroups based on the number of affected coronary vessels: the single-vessel group (n = 88), the double-vessel group (n = 74) and the triple-vessel group (n = 104). Serum concentrations of CCDC11 were quantified using an ELISA kit. Spearman correlation analysis was employed to evaluate the relationships between CCDC11 levels and other clinical parameters. Binary logistic regression analysis was conducted to determine the independent association of CCDC11 with CAD. The discriminative ability of CCDC11 for CAD was assessed using receiver operating characteristic (ROC) curve analysis. Results Median serum CCDC11 amounts were significantly elevated in the CAD group compared to controls (20.4 vs. 13.8 ng/mL, P < 0.001). Furthermore, serum CCDC11 levels demonstrated a positive trend correlating with the number of lesioned coronary vessels (P for trend < 0.001). Logistic regression analysis revealed that CCDC11 was independently correlated with CAD. In ROC analysis, the area under the ROC curve (AUC) for CCDC11 in discriminating CAD was moderate but significantly higher than that for CRP (0.71 vs. 0.56, P < 0.01). Utilizing the maximum Youden index, an optimal CCDC11 cutoff value of 19.37 ng/mL was identified, yielding a sensitivity of 53.4% and specificity of 91.6% for CAD discrimination. Conclusions Elevated serum levels of CCDC11 were positively associated with both the presence and severity of CAD, suggesting that CCDC11 may serve as a novel and clinically valuable biomarker for CAD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40993721",
+    "pmid": "40993721",
+    "pmcid": "PMC12462111",
+    "doi": "10.1186/s13023-025-04016-4",
+    "year": "2025",
+    "first_publication_date": "2025-09-24",
+    "journal": "Orphanet journal of rare diseases",
+    "title": "Zebrafish models for congenital disorders of glycosylation (CDG): a systematic review.",
+    "abstract": "Glycosylation is a post-translational modification of proteins that involves the addition of glycan groups and is essential for their proper functionality. This highly complex process affects 70% of all human proteins. Mutations in genes involved in glycosylation pathways can lead to a group of rare genetic syndromes known as Congenital Disorders of Glycosylation (CDG). One of the workflows applied to study human diseases includes animal models, such as the zebrafish. This systematic review aims to explore the utility of the zebrafish model in studying congenital disorders of glycosylation. For this purpose, searches were conducted in PubMed, Web of Science, and Scopus using terms related to congenital disorders of glycosylation and zebrafish, covering studies published up to November 2024. A total of 36 articles were identified based on the inclusion criteria. The results provide a comprehensive overview of these studies. The analysis reveals that CDGs related to N-glycosylation are the most frequently studied, morpholinos are the predominant technique used, zebrafish glycosylation genes exhibit a high degree of homology with human genes, and zebrafish models successfully replicate many of the clinical features observed in human CDG patients. This review highlights that zebrafish is a valuable strategy for studying CDG, offering important insights into the pathophysiology of these disorders and contributing to the development of potential therapeutic approaches.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Systematic Review",
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TRAPPC11\" OR \"Muscular dystrophy, limb-girdle, autosomal recessive 18\"",
+    "query.intr": "\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c9c485345bfcd4bb141a57b18413db17909af3cf7acf8b9ccc635793bec7ed5f",
+   "fetched_at_utc": "2026-11-20T17:56:10Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

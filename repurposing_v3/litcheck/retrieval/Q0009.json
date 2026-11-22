@@ -1,0 +1,422 @@
+{
+ "pair_id": "Q0009",
+ "gene": "GALNT14",
+ "intervention_id": "N:1062",
+ "intervention_name": "H+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q96FL9",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 14",
+    "Protein-UDP acetylgalactosaminyltransferase 14",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14"
+   ],
+   "alternative_short": [
+    "GalNAc-T14",
+    "pp-GaNTase 14"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 14",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": []
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:24636",
+  "chebi_label": "proton",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT14",
+   "Polypeptide N-acetylgalactosaminyltransferase 14",
+   "Polypeptide GalNAc transferase 14",
+   "Protein-UDP acetylgalactosaminyltransferase 14",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14",
+   "GalNAc-T14",
+   "pp-GaNTase 14"
+  ],
+  "intervention_terms": [
+   "proton",
+   "protium",
+   "protium(1+)"
+  ],
+  "condition_terms": [
+   "GALNT14"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT14\" OR \"Polypeptide N-acetylgalactosaminyltransferase 14\" OR \"Polypeptide GalNAc transferase 14\" OR \"Protein-UDP acetylgalactosaminyltransferase 14\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14\" OR \"GalNAc-T14\" OR \"pp-GaNTase 14\") AND TITLE_ABS:(\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ca08f8d780d0864e1c5d7b9ecb34dba1541bb71629a83b2b2d41bdc50699a234",
+   "fetched_at_utc": "2026-11-20T17:48:04Z"
+  },
+  "q2": {
+   "query": "(\"GALNT14\" OR \"Polypeptide N-acetylgalactosaminyltransferase 14\" OR \"Polypeptide GalNAc transferase 14\" OR \"Protein-UDP acetylgalactosaminyltransferase 14\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14\" OR \"GalNAc-T14\" OR \"pp-GaNTase 14\") AND (\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 36,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "24adef06e29609adcf4ac552d763b252fb31170af640905ea184687dd51b3d7a",
+   "fetched_at_utc": "2026-11-20T17:48:04Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42677388",
+    "pmid": "42677388",
+    "pmcid": "PMC13523644",
+    "doi": "10.1021/acs.chemrev.5c00901",
+    "year": "2026",
+    "first_publication_date": "2026-08-01",
+    "journal": "Chemical reviews",
+    "title": "From Glycocode to Precision Oncology: Therapeutic Strategies Targeting Aberrant O-GalNAc Glycosylation in Cancer.",
+    "abstract": "Aberrant O-glycosylation is a prominent feature of cancer and contributes directly to multiple hallmarks of malignant transformation. Cancer-associated O-glycans include both truncated structures that are unique to mucin-type O-glycosylation and more elongated terminal motifs that function as ligands for glycan-binding proteins. Instead of representing a simple binary change from elongated to truncated structures, it is increasingly understood that these glycans decorate the cancer cell surface with a heterogeneous pattern of truncated, elongated, capped, and partially processed glycoforms, which coexist even on individual proteins and within the tumor glycocalyx. Functionally, truncated aberrant O-GalNAc glycans, such as Tn, STn, and T perturb epithelial differentiation, barrier integrity, signaling, and immunosuppression through interactions with glycan binding receptors, such as Siglecs and MGL. In addition, more elongated O-glycans, including Lewis antigens, interact with selectins promoting metastasis and cellular trafficking. Moreover, individual GalNAc-transferase isoenzymes, governing site-specific O-glycosylation, are emerging as context-dependent regulators of oncogenic processes through glycosylation of selected proteins. These observations establish cancer-associated O-glycans as context-dependent molecular drivers of tumor progression and promising therapeutic entry points. In this review, we discuss the expression, regulation, and functions of cancer-associated O-glycans, their roles in glycan-binding protein biology, and emerging therapeutic strategies that may enable a new generation of glycan-directed precision treatments in oncology.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40870030",
+    "pmid": "40870030",
+    "pmcid": "PMC12385310",
+    "doi": "10.3390/genes16080983",
+    "year": "2025",
+    "first_publication_date": "2025-08-20",
+    "journal": "Genes",
+    "title": "Replication of the GWAS-Identified GALNT13 rs10196189 Polymorphism in Relation to Speed-Power Elite Active Athlete Status and Multidimensional Phenotypic Differences in Chinese Han Males: A Pilot Study.",
+    "abstract": "Background/Objectives: Previous multi-ethnic genome-wide association studies (GWAS) have identified the GALNT13 rs10196189 polymorphism as a potential genetic marker linked to sprint-power performance. However, its relevance in East Asian populations, particularly the Han Chinese, remains untested. This study aimed to replicate the association of rs10196189 with elite sprint-power athlete status in Han Chinese males and examine its potential influence on physical performance traits and tissue-specific gene regulation. Methods: A total of 188 healthy Han Chinese males (49 elite sprint-power athletes and 139 non-athletic controls) were genotyped using the TaqMan assay. Assessments included strength, sprint, jump, anaerobic power, DXA-derived body composition, and muscle ultrasound. Logistic regression and ROC analyses evaluated the predictive value of rs10196189. Linear regression models adjusted for age and BMI tested genotype-phenotype associations. Tissue expression and functional networks were analyzed using GTEx and HumanBase databases. Results: The G allele frequency was significantly higher in athletes (12.2%) than in controls (5.4%, p = 0.042). Dominant and additive models effectively predicted athlete status (OR = 2.53-2.58, p < 0.05). Although most traits showed no significant associations post-correction, medial gastrocnemius thickness showed a nominal association (β = 0.371, p = 0.011). Functional analyses revealed high GALNT13 expression in brain tissue and co-expression networks enriched in synaptic signaling and glycosylation pathways. Conclusions: This is the first study to validate the association of GALNT13 rs10196189 with elite athletic status in Han Chinese males. Findings provide novel population-specific evidence and propose tissue-specific glycosylation and neural mechanisms as pathways linking this variant to sprint-power phenotypes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36938726",
+    "pmid": "36938726",
+    "pmcid": "PMC12412809",
+    "doi": "10.3233/cbm-220042",
+    "year": "2023",
+    "first_publication_date": "2023-01-01",
+    "journal": "Cancer biomarkers : section A of Disease markers",
+    "title": "Rs9679162 genotype predicts prognosis of real-world advanced hepatocellular carcinoma treated by sorafenib.",
+    "abstract": "Background Sorafenib and lenvatinib are tyrosine kinase inhibitors widely used in the targeted therapy to treat advanced hepatocellular carcinoma (aHCC). The GALNT14-rs9679162 genotype is a predictor of therapeutic outcome in multiple gastrointestinal cancers. Objective To investigate the predictive role of the GALNT14-rs9679162 genotype in aHCC treated with sorafenib or lenvatinib. Methods Totally 350 real-world patients with aHCC received sorafenib or lenvatinib were enrolled for GALNT14-rs9679162 genotyping and outcome analysis. Kaplan-Meier and Cox regression analysis were conducted to evaluate therapeutic outcomes. Cell-based assays were performed to determine the underlying mechanism. Results Kaplan-Meier and Cox regression analysis showed that the \"GG\" genotype was not associated with overall survival (OS) when all patients were included. However, it was associated with shorter OS in specific clinical subgroups, including anti-hepatitis C virus antibody-positive (n= 108; P= 0.005) and hepatitis B surface antigen-negative (n= 117; P= 0.002) patients. Intriguingly, hepatitis B virus X protein trans-suppressed the GALNT14 promoter, thereby reducing the elevated expression of GALNT14 in hepatoma cells, which partially contributed to the inability of the GALNT14-rs9679162 genotypes to predict the outcome of hepatitis B-related HCC. Finally, by analyzing the outcomes of 52 patients with aHCC treated with lenvatinib, patients with the \"GG\" genotype were associated with a favorable/shorter time-to-response (P= 0.013). Conclusions The GALNT14-rs9679162 \"GG\" genotype predicted shorter OS in patients with HBsAg-negative aHCC treated with sorafenib, but predicted a favorable response in all patients with aHCC treated with lenvatinib.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37647346",
+    "pmid": "37647346",
+    "pmcid": "",
+    "doi": "10.1002/tox.23949",
+    "year": "2024",
+    "first_publication_date": "2023-08-30",
+    "journal": "Environmental toxicology",
+    "title": "Generalized machine learning based on multi-omics data to profile the effect of ferroptosis pathway on prognosis and immunotherapy response in patients with bladder cancer.",
+    "abstract": "Introduction Bladder cancer (BLCA) affects millions of people worldwide, with high rates of incidence and mortality. Ferroptosis proves to be a novel form of cell death process that is triggered by oxidative stress. Methods We procured a total of 25 single nuclear RNA-seq (snRNA-seq) samples from GSE169379 in GEO database. We obtained different cohorts of BLCA patients from the TCGA and GEO databases for model training and validation. A total of 369 ferroptosis-related genes (FRGs) were selected from the FerrDb database. AUCell analysis was performed to assign ferroptosis scores to all the cell types. Weighted Gene Co-Expression Network Analysis (WGCNA), COX, and LASSO regression analysis were conducted to retain and finalize the genes of prognostic values. Various bioinformatic approaches were utilized to depict immune infiltration profile. We conducted a series of colony formation analysis, flow cytometry and western blot (WB) analysis to determine the role of SKAP1 in BLCA. Results We divided the cells into high ferroptosis group and low ferroptosis group according to ferroptosis activity score, and then screened 2150 genes most associated with ferroptosis by differential expression analysis, which are related to UV-induced DNA damage, male hormone response, fatty acid metabolism and hypoxia. Subsequently, WGCNA algorithm further screened 741 ferroptosis related genes from the 2150 genes for the construction of prognostic model. Lasso-Cox regression analysis was used to construct the prognostic model, and the prognostic model consisting of 6 genes was obtained, namely JUN, SYT1, MAP3K8, GALNT14, TCIRG1, and SKAP1. Next, we constructed a nomogram model that integrated clinical factors to improving the accuracy. In addition, we performed drug sensitivity analyses in different subgroups and found that Staurosporine, Rapamycin, Gemcitabine, and BI-2536 may be candidates for the drugs treatment in high-risk populations. The ESTIMATE results showed higher stromal scores, immune scores, and ESTIMATE scores in the low-risk group, indicating a higher overall immunity level and immunogenicity of tumor microenvironment (TME) in this group, and tumor immune dysfunction and exclusion (TIDE) analysis confirmed a better response to immunotherapy in the low-risk group. Finally, we selected the oncogene SKAP1 in the prognostic gene for in vitro validation, and found that SKAP1 directly regulated BLCA cell proliferation and apoptosis. Conclusion We identified a set of six genes, JUN, SYT1, MAP3K8, GALNT14, TCIRG1, and SKAP1, that exhibited significant potential in stratification of BLCA patients with varying prognosis. In addition, we uncovered the direct regulatory effect of SKAP1 on BLCA cell proliferation and apoptosis, shedding some light on the role of FRGs in pathogenesis of BLCA.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36140740",
+    "pmid": "36140740",
+    "pmcid": "PMC9498489",
+    "doi": "10.3390/genes13091570",
+    "year": "2022",
+    "first_publication_date": "2022-09-01",
+    "journal": "Genes",
+    "title": "Unexpected Actors in Inflammatory Bowel Disease Revealed by Machine Learning from Whole-Blood Transcriptomic Data.",
+    "abstract": "Although big data from transcriptomic analyses have helped transform our understanding of inflammatory bowel disease (IBD), they remain underexploited. We hypothesized that the application of machine learning using lasso regression to transcriptomic data from IBD patients and controls can help identify previously overlooked genes. Transcriptomic data provided by Ostrowski et al. (ENA PRJEB28822) were subjected to a two-stage process of feature selection to discriminate between IBD and controls. First, a principal component analysis was used for dimensionality reduction. Second, the least absolute shrinkage and selection operator (lasso) regression was employed to identify genes potentially involved in the pathobiology of IBD. The study included data from 294 participants: 100 with ulcerative colitis (48 adults and 52 children), 99 with Crohn's disease (45 adults and 54 children), and 95 controls (46 adults and 49 children). IBD patients presented a wide range of disease severity. Lasso regression preceded by principal component analysis successfully selected interesting features in the IBD transcriptomic data and yielded 12 models. The models achieved high discriminatory value (range of the area under the receiver operating characteristic curve 0.61-0.95) and identified over 100 genes as potentially associated with IBD. PURA, GALNT14, and FCGR1A were the most consistently selected, highlighting the role of the cell cycle, glycosylation, and immunoglobulin binding. Several known IBD-related genes were among the results. The results included genes involved in the TGF-beta pathway, expressed in NK cells, and they were enriched in ontology terms related to immunity. Future IBD research should emphasize the TGF-beta pathway, immunoglobulins, NK cells, and the role of glycosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35664298",
+    "pmid": "35664298",
+    "pmcid": "PMC9161154",
+    "doi": "10.3389/fgene.2022.844542",
+    "year": "2022",
+    "first_publication_date": "2022-05-19",
+    "journal": "Frontiers in genetics",
+    "title": "Identification of Candidate Therapeutic Genes for More Precise Treatment of Esophageal Squamous Cell Carcinoma and Adenocarcinoma.",
+    "abstract": "The standard therapy administered to patients with advanced esophageal cancer remains uniform, despite its two main histological subtypes, namely esophageal squamous cell carcinoma (SCC) and esophageal adenocarcinoma (AC), are being increasingly considered to be different. The identification of potential drug target genes between SCC and AC is crucial for more effective treatment of these diseases, given the high toxicity of chemotherapy and resistance to administered medications. Herein we attempted to identify and rank differentially expressed genes (DEGs) in SCC vs. AC using ensemble feature selection methods. RNA-seq data from The Cancer Genome Atlas and the Fudan-Taizhou Institute of Health Sciences (China). Six feature filters algorithms were used to identify DEGs. We built robust predictive models for histological subtypes with the random forest (RF) classification algorithm. Pathway analysis also be performed to investigate the functional role of genes. 294 informative DEGs (87 of them are newly discovered) have been identified. The areas under receiver operator curve (AUC) were higher than 99.5% for all feature selection (FS) methods. Nine genes (i.e., ERBB3, ATP7B, ABCC3, GALNT14, CLDN18, GUCY2C, FGFR4, KCNQ5, and CACNA1B) may play a key role in the development of more directed anticancer therapy for SCC and AC patients. The first four of them are drug targets for chemotherapy and immunotherapy of esophageal cancer and involved in pharmacokinetics and pharmacodynamics pathways. Research identified novel DEGs in SCC and AC, and detected four potential drug targeted genes (ERBB3, ATP7B, ABCC3, and GALNT14) and five drug-related genes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42159682",
+    "pmid": "42159682",
+    "pmcid": "PMC13375833",
+    "doi": "10.1007/s00216-026-06540-z",
+    "year": "2026",
+    "first_publication_date": "2026-05-20",
+    "journal": "Analytical and bioanalytical chemistry",
+    "title": "Integrated data-independent acquisition and thermal proteome profiling for proteomic characterization of lamotrigine-treated MCF-7 cells.",
+    "abstract": "Lamotrigine, a clinically approved anticonvulsant, has recently gained interest for its potential anticancer effects. However, the molecular mechanisms underlying its activity in breast cancer remain poorly understood. Here, an integrated mass spectrometry-based proteomic strategy combining data-independent acquisition (DIA) and thermal proteome profiling (TPP) was applied to investigate the cellular effects and potential targets of lamotrigine in the human breast cancer cell line MCF-7. The DIA-based quantitative approach identified 6622 proteins, of which 142 were significantly modulated following lamotrigine exposure. Differentially expressed proteins were mainly associated with mitochondrial energy metabolism, chromatin organization, and protein translation. TPP experiments identified significant thermal stability alterations in ABRAXAS2, MT-CYB, TMEM97, and MTA2 upon lamotrigine treatment. Notably, both DIA and TPP analyses highlighted mitochondrial alterations, with consistent involvement of MT-CYB, suggesting mitochondrial dysfunction as a potential central mechanism of lamotrigine's action. Overall, these findings characterize proteome-level alterations induced by lamotrigine and support its further evaluation in breast cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35247916",
+    "pmid": "35247916",
+    "pmcid": "PMC9177724",
+    "doi": "10.1158/1541-7786.mcr-21-0604",
+    "year": "2022",
+    "first_publication_date": "2022-06-01",
+    "journal": "Molecular cancer research : MCR",
+    "title": "Transcriptome Profiling of ADAR1 Targets in Triple-Negative Breast Cancer Cells Reveals Mechanisms for Regulating Growth and Invasion.",
+    "abstract": "ADARs catalyze adenosine-to-inosine (A-to-I) editing of double-stranded RNA and regulate global gene expression output through interactions with RNA and other proteins. ADARs play important roles in development and disease, and previous work has shown that ADAR1 is oncogenic in a growing list of cancer types. Here we show that ADAR1 is a critical gene for triple-negative breast cancer cells, as ADAR1 loss results in reduced growth (viability and cell cycle progression), invasion, and mammosphere formation. Whole transcriptome sequencing analyses demonstrate that ADAR1 regulates both coding and noncoding targets by altering gene expression level, A-to-I editing, and splicing. We determine that a recoding edit in filamin B (FLNB chr3:58156064) reduces the tumor suppressive activities of the protein to promote growth and invasion. We also show that several tumor suppressor miRNAs are upregulated upon ADAR1 loss and suppress cell-cycle progression and invasion. This work describes several novel mechanisms of ADAR1-mediated oncogenesis in triple-negative breast cancer, providing support to strategies targeting ADAR1 in this aggressive cancer type that has few treatment options. Implications Targeting ADAR1 and thus downstream FLNB editing and miRNA regulation represents a possible novel therapeutic strategy in triple-negative breast cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42340347",
+    "pmid": "42340347",
+    "pmcid": "PMC13424894",
+    "doi": "10.1093/glycob/cwag049",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Glycobiology",
+    "title": "Cancer-associated alterations in O-GalNAc glycosylation.",
+    "abstract": "Aberrant O-GalNAc glycans such as Tn, STn, and T are among the most consistent tumor-associated carbohydrate antigens, broadly expressed on carcinomas but largely absent from healthy epithelia. In parallel, O-glycans can also be modified to carry functional motifs, such as Lewis antigens. Rather than a simple shift from elongated to truncated structures, cancer-associated O-glycans form a heterogeneous repertoire of truncated and elongated glycoforms that coexist across the tumor glycocalyx. Collectively, both short and elongated cancer-associated O-glycans co-drive tumor formation through their simultaneous influence on multiple cancer hallmarks, including adhesion, receptor signaling, dissemination, and immune evasion. The latter occurs through interactions with glycan-binding proteins including Selectins, Siglecs, macrophage galactose-type lectin (MGL), and galectins. The stable expression of especially truncated O-glycans across cancer stages, as well as their driving influence on cancer progression, make short, truncated O-glycans attractive therapeutic targets. While early vaccine approaches had limited efficacy, strategies that couple O-glycan recognition with potent effector mechanisms have shown promise. This includes O-glycan-directed chimeric antigen receptor T cells (CARTs), T-cell bispecifics (TCBs), and particularly antibody-drug conjugates (ADCs), which have demonstrated strong preclinical activity. Looking forward, multi-specific antibodies, bio-orthogonal chemistry, and artificial intelligence-driven engineering are expected to enhance safety, selectivity, and improve patient stratification, helping to further exploit O-GalNAc glycans in precision oncology.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28131390",
+    "pmid": "28131390",
+    "pmcid": "PMC5461191",
+    "doi": "10.1016/j.jaci.2016.09.027",
+    "year": "2017",
+    "first_publication_date": "2017-01-25",
+    "journal": "The Journal of allergy and clinical immunology",
+    "title": "Calpain-14 and its association with eosinophilic esophagitis.",
+    "abstract": "Calpains are a family of intracellular, calcium-dependent cysteine proteases involved in a variety of regulatory processes, including cytoskeletal dynamics, cell-cycle progression, signal transduction, gene expression, and apoptosis. These enzymes have been implicated in a number of disease processes, notably for this review involving eosinophilic tissue inflammation, such as eosinophilic esophagitis (EoE), a chronic inflammatory disorder triggered by allergic hypersensitivity to food and associated with genetic variants in calpain 14 (CAPN14). Herein we review the genetic, structural, and biochemical properties of CAPN14 and its gene product CAPN14, and its emerging role in patients with EoE. The CAPN14 gene is localized at chromosome 2p23.1-p21 and is most homologous to CAPN13 (36% sequence identity), which is located 365 kb downstream of CAPN14. Structurally, CAPN14 has classical calpain motifs, including a cysteine protease core. In comparison with other human calpains, CAPN14 has a unique expression pattern, with the highest levels in the upper gastrointestinal tract, particularly in the squamous epithelium of the esophagus. The CAPN14 gene is positioned in an epigenetic hotspot regulated by IL-13, a TH2 cytokine with increased levels in patients with EoE that has been shown to be a mediator of the disease. CAPN14 induces disruptive effects on the esophageal epithelium by impairing epithelial barrier function in association with loss of desmoglein-1 expression and has a regulatory role in repairing epithelial changes induced by IL-13. Thus CAPN14 is a unique protease with distinct tissue-specific expression and function in patients with EoE and is a potential therapeutic target for EoE and related eosinophilic and allergic diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37894512",
+    "pmid": "37894512",
+    "pmcid": "PMC10609567",
+    "doi": "10.3390/molecules28207033",
+    "year": "2023",
+    "first_publication_date": "2023-10-11",
+    "journal": "Molecules (Basel, Switzerland)",
+    "title": "Mucin Glycans: A Target for Cancer Therapy.",
+    "abstract": "Mucin glycans are an important component of the mucus barrier and a vital defence against physical and chemical damage as well as pathogens. There are 20 mucins in the human body, which can be classified into secreted mucins and transmembrane mucins according to their distributions. The major difference between them is that secreted mucins do not have transmembrane structural domains, and the expression of each mucin is organ and cell-specific. Under physiological conditions, mucin glycans are involved in the composition of the mucus barrier and thus protect the body from infection and injury. However, abnormal expression of mucin glycans can lead to the occurrence of diseases, especially cancer, through various mechanisms. Therefore, targeting mucin glycans for the diagnosis and treatment of cancer has always been a promising research direction. Here, we first summarize the main types of glycosylation (O-GalNAc glycosylation and N-glycosylation) on mucins and the mechanisms by which abnormal mucin glycans occur. Next, how abnormal mucin glycans contribute to cancer development is described. Finally, we summarize MUC1-based antibodies, vaccines, radio-pharmaceuticals, and CAR-T therapies using the best characterized MUC1 as an example. In this section, we specifically elaborate on the recent new cancer therapy CAR-M, which may bring new hope to cancer patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37444457",
+    "pmid": "37444457",
+    "pmcid": "PMC10341377",
+    "doi": "10.3390/cancers15133347",
+    "year": "2023",
+    "first_publication_date": "2023-06-26",
+    "journal": "Cancers",
+    "title": "Recent Advances in Locoregional Therapy of Hepatocellular Carcinoma.",
+    "abstract": "Hepatocellular carcinoma (HCC) is responsible for 90% of primary hepatic cancer cases, and its incidence with associated morbidity and mortality is growing worldwide. In recent decades, there has been a revolution in HCC treatment. There are three main types of locoregional therapy: radiofrequency ablation, transarterial chemoembolisation, and transarterial radioembolisation. This article summarises recent advances in locoregional methods.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31589032",
+    "pmid": "31589032",
+    "pmcid": "PMC7689652",
+    "doi": "10.1021/acs.chemrestox.9b00266",
+    "year": "2019",
+    "first_publication_date": "2019-10-21",
+    "journal": "Chemical research in toxicology",
+    "title": "Individual Differences in the Response of Human β-Lymphoblastoid Cells to the Cytotoxic, Mutagenic, and DNA-Damaging Effects of a DNA Methylating Agent, N-Methylnitrosourethane.",
+    "abstract": "Metabolic activation of many carcinogens leads to formation of reactive intermediates that form DNA adducts. These adducts are cytotoxic when they interfere with cell division. They can also cause mutations by miscoding during DNA replication. Therefore, an individual's risk of developing cancer will depend on the balance between these processes as well as their ability to repair the DNA damage. Our hypothesis is that variations of genes participating in DNA damage repair and response pathways play significant roles in an individual's risk of developing tobacco-related cancers. To test this hypothesis, 61 human B-lymphocyte cell lines from the International HapMap project were phenotyped for their sensitivity to the cytotoxic and genotoxic properties of a model methylating agent, N-nitroso-N-methylurethane (NMUr). Cell viability was measured using a luciferase-based assay. Repair of the mutagenic and toxic DNA adduct, O6-methylguanine (O6-mG), was monitored by LC-MS/MS analysis. Genotoxic potential of NMUr was assessed employing a flow-cytometry based in vitro mutagenesis assay in the phosphatidylinositol-glycan biosynthesis class-A (PIG-A) gene. A wide distribution of responses to NMUr was observed with no correlation to gender or ethnicity. While the rate of O6-mG repair partially influenced the toxicity of NMUr, it did not appear to be the major factor affecting individual susceptibility to the mutagenic effects of NMUr. Genome-wide analysis identified several novel single nucleotide polymorphisms to be explored in future functional validation studies for a number of the toxicological end points.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39744688",
+    "pmid": "39744688",
+    "pmcid": "PMC11671385",
+    "doi": "10.7150/thno.104631",
+    "year": "2025",
+    "first_publication_date": "2025-01-01",
+    "journal": "Theranostics",
+    "title": "The evolving understanding of systemic mechanisms in organ-specific IgA nephropathy: a focus on gut-kidney crosstalk.",
+    "abstract": "The interplay between multiple organs, known as inter-organ crosstalk, represents a complex and essential research domain in understanding the mechanisms and therapies for kidney diseases. The kidneys not only interact pathologically with many other organs but also communicate with other systems through various signaling pathways. It is of paramount importance to comprehend these mechanisms for the development of more efficient therapeutic strategies. Despite extensive research in IgA nephropathy (IgAN), the most common kidney disease, the elaboration mechanism of IgAN remains challenging. Numerous studies suggest that alterations in the intestinal microbiome and its metabolites are pivotal in the progression of IgAN, opening new avenues for understanding its mechanisms. Interestingly, certain presumed probiotics, such as Akkermansia muciniphila, have been implicated in the onset of IgAN, making the exploration of gut microbiota in the context of IgAN pathogenesis even more intriguing. In this review, we summarize the status of gut microbiology studies of IgAN and explore the possible mechanisms and intervention prospects. Future research and treatment directions may increasingly emphasize systemic, multi-organ combined interventions to decelerate the advancement of kidney disease and enhance the overall prognosis of patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41011627",
+    "pmid": "41011627",
+    "pmcid": "PMC12472385",
+    "doi": "10.3390/molecules30183735",
+    "year": "2025",
+    "first_publication_date": "2025-09-14",
+    "journal": "Molecules (Basel, Switzerland)",
+    "title": "Hans Paulsen: Contributions to the Investigations of Glycoprotein Biosynthesis.",
+    "abstract": "Hans Paulsen was one of the first scientists who believed that chemistry should be applied to biology and medicine. His interest in natural products and their roles solidified in the 1970s. He passed on his knowledge to hundreds of students and coworkers and advanced science with many national and international collaborators. No matter where he was, at home or travelling, he was always curious and keen to learn, from chemistry to enzymes, their roles in diseases, and the possible applications of synthetic compounds. His creative chemistry and synthesis of novel compounds made essential contributions to elucidating the mechanisms and pathways of glycoprotein biosynthesis. This review describes the biosynthetic pathways of the O- and N-glycans of glycoproteins and studies of novel substrates and inhibitors developed by Hans Paulsen's group.",
+    "has_abstract": true,
+    "pub_types": [
+     "Historical Article",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT14\"",
+    "query.intr": "\"proton\" OR \"protium\" OR \"protium(1+)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "72926c784f22484a02a1fcddc9bb0a08ec535ae1eac3a95754f5d65e5a39ac25",
+   "fetched_at_utc": "2026-11-20T17:48:05Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

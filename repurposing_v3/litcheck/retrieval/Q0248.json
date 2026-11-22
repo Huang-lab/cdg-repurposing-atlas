@@ -1,0 +1,208 @@
+{
+ "pair_id": "Q0248",
+ "gene": "VPS53",
+ "intervention_id": "N:1506",
+ "intervention_name": "thiamin",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q5VIR6",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Vacuolar protein sorting-associated protein 53 homolog",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Pontocerebellar hypoplasia 2E"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18385",
+  "chebi_label": "thiamine(1+)",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "VPS53",
+   "Vacuolar protein sorting-associated protein 53 homolog"
+  ],
+  "intervention_terms": [
+   "thiamin",
+   "thiamine",
+   "thiamine(1+)",
+   "Aneurin",
+   "thiaminium",
+   "thiamine ion",
+   "thiamine cation",
+   "Antiberiberi factor",
+   "Vitamin B1"
+  ],
+  "condition_terms": [
+   "VPS53",
+   "Pontocerebellar hypoplasia 2E"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"VPS53\" OR \"Vacuolar protein sorting-associated protein 53 homolog\") AND TITLE_ABS:(\"thiamin\" OR \"thiamine\" OR \"thiamine(1+)\" OR \"Aneurin\" OR \"thiaminium\" OR \"thiamine ion\" OR \"thiamine cation\" OR \"Antiberiberi factor\" OR \"Vitamin B1\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "44ba5d3c524d29c2d6b7713a7034a675d07a6125c783fac68aea454d40c5d755",
+   "fetched_at_utc": "2026-11-20T18:03:52Z"
+  },
+  "q2": {
+   "query": "(\"VPS53\" OR \"Vacuolar protein sorting-associated protein 53 homolog\") AND (\"thiamin\" OR \"thiamine\" OR \"thiamine(1+)\" OR \"Aneurin\" OR \"thiaminium\" OR \"thiamine ion\" OR \"thiamine cation\" OR \"Antiberiberi factor\" OR \"Vitamin B1\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 5,
+   "n_returned": 5,
+   "message": "",
+   "cache_key": "5b2d59b35d5d9db330c5c88f89f1e5badfcda50b9a31cd1650e88401f14f91dd",
+   "fetched_at_utc": "2026-11-20T18:04:08Z"
+  },
+  "n_records": 5,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40593860",
+    "pmid": "40593860",
+    "pmcid": "PMC12215727",
+    "doi": "10.1038/s41525-025-00505-4",
+    "year": "2025",
+    "first_publication_date": "2025-07-01",
+    "journal": "NPJ genomic medicine",
+    "title": "Assessing the diagnostic impact of blood transcriptome profiling in a pediatric cohort previously assessed by genome sequencing.",
+    "abstract": "Despite advances in genome sequencing, many individuals with rare genetic disorders remain undiagnosed. Transcriptional profiling via RNA-seq can reveal functional impacts of DNA variants and improve diagnosis. We assessed blood-derived RNA-seq in the largely undiagnosed SickKids Genome Clinic cohort (n = 134), which has been subjected to multiple analyses benchmarking the utility of genome sequencing. Our RNA-centric analysis identifies gene expression outliers, aberrant splicing, and allele-specific expression. In one-third of diagnosed individuals (20/61), RNA-seq reinforced DNA-based findings. In 2/61 cases, RNA-seq revised diagnoses (EPG5 to LZTR1 in an individual with a Noonan syndrome-like disorder) and discovered an additional relevant gene (CEP120 in addition to SON in an individual with ZTTK syndrome). Additionally, ~7% (5/73) of undiagnosed cases had at least one plausible candidate gene identified. This study highlights both the benefits and limitations of whole-blood RNA profiling in refining genetic diagnoses and uncovering novel disease mechanisms.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34484645",
+    "pmid": "34484645",
+    "pmcid": "PMC8377402",
+    "doi": "10.18502/ajmb.v13i3.6364",
+    "year": "2021",
+    "first_publication_date": "2021-07-01",
+    "journal": "Avicenna journal of medical biotechnology",
+    "title": "An Integrated Bioinformatics Analysis of the Potential Regulatory Effects of miR-21 on T-cell Related Target Genes in Multiple Sclerosis.",
+    "abstract": "Background Overexpression of miR-21 is a characteristic feature of patients with Multiple Sclerosis (MS) and is involved in gene regulation and the expression enhancement of pro-inflammatory factors including IFNγ and TNF-α following stimulation of T-cells via the T Cell Receptor (TCR). In this study, a novel integrated bioinformatics analysis was used to obtain a better understanding of the involvement of miR-21 in the development of MS, its protein biomarker signatures, RNA levels, and drug interactions through existing microarray and RNA-seq datasets of MS. Methods In order to obtain data on the Differentially Expressed Genes (DEGs) in patients with MS and normal controls, the GEO2R web tool was used to analyze the Gene Expression Omnibus (GEO) datasets, and then Protein-Protein Interaction (PPI) networks of co-expressed DEGs were designed using STRING. A molecular network of miRNA-genes and drugs based on differentially expressed genes was created for T-cells of MS patients to identify the targets of miR-21, that may act as important regulators and potential biomarkers for early diagnosis, prognosis and, potential therapeutic targets for MS. Results It found that seven genes (NRIP1, ARNT, KDM7A, S100A10, AK2, TGFβR2, and IL-6R) are regulated by drugs used in MS and miR-21. Finally, three overlapping genes (S100A10, NRIP1, KDM7A) were identified between miRNA-gene-drug network and nineteen genes as hub genes which can reflect the pathophysiology of MS. Conclusion Our findings suggest that miR-21 and MS-related drugs can act synergistically to regulate several genes in the existing datasets, and miR-21 inhibitors have the potential to be used in MS treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "25119469",
+    "pmid": "25119469",
+    "pmcid": "PMC7114626",
+    "doi": "10.1016/j.jconrel.2014.08.003",
+    "year": "2014",
+    "first_publication_date": "2014-08-10",
+    "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+    "title": "Targeting strategies for delivery of anti-HIV drugs.",
+    "abstract": "Human Immunodeficiency Virus (HIV) infection remains a significant cause of mortality globally. Though antiretroviral therapy has significantly reduced AIDS-related morbidity and mortality, there are several drawbacks in the current therapy, including toxicity, drug-drug interactions, development of drug resistance, necessity for long-term drug therapy, poor bio-availability and lack of access to tissues and reservoirs. To circumvent these problems, recent anti-HIV therapeutic research has focused on improving drug delivery systems through drug delivery targeted specifically to host cells infected with HIV or could potentially get infected with HIV. In this regard, several surface molecules of both viral and host cell origin have been described in recent years, that would enable targeted drug delivery in HIV infection. In the present review, we provide a comprehensive overview of the need for novel drug delivery systems, and the successes and challenges in the identification of novel viral and host-cell molecules for the targeted drug delivery of anti-HIV drugs. Such targeted anti-retroviral drug delivery approaches could pave the way for effective treatment and eradication of HIV from the body.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37217505",
+    "pmid": "37217505",
+    "pmcid": "PMC10203365",
+    "doi": "10.1038/s41439-023-00238-9",
+    "year": "2023",
+    "first_publication_date": "2023-05-22",
+    "journal": "Human genome variation",
+    "title": "Clinical diagnosis of genetic disorders at both single-nucleotide and chromosomal levels based on BGISEQ-500 platform.",
+    "abstract": "Most variations in the human genome refer to single-nucleotide variation (SNV), small fragment insertions and deletions, and genomic copy number variation (CNV). Many human diseases including genetic disorders are associated with variations in the genome. These disorders are often difficult to be diagnosed because of their complex clinical conditions, therefore, an effective detection method is needed to facilitate clinical diagnosis and prevent birth defects. With the development of high-throughput sequencing technology, the method of targeted sequence capture chip has been extensively used owing to its high throughput, high accuracy, fast speed, and low cost. In this study, we designed a chip that potentially captured the coding region of 3043 genes associated with 4013 monogenic diseases, with an addition of 148 chromosomal abnormalities that can be identified by targeting specific regions. To assess the efficiency, a strategy of combining the BGISEQ500 sequencing platform with the designed chip was utilized to screen variants in 63 patients. Eventually, 67 disease-associated variants were found, 31 of which were novel. The results of the evaluation test also show that this combined strategy complies with the requirements of clinical testing and has proper clinical application value.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29264374",
+    "pmid": "29264374",
+    "pmcid": "PMC5726758",
+    "doi": "10.1016/j.dib.2017.11.067",
+    "year": "2018",
+    "first_publication_date": "2017-11-22",
+    "journal": "Data in brief",
+    "title": "Time course gene expression data in colon of mice after exposure to food-grade E171.",
+    "abstract": "We investigated gene expression responses in BALB/c mice exposed by gavage to 5 mg/kg bw/day of E171 for 2, 7, 14 and 21 days. Food additive E171 (titanium dioxide) has been shown to induce oxidative stress and DNA damage in vitro as well as facilitating growth of colorectal tumours in vivo. Full genome expression changes of the colon of mice were investigated by using Agilent SurePrint G3 mouse Gene exp 60kv2 microarrays slides. The data presented in this DiB include all differentially expressed for each time point with EntrezGeneID, gene symbols, gene names and Log2FC as well as genes included in pathways after over-representation analysis in ConsensusPathDataBase. The functions of these genes in relation to the colon were described in our associated article (Proquin et al., 2017 in press) [1]. Raw and normalized gene expression data are available through NCBI GEO (GEO accession: GSE92563).",
+    "has_abstract": true,
+    "pub_types": [
+     "other",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"VPS53\" OR \"Pontocerebellar hypoplasia 2E\"",
+    "query.intr": "\"thiamin\" OR \"thiamine\" OR \"thiamine(1+)\" OR \"Aneurin\" OR \"thiaminium\" OR \"thiamine ion\" OR \"thiamine cation\" OR \"Antiberiberi factor\" OR \"Vitamin B1\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "74ffe97facdac2a6e317e561d075eecd1ae7bea920948425506c250a491952e4",
+   "fetched_at_utc": "2026-11-20T18:04:08Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

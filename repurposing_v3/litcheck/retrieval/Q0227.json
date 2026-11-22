@@ -1,0 +1,490 @@
+{
+ "pair_id": "Q0227",
+ "gene": "GNPTAB",
+ "intervention_id": "N:1062",
+ "intervention_name": "H+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q3T906",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GlcNAc-1-phosphotransferase subunits alpha/beta",
+    "Stealth protein GNPTAB",
+    "UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta"
+   ],
+   "alternative_short": [],
+   "recommended": "N-acetylglucosamine-1-phosphotransferase subunits alpha/beta",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GNPTA",
+   "KIAA1208"
+  ],
+  "uniprot_disorders": [
+   "Mucolipidosis type II",
+   "Mucolipidosis type III complementation group A"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:24636",
+  "chebi_label": "proton",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GNPTAB",
+   "N-acetylglucosamine-1-phosphotransferase subunits alpha/beta",
+   "GNPTA",
+   "KIAA1208",
+   "GlcNAc-1-phosphotransferase subunits alpha/beta",
+   "Stealth protein GNPTAB",
+   "UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta"
+  ],
+  "intervention_terms": [
+   "proton",
+   "protium",
+   "protium(1+)"
+  ],
+  "condition_terms": [
+   "GNPTAB",
+   "Mucolipidosis type II",
+   "Mucolipidosis type III complementation group A"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GNPTAB\" OR \"N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\" OR \"GNPTA\" OR \"KIAA1208\" OR \"GlcNAc-1-phosphotransferase subunits alpha/beta\" OR \"Stealth protein GNPTAB\" OR \"UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\") AND TITLE_ABS:(\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d403856eaf6def547b963a3eb265f819c9e89928c98341c72a54a5a1bc9ff2c1",
+   "fetched_at_utc": "2026-11-20T18:01:46Z"
+  },
+  "q2": {
+   "query": "(\"GNPTAB\" OR \"N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\" OR \"GNPTA\" OR \"KIAA1208\" OR \"GlcNAc-1-phosphotransferase subunits alpha/beta\" OR \"Stealth protein GNPTAB\" OR \"UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\") AND (\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 78,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "432c1d1638b13a0168d15337ab7f14e5e4178a84cee222548dff49e8b9e2de27",
+   "fetched_at_utc": "2026-11-20T18:01:54Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13300730",
+    "pmid": "",
+    "pmcid": "PMC13300730",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-05-31",
+    "journal": "Genes",
+    "title": "Next-Generation Sequencing and Variant Cataloguing for Screening and Diagnosis of Mucolipidoses and Other Lysosome-Related Organelle Disorders, Including Lysosomal Membrane or Transport Disorders",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37856615",
+    "pmid": "37856615",
+    "pmcid": "PMC10766146",
+    "doi": "10.1126/science.adf6249",
+    "year": "2023",
+    "first_publication_date": "2023-10-20",
+    "journal": "Science (New York, N.Y.)",
+    "title": "Elucidating the cellular determinants of targeted membrane protein degradation by lysosome-targeting chimeras.",
+    "abstract": "Targeted protein degradation can provide advantages over inhibition approaches in the development of therapeutic strategies. Lysosome-targeting chimeras (LYTACs) harness receptors, such as the cation-independent mannose 6-phosphate receptor (CI-M6PR), to direct extracellular proteins to lysosomes. In this work, we used a genome-wide CRISPR knockout approach to identify modulators of LYTAC-mediated membrane protein degradation in human cells. We found that disrupting retromer genes improved target degradation by reducing LYTAC recycling to the plasma membrane. Neddylated cullin-3 facilitated LYTAC-complex lysosomal maturation and was a predictive marker for LYTAC efficacy. A substantial fraction of cell surface CI-M6PR remains occupied by endogenous M6P-modified glycoproteins. Thus, inhibition of M6P biosynthesis increased the internalization of LYTAC-target complexes. Our findings inform design strategies for next-generation LYTACs and elucidate aspects of cell surface receptor occupancy and trafficking.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42506432",
+    "pmid": "42506432",
+    "pmcid": "PMC13414020",
+    "doi": "10.3390/metabo16070480",
+    "year": "2026",
+    "first_publication_date": "2026-07-08",
+    "journal": "Metabolites",
+    "title": "Metabolomic Insights into Lysosomal Storage Diseases: An Untargeted View.",
+    "abstract": "Lysosomal Storage Diseases (LSDs) include roughly 70 inherited metabolic disorders, most of which are expressed in an autosomal recessive pattern. These conditions arise from mutations in genes encoding lysosomal enzymes, leading to intracellular buildup of substrates and subsequent lysosomal dysfunction. LSDs can be broadly classified based on the nature of the stored substrate, encompassing Sphingolipidoses, Mucopolysaccharidoses, Lysosomal Glycogen Storage Disease, Oligosaccharidoses, Mucolipidoses, and Lysosomal Proteinoses. Although individually rare, LSDs collectively affect approximately 1 in 5000 live births. They usually manifest in childhood, but adult-onset types are also detected. Clinical manifestations are heterogeneous and may involve the central nervous system, skeletal system, skin, heart, muscles, kidneys, and other organs. Several therapeutic strategies are available for LSDs, including Enzyme Replacement Therapy to restore deficient enzymes, Hematopoietic Stem Cell Transplantation to provide functional donor-derived cells, Substrate Reduction Therapy and pharmacological chaperones to modulate substrate turnover or enhance enzyme stability, alongside symptomatic and supportive treatments. Ongoing research is also exploring gene therapy-based strategies. Current diagnostic criteria remain insufficient for reliable presymptomatic diagnosis, highlighting the need for more sensitive and specific approaches. In this context, untargeted metabolomics is a powerful strategy to investigate pathogenic pathways, identify novel diagnostic and prognostic biomarkers, and uncover potential therapeutic targets. Accordingly, this review provides an overview of LSDs, focusing on untargeted metabolomics studies and their contribution to the discovery of novel biomarkers and previously unrecognised pathogenic mechanisms relevant to diagnostic and therapeutic innovation.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41459346",
+    "pmid": "41459346",
+    "pmcid": "PMC12743418",
+    "doi": "10.1016/j.ymgmr.2025.101284",
+    "year": "2025",
+    "first_publication_date": "2025-12-08",
+    "journal": "Molecular genetics and metabolism reports",
+    "title": "A novel SLC17A5 variant in infantile sialic acid storage disease with hyporegenerative anemia: Neuroimaging insights and literature review.",
+    "abstract": "Infantile sialic acid storage disorder (ISSD) represents the most severe form of free sialic acid storage disease (FSASD), a rare lysosomal storage disorder caused by mutations in SLC17A5, which encodes the lysosomal sialic acid transporter sialin. These mutations lead to the accumulation of free sialic acid within lysosomes, resulting in multisystemic involvement. Through a case report and literature review, we explored the phenotypic spectrum of FSASD, with a particular focus on neurological manifestations and characteristic neuroimaging findings of ISSD. Our patient exhibited severe hypotonia shortly after birth, dysmorphic features, and hyporegenerative anemia, a clinical presentation that has not previously described in ISSD. Brain MRI revealed hypomyelination, periventricular white matter T1-hyperintensity and T2-hypointensity, callosal thinning, and optic atrophy, providing critical diagnostic clues. MR spectroscopy showed an elevated NAA-like peak, further supporting the suspicion of ISSD. Laboratory tests demonstrated increased chitotriosidase activity and elevated urinary excretion of free sialic acid. Next-generation sequencing identified compound heterozygosity for a known pathogenic variant and a previously unreported SLC17A5 variant (c.709G>A), affecting a highly conserved transmembrane domain residue and predicted to be pathogenic. Our findings underscore the role of neuroimaging in the early diagnosis of ISSD and suggest a potential link between sialic acid metabolism and erythropoiesis, suggesting further investigation. Despite the lack of targeted therapies, recognizing FSASD remains essential for patient management and genetic counselling, ensuring appropriate clinical care and family support.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34341521",
+    "pmid": "34341521",
+    "pmcid": "PMC8629757",
+    "doi": "10.1038/s41436-021-01285-9",
+    "year": "2021",
+    "first_publication_date": "2021-08-02",
+    "journal": "Genetics in medicine : official journal of the American College of Medical Genetics",
+    "title": "Pathogenic variants in GNPTAB and GNPTG encoding distinct subunits of GlcNAc-1-phosphotransferase differentially impact bone resorption in patients with mucolipidosis type II and III.",
+    "abstract": "Purpose Pathogenic variants in GNPTAB and GNPTG, encoding different subunits of GlcNAc-1-phosphotransferase, cause mucolipidosis (ML) II, MLIII alpha/beta, and MLIII gamma. This study aimed to investigate the cellular and molecular bases underlying skeletal abnormalities in patients with MLII and MLIII. Methods We analyzed bone biopsies from patients with MLIII alpha/beta or MLIII gamma by undecalcified histology and histomorphometry. The skeletal status of Gnptgko and Gnptab-deficient mice was determined and complemented by biochemical analysis of primary Gnptgko bone cells. The clinical relevance of the mouse data was underscored by systematic urinary collagen crosslinks quantification in patients with MLII, MLIII alpha/beta, and MLIII gamma. Results The analysis of iliac crest biopsies revealed that bone remodeling is impaired in patients with GNPTAB-associated MLIII alpha/beta but not with GNPTG-associated MLIII gamma. Opposed to Gnptab-deficient mice, skeletal remodeling is not affected in Gnptgko mice. Most importantly, patients with variants in GNPTAB but not in GNPTG exhibited increased bone resorption. Conclusion The gene-specific impact on bone remodeling in human individuals and in mice proposes distinct molecular functions of the GlcNAc-1-phosphotransferase subunits in bone cells. We therefore appeal for the necessity to classify MLIII based on genetic in addition to clinical criteria to ensure appropriate therapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42642022",
+    "pmid": "42642022",
+    "pmcid": "PMC13506238",
+    "doi": "10.1002/jimd.70245",
+    "year": "2026",
+    "first_publication_date": "2026-09-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "A Contemporary Pathomechanistic Nosology of Inherited Lysosomal Disorders.",
+    "abstract": "Lysosomal disorders (LDs) have traditionally been defined by intra-lysosomal substrate accumulation resulting from deficiencies of lysosomal enzymes or associated proteins. Advances in lysosomal biology have demonstrated that lysosomes function as central regulators of cellular signalling, membrane trafficking, autophagy, nutrient sensing, organelle communication and cellular homeostasis, expanding the spectrum of inherited disorders associated with lysosomal dysfunction beyond classical storage phenotypes. We developed a contemporary pathomechanistic nosology of inherited LDs through expert curation and targeted review of databases and published literature. Disorders were included when pathogenic variants resulted in lysosomal dysfunction as a major disease mechanism through defects affecting lysosomal degradation, membrane function, intracellular trafficking, biogenesis, autophagy-lysosome pathways or lysosome-related organelles. A total of 108 inherited lysosomal disorders caused by defects in 102 genes were identified and organised into 11 major disease categories. Neurologic and eye involvement were the most frequently affected organ-system categories, occurring in 80.6% and 68.5% of disorders, respectively. Digestive (including hepatosplenomegaly), dysmorphic, skeletal and haematological involvement occurred in 48.1%, 45.4%, 40.7% and 38.9% of disorders, respectively. Distinct phenotypic signatures were observed across disease categories despite substantial mechanistic overlap involving impaired autophagy, vesicular trafficking, lysosomal stress and altered organelle homeostasis. This proposed nosology extends disease classification beyond substrate accumulation alone and provides a biologically informed framework for disease classification, genomic interpretation, biomarker development, patient stratification and the development of mechanism-based therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35343995",
+    "pmid": "35343995",
+    "pmcid": "PMC9098683",
+    "doi": "10.1039/d2mo00004k",
+    "year": "2022",
+    "first_publication_date": "2022-05-11",
+    "journal": "Molecular omics",
+    "title": "Mass spectrometry-based proteomics in neurodegenerative lysosomal storage disorders.",
+    "abstract": "The major function of the lysosome is to degrade unwanted materials such as lipids, proteins, and nucleic acids; therefore, deficits of the lysosomal system can result in improper degradation and trafficking of these biomolecules. Diseases associated with lysosomal failure can be lethal and are termed lysosomal storage disorders (LSDs), which affect 1 in 5000 live births collectively. LSDs are inherited metabolic diseases caused by mutations in single lysosomal and non-lysosomal proteins and resulting in the subsequent accumulation of macromolecules within. Most LSD patients present with neurodegenerative clinical symptoms, as well as damage in other organs. The discovery of new biomarkers is necessary to understand and monitor these diseases and to track therapeutic progress. Over the past ten years, mass spectrometry (MS)-based proteomics has flourished in the biomarker studies in many diseases, including neurodegenerative, and more specifically, LSDs. In this review, biomarkers of disease pathophysiology and monitoring of LSDs revealed by MS-based proteomics are discussed, including examples from Niemann-Pick disease type C, Fabry disease, neuronal ceroid-lipofuscinoses, mucopolysaccharidosis, Krabbe disease, mucolipidosis, and Gaucher disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39776898",
+    "pmid": "39776898",
+    "pmcid": "PMC11703997",
+    "doi": "10.3389/fimmu.2024.1477993",
+    "year": "2024",
+    "first_publication_date": "2024-12-24",
+    "journal": "Frontiers in immunology",
+    "title": "Proton pump inhibitor effect on macrophage and neutrophil function: a systematic review.",
+    "abstract": "Background Proton pump inhibitors (PPIs) are one of the most used drugs worldwide. While generally considered safe, the usage of PPIs is associated with several adverse outcomes including acute infectious diseases. PPIs influence macrophage and neutrophil function although a systematic review has never been undertaken. The purpose of this systematic review was to determine the potential mechanisms of how PPI-induced inhibition of macrophage and neutrophil function may increase infection risk in susceptible hosts. Methods A database search using Scopus and PubMed was performed to identify studies that investigated the effects of PPIs on neutrophils or macrophage function. Results The final screening yielded 21 English-language research articles that focused on the impacts of PPIs on the function of macrophages and neutrophils. PPI mechanistic effects included cytotoxic effects on polymorphonuclear neutrophils, inhibition of reactive oxygen species (ROS) and reactive nitrogen species, phagocytosis and phagosomal degradation, inhibition of chemotaxis and migration, altering Toll-like receptor signaling and p38 protein phosphorylation in immune cells, and altering neutrophil and macrophage gene expression. Discussion The impact of PPIs on MΦs and neutrophils regarding their role in the immune response to bacterial pathogens was summarized. PPI effects on macrophages and neutrophils occurred due to the therapeutic mechanism of PPIs, the protonation of sulfhydryl groups and the subsequent formation of a disulfide bond, and other pleiotropic manners. Given the common use of PPIs, these results highlight the necessity to optimize PPI use and stewardship to curtail unnecessary drug use.",
+    "has_abstract": true,
+    "pub_types": [
+     "Systematic Review",
+     "systematic-review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38354786",
+    "pmid": "38354786",
+    "pmcid": "PMC10933554",
+    "doi": "10.1016/j.jbc.2024.105743",
+    "year": "2024",
+    "first_publication_date": "2024-02-12",
+    "journal": "The Journal of biological chemistry",
+    "title": "Impaired lysosomal acidity maintenance in acid lipase-deficient cells leads to defective autophagy.",
+    "abstract": "The lysosome is an acid organelle that contains a variety of hydrolytic enzymes and plays a significant role in intracellular degradation to maintain cellular homeostasis. Genetic variants in lysosome-related genes can lead to severe congenital diseases, such as lysosomal storage diseases. In the present study, we investigated the impact of depleting lysosomal acid lipase A (LIPA), a lysosomal esterase that metabolizes esterified cholesterol or triglyceride, on lysosomal function. Under nutrient-rich conditions, LIPA gene KO (LIPAKO) cells exhibited impaired autophagy, whereas, under starved conditions, they showed normal autophagy. The cause underlying the differential autophagic activity was increased sensitivity of LIPAKO cells to ammonia, which was produced from l-glutamine in the medium. Further investigation revealed that ammonia did not affect upstream signals involved in autophagy induction, autophagosome-lysosome fusion, and hydrolytic enzyme activities in LIPAKO cells. On the other hand, LIPAKO cells showed defective lysosomal acidity upon ammonia loading. Microscopic analyses revealed that lysosomes of LIPAKO cells enlarged, whereas the amount of lysosomal proton pump V-ATPase did not proportionally increase. Since the enlargement of lysosomes in LIPAKO cells was not normalized under starved conditions, this is the primary change that occurred in the LIPAKO cells, and autophagy was affected by impaired lysosomal function under the specific conditions. These findings expand our comprehension of the pathogenesis of Wolman's disease, which is caused by a defect in the LIPA gene, and suggest that conditions, such as hyperlipidemia, may easily disrupt lysosomal functions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39675715",
+    "pmid": "39675715",
+    "pmcid": "PMC11770552",
+    "doi": "10.1016/j.jbc.2024.108075",
+    "year": "2025",
+    "first_publication_date": "2024-12-13",
+    "journal": "The Journal of biological chemistry",
+    "title": "Dysregulation of PI4P in the trans Golgi regions activates the mammalian Golgi stress response.",
+    "abstract": "The Golgi stress response is an important cytoprotective system that enhances Golgi function in response to cellular demand, while cells damaged by prolonged Golgi stress undergo cell death. OSW-1, a natural compound with anticancer activity, potently inhibits OSBP that transports cholesterol and phosphatidylinositol-4-phosphate (PI4P) at contact sites between the endoplasmic reticulum and the Golgi apparatus. Previously, we reported that OSW-1 induces the Golgi stress response, resulting in Golgi stress-induced transcription and cell death. However, the underlying molecular mechanism has been unknown. To reveal the mechanism of a novel pathway of the Golgi stress response regulating transcriptional induction and cell death (the PI4P pathway), we performed a genome-wide KO screen and found that transcriptional induction as well as cell death induced by OSW-1 was repressed by the loss of regulators of PI4P synthesis, such as PITPNB and PI4KB. Our data indicate that OSW-1 induces Golgi stress-dependent transcriptional induction and cell death through dysregulation of the PI4P metabolism in the Golgi.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38935046",
+    "pmid": "38935046",
+    "pmcid": "PMC11348153",
+    "doi": "10.1002/advs.202401945",
+    "year": "2024",
+    "first_publication_date": "2024-06-27",
+    "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+    "title": "PICALM Regulating the Generation of Amyloid β-Peptide to Promote Anthracycline-Induced Cardiotoxicity.",
+    "abstract": "Anthracyclines are chemotherapeutic drugs used to treat solid and hematologic malignancies. However, life-threatening cardiotoxicity, with cardiac dilation and heart failure, is a drawback. A combination of in vivo for single cell/nucleus RNA sequencing and in vitro approaches is used to elucidate the underlying mechanism. Genetic depletion and pharmacological blocking peptides on phosphatidylinositol binding clathrin assembly (PICALM) are used to evaluate the role of PICALM in doxorubicin-induced cardiotoxicity in vivo. Human heart tissue samples are used for verification. Patients with end-stage heart failure and chemotherapy-induced cardiotoxicity have thinner cell membranes compared to healthy controls do. Using the doxorubicin-induced cardiotoxicity mice model, it is possible to replicate the corresponding phenotype in patients. Cellular changes in doxorubicin-induced cardiotoxicity in mice, especially in cardiomyocytes, are identified using single cell/nucleus RNA sequencing. Picalm expression is upregulated only in cardiomyocytes with doxorubicin-induced cardiotoxicity. Amyloid β-peptide production is also increased after doxorubicin treatment, which leads to a greater increase in the membrane permeability of cardiomyocytes. Genetic depletion and pharmacological blocking peptides on Picalm reduce the generation of amyloid β-peptide. This alleviates the doxorubicin-induced cardiotoxicity in vitro and in vivo. In human heart tissue samples of patients with chemotherapy-induced cardiotoxicity, PICALM, and amyloid β-peptide are elevated as well.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38526277",
+    "pmid": "38526277",
+    "pmcid": "PMC11090440",
+    "doi": "10.4103/1673-5374.393105",
+    "year": "2024",
+    "first_publication_date": "2024-01-08",
+    "journal": "Neural regeneration research",
+    "title": "The physiological role of the unfolded protein response in the nervous system.",
+    "abstract": "The unfolded protein response (UPR) is a cellular stress response pathway activated when the endoplasmic reticulum, a crucial organelle for protein folding and modification, encounters an accumulation of unfolded or misfolded proteins. The UPR aims to restore endoplasmic reticulum homeostasis by enhancing protein folding capacity, reducing protein biosynthesis, and promoting protein degradation. It also plays a pivotal role in coordinating signaling cascades to determine cell fate and function in response to endoplasmic reticulum stress. Recent research has highlighted the significance of the UPR not only in maintaining endoplasmic reticulum homeostasis but also in influencing various physiological processes in the nervous system. Here, we provide an overview of recent findings that underscore the UPR's involvement in preserving the function and viability of neuronal and myelinating cells under physiological conditions, and highlight the critical role of the UPR in brain development, memory storage, retinal cone development, myelination, and maintenance of myelin thickness.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41465333",
+    "pmid": "41465333",
+    "pmcid": "PMC12733045",
+    "doi": "10.3390/ijms262411907",
+    "year": "2025",
+    "first_publication_date": "2025-12-10",
+    "journal": "International journal of molecular sciences",
+    "title": "Disturbances in Mitochondrial Network, Biogenesis, and Mitochondria-Mediated Inflammatory Responses in Selected Brain Structures of Rats Exposed to Lead (Pb) During Prenatal and Neonatal Development.",
+    "abstract": "Lead (Pb) disrupts mitochondrial function, but its impact on the mitochondrial dynamics and biogenesis during early brain development remains insufficiently understood. This study aimed to investigate the effects of pre- and neonatal Pb exposure on the processes involved in mitochondrial network formation in the brains of rat offspring, simulating environmental exposure. We quantified mRNA expression (qRT-PCR) and protein levels (ELISA) of key mitochondrial fusion (Mfn1, Mfn2, Opa1), fission (Drp1, Fis1) regulators, as well as biogenesis markers (PGC-1α, TFAM, NRF1) in the hippocampus, forebrain cortex, and cerebellum of rats exposed to Pb. Mitochondrial ultrastructure was evaluated using transmission electron microscopy (TEM), and the expression of mitochondrial electron transport chain (ETC) genes was analysed (qRT-PCR). Furthermore, to examine the involvement of the cGAS-STING pathway in Pb-induced neuroinflammation, we measured the expression of ISGs (qRT-PCR), TBK1 phosphorylation (Western blot), and 2',3'-cGAMP synthesis (ELISA). Our results showed that Pb exposure markedly reduced PGC-1α and region-specific NRF1 levels, broadly supressed fusion proteins (Mfn1, Mfn2, Opa1), increased Fis1, and depleted Drp1. ETC gene expression (mtNd1, mtCyb and mtCo1) were upregulated in a brain-structure-dependent manner. These molecular changes were accompanied by pronounced mitochondrial morphological abnormalities. Despite upregulation of Mx1, Ifi44, and Sting1, along with synthesis of 2'3'-cGAMP, TBK1 activation was not detected. All these findings demonstrate that early-life Pb exposure, even low-dose, disrupts mitochondrial biogenesis and the fusion-fission machinery, thus impairs brain energy homeostasis, and implicates mitochondria as central mediators of Pb-induced neuroinflammation and neurodevelopmental toxicity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34750604",
+    "pmid": "34750604",
+    "pmcid": "PMC8634076",
+    "doi": "10.1093/brain/awab283",
+    "year": "2021",
+    "first_publication_date": "2021-11-01",
+    "journal": "Brain : a journal of neurology",
+    "title": "Elevated iron concentration in putamen and cortical speech motor network in developmental stuttering.",
+    "abstract": "Theoretical accounts of developmental stuttering implicate dysfunctional cortico-striatal-thalamo-cortical motor loops through the putamen. However, the analysis of conventional MRI brain scans in individuals who stutter has failed to yield strong support for this theory in terms of reliable differences in the structure or function of the basal ganglia. Here, we performed quantitative mapping of brain tissue, which can be used to measure iron content alongside markers sensitive to myelin and thereby offers particular sensitivity to the measurement of iron-rich structures such as the basal ganglia. Analysis of these quantitative maps in 41 men and women who stutter and 32 individuals who are typically fluent revealed significant group differences in maps of R2*, indicative of higher iron content in individuals who stutter in the left putamen and in left hemisphere cortical regions important for speech motor control. Higher iron levels in brain tissue in individuals who stutter could reflect elevated dopamine levels or lysosomal dysfunction, both of which are implicated in stuttering. This study represents the first use of these quantitative measures in developmental stuttering and provides new evidence of microstructural differences in the basal ganglia and connected frontal cortical regions.",
+    "has_abstract": true,
+    "pub_types": [
+     "brief-report",
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41899406",
+    "pmid": "41899406",
+    "pmcid": "PMC13025149",
+    "doi": "10.3390/cimb48030254",
+    "year": "2026",
+    "first_publication_date": "2026-02-26",
+    "journal": "Current issues in molecular biology",
+    "title": "Parkinson's Disease: From Metabolism to Genetics-A Comprehensive Review.",
+    "abstract": "Parkinson's disease (PD) is a progressive neurodegenerative disorder in which metabolic, inflammatory and proteostatic disturbances converge to drive dopaminergic neuron loss and widespread network failure. In this narrative review, we synthesize clinical, epidemiological and experimental evidence to organize PD pathophysiology around three interconnected metabolic axes: mitochondrial dysfunction and impaired glucose and lipid metabolism; chronic oxidative stress; and glial reprogramming and neuroinflammation, with α-synuclein acting as a central integrator at their interface. We then map how currently available dopaminergic, neuromodulatory and rehabilitative therapies interact with these axes, largely providing downstream symptomatic compensation while leaving core metabolic and inflammatory drivers only partially addressed. Next, we review RNA sequencing (RNA-Seq) and related transcriptomic studies in human brain and peripheral tissues, highlighting convergent differentially expressed genes in mitochondrial, synaptic, immune and proteostasis pathways, as well as major methodological challenges and opportunities for molecular subtyping and biomarker discovery. Together, these lines of evidence support a systems-level view of PD in which α-synuclein-centered metabolic failure and glial dysregulation are key therapeutic targets and in which high-quality RNA-Seq, integrated with advanced bioinformatics, may help define biologically grounded PD endotypes and accelerate the development of truly disease-modifying interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GNPTAB\" OR \"Mucolipidosis type II\" OR \"Mucolipidosis type III complementation group A\"",
+    "query.intr": "\"proton\" OR \"protium\" OR \"protium(1+)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "00e33cd36529a4369123578562cefd7502006ac6fab4cea294b053a7fffcf173",
+   "fetched_at_utc": "2026-11-20T18:01:54Z",
+   "terms_dropped": []
+  },
+  "n_studies": 1,
+  "studies": [
+   {
+    "nct_id": "NCT00383448",
+    "title": "HSCT for High Risk Inherited Inborn Errors",
+    "official_title": "Treatment of High Risk, Inherited Lysosomal And Peroxisomal Disorders by Reduced Intensity Hematopoietic Stem Cell Transplantation",
+    "overall_status": "COMPLETED",
+    "why_stopped": "",
+    "start_date": "2006-09",
+    "conditions": [
+     "Adrenoleukodystrophy",
+     "Metachromatic Leukodystrophy",
+     "Globoid Cell Leukodystrophy",
+     "Tay Sachs Disease",
+     "Sandhoffs Disease",
+     "Wolman Disease",
+     "I-Cell Disease",
+     "Sanfilippo Syndrome",
+     "GM1 Gangliosidosis"
+    ],
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "Clofarabine"
+     },
+     {
+      "type": "PROCEDURE",
+      "name": "Total body Irradiation"
+     },
+     {
+      "type": "DRUG",
+      "name": "Melphalan"
+     },
+     {
+      "type": "BIOLOGICAL",
+      "name": "Hematopoietic Stem Cell Transplantation"
+     },
+     {
+      "type": "DRUG",
+      "name": "Alemtuzumab"
+     },
+     {
+      "type": "DRUG",
+      "name": "mycophenylate mofetil"
+     },
+     {
+      "type": "DEVICE",
+      "name": "Cyclosporine A"
+     },
+     {
+      "type": "DRUG",
+      "name": "Hydroxyurea"
+     }
+    ],
+    "has_results": true,
+    "phases": [
+     "PHASE2"
+    ],
+    "study_type": "INTERVENTIONAL",
+    "brief_summary": "Hematopoietic stem cell transplantation has proven effective therapy for individuals with adrenoleukodystrophy (ALD), metachromatic leukodystrophy (MLD) or globoid cell leukodystrophy (GLD, or Krabbe disease). This protocol also considers other inherited metabolic diseases such as, but not limited to, GM1 gangliosidosis, Tay Sachs disease, Sanfilippo syndrome or Sandhoff disease, I-cell disease (mucolipidosis II). For patients with advanced or rapidly progressive disease, the morbidity and mortality with transplantation is unacceptably high. Unfortunately, there are no viable alternative therapeutic options for these patients; if transplantation is not performed the patients are sent home to die. Our group at Minnesota has developed a new protocol incorporating transplantation using a reduced intensity conditioning regimen designed to decrease toxicity associated with the transplant procedure. This regimen will make use of the drug clofarabine, which has lympholytic and immune suppressive properties without the neurologic toxicity observed in the related compound, fludarabine, commonly used for transplantation. In addition, several agents providing anti-oxidant and anti-inflammatory properties will be used to assist in the stabilization of the disease processes. This revised transplant protocol will test the following: 1) the ability to achieve engraftment with the reduced intensity protocol, 2) the mortality associated with transplant by day 100, 3) patient outcomes, based on differential neurologic, neuropsychologic, imaging and biologic evaluations prior to transplantation and at designated points after transplantation (day 100, 6 months, 1, 2 and 5 years). Additional biologic studies will include pharmacokinetics of clofarabine and mycophenolate mofetil (MMF). In addition, for patients undergoing lumbar puncture studies, cerebrospinal fluid (CSF) will be requested for determinations of biologic parameters."
+   }
+  ]
+ }
+}

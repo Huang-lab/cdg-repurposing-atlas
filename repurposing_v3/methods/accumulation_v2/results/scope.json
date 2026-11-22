@@ -1,0 +1,10 @@
+{
+ "genes_file": "universe_genes.txt",
+ "libraries": [
+  "L_drug"
+ ],
+ "mechanism_classes": [
+  "substrate_reduction_or_blocking"
+ ],
+ "notes": "Substrate reduction and by-product blocking by flux balance on the frozen extended Human-GEM (strict knockout state, or the 10 % residual state when the knockout allows no growth; forced inputs, minimum forced accumulation, reaction levers, ChEMBL inhibitor mapping). genes_file lists all 723 genes screened, including the genes without a metabolite that piles up, which receive no score. Pairs without a beneficial lever are unscored."
+}

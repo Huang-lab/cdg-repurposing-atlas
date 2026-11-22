@@ -1,0 +1,488 @@
+{
+ "pair_id": "Q0065",
+ "gene": "TREX1",
+ "intervention_id": "N:1278",
+ "intervention_name": "NAD+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NSU2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "3'-5' exonuclease TREX1",
+    "Deoxyribonuclease III"
+   ],
+   "alternative_short": [
+    "DNase III"
+   ],
+   "recommended": "Three-prime repair exonuclease 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Aicardi-Goutieres syndrome 1",
+   "Systemic lupus erythematosus",
+   "Chilblain lupus 1",
+   "Vasculopathy, retinal, with cerebral leukoencephalopathy and systemic manifestations"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:15846",
+  "chebi_label": "NAD(+)",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TREX1",
+   "Three-prime repair exonuclease 1",
+   "3'-5' exonuclease TREX1",
+   "Deoxyribonuclease III",
+   "DNase III"
+  ],
+  "intervention_terms": [
+   "NAD+",
+   "Nadide",
+   "beta-NAD",
+   "Diphosphopyridine nucleotide",
+   "Nicotinamide adenine dinucleotide",
+   "adenosine 5'-{3-[1-(3-carbamoylpyridinio)-1,4-anhydro-D-ribitol-5-yl] dihydrogen diphosphate}"
+  ],
+  "condition_terms": [
+   "TREX1",
+   "Aicardi-Goutieres syndrome 1",
+   "Systemic lupus erythematosus",
+   "Chilblain lupus 1",
+   "Vasculopathy, retinal, with cerebral leukoencephalopathy and systemic manifestations"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TREX1\" OR \"Three-prime repair exonuclease 1\" OR \"3'-5' exonuclease TREX1\" OR \"Deoxyribonuclease III\" OR \"DNase III\") AND TITLE_ABS:(\"NAD+\" OR \"Nadide\" OR \"beta-NAD\" OR \"Diphosphopyridine nucleotide\" OR \"Nicotinamide adenine dinucleotide\" OR \"adenosine 5'-{3-[1-(3-carbamoylpyridinio)-1,4-anhydro-D-ribitol-5-yl] dihydrogen diphosphate}\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "2bf946cedf5e17d828cad15f80366266927ee88d37311b0173374ce43bddcd72",
+   "fetched_at_utc": "2026-11-20T17:51:29Z"
+  },
+  "q2": {
+   "query": "(\"TREX1\" OR \"Three-prime repair exonuclease 1\" OR \"3'-5' exonuclease TREX1\" OR \"Deoxyribonuclease III\" OR \"DNase III\") AND (\"NAD+\" OR \"Nadide\" OR \"beta-NAD\" OR \"Diphosphopyridine nucleotide\" OR \"Nicotinamide adenine dinucleotide\" OR \"adenosine 5'-{3-[1-(3-carbamoylpyridinio)-1,4-anhydro-D-ribitol-5-yl] dihydrogen diphosphate}\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 497,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "cd2e06ffd4f3d46c1ad42bb0ce65065d025c604a45b43b2afecf46d90acf82fa",
+   "fetched_at_utc": "2026-11-20T17:51:34Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41634380",
+    "pmid": "41634380",
+    "pmcid": "PMC12979681",
+    "doi": "10.1038/s44319-026-00708-5",
+    "year": "2026",
+    "first_publication_date": "2026-02-03",
+    "journal": "EMBO reports",
+    "title": "SIRT4 regulates antiviral and autoimmune responses by promoting cGAS-mediated signaling pathways.",
+    "abstract": "Cyclic guanosine monophosphate (GMP)-AMP synthase (cGAS) is a critical cytosolic DNA sensor, whose activity can be regulated by acetylation. Here, we show that nicotinamide adenine dinucleotide (NAD+)-dependent lysine deacetylase SIRT4 interacts with cGAS and positively regulates innate immune responses triggered by DNA viruses or cytoplasmic DNA. Overexpression of SIRT4 inhibits HSV-1 infection, whereas knockdown of SIRT4 has the opposite effect. Deficiency of SIRT4, or treatment with a SIRT4 inhibitor, impairs antiviral innate immune signaling in response to DNA viruses or cytoplasmic DNA, both in vitro and in vivo. Moreover, SIRT4 inhibitor treatment attenuates type I interferon signaling in Trex1-deficient cells and in peripheral blood mononuclear cells (PBMCs) from patients with systemic lupus erythematosus (SLE). Mechanistically, SIRT4 deacetylates cGAS and enhances its association with double‑stranded DNA. Collectively, our study identifies SIRT4 as a positive regulator of cGAS-mediated innate immune signaling pathways, which advances the understanding of the regulation of cGAS activity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41005403",
+    "pmid": "41005403",
+    "pmcid": "",
+    "doi": "10.1016/j.ijbiomac.2025.147873",
+    "year": "2025",
+    "first_publication_date": "2025-09-24",
+    "journal": "International journal of biological macromolecules",
+    "title": "Deacetylase SIRT1 modulates antiviral innate immunity and autoimmune diseases.",
+    "abstract": "Sirtuin 1 (SIRT1), a central NAD+-dependent deacetylase of the Sirtuin family, has been implicated in immune regulation, yet its role in antiviral signaling remains incompletely understood. Through bioinformatic analysis of GEO datasets, we identified an inverse correlation between SIRT1 expression and antiviral immune responses. Here, we demonstrate that SIRT1 negatively regulates virus-induced type I interferon (IFN-I) production. Overexpression of SIRT1 attenuated virus-induced IFNβ and ISRE activation, along with diminished IFN-I responses and enhanced viral replication in a deacetylase-dependent manner. Conversely, knockout of SIRT1 potentiates virus-induced IFN-I signaling. Mechanistically, SIRT1 physically interacts with IRF3 and IRF7, deacetylating IRF3 at lysine residues K39/K77 and IRF7 at K92. This post-translational modification impaired the dephosphorylation of IRF3 (S97) and IRF7 (S101/S112) by the phosphatase PTENα, thereby inhibiting their nuclear translocation. Pharmacological inhibition of SIRT1 with EX527 augmented virus-triggered IFN-I responses. Clinically, SIRT1 expression inversely correlated with IFN-I pathway activation in patients with autoimmune diseases (systemic lupus erythematosus, primary Sjögren's syndrome, and dermatomyositis). In Trex1-deficient mice, a model of autoimmune disease, SIRT1 activation via Resveratrol or SRT1720 ameliorated pathological phenotypes. Collectively, these findings position SIRT1 as a rheostat for innate immune homeostasis through direct deacetylation of IRF3/IRF7, highlighting its therapeutic potential in viral infections, interferonopathies and autoimmune disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42286644",
+    "pmid": "42286644",
+    "pmcid": "PMC13488244",
+    "doi": "10.1186/s12964-026-02974-1",
+    "year": "2026",
+    "first_publication_date": "2026-06-12",
+    "journal": "Cell communication and signaling : CCS",
+    "title": "From energy metabolic homeostasis to immune remodeling: the role and therapeutic potential of STING signaling in the tumor microenvironment.",
+    "abstract": "The stimulator of interferon genes (STING) pathway is a core regulatory axis of innate immunity. By sensing cytoplasmic DNA, it activates the transcription of type I interferons and pro-inflammatory cytokines, playing a pivotal role in mediating anti-tumor immune responses. Accumulating evidence indicates that the biological functions of STING signaling extend well beyond immune regulation, engaging in extensive and dynamic crosstalk with energy metabolic homeostasis within the tumor microenvironment (TME). The bidirectional interplay forms a central mechanism that shapes the overall immune landscape of the TME. Here, we systematically review the mechanisms by which STING signaling interacts with four core energy metabolic pathways-glycolysis, oxidative phosphorylation, lipid metabolism, and glutamine metabolism-as well as key metabolic regulators. We clarify the critical role of STING as a hub that integrates cellular metabolic stress, energy status, and innate immune responses. Building on these findings, we further elaborate on the pathological significance of crosstalk between STING signaling and the energy metabolic network in TME remodeling. Finally, we highlight combinatorial anti-tumor therapeutic strategies that target key metabolic-immune intersections within this regulatory network, offering a theoretical framework and practical insights for developing novel therapies. In conclusion, the intricate and dynamic crosstalk between STING signaling and the core energy metabolic network establishes it as a critical node linking innate immunity with metabolic homeostasis, and strategically targeting these metabolic-immune intersections represents a promising avenue for developing more effective, combination-based anti-tumor therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42500670",
+    "pmid": "42500670",
+    "pmcid": "PMC13396257",
+    "doi": "10.3389/fimmu.2026.1888282",
+    "year": "2026",
+    "first_publication_date": "2026-07-10",
+    "journal": "Frontiers in immunology",
+    "title": "Immunosenescence modulates radiation-induced anti-tumor immunity: implications for personalized immuno-oncology.",
+    "abstract": "Radiotherapy (RT) has evolved from a purely cytotoxic treatment into a potent immune modulator capable of inducing systemic anti-tumor responses. High-dose precision approaches such as stereotactic body radiotherapy or stereotactic radiosurgery can trigger immunogenic cell death, enhance antigen presentation, and promote tumor-specific T-cell priming. However, the magnitude and quality of these radiation-induced immune effects depend critically on the biological age of the host immune system. Immunosenescence-defined by the gradual decline and remodeling of immune competence with age-profoundly alters both innate and adaptive immunity. The aged immune landscape is characterized by reduced responsiveness, chronic low-grade inflammation, and impaired coordination between immune effector cells. In this context, RT may not elicit the same immunogenic signals observed in younger patients. Instead, aging-associated immune alterations can dampen the anti-tumor potential of radiation or shift the balance toward prolonged inflammation and immune dysregulation. These effects highlight the need to consider immune aging as a key determinant of therapeutic response. Understanding how immunosenescence modulates radiation-induced immunity is essential for developing age-informed and immune-adaptive RT strategies. Integrating biomarkers of immune aging into treatment planning could enable truly personalized immuno-oncology approaches-optimizing efficacy, minimizing toxicity, and improving outcomes in older patients with cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42653260",
+    "pmid": "42653260",
+    "pmcid": "PMC13513247",
+    "doi": "10.3390/ijms27167257",
+    "year": "2026",
+    "first_publication_date": "2026-08-14",
+    "journal": "International journal of molecular sciences",
+    "title": "Human Transcriptomic Meta-Analysis Identifies Immune-Redox Remodeling and Impaired Vascular Wall Homeostasis in Abdominal Aortic Aneurysm.",
+    "abstract": "Abdominal aortic aneurysm (AAA) is a progressive vascular disease in which no pharmacological therapy has consistently reduced expansion or rupture risk, highlighting the need to better define reproducible molecular programs in human aneurysmal tissue. Publicly available human abdominal aortic tissue microarray datasets were identified using the Search, Tag, Analyze Resource for Gene Expression Omnibus (STARGEO) platform. Three independent datasets comprising 324 total samples, including 278 aneurysmal abdominal aortic tissue samples and 46 non-aneurysmal control samples, were included. Transcriptomic meta-analysis identified 2331 differentially expressed genes in AAA tissue relative to non-aneurysmal controls. Upregulated genes were enriched for immune and inflammatory signaling, oxidative stress regulation, and extracellular matrix remodeling. Downregulated genes included regulators of vascular smooth muscle cell structure, cell-matrix adhesion, cytoskeletal organization, and metabolic homeostasis. Human AAA tissue demonstrates a reproducible inflammatory-oxidative transcriptional program characterized by leukocyte recruitment, cytokine amplification, innate immune sensing, redox remodeling, protease-mediated extracellular matrix degradation, and suppression of vascular smooth muscle cell and matrix maintenance programs. These findings support a model of AAA as an immune-redox remodeling disease in which inflammatory, oxidative, proteolytic, structural, and failed resolution pathways converge to destabilize the aortic wall.",
+    "has_abstract": true,
+    "pub_types": [
+     "Meta-Analysis",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42615306",
+    "pmid": "42615306",
+    "pmcid": "PMC13490819",
+    "doi": "10.1177/00368504261480981",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Science progress",
+    "title": "RFWD3: A pivotal E3 ubiquitin ligase in DNA damage response, non-neoplastic disorders and multi-system tumorigenesis.",
+    "abstract": "RFWD3 is a multifunctional RING-type E3 ubiquitin ligase and a central hub in the DNA damage response (DDR) network. It regulates replication fork stability, homologous recombination repair, and cell cycle checkpoints through K63-linked ubiquitination of critical DDR effectors, thereby safeguarding genomic integrity. Germline RFWD3 dysfunction disrupts genomic homeostasis, leading to hereditary non-neoplastic disorders, including Fanconi anemia and premature ovarian insufficiency, while somatic aberrations drive tumorigenesis across multiple organ systems. This narrative review summarizes the molecular mechanisms underlying RFWD3 function in the DDR network, then examines its roles in non-neoplastic disorders and tumorigenesis, and finally integrates recent advances from molecular genetics to translational medicine. Additionally, this review highlights the context-dependent oncogenic and tumor-suppressive functions of RFWD3 in different disease settings and provides a theoretical framework for the precision diagnosis, prognostic stratification, and targeted intervention of RFWD3-associated disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41369412",
+    "pmid": "41369412",
+    "pmcid": "PMC12691365",
+    "doi": "10.3390/cells14231923",
+    "year": "2025",
+    "first_publication_date": "2025-12-03",
+    "journal": "Cells",
+    "title": "Linking AIM2 Inflammasome Activation, Mitochondrial Dysfunction and Chronic Inflammation in Ankylosing Spondylitis.",
+    "abstract": "The absent in melanoma 2 (AIM2) inflammasome is a cytosolic DNA sensor that links genomic instability, mitochondrial dysfunction, and chronic inflammation. Unlike the nucleotide-binding domain, leucine-rich repeat (NLR) family pyrin domain-containing protein 3 (NLRP3) inflammasome, AIM2 is activated directly by double-stranded Deoxyribonucleic Acid (dsDNA), including mitochondrial DNA (mtDNA) released under stress conditions. This positions AIM2 at the intersection of oxidative stress, impaired mitophagy, and innate immune dysregulation. Current therapies for ankylosis spondylitis (AS), such as anti-tumor necrosis factor (TNF), anti-interleukin 17 (IL-17), and Janus kinase (JAK) inhibitors, improve clinical outcomes; however, they do not address upstream mitochondrial dysfunction or DNA-driven inflammasome activation. By contrast, other inflammasomes, such as AIM2, remain comparatively less studied. Since autoimmune diseases, including AS, are frequently accompanied by uncontrolled innate immune responses to self-DNA, these findings provide a framework for comprehending the mechanisms of AIM2 activation and its interaction with inflammation, mitophagy, and oxidative stress. Here, we review the current evidence on AIM2 inflammasome involvement in AS pathogenesis and its potential as a therapeutic target. This approach offers new insight into disease control through re-establishing the balance between mitochondrial dysfunction and autoimmunity.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38963141",
+    "pmid": "38963141",
+    "pmcid": "PMC11223508",
+    "doi": "10.2478/aiht-2024-75-3817",
+    "year": "2024",
+    "first_publication_date": "2024-06-29",
+    "journal": "Arhiv za higijenu rada i toksikologiju",
+    "title": "Deciphering the molecular landscape of ionising radiation-induced eye damage with the help of genomic data mining.",
+    "abstract": "Even at low levels, exposure to ionising radiation can lead to eye damage. However, the underlying molecular mechanisms are not yet fully understood. We aimed to address this gap with a comprehensive in silico approach to the issue. For this purpose we relied on the Comparative Toxicogenomics Database (CTD), ToppGene Suite, Cytoscape, GeneMANIA, and Metascape to identify six key regulator genes associated with radiation-induced eye damage (ATM, CRYAB, SIRT1, TGFB1, TREX1, and YAP1), all of which have physical interactions. Some of the identified molecular functions revolve around DNA repair mechanisms, while others are involved in protein binding, enzymatic activities, metabolic processes, and post-translational protein modifications. The biological processes are mostly centred on response to DNA damage, the p53 signalling pathway in particular. We identified a significant role of several miRNAs, such as hsa-miR-183 and hsamiR-589, in the mechanisms behind ionising radiation-induced eye injuries. Our study offers a valuable method for gaining deeper insights into the adverse effects of radiation exposure.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42746608",
+    "pmid": "42746608",
+    "pmcid": "PMC13577301",
+    "doi": "10.1080/27694127.2026.2728537",
+    "year": "2026",
+    "first_publication_date": "2026-09-14",
+    "journal": "Autophagy reports",
+    "title": "Multilayered interplay between the cGAS-STING pathway and autophagy.",
+    "abstract": "The cGAS-STING pathway detects cytosolic dsDNA to initiate innate immune responses, serving as a critical surveillance system against infection and cellular stress. Autophagy is an evolutionarily conserved catabolic process that maintains homeostasis by degrading cytoplasmic components. Although these two systems operate through distinct mechanisms, recent studies have uncovered a complex bidirectional regulatory network that intimately links them. On the one hand, STING has an evolutionarily conserved capacity to induce TBK1-independent noncanonical autophagy, and recent studies further link this activity to TFEB-dependent lysosome biogenesis, expanding its functional repertoire beyond classical interferon induction. On the other hand, autophagy restricts cGAS-STING signaling by clearing cytosolic DNA and selectively degrading pathway components, thereby preventing excessive inflammation. Furthermore, mitophagy curtails the release of mitochondrial DNA, a potent cGAS agonist, and recent studies further implicate lysosomes as active signaling platforms associated with mtDNA release, LRRK2 activation, and STING-dependent NF-κB responses. In this review, we discuss recent advances in understanding how the cGAS-STING pathway and autophagy mutually regulate each other at the cellular level, focusing on the molecular mechanisms of this interplay, both canonical and noncanonical, and highlighting how their crosstalk shapes cellular homeostasis and stress adaptation.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40364622",
+    "pmid": "40364622",
+    "pmcid": "PMC13378815",
+    "doi": "10.4103/nrr.nrr-d-24-01329",
+    "year": "2026",
+    "first_publication_date": "2025-05-06",
+    "journal": "Neural regeneration research",
+    "title": "Biomarker advancements in cerebral small vessel disease: An overview.",
+    "abstract": "Cerebral small vessel disease is a condition caused by chronic cerebral hypoperfusion due to microvascular damage and is a major contributor to stroke and dementia. Traditionally, its diagnosis has relied primarily on neuroimaging findings. However, recent advances in the understanding of cerebral small vessel disease pathophysiology have opened new avenues for early detection and targeted therapeutic interventions. Notably, the identification and investigation of cerebral small vessel disease-related biomarkers have emerged as a promising strategy for early diagnosis. This review provides an overview of recent research on cerebral small vessel disease biomarkers, including plasma biomarkers, cerebrospinal fluid biomarkers, and genetic markers. Finally, we discuss future directions and trends in the clinical validation of these biomarkers.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41571554",
+    "pmid": "41571554",
+    "pmcid": "PMC13020247",
+    "doi": "10.1093/cvr/cvag013",
+    "year": "2026",
+    "first_publication_date": "2026-03-01",
+    "journal": "Cardiovascular research",
+    "title": "Integrative transcriptomic profiling links telomere dysfunction to cGAS-STING activation in heart failure signatures in mice and humans.",
+    "abstract": "Aims Cardiomyocyte telomere shortening is evident during heart failure pathogenesis. Conversely, mice with engineered telomerase deficiency develop myocardial dysfunction accompanied by p53 activation and mitochondrial repression. We aimed to address fundamental gaps in knowledge: whether cardiac dysfunction in mice lacking telomerase components arises from myocardial-intrinsic effects or systemic consequences of telomere shortening, which broader transcriptional programs follow, and what implications these have for clinical heart failure. Methods and results We generated telomerase-deficient mice until generation 5 (mTRG5) and confirmed shortening telomeres along with increasing cardiac dysfunction by cardiovascular phenotyping and cardiomyocyte mitochondrial function assessment. Transcriptional and regulator analysis confirmed the telomere -p53 -mitochondria axis but extended beyond it, revealing additional involvement of neurohumoral activation, senescence, and inflammation, notably type I interferon signaling. To contextualize these findings, we compared this profile with hypertensive heart failure induced by neurohumoral dysregulation (angiotensin II infusion, nephrectomy, salt overload; ANS) and established a transcriptional hierarchy. In mTRG5 mice, regulators of telomere dysfunction and p53 activation ranked highest by significance and centrality, supporting telomere shortening as the primary upstream driver. Reciprocally, ANS mice showed higher-ranking neurohumoral regulators, indicating these govern secondary pathways. To pursue the strong type I interferon profile, we utilized myocardial profiles of mice lacking three-prime exonuclease 1, an established activator of the cGAS -STING pathway. Matching the profiles, we confirmed pronounced activation of cGAS -STING in mTRG5 mice -and slightly less in ANS mice -providing first evidence for cGAS -STING activation in telomere shortening and heart failure. Integration of the mTRG5 signature with curated transcriptomic datasets from murine and human dilated and ischemic cardiomyopathy revealed robust cross-species and cross-etiology overlap that increased with heart failure severity and decreased with functional recovery. Conclusion These findings establish telomere dysfunction as a pathogenic driver that engages innate immune signaling via the cGAS -STING pathway, with direct relevance to human heart failure.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40594998",
+    "pmid": "40594998",
+    "pmcid": "PMC12217072",
+    "doi": "10.1038/s41598-025-06656-9",
+    "year": "2025",
+    "first_publication_date": "2025-07-01",
+    "journal": "Scientific reports",
+    "title": "Association of DNA damage response pathway genes with rheumatoid arthritis risks: a case-control study.",
+    "abstract": "Rheumatoid arthritis (RA) is an autoimmune disease affecting the joints and other extra-articular organs. RA has the symptoms of inflammation, joint dysfunction, and reduction in life expectancy. The main causes of RA are family history, immunogenicity, smoking, and genetic factors. Among the genetic factors, DNA damage response pathway genes are primarily involved in repairing damage caused by smoking and other carcinogens. Studies have reported an increased DNA damage frequency in RA patients. The present study is designed to illuminate the association between the DNA damage response pathway genes (PARP1, TREX1, ATM, and TP53) and RA in the Pakistani population. Methods For this purpose, 500 RA patients and 500 age/gender-matched controls were collected and DNA/RNA was extracted. The genotype frequency of selected SNPs [PARP1 (Val76Ala), ATM (Pro1054Arg), TP53 (Ala138Val), and TREX (Tyr177Tyr)] was measured using the Tetra-ARMS PCR. Expression analysis of selected genes was measured using quantitative PCR. Statistical analysis showed a significantly increased frequency of mutant allele Val76Ala (p < 0.0001), Pro1054Arg (p < 0.0001), Ala138Val (p < 0.0001), and Tyr177Tyr (p < 0.0001) in RA patients compared to controls. Linkage disequilibrium showed a strong linkage disequilibrium between selected SNPs in RA patients compared to controls. Quantitative PCR showed a significant downregulation of PARP1 (p < 0.0001), ATM (p < 0.0001), TP53 (p < 0.0001), and TREX (p < 0.0001) in RA patients. ROC curve analysis showed a good diagnostic value for selected genes in RA patients. The present study showed that increased mutant genotype frequency and expression deregulation of DNA damage response pathway genes was linked with significant increased risk of RA. This study showed that DNA damage response pathway genes can act as efficient/specific diagnostic markers for said disease. Furthermore, these findings also lay a solid foundation for further research based on targeted metabolomics/genomics, which may lead to the development of more effective treatment strategies in the future.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42941762",
+    "pmid": "42941762",
+    "pmcid": "PMC13704523",
+    "doi": "10.3390/ijms27208987",
+    "year": "2026",
+    "first_publication_date": "2026-10-10",
+    "journal": "International journal of molecular sciences",
+    "title": "Is Aging a Failure to Resolve? Integrating Damage Responses, Regenerative Decline, and Geroscience Interventions.",
+    "abstract": "Biological aging is accompanied by persistent tissue-damage signaling, chronic inflammation, extracellular matrix remodeling, cellular senescence, and declining regenerative capacity. Taken together, these features resemble an injury response that is repeatedly initiated but fails to progress reliably through clearance, reconstruction, and functional recovery. This resemblance motivated the proposal that aging is a wound that never starts healing. Here, we develop that proposal into a testable failed-resolution framework in which some age-related dysfunction reflects damage responses that exceed organ-specific capacities for intracellular quality control, efferocytosis, immune termination, matrix normalization, and cell replacement. Its central predictions are that (i) impaired recovery kinetics will forecast functional decline beyond established measures of biological age, (ii) restoring resolution will improve tissue function beyond suppressing inflammatory markers, and (iii) efficacy will depend on treatment phase and tissue-specific failure mode. We specify which age-related processes lie outside the framework and propose measurements spanning damage burden, danger sensing, resolution competence, regenerative reserve, organ function, and recovery after standardized challenge. Supporting evidence is predominantly preclinical, whereas human studies provide mechanistic findings, target engagement, or domain-specific effects. Failed resolution thus offers a falsifiable research program for testing tissue recovery as a therapeutic target in aging.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42788363",
+    "pmid": "42788363",
+    "pmcid": "PMC13600330",
+    "doi": "10.3892/ijmm.2026.5994",
+    "year": "2026",
+    "first_publication_date": "2026-09-25",
+    "journal": "International journal of molecular medicine",
+    "title": "Neutrophil extracellular traps in cardiovascular disease: Mechanisms and therapeutic implications (Review).",
+    "abstract": "Neutrophil extracellular traps (NETs) are web‑like structures composed of decondensed chromatin and granular proteins. Initially identified as an antimicrobial defense mechanism, NETs have now been demonstrated to be profoundly involved in the processes of sterile inflammation, thrombosis and fibrosis in cardiovascular diseases. The present review systematically delineated the interaction networks between NETs and macrophages, monocytes, endothelial cells, fibroblasts and platelets, untangling NETs as a central hub that integrates the pathological triad of inflammation, thrombosis and fibrosis. Building on this foundation, the specific mechanisms of NETs in cardiac diseases, including acute myocardial infarction, atrial fibrillation and heart failure and in vascular diseases, such as atherosclerosis, hypertension and abdominal aortic aneurysm, are elaborated. Finally, from four dimensions, NETs degradation, targeting of NETs components, inhibition of NETosis formation and indirect intervention through inflammatory metabolic pathways, the preclinical evidence and translational bottlenecks of strategies such as DNase I, histone‑neutralizing agents and PAD4 inhibitors were systematically evaluated. The present review aimed to promote the transition of NETs from a fundamental pathological hub into a targetable node for cardiovascular therapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41375587",
+    "pmid": "41375587",
+    "pmcid": "PMC12693209",
+    "doi": "10.3390/jcm14238285",
+    "year": "2025",
+    "first_publication_date": "2025-11-21",
+    "journal": "Journal of clinical medicine",
+    "title": "An Overview of the Pathogenesis of Cutaneous Lupus Erythematosus.",
+    "abstract": "Background/Objectives: Cutaneous lupus erythematosus (CLE) is a complex autoimmune skin disease driven by genetic predisposition, environmental triggers, and immune dysregulation. Environmental factors such as ultraviolet radiation, smoking, and certain drugs can initiate disease onset by inducing keratinocyte apoptosis. The subsequent release of nucleic acids and danger-associated molecular patterns activates pattern recognition receptors (PRRs) on keratinocytes and immune cells, leading to the production of type I and type III interferons (IFNs) and pro-inflammatory cytokines. The objective of this review is to summarize recent advances in understanding the immunopathogenesis of CLE, with particular attention to emerging cellular players and their therapeutic implications. Methods: A narrative review of the recent literature was performed, including experimental, translational, and clinical studies investigating the cellular and molecular mechanisms underlying CLE and novel targeted treatments derived from these findings. Results: Although plasmacytoid dendritic cells (pDCs) have traditionally been considered the major producers of IFN-I, recent data indicate that pDCs in CLE are functionally impaired and are not the primary source. Other cells, such as keratinocytes have emerged as key producers of IFN-I, contributing to a prelesional, IFN-rich microenvironment. This promotes the recruitment and activation of dendritic cells and other inflammatory myeloid subsets, which are now recognized as central players in amplifying local inflammation. Concurrently, T cells infiltrate the skin, where cytotoxic CD8+ T cells attack keratinocytes and CD4+ T cells further propagate inflammation via cytokine production. B cells and plasma cells produce autoantibodies, forming immune complexes that perpetuate inflammation. Neutrophils release neutrophil extracellular traps (NETs), exposing autoantigens and further stimulating IFN pathways. Macrophages contribute by presenting autoantigens, producing pro-inflammatory mediators, and failing to effectively clear apoptotic cells and immune complexes. Conclusions: The dynamic interplay between the innate and adaptive immune systems sustains the chronic inflammatory state characteristic of CLE. Based on the pathogenetic novelties, new therapeutic agents targeting specific molecules have been developed, which may improve the treatment of this complex disease in the future.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TREX1\" OR \"Aicardi-Goutieres syndrome 1\" OR \"Systemic lupus erythematosus\" OR \"Chilblain lupus 1\" OR \"Vasculopathy, retinal, with cerebral leukoencephalopathy and systemic manifestations\"",
+    "query.intr": "\"NAD+\" OR \"Nadide\" OR \"beta-NAD\" OR \"Diphosphopyridine nucleotide\" OR \"Nicotinamide adenine dinucleotide\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "b62f702904611097bb73f17ff451e8f312b2286c1874b9dbbf6437254c17d6e7",
+   "fetched_at_utc": "2026-11-20T17:51:35Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "adenosine 5'-{3-[1-(3-carbamoylpyridinio)-1,4-anhydro-D-ribitol-5-yl] dihydrogen diphosphate}",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 2,
+  "studies": [
+   {
+    "nct_id": "NCT05631717",
+    "title": "The Study of Comparing the Efficacy and Safety of Human Umbilical Cord MSCs and Low-dose IL-2 in the Treatment of LN",
+    "official_title": "A Prospective, Single-center Study of Comparing the Efficacy and Safety of Human Umbilical Cord Mesenchymal Stem Cells and Low-dose IL-2 in the Treatment of Lupus Nephritis",
+    "overall_status": "UNKNOWN",
+    "why_stopped": "",
+    "start_date": "2022-10-01",
+    "conditions": [
+     "Systemic Lupus Erythematosus",
+     "Lupus Nephritis"
+    ],
+    "interventions": [
+     {
+      "type": "BIOLOGICAL",
+      "name": "Human umbilical cord mesenchymal stem cells"
+     },
+     {
+      "type": "DRUG",
+      "name": "Interleukin-2"
+     }
+    ],
+    "has_results": false,
+    "phases": [
+     "PHASE3"
+    ],
+    "study_type": "INTERVENTIONAL",
+    "brief_summary": "The purpose of this study is to compare the efficacy and safety of human umbilical cord mesenchymal stem cells and low-dose IL-2 in the treatment of LN"
+   },
+   {
+    "nct_id": "NCT06032923",
+    "title": "Double-blind Placebo Controlled Study to Evaluate the Effect of NAD+ Boosting With Nicotinamide Riboside on Immunometabolism and Immunity in Systemic Lupus Erythematosus",
+    "official_title": "Double-blind Placebo Controlled Study to Evaluate the Effect of NAD+ Boosting With Nicotinamide Riboside on Immunometabolism and Immunity in Systemic Lupus Erythematosus",
+    "overall_status": "RECRUITING",
+    "why_stopped": "",
+    "start_date": "2024-03-13",
+    "conditions": [
+     "Systemic Lupus Erythematosus (Sle)"
+    ],
+    "interventions": [
+     {
+      "type": "DIETARY_SUPPLEMENT",
+      "name": "Nicotinamide Riboside"
+     }
+    ],
+    "has_results": false,
+    "phases": [
+     "PHASE1",
+     "PHASE2"
+    ],
+    "study_type": "INTERVENTIONAL",
+    "brief_summary": "Study Description: Systemic lupus erythematosus (SLE) occurs predominantly in women and is driven by type I interferon dysregulation and neutrophil hyperresponsiveness. Neutrophils in females have reduced mitochondrial bioenergetic capacity which affects immunometabolism. Nicotinamide adenine dinucleotide (NAD)+ boosting with nicotinamide riboside blunts type 1 IFN activation in-vivo in monocytes of healthy subjects and ex-vivo in SLE subjects. These findings support the proposal of the hypothesis that NAD+ boosting by NR supplementation will modulate metabolic pathways in lupus and blunt type 1 interferon signaling. Moreover, as type 1 interferon drives endothelial dysfunction, linked to increased cardiovascular risk, the effect of NR on endothelial function will be examined. Objectives: Primary Objective: Evaluate the effect of NR vs. placebo on immunometabolic and inflammatory remodeling in female SLE subjects: Exploratory Objective: Compare and characterize myeloid cell bioenergetic and immunometabolic profiles in healthy control and SLE female subjects Endpoints: Primary Endpoint: The primary end point will be to assess the effect of NR on blunting type I IFN signaling by measuring monocytic secretion of IFN-beta secretion compared to baseline in response to placebo vs. NR supplemented in SLE study subjects. Exploratory Endpoints: Healthy control vs. SLE subjects: * Compare type I IFN transcript profiles in monocytes and neutrophils at baseline and in response to activation. * Assess cell bioenergetics including: 1) monocyte and neutrophil metabolic flux mass spectroscopy of 13C-glucose and 13Cglutamine analysis to investigate their metabolic fates; (iii) Mitochondrial oxygen consumption (using glucose, amino acid, and fatty acid substrates) and glycolysis rates. SLE baseline vs. NR/placebo supplementation: Baseline vs. 6 weeks of NR/placebo: -Assess effect of NR on bioenergetics by measuring steady-state metabolite levels comparing changes in placebo vs. NR groups in monocytes and neutrophils. Baseline vs. 12 weeks of NR/placebo: * Whole blood NAD+ levels (batched and measured at the end of study enrollment period) * Explore effects of NR on gene regulation using monocyte and neutrophils by RNA-seq and chromatin remodeling analysis. * Determine the effect of NR vs placebo on endothelial dysfunction in SLE subjects"
+   }
+  ]
+ }
+}

@@ -1,0 +1,207 @@
+{
+ "pair_id": "Q0018",
+ "gene": "BPNT2",
+ "intervention_id": "N:937",
+ "intervention_name": "DHAP",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NX62",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "3'(2'), 5'-bisphosphate nucleotidase 2",
+    "Inositol monophosphatase domain-containing protein 1",
+    "Myo-inositol monophosphatase A3",
+    "Phosphoadenosine phosphate 3'-nucleotidase"
+   ],
+   "alternative_short": [],
+   "recommended": "Golgi-resident adenosine 3',5'-bisphosphate 3'-phosphatase",
+   "recommended_short": [
+    "Golgi-resident PAP phosphatase",
+    "gPAPP"
+   ]
+  },
+  "gene_synonyms": [
+   "IMPA3",
+   "IMPAD1"
+  ],
+  "uniprot_disorders": [
+   "Chondrodysplasia with joint dislocations, GPAPP type"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16108",
+  "chebi_label": "dihydroxyacetone phosphate",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "BPNT2",
+   "Golgi-resident adenosine 3',5'-bisphosphate 3'-phosphatase",
+   "IMPA3",
+   "IMPAD1",
+   "Golgi-resident PAP phosphatase",
+   "gPAPP",
+   "3'(2'), 5'-bisphosphate nucleotidase 2",
+   "Inositol monophosphatase domain-containing protein 1",
+   "Myo-inositol monophosphatase A3",
+   "Phosphoadenosine phosphate 3'-nucleotidase"
+  ],
+  "intervention_terms": [
+   "DHAP",
+   "dihydroxyacetone phosphate",
+   "Glycerone phosphate",
+   "glycerone monophosphate",
+   "Dihydroxyacetone monophosphate",
+   "3-hydroxy-2-oxopropyl dihydrogen phosphate",
+   "dihydroxyacetone 3-phosphate",
+   "3-hydroxy-2-oxopropyl phosphate",
+   "1,3-Dihydroxyacetone 1-phosphate"
+  ],
+  "condition_terms": [
+   "BPNT2",
+   "Chondrodysplasia with joint dislocations, GPAPP type"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"BPNT2\" OR \"Golgi-resident adenosine 3',5'-bisphosphate 3'-phosphatase\" OR \"IMPA3\" OR \"IMPAD1\" OR \"Golgi-resident PAP phosphatase\" OR \"gPAPP\" OR \"3'(2'), 5'-bisphosphate nucleotidase 2\" OR \"Inositol monophosphatase domain-containing protein 1\" OR \"Myo-inositol monophosphatase A3\" OR \"Phosphoadenosine phosphate 3'-nucleotidase\") AND TITLE_ABS:(\"DHAP\" OR \"dihydroxyacetone phosphate\" OR \"Glycerone phosphate\" OR \"glycerone monophosphate\" OR \"Dihydroxyacetone monophosphate\" OR \"3-hydroxy-2-oxopropyl dihydrogen phosphate\" OR \"dihydroxyacetone 3-phosphate\" OR \"3-hydroxy-2-oxopropyl phosphate\" OR \"1,3-Dihydroxyacetone 1-phosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e55e5b1d724f4acd49671ba85606d6e312b57c555429377f9b6e779fa8220d3a",
+   "fetched_at_utc": "2026-11-20T17:48:20Z"
+  },
+  "q2": {
+   "query": "(\"BPNT2\" OR \"Golgi-resident adenosine 3',5'-bisphosphate 3'-phosphatase\" OR \"IMPA3\" OR \"IMPAD1\" OR \"Golgi-resident PAP phosphatase\" OR \"gPAPP\" OR \"3'(2'), 5'-bisphosphate nucleotidase 2\" OR \"Inositol monophosphatase domain-containing protein 1\" OR \"Myo-inositol monophosphatase A3\" OR \"Phosphoadenosine phosphate 3'-nucleotidase\") AND (\"DHAP\" OR \"dihydroxyacetone phosphate\" OR \"Glycerone phosphate\" OR \"glycerone monophosphate\" OR \"Dihydroxyacetone monophosphate\" OR \"3-hydroxy-2-oxopropyl dihydrogen phosphate\" OR \"dihydroxyacetone 3-phosphate\" OR \"3-hydroxy-2-oxopropyl phosphate\" OR \"1,3-Dihydroxyacetone 1-phosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 4,
+   "n_returned": 4,
+   "message": "",
+   "cache_key": "6f4a0f85ca29833158edba7f9d206ddd3261823cded0a3846694d4ebee73d4ab",
+   "fetched_at_utc": "2026-11-20T17:48:21Z"
+  },
+  "n_records": 4,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42783770",
+    "pmid": "42783770",
+    "pmcid": "PMC13609593",
+    "doi": "10.3390/metabo16090645",
+    "year": "2026",
+    "first_publication_date": "2026-09-03",
+    "journal": "Metabolites",
+    "title": "Integrated Metabolomic and Proteomic Analyses Reveal Differential Regulation of the Citrate Cycle and Pentose Phosphate Pathway by Cannabis sativa Extract and the Synthetic Cannabinoid HU210 in GT1-7 Neuronal Cells: Sequential Extraction of Metabolites and Proteins from a Single Cell Pellet.",
+    "abstract": "Background Cannabis contains Δ9-tetrahydrocannabinol (THC) together with numerous other constituents, whereas HU210 (HU) is a synthetic full agonist at cannabinoid receptors. We applied integrated metabolomics and proteomics to compare Cannabis extract (CS) and HU in GT1-7 neuronal cells. Methods Cytotoxicity was evaluated using a lactate dehydrogenase assay. Metabolites and proteins were extracted sequentially from single-cell pellets and analyzed using gas chromatography-tandem mass spectrometry and nano-liquid chromatography-quadrupole-Orbitrap mass spectrometry, respectively. Cannabinoids in the exposure medium were quantified using liquid chromatography-tandem mass spectrometry. Results The lowest CS and HU concentrations that were cytotoxic at 24 h and non-cytotoxic at 3 h were 2000 µg/mL and 20 µM, respectively; CS delivered 166 nM THC, 800 nM tetrahydrocannabinolic acid, and 11.3 nM cannabidiol. After 3 h, HU altered both the metabolome and the proteome, whereas CS altered the metabolome with minimal proteome change (8 of 2720 proteins). Six pathways differed, including the citrate cycle and pentose phosphate pathway. Relative to both the control and CS, HU decreased citrate; increased 2-ketoglutarate, fumarate, malate, gluconate, ribose-5-phosphate and ribose; and increased phosphoenolpyruvate carboxykinase 2, isocitrate dehydrogenase 3 subunit α, 2-oxoglutarate dehydrogenase complex component E1, succinate dehydrogenase flavoprotein subunit, malate dehydrogenase 1, 6-phosphogluconolactonase, 6-phosphogluconate dehydrogenase and phosphoglucomutase-1. CS showed the opposite metabolite changes without corresponding enzyme changes. Conclusions At a pre-lethal time point, CS and HU produced metabolic changes in opposite directions-broad suppression versus coordinated mobilisation-despite comparable cytotoxicity at 24 h.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "24309248",
+    "pmid": "24309248",
+    "pmcid": "PMC3926666",
+    "doi": "10.1016/j.jbior.2013.11.002",
+    "year": "2014",
+    "first_publication_date": "2013-11-21",
+    "journal": "Advances in biological regulation",
+    "title": "Tissue-specific regulation of 3'-nucleotide hydrolysis and nucleolar architecture.",
+    "abstract": "Sulfur is an essential micronutrient involved in diverse cellular functions ranging from the control of intracellular redox states to electron transport. Eukaryotes incorporate sulfur by metabolizing inorganic sulfate into the universal sulfur donor 3'-phosphoadenosine 5'-phosphosulfate (PAPS). Sulfotransferases then catalyze the donation of the activated sulfur from PAPS to a broad range of acceptors including xenobiotic small molecules and extracellular proteoglycans while also generating the byproduct 3'-phosphoadenosine 5'-phosphate (PAP). In mammals, PAP is regulated by two related 3'-nucleotidases, Golgi-resident PAP phosphatase (gPAPP) and cytoplasmic bisphosphate 3'-nucleotidase 1 (Bpnt1), which hydrolyze PAP to 5'-AMP and whose inactivation results in severe physiological defects. Loss of Bpnt1 in mice leads to the accumulation of PAP in the liver, aberrant nucleolar architecture, and liver failure, all of which can be rescued by genetically repressing PAPS synthesis. Yet interestingly, Bpnt1 protein is expressed at high levels in a majority of tissues, suggesting that additional tissues might also be affected. To investigate this possibility, we closely examined the expression of Bpnt1 protein, accumulation of PAP, and appearance of dysmorphic nucleoli in wild-type and Bpnt1(-/-) mice. Surprisingly, we found that while Bpnt1 protein is widely expressed, only the liver, duodenum, and kidneys contain high levels of PAP and nucleolar reorganization. We hypothesize that these tissues share commonalities such as being highly polarized and situated at the interfaces of fluid reservoirs that might enhance their susceptibility to loss of Bpnt1. These studies highlight the importance of PAP metabolism in extrahepatic tissues and provide a framework for future investigations into the function of Bpnt1 in the kidney and small intestine.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "18462493",
+    "pmid": "18462493",
+    "pmcid": "PMC2396597",
+    "doi": "10.1186/1752-0509-2-41",
+    "year": "2008",
+    "first_publication_date": "2008-05-07",
+    "journal": "BMC systems biology",
+    "title": "Extraction of elementary rate constants from global network analysis of E. coli central metabolism.",
+    "abstract": "Background As computational performance steadily increases, so does interest in extending one-particle-per-molecule models to larger physiological problems. Such models however require elementary rate constants to calculate time-dependent rate coefficients under physiological conditions. Unfortunately, even when in vivo kinetic data is available, it is often in the form of aggregated rate laws (ARL) that do not specify the required elementary rate constants corresponding to mass-action rate laws (MRL). There is therefore a need to develop a method which is capable of automatically transforming ARL kinetic information into more detailed MRL rate constants. Results By incorporating proteomic data related to enzyme abundance into an MRL modelling framework, here we present an efficient method operating at a global network level for extracting elementary rate constants from experiment-based aggregated rate law (ARL) models. The method combines two techniques that can be used to overcome the difficult properties in parameterization. The first, a hybrid MRL/ARL modelling technique, is used to divide the parameter estimation problem into sub-problems, so that the parameters of the mass action rate laws for each enzyme are estimated in separate steps. This reduces the number of parameters that have to be optimized simultaneously. The second, a hybrid algebraic-numerical simulation and optimization approach, is used to render some rate constants identifiable, as well as to greatly narrow the bounds of the other rate constants that remain unidentifiable. This is done by incorporating equality constraints derived from the King-Altman and Cleland method into the simulated annealing algorithm. We apply these two techniques to estimate the rate constants of a model of E. coli glycolytic pathways. The simulation and statistical results show that our innovative method performs well in dealing with the issues of high computation cost, stiffness, local minima and uncertainty inherent with large-scale non-convex nonlinear MRL models. Conclusion In short, this new hybrid method can ensure the proper solution of a challenging parameter estimation problem of nonlinear dynamic MRL systems, while keeping the computational effort reasonable. Moreover, the work provides us with some optimism that physiological models at the particle scale can be rooted on a firm foundation of parameters generated in the macroscopic regime on an experimental basis. Thus, the proposed method should have applications to multi-scale modelling of the real biological systems allowing for enzyme intermediates, stochastic and spatial effects inside a cell.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37027889",
+    "pmid": "37027889",
+    "pmcid": "PMC11966776",
+    "doi": "10.1021/acs.jafc.2c08835",
+    "year": "2023",
+    "first_publication_date": "2023-04-07",
+    "journal": "Journal of agricultural and food chemistry",
+    "title": "Production of Food-Derived Bioactive Peptides with Potential Application in the Management of Diabetes and Obesity: A Review.",
+    "abstract": "The prevalence of diabetes mellitus and obesity is increasing worldwide. Bioactive peptides are naturally present in foods or in food-derived proteins. Recent research has shown that these bioactive peptides have an array of possible health benefits in the management of diabetes and obesity. First, this review will summarize the top-down and bottom-up production methods of the bioactive peptides from different protein sources. Second, the digestibility, bioavailability, and metabolic fate of the bioactive peptides are discussed. Last, the present review will discuss and explore the mechanisms by which these bioactive peptides help against obesity and diabetes based on in vitro and in vivo studies. Although several clinical studies have demonstrated that bioactive peptides are beneficial in alleviating diabetes and obesity, more double-blind randomized controlled trials are needed in the future. This review has provided novel insights into the potential of food-derived bioactive peptides as functional foods or nutraceuticals to manage obesity and diabetes.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"BPNT2\" OR \"Chondrodysplasia with joint dislocations, GPAPP type\"",
+    "query.intr": "\"DHAP\" OR \"dihydroxyacetone phosphate\" OR \"Glycerone phosphate\" OR \"glycerone monophosphate\" OR \"Dihydroxyacetone monophosphate\" OR \"3-hydroxy-2-oxopropyl dihydrogen phosphate\" OR \"dihydroxyacetone 3-phosphate\" OR \"3-hydroxy-2-oxopropyl phosphate\" OR \"1,3-Dihydroxyacetone 1-phosphate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ecf6ef29bbd88d9a3271289ed79df4981eac83e647a5738870e99f2146ef7f17",
+   "fetched_at_utc": "2026-11-20T17:48:21Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

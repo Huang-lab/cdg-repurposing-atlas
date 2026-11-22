@@ -1,0 +1,113 @@
+{
+ "pair_id": "Q0174",
+ "gene": "MAN1B1",
+ "intervention_id": "N:33",
+ "intervention_name": "(14Z,17Z,20Z,23Z,26Z,29Z)-dotriacontahexaenoate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9UKM7",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "ER alpha-1,2-mannosidase",
+    "ER mannosidase 1",
+    "Man9GlcNAc2-specific-processing alpha-mannosidase",
+    "Mannosidase alpha class 1B member 1"
+   ],
+   "alternative_short": [
+    "ERMan1"
+   ],
+   "recommended": "Endoplasmic reticulum mannosyl-oligosaccharide 1,2-alpha-mannosidase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Rafiq syndrome"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:77213",
+  "chebi_label": "(14Z,17Z,20Z,23Z,26Z,29Z)-dotriacontahexaenoate",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "MAN1B1",
+   "Endoplasmic reticulum mannosyl-oligosaccharide 1,2-alpha-mannosidase",
+   "ER alpha-1,2-mannosidase",
+   "ER mannosidase 1",
+   "Man9GlcNAc2-specific-processing alpha-mannosidase",
+   "Mannosidase alpha class 1B member 1",
+   "ERMan1"
+  ],
+  "intervention_terms": [
+   "(14Z,17Z,20Z,23Z,26Z,29Z)-dotriacontahexaenoate",
+   "(14Z,17Z,20Z,23Z,26Z,29Z)-dotriaconta-14,17,20,23,26,29-hexaenoate",
+   "all-cis-dotriaconta-14,17,20,23,26,29-hexaenoate",
+   "C32:6(omega-3)",
+   "C32:6(omega-3)(1-)"
+  ],
+  "condition_terms": [
+   "MAN1B1",
+   "Rafiq syndrome"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"MAN1B1\" OR \"Endoplasmic reticulum mannosyl-oligosaccharide 1,2-alpha-mannosidase\" OR \"ER alpha-1,2-mannosidase\" OR \"ER mannosidase 1\" OR \"Man9GlcNAc2-specific-processing alpha-mannosidase\" OR \"Mannosidase alpha class 1B member 1\" OR \"ERMan1\") AND TITLE_ABS:(\"(14Z,17Z,20Z,23Z,26Z,29Z)-dotriacontahexaenoate\" OR \"(14Z,17Z,20Z,23Z,26Z,29Z)-dotriaconta-14,17,20,23,26,29-hexaenoate\" OR \"all-cis-dotriaconta-14,17,20,23,26,29-hexaenoate\" OR \"C32:6(omega-3)\" OR \"C32:6(omega-3)(1-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7dd53fb384b2add978a12171f50c432d06852f7f07a925139d67b2f78b3e1aed",
+   "fetched_at_utc": "2026-11-20T17:58:23Z"
+  },
+  "q2": {
+   "query": "(\"MAN1B1\" OR \"Endoplasmic reticulum mannosyl-oligosaccharide 1,2-alpha-mannosidase\" OR \"ER alpha-1,2-mannosidase\" OR \"ER mannosidase 1\" OR \"Man9GlcNAc2-specific-processing alpha-mannosidase\" OR \"Mannosidase alpha class 1B member 1\" OR \"ERMan1\") AND (\"(14Z,17Z,20Z,23Z,26Z,29Z)-dotriacontahexaenoate\" OR \"(14Z,17Z,20Z,23Z,26Z,29Z)-dotriaconta-14,17,20,23,26,29-hexaenoate\" OR \"all-cis-dotriaconta-14,17,20,23,26,29-hexaenoate\" OR \"C32:6(omega-3)\" OR \"C32:6(omega-3)(1-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "29b51389fd8ed672907a60f58605d0f720566daa64f93aa92ce649dc88f3cca2",
+   "fetched_at_utc": "2026-11-20T17:58:27Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"MAN1B1\" OR \"Rafiq syndrome\"",
+    "query.intr": "\"(14Z,17Z,20Z,23Z,26Z,29Z)-dotriacontahexaenoate\" OR \"(14Z,17Z,20Z,23Z,26Z,29Z)-dotriaconta-14,17,20,23,26,29-hexaenoate\" OR \"all-cis-dotriaconta-14,17,20,23,26,29-hexaenoate\" OR \"C32:6(omega-3)\" OR \"C32:6(omega-3)(1-)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "5138a49411022326c384799747cb580d9355f5dac46f4a0e684f31653b8791ac",
+   "fetched_at_utc": "2026-11-20T17:58:27Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

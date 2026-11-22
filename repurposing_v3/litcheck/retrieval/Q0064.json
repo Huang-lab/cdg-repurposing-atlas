@@ -1,0 +1,424 @@
+{
+ "pair_id": "Q0064",
+ "gene": "SEC63",
+ "intervention_id": "N:1279",
+ "intervention_name": "NADH",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9UGP8",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "DnaJ homolog subfamily C member 23"
+   ],
+   "alternative_short": [],
+   "recommended": "Translocation protein SEC63 homolog",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "DNAJC23",
+   "SEC63L"
+  ],
+  "uniprot_disorders": [
+   "Polycystic liver disease 2 with or without kidney cysts"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:57945",
+  "chebi_label": "NADH(2-)",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "SEC63",
+   "Translocation protein SEC63 homolog",
+   "DNAJC23",
+   "SEC63L",
+   "DnaJ homolog subfamily C member 23"
+  ],
+  "intervention_terms": [
+   "NADH",
+   "NADH(2-)",
+   "NADH dianion",
+   "adenosine 5'-{3-[1-(3-carbamoyl-1,4-dihydropyridin-1-yl)-1,4-anhydro-D-ribitol-5-yl] diphosphate}"
+  ],
+  "condition_terms": [
+   "SEC63",
+   "Polycystic liver disease 2 with or without kidney cysts"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"SEC63\" OR \"Translocation protein SEC63 homolog\" OR \"DNAJC23\" OR \"SEC63L\" OR \"DnaJ homolog subfamily C member 23\") AND TITLE_ABS:(\"NADH\" OR \"NADH(2-)\" OR \"NADH dianion\" OR \"adenosine 5'-{3-[1-(3-carbamoyl-1,4-dihydropyridin-1-yl)-1,4-anhydro-D-ribitol-5-yl] diphosphate}\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "0b832eafa5e7bdbfb68e52c32b9ab1d9e5ba53d2ccdfc9d38216f6f2a590c645",
+   "fetched_at_utc": "2026-11-20T17:51:50Z"
+  },
+  "q2": {
+   "query": "(\"SEC63\" OR \"Translocation protein SEC63 homolog\" OR \"DNAJC23\" OR \"SEC63L\" OR \"DnaJ homolog subfamily C member 23\") AND (\"NADH\" OR \"NADH(2-)\" OR \"NADH dianion\" OR \"adenosine 5'-{3-[1-(3-carbamoyl-1,4-dihydropyridin-1-yl)-1,4-anhydro-D-ribitol-5-yl] diphosphate}\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 103,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "c447016821100c0ca815c4e66d0fb1a9f1641171e671c4356bba12a19998f548",
+   "fetched_at_utc": "2026-11-20T17:52:23Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "11507051",
+    "pmid": "11507051",
+    "pmcid": "",
+    "doi": "",
+    "year": "2001",
+    "first_publication_date": "2001-08-01",
+    "journal": "Cancer research",
+    "title": "Instabilotyping: comprehensive identification of frameshift mutations caused by coding region microsatellite instability.",
+    "abstract": "Coding region frameshift mutation caused by microsatellite instability (MSI) is one mechanism contributing to tumorigenesis in cancers with MSI in high frequency. Mutation of TGFBR2 is one example of this process. To identify additional examples, a large-scale genomic screen of coding region microsatellites was conducted. 1115 coding homopolymeric loci with six or more nucleotides were identified in an online genetic database. Mutational screening was performed at 152 of these loci in 46 colorectal tumors with MSI in high frequency. Nine loci were mutated in > or =20% of tumors, 10 loci in 10-20%, 24 loci in 5-10%, 43 loci in <5%, and 66 loci were not mutated in any tumors. The most frequently mutated novel loci were the activin type II receptor gene (58.1%), SEC63 (48.8%), AIM 2 (47.6%), a gene encoding a subunit of the NADH-ubiquinone oxidoreductase complex (27.9%), a homologue of mouse cordon-bleu (23.8%), and EBP1/PA2G4 (20.9%). This genome-wide approach identifies coding region MSI in genes or pathways not implicated previously in colorectal tumorigenesis, which may merit functional study or other additional analysis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39155517",
+    "pmid": "39155517",
+    "pmcid": "PMC12021308",
+    "doi": "10.1111/odi.15109",
+    "year": "2025",
+    "first_publication_date": "2024-08-18",
+    "journal": "Oral diseases",
+    "title": "Pleomorphic adenoma and carcinoma ex-pleomorphic adenoma tumorigenesis: A proteomic analysis.",
+    "abstract": "Objectives To conduct a comprehensive proteomic analysis of normal salivary gland tissue, pleomorphic adenoma (PA), and carcinoma ex-pleomorphic adenoma (CXPA), and validate the proteomic findings using immunohistochemistry. Methods Six normal salivary gland tissues, seven PA and seven CXPA samples underwent laser microdissection followed by liquid chromatography coupled to mass spectrometry. Protein identification and quantification were performed using MaxQuant software. Statistical analysis and functional enrichment were conducted using the Perseus platform and STRING tool, respectively. Immunohistochemistry was used for validation. Results Comparative proteomic analysis revealed 2680 proteins across the three tissue types, with 799 significantly altered between groups. Translocation protein SEC63 homolog, Annexin A6 and Biglycan were up-regulated in CXPA compared to PA. Decorin was markedly up-regulated in both PA and CXPA compared to normal salivary gland (log2 fold changes of 7.58 and 7.38, respectively). Validation confirmed elevated levels of Biglycan and Decorin in the extracellular matrix of CXPA compared to PA. Conclusions Proteomic analysis identified differential protein expression patterns associated with malignant transformation of PA into CXPA. Findings indicate a crucial role for extracellular matrix proteins, specifically Biglycan and Decorin, in the tumorigenic progression of PA and CXPA.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42072012",
+    "pmid": "42072012",
+    "pmcid": "PMC13113391",
+    "doi": "10.3390/ani16081245",
+    "year": "2026",
+    "first_publication_date": "2026-04-18",
+    "journal": "Animals : an open access journal from MDPI",
+    "title": "Cryogenic Damage and Trehalose Protection in Culter alburnus Sperm: An Integrated Assessment of Quality, Physiology, and Protein Expression.",
+    "abstract": "To address cryodamage in Culter alburnus sperm, this study evaluated the effects of trehalose supplementation in a conventional cryomedium (D-15 + 10% ethylene glycol). Six experimental groups were established: fresh sperm (G1), a conventional cryomedium (G2), groups supplemented with 10, 100, or 200 mmol/L trehalose (G3-G5), and a control group with extender only (G6). The group with 100 mmol/L trehalose (G4) was associated with improved post-thaw motility parameters (activation rate, movement time, and lifespan) and higher antioxidant (superoxide dismutase and catalase) and energy metabolism (ATPase, succinate dehydrogenase, lactate dehydrogenase) enzyme activities. Ultrastructural damage in G4 included partial plasma membrane rupture and mitochondrial swelling, while G6 exhibited additional damage features including membrane disintegration, mitochondrial disruption, and flagellar fracture. Proteomic analysis revealed that, compared to G1, G4 exhibited higher abundance of proteins (e.g., Histone H2A, cytochrome c oxidase, profilin) involved in structural integrity and energy homeostasis, whereas G6 showed signatures of oxidative stress and metabolic dysfunction (lower abundance of NADH dehydrogenase and higher abundance of calcium-transporting ATPase and glutathione S-transferase). In conclusion, 100 mmol/L trehalose was associated with improved cryopreservation outcomes, and the proteins identified provide a basis for further investigation. This approach offers a framework for refining germplasm conservation strategies in aquaculture.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42628240",
+    "pmid": "42628240",
+    "pmcid": "PMC13524514",
+    "doi": "10.1016/j.redox.2026.104336",
+    "year": "2026",
+    "first_publication_date": "2026-08-07",
+    "journal": "Redox biology",
+    "title": "Selenoprotein S associates with complexes governing membrane protein biogenesis and translation-associated processes.",
+    "abstract": "Human selenoprotein S (selenos) is part of the integrated cellular stress response and linked to protein quality control and signaling pathways. Consequently, genetic polymorphisms of selenos are associated with increased risks for diabetes, dyslipidemia, and cardiovascular diseases. Determining the specific roles of selenos in these cellular pathways and diseases has been challenging, as selenos associates with a wide range of protein complexes. Thus, to map the cellular functions of selenos and uncover their interconnections, we used affinity purification and in vivo crosslinking to stabilize transient protein interactions, followed by proteomics to record the resulting selenos interactome. Through mapping of selenos protein partners, we found evidence that selenos associates with complexes responsible for the insertion of membrane proteins into the endoplasmic reticulum (ER) bilayer and their connected quality control components. Furthermore, selenos is also part of metabolic, trafficking, and mitochondrial pathways. Notably, proteins involved in translation preferentially associate with selenos when its C-terminal intrinsically disordered segment containing the redox-active motif is accessible. Together, these results identify the C-terminal redox loop of selenos as a central interaction hub connecting translation with ER membrane protein biogenesis and quality control.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42875375",
+    "pmid": "42875375",
+    "pmcid": "PMC13670275",
+    "doi": "10.1080/14756366.2026.2744392",
+    "year": "2026",
+    "first_publication_date": "2026-10-14",
+    "journal": "Journal of enzyme inhibition and medicinal chemistry",
+    "title": "Research progress on ATP-citrate lyase and its inhibitors: a metabolic-epigenetic perspective.",
+    "abstract": "ATP-citrate lyase (ACLY) is a key enzyme in cellular metabolism that catalyses the cleavage of citrate to produce acetyl coenzyme A (acetyl-CoA), thereby bridging energy metabolism and epigenetic regulation. Acetyl-CoA serves as a common substrate for de novo lipogenesis (DNL) and histone acetylation. Aberrant ACLY activity is closely associated with various pathological conditions, including metabolic diseases, Immune-mediated inflammatory diseases (IMIDs), cancer, and neurodegenerative diseases, positioning ACLY as an important therapeutic target for these diseases. However, existing inhibitors face challenges such as insufficient selectivity and limited clinical efficacy and off-target effects. This review systematically summarises the molecular mechanisms and pathological significance of ACLY within the overarching framework of its dual metabolic-epigenetic functions, from three perspectives, namely its structure and function, disease relevance, and inhibitor development and optimisation strategies, aiming to provide a theoretical foundation for precision therapies targeting ACLY.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC10672637",
+    "pmid": "",
+    "pmcid": "PMC10672637",
+    "doi": "",
+    "year": "2023",
+    "first_publication_date": "2023-11-01",
+    "journal": "Journal of personalized medicine",
+    "title": "Proteome Analysis of Bevacizumab Intervention in Experimental Central Retinal Vein Occlusion",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42731291",
+    "pmid": "42731291",
+    "pmcid": "PMC13587813",
+    "doi": "10.1016/j.redox.2026.104383",
+    "year": "2026",
+    "first_publication_date": "2026-09-08",
+    "journal": "Redox biology",
+    "title": "Injury polarized CD4+ T cells orchestrate redox and unfolded protein responses to promote cardiac repair after myocardial infarction.",
+    "abstract": "Myocardial infarction (MI) initiates a wound-healing response where immune cells shape inflammation, tissue repair, and long-term remodeling. Although CD4+ T cells are increasingly recognized as contributors to post-MI healing, the transcriptional reprogramming defining their early pro-reparative functions remains incompletely resolved. Here, RNA sequencing of cardiac CD4+ T cells isolated 1 week after MI found that a substantial post-MI transcriptional fraction lay outside canonical cytokine-induced T helper subset polarization, including type 1 T helper cell (Th1), Th2, Th17, nature-occurring CD4+ regulatory T cell (nTreg), and peripherally induced Treg (iTreg) reference transcriptomic programs. Instead, this response was organized into a distinct CD4+ Th tissue injury-polarized (CD4+/TIP) transcriptomic module enriched for extracellular matrix organization, adhesion, vascular, and developmental programs, with a coordinated downregulated arm involving RNA metabolism, chromatin regulation, and protein catabolic processes. Within the CD4+/TIP population, MI induced and polarized at least 10 transcriptionally distinct CD4+ Th subsets at 1 week post-MI. Integration with curated transcription factors, epigenetic, reduction-oxidation (redox), and unfolded protein response (UPR) datasets identified a stress-adaptive architecture, in which regulatory subsets and the CD4+/TIP population shared redox attenuation features, while the CD4+/TIP state showed the strongest coupling to reparative tissue interaction programs, predominant Activating Transcription Factor 6 (ATF6)-aligned UPR structure, restrained proteostasis related outputs, and an innate-adjacent immune and secretome signature enriched for complement-associated, inflammatory recruitment, and extracellular communication genes. These findings identify a specific MI-associated CD4+ T-cell transcriptomic state during early MI inflammation and tissue repair. They establish a coordinated framework in which redox control, UPR, and tissue-injury-polarized CD4+ T-cell immune programs converge outside traditional Th and Treg lineages, offering new targets for CD4+ T-cell-mediated tissue repair after MI.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41750397",
+    "pmid": "41750397",
+    "pmcid": "PMC12937817",
+    "doi": "10.3390/biom16020329",
+    "year": "2026",
+    "first_publication_date": "2026-02-20",
+    "journal": "Biomolecules",
+    "title": "Targeting Fatty Acids in Liver Cancer: Molecular Insights and Drug Approaches.",
+    "abstract": "Primary liver cancer (PLC), commonly classified as hepatocellular carcinoma (HCC) and intrahepatic cholangiocarcinoma (ICC), is a highly aggressive malignancy with a dismal prognosis. Recent research has highlighted the crucial role of dysregulation of fatty acid metabolism in HCC progression and therapeutic resistance. Here, with a focus primarily on HCC, we review how alterations in the processes involving fatty acids dynamically contribute to the survival, proliferation, and development of the drug resistance of PLC cells. In particular, increased expression of fatty acid transporters, reprogramming of de novo lipogenesis, and altered fatty acid oxidation trigger the upregulation of oncogenic signaling pathways and adaptation to nutrient-deprived conditions inducing the rapid proliferation of PLC cells. Furthermore, fatty acid metabolism influences immune cell function and angiogenesis, thereby shaping the tumor microenvironment and promoting the progression of PLC. This review explores the complex relationship between fatty acid metabolism and the progression of PLC. It discusses future directions regarding the most promising druggable targets and their current status in clinical trials. Furthermore, it examines the advancement of innovative therapeutic strategies and highlights the significant challenges in targeting fatty acid metabolism. Finally, it discusses how precision therapies focused on fatty acid metabolism can be effectively integrated with current treatments.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40994099",
+    "pmid": "40994099",
+    "pmcid": "PMC12693483",
+    "doi": "10.1093/g3journal/jkaf222",
+    "year": "2025",
+    "first_publication_date": "2025-12-01",
+    "journal": "G3 (Bethesda, Md.)",
+    "title": "A screen for synthetic genetic interactions with the Saccharomyces cerevisiae hrq1ΔN allele.",
+    "abstract": "The Saccharomyces cerevisiae Hrq1 helicase is a functional homolog of the disease-linked human RECQL4 enzyme and has been used as a model to study RecQ4 helicase subfamily biology. Although the motor cores of Hrq1 and RECQL4 are quite similar, these proteins display distinct N-terminal domains of unknown function. Do these domains facilitate species-specific activities by the two helicases, or do they serve common roles despite their differences in sequence and predicted structure? We probed these questions here by analyzing an N-terminal domains-truncated isoform of Hrq1 (Hrq1ΔN) both in vitro and in vivo. We found that the Hrq1 N-terminal domains houses a cryptic DNA binding site that is likely important for DNA repair because the hrq1ΔN allele phenocopies the DNA inter-strand crosslink sensitivity of hrq1Δ . Using synthetic genetic array analysis of hrq1ΔN crossed to the yeast S. cerevisiae single-gene deletion and temperature-sensitive allele collections, we also identified hundreds of synthetic genetic interactions, many of which are shared with previously characterized hrq1 mutants. As with similar analyses of hrq1Δ and hrq1-K318A, our results suggest roles for Hrq1 and its N-terminal domains in multiple physiological pathways that underpin genome integrity. Together, these data are guiding our ongoing efforts to understand the roles of Hrq1 and RECQL4 in genome maintenance, which will help to explain why RECQL4 mutations cause disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39386033",
+    "pmid": "39386033",
+    "pmcid": "PMC11461968",
+    "doi": "10.3389/fphar.2024.1460692",
+    "year": "2024",
+    "first_publication_date": "2024-09-25",
+    "journal": "Frontiers in pharmacology",
+    "title": "Airspaces-derived exosomes contain disease-relevant protein signatures in a mouse model of cystic fibrosis (CF)-like mucoinflammatory lung disease.",
+    "abstract": "Exosomes, membrane-bound extracellular vesicles, ranging from approximately 30-200 nm in diameter, are released by almost all cell types and play critical roles in intercellular communication. In response to the prevailing stress, the exosome-bound protein signatures vary in abundance and composition. To identify the bronchoalveolar lavage fluid (BALF) exosome-bound proteins associated with mucoinflammatory lung disease and to gain insights into their functional implications, we compared BALF exosomes-derived proteins from adult Scnn1b transgenic (Scnn1b-Tg+) and wild type (WT) mice. A total of 3,144 and 3,119 proteins were identified in BALF exosomes from Scnn1b-Tg+ and WT mice, respectively. Using cutoff criteria (Log2 fold-change > 1 and adjusted p-value < 0.05), the comparison of identified proteins revealed 127 and 30 proteins that were significantly upregulated and downregulated, respectively, in Scnn1b-Tg+ versus WT mice. In addition, 52 and 27 proteins were exclusively enriched in Scnn1b-Tg+ and WT mice, respectively. The identified exosome-bound proteins from the homeostatic airspaces of WT mice were mostly relevant to the normal physiological processes. The protein signatures enriched in the BALF exosomes of Scnn1b-Tg+ mice were relevant to macrophage activation and mucoinflammatory processes. Ingenuity pathway analyses revealed that the enriched proteins in Scnn1b-Tg+ mice contributed to the inflammatory responses and antimicrobial defense pathways. Selective proteins including, RETNLA/FIZZ1, LGALS3/Galectin-3, S100A8/MRP8, and CHIL3/YM1 were immunolocalized to specific cell types. The comparative analysis between enriched BALF exosome proteins and previously identified differentially upregulated genes in Scnn1b-Tg+ versus WT mice suggested that the compartment-/cell-specific upregulation in gene expression dictates the enrichment of their respective proteins in the lung airspaces. Taken together, this study demonstrates that the BALF exosome-bound protein signatures reflect disease-relevant disturbances. Our findings suggest that the exosomes carry disease-relevant protein signatures that can be used as a diagnostic as well as predictive biomarkers for mucoinflammatory lung disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38541150",
+    "pmid": "38541150",
+    "pmcid": "PMC10971961",
+    "doi": "10.3390/medicina60030424",
+    "year": "2024",
+    "first_publication_date": "2024-03-01",
+    "journal": "Medicina (Kaunas, Lithuania)",
+    "title": "Transcriptomic Profiling of Pleural Effusions: Differences in Malignant and Infectious Fluids.",
+    "abstract": "Background and Objectives: Different cellular and molecular processes are involved in the production of malignant and infectious pleural effusions. However, the underlying mechanisms responsible for these differences or their consequences remain incompletely understood. The objective of this study was to identify differences in gene expression in pleural exudates of malignant and infectious aetiology and establish the possible different biological processes involved in both situations. Materials and Methods: RNA transcriptomic analysis was performed on 46 pleural fluid samples obtained during diagnostic thoracocenteses from 46 patients. There were 35 exudates (19 malignant and 16 infectious effusions) and 11 transudates that were used as a reference control group. Differential gene expression analysis for both exudative groups was identified. An enrichment score using the Human Kegg Orthology database was used for establishing the biological processes associated with malignant and infectious pleural effusions. Results: When comparing malignant exudates with infectious effusions, 27 differentially expressed genes with statistical significance were identified. Network analysis showed ten different biological processes for malignant and for infectious pleural effusions. In malignant fluids, processes related to protein synthesis and processing predominate. In infectious exudates, biological processes in connection with ATP production prevail. Conclusions: This study demonstrates differentially expressed genes in malignant and infectious pleural effusions, which could have important implications in the search for diagnostic or prognostic biomarkers. In addition, for the first time, biological processes involved in these two causes of pleural exudates have been described.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40752576",
+    "pmid": "40752576",
+    "pmcid": "PMC12423689",
+    "doi": "10.1016/j.jbc.2025.110551",
+    "year": "2025",
+    "first_publication_date": "2025-07-31",
+    "journal": "The Journal of biological chemistry",
+    "title": "Mechanisms of mitochondrial reactive oxygen species action in bone mesenchymal cells.",
+    "abstract": "Mitochondrial reactive oxygen species (ROS), insufficient NAD+, and cellular senescence all contribute to the decrease in bone formation with aging. ROS can cause senescence and decrease NAD+, but it remains unknown whether these mechanisms mediate the effects of ROS in vivo. Here, we generated mice with deletion of the mitochondrial antioxidant enzyme Sod2 in Osx1-Cre (Sp7-tTA,tetO-EGFP/cre) targeted cells, designated Sod2ΔOsx1. We showed that Sod2 deletion caused low bone mass. Osteoblastic cells from these mice had impaired mitochondrial respiration and attenuated NAD+ levels. Administration of an NAD+ precursor improved mitochondrial function in vitro but failed to rescue the low bone mass of Sod2ΔOsx1 mice. Single-cell RNA-sequencing of bone mesenchymal cells indicated that ROS had no significant effects on markers of senescence but disrupted parathyroid hormone signaling, iron metabolism, and proteostasis. Our data support the rationale that treatment combinations aimed at decreasing mitochondrial ROS and senescent cells and increasing NAD+ should confer additive effects in delaying age-associated osteoporosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38565738",
+    "pmid": "38565738",
+    "pmcid": "PMC11014988",
+    "doi": "10.1038/s44319-024-00113-w",
+    "year": "2024",
+    "first_publication_date": "2024-04-02",
+    "journal": "EMBO reports",
+    "title": "The ER-SURF pathway uses ER-mitochondria contact sites for protein targeting to mitochondria.",
+    "abstract": "Most mitochondrial proteins are synthesized on cytosolic ribosomes and imported into mitochondria in a post-translational reaction. Mitochondrial precursor proteins which use the ER-SURF pathway employ the surface of the endoplasmic reticulum (ER) as an important sorting platform. How they reach the mitochondrial import machinery from the ER is not known. Here we show that mitochondrial contact sites play a crucial role in the ER-to-mitochondria transfer of precursor proteins. The ER mitochondria encounter structure (ERMES) and Tom70, together with Djp1 and Lam6, are part of two parallel and partially redundant ER-to-mitochondria delivery routes. When ER-to-mitochondria transfer is prevented by loss of these two contact sites, many precursors of mitochondrial inner membrane proteins are left stranded on the ER membrane, resulting in mitochondrial dysfunction. Our observations support an active role of the ER in mitochondrial protein biogenesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30390629",
+    "pmid": "30390629",
+    "pmcid": "PMC6215679",
+    "doi": "10.1186/s12862-018-1275-1",
+    "year": "2018",
+    "first_publication_date": "2018-11-03",
+    "journal": "BMC evolutionary biology",
+    "title": "Variable gene transcription underlies phenotypic convergence of hypoxia tolerance in sculpins.",
+    "abstract": "Background The degree by which mechanisms underlying phenotypic convergence are similar among taxa depends on the number of evolutionary paths available for selection to act upon. Likelihood of convergence will be influenced by an interplay of factors such as genetic architecture, phylogenetic history and population demography. To determine if there is convergence or divergence in mechanisms underlying phenotypic similarity, we assessed whether gene transcription patterns differed among species with similar levels of hypoxia tolerance. Results Three species of marine fish from the superfamily Cottoidea (smoothhead sculpin [Artedius lateralis], sailfin sculpin [Nautichthys oculofasciatus] and Pacific staghorn sculpin [Leptocottus armatus]), all of which have previously been shown to share the same level of hypoxia tolerance, were exposed to short-(8 h) and longer-term (72 h) hypoxia and mRNA transcripts were assessed using a custom microarray. We examined hypoxia-induced transcription patterns in metabolic and protein production pathways and found that a high proportion of genes associated with these biological processes showed significant differences among the species. Specifically, the data suggest that the smoothhead sculpin, unlike the sailfin sculpin and the Pacific staghorn sculpin, relied on amino acid degradation rather than glycolysis or fatty acid oxidation to generate ATP during hypoxia exposure. There was also variation across the species in the transcription of genes involved in protein production (e.g. mRNA processing and protein translation), such that it increased in the smoothhead sculpin, decreased in the sailfin sculpin and was variable in the Pacific staghorn sculpin. Conclusions Changes in metabolic and protein production pathways are part of the key responses of fishes to exposures to environmental hypoxia. Yet, species with similar overall hypoxia tolerance exhibited different transcriptional responses in these pathways, indicating flexibility and complexity of interactions in the evolution of the mechanisms underlying the hypoxia tolerance phenotype. The variation in the hypoxia-induced transcription of genes across species with similar hypoxia tolerance suggests that similar whole-animal phenotypes can emerge from divergent evolutionary paths that may affect metabolically important functions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37440478",
+    "pmid": "37440478",
+    "pmcid": "PMC10471228",
+    "doi": "10.1093/genetics/iyad129",
+    "year": "2023",
+    "first_publication_date": "2023-08-01",
+    "journal": "Genetics",
+    "title": "Identification and characterization of protein interactions with the major Niemann-Pick type C disease protein in yeast reveals pathways of therapeutic potential.",
+    "abstract": "Niemann-Pick type C (NP-C) disease is a rare lysosomal storage disease caused by mutations in NPC1 (95% cases) or NPC2 (5% cases). These proteins function together in cholesterol egress from the lysosome, whereby upon mutation, cholesterol and other lipids accumulate causing major pathologies. However, it is not fully understood how cholesterol is transported from NPC1 residing at the lysosomal membrane to the endoplasmic reticulum (ER) and plasma membrane. The yeast ortholog of NPC1, Niemann-Pick type C-related protein-1 (Ncr1), functions similarly to NPC1; when transfected into a mammalian cell lacking NPC1, Ncr1 rescues the diagnostic hallmarks of cholesterol and sphingolipid accumulation. Here, we aimed to identify and characterize protein-protein interactions (PPIs) with the yeast Ncr1 protein. A genome-wide split-ubiquitin membrane yeast two-hybrid (MYTH) protein interaction screen identified 11 ER membrane-localized, full-length proteins interacting with Ncr1 at the lysosomal/vacuolar membrane. These highlight the importance of ER-vacuole membrane interface and include PPIs with the Cyb5/Cbr1 electron transfer system, the ceramide synthase complex, and the Sec61/Sbh1 protein translocation complex. These PPIs were not detected in a sterol auxotrophy condition and thus depend on normal sterol metabolism. To provide biological context for the Ncr1-Cyb5 PPI, a yeast strain lacking this PPI (via gene deletions) exhibited altered levels of sterols and sphingolipids including increased levels of glucosylceramide that mimic NP-C disease. Overall, the results herein provide new physical and genetic interaction models to further use the yeast model of NP-C disease to better understand human NP-C disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"SEC63\" OR \"Polycystic liver disease 2 with or without kidney cysts\"",
+    "query.intr": "\"NADH\" OR \"NADH(2-)\" OR \"NADH dianion\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a228a13dc2becb70dd04753573373d5a932e73ca7ce938cbf65cfccea0ba3d3f",
+   "fetched_at_utc": "2026-11-20T17:52:23Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "adenosine 5'-{3-[1-(3-carbamoyl-1,4-dihydropyridin-1-yl)-1,4-anhydro-D-ribitol-5-yl] diphosphate}",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

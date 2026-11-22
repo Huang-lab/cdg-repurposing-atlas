@@ -1,0 +1,431 @@
+{
+ "pair_id": "Q0102",
+ "gene": "GFPT1",
+ "intervention_id": "N:1337",
+ "intervention_name": "phenylalanine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q06210",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "D-fructose-6-phosphate amidotransferase 1",
+    "Glutamine:fructose-6-phosphate amidotransferase 1",
+    "Hexosephosphate aminotransferase 1"
+   ],
+   "alternative_short": [
+    "GFAT 1",
+    "GFAT1"
+   ],
+   "recommended": "Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GFAT",
+   "GFPT"
+  ],
+  "uniprot_disorders": [
+   "Myasthenic syndrome, congenital, 12"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17295",
+  "chebi_label": "L-phenylalanine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GFPT1",
+   "Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1",
+   "GFAT",
+   "GFPT",
+   "D-fructose-6-phosphate amidotransferase 1",
+   "Glutamine:fructose-6-phosphate amidotransferase 1",
+   "Hexosephosphate aminotransferase 1",
+   "GFAT 1",
+   "GFAT1"
+  ],
+  "intervention_terms": [
+   "phenylalanine",
+   "L-phenylalanine",
+   "beta-phenyl-L-alanine",
+   "(2S)-2-amino-3-phenylpropanoic acid",
+   "3-phenyl-L-alanine",
+   "(S)-2-Amino-3-phenylpropionic acid",
+   "(S)-alpha-Amino-beta-phenylpropionic acid"
+  ],
+  "condition_terms": [
+   "GFPT1",
+   "Myasthenic syndrome, congenital, 12"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GFPT1\" OR \"Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1\" OR \"GFAT\" OR \"GFPT\" OR \"D-fructose-6-phosphate amidotransferase 1\" OR \"Glutamine:fructose-6-phosphate amidotransferase 1\" OR \"Hexosephosphate aminotransferase 1\" OR \"GFAT 1\" OR \"GFAT1\") AND TITLE_ABS:(\"phenylalanine\" OR \"L-phenylalanine\" OR \"beta-phenyl-L-alanine\" OR \"(2S)-2-amino-3-phenylpropanoic acid\" OR \"3-phenyl-L-alanine\" OR \"(S)-2-Amino-3-phenylpropionic acid\" OR \"(S)-alpha-Amino-beta-phenylpropionic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "126d68af2f71d2043872a4ce72f8b5261b09acd8b3450cab36e28282bc21c403",
+   "fetched_at_utc": "2026-11-20T17:55:04Z"
+  },
+  "q2": {
+   "query": "(\"GFPT1\" OR \"Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1\" OR \"GFAT\" OR \"GFPT\" OR \"D-fructose-6-phosphate amidotransferase 1\" OR \"Glutamine:fructose-6-phosphate amidotransferase 1\" OR \"Hexosephosphate aminotransferase 1\" OR \"GFAT 1\" OR \"GFAT1\") AND (\"phenylalanine\" OR \"L-phenylalanine\" OR \"beta-phenyl-L-alanine\" OR \"(2S)-2-amino-3-phenylpropanoic acid\" OR \"3-phenyl-L-alanine\" OR \"(S)-2-Amino-3-phenylpropionic acid\" OR \"(S)-alpha-Amino-beta-phenylpropionic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 207,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "8850a32f5a746c03fc4f71cc6778724b4541cf6cd2e7af83e17f9d439bcd3436",
+   "fetched_at_utc": "2026-11-20T17:55:05Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "33438142",
+    "pmid": "33438142",
+    "pmcid": "",
+    "doi": "10.1007/s10072-020-05021-0",
+    "year": "2021",
+    "first_publication_date": "2021-01-13",
+    "journal": "Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology",
+    "title": "Novel compound heterozygous variants in the GFPT1 gene leading to rare limb-girdle congenital myasthenic syndrome with rimmed vacuoles.",
+    "abstract": "Background Congenital myasthenic syndrome (CMS) is a heterogeneous group of rare disorders with impaired neuromuscular transmission caused by genetic defects, which is characterized by fatigable muscle weakness. Case presentation Herein, we report a case of limb-girdle CMS (LG-CMS) in a 15-year-old Chinese girl with limb weakness and mild ptosis. The patient presented with well-defined clinical manifestations, muscle imaging, and electrophysiological features associated with CMS. On muscle biopsy, in addition to tubular aggregates identified, an extremely unusual pathological change of rimmed vacuoles in muscle fibers was observed. Whole-exome sequencing disclosed two novel heterozygous variants (c.14 T>A and c.581 T>C) in the human glutamine-fructose-6-phosphate transaminase 1 (GFPT1) gene, leading to the substitutions of phenylalanine to tyrosine (p.F5Y) and serine (p.F194S), respectively. Both variants were predicted to be likely pathogenic by SIFT, Polyphen-2, and Mutation Taster. Treatments with pyridostigmine bromide and albuterol produced a dramatic improvement. Conclusions Collectively, molecular genetic analysis and muscle biopsy play crucial roles in the diagnosis of GFPT1-related LG-CMS with rimmed vacuoles (a rare phenotype of CMS) and have important implications for treatment decision.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "35283897",
+    "pmid": "35283897",
+    "pmcid": "PMC8905141",
+    "doi": "10.3389/fpls.2022.820540",
+    "year": "2022",
+    "first_publication_date": "2022-02-23",
+    "journal": "Frontiers in plant science",
+    "title": "Transcriptomic and Metabolomic Analyses Reveal the Differential Regulatory Mechanisms of Compound Material on the Responses of Brassica campestris to Saline and Alkaline Stresses.",
+    "abstract": "Oilseed rape not only has the function of improve saline and alkaline soils, but also alleviate the local feed shortage. However, medium- and high-degree soil salinization and alkalinization always inhibit the growth of oilseed rape. Studies have shown that compound material can improve the tolerance to saline and alkaline stress of crops, but the difference in the regulation mechanism of compound material on oilseed rape in saline and alkaline soils is not clear. This study explored the difference through determining the leaf ion contents, physiological indexes, transcriptomics, and metabolomics of oilseed rape in salinized soil (NaCl 8 g kg-1) and alkalinized soil (Na2CO3 8 g kg-1) at full flowering stage, respectively after the application of compound material. The results showed that in salinized and alkalinized soil, the compound material upregulated the genes related to the regulation of potassium ion transport, and changed the amino acid metabolic pathway, which reduced the contents of Na+, malondialdehyde (MDA), and relative conductivity (REC) in leaves, and increased the contents of K+ and Mg2+ and the activities of superoxide dismutase (SOD), peroxidase (POD), and catalase (CAT). However, there were differences in the regulation mechanism of compound material in salinized and alkalinized soil. In salinized soil, the compound material improved the tolerance of oilseed rape to saline stress by upregulating transcription factors mannose-1-phosphate guanylyltransferase (GPMM) and Glutamine--fructose-6-phosphate transaminase (GFPT) and downregulating phosphomannomutase (PMM) to change nucleotide metabolism pathway and lipid metabolism pathway. In alkalized soil, the compound material improved the tolerance of oilseed rape to alkaline stress by upregulating transcription factors Phenylalanine ammonia lyase (PAL) to change the biosynthesis pathway of other secondary metabolites. Therefore, the compound material can improve the tolerance of oilseed rape to saline and alkaline stress by regulating the genetic adaptability and apparent plasticity, but the mechanisms were different. This study provides a practical method for the ecological environment restoration and the development of animal husbandry.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41806212",
+    "pmid": "41806212",
+    "pmcid": "PMC13379498",
+    "doi": "10.1007/s00595-026-03276-2",
+    "year": "2026",
+    "first_publication_date": "2026-03-10",
+    "journal": "Surgery today",
+    "title": "Elevated glucose metabolism via the hexosamine biosynthesis pathway: A metabolic signature of high-fluorodeoxyglucose-uptake lung adenocarcinoma.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41220150",
+    "pmid": "41220150",
+    "pmcid": "PMC12887202",
+    "doi": "10.1161/jaha.125.043921",
+    "year": "2025",
+    "first_publication_date": "2025-11-11",
+    "journal": "Journal of the American Heart Association",
+    "title": "PFKFB2 Is Pivotal for Metabolic Flexibility and Differential Glucose Utilization.",
+    "abstract": "Background The heart's constant energy demands make metabolic flexibility critical to its function as nutrient availability varies. The enzyme phosphofructokinase-2/fructose 2,6-bisphosphatase (PFKFB2) contributes to this flexibility by acting as a positive or negative regulator of cardiac glycolysis. We have previously shown that PFKFB2 is degraded in the diabetic heart and that a cardiac-specific PFKFB2 knockout (cKO) impacts ancillary glucose pathways and mitochondrial substrate preference. Therefore, defining PFKFB2's role in mitochondrial metabolic flexibility is paramount to understanding both metabolic homeostasis and metabolic syndromes. Further, it is unknown how PFKFB2 loss impacts the heart's response to acute stress. Here, we examined how cardiac mitochondrial flexibility and the posttranslational modification O-GlcNAcylation are affected in cKO mice in response to fasting or pharmacologic stimulation. Methods cKO and litter-matched controls were euthanized in the fed or fasted (12 hours) states, with or without a 20-minute stimulant stress of caffeine and epinephrine. Mitochondrial respiration, metabolomics, and changes to systemic glucose homeostasis were evaluated. Results cKO mice had moderate impairment in mitochondrial metabolic flexibility, affecting downstream glucose oxidation, respiration, and carnitine palmitoyl transferase 1 activity. O-GlcNAcylation, a product of ancillary glucose metabolism, was upregulated in cKO hearts in the fed state, but this was ameliorated in the fasted state. Furthermore, metabolic remodeling in response to PFKFB2 loss was sufficient to impact circulating glucose in fasted and stressed states. Conclusions PFKFB2 is essential for fed-to-fasted changes in cardiac metabolism and plays an important regulatory role in protein O-GlcNAcylation. Its loss also affects systemic glucose homeostasis under stressed conditions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35229715",
+    "pmid": "35229715",
+    "pmcid": "PMC8970586",
+    "doi": "10.7554/elife.69223",
+    "year": "2022",
+    "first_publication_date": "2022-03-01",
+    "journal": "eLife",
+    "title": "GFPT2/GFAT2 and AMDHD2 act in tandem to control the hexosamine pathway.",
+    "abstract": "The hexosamine biosynthetic pathway (HBP) produces the essential metabolite UDP-GlcNAc and plays a key role in metabolism, health, and aging. The HBP is controlled by its rate-limiting enzyme glutamine fructose-6-phosphate amidotransferase (GFPT/GFAT) that is directly inhibited by UDP-GlcNAc in a feedback loop. HBP regulation by GFPT is well studied but other HBP regulators have remained obscure. Elevated UDP-GlcNAc levels counteract the glycosylation toxin tunicamycin (TM), and thus we screened for TM resistance in haploid mouse embryonic stem cells (mESCs) using random chemical mutagenesis to determine alternative HBP regulation. We identified the N-acetylglucosamine deacetylase AMDHD2 that catalyzes a reverse reaction in the HBP and its loss strongly elevated UDP-GlcNAc. To better understand AMDHD2, we solved the crystal structure and found that loss-of-function (LOF) is caused by protein destabilization or interference with its catalytic activity. Finally, we show that mESCs express AMDHD2 together with GFPT2 instead of the more common paralog GFPT1. Compared with GFPT1, GFPT2 had a much lower sensitivity to UDP-GlcNAc inhibition, explaining how AMDHD2 LOF resulted in HBP activation. This HBP configuration in which AMDHD2 serves to balance GFPT2 activity was also observed in other mESCs and, consistently, the GFPT2:GFPT1 ratio decreased with differentiation of human embryonic stem cells. Taken together, our data reveal a critical function of AMDHD2 in limiting UDP-GlcNAc production in cells that use GFPT2 for metabolite entry into the HBP.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41988354",
+    "pmid": "41988354",
+    "pmcid": "PMC13077270",
+    "doi": "10.3892/etm.2026.13143",
+    "year": "2026",
+    "first_publication_date": "2026-03-30",
+    "journal": "Experimental and therapeutic medicine",
+    "title": "Multi-omics analysis of glutamine and fish collagen peptides in alleviating post-antibiotic Streptococcus pneumoniae injury in feline lung cells.",
+    "abstract": "Streptococcus pneumoniae (SP) infection often leads to persistent lung injury even after antibiotic treatment. Despite this phenomenon, the mechanisms underlying host cell recovery remain poorly understood. Upon breaching the epithelial barrier, SP primarily targets the pulmonary interstitial cells, which constitute the major mesenchymal component of the lung. These cells serve as essential effectors of tissue repair, extracellular matrix remodeling and epithelial restoration. Therefore, a feline pulmonary interstitial cell (FCA-L2) model of SP infection was established to investigate the protective effects of glutamine (GLU) and fish collagen peptides (FCP) through integrated transcriptomic and metabolomic analyses. Cells were infected with SP (0.05 McFarland units for 4 h) and then treated with doxycycline (7.5 µg/ml for 18 h) followed by GLU (40 mM) or FCP (500 µg/ml). Notably, SP infection increased lactate dehydrogenase (LDH) release by 3.5-fold, induced secretion of IL-1β, TNF-α and IL-8, disrupted tight-junction proteins (claudin, ZO-1 and occludin) and caused oxidative imbalance and apoptosis despite antibiotic (doxycycline) treatment. However, treatment with GLU or FCP significantly reduced LDH release by ~40%, restored junctional proteins, suppressed inflammatory cytokines and enhanced antioxidant enzyme activities. Multi-omics analysis revealed that GLU promoted amino acid biosynthesis and energy metabolism and suppressed aminoacyl-tRNA synthetases and cell-cycle regulators, thereby enhancing metabolic adaptability. By contrast, FCP activated amino and nucleotide sugar metabolism, increased polyunsaturated fatty-acid synthesis and supported glycocalyx repair and membrane reconstruction. GLU and FCP provided complementary metabolic and structural protection, which mitigated post-infectious stress and promoted cellular recovery. The findings of the present study underscore the potential of bioactive food-derived compounds as adjunctive therapies that may accelerate lung tissue repair and enhance the efficacy of conventional antibiotics.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33846315",
+    "pmid": "33846315",
+    "pmcid": "PMC8041777",
+    "doi": "10.1038/s41467-021-22320-y",
+    "year": "2021",
+    "first_publication_date": "2021-04-12",
+    "journal": "Nature communications",
+    "title": "Protein kinase A controls the hexosamine pathway by tuning the feedback inhibition of GFAT-1.",
+    "abstract": "The hexosamine pathway (HP) is a key anabolic pathway whose product uridine 5'-diphospho-N-acetyl-D-glucosamine (UDP-GlcNAc) is an essential precursor for glycosylation processes in mammals. It modulates the ER stress response and HP activation extends lifespan in Caenorhabditis elegans. The highly conserved glutamine fructose-6-phosphate amidotransferase 1 (GFAT-1) is the rate-limiting HP enzyme. GFAT-1 activity is modulated by UDP-GlcNAc feedback inhibition and via phosphorylation by protein kinase A (PKA). Molecular consequences of GFAT-1 phosphorylation, however, remain poorly understood. Here, we identify the GFAT-1 R203H substitution that elevates UDP-GlcNAc levels in C. elegans. In human GFAT-1, the R203H substitution interferes with UDP-GlcNAc inhibition and with PKA-mediated Ser205 phosphorylation. Our data indicate that phosphorylation affects the interactions of the two GFAT-1 domains to control catalytic activity. Notably, Ser205 phosphorylation has two discernible effects: it lowers baseline GFAT-1 activity and abolishes UDP-GlcNAc feedback inhibition. PKA controls the HP by uncoupling the metabolic feedback loop of GFAT-1.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36359905",
+    "pmid": "36359905",
+    "pmcid": "PMC9654274",
+    "doi": "10.3390/cells11213509",
+    "year": "2022",
+    "first_publication_date": "2022-11-05",
+    "journal": "Cells",
+    "title": "Integration of O-GlcNAc into Stress Response Pathways.",
+    "abstract": "The modification of nuclear, mitochondrial, and cytosolic proteins by O-linked βN-acetylglucosamine (O-GlcNAc) has emerged as a dynamic and essential post-translational modification of mammalian proteins. O-GlcNAc is cycled on and off over 5000 proteins in response to diverse stimuli impacting protein function and, in turn, epigenetics and transcription, translation and proteostasis, metabolism, cell structure, and signal transduction. Environmental and physiological injury lead to complex changes in O-GlcNAcylation that impact cell and tissue survival in models of heat shock, osmotic stress, oxidative stress, and hypoxia/reoxygenation injury, as well as ischemic reperfusion injury. Numerous mechanisms that appear to underpin O-GlcNAc-mediated survival include changes in chaperone levels, impacts on the unfolded protein response and integrated stress response, improvements in mitochondrial function, and reduced protein aggregation. Here, we discuss the points at which O-GlcNAc is integrated into the cellular stress response, focusing on the roles it plays in the cardiovascular system and in neurodegeneration.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41763538",
+    "pmid": "41763538",
+    "pmcid": "PMC13347790",
+    "doi": "10.1016/j.yjmcc.2026.02.008",
+    "year": "2026",
+    "first_publication_date": "2026-02-26",
+    "journal": "Journal of molecular and cellular cardiology",
+    "title": "Myocardial metabolic remodeling in human end-stage ischemic and non-ischemic cardiomyopathy.",
+    "abstract": "Background Heart failure (HF) is linked to disturbances in heart metabolism. Metabolomics shows promise in identifying cardiac-specific metabolic changes across different types of heart disease. However, direct comparison of metabolomic changes in myocardial tissues from humans with end-stage ischemic (ICM) and nonischemic (NICM) heart failure is scarce. Methods Left ventricles were collected from patients with end-stage ICM (n = 14) and NICM (n = 15), along with nonfailing donors (n = 11). Untargeted metabolomics assessed organic acids, amino acids, purines, and pyrimidines. Data were analyzed using partial least squares-discriminant analysis (PLS-DA), heat maps, Kruskal-Wallis with Dunn test, and ANOVA. RT-PCR and Western blotting were used to examine the expression of metabolic genes. Results Myocardial metabolites could distinguish diseased from nonfailing hearts; however, ICM and NICM samples often overlapped, despite ICM patients having higher rates of diabetes and hyperlipidemia. Glycolytic and TCA metabolites showed no differences within the groups. Notably, myocardial UDP-N-Acetyl-glucosamine and O-GlcNAcylation levels were consistently lower, despite increased expression of hexosamine pathway genes in both disease groups. Several amino acids decreased, yet branched-chain amino acids remained stable in ICM and NICM hearts. Both groups showed hyperhomocysteinemia and increased urea cycle intermediates. Glutathione (GSH) and glutathione disulfide (GSSG) levels were depleted regardless of glutathione synthesis gene expression. Adenylated purines and pyrimidines were reduced, with increased purine degradation and a notable upregulation of NC5E, an extracellular nucleotidase, in both disease groups. While ATP and NAD+ levels stayed relatively stable, NADH, FAD+, and NADP+ levels decreased in diseased hearts. Catalase was upregulated in both disease groups despite elevated markers of oxidative stress. Conclusion Human end-stage heart failure is characterized by altered glucose and amino acid metabolism, heightened oxidative stress, increased purine breakdown, and reduced pyrimidine levels, with no differences observed between ischemic and nonischemic cardiomyopathy. These findings enhance our understanding of metabolic alterations in failing human hearts.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41875885",
+    "pmid": "41875885",
+    "pmcid": "PMC13020643",
+    "doi": "10.1016/j.cmet.2026.02.016",
+    "year": "2026",
+    "first_publication_date": "2026-03-23",
+    "journal": "Cell metabolism",
+    "title": "Tissue and CD4 T cell subset dependence on the amino acid transporter SLC38A1.",
+    "abstract": "Amino acid (AA) uptake is essential for T cell metabolism and function, but how tissue sites and inflammation affect CD4+ T cell subset requirements for specific AAs remains uncertain. Here, we tested CD4+ T cell AA demands with in vitro and in vivo CRISPR screens and identified subset- and tissue-specific dependencies on the AA transporter SLC38A1 (SNAT1). While dispensable for T cell persistence and expansion in vivo in lung inflammation, SLC38A1 was critical for Th1, but not Th17, cell-driven experimental autoimmune encephalomyelitis (EAE) and contributed to Th1 cell-driven inflammatory bowel disease. SLC38A1 deficiency reduced mTORC1 signaling and glycolytic activity in Th1 cells, in part by reducing glutamine uptake and disrupting hexosamine biosynthesis and redox regulation. Pharmacological inhibition of SLC38 transporters also delayed Th1-mediated EAE but did not affect lung inflammation. CD4+ T cells thus have subset- and tissue-specific nutrient transporter dependencies that may guide new metabolic approaches for selective immunotherapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41691687",
+    "pmid": "41691687",
+    "pmcid": "PMC13717583",
+    "doi": "10.2174/0115733998404775251202121401",
+    "year": "2026",
+    "first_publication_date": "2026-01-01",
+    "journal": "Current diabetes reviews",
+    "title": "COVID-19 Impact on Lipid Profile and Metabolome in Patients with Type 2 Diabetes Mellitus: Mini-Review.",
+    "abstract": "Aim This review aims to explore the pathophysiological mechanisms by which SARS-- CoV-2 affects lipid metabolism and the metabolome in patients with Type 2 Diabetes Mellitus (T2DM). It compares these alterations with those observed in non-diabetic individuals and proposes strategies to mitigate potential long-term metabolic complications. Methods A narrative review was conducted using PubMed, Scopus, and Google Scholar to identify studies published between 2004 and 2025 concerning adult T2DM patients during or after COVID-19 infection. The analysis focused on lipid profiles, including total cholesterol, high-density lipoprotein (HDL), low-density lipoprotein (LDL), and triglycerides, along with hemoglobin A1C levels and COVID-19 severity. Search terms included: (Post-COVID-19) AND (Diabetes Mellitus Type 2), ((Post-COVID-19) AND (Diabetes Mellitus Type 2)) AND (Lipid Profile), ((- COVID-19) AND (Lipid Profile)) AND (Diabetes Mellitus Type 2), (Post-COVID-19) AND (Lipid Metabolism), (COVID-19) AND (Lipid Metabolism), (Post-COVID-19) AND (Metabolome), (COVID-19) AND (Metabolome). Results Post-COVID-19, patients with T2DM exhibit persistent disturbances in lipid metabolism and broader metabolic pathways. SARS-CoV-2 infection amplifies metabolic dysregulation, leading to decreased levels of total cholesterol, HDL, and LDL, while triglyceride levels remain variable. Mechanistically, the virus disrupts lipid homeostasis by upregulating genes such as CD36 and peroxisome proliferator-activated receptor gamma (PPAR-γ) and by altering amino acid metabolism, particularly within the tryptophan-kynurenine and glutamine pathways. Discussion Enhanced oxidative stress and lipid peroxidation contribute to systemic inflammation and endothelial dysfunction. Furthermore, glycemic control worsens due to increased insulin resistance and pancreatic interactions involving angiotensin-converting enzyme 2 (ACE2). Conclusion COVID-19 significantly alters lipid metabolism and the metabolomic profile in individuals with T2DM. Longitudinal studies are warranted to clarify the duration and clinical impact of these changes and to develop personalized therapeutic strategies for this high-risk population.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39382081",
+    "pmid": "39382081",
+    "pmcid": "PMC11668958",
+    "doi": "10.24272/j.issn.2095-8137.2024.250",
+    "year": "2024",
+    "first_publication_date": "2024-11-01",
+    "journal": "Zoological research",
+    "title": "Maternal sleep deprivation disrupts glutamate metabolism in offspring rats.",
+    "abstract": "Maternal sleep deprivation (MSD) has emerged as a significant public health concern, yet its effects on offspring metabolism remain poorly understood. This study investigated the metabolomic implications of MSD on offspring cognitive development, with a particular focus on alterations in glutamate metabolism. Pregnant rats were subjected to sleep deprivation during late gestation. Plasma and brain samples from their offspring were collected at different postnatal days (P1, P7, P14, and P56) and analyzed using untargeted metabolomics with liquid chromatography-mass spectrometry. Metabolomic analysis revealed significant differences in various amino acids, including L-glutamate, L-phenylalanine, L-tyrosine, and L-tryptophan, which are crucial for cognitive function. Subsequent differential analysis and partial least squares discriminant analysis (sPLS-DA) demonstrated a gradual reduction in these metabolic differences in the brain as the offspring underwent growth and development. KEGG pathway analysis revealed differential regulation of several pathways, including alanine, aspartate, and glutamate metabolism, glutathione metabolism, arginine biosynthesis, aminoacyl-tRNA biosynthesis, histidine metabolism, and taurine and hypotaurine metabolism, at different developmental stages. Mantel and Spearman analyses indicated that the observed changes in metabolites in MSD progeny may be related to various gut microbes, Ruminococcus_1, Ruminococcaceae_UCG-005, and Eubacterium_coprostanoligenes_group. Biochemical assays further demonstrated developmental changes in the L-glutamate metabolic pathway. Collectively, these findings suggest that MSD not only affects maternal well-being but also has enduring metabolic consequences for offspring, particularly impacting pathways linked to cognitive function. This highlights the importance of addressing maternal sleep health to mitigate potential long-term consequences for offspring.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38999025",
+    "pmid": "38999025",
+    "pmcid": "PMC11243490",
+    "doi": "10.3390/molecules29133072",
+    "year": "2024",
+    "first_publication_date": "2024-06-27",
+    "journal": "Molecules (Basel, Switzerland)",
+    "title": "Enzymatic Fructosylation of Phenolic Compounds: A New Alternative for the Development of Antidiabetic Drugs.",
+    "abstract": "Enzymatic fructosylation has emerged as a strategy to enhance the hydrophilicity of polyphenols by introducing sugar moieties, leading to the development of phenolic glycosides, which exhibit improved solubility, stability, and biological activities compared to their non-glycosylated forms. This study provides a detailed analysis of the interactions between five phenolic fructosides (4MFPh, MFF, DFPh, MFPh, and MFPu) and twelve proteins (11β-HS1, CRP, DPPIV, IRS, PPAR-γ, GK, AMPK, IR, GFAT, IL-1ß, IL-6, and TNF-α) associated with the pathogenesis of T2DM. The strongest interactions were observed for phlorizin fructosides (DFPh) with IR (-16.8 kcal/mol) and GFAT (-16.9 kcal/mol). MFPh with 11β-HS1 (-13.99 kcal/mol) and GFAT (-12.55 kcal/mol). 4MFPh with GFAT (-11.79 kcal/mol) and IR (-12.11 kcal/mol). MFF with AMPK (-9.10 kcal/mol) and PPAR- γ (-9.71 kcal/mol), followed by puerarin and ferulic acid monofructosides. The fructoside group showed lower free energy binding values than the controls, metformin and sitagliptin. Hydrogen bonding (HB) was identified as the primary interaction mechanism, with specific polar amino acids such as serin, glutamine, glutamic acid, threonine, aspartic acid, and lysine identified as key contributors. ADMET results indicated favorable absorption and distribution characteristics of the fructosides. These findings provide valuable information for further exploration of phenolic fructosides as potential therapeutic agents for T2DM.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40776755",
+    "pmid": "40776755",
+    "pmcid": "PMC12340768",
+    "doi": "10.3892/mmr.2025.13646",
+    "year": "2025",
+    "first_publication_date": "2025-08-08",
+    "journal": "Molecular medicine reports",
+    "title": "O‑GlcNAcylation: The crosstalk between infection immunity and autophagy in sepsis (Review).",
+    "abstract": "Sepsis is a life‑threatening condition triggered by dysregulated host immune responses, involving complex interactions among immune cell dysfunction, metabolic reprogramming and impaired autophagy. As a dynamic post‑translational modification of serine/threonine residues, the attachment of N‑acetylglucosamine (GlcNAc) via an oxygen linkage (O‑GlcNAcylation) serves as a central hub in the pathogenesis of sepsis by integrating immunometabolic adaptation and autophagy regulation. This modification, dynamically controlled by O‑GlcNAc transferase and O‑GlcNAcase, modulates immune cell activation, inflammatory signaling and pathogen clearance. In sepsis, aberrant O‑GlcNAcylation exacerbates organ damage by promoting pro‑inflammatory cytokine release and suppressing protective autophagy. Studies have highlighted its dual role: Enhancing O‑GlcNAcylation can bolster antiviral immunity, while targeted inhibition could mitigate bacteria‑induced hyperinflammation. Furthermore, O‑GlcNAcylation regulates the initiation, elongation and lysosomal fusion stages of autophagy by modifying key proteins, including beclin1, unc‑51‑like kinase 1 and synaptosome-associated protein 29, thereby influencing immune cell function. The present review also explores the mechanisms by which O‑GlcNAcylation modulates immune responses across diverse pathogens, namely bacteria, fungi, viruses and parasites, via signaling pathways such as NF‑κB and STAT, emphasizing the importance of site‑specific interventions and biomarker development. In conclusion, targeting O‑GlcNAcylation offers a potential novel direction for sepsis treatment. However, further exploration of its dynamic equilibrium in the precise regulation of the immune‑autophagy network is necessary.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38944124",
+    "pmid": "38944124",
+    "pmcid": "PMC11301363",
+    "doi": "10.1016/j.jbc.2024.107500",
+    "year": "2024",
+    "first_publication_date": "2024-06-27",
+    "journal": "The Journal of biological chemistry",
+    "title": "A proposed pathway from D-glucose to D-arabinose in eukaryotes.",
+    "abstract": "In eukaryotes, the D-enantiomer of arabinose (D-Ara) is an intermediate in the biosynthesis of D-erythroascorbate in yeast and fungi and in the biosynthesis of the nucleotide sugar GDP-α-D-arabinopyranose (GDP-D-Arap) and complex α-D-Arap-containing surface glycoconjugates in certain trypanosomatid parasites. Whereas the biosynthesis of D-Ara in prokaryotes is well understood, the route from D-glucose (D-Glc) to D-Ara in eukaryotes is unknown. In this paper, we study the conversion of D-Glc to D-Ara in the trypanosomatid Crithidia fasciculata using positionally labeled [13C]-D-Glc and [13C]-D-ribose ([13C]-D-Rib) precursors and a novel derivatization and gas chromatography-mass spectrometry procedure applied to a terminal metabolite, lipoarabinogalactan. These data implicate the both arms of pentose phosphate pathway and a likely role for D-ribulose-5-phosphate (D-Ru-5P) isomerization to D-Ara-5P. We tested all C. fasciculata putative sugar and polyol phosphate isomerase genes for their ability to complement a D-Ara-5P isomerase-deficient mutant of Escherichia coli and found that one, the glutamine fructose-6-phosphate aminotransferase (GFAT) of glucosamine biosynthesis, was able to rescue the E. coli mutant. We also found that GFAT genes of other trypanosomatid parasites, and those of yeast and human origin, could complement the E. coli mutant. Finally, we demonstrated biochemically that recombinant human GFAT can isomerize D-Ru-5P to D-Ara5P. From these data, we postulate a general eukaryotic pathway from D-Glc to D-Ara and discuss its possible significance. With respect to C. fasciculata, we propose that D-Ara is used not only for the synthesis of GDP-D-Arap and complex surface glycoconjugates but also in the synthesis of D-erythroascorbate.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GFPT1\" OR \"Myasthenic syndrome, congenital, 12\"",
+    "query.intr": "\"phenylalanine\" OR \"L-phenylalanine\" OR \"beta-phenyl-L-alanine\" OR \"(2S)-2-amino-3-phenylpropanoic acid\" OR \"3-phenyl-L-alanine\" OR \"(S)-2-Amino-3-phenylpropionic acid\" OR \"(S)-alpha-Amino-beta-phenylpropionic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e88dc05ca46cf528144a706fdcd33a68f88e769cdf68bfaaf6cd2167abb6201d",
+   "fetched_at_utc": "2026-11-20T17:55:05Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

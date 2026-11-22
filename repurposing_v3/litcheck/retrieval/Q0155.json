@@ -1,0 +1,432 @@
+{
+ "pair_id": "Q0155",
+ "gene": "COLGALT1",
+ "intervention_id": "N:1544",
+ "intervention_name": "UDP-galactose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q8NBJ5",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Collagen beta(1-O)galactosyltransferase 1",
+    "Glycosyltransferase 25 family member 1",
+    "Hydroxylysine galactosyltransferase 1"
+   ],
+   "alternative_short": [
+    "ColGalT 1"
+   ],
+   "recommended": "Procollagen galactosyltransferase 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GLT25D1"
+  ],
+  "uniprot_disorders": [
+   "Brain small vessel disease 3"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:67119",
+  "chebi_label": "UDP-alpha-D-galactose",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "COLGALT1",
+   "Procollagen galactosyltransferase 1",
+   "GLT25D1",
+   "Collagen beta(1-O)galactosyltransferase 1",
+   "Glycosyltransferase 25 family member 1",
+   "Hydroxylysine galactosyltransferase 1",
+   "ColGalT 1"
+  ],
+  "intervention_terms": [
+   "UDP-galactose",
+   "UDP-alpha-D-galactose",
+   "Udp galactose",
+   "UDP-D-galactopyranose",
+   "Uridinediphosphogalactose",
+   "Uridine diphosphogalactose",
+   "UDP-alpha-D-galactopyranose",
+   "Uridine pyrophosphogalactose",
+   "Uridine diphosphate galactose"
+  ],
+  "condition_terms": [
+   "COLGALT1",
+   "Brain small vessel disease 3"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"COLGALT1\" OR \"Procollagen galactosyltransferase 1\" OR \"GLT25D1\" OR \"Collagen beta(1-O)galactosyltransferase 1\" OR \"Glycosyltransferase 25 family member 1\" OR \"Hydroxylysine galactosyltransferase 1\" OR \"ColGalT 1\") AND TITLE_ABS:(\"UDP-galactose\" OR \"UDP-alpha-D-galactose\" OR \"Udp galactose\" OR \"UDP-D-galactopyranose\" OR \"Uridinediphosphogalactose\" OR \"Uridine diphosphogalactose\" OR \"UDP-alpha-D-galactopyranose\" OR \"Uridine pyrophosphogalactose\" OR \"Uridine diphosphate galactose\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "97f62073879e02bc96f061d968fc30d5cde1cf941e0e8cf0fd67aa1996b24239",
+   "fetched_at_utc": "2026-11-20T17:57:36Z"
+  },
+  "q2": {
+   "query": "(\"COLGALT1\" OR \"Procollagen galactosyltransferase 1\" OR \"GLT25D1\" OR \"Collagen beta(1-O)galactosyltransferase 1\" OR \"Glycosyltransferase 25 family member 1\" OR \"Hydroxylysine galactosyltransferase 1\" OR \"ColGalT 1\") AND (\"UDP-galactose\" OR \"UDP-alpha-D-galactose\" OR \"Udp galactose\" OR \"UDP-D-galactopyranose\" OR \"Uridinediphosphogalactose\" OR \"Uridine diphosphogalactose\" OR \"UDP-alpha-D-galactopyranose\" OR \"Uridine pyrophosphogalactose\" OR \"Uridine diphosphate galactose\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 22,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "7b7927903b24cbe69a472b8125b083a54387cbd003a5aef45120acc94e01317f",
+   "fetched_at_utc": "2026-11-20T17:57:43Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41651821",
+    "pmid": "41651821",
+    "pmcid": "PMC12987934",
+    "doi": "10.1038/s41467-026-69234-1",
+    "year": "2026",
+    "first_publication_date": "2026-02-06",
+    "journal": "Nature communications",
+    "title": "Molecular basis of collagen galactosylation by GLT25D1.",
+    "abstract": "GLT25D1 O-galactosylates hydroxylysine residues in collagen and is essential for collagen maturation and function. Dysfunctions of GLT25D1 cause various tissue disorders. Despite its biological significance, the action mechanism of GLT25D1 remains enigmatic. Here we report the cryo-EM structures of human GLT25D1 and its ternary complex with UDP and hydroxylated acceptor substrates, revealing a bi-lobe architecture for the GLT25D1 monomer that organizes into dimeric and hexameric oligomers. The N-lobe of GLT25D1 contains a high-affinity UDP-galactose binding site, and the C-lobe is the catalytic domain of the enzyme. The structures together with biochemical analyses unravel the key recognition of the consensus \"Hyl-Gly\" motif from collagen acceptor substrates and associated catalytic mechanism. We further demonstrate that GLT25D1 mutations linked to cerebral small vessel disease and musculoskeletal defects adversely affect its function via distinct mechanisms. Our findings elucidate the molecular mechanism underlying collagen glycosylation and provide a molecular framework for understanding GLT25D1-related diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40069201",
+    "pmid": "40069201",
+    "pmcid": "PMC11897130",
+    "doi": "10.1038/s41467-025-57768-9",
+    "year": "2025",
+    "first_publication_date": "2025-03-11",
+    "journal": "Nature communications",
+    "title": "The structural basis for the human procollagen lysine hydroxylation and dual-glycosylation.",
+    "abstract": "The proper assembly and maturation of collagens necessitate the orchestrated hydroxylation and glycosylation of multiple lysyl residues in procollagen chains. Dysfunctions in this multistep modification process can lead to severe collagen-associated diseases. To elucidate the coordination of lysyl processing activities, we determine the cryo-EM structures of the enzyme complex formed by LH3/PLOD3 and GLT25D1/ColGalT1, designated as the KOGG complex. Our structural analysis reveals a tetrameric complex comprising dimeric LH3/PLOD3s and GLT25D1/ColGalT1s, assembled with interactions involving the N-terminal loop of GLT25D1/ColGalT1 bridging another GLT25D1/ColGalT1 and LH3/PLOD3. We further elucidate the spatial configuration of the hydroxylase, galactosyltransferase, and glucosyltransferase sites within the KOGG complex, along with the key residues involved in substrate binding at these enzymatic sites. Intriguingly, we identify a high-order oligomeric pattern characterized by the formation of a fiber-like KOGG polymer assembled through the repetitive incorporation of KOGG tetramers as the biological unit.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42314906",
+    "pmid": "42314906",
+    "pmcid": "PMC13382579",
+    "doi": "10.1016/j.jbc.2026.113259",
+    "year": "2026",
+    "first_publication_date": "2026-06-18",
+    "journal": "The Journal of biological chemistry",
+    "title": "Structural and mechanistic insights into the catalytic versatility of lysyl hydroxylases in collagen post-translational modifications.",
+    "abstract": "Iron-dependent lysyl hydroxylases (LHs) play a pivotal role in collagen biosynthesis by catalyzing post-translational modifications (PTMs) of lysine residues. These PTMs involve site-specific hydroxylation and sequential O-glycosylation, facilitated either by LHs or by collagen galactosyltransferase (COLGALTs) enzyme complexes. Here, we present the indispensable evolutionary significance of the LH-catalyzed PTMs, i.e., collagenous lysine hydroxylation (HyK) and lysyl-O-glycosylations (G-HyK and GG-HyK) in maintaining basement membrane assembly for multi-cellular life forms. The unique structural features of LHs enable remarkable stereoselectivity and regio-specificity in these critical enzymatic reactions. However, the understanding of the active-site architectures and catalytic mechanisms governing lysyl-5-hydroxylation and O-glycosylation remains limited. In this perspective, we present a comprehensive structural analysis of the intricate amino acid networks shaping the active site and secondary structure of three isoforms of LHs (LH1, LH2, and LH3), drawing comparisons with COLGALTs (COLGALT1 and COLGALT2) to enrich structural and mechanistic understandings. Overall, the detailed domain-specific structural comparisons of LH isoforms provide a strong foundation for future mechanistic studies. These insights will aid in understanding the origins of substrate specificity, elucidating regio- and stereo-selectivity, and determining the roles of specific residues in the reactivity of LH-catalyzed post-translational modifications essential for collagen biosynthesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39904402",
+    "pmid": "39904402",
+    "pmcid": "PMC12720400",
+    "doi": "10.1016/j.pep.2025.106685",
+    "year": "2025",
+    "first_publication_date": "2025-02-02",
+    "journal": "Protein expression and purification",
+    "title": "Cloning, expression, and characterization of collagen galactosyltransferases from human, sponge, and sea walnut.",
+    "abstract": "Collagen is an extracellular matrix protein conserved across animals and viruses, with its function regulated by post-translational modifications of lysine residues. Specifically, certain lysine residues in collagen are hydroxylated to form hydroxylysine, which serves as an attachment site for hydroxylysine-linked glycosylation. This glycosylation process is initiated by collagen galactosyltransferases from the GT25 family, also known as GLT25D or COLGALT proteins. Despite their biological importance, efficient methods for expressing and isolating GLT25Ds have yet to be fully developed, and the biochemical mechanisms underlying their function still need to be better understood. To address this, we performed sequence alignment and phylogenetic analyses of GLT25Ds across vertebrates, invertebrates, and viruses. Using sponge (amphimedon queenslandica) GLT25D as a model, we established a bacterial expression, purification, and assay protocol. Sponge GLT25D expressed robustly in E. coli strain BL21 and demonstrated enzymatic activity comparable to human GLT25D1 from mammalian cells. Kinetic parameters and the effects of time, temperature and pH on enzymatic activity were characterized for both enzymes. AlphaFold structural modeling and sequence alignment revealed an EXD motif and a conserved leucine in a pocket of the second Rossmann-fold domain of sponge GLT25D, suggesting this pocket as the active site. Using the standardized bacterial expression, purification, and assay protocol, we screened GLT25Ds from various vertebrate and invertebrate species. Notably, the sea walnut (mnemiopsis leidyi) GLT25D exhibited superior expression levels and robust enzymatic activity. This established method provides a strong foundation for future bioengineering efforts, structure-function analyses, and the development of GLT25D inhibitors.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40545624",
+    "pmid": "40545624",
+    "pmcid": "PMC12710760",
+    "doi": "10.1021/acs.biochem.5c00058",
+    "year": "2025",
+    "first_publication_date": "2025-06-22",
+    "journal": "Biochemistry",
+    "title": "The Crystal Structure of Acanthamoeba Polyphaga Mimivirus R655 and Its Potential Glycosaminoglycan Glycosyltransferase Activity.",
+    "abstract": "Acanthamoeba polyphaga mimivirus (APMV) is a giant virus that encodes over 1,000 genes, many of which are involved in protein post-translational modifications, such as glycosylation. Here, we present the high-resolution crystal structure of a putative mimiviral glycosyltransferase R655 (Uniprot accession ID: Q5UQ62). R655 consists of a Rossmann domain with a glycosyltransferase family A (GT-A) fold followed by a CPW-WPC domain, connected by a long loop. The N-terminal region of this loop crosses over the Mn2+ and uridine diphosphate (UDP) binding pocket in the Rossmann domain, suggesting that it may function as a pocket cap. Within the binding pocket, the aspartate residue in the EXD motif coordinates Mn2+ while the glutamate residue is positioned to interact with the sugar moiety of the UDP-sugar. UDP is sandwiched between Leu11 and an α helix, the diphosphate of which is stabilized by a nearby Arg17. R655 contains two strips of electropositive surfaces near the Mn2+/UDP binding site, suggesting that it may recognize negatively charged substrates. Structural comparisons of R655 with homologous proteins in the AlphaFold Protein Structure Database and the Worldwide Protein Data Bank identified top matches, including collagen galactosyltransferases and the Vaccinia virus H3 envelope protein, a heparan sulfate-binding glycosyltransferase. However, enzymatic activity assays revealed that R655 exhibits activity toward negatively charged glycosaminoglycans (GAGs) rather than collagen, consistent with the structural findings. Kinetic parameters, cofactor, and sugar donor preferences were characterized. Mutations of the critical residues in the active site and nearby loop abolish R655's enzymatic activity. These results provide novel structural insights into R655 function and suggest a new role of APMV in glycobiology.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39524749",
+    "pmid": "39524749",
+    "pmcid": "PMC11544054",
+    "doi": "10.1016/j.heliyon.2024.e39258",
+    "year": "2024",
+    "first_publication_date": "2024-10-11",
+    "journal": "Heliyon",
+    "title": "Construction and experimental verification of a novel nine-glycosylation-related gene prognostic risk model for clear cell renal carcinoma.",
+    "abstract": "Objective Patients with clear cell renal carcinoma (ccRCC) typically have poor prognosis. Glycosylation modification plays an important role in ccRCC. This study aimed to develop a novel signature for predicting ccRCC prognosis based on glycosylation-related genes (GRGs). Methods Differentially expressed GRGs (DE_GRGs) were identified using The Cancer Genome Atlas (TCGA) and Gene Expression Omnibus and used for constructing the risk model. The function of key genes was validated. Results Twenty-two DE_GRGs were intersected between GSE53757 and TCGA. Patients with ccRCC were divided into two clusters based on the expression profile of these DE_GRGs. Significant differences in the infiltration of 10 immune cell types were observed between two subclusters. Subsequently, the prognostic signatures of nine DE_GRGs (CHST9, COLGALT1, FUT3, FUT6, HS3ST2, POMGNT2, ST8SIA4, UGT3A1, and UGT8) were established. Patients in the high-risk group showed a poorer prognosis relative to the low-risk group. According to univariate and multivariate Cox regression analyses, the risk score, stage, and grade could be independent prognostic factors. A nomogram incorporating information on gender, age, risk group, TNM stage, and clinical stage showed accurate prediction in the survival probability. Except for CHST9, HS3ST2, and ST8SIA4, expression patterns of the remaining 6 DE_GRGs in Caki-1 and 786-O cells were confirmed by quantitative real-time PCR. FUT6 overexpression resulted in the inhibition of proliferation, migration, and invasion of ccRCC cells. Conclusion This study established a nine-DE_GRG-based prognostic signature, which independently predicted ccRCC prognosis. This finding emphasizes that GRGs are stratification factors for the precise prognosis of ccRCC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41931467",
+    "pmid": "41931467",
+    "pmcid": "PMC13154189",
+    "doi": "10.1021/jasms.6c00005",
+    "year": "2026",
+    "first_publication_date": "2026-04-03",
+    "journal": "Journal of the American Society for Mass Spectrometry",
+    "title": "Mass Spectrometry-Based Proteomics Methods for Systematic Identification and Quantification of Protein O-Glycosylation in Complex Biological Samples.",
+    "abstract": "Protein O-glycosylation is one of the most common and important modifications in human cells. It regulates protein folding, trafficking, stability, and interactions with other molecules, and its dysregulation is directly related to numerous diseases such as cancer and neurodegenerative diseases. Modern mass spectrometry (MS)-based proteomics provides a unique opportunity to systematically characterize O-glycosylated proteins. However, it is still extremely challenging due to the low abundance of many glycoproteins, the heterogeneity of O-glycans, and the complexity of biological samples. In this review, we discuss recent advances in MS-based proteomics methods designed to overcome the challenges for global and site-specific characterization of protein O-glycosylation. We begin with an overview of the biosynthetic pathways underlying the major classes of protein O-glycosylation. Then, we discuss different methods to enrich O-glycopeptides with diverse structures of O-glycans. Furthermore, various MS dissociation techniques for intact glycopeptide profiling are covered. In addition, different quantitative approaches are included for studying protein O-glycosylation in biological and biomedical research. We also discuss computational tools for intact O-glycopeptide identification, highlighting the challenges in search space requirement, false discovery rate control, and glycosylation site localization. The advancements of MS-based glycoproteomics are critical for gaining insights into the critical roles of protein O-glycosylation in biology and human disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38611696",
+    "pmid": "38611696",
+    "pmcid": "PMC11012932",
+    "doi": "10.3390/molecules29071417",
+    "year": "2024",
+    "first_publication_date": "2024-03-22",
+    "journal": "Molecules (Basel, Switzerland)",
+    "title": "Glycosylation Modulates the Structure and Functions of Collagen: A Review.",
+    "abstract": "Collagens are fundamental constituents of the extracellular matrix and are the most abundant proteins in mammals. Collagens belong to the family of fibrous or fiber-forming proteins that self-assemble into fibrils that define their mechanical properties and biological functions. Up to now, 28 members of the collagen superfamily have been recognized. Collagen biosynthesis occurs in the endoplasmic reticulum, where specific post-translational modification-glycosylation-is also carried out. The glycosylation of collagens is very specific and adds β-d-galactopyranose and β-d-Glcp-(1→2)-d-Galp disaccharide through β-O-linkage to hydroxylysine. Several glycosyltransferases, namely COLGALT1, COLGALT2, LH3, and PGGHG glucosidase, were associated the with glycosylation of collagens, and recently, the crystal structure of LH3 has been solved. Although not fully understood, it is clear that the glycosylation of collagens influences collagen secretion and the alignment of collagen fibrils. A growing body of evidence also associates the glycosylation of collagen with its functions and various human diseases. Recent progress in understanding collagen glycosylation allows for the exploitation of its therapeutic potential and the discovery of new agents. This review will discuss the relevant contributions to understanding the glycosylation of collagens. Then, glycosyltransferases involved in collagen glycosylation, their structure, and catalytic mechanism will be surveyed. Furthermore, the involvement of glycosylation in collagen functions and collagen glycosylation-related diseases will be discussed.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34265062",
+    "pmid": "34265062",
+    "pmcid": "",
+    "doi": "10.1093/pcp/pcab114",
+    "year": "2021",
+    "first_publication_date": "2021-12-01",
+    "journal": "Plant & cell physiology",
+    "title": "Xyloglucan Xylosyltransferase 1 Displays Promiscuity Toward Donor Substrates During in Vitro Reactions.",
+    "abstract": "Glycosyltransferases (GTs) are a large family of enzymes that add sugars to a broad range of acceptor substrates, including polysaccharides, proteins and lipids, by utilizing a wide variety of donor substrates in the form of activated sugars. Individual GTs have generally been considered to exhibit a high level of substrate specificity, but this has not been thoroughly investigated across the extremely large set of GTs. Here we investigate xyloglucan xylosyltransferase 1 (XXT1), a GT involved in the synthesis of the plant cell wall polysaccharide, xyloglucan. Xyloglucan has a glucan backbone, with initial side chain substitutions exclusively composed of xylose from uridine diphosphate (UDP)-xylose. While this conserved substitution pattern suggests a high substrate specificity for XXT1, our in vitro kinetic studies elucidate a more complex set of behavior. Kinetic studies demonstrate comparable kcat values for reactions with UDP-xylose and UDP-glucose, while reactions with UDP-arabinose and UDP-galactose are over 10-fold slower. Using kcat/KM as a measure of efficiency, UDP-xylose is 8-fold more efficient as a substrate than the next best alternative, UDP-glucose. To the best of our knowledge, we are the first to demonstrate that not all plant XXTs are highly substrate specific and some do show significant promiscuity in their in vitro reactions. Kinetic parameters alone likely do not explain the high substrate selectivity in planta, suggesting that there are additional control mechanisms operating during polysaccharide biosynthesis. Improved understanding of substrate specificity of the GTs will aid in protein engineering, development of diagnostic tools, and understanding of biological systems.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37446392",
+    "pmid": "37446392",
+    "pmcid": "PMC10342707",
+    "doi": "10.3390/ijms241311213",
+    "year": "2023",
+    "first_publication_date": "2023-07-07",
+    "journal": "International journal of molecular sciences",
+    "title": "Identification of Regulatory Molecular \"Hot Spots\" for LH/PLOD Collagen Glycosyltransferase Activity.",
+    "abstract": "Hydroxylysine glycosylations are post-translational modifications (PTMs) essential for the maturation and homeostasis of fibrillar and non-fibrillar collagen molecules. The multifunctional collagen lysyl hydroxylase 3 (LH3/PLOD3) and the collagen galactosyltransferase GLT25D1 are the human enzymes that have been identified as being responsible for the glycosylation of collagen lysines, although a precise description of the contribution of each enzyme to these essential PTMs has not yet been provided in the literature. LH3/PLOD3 is thought to be capable of performing two chemically distinct collagen glycosyltransferase reactions using the same catalytic site: an inverting beta-1,O-galactosylation of hydroxylysines (Gal-T) and a retaining alpha-1,2-glucosylation of galactosyl hydroxylysines (Glc-T). In this work, we have combined indirect luminescence-based assays with direct mass spectrometry-based assays and molecular structure studies to demonstrate that LH3/PLOD3 only has Glc-T activity and that GLT25D1 only has Gal-T activity. Structure-guided mutagenesis confirmed that the Glc-T activity is defined by key residues in the first-shell environment of the glycosyltransferase catalytic site as well as by long-range contributions from residues within the same glycosyltransferase (GT) domain. By solving the molecular structures and characterizing the interactions and solving the molecular structures of human LH3/PLOD3 in complex with different UDP-sugar analogs, we show how these studies could provide insights for LH3/PLOD3 glycosyltransferase inhibitor development. Collectively, our data provide new tools for the direct investigation of collagen hydroxylysine PTMs and a comprehensive overview of the complex network of shapes, charges, and interactions that enable LH3/PLOD3 glycosyltransferase activities, expanding the molecular framework and facilitating an improved understanding and manipulation of glycosyltransferase functions in biomedical applications.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40691173",
+    "pmid": "40691173",
+    "pmcid": "PMC12279948",
+    "doi": "10.1038/s41467-025-61973-x",
+    "year": "2025",
+    "first_publication_date": "2025-07-21",
+    "journal": "Nature communications",
+    "title": "Structural basis of collagen glucosyltransferase function and its serendipitous role in kojibiose synthesis.",
+    "abstract": "Collagen glucosyltransferases catalyze collagen glucosylation critical for biology and diseases, yet their structural regulation remains unclear. Here, we report crystal structures of a mimiviral collagen glucosyltransferase in its apo form and in complexes with uridine diphosphate (UDP) and the disaccharide product. We reveal that the enzyme forms a homodimer, stabilized by a loop from one subunit locking into a cleft on the other, enabling UDP-glucose binding cooperativity and enzymatic activity, a property conserved in the human homolog. The structures support an induced fit model for UDP interaction. The dimerization also forms an extended cleft flanked by two active sites, likely facilitating collagen recognition. Unexpectedly, the mimiviral enzyme also synthesizes a prebiotic disaccharide kojibiose. An elongated pocket near the active site allows the enzyme to use UDP-glucose and glucose for kojibiose production. We confirm the enzyme's kojibiose synthesis activity in vitro and in vivo. These insights inform glucosyltransferase function and open new avenues for inhibitor development and kojibiose biosynthesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36499368",
+    "pmid": "36499368",
+    "pmcid": "PMC9738382",
+    "doi": "10.3390/ijms232315040",
+    "year": "2022",
+    "first_publication_date": "2022-11-30",
+    "journal": "International journal of molecular sciences",
+    "title": "B4GALT1 as a New Biomarker of Idiopathic Pulmonary Fibrosis.",
+    "abstract": "Idiopathic pulmonary fibrosis (IPF) is a disease characterized by progressive scarring of the lung that involves the pulmonary interstitium. The disease may rapidly progress, leading to respiratory failure, and the long-term survival is poor. There are no accurate biomarkers available so far. Our aim was to evaluate the expression of the B4GALT1 in patients with IPF. Analysis of B4GALT1 gene expression was performed in silico on two gene sets, retrieved from the Gene Expression Omnibus database. Expression of B4GALT1 was then evaluated, both at the mRNA and protein levels, on lung specimens obtained from lung biopsies of 4 IPF patients, on one IPF-derived human primary cell and on 11 cases of IPF associated with cancer. In silico re-analysis demonstrated that the B4GALT1 gene was overexpressed in patients and human cell cultures with IPF (p = 0.03). Network analysis demonstrated that B4GALT1 upregulation was correlated with genes belonging to the EMT pathway (p = 0.01). The overexpression of B4GALT1 was observed, both at mRNA and protein levels, in lung biopsies of our four IPF patients and in the IPF-derived human primary cell, in other fibrotic non-lung tissues, and in IPF associated with cancer. In conclusion, our results indicate that B4GALT1 is overexpressed in IPF and could represent a novel marker of this disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "22708567",
+    "pmid": "22708567",
+    "pmcid": "PMC3499978",
+    "doi": "10.1042/bse0520113",
+    "year": "2012",
+    "first_publication_date": "2012-01-01",
+    "journal": "Essays in biochemistry",
+    "title": "Lysine post-translational modifications of collagen.",
+    "abstract": "Type I collagen is the most abundant structural protein in vertebrates. It is a heterotrimeric molecule composed of two α1 chains and one α2 chain, forming a long uninterrupted triple helical structure with short non-triple helical telopeptides at both the N- and C-termini. During biosynthesis, collagen acquires a number of post-translational modifications, including lysine modifications, that are critical to the structure and biological functions of this protein. Lysine modifications of collagen are highly complicated sequential processes catalysed by several groups of enzymes leading to the final step of biosynthesis, covalent intermolecular cross-linking. In the cell, specific lysine residues are hydroxylated to form hydroxylysine. Then specific hydroxylysine residues located in the helical domain of the molecule are glycosylated by the addition of galactose or glucose-galactose. Outside the cell, lysine and hydroxylysine residues in the N- and C-telopeptides can be oxidatively deaminated to produce reactive aldehydes that undergo a series of non-enzymatic condensation reactions to form covalent intra- and inter-molecular cross-links. Owing to the recent advances in molecular and cellular biology, and analytical technologies, the biological significance and molecular mechanisms of these modifications have been gradually elucidated. This chapter provides an overview on these enzymatic lysine modifications and subsequent cross-linking.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30089812",
+    "pmid": "30089812",
+    "pmcid": "PMC6082870",
+    "doi": "10.1038/s41467-018-05631-5",
+    "year": "2018",
+    "first_publication_date": "2018-08-08",
+    "journal": "Nature communications",
+    "title": "Molecular architecture of the multifunctional collagen lysyl hydroxylase and glycosyltransferase LH3.",
+    "abstract": "Lysyl hydroxylases catalyze hydroxylation of collagen lysines, and sustain essential roles in extracellular matrix (ECM) maturation and remodeling. Malfunctions in these enzymes cause severe connective tissue disorders. Human lysyl hydroxylase 3 (LH3/PLOD3) bears multiple enzymatic activities, as it catalyzes collagen lysine hydroxylation and also their subsequent glycosylation. Our understanding of LH3 functions is currently hampered by lack of molecular structure information. Here, we present high resolution crystal structures of full-length human LH3 in complex with cofactors and donor substrates. The elongated homodimeric LH3 architecture shows two distinct catalytic sites at the N- and C-terminal boundaries of each monomer, separated by an accessory domain. The glycosyltransferase domain displays distinguishing features compared to other known glycosyltransferases. Known disease-related mutations map in close proximity to the catalytic sites. Collectively, our results provide a structural framework characterizing the multiple functions of LH3, and the molecular mechanisms of collagen-related diseases involving human lysyl hydroxylases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"COLGALT1\" OR \"Brain small vessel disease 3\"",
+    "query.intr": "\"UDP-galactose\" OR \"UDP-alpha-D-galactose\" OR \"Udp galactose\" OR \"UDP-D-galactopyranose\" OR \"Uridinediphosphogalactose\" OR \"Uridine diphosphogalactose\" OR \"UDP-alpha-D-galactopyranose\" OR \"Uridine pyrophosphogalactose\" OR \"Uridine diphosphate galactose\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "3a00026c4a7091c0a50b53cc3e64ea5726eb59a262291d787523434e6eb7950e",
+   "fetched_at_utc": "2026-11-20T17:57:43Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

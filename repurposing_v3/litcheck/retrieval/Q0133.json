@@ -1,0 +1,286 @@
+{
+ "pair_id": "Q0133",
+ "gene": "CHST3",
+ "intervention_id": "N:742",
+ "intervention_name": "alpha-tocopherol",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q7LGC8",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Chondroitin 6-O-sulfotransferase 1",
+    "Chondroitin 6-sulfotransferase",
+    "Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0"
+   ],
+   "alternative_short": [
+    "C6ST-1",
+    "C6ST",
+    "GST-0"
+   ],
+   "recommended": "Carbohydrate sulfotransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Spondyloepiphyseal dysplasia with congenital joint dislocations"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18145",
+  "chebi_label": "(R,R,R)-alpha-tocopherol",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "CHST3",
+   "Carbohydrate sulfotransferase 3",
+   "Chondroitin 6-O-sulfotransferase 1",
+   "Chondroitin 6-sulfotransferase",
+   "Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0",
+   "C6ST-1",
+   "C6ST",
+   "GST-0"
+  ],
+  "intervention_terms": [
+   "alpha-tocopherol",
+   "(R,R,R)-alpha-tocopherol",
+   "Vitamin E",
+   "d-alpha-tocopherol",
+   "RRR-alpha-tocopherol",
+   "(2R)-2,5,7,8-tetramethyl-2-[(4R,8R)-4,8,12-trimethyltridecyl]-3,4-dihydro-2H-chromen-6-ol",
+   "(+)-alpha-tocopherol",
+   "5,7,8-trimethyltocol",
+   "(all-R)-alpha-tocopherol"
+  ],
+  "condition_terms": [
+   "CHST3",
+   "Spondyloepiphyseal dysplasia with congenital joint dislocations"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"CHST3\" OR \"Carbohydrate sulfotransferase 3\" OR \"Chondroitin 6-O-sulfotransferase 1\" OR \"Chondroitin 6-sulfotransferase\" OR \"Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0\" OR \"C6ST-1\" OR \"C6ST\" OR \"GST-0\") AND TITLE_ABS:(\"alpha-tocopherol\" OR \"(R,R,R)-alpha-tocopherol\" OR \"Vitamin E\" OR \"d-alpha-tocopherol\" OR \"RRR-alpha-tocopherol\" OR \"(2R)-2,5,7,8-tetramethyl-2-[(4R,8R)-4,8,12-trimethyltridecyl]-3,4-dihydro-2H-chromen-6-ol\" OR \"(+)-alpha-tocopherol\" OR \"5,7,8-trimethyltocol\" OR \"(all-R)-alpha-tocopherol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "bb18f6c13678eaad754fabfa140a8fb017fd2a370158bb9722bebedac0f39eab",
+   "fetched_at_utc": "2026-11-20T17:56:25Z"
+  },
+  "q2": {
+   "query": "(\"CHST3\" OR \"Carbohydrate sulfotransferase 3\" OR \"Chondroitin 6-O-sulfotransferase 1\" OR \"Chondroitin 6-sulfotransferase\" OR \"Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0\" OR \"C6ST-1\" OR \"C6ST\" OR \"GST-0\") AND (\"alpha-tocopherol\" OR \"(R,R,R)-alpha-tocopherol\" OR \"Vitamin E\" OR \"d-alpha-tocopherol\" OR \"RRR-alpha-tocopherol\" OR \"(2R)-2,5,7,8-tetramethyl-2-[(4R,8R)-4,8,12-trimethyltridecyl]-3,4-dihydro-2H-chromen-6-ol\" OR \"(+)-alpha-tocopherol\" OR \"5,7,8-trimethyltocol\" OR \"(all-R)-alpha-tocopherol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 8,
+   "n_returned": 8,
+   "message": "",
+   "cache_key": "f17bc42107863a2de4eeb82f4ed6af355f87f2f032adc862075e7351c38e1154",
+   "fetched_at_utc": "2026-11-20T17:56:33Z"
+  },
+  "n_records": 8,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39456698",
+    "pmid": "39456698",
+    "pmcid": "PMC11507247",
+    "doi": "10.3390/ijms252010915",
+    "year": "2024",
+    "first_publication_date": "2024-10-10",
+    "journal": "International journal of molecular sciences",
+    "title": "Role of IL3RA in a Family with Lumbar Spinal Stenosis.",
+    "abstract": "Lumbar spinal stenosis (LSS) is a degenerative spinal condition characterized by the narrowing of the spinal canal, resulting in low back pain (LBP) and limited leg mobility. Twin and family studies have suggested that genetics contributes to disease progression. However, the genetic causes of familial LSS remain unclear. We performed whole-exome and direct sequencing on seven female patients from a Han Chinese family with LBP, among whom four developed LSS. Based on our genetic findings, we performed gene knockdown studies in human chondrocytes to study possible pathological mechanisms underlying LSS. We found a novel nonsense mutation, c.417C > G (NM_002183, p.Y139X), in IL3RA, shared by all the LBP/LSS cases. Knockdown of IL3RA led to a reduction in the total collagen content of 81.6% in female chondrocytes and 21% in male chondrocytes. The expression of MMP-1, -3, and/or -10 significantly increased, with a more pronounced effect observed in females than in males. Furthermore, EsRb expression significantly decreased following IL3RA knockdown. Moreover, the knockdown of EsRb resulted in increased MMP-1 and -10 expression in chondrocytes from females. We speculate that IL3RA deficiency could lead to a reduction in collagen content and intervertebral disk (IVD) strength, particularly in females, thereby accelerating IVD degeneration and promoting LSS occurrence. Our results illustrate, for the first time, the association between IL3RA and estrogen receptor beta, highlighting their importance and impact on MMPs and collagen in degenerative spines in women.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36927865",
+    "pmid": "36927865",
+    "pmcid": "PMC10020163",
+    "doi": "10.1038/s41467-023-37209-1",
+    "year": "2023",
+    "first_publication_date": "2023-03-17",
+    "journal": "Nature communications",
+    "title": "Clinically important alterations in pharmacogene expression in histologically severe nonalcoholic fatty liver disease.",
+    "abstract": "Polypharmacy is common in patients with nonalcoholic fatty liver disease (NAFLD) and previous reports suggest that NAFLD is associated with altered drug disposition. This study aims to determine if patients with NAFLD are at risk for altered drug response by characterizing changes in hepatic mRNA expression of genes mediating drug disposition (pharmacogenes) across the histological NAFLD severity spectrum. We utilize RNA-seq for 93 liver biopsies with histologically staged NAFLD Activity Score (NAS), fibrosis stage, and steatohepatitis (NASH). We identify 37 significant pharmacogene-NAFLD severity associations including CYP2C19 downregulation. We chose to validate CYP2C19 due to its actionability in drug prescribing. Meta-analysis of 16 independent studies demonstrate that CYP2C19 is significantly downregulated to 46% in NASH, to 58% in high NAS, and to 43% in severe fibrosis. Our data demonstrate the downregulation of CYP2C19 in NAFLD which supports developing personalized medicine approaches for drugs sensitive to metabolism by the CYP2C19 enzyme.",
+    "has_abstract": true,
+    "pub_types": [
+     "Meta-Analysis",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27419142",
+    "pmid": "27419142",
+    "pmcid": "PMC4932167",
+    "doi": "10.1155/2016/9290857",
+    "year": "2016",
+    "first_publication_date": "2016-06-21",
+    "journal": "BioMed research international",
+    "title": "Transcriptomics: A Step behind the Comprehension of the Polygenic Influence on Oxidative Stress, Immune Deregulation, and Mitochondrial Dysfunction in Chronic Kidney Disease.",
+    "abstract": "Chronic kidney disease (CKD) is an increasing and global health problem with a great economic burden for healthcare system. Therefore to slow down the progression of this condition is a main objective in nephrology. It has been extensively reported that microinflammation, immune system deregulation, and oxidative stress contribute to CKD progression. Additionally, dialysis worsens this clinical condition because of the contact of blood with bioincompatible dialytic devices. Numerous studies have shown the close link between immune system impairment and CKD but most have been performed using classical biomolecular strategies. These methodologies are limited in their ability to discover new elements and enable measuring the simultaneous influence of multiple factors. The \"omics\" techniques could overcome these gaps. For example, transcriptomics has revealed that mitochondria and inflammasome have a role in pathogenesis of CKD and are pivotal elements in the cellular alterations leading to systemic complications. We believe that a larger employment of this technique, together with other \"omics\" methodologies, could help clinicians to obtain new pathogenetic insights, novel diagnostic biomarkers, and therapeutic targets. Finally, transcriptomics could allow clinicians to personalize therapeutic strategies according to individual genetic background (nutrigenomic and pharmacogenomic). In this review, we analyzed the available transcriptomic studies involving CKD patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "18250228",
+    "pmid": "18250228",
+    "pmcid": "PMC2288721",
+    "doi": "10.1182/blood-2007-11-122010",
+    "year": "2008",
+    "first_publication_date": "2008-02-04",
+    "journal": "Blood",
+    "title": "CYP4F2 genetic variant alters required warfarin dose.",
+    "abstract": "Warfarin is an effective, commonly prescribed anticoagulant used to treat and prevent thrombotic events. Because of historically high rates of drug-associated adverse events, warfarin remains underprescribed. Further, interindividual variability in therapeutic dose mandates frequent monitoring until target anticoagulation is achieved. Genetic polymorphisms involved in warfarin metabolism and sensitivity have been implicated in variability of dose. Here, we describe a novel variant that influences warfarin requirements. To identify additional genetic variants that contribute to warfarin requirements, screening of DNA variants in additional genes that code for drug-metabolizing enzymes and drug transport proteins was undertaken using the Affymetrix drug-metabolizing enzymes and transporters panel. A DNA variant (rs2108622; V433M) in cytochrome P450 4F2 (CYP4F2) was associated with warfarin dose in 3 independent white cohorts of patients stabilized on warfarin representing diverse geographic regions in the United States and accounted for a difference in warfarin dose of approximately 1 mg/day between CC and TT subjects. Genetic variation of CYP4F2 was associated with a clinically relevant effect on warfarin requirement.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33101592",
+    "pmid": "33101592",
+    "pmcid": "PMC7569450",
+    "doi": "10.1155/2020/8163868",
+    "year": "2020",
+    "first_publication_date": "2020-10-09",
+    "journal": "Oxidative medicine and cellular longevity",
+    "title": "The Great Healing Potential Hidden in Plant Preparations of Antioxidant Properties: A Return to Nature?",
+    "abstract": "The application of chemicals in industry and agriculture has contributed to environmental pollution and exposure of living organisms to harmful factors. The development of new pharmaceutical agents enabled successful therapy of various diseases, but their administration may be connected with side effects. Oxidative stress has been found to be involved into etiology of numerous diseases as well as harmful action of drugs and chemicals. For some time, plant origin substances have been studied as potential protective agents alleviating toxicity of various substances and symptoms of diseases. The aim of the current review was to present the diversity of the research performed during the last five years on animal models. The outcomes showed a huge protective potential inherent in plant preparations, including alleviating prooxidative processes, strengthening antioxidant defence, ameliorating immune parameters, and reversing histopathological changes. In many cases, plant origin substances were proved to be comparable or even better than standard drugs. Such findings let us suggest that in the future the plant preparations could make adjuvants or a replacement for pharmaceutical agents. However, the detailed research regarding dose and way of administration as well as the per se effects needs to be performed. In many studies, the last issue was not studied, and in some cases, the deleterious effects have been observed.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37217505",
+    "pmid": "37217505",
+    "pmcid": "PMC10203365",
+    "doi": "10.1038/s41439-023-00238-9",
+    "year": "2023",
+    "first_publication_date": "2023-05-22",
+    "journal": "Human genome variation",
+    "title": "Clinical diagnosis of genetic disorders at both single-nucleotide and chromosomal levels based on BGISEQ-500 platform.",
+    "abstract": "Most variations in the human genome refer to single-nucleotide variation (SNV), small fragment insertions and deletions, and genomic copy number variation (CNV). Many human diseases including genetic disorders are associated with variations in the genome. These disorders are often difficult to be diagnosed because of their complex clinical conditions, therefore, an effective detection method is needed to facilitate clinical diagnosis and prevent birth defects. With the development of high-throughput sequencing technology, the method of targeted sequence capture chip has been extensively used owing to its high throughput, high accuracy, fast speed, and low cost. In this study, we designed a chip that potentially captured the coding region of 3043 genes associated with 4013 monogenic diseases, with an addition of 148 chromosomal abnormalities that can be identified by targeting specific regions. To assess the efficiency, a strategy of combining the BGISEQ500 sequencing platform with the designed chip was utilized to screen variants in 63 patients. Eventually, 67 disease-associated variants were found, 31 of which were novel. The results of the evaluation test also show that this combined strategy complies with the requirements of clinical testing and has proper clinical application value.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13290681",
+    "pmid": "",
+    "pmcid": "PMC13290681",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-06-01",
+    "journal": "JPGN reports",
+    "title": "Abstract",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 8
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"CHST3\" OR \"Spondyloepiphyseal dysplasia with congenital joint dislocations\"",
+    "query.intr": "\"alpha-tocopherol\" OR \"(R,R,R)-alpha-tocopherol\" OR \"Vitamin E\" OR \"d-alpha-tocopherol\" OR \"RRR-alpha-tocopherol\" OR \"(2R)-2,5,7,8-tetramethyl-2-[(4R,8R)-4,8,12-trimethyltridecyl]-3,4-dihydro-2H-chromen-6-ol\" OR \"(+)-alpha-tocopherol\" OR \"5,7,8-trimethyltocol\" OR \"(all-R)-alpha-tocopherol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "4401565f8e18c81ff2128bef46e1ee167197265f6980af6f1d439779e067f369",
+   "fetched_at_utc": "2026-11-20T17:56:33Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0308",
+ "gene": "NANS",
+ "intervention_id": "N:1158",
+ "intervention_name": "L-carnitine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NR45",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase",
+    "N-acetylneuraminic acid phosphate synthase",
+    "Sialic acid phosphate synthase",
+    "Sialic acid synthase"
+   ],
+   "alternative_short": [
+    "NANS"
+   ],
+   "recommended": "N-acetylneuraminate-9-phosphate synthase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "SAS"
+  ],
+  "uniprot_disorders": [
+   "Spondyloepimetaphyseal dysplasia, Genevieve type"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16347",
+  "chebi_label": "(R)-carnitine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "NANS",
+   "N-acetylneuraminate-9-phosphate synthase",
+   "3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase",
+   "N-acetylneuraminic acid phosphate synthase",
+   "Sialic acid phosphate synthase",
+   "Sialic acid synthase"
+  ],
+  "intervention_terms": [
+   "L-carnitine",
+   "(R)-carnitine",
+   "levocarnitine",
+   "Carnicor",
+   "Carnitor",
+   "Karnitin",
+   "Carnitene",
+   "Carnitine",
+   "Vitamin BT"
+  ],
+  "condition_terms": [
+   "NANS",
+   "Spondyloepimetaphyseal dysplasia, Genevieve type"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"NANS\" OR \"N-acetylneuraminate-9-phosphate synthase\" OR \"3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase\" OR \"N-acetylneuraminic acid phosphate synthase\" OR \"Sialic acid phosphate synthase\" OR \"Sialic acid synthase\") AND TITLE_ABS:(\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "4ffc09defce3043a38a2c4750e8d08e039aa6b82fa61f21be26883ca29007159",
+   "fetched_at_utc": "2026-11-20T18:06:54Z"
+  },
+  "q2": {
+   "query": "(\"NANS\" OR \"N-acetylneuraminate-9-phosphate synthase\" OR \"3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase\" OR \"N-acetylneuraminic acid phosphate synthase\" OR \"Sialic acid phosphate synthase\" OR \"Sialic acid synthase\") AND (\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 63,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "05f7a5a7c42a83ee0352a5524a353a238298751060c61efa784da1b78bda28df",
+   "fetched_at_utc": "2026-11-20T18:06:59Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41330729",
+    "pmid": "41330729",
+    "pmcid": "PMC12672196",
+    "doi": "10.1002/jimd.70120",
+    "year": "2026",
+    "first_publication_date": "2026-01-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Untargeted Metabolomics for Diagnosis, Monitoring, and Understanding the Pathophysiology of Inherited Metabolic Disorders.",
+    "abstract": "Inherited metabolic disorders (IMDs) encompass a diverse and expanding group of rare diseases caused by genetic disruptions mainly in metabolic enzymes and transporters. Clinical diagnosis of IMDs presents significant challenges due to phenotypic heterogeneity, nonspecific symptoms, and the limited scope of current targeted biochemical assays typically available. Recent advances in mass spectrometry-based untargeted metabolomics offer promising solutions to several of these challenges by simultaneous detection and relative quantification of thousands of metabolites, not relying on any prior hypotheses. With the expansion of genetic diagnostics via whole-exome and whole-genome sequencing, metabolic insights are often crucial for understanding the pathogenicity of genetic variants of unknown significance, often enabling a clear diagnosis for patients. This review details current applications of untargeted metabolomics in IMDs, including biomarker discovery and elucidation of previously unknown pathophysiological mechanisms. Successful examples of biomarker identification in well-studied IMDs, such as pyridoxine-dependent epilepsy and phenylketonuria, are highlighted to provide novel disease insights. Additionally, we address technical and interpretation challenges inherent to this methodology, particularly concerning metabolite identification, high-dimensional data complexity, and limited patient numbers. Emerging analytical technologies and data analysis approaches are highlighted that are poised to mitigate these challenges in the upcoming years. Finally, we provide an outlook on future directions, emphasizing the complementary roles of targeted and untargeted metabolomics and the prospects for the identification of new therapeutic targets as well as therapy monitoring for the clinical management of IMDs.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41413764",
+    "pmid": "41413764",
+    "pmcid": "PMC12821210",
+    "doi": "10.1186/s12864-025-12412-0",
+    "year": "2025",
+    "first_publication_date": "2025-12-18",
+    "journal": "BMC genomics",
+    "title": "Allelic variation in CYP3A4 and PLB1 drives feed efficiency and immunometabolic resilience in beef cattle.",
+    "abstract": "Immunometabolic traits are increasingly recognized as key determinants of feed efficiency and resilience in beef cattle. This study aimed to identify functional genetic markers associated with these traits by integrating SNP genotyping and gene expression profiling. We evaluated genetic markers for feed efficiency and immunocompetence in 102 crossbred steers (217 ± 8.2 kg) fed a high-forage total mixed ration for 63 days, using GrowSafe8000 intake nodes to calculate residual feed intake (RFI). From the 20 most efficient (low-RFI) and 20 least efficient (high-RFI) animals, we genotyped three metabolic loci (CYP3A4 rs438103222, PLB1 rs456635825, CRAT rs876019788) and profiled blood mRNA levels of these, plus eight innate/adaptive immune genes. Logistic regression revealed that CYP3A4 and PLB1 polymorphisms, but not CRAT, were strongly associated with initial and final body weight, average daily gain, and feed intake: CYP3A4 A/A and PLB1 A-allele carriers achieved superior growth on reduced feed. Haplotype reconstruction across the three loci defined eight multi-SNP combinations, with the C-A-A haplotype enriched in low-RFI steers and combinations harboring CYP3A4 A and PLB1 A alleles linked to low RFI. Intriguingly, these favorable genotypes also overlapped with up-regulation of immune sensors and effectors (e.g., CD14, TLR4, TNF-α), indicating a coordinated metabolic-immune adaptation in efficient cattle. Collectively, our results validate CYP3A4 and PLB1 as high-impact quantitative trait nucleotides for marker-assisted selection aimed at simultaneously improving feed efficiency and immune resilience in beef production.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13643383",
+    "pmid": "",
+    "pmcid": "PMC13643383",
+    "doi": "",
+    "year": "",
+    "first_publication_date": "2026-10-08",
+    "journal": "Frontiers in pediatrics",
+    "title": "Ketogenic diet therapy in developmental and epileptic encephalopathies: toward syndrome- and gene-informed precision therapy",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36984887",
+    "pmid": "36984887",
+    "pmcid": "PMC10058105",
+    "doi": "10.3390/metabo13030447",
+    "year": "2023",
+    "first_publication_date": "2023-03-18",
+    "journal": "Metabolites",
+    "title": "Metabolomic Studies in Inborn Errors of Metabolism: Last Years and Future Perspectives.",
+    "abstract": "The inborn errors of metabolism (IEMs or Inherited Metabolic Disorders) are a heterogeneous group of diseases caused by a deficit of some specific metabolic pathways. IEMs may present with multiple overlapping symptoms, sometimes difficult delayed diagnosis and postponed therapies. Additionally, many IEMs are not covered in newborn screening and the diagnostic profiling in the metabolic laboratory is indispensable to reach a correct diagnosis. In recent years, Metabolomics helped to obtain a better understanding of pathogenesis and pathophysiology of IEMs, by validating diagnostic biomarkers, discovering new specific metabolic patterns and new IEMs itself. The expansion of Metabolomics in clinical biochemistry and laboratory medicine has brought these approaches in clinical practice as part of newborn screenings, as an exam for differential diagnosis between IEMs, and evaluation of metabolites in follow up as markers of severity or therapies efficacy. Lastly, several research groups are trying to profile metabolomics data in platforms to have a holistic vision of the metabolic, proteomic and genomic pathways of every single patient. In 2018 this team has made a review of literature to understand the value of Metabolomics in IEMs. Our review offers an update on use and perspectives of metabolomics in IEMs, with an overview of the studies available from 2018 to 2022.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40380147",
+    "pmid": "40380147",
+    "pmcid": "PMC12084988",
+    "doi": "10.1186/s12888-025-06951-9",
+    "year": "2025",
+    "first_publication_date": "2025-05-16",
+    "journal": "BMC psychiatry",
+    "title": "Exploring causal associations between plasma metabolites and attention-deficit/hyperactivity disorder.",
+    "abstract": "Background Observational studies reported altered levels of plasma metabolites in attention-deficit/hyperactivity disorder (ADHD). We aim to explore the causal link between plasma metabolites and ADHD. Methods We utilized Mendelian randomization (MR) analysis to assess the causal relationship between plasma metabolites and ADHD and the Genome-wide association study (GWAS) summary datasets were sourced from public databases. GWAS summary datasets were used in the study, including ADHD (n = 292,548) and 871 plasma metabolites (n = 8,299). Moreover, we used DrugBank and ChEMBL to evaluate whether the identified metabolites are potential therapeutic targets, and in addition, Bayesian colocalization analyses were conducted to assess the shared genetic signals between these metabolites and ADHD. Results Our MR analysis identified 20 plasma metabolites that conferred protective effects against the risk of ADHD, including dimethylglycine, 3-methoxytyramine sulfate, and adenosine 3',5'-cyclic monophosphate (OR: 0.97-0.98). Additionally, 22 metabolites were associated with an increased risk of ADHD, including N-acetylneuraminate and 3-indoleglyoxylic acid (OR:1.01-1.03). Druggability evaluation showed that 12 of the ADHD-related metabolites have been targeted by pharmacological interventions. For example, doconexent has been used to increase the levels of docosahexaenoic acid. Our reverse MR analysis showed that genetic liability to ADHD may affect the abundance of 91 metabolites. Notably, several plasma metabolites had bidirectional causal associations with ADHD, including docosahexaenoate (DHA; 22:6n3), docosatrienoate (22:3n3), N1-methyladenosine, S-adenosylhomocysteine, and 4-allylcatechol sulfate. Conclusions Our study supported a causal role of plasma metabolites in the susceptibility to ADHD, and the identified metabolites may provide a new avenue for the prevention and treatment of ADHD. Clinical trial number Not applicable.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40903929",
+    "pmid": "40903929",
+    "pmcid": "PMC12530279",
+    "doi": "10.1111/mec.70094",
+    "year": "2025",
+    "first_publication_date": "2025-09-03",
+    "journal": "Molecular ecology",
+    "title": "Genetic Adaptation to Brackish Water and Spawning Season in European Cisco.",
+    "abstract": "How species adapt to diverse environmental conditions is essential for understanding evolution and the maintenance of biodiversity. The European cisco (Coregonus albula) is a salmonid that occurs in both fresh and brackish water, and this together with the presence of sympatric spring- and autumn-spawning lacustrine populations provides an opportunity for studying the genetics of adaptation in relation to salinity and timing of reproduction. Here, we present a high-quality reference genome of the European cisco based on PacBio HiFi long read sequencing and HiC-directed scaffolding. We generated low-coverage whole-genome sequencing data from 336 individuals across 12 population samples to explore population structure and genetics of ecological adaptation. We found a major subdivision between two groups of populations most likely reflecting colonisation from different glacial refugia. Within the two major groups, we detected further genetic differentiation between spring- and autumn-spawning populations and between populations from freshwater lakes, rivers and brackish water (Bothnian Bay). A genome-wide screen for genetic differentiation among populations identified a set of outlier SNPs strongly correlated with spawning timing and salinity. Several of the genes associated with spawning time, including BHLHE40, TIMELESS and CPT1A, have previously been shown to have a role in circadian rhythm biology. As many as 17 loci were associated with genetic differentiation between populations reproducing in fresh and brackish water. This study provides insights into the genomic basis of ecological adaptation in European cisco with implications for sustainable fishery management.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37036266",
+    "pmid": "37036266",
+    "pmcid": "PMC13528271",
+    "doi": "10.1002/cpz1.720",
+    "year": "2023",
+    "first_publication_date": "2023-04-01",
+    "journal": "Current protocols",
+    "title": "Clinical Untargeted Metabolomics as a Functional Screen to Improve Variant Classification.",
+    "abstract": "With the rapid increase in clinical exome and genome sequencing, the number of variants of uncertain significance (VUS) that are reported continues to rise, which poses a significant barrier to interpretation of genetic findings. For metabolic disorders, biochemical testing can help alleviate this burden of variant interpretation by providing functional validation of uncertain genetic findings in many cases. However, a major limitation of traditional biochemical testing is the targeted, narrow range of analytes clinically available, resulting in delays in diagnosis if testing is negative. Untargeted metabolomic screening offers higher diagnostic yield and assays for thousands of metabolites across multiple metabolic pathways in a single test, saving time and resources for patients, families, and physicians. When integrated with exome or genome sequencing, untargeted metabolomic screening improves diagnostic outcomes by providing functional validation of genetic findings, particularly for VUS. Here, we present representative cases across the breadth of metabolic pathways as examples of the utility of metabolomics in genomic variant classification. © 2023 Wiley Periodicals LLC.",
+    "has_abstract": true,
+    "pub_types": [
+     "other",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40710542",
+    "pmid": "40710542",
+    "pmcid": "PMC12297984",
+    "doi": "10.3390/metabo15070441",
+    "year": "2025",
+    "first_publication_date": "2025-07-01",
+    "journal": "Metabolites",
+    "title": "Association Between Habitual Dietary Intake and Urinary Metabolites in Adults-Results of a Population-Based Study.",
+    "abstract": "Background Chronic non-communicable diseases (NCDs) are a major global health challenge, with unhealthy diets contributing significantly to their burden. Metabolomics data offer new possibilities for identifying nutritional biomarkers, as demonstrated in short-term intervention studies. This study investigated associations between habitual dietary intake and urinary metabolites, a not well-studied area. Methods Data were available from 496 participants of the population-based MEIA study. Linear and median regression models examined associations between habitual dietary intake and metabolites, adjusted for possible confounders. K-means clustering identified urinary metabolite clusters, and multinomial regression models were applied to analyze associations between food intake and metabolite clusters. Results Using linear regression models, previously reported associations could be replicated, including citrus intake with proline betaine, protein intake with urea, and fiber intake with hippurate. Novel findings include positive associations of poultry intake with taurine, indoxyl sulfate, 1-methylnicotinamide, and trimethylamine-N-oxide. Milk substitutes were positively associated with urinary uracil, pseudouridine, 4-hydroxyhippurate, and 3-hydroxyhippurate, and inversely associated with quinic acid. Dietary fiber intake showed a positive association with 3-(3-hydroxyphenyl)-3-hydroxypropionic acid and a negative association with indoxyl sulfate. We identified sucrose and taurine as key metabolites differentiating metabolite clusters. Multinomial regression analysis confirmed significantly different dietary associations across clusters, particularly for fruits, processed meat, poultry, and alcoholic beverages. Conclusions This study highlights established and novel food-metabolite associations, demonstrating the potential of urinary metabolomics for use as nutritional biomarkers in individuals from the general population.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40613041",
+    "pmid": "40613041",
+    "pmcid": "PMC12226171",
+    "doi": "10.1155/humu/6290620",
+    "year": "2025",
+    "first_publication_date": "2025-06-26",
+    "journal": "Human mutation",
+    "title": "A Novel Missense Variant in Ultrarare SLC35A1-CDG Alters Cellular Glycosylation, Lipid, and Energy Metabolism Without Affecting CDG Serum Markers.",
+    "abstract": "SLC35A1-CDG is a very rare type of congenital disorders of glycosylation (CDG) with only five cases known to date. Here, we review the literature and present new data from a sixth patient carrying the uncharacterized variant c.133A>G; p.Thr45Ala in the SLC35A1 gene. In addition to known clinical symptoms of SLC35A1-CDG, the patient presents with failure to thrive, short stature, café-au-lait spot, and preauricular ear tag. Even though examination of CDG markers transferrin (Tf), alpha-1-antitrypsin (A1AT), and apolipoprotein CIII (ApoCIII) revealed no abnormalities in serum, the patient's fibroblasts showed significant alterations of protein expression or glycosylation of ICAM1, GP130, and TGN46 as well as differences in staining signals of lectins MAL-I, RCAI, and SNA and deviations in LC-MS analysis of total cellular N-glycans. Transfection of CRISPR/Cas9 generated SLC35A1 HEK293 knockout cells with either wild-type SLC35A1 or the c.133A>G variant restored the cellular CMP-Neu5Ac to wild-type levels, making a direct effect of p.Thr45Ala on the function of the transporter unlikely. Instead, our results imply that the residual transporter activity of 65% is caused by a decreased stability of the mutated SLC35A1 protein. Since O-GlcNAcylation was affected as well, energy and lipid homeostasis were analyzed and found to be significantly altered. Notably, proliferation and glycosylation of the SLC35A1-deficient patient fibroblasts were enhanced by supplementation of the cell culture medium with 10 mM GlcNAc.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36552557",
+    "pmid": "36552557",
+    "pmcid": "PMC9774699",
+    "doi": "10.3390/antiox11122349",
+    "year": "2022",
+    "first_publication_date": "2022-11-28",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Effects of Hyperoxia and Hyperoxic Oscillations on the Proteome of Murine Lung Microvascular Endothelium.",
+    "abstract": "Patients presenting with insufficient tissue oxygenation and impaired lung function as in acute respiratory distress syndrome (ARDS) frequently require mechanical ventilation with supplemental oxygen. Despite the lung being used to experiencing the highest partial pressure of oxygen during healthy breathing, the organ is susceptible to oxygen-induced injury at supraphysiological concentrations. Hyperoxia-induced lung injury (HALI) has been regarded as a second hit to pre-existing lung injury and ventilator-induced lung injury (VILI) attributed to oxidative stress. The injured lung has a tendency to form atelectasis, a cyclic collapse and reopening of alveoli. The affected lung areas experience oxygen conditions that oscillate between hyperoxia and hypoxia rather than remaining in a constant hyperoxic state. Mechanisms of HALI have been investigated in many animal models previously. These studies provided insights into the effects of hyperoxia on the whole organism. However, cell type-specific responses have not been dissected in detail, but are necessary for a complete mechanistic understanding of ongoing pathological processes. In our study, we investigated the effects of constant and intermittent hyperoxia on the lung endothelium from a mouse by an in vitro proteomic approach. We demonstrate that these oxygen conditions have characteristic effects on the pulmonary endothelial proteome that underlie the physiological (patho)mechanisms.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39051398",
+    "pmid": "39051398",
+    "pmcid": "PMC11270328",
+    "doi": "10.3390/ijns10030042",
+    "year": "2024",
+    "first_publication_date": "2024-06-21",
+    "journal": "International journal of neonatal screening",
+    "title": "The Multi-Omic Approach to Newborn Screening: Opportunities and Challenges.",
+    "abstract": "Newborn screening programs have seen significant evolution since their initial implementation more than 60 years ago, with the primary goal of detecting treatable conditions within the earliest possible timeframe to ensure the optimal treatment and outcomes for the newborn. New technologies have driven the expansion of screening programs to cover additional conditions. In the current era, the breadth of screened conditions could be further expanded by integrating omic technologies such as untargeted metabolomics and genomics. Genomic screening could offer opportunities for lifelong care beyond the newborn period. For genomic newborn screening to be effective and ready for routine adoption, it must overcome barriers such as implementation cost, public acceptability, and scalability. Metabolomics approaches, on the other hand, can offer insight into disease phenotypes and could be used to identify known and novel biomarkers of disease. Given recent advances in metabolomic technologies, alongside advances in genomics including whole-genome sequencing, the combination of complementary multi-omic approaches may provide an exciting opportunity to leverage the best of both approaches and overcome their respective limitations. These techniques are described, along with the current outlook on multi-omic-based NBS research.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39682211",
+    "pmid": "39682211",
+    "pmcid": "PMC11639782",
+    "doi": "10.3390/cancers16234025",
+    "year": "2024",
+    "first_publication_date": "2024-11-30",
+    "journal": "Cancers",
+    "title": "Proteomic Analysis Identifies Multiple Mechanisms of 5-Fluorouracil-Induced Gut Mucositis in Mice.",
+    "abstract": "Background/Objectives. Damage of the gastrointestinal mucosa is a major side effect of the anticancer drug 5-fluorouracil (5-FU). Insight into the molecular pathogenesis of 5-FU-induced gut mucositis is expected to justify the strategies of prophylaxis. Methods. We analyzed intestinal specimens obtained from Balb/c mice treated with 70 mg/kg 5-FU daily for up to 6 days. Results. Manifestations of mucositis in the ileum and the colon included diarrhea, weight loss, and morphological lesions. The proteomic analysis revealed dozens of differentially expressed proteins governed by a set of master regulator proteins that regulated downstream pathways culminating in the complexes of specific transcription factors. Among the most important mechanisms of 5-FU-induced gut damage predicted by bioinformatics tools was stimulation of insulin-like growth factor 1 concomitant with inhibition of insulin receptor substrate 1, suggesting an involvement of the insulin pathway. Furthermore, the levels of 14-3-3γ protein and epinephrin B2 tyrosine kinase were interpreted as key inhibitory effects of 5-FU. These changes were detectable in the ileum as well as in the colon, pointing to the commonality of 5-FU responses across the gut. Conclusion. These results demonstrated a hierarchical network of gut injury mechanisms differentially regulated in the course of the emergence of 5-FU-induced mucositis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41988354",
+    "pmid": "41988354",
+    "pmcid": "PMC13077270",
+    "doi": "10.3892/etm.2026.13143",
+    "year": "2026",
+    "first_publication_date": "2026-03-30",
+    "journal": "Experimental and therapeutic medicine",
+    "title": "Multi-omics analysis of glutamine and fish collagen peptides in alleviating post-antibiotic Streptococcus pneumoniae injury in feline lung cells.",
+    "abstract": "Streptococcus pneumoniae (SP) infection often leads to persistent lung injury even after antibiotic treatment. Despite this phenomenon, the mechanisms underlying host cell recovery remain poorly understood. Upon breaching the epithelial barrier, SP primarily targets the pulmonary interstitial cells, which constitute the major mesenchymal component of the lung. These cells serve as essential effectors of tissue repair, extracellular matrix remodeling and epithelial restoration. Therefore, a feline pulmonary interstitial cell (FCA-L2) model of SP infection was established to investigate the protective effects of glutamine (GLU) and fish collagen peptides (FCP) through integrated transcriptomic and metabolomic analyses. Cells were infected with SP (0.05 McFarland units for 4 h) and then treated with doxycycline (7.5 µg/ml for 18 h) followed by GLU (40 mM) or FCP (500 µg/ml). Notably, SP infection increased lactate dehydrogenase (LDH) release by 3.5-fold, induced secretion of IL-1β, TNF-α and IL-8, disrupted tight-junction proteins (claudin, ZO-1 and occludin) and caused oxidative imbalance and apoptosis despite antibiotic (doxycycline) treatment. However, treatment with GLU or FCP significantly reduced LDH release by ~40%, restored junctional proteins, suppressed inflammatory cytokines and enhanced antioxidant enzyme activities. Multi-omics analysis revealed that GLU promoted amino acid biosynthesis and energy metabolism and suppressed aminoacyl-tRNA synthetases and cell-cycle regulators, thereby enhancing metabolic adaptability. By contrast, FCP activated amino and nucleotide sugar metabolism, increased polyunsaturated fatty-acid synthesis and supported glycocalyx repair and membrane reconstruction. GLU and FCP provided complementary metabolic and structural protection, which mitigated post-infectious stress and promoted cellular recovery. The findings of the present study underscore the potential of bioactive food-derived compounds as adjunctive therapies that may accelerate lung tissue repair and enhance the efficacy of conventional antibiotics.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40502453",
+    "pmid": "40502453",
+    "pmcid": "PMC12156234",
+    "doi": "10.1016/j.ymgmr.2025.101232",
+    "year": "2025",
+    "first_publication_date": "2025-05-26",
+    "journal": "Molecular genetics and metabolism reports",
+    "title": "Adrenal insufficiency in inborn errors of metabolism and vice versa: Case reports and review of the literature.",
+    "abstract": "Primary adrenal insufficiency (PAI) in children is rare. It is mainly due to monogenetic disorders, with congenital adrenal hyperplasia being the most common cause in the first year of life. Although several inborn errors of metabolism (IEM) have been associated with PAI, increased awareness of PAI in IEM among both metabolic specialists and endocrinologists may improve patient outcomes. Here, we present a case series of patients with PAI and an IEM. Through a literature review, we discuss the various IEM that have been associated with adrenal insufficiency and explore the pathophysiological mechanisms linking these IEM to PAI. Based on the available data, pitfalls in the diagnosis of PAI in IEM are discussed and recommendations for early diagnosis are suggested. In addition, a non-exhaustive list of susceptible IEM was elaborated to encourage screening for PAI in IEM and vice versa.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"NANS\" OR \"Spondyloepimetaphyseal dysplasia, Genevieve type\"",
+    "query.intr": "\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "34bf9ae15815e2c7904a4ee076243b1b1c93295783ef317602eec7668faf4298",
+   "fetched_at_utc": "2026-11-20T18:06:59Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

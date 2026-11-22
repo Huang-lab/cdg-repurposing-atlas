@@ -1,0 +1,46 @@
+{
+ "universe_genes": 3395,
+ "orphadata_association_rows": 8503,
+ "orphadata_causal_rows_in_universe": 2447,
+ "orphadata_causal_rows_without_mondo_exact_match": 57,
+ "monarch_rows_all": 14027,
+ "monarch_rows_causal_predicate": 13992,
+ "monarch_causal_rows_in_universe": 4914,
+ "gene_mondo_pairs_union": 3777,
+ "gene_mondo_pairs_in_matrix_list": 3691,
+ "gene_mondo_pairs_scored_by_matrix": 3600,
+ "genes_with_any_mondo_node": 1731,
+ "genes_with_node_in_matrix_list": 1715,
+ "genes_with_scored_node": 1687,
+ "genes_with_scored_node_by_class": {
+  "cdg198": 183,
+  "imd_gene": 1129,
+  "humangem": 1179
+ },
+ "universe_class_sizes": {
+  "cdg198": 198,
+  "imd_gene": 1153,
+  "humangem": 2870
+ },
+ "genes_scored_by_source": {
+  "orphadata": 1465,
+  "monarch": 1686
+ },
+ "genes_scored_only_by_one_source": {
+  "orphadata_only": 1,
+  "monarch_only": 222
+ },
+ "scored_nodes_per_gene_quantiles": {
+  "min": 1,
+  "q25": 1,
+  "median": 2,
+  "q75": 2,
+  "max": 25
+ },
+ "distinct_scored_nodes_used": 2841,
+ "nodes_with_fewer_than_1748_rows_among_used": 174,
+ "first_program_cdg_rows_gene_specific_scored": 146,
+ "first_program_cdg_rows_whose_primary_node_is_in_the_generic_mapping": 136,
+ "first_program_cdg_genes_with_gene_specific_scored_node": 135,
+ "first_program_cdg_genes_also_mapped_generically": 133
+}

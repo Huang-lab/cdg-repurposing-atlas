@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0106",
+ "gene": "CHST11",
+ "intervention_id": "N:1543",
+ "intervention_name": "UDP",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NPF2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Chondroitin 4-O-sulfotransferase 1",
+    "Chondroitin 4-sulfotransferase 1"
+   ],
+   "alternative_short": [
+    "C4S-1",
+    "C4ST-1",
+    "C4ST1"
+   ],
+   "recommended": "Carbohydrate sulfotransferase 11",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Osteochondrodysplasia, brachydactyly, and overlapping malformed digits"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17659",
+  "chebi_label": "UDP",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "CHST11",
+   "Carbohydrate sulfotransferase 11",
+   "Chondroitin 4-O-sulfotransferase 1",
+   "Chondroitin 4-sulfotransferase 1",
+   "C4S-1",
+   "C4ST-1",
+   "C4ST1"
+  ],
+  "intervention_terms": [
+   "Uridine diphosphate",
+   "uridine 5'-(trihydrogen diphosphate)",
+   "Uridine 5'-diphosphate"
+  ],
+  "condition_terms": [
+   "CHST11",
+   "Osteochondrodysplasia, brachydactyly, and overlapping malformed digits"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"CHST11\" OR \"Carbohydrate sulfotransferase 11\" OR \"Chondroitin 4-O-sulfotransferase 1\" OR \"Chondroitin 4-sulfotransferase 1\" OR \"C4S-1\" OR \"C4ST-1\" OR \"C4ST1\") AND TITLE_ABS:(\"Uridine diphosphate\" OR \"uridine 5'-(trihydrogen diphosphate)\" OR \"Uridine 5'-diphosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7fcffb64e44464f0d4f775a8d4f20b8e8e3661282dbc4c244467430555f4146d",
+   "fetched_at_utc": "2026-11-20T17:55:14Z"
+  },
+  "q2": {
+   "query": "(\"CHST11\" OR \"Carbohydrate sulfotransferase 11\" OR \"Chondroitin 4-O-sulfotransferase 1\" OR \"Chondroitin 4-sulfotransferase 1\" OR \"C4S-1\" OR \"C4ST-1\" OR \"C4ST1\") AND (\"Uridine diphosphate\" OR \"uridine 5'-(trihydrogen diphosphate)\" OR \"Uridine 5'-diphosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 36,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "f5594531884b8d6ae0475cb5cfdfa07e3159a8acddfbe395c71b6bf71e72744c",
+   "fetched_at_utc": "2026-11-20T17:55:15Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42805951",
+    "pmid": "42805951",
+    "pmcid": "PMC13620160",
+    "doi": "10.1038/s41419-026-09151-9",
+    "year": "2026",
+    "first_publication_date": "2026-08-01",
+    "journal": "Cell death & disease",
+    "title": "Chondroitin sulfate shapes the unfolded protein response in osteosarcoma to sustain cancer cell survival during ER stress.",
+    "abstract": "Tumors must adapt to high levels of endoplasmic reticulum (ER) stress to sustain tumor growth and metastases. The chaperone GRP78 (BiP/HSPA5) is a key component of the unfolded protein response (UPR) and essential for ER stress management and adaptive signaling supporting pro-survival UPR activities. Here, we report that oncofetal chondroitin sulfate (CS) glycosaminoglycans are required for ER stress adaptation in osteosarcoma. When osteosarcoma cells encounter ER stress, they upregulate 4-O-sulfated CS at the expense of other glycosaminoglycans leading to a reconfiguration of the glycocalyx in favor of an oncofetal CS subtype. Genetic ablation of the CS synthesis pathway impairs the UPR by preventing osteosarcoma cells from mounting GRP78 expression in response to ER stress. CS deficiency makes osteosarcoma cells hypersensitive to inhibition of GRP78 under both ambient and ER stress conditions, and acute ER stress drives CS-defective osteosarcoma cells into an apoptotic cell death that can be rescued by re-instating CS 4-O-sulfation capacity. This has direct implications for the metastatic progression of osteosarcoma, whereby oncofetal CS protects dissociated osteosarcoma cells from anoikis to allow pulmonary colonization in mice. Our data identify CS glycosaminoglycans as a critical component of the UPR that permits osteosarcoma cells to manage ER stress.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41062067",
+    "pmid": "41062067",
+    "pmcid": "PMC12630343",
+    "doi": "10.1016/j.jbc.2025.110783",
+    "year": "2025",
+    "first_publication_date": "2025-10-07",
+    "journal": "The Journal of biological chemistry",
+    "title": "In vivo analysis of Drosophila chondroitin sulfate biosynthetic genes.",
+    "abstract": "Chondroitin sulfate (CS) is an evolutionarily conserved class of glycosaminoglycans and is found in most animal species. Previous studies of CS-deficient Drosophila models, Chondroitin sulfate synthase (Chsy), and Chondroitin polymerizing factor (Chpf) mutants demonstrated the importance of CS in the structural integrity of the basement membrane and organ shape maintenance. However, biosynthetic mechanisms of Drosophila CS remain to be elucidated. To investigate the CS biosynthesis in Drosophila, we generated mutants for two additional biosynthetic enzyme genes, CS N-acetylgalactosaminyltransferase (Csgalnact) and CS 4-O sulfotransferase (C4st), using CRISPR-Cas9 mutagenesis. Csgalnact-null mutants show moderate changes in CS biosynthesis, including reduced CS in the larval brain and altered CS chain length. We found that this gene is dispensable for normal viability and morphogenesis. On the other hand, C4st mutants show more severe defects, including a high level of lethality and a folded wing phenotype. The C4st mutation not only eliminates CS sulfation but increases production of unsulfated chondroitin, suggesting the existence of a compensatory feedback mechanism. Both Csgalnact and C4st mutants show impaired adult negative geotaxis behavior, consistent with the role of CS proteoglycan in the neuromuscular systems. Our study revealed unique and poorly understood features of invertebrate CS biosynthesis and provides novel in vivo toolsets to investigate CSPG functions in development.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36833436",
+    "pmid": "36833436",
+    "pmcid": "PMC9957132",
+    "doi": "10.3390/genes14020509",
+    "year": "2023",
+    "first_publication_date": "2023-02-16",
+    "journal": "Genes",
+    "title": "Histories of Dermatan Sulfate Epimerase and Dermatan 4-O-Sulfotransferase from Discovery of Their Enzymes and Genes to Musculocontractural Ehlers-Danlos Syndrome.",
+    "abstract": "Dermatan sulfate (DS) and its proteoglycans are essential for the assembly of the extracellular matrix and cell signaling. Various transporters and biosynthetic enzymes for nucleotide sugars, glycosyltransferases, epimerase, and sulfotransferases, are involved in the biosynthesis of DS. Among these enzymes, dermatan sulfate epimerase (DSE) and dermatan 4-O-sulfotranserase (D4ST) are rate-limiting factors of DS biosynthesis. Pathogenic variants in human genes encoding DSE and D4ST cause the musculocontractural type of Ehlers-Danlos syndrome, characterized by tissue fragility, joint hypermobility, and skin hyperextensibility. DS-deficient mice exhibit perinatal lethality, myopathy-related phenotypes, thoracic kyphosis, vascular abnormalities, and skin fragility. These findings indicate that DS is essential for tissue development as well as homeostasis. This review focuses on the histories of DSE as well as D4ST, and their knockout mice as well as human congenital disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42685652",
+    "pmid": "42685652",
+    "pmcid": "PMC13561155",
+    "doi": "10.1016/j.cbpa.2026.102753",
+    "year": "2026",
+    "first_publication_date": "2026-09-02",
+    "journal": "Current opinion in chemical biology",
+    "title": "Advances in chemoenzymatic synthesis of glycosaminoglycans and proteoglycans.",
+    "abstract": "Proteoglycans (PGs) are intricate macromolecules decorated with linear polysulfated glycosaminoglycans (GAGs) that play critical roles in orchestrating a wide range of physiological and pathological events. Advances in the utilization of recombinant enzymes and biosynthetic pathways have expedited the production of defined and homogeneous GAGs, helping overcome traditional barriers of chemical synthesis. Furthermore, the synthesis of GAG chains has been increasingly integrated with other critical structural elements, most notably the core proteins. Robust synthetic methodologies toward well-defined GAGs and entire PG structures are critical because there is a lack of comprehensive structure-function data that addresses the PG architecture as a unified glycoconjugate. The construction of homogeneous PG is a formidable and rapidly evolving frontier in chemical biology, and the latest developments in this arena are summarized in this review.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41928906",
+    "pmid": "41928906",
+    "pmcid": "PMC13039522",
+    "doi": "10.34133/research.1227",
+    "year": "2026",
+    "first_publication_date": "2026-04-01",
+    "journal": "Research (Washington, D.C.)",
+    "title": "Dysregulation of the Cant1/β-Catenin/TCF4-CHSY1 Axis Underpins Impaired ECM Biosynthesis in Skeletal Disorders.",
+    "abstract": "Mutations in a specific protein called calcium-activated nucleotidase 1 (Cant1) cause skeletal deformities, but the role of Cant1 in these deformities remains unclear. This study shows how Cant1 acts as a key regulator of bone and cartilage health. We found that Cant1 binds to and stabilizes a protein called Wnt/β-Catenin. Wnt/β-Catenin then enters the cell nucleus to activate specific genes. One of these genes, CHSY1, is turned on to produce building blocks such as collagen and sugars that form the extracellular matrix (ECM), which acts as the scaffolding of cartilage. When Cant1 and Wnt/β-Catenin expression are suppressed, there is a reduction in glycosaminoglycans (GAGs; mucopolysaccharides) and proteoglycans (like ACAN), which create a hydrated, gel-like matrix by binding with hyaluronan and link proteins to make cartilage resistant to compression. Additionally, there is a decrease in the α-1 chain of type II collagen (COL2α1), which forms the structural mesh or framework that gives tissue its tensile strength. In summary, we identified a conserved signaling pathway, the Cant1/β-Catenin/transcription factor 4 (TCF4)-CHSY1 axis, that regulates ECM homeostasis during skeletal development. Dysfunction of this pathway is a core cause of skeletal disorders. These findings not only provide mechanistic insights into human Cant1-related skeletal diseases but also highlight potential new targets for broad-spectrum therapies aimed at correcting deficiencies in ECM biosynthesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34539746",
+    "pmid": "34539746",
+    "pmcid": "PMC8446454",
+    "doi": "10.3389/fgene.2021.717535",
+    "year": "2021",
+    "first_publication_date": "2021-09-03",
+    "journal": "Frontiers in genetics",
+    "title": "Congenital Disorders of Deficiency in Glycosaminoglycan Biosynthesis.",
+    "abstract": "Glycosaminoglycans (GAGs) including chondroitin sulfate, dermatan sulfate, and heparan sulfate are covalently attached to specific core proteins to form proteoglycans, which are distributed at the cell surface as well as in the extracellular matrix. Proteoglycans and GAGs have been demonstrated to exhibit a variety of physiological functions such as construction of the extracellular matrix, tissue development, and cell signaling through interactions with extracellular matrix components, morphogens, cytokines, and growth factors. Not only connective tissue disorders including skeletal dysplasia, chondrodysplasia, multiple exostoses, and Ehlers-Danlos syndrome, but also heart and kidney defects, immune deficiencies, and neurological abnormalities have been shown to be caused by defects in GAGs as well as core proteins of proteoglycans. These findings indicate that GAGs and proteoglycans are essential for human development in major organs. The glycobiological aspects of congenital disorders caused by defects in GAG-biosynthetic enzymes including specific glysocyltransferases, epimerases, and sulfotransferases, in addition to core proteins of proteoglycans will be comprehensively discussed based on the literature to date.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41657945",
+    "pmid": "41657945",
+    "pmcid": "PMC12874447",
+    "doi": "10.1016/j.bioactmat.2025.12.034",
+    "year": "2026",
+    "first_publication_date": "2026-01-29",
+    "journal": "Bioactive materials",
+    "title": "Glycosaminoglycans in tissue regeneration: Insights into glycobiology and their biomedical application.",
+    "abstract": "Tissue regeneration is orchestrated by both intracellular signaling programs and extracellular matrix remodeling. Glycosaminoglycans (GAGs) are essential sugar chains ubiquitously expressed throughout the body. Their spatiotemporal turnover is an important part of normal organ biology and essential to tissue repair following injury. Glycoscience is a hot topic and is its role in organ physiology is being increasingly unraveled due to both scientific and technological advances. The mechanistic understanding of GAG regulation and manipulation is multidisciplinary effort, spanning biology, chemistry, materials science and translational medicine. This review broadly examines how GAG biology is naturally regulated and precisely controlled in health and disease, including data analysis from a stem cell-based model of liver disease. Despite being limited in types, GAGs successfully regulate complex cell and tissue level biology. We also discuss preclinical and clinical applications of GAGs, with a focus on biomaterials for tissue engineering and precision drug delivery, stressing their importance in biomedical engineering and clinical therapy. In addition, we outline state-of-art detection techniques and molecular modeling tools for analyzing GAG quantity, structure and interactions with other molecules. This review provides a timely and comprehensive overview of GAG biology highlighting their role in tissue repair and engineering, and outlines future directions for their design and next-generation therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42288157",
+    "pmid": "42288157",
+    "pmcid": "PMC13333300",
+    "doi": "10.1016/j.molmet.2026.102400",
+    "year": "2026",
+    "first_publication_date": "2026-06-13",
+    "journal": "Molecular metabolism",
+    "title": "Cross-talk between glycosylation pathways: Mechanistic insights and implications for human diseases.",
+    "abstract": "Glycosylation encompasses a broad spectrum of post-translational modifications (PTMs) that shape protein stability, spatial organization, and function. Traditionally, it is classified into two major categories: complex glycosylation within the secretory pathway - including N-glycosylation, mucin-type O-glycosylation, glycosaminoglycans (GAGs), and glycolipids - which generate structurally stable and long-lived modifications; and O-GlcNAcylation, a highly dynamic modification of nucleocytoplasmic and mitochondrial proteins that rapidly responds to metabolic and environmental cues. While this dichotomous framework has guided our understanding of glycan biology, emerging evidence now reveals that glycosylations are functionally interconnected through shared metabolic substrates, and regulatory circuits. Here, we revisit this classical classification and integrate it into a modern, systems-level view of glycosylation. We highlight the nucleotide sugar UDP-N-acetylglucosamine (UDP-GlcNAc) as a metabolic node reflecting cellular nutrient status and fuelling both complex glycan synthesis and O-GlcNAcylation. UDP-GlcNAc pool fluctuations drive coordinated remodeling across glycosylation pathways, and dysregulation of this hub is associated with diverse human diseases. We discuss how O-GlcNAcylation functions as a supplementary regulatory PTM, modulating glycosylation-related enzymes and proteins through both direct effects on their interactions, stability, localisation and activity, and via broader transcriptional and epigenetic programs, thereby dynamically controlling otherwise stable glycosylation processes. Examples from metabolic, cardiovascular, neurological diseases, cancer and congenital disorders of glycosylation (CDGs) illustrate how perturbations in one glycosylation pathway propagate through the glycosylation network, reshaping cellular identity and disease trajectories. We support a paradigm in which glycosylation operates as an integrated regulatory framework linking metabolism, signaling, and extracellular architecture, providing new perspectives for disease stratification and therapeutic intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34901009",
+    "pmid": "34901009",
+    "pmcid": "PMC8652114",
+    "doi": "10.3389/fcell.2021.764781",
+    "year": "2021",
+    "first_publication_date": "2021-11-24",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "An Overview of in vivo Functions of Chondroitin Sulfate and Dermatan Sulfate Revealed by Their Deficient Mice.",
+    "abstract": "Chondroitin sulfate (CS), dermatan sulfate (DS) and heparan sulfate (HS) are covalently attached to specific core proteins to form proteoglycans in their biosynthetic pathways. They are constructed through the stepwise addition of respective monosaccharides by various glycosyltransferases and maturated by epimerases as well as sulfotransferases. Structural diversities of CS/DS and HS are essential for their various biological activities including cell signaling, cell proliferation, tissue morphogenesis, and interactions with a variety of growth factors as well as cytokines. Studies using mice deficient in enzymes responsible for the biosynthesis of the CS/DS and HS chains of proteoglycans have demonstrated their essential functions. Chondroitin synthase 1-deficient mice are viable, but exhibit chondrodysplasia, progression of the bifurcation of digits, delayed endochondral ossification, and reduced bone density. DS-epimerase 1-deficient mice show thicker collagen fibrils in the dermis and hypodermis, and spina bifida. These observations suggest that CS/DS are essential for skeletal development as well as the assembly of collagen fibrils in the skin, and that their respective knockout mice can be utilized as models for human genetic disorders with mutations in chondroitin synthase 1 and DS-epimerase 1. This review provides a comprehensive overview of mice deficient in CS/DS biosyntheses.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34220933",
+    "pmid": "34220933",
+    "pmcid": "PMC8242584",
+    "doi": "10.3389/fgene.2021.642097",
+    "year": "2021",
+    "first_publication_date": "2021-06-16",
+    "journal": "Frontiers in genetics",
+    "title": "Chondrodysplasias With Multiple Dislocations Caused by Defects in Glycosaminoglycan Synthesis.",
+    "abstract": "Chondrodysplasias with multiple dislocations form a group of severe disorders characterized by joint laxity and multiple dislocations, severe short stature of pre- and post-natal onset, hand anomalies, and/or vertebral anomalies. The majority of chondrodysplasias with multiple dislocations have been associated with mutations in genes encoding glycosyltransferases, sulfotransferases, and transporters implicated in the synthesis or sulfation of glycosaminoglycans, long and unbranched polysaccharides composed of repeated disaccharide bond to protein core of proteoglycan. Glycosaminoglycan biosynthesis is a tightly regulated process that occurs mainly in the Golgi and that requires the coordinated action of numerous enzymes and transporters as well as an adequate Golgi environment. Any disturbances of this chain of reactions will lead to the incapacity of a cell to construct correct glycanic chains. This review focuses on genetic and glycobiological studies of chondrodysplasias with multiple dislocations associated with glycosaminoglycan biosynthesis defects and related animal models. Strong comprehension of the molecular mechanisms leading to those disorders, mostly through extensive phenotypic analyses of in vitro and/or in vivo models, is essential for the development of novel biomarkers for clinical screenings and innovative therapeutics for these diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42535364",
+    "pmid": "42535364",
+    "pmcid": "PMC13446720",
+    "doi": "10.3892/ijmm.2026.5943",
+    "year": "2026",
+    "first_publication_date": "2026-07-31",
+    "journal": "International journal of molecular medicine",
+    "title": "Post‑translational modifications in atherosclerosis: Roles, mechanisms and therapeutic potential (Review).",
+    "abstract": "Atherosclerosis (AS) is the principal pathological basis of cardiovascular disease and develops through the coordinated progression of endothelial dysfunction, lipid accumulation, macrophage foam‑cell formation, vascular smooth muscle cell remodeling, chronic inflammation and plaque destabilization. Protein post‑translational modifications (PTMs) provide a reversible regulatory layer through which metabolic, oxidative, inflammatory and mechanical cues are translated into changes in protein activity, stability, localization and molecular interactions. In this review, the roles of major PTMs in AS were summarized, including lysine modifications, cysteine modifications, phosphorylation, glycosylation, nitration and ADP‑ribosylation. Rather than treating these modifications as isolated events, their integration into disease‑related regulatory networks is emphasized. In particular, lysine lactylation is discussed as a metabolic‑epigenetic mechanism linking lactate accumulation to endothelial dysfunction, macrophage polarization, vascular smooth muscle cell senescence and vascular calcification. PTM crosstalk is also highlighted, including SUMOylation‑ubiquitination and ubiquitination‑phosphorylation interactions, as a mechanism that coordinates inflammasome activation, oxidative stress and vascular cell phenotypic switching. Finally, the therapeutic potential of targeting PTM‑related enzymes and pathways, such as histone deacetylases, poly(ADP‑ribose) polymerases, kinases and palmitoylation regulators was evaluated, while addressing key challenges including context‑dependent PTM effects, limited site‑specific validation, insufficient human plaque evidence and the translational gap between experimental findings and clinical application. This review provides an integrated framework for understanding PTM‑mediated regulation in AS and for developing more precise PTM‑based therapeutic strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38975022",
+    "pmid": "38975022",
+    "pmcid": "PMC11224681",
+    "doi": "10.15698/mic2024.07.827",
+    "year": "2024",
+    "first_publication_date": "2024-07-04",
+    "journal": "Microbial cell (Graz, Austria)",
+    "title": "Characterising glycosaminoglycans in human breastmilk and their potential role in infant health.",
+    "abstract": "Human breastmilk is composed of many well researched bioactive components crucial for infant nutrition and priming of the neonatal microbiome and immune system. Understanding these components gives us crucial insight to the health and wellbeing of infants. Research surrounding glycosaminoglycans (GAGs) previously focused on those produced endogenously; however, recent efforts have shifted to understanding GAGs in human breastmilk. The structural complexity of GAGs makes detection and analysis complicated therefore, research is time consuming and limited to highly specialised teams experienced in carbohydrate analysis. In breastmilk, GAGs are present in varying quantities in four forms; chondroitin sulphate, heparin/heparan sulphate, dermatan sulphate and hyaluronic acid, and are hypothesised to behave similar to other bioactive components with suspected roles in pathogen defense and proliferation of beneficial gut bacteria. Chondroitin sulphate and heparin, being the most abundant, are expected to have the most impact on infant health. Their decreasing concentration over lactation further indicates their role and potential importance during early life.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37894574",
+    "pmid": "37894574",
+    "pmcid": "PMC10609508",
+    "doi": "10.3390/molecules28207093",
+    "year": "2023",
+    "first_publication_date": "2023-10-15",
+    "journal": "Molecules (Basel, Switzerland)",
+    "title": "A Review of Chondroitin Sulfate's Preparation, Properties, Functions, and Applications.",
+    "abstract": "Chondroitin sulfate (CS) is a natural macromolecule polysaccharide that is extensively distributed in a wide variety of organisms. CS is of great interest to researchers due to its many in vitro and in vivo functions. CS production derives from a diverse number of sources, including but not limited to extraction from various animals or fish, bio-synthesis, and fermentation, and its purity and homogeneity can vary greatly. The structural diversity of CS with respect to sulfation and saccharide content endows this molecule with distinct complexity, allowing for functional modification. These multiple functions contribute to the application of CS in medicines, biomaterials, and functional foods. In this article, we discuss the preparation of CS from different sources, the structure of various forms of CS, and its binding to other relevant molecules. Moreover, for the creation of this article, the functions and applications of CS were reviewed, with an emphasis on drug discovery, hydrogel formation, delivery systems, and food supplements. We conclude that analyzing some perspectives on structural modifications and preparation methods could potentially influence future applications of CS in medical and biomaterial research.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30924524",
+    "pmid": "30924524",
+    "pmcid": "PMC6715611",
+    "doi": "10.1111/bph.14672",
+    "year": "2019",
+    "first_publication_date": "2019-05-20",
+    "journal": "British journal of pharmacology",
+    "title": "The potential of memory enhancement through modulation of perineuronal nets.",
+    "abstract": "With an increasingly aging global population, the incidence of neurological diseases such as dementia is set to increase to unmanageable levels, yet there are currently only symptomatic therapies available for treatment. The mechanisms underlying the development of some forms of dementia, such as Alzheimer's disease (AD), are not yet completely elucidated with several competing hypotheses existing. During the closure of the critical period in the brain, significant compositional changes occur to the neural extracellular matrix (ECM). Specifically, condensed mesh-like structures called perineuronal nets (PNNs) form around subsets of neurons and have a profound effect on axonal growth and limit neuronal plasticity. These PNNs act as a morphological checkpoint and can influence memory and cognition. Manipulating these important ECM structures may provide the key to reactivating plasticity and restoring memory, both of which are severely impaired in AD and other associated neurological diseases. This review explores the current understanding of how PNNs are manipulated and examines potential new methods for PNN modulation. LINKED ARTICLES: This article is part of a themed section on Therapeutics for Dementia and Alzheimer's Disease: New Directions for Precision Medicine. To view the other articles in this section visit http://onlinelibrary.wiley.com/doi/10.1111/bph.v176.18/issuetoc.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"CHST11\" OR \"Osteochondrodysplasia, brachydactyly, and overlapping malformed digits\"",
+    "query.intr": "\"Uridine diphosphate\" OR \"uridine 5'-(trihydrogen diphosphate)\" OR \"Uridine 5'-diphosphate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "98bfc7fd09ffaf58b335472b06c98d694a180eace6a088fc373842ed9238ac4e",
+   "fetched_at_utc": "2026-11-20T17:55:15Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

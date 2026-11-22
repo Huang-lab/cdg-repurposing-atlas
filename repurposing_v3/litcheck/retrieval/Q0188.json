@@ -1,0 +1,429 @@
+{
+ "pair_id": "Q0188",
+ "gene": "PIGB",
+ "intervention_id": "N:1023",
+ "intervention_name": "glucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q92521",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GPI mannosyltransferase III",
+    "Phosphatidylinositol-glycan biosynthesis class B protein"
+   ],
+   "alternative_short": [
+    "GPI-MT-III",
+    "PIG-B"
+   ],
+   "recommended": "GPI alpha-1,2-mannosyltransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 80"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4167",
+  "chebi_label": "D-glucopyranose",
+  "equivalence_group": "D-glucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGB",
+   "GPI alpha-1,2-mannosyltransferase 3",
+   "GPI mannosyltransferase III",
+   "Phosphatidylinositol-glycan biosynthesis class B protein",
+   "GPI-MT-III",
+   "PIG-B"
+  ],
+  "intervention_terms": [
+   "glucose",
+   "D-glucose",
+   "D-glucopyranose",
+   "dextrose",
+   "Capd",
+   "D-Glcp",
+   "Clintec",
+   "Rapilose",
+   "Dextrogel",
+   "Gambrosol"
+  ],
+  "condition_terms": [
+   "PIGB",
+   "Developmental and epileptic encephalopathy 80"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGB\" OR \"GPI alpha-1,2-mannosyltransferase 3\" OR \"GPI mannosyltransferase III\" OR \"Phosphatidylinositol-glycan biosynthesis class B protein\" OR \"GPI-MT-III\" OR \"PIG-B\") AND TITLE_ABS:(\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "3a681d945d2d0eabacd5cb7fd94ab12da17d0d1155a339c88a63a76fde6e9195",
+   "fetched_at_utc": "2026-11-20T17:59:24Z"
+  },
+  "q2": {
+   "query": "(\"PIGB\" OR \"GPI alpha-1,2-mannosyltransferase 3\" OR \"GPI mannosyltransferase III\" OR \"Phosphatidylinositol-glycan biosynthesis class B protein\" OR \"GPI-MT-III\" OR \"PIG-B\") AND (\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 395,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "00197c8b3c3676db1d2cbdda70f242353ee977f65d7a221559ea3f9713b0d39b",
+   "fetched_at_utc": "2026-11-20T17:59:27Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "20045458",
+    "pmid": "20045458",
+    "pmcid": "PMC2846241",
+    "doi": "10.1016/j.resmic.2009.12.004",
+    "year": "2010",
+    "first_publication_date": "2010-01-04",
+    "journal": "Research in microbiology",
+    "title": "Cyclic AMP negatively regulates prodigiosin production by Serratia marcescens.",
+    "abstract": "Many Serratia marcescens strains produce the red pigment prodigiosin, which has antimicrobial and anti-tumor properties. Previous reports suggest that cyclic AMP (cAMP) is a positive regulator of prodigiosin production. Supporting this model, the addition of glucose to growth medium inhibited pigment production in rich and minimal media. Unexpectedly, we observed highly elevated levels of prodigiosin production in isogenic strains with mutations in genes involved in cAMP production (cyaA and crr) and in cAMP-dependent transcriptional signaling (crp). Multicopy expression of the Escherichia coli cAMP-phosphodiesterase gene, cpdA, also conferred a striking increase in prodigiosin production. Exogenous cAMP decreased both pigment production and pigA-lacZ transcription in the wild-type (WT) strain, and pigA-lacZ transcription was significantly increased in a crp mutant relative to WT. Suppressor and epistasis analysis indicate that the hyperpigment phenotype was dependent upon pigment biosynthetic genes (pigA, pigB, pigC, pigD and pigM). These experiments establish cAMP as a negative regulator of prodigiosin production in S. marcescens.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "3958712",
+    "pmid": "3958712",
+    "pmcid": "",
+    "doi": "10.1111/j.1471-4159.1986.tb01755.x",
+    "year": "1986",
+    "first_publication_date": "1986-05-01",
+    "journal": "Journal of neurochemistry",
+    "title": "Distribution of the glucose transporter in the mammalian brain.",
+    "abstract": "We used [3H]cytochalasin B as a specific ligand to study the glucose transporter of the following tissue preparations: (a) microvessels derived from the cerebral cortex and cerebellum of the rat and pig, (b) particulate fractions of the cerebral cortex and cerebellum of the rat and pig, (c) lateral, third, and fourth ventricular choroid plexus of the pig, and (d) synaptosomes from the pig cerebral cortex. Specific, D-glucose-displaceable binding of [3H]cytochalasin B was present in all the preparations studied. This binding was saturable and displayed the kinetics of a single class of binding sites, similar to the glucose transporter found in other mammalian tissues. The density of the glucose transporter was much higher in cerebral and cerebellar microvessels and choroid plexus than either in crude particulate fractions of the cerebrum and cerebellum or in cerebral synaptosomes. These findings agree with the physiologic function of brain microvessels that transport glucose, not only for their own use, but also for the much greater mass of the entire brain. In the pig, the density of the glucose transporter in cerebral microvessels was significantly higher than in cerebellar microvessels. Irreversible photoaffinity labeling of the glucose transporter of synaptosomal membranes with [3H]cytochalasin B followed by solubilization and polyacrylamide gel electrophoresis demonstrated a single region of radioactivity that corresponded to a molecular mass of 60,000-64,000 daltons.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42999901",
+    "pmid": "42999901",
+    "pmcid": "PMC13744339",
+    "doi": "10.1016/j.crmicr.2026.100675",
+    "year": "2026",
+    "first_publication_date": "2026-10-23",
+    "journal": "Current research in microbial sciences",
+    "title": "MrhbtA, a C₂H₂-type transcription factor, promotes hyphal branching and azaphilone biosynthesis in Monascus ruber M7.",
+    "abstract": "Monascus spp. produces valuable Monascus azaphilone pigments (MAs), which are widely used as natural food colorants. Although hyphal branching significantly influenced both mycelial growth and MAs biosynthesis, the regulatory mechanisms governing this process remained poorly understood. To elucidate the regulatory mechanisms controlling hyphal branching, a novel C₂H₂-type zinc finger transcription factor MrhbtA was identified in M. ruber M7. The mrhbtA gene deletion strain (ΔmrhbtA) and mrhbtA gene overexpression strain (OE::mrhbtA) were constructed by homologous recombination. Deletion of mrhbtA led to reduced hyphal branching and lowered extracellular MAs pigment yields, whereas the OE::mrhbtA strain displayed a hyperbranching phenotype with 40% more branches and enhanced production of azaphilone pigments. DNA affinity purification sequencing (DAP-seq) identified 121 target genes, of which 19 key regulators of cell wall organization and cell cycle control were determined to be positively regulated by MrhbtA. Based on these findings, a comprehensive regulation pathway of MrhbtA on hyphal development and MAs biosynthesis was proposed. In conclusion, MrhbtA served as a master regulator of hyphal morphology and MAs, and it represented a promising target for enhanced pigment production in industrial fermentation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40230662",
+    "pmid": "40230662",
+    "pmcid": "PMC11995797",
+    "doi": "10.1016/j.plabm.2025.e00462",
+    "year": "2025",
+    "first_publication_date": "2025-03-19",
+    "journal": "Practical laboratory medicine",
+    "title": "Gene variant analysis in pediatrics with early-onset epilepsy: Identification of novel variants.",
+    "abstract": "Background Epilepsy encompasses a range of brain disorders, often accompanied by growth delay and cerebral palsy. The identification of gene variants is critical for guiding treatment strategies in patients with epilepsy. This study investigates the genetic variants in patients with early-onset epilepsy (EOE) through whole-exome sequencing (WES). Materials and methods DNA was extracted from peripheral blood using a standard salting-out method. Gene variants were identified using WES, and sequencing data were analyzed through a two-step approach. Results Among 20 subjects, WES identified two novel variants. The first variant, AP3B2 (NM_001278512.2: c.3190G > A; p. Val1064Ile), was located in exon 27 and exhibited homozygosity in the proband and heterozygosity in the parents. The second variant, PIGB (NM_004855.5: c.1664G > C; p.Ter555Serext∗54), was located in exon 12 and demonstrated a similar inheritance pattern. Notably, the PIGB variant was associated with elevated ALP levels. Conclusion This study highlights the value of WES in identifying genetic variants associated with epilepsy, particularly the novel AP3B2 and PIGB variants. By focusing on these impactful findings, the study advances understanding of epilepsy genetics and emphasizes the role of WES in enabling early diagnosis, personalized treatment, and improved management strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41654138",
+    "pmid": "41654138",
+    "pmcid": "PMC12969624",
+    "doi": "10.1016/j.jbc.2026.111256",
+    "year": "2026",
+    "first_publication_date": "2026-02-05",
+    "journal": "The Journal of biological chemistry",
+    "title": "Preferential use of alkyl-acyl phosphatidylinositol for GPI biosynthesis and diagnostic potential of lipidomics for inherited GPI deficiencies.",
+    "abstract": "Glycosylphosphatidylinositol-anchored proteins (GPI-APs) are attached to the cell surface via a glycolipid anchor, GPI, whose conserved core is synthesized from phosphatidylinositol (PI) in the endoplasmic reticulum through a series of enzymatic reactions. Most PI species in mammalian cells contain diacylglycerol, whereas GPI-APs predominantly possess 1-alkyl-2-acylglycerol. The basis for this characteristic lipid structure has remained unclear. Lipidomic analysis revealed that 1-alkyl-2-acyl PIs, although minor components of cellular PI, are preferentially used by GPI-N-acetylglucosaminyltransferase, which catalyzes the first step of GPI biosynthesis. GPI intermediates containing 1-alkyl-2-acylglycerol were further enriched in subsequent biosynthetic steps, resulting in mature GPIs primarily harboring this lipid species. We demonstrate that a 1-alkyl-containing precursor lipid derived from peroxisomes, likely 1-alkyl-glyceronephosphate, contributes to the formation of 1-alkyl-2-acyl PIs. Disruption of glyceronephosphate O-acyltransferase (GNPAT) or alkylglycerone phosphate synthase (AGPS), the first two enzymes of the peroxisomal ether-lipid pathway, abolished 1-alkyl-2-acyl PI, yielding GPI-APs containing only diacylglycerol. Lipidomic profiling of GPI biosynthetic intermediates in GPI-defective cells revealed accumulation of defective-step-specific intermediates, enabling the use of this approach for diagnosing inherited GPI deficiency (IGD).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40558487",
+    "pmid": "40558487",
+    "pmcid": "PMC12190854",
+    "doi": "10.3390/cells14120859",
+    "year": "2025",
+    "first_publication_date": "2025-06-07",
+    "journal": "Cells",
+    "title": "Microproteins in Metabolism.",
+    "abstract": "Metabolism is a complex network of biochemical pathways that break down macromolecules to produce energy essential for cellular function. Disruptions in metabolic homeostasis are closely linked to noncommunicable diseases (NCDs) such as cardiovascular disease, type 2 diabetes, and cancer, which are leading causes of death worldwide. Many NCD-associated conditions, including obesity and insulin resistance, stem from metabolic dysfunction, and current therapies often fall short in preventing disease progression, highlighting the need for novel therapeutic targets. Microproteins, small proteins of ≤100-150 amino acids, have recently emerged as important regulators of metabolism. Encoded by short open reading frames (sORFs), many of these proteins were historically overlooked due to their small size and misclassification as noncoding RNAs. Advances in genomics and proteomics have revealed that these sORFs can encode functional proteins with critical roles in metabolic pathways. In this review, we highlight the microproteins involved in energy metabolism, mitochondrial function, and nutrient signaling. We discuss their emerging roles in the pathogenesis of NCDs and explore their potential as novel therapeutic targets. As microprotein biology continues to evolve, these small but powerful regulators may offer new strategies for treating metabolic dysfunction and reducing the global burden of NCDs.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41252368",
+    "pmid": "41252368",
+    "pmcid": "PMC12626292",
+    "doi": "10.1371/journal.ppat.1013685",
+    "year": "2025",
+    "first_publication_date": "2025-11-18",
+    "journal": "PLoS pathogens",
+    "title": "Disrupted glycosylphosphatidylinositol anchoring induces ER stress and restricts enterovirus infection.",
+    "abstract": "Many positive-sense RNA viruses, including viruses from the Picornaviridae, Coronaviridae and Flaviviridae family, exploit endoplasmic reticulum (ER)-derived membrane structures as sites of genome replication. Here we use a pooled CRISPR genetic screening strategy to identify glycosylphosphatidylinositol (GPI) anchor biosynthesis and transfer genes as host factors for echovirus 7 infection. In addition to supporting the biogenesis of CD55, which is a GPI anchor protein and an entry factor for some echoviruses, the GPI anchor synthesis machinery also supports several other enterovirus infections by enhancing viral replication and replication organelle biogenesis. Disruption of GPI anchor transfer machinery compromises ER integrity and causes ER stress. Consistent with these findings, ER-resident sensor, inositol-requiring protein 1α (IRE1α) is activated and regulated IRE1-dependent decay of mRNA (RIDD) is detected to reduce ER stress. Interestingly, enterovirus viral RNA, but not Hepatitis C Virus RNA, is degraded during this process due to specific sequences in the Untranslated Region (UTR). This study revealed novel links between GPI anchoring, ER stress and enterovirus infection, and illuminates new host targets for antiviral therapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42351194",
+    "pmid": "42351194",
+    "pmcid": "PMC13556002",
+    "doi": "10.1186/s12964-026-03027-3",
+    "year": "2026",
+    "first_publication_date": "2026-06-25",
+    "journal": "Cell communication and signaling : CCS",
+    "title": "PIGBOS-CLCC1 interaction shapes cellular calcium dynamics and energy metabolism.",
+    "abstract": "PIGBOS is a recently identified 54-amino acid microprotein localized to the mitochondrial outer membrane and implicated in the endoplasmic reticulum (ER) stress response. Here, we identify a previously unrecognized role for PIGBOS in cellular Ca2+ homeostasis. Manipulation of PIGBOS expression in HEK293T cells revealed that PIGBOS enhances Ca2+ signaling by promoting ER Ca2+ release through inositol 1,4,5-trisphosphate (IP3) receptors and subsequent mitochondrial Ca2+ uptake in response to histamine stimulation. In contrast, siRNA-mediated depletion or genetic ablation of PIGBOS markedly attenuated these responses. PIGBOS influenced Ca2+ transfer from the ER to mitochondria without affecting direct mitochondrial Ca2+ uptake and also promoted store-operated Ca2+ entry. Functional analyses demonstrated that the interaction of PIGBOS with the ER-resident chloride channel CLCC1 via its C-terminal region is required for this activity. Network analysis predicted a direct association between PIGBOS and CLCC1, as well as indirect connections with core Ca2+ signaling components, including IP3 receptors, STIM1, Orai1, and SERCA, whose expression was altered upon modulation of PIGBOS abundance. Loss of PIGBOS impaired mitochondrial respiration, reduced ATP production, and increased reactive oxygen species. Together, these findings establish PIGBOS as a key regulator of ER-mitochondrial Ca2+ signaling that couples Ca2+ dynamics to mitochondrial bioenergetics and cellular stress responses.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38261271",
+    "pmid": "38261271",
+    "pmcid": "PMC10808031",
+    "doi": "10.1083/jcb.202301062",
+    "year": "2024",
+    "first_publication_date": "2024-01-23",
+    "journal": "The Journal of cell biology",
+    "title": "PIGB maintains nuclear lamina organization in skeletal muscle of Drosophila.",
+    "abstract": "The nuclear lamina (NL) plays various roles and participates in nuclear integrity, chromatin organization, and transcriptional regulation. Lamin proteins, the main components of the NL, form a homogeneous meshwork structure under the nuclear envelope. Lamins are essential, but it is unknown whether their homogeneous distribution is important for nuclear function. Here, we found that PIGB, an enzyme involved in glycosylphosphatidylinositol (GPI) synthesis, is responsible for the homogeneous lamin meshwork in Drosophila. Loss of PIGB resulted in heterogeneous distributions of B-type lamin and lamin-binding proteins in larval muscles. These phenotypes were rescued by expression of PIGB lacking GPI synthesis activity. The PIGB mutant exhibited changes in lamina-associated domains that are large heterochromatic genomic regions in the NL, reduction of nuclear stiffness, and deformation of muscle fibers. These results suggest that PIGB maintains the homogeneous meshwork of the NL, which may be essential for chromatin distribution and nuclear mechanical properties.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40245354",
+    "pmid": "40245354",
+    "pmcid": "PMC12207985",
+    "doi": "10.1146/annurev-biochem-080124-012840",
+    "year": "2025",
+    "first_publication_date": "2025-04-17",
+    "journal": "Annual review of biochemistry",
+    "title": "Eukaryotic Microproteins.",
+    "abstract": "Microproteins are polypeptides of 100-150 amino acids or fewer that have not been annotated by genome annotation consortia, given their small size and other noncanonical properties. Translated microproteins are now known to number in the thousands in the human genome, to function in critical cellular and physiological processes, and to be dysregulated or mutated in diseases including neurodegeneration and cancer. Knowledge about microproteins has rapidly accumulated since the advent of ribosome profiling enabled their global discovery 15 years ago. In this review, we summarize what is known about eukaryotic microprotein discovery, the sequences and expression mechanisms of small open reading frames, and microprotein functions from yeast to human.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42828148",
+    "pmid": "42828148",
+    "pmcid": "PMC13631659",
+    "doi": "10.1016/j.bidere.2026.100110",
+    "year": "2026",
+    "first_publication_date": "2026-09-09",
+    "journal": "Biodesign research",
+    "title": "Breeding of Serratia marcescens GEN-M54 for high prodigiosin yield via two-step light fermentation.",
+    "abstract": "Prodigiosin is a tripyrrole-based microbial pigment that exhibits diverse biological activities, including antioxidant, antimicrobial, and anticancer properties. Moreover, it possesses excellent color fastness and dye uptake, making it a promising candidate in medicine, cosmetics and dye industries. In this study, the high-prodigiosin-producing mutant Serratia marcescens strain GEN-M54 was obtained through sequential physical and chemical mutagenesis. The effect of light on the prodigiosin production was investigated, and a two-step sequential light fermentation strategy was developed to promote the prodigiosin accumulation. Additionally, gene transcription analysis was conducted to elucidate changes in the metabolic flux of prodigiosin precursor synthesis under red-light stress conditions. Finally, a prodigiosin production of 6623.1 mg/L and a content of 471.4 mg/g were achieved through the two-step fermentation strategy, representing an increase of 77.1% and 46.8%, respectively. Overall, this study provides an efficient microbial platform and an efficient fermentation strategy for future prodigiosin production.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41285474",
+    "pmid": "41285474",
+    "pmcid": "PMC12950305",
+    "doi": "10.1292/jvms.25-0445",
+    "year": "2026",
+    "first_publication_date": "2025-11-21",
+    "journal": "The Journal of veterinary medical science",
+    "title": "Therapeutic effects of platelet-rich plasma on cartilage in experimental swine models of leg weakness.",
+    "abstract": "This study examined the effect of platelet-rich plasma (PRP) administration on the repair of articular cartilage damage in domestic pigs with experimentally induced leg weakness. The left hind stifle joints of six 56-day-old castrated domestic pigs were artificially injured; PRP was injected into the stifle joints of three pigs. Histopathological analysis of dissected articular cartilage revealed that all specimens were lightly stained with Alcian blue, and regions containing immature chondrocytes or chondrocyte clusters indicated cartilage repair. The average cartilage thickness was 189.44 μm in the control group and 386.53 μm in the treatment group, showing a significant difference (P≤0.028). These findings suggest that PRP administration promotes articular cartilage repair in domestic pigs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40529148",
+    "pmid": "40529148",
+    "pmcid": "PMC12170305",
+    "doi": "10.3389/fmed.2025.1606471",
+    "year": "2025",
+    "first_publication_date": "2025-06-03",
+    "journal": "Frontiers in medicine",
+    "title": "Impact of physical activity on maternal and neonatal outcomes among women with vaginal births-single center prospective cohort study.",
+    "abstract": "Background Optimal levels of physical activity during pregnancy are associated with numerous health benefits for both the mother and fetus. Additionally, maternal exercise has been linked to improved cardiovascular fitness, reduced lower back pain, enhanced mental wellbeing and favorable neonatal outcomes, including a lower risk of macrosomia and improved placental function. However, both insufficient and excessive physical activity levels may have adverse effects, highlighting the need for a balanced approach. Objective The aim of this study was to evaluate the impact of physical activity before and during pregnancy on maternal perinatal outcomes and neonatal condition. The hypothesis proposes that physical activity at the level recommended by the World Health Organization (WHO) does not negatively affect maternal or neonatal outcomes. Methods This single-center prospective cohort study was conducted at a tertiary care hospital in northern Poland. Participants were recruited from antenatal outpatient clinics and classified based on their physical activity levels before and during pregnancy according to WHO as well as Canadian and the American College of Obstetricians and Gynecologists' guidelines. Data collection occurred in two stages: first, through a questionnaire including socio-demographic data and the Polish version of the Get Active Questionnaire for Pregnancy, and second, by analyzing biomedical data routinely collected during childbirth. A total of 115 cases were included in the final analysis. Statistical analyses comprised logistic and linear regression model implementation, as well as the Student's t-test, Welch's t-test and the Mann-Whitney U-test, with the level of statistical significance set at p < 0.001. Results No statistically significant effects of physical activity before or during pregnancy were observed on platelet count, hemoglobin levels, C-reactive protein concentrations, labor duration, BMI changes, anesthesia use, perineal trauma, or neonatal outcomes (including birth mass, length, head circumference, chest circumference, APGAR scores, and umbilical cord blood parameters). Conclusion Physical activity before and during pregnancy does not negatively impact maternal or neonatal outcomes. These findings support current physical activity recommendations during pregnancy, emphasizing the need for further research on the mechanisms underlying hematological changes associated with exercise.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42127174",
+    "pmid": "42127174",
+    "pmcid": "PMC13170648",
+    "doi": "10.1126/sciadv.adz5324",
+    "year": "2026",
+    "first_publication_date": "2026-05-13",
+    "journal": "Science advances",
+    "title": "High mannose content of mesenchymal glioblastoma correlates with hydroxyl proton transfer-weighted (HPTw) MRI as noninvasive biomarker of tumor aggressiveness.",
+    "abstract": "Glioblastoma (GBM) contains mesenchymal cancer stem cells that drive tumor aggressiveness and recurrence and exhibit aberrant glycosylation during proneural-to-mesenchymal transition. A comprehensive computational analysis of human GBM transcriptomic datasets revealed an up-regulation of 13 genes involved in glycan mannosylation compared to normal brain, and histopathological staining of a tissue array representing 35 GBM cases revealed elevated mannose levels that correlated with increased expression of the mesenchymal marker CD44. Hydroxyl proton transfer-weighted magnetic resonance imaging (HPTw MRI) detected elevated mannose levels in aggressive human mesenchymal GBM in vitro and in vivo but not in GBM with a less aggressive nonmesenchymal phenotype. To establish causation over correlation, inhibiting expression of the mannose-binding lectins LMAN1/2 that regulate intracellular processing of mannosylated proteins decreased the glioma cell HPTw MRI signal. Our findings indicate that HPTw MRI correlates with high mannose and possibly other saccharide levels in mesenchymal GBM cells, serving as a surrogate imaging biomarker for predicting tumor aggressiveness and recurrence.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38262838",
+    "pmid": "38262838",
+    "pmcid": "PMC10923157",
+    "doi": "10.1016/j.pt.2023.12.006",
+    "year": "2024",
+    "first_publication_date": "2024-01-22",
+    "journal": "Trends in parasitology",
+    "title": "Glycosylation in malaria parasites: what do we know?",
+    "abstract": "In malaria parasites, although post-translational modification of proteins with N-. O-, and C-glycosidic bond-linked glycans is limited, it is confined to relatively fewer proteins in which the glycans are present at significant levels and may have important functions. Furthermore, several proteins are modified with glycosylphosphatidylinositols (GPIs) which represent the predominant glycan synthesized by parasites. Modification of proteins with GPIs is obligatory for parasite survival as GPI-anchored proteins (GPI-APs) play essential roles in all life cycle stages of the parasites, including development, egress, gametogenesis, motility, and host cell adhesion and invasion. Here, we discuss the current knowledge on the structures and potential functions of the glycan moieties of parasite proteins. The knowledge has important implications for the development of drugs and vaccines for malaria.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGB\" OR \"Developmental and epileptic encephalopathy 80\"",
+    "query.intr": "\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "44c45f639dbd0bd3ebb238719716c9a6a32bab9c15682c7fc1182c18503bdd14",
+   "fetched_at_utc": "2026-11-20T17:59:27Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

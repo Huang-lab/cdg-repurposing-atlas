@@ -1,0 +1,438 @@
+{
+ "pair_id": "Q0058",
+ "gene": "ALG12",
+ "intervention_id": "N:1544",
+ "intervention_name": "UDP-galactose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9BV10",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Asparagine-linked glycosylation protein 12 homolog",
+    "Dolichyl-P-Man:Man(7)GlcNAc(2)-PP-dolichyl-alpha-1,6-mannosyltransferase",
+    "Mannosyltransferase ALG12 homolog",
+    "Membrane protein SB87"
+   ],
+   "alternative_short": [
+    "hALG12"
+   ],
+   "recommended": "Dol-P-Man:Man(7)GlcNAc(2)-PP-Dol alpha-1,6-mannosyltransferase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1G"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:67119",
+  "chebi_label": "UDP-alpha-D-galactose",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "ALG12",
+   "Dol-P-Man:Man(7)GlcNAc(2)-PP-Dol alpha-1,6-mannosyltransferase",
+   "Asparagine-linked glycosylation protein 12 homolog",
+   "Dolichyl-P-Man:Man(7)GlcNAc(2)-PP-dolichyl-alpha-1,6-mannosyltransferase",
+   "Mannosyltransferase ALG12 homolog",
+   "Membrane protein SB87",
+   "hALG12"
+  ],
+  "intervention_terms": [
+   "UDP-galactose",
+   "UDP-alpha-D-galactose",
+   "Udp galactose",
+   "UDP-D-galactopyranose",
+   "Uridinediphosphogalactose",
+   "Uridine diphosphogalactose",
+   "UDP-alpha-D-galactopyranose",
+   "Uridine pyrophosphogalactose",
+   "Uridine diphosphate galactose"
+  ],
+  "condition_terms": [
+   "ALG12",
+   "Congenital disorder of glycosylation 1G"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ALG12\" OR \"Dol-P-Man:Man(7)GlcNAc(2)-PP-Dol alpha-1,6-mannosyltransferase\" OR \"Asparagine-linked glycosylation protein 12 homolog\" OR \"Dolichyl-P-Man:Man(7)GlcNAc(2)-PP-dolichyl-alpha-1,6-mannosyltransferase\" OR \"Mannosyltransferase ALG12 homolog\" OR \"Membrane protein SB87\" OR \"hALG12\") AND TITLE_ABS:(\"UDP-galactose\" OR \"UDP-alpha-D-galactose\" OR \"Udp galactose\" OR \"UDP-D-galactopyranose\" OR \"Uridinediphosphogalactose\" OR \"Uridine diphosphogalactose\" OR \"UDP-alpha-D-galactopyranose\" OR \"Uridine pyrophosphogalactose\" OR \"Uridine diphosphate galactose\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0c2cf806c0a5075ba06af9f25f38263d20da60c0a171777a5907f68e978652e4",
+   "fetched_at_utc": "2026-11-20T17:50:52Z"
+  },
+  "q2": {
+   "query": "(\"ALG12\" OR \"Dol-P-Man:Man(7)GlcNAc(2)-PP-Dol alpha-1,6-mannosyltransferase\" OR \"Asparagine-linked glycosylation protein 12 homolog\" OR \"Dolichyl-P-Man:Man(7)GlcNAc(2)-PP-dolichyl-alpha-1,6-mannosyltransferase\" OR \"Mannosyltransferase ALG12 homolog\" OR \"Membrane protein SB87\" OR \"hALG12\") AND (\"UDP-galactose\" OR \"UDP-alpha-D-galactose\" OR \"Udp galactose\" OR \"UDP-D-galactopyranose\" OR \"Uridinediphosphogalactose\" OR \"Uridine diphosphogalactose\" OR \"UDP-alpha-D-galactopyranose\" OR \"Uridine pyrophosphogalactose\" OR \"Uridine diphosphate galactose\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 28,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "42b06d0e16acf736cb189fdcde01238d715ec69e6077c7f12221d55d00d3b3f3",
+   "fetched_at_utc": "2026-11-20T17:50:53Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42689126",
+    "pmid": "42689126",
+    "pmcid": "PMC13536898",
+    "doi": "10.3389/fneur.2026.1878916",
+    "year": "2026",
+    "first_publication_date": "2026-08-19",
+    "journal": "Frontiers in neurology",
+    "title": "Glycosylation disorders in pediatric epilepsy: pathophysiology, imaging and precision therapy.",
+    "abstract": "Epilepsy is a common neurological disorder in children and about 30% of children with epilepsy develop drug-resistant epilepsy. Epilepsy resulting from genetic variations and structural brain abnormalities has been extensively studied. Based on the current evidence, however, glycosylation, a major post-translational modification on over 70% of human brain proteins, is necessary for the stability of neural networks. This article delves into the many aspects of glycosylation abnormalities in epilepsy, including impairing early neural development, affecting the transport and function of ion channels, disrupting synaptic receptor and vesicular transport, and exacerbating neuroinflammatory damage. At the same time, the relationship between glycosylation and epilepsy is bidirectional. Glycosylation disorders induce seizures and chronic seizures induce a glycomic remodeling of the brain. This forms a vicious cycle and becomes a \"background mechanism\" of susceptibility and drug resistance for epilepsy. Specific and individualized approaches to clinical management must be adopted, including substrate supplementation, the ketogenic diet, and new specific drugs, such as enzyme inhibitors, pharmacological chaperones, and gene therapy. Future studies should focus on combining multi-omics data with high resolution neuroimaging to gain insights into the spatiotemporal dynamics of glycosylation abnormalities; the development of more targeted drugs according to the level of post-translational modification; and the formulation of more precise intervention strategies involving pediatric patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "20301507",
+    "pmid": "20301507",
+    "pmcid": "",
+    "doi": "",
+    "year": "1993",
+    "first_publication_date": "2017-01-12",
+    "journal": "University of Washington, Seattle, Seattle (WA)",
+    "title": "Congenital Disorders of N-Linked Glycosylation and Multiple Pathway Overview – RETIRED CHAPTER, FOR HISTORICAL REFERENCE ONLY",
+    "abstract": "NOTE: THIS PUBLICATION HAS BEEN RETIRED. THIS ARCHIVAL VERSION IS FOR HISTORICAL REFERENCE ONLY, AND THE INFORMATION MAY BE OUT OF DATE. Many human disorders of glycosylation pathways have now been identified; they include defects in synthetic pathways for N-linked oligosaccharides, O-linked oligosaccharides, shared substrates, glycophosphatidylinositol (GPI) anchors, and dolichols. This overview will focus on disorders of the N-linked glycan synthetic pathway and some disorders that overlap this metabolic network (multiple-pathway disorders). The purpose of this overview is to: 1.. Describe the clinical characteristics of congenital disorders of N-linked glycosylation; 2.. Review the causes of congenital disorders of N-linked glycosylation; 3.. Provide an evaluation strategy to identify the genetic cause of congenital disorders of glycosylation in a proband; 4.. Inform (when possible) management; 5.. Inform genetic counseling of family members of a proband with congenital disorders of N-linked glycosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Book",
+     "Review"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37644541",
+    "pmid": "37644541",
+    "pmcid": "PMC10466741",
+    "doi": "10.1186/s13023-023-02852-w",
+    "year": "2023",
+    "first_publication_date": "2023-08-29",
+    "journal": "Orphanet journal of rare diseases",
+    "title": "Congenital disorders of glycosylation: narration of a story through its patents.",
+    "abstract": "Congenital disorders of glycosylation are a group of more than 160 rare genetic defects in protein and lipid glycosylation. Since the first clinical report in 1980 of PMM2-CDG, the most common CDG worldwide, research made great strides, but nearly all of them are still missing a cure. CDG diagnosis has been at a rapid pace since the introduction of whole-exome/whole-genome sequencing as a diagnostic tool. Here, we retrace the history of CDG by analyzing all the patents associated with the topic. To this end, we explored the Espacenet database, extracted a list of patents, and then divided them into three major groups: (1) Drugs/therapeutic approaches for CDG, (2) Drug delivery tools for CDG, (3) Diagnostic tools for CDG. Despite the enormous scientific progress experienced in the last 30 years, diagnostic tools, drugs, and biomarkers are still urgently needed.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33312189",
+    "pmid": "33312189",
+    "pmcid": "PMC7704450",
+    "doi": "10.3389/fpls.2020.611188",
+    "year": "2020",
+    "first_publication_date": "2020-11-17",
+    "journal": "Frontiers in plant science",
+    "title": "Glycosylphosphatidylinositol-Anchor Synthesis in Plants: A Glycobiology Perspective.",
+    "abstract": "More than 200 diverse secretory proteins from Arabidopsis thaliana carry a glycosylphosphatidylinositol (GPI) lipid anchor covalently attached to their carboxyl-terminus. The GPI-anchor contains a lipid-linked glycan backbone that is preassembled in the endoplasmic reticulum (ER) of plants and subsequently transferred to distinct proteins, which provides them with specific features. The GPI-anchored proteins exit the ER and are transported through the Golgi apparatus to the plasma membrane. In the Golgi, the glycan moiety can be further modified by the specific attachment of sugar residues. While these biosynthetic steps are already quite well understood in mammals and yeast, comparatively little is known in plants. In this perspective, we discuss the current knowledge about the biosynthesis of the GPI-anchor glycan moiety in the light of recent findings for mammalian GPI-anchor glycan modifications.",
+    "has_abstract": true,
+    "pub_types": [
+     "brief-report",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27502837",
+    "pmid": "27502837",
+    "pmcid": "PMC5509556",
+    "doi": "10.1007/8904_2016_5",
+    "year": "2017",
+    "first_publication_date": "2016-08-09",
+    "journal": "JIMD reports",
+    "title": "Classical Galactosaemia and CDG, the N-Glycosylation Interface. A Review.",
+    "abstract": "Classical galactosaemia is a rare disorder of carbohydrate metabolism caused by galactose-1-phosphate uridyltransferase (GALT) deficiency (EC 2.7.7.12). The disease is life threatening if left untreated in neonates and the only available treatment option is a long-term galactose restricted diet. While this is lifesaving in the neonate, complications persist in treated individuals, and the cause of these, despite early initiation of treatment, and shared GALT genotypes remain poorly understood. Systemic abnormal glycosylation has been proposed to contribute substantially to the ongoing pathophysiology. The gross N-glycosylation assembly defects observed in the untreated neonate correct over time with treatment. However, N-glycosylation processing defects persist in treated children and adults.Congenital disorders of glycosylation (CDG) are a large group of over 100 inherited disorders affecting largely N- and O-glycosylation.In this review, we compare the clinical features observed in galactosaemia with a number of predominant CDG conditions.We also summarize the N-glycosylation abnormalities, which we have described in galactosaemia adult and paediatric patients, using an automated high-throughput HILIC-UPLC analysis of galactose incorporation into serum IgG with analysis of the corresponding N-glycan gene expression patterns and the affected pathways.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34605444",
+    "pmid": "34605444",
+    "pmcid": "PMC8641398",
+    "doi": "10.1097/moh.0000000000000682",
+    "year": "2021",
+    "first_publication_date": "2021-11-01",
+    "journal": "Current opinion in hematology",
+    "title": "Circulating platelet count and glycans.",
+    "abstract": "Purpose of the review This review highlights recent advancements in understanding the regulation of platelet numbers, focusing on mechanisms by which carbohydrates (glycans) link platelet removal with platelet production in the bone marrow in health and disease. Recent findings This review is focused on the role of carbohydrates, specifically sialic acid moieties, as a central mediator of platelet clearance. We discuss recently identified novel mechanisms of carbohydrate-mediated platelet removal and carbohydrate-binding receptors that mediate platelet removal. Summary The platelet production rate by megakaryocytes and removal kinetics controls the circulating platelet count. Alterations in either process can lead to thrombocytopenia (low platelet count) or thrombocytosis (high platelet count) are associated with the risk of bleeding or overt thrombus formation and serious complications. Thus, regulation of a steady-state platelet count is vital in preventing adverse events. There are few mechanisms delineated that shed light on carbohydrates' role in the complex and massive platelet removal process. This review focuses on carbohydrate-related mechanisms that contribute to the control of platelet numbers.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33440761",
+    "pmid": "33440761",
+    "pmcid": "PMC7827962",
+    "doi": "10.3390/brainsci11010088",
+    "year": "2021",
+    "first_publication_date": "2021-01-11",
+    "journal": "Brain sciences",
+    "title": "Congenital Disorders of Glycosylation from a Neurological Perspective.",
+    "abstract": "Most plasma proteins, cell membrane proteins and other proteins are glycoproteins with sugar chains attached to the polypeptide-glycans. Glycosylation is the main element of the post-translational transformation of most human proteins. Since glycosylation processes are necessary for many different biological processes, patients present a diverse spectrum of phenotypes and severity of symptoms. The most frequently observed neurological symptoms in congenital disorders of glycosylation (CDG) are: epilepsy, intellectual disability, myopathies, neuropathies and stroke-like episodes. Epilepsy is seen in many CDG subtypes and particularly present in the case of mutations in the following genes: ALG13, DOLK, DPAGT1, SLC35A2, ST3GAL3, PIGA, PIGW, ST3GAL5. On brain neuroimaging, atrophic changes of the cerebellum and cerebrum are frequently seen. Brain malformations particularly in the group of dystroglycanopathies are reported. Despite the growing number of CDG patients in the world and often neurological symptoms dominating in the clinical picture, the number of performed screening tests eg transferrin isoforms is systematically decreasing as broadened genetic testing is recently more favored. The aim of the review is the summary of selected neurological symptoms in CDG described in the literature in one paper. It is especially important for pediatric neurologists not experienced in the field of metabolic medicine. It may help to facilitate the diagnosis of this expanding group of disorders. Biochemically, this paper focuses on protein glycosylation abnormalities.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34173795",
+    "pmid": "34173795",
+    "pmcid": "PMC9255677",
+    "doi": "10.1097/mpg.0000000000003209",
+    "year": "2021",
+    "first_publication_date": "2021-10-01",
+    "journal": "Journal of pediatric gastroenterology and nutrition",
+    "title": "Liver Involvement in Congenital Disorders of Glycosylation: A Systematic Review.",
+    "abstract": "Abstract An ever-increasing number of disturbances in glycosylation have been described to underlie certain unexplained liver diseases presenting either almost isolated or in a multi-organ context. We aimed to update previous literature screenings which had identified up to 23 forms of congenital disorders of glycosylation (CDG) with associated liver disease. We conducted a comprehensive literature search of three scientific electronic databases looking at articles published during the last 20 years (January 2000-October 2020). Eligible studies were case reports/series reporting liver involvement in CDG patients. Our systematic review led us to point out 41 forms of CDG where the liver is primarily affected (n = 7) or variably involved in a multisystem disease with mandatory neurological abnormalities (n = 34). Herein we summarize individual clinical and laboratory presentation characteristics of these 41 CDG and outline their main presentation and diagnostic cornerstones with the aid of two synoptic tables. Dietary supplementation strategies have hitherto been investigated only in seven of these CDG types with liver disease, with a wide range of results. In conclusion, the systematic review recognized a liver involvement in a somewhat larger number of CDG variants corresponding to about 30% of the total of CDG so far reported, and it is likely that the number may increase further. This information could assist in an earlier correct diagnosis and a possibly proper management of these disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Systematic Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36465557",
+    "pmid": "36465557",
+    "pmcid": "PMC9713705",
+    "doi": "10.3389/fmolb.2022.1051072",
+    "year": "2022",
+    "first_publication_date": "2022-11-17",
+    "journal": "Frontiers in molecular biosciences",
+    "title": "Genomic reconstruction and features of glycosylation pathways in the apicomplexan Cryptosporidium parasites.",
+    "abstract": "Cryptosporidium is a genus of apicomplexan parasites infecting humans or other vertebrates. The majority of the Cryptosporidium species live in host intestines (e.g., C. parvum, C. hominis and C. ubiquitum), but there are a few gastric species (e.g., C. muris and C. andersoni). Among them, C. parvum is the most important zoonotic species, for which a number of glycoproteins have been reported for being involved in the interacting with host cells. However, little is known on the cryptosporidium glycobiology. Information on the glycosylation pathways in Cryptosporidium parasites remains sketchy and only a few studies have truly determined the glycoforms in the parasites. Here we reanalyzed the Cryptosporidium genomes and reconstructed the glycosylation pathways, including the synthesis of N- and O-linked glycans and GPI-anchors. In N-glycosylation, intestinal Cryptosporidium possesses enzymes to make a simple precursor with two terminal glucoses on the long arm (i.e., Glc2Man5GlcNAc2 vs. Glc3Man9GlcNAc2 in humans), but gastric species only makes a simpler precursor containing only the \"core\" structure (i.e., Man3GlcNAc2). There is an ortholog of glucosidase II (GANAB) in all Cryptosporidium species, for which the authenticity is questioned because it contains no signal peptide and exist in gastric species lacking terminal glucoses for the enzyme to act on. In O-linked glycosylation, all Cryptosporidium species may attach one-unit HexNAc (GalNAc and GlcNAc) and two-unit Fuc-type (Man-Fuc) glycans to the target proteins. Cryptosporidium lacks enzymes to further process N- and O-glycans in the Golgi. The glycosylphosphatidylinositol (GPI)-anchor in Cryptosporidium is predicted to be unbranched and unprocessed further in the Golgi. Cryptosporidium can synthesize limited nucleotide sugars, but possesses at least 12 transporters to scavenge nucleotide sugars or transport them across the ER/Golgi membranes. Overall, Cryptosporidium makes much simpler glycans than the hosts, and the N-glycoforms further differ between intestinal and gastric species. The Cryptosporidium N- and O-glycans are neutrally charged and have limited capacity to absorb water molecules in comparison to the host intestinal mucins that are negatively charged and highly expandable in waters.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37301504",
+    "pmid": "37301504",
+    "pmcid": "PMC10528389",
+    "doi": "10.1016/j.mce.2023.111971",
+    "year": "2023",
+    "first_publication_date": "2023-06-08",
+    "journal": "Molecular and cellular endocrinology",
+    "title": "RNA-seq analysis identifies age-dependent changes in expression of mRNAs - encoding N-glycosylation pathway enzymes in mouse gonadotropes.",
+    "abstract": "Follicle-stimulating hormone (FSH) is a glycoprotein that is assembled as a heterodimer of α/β subunits in gonadotropes. Each subunit contains two N-glycan chains. Our previous in vivo genetic studies identified that at least one N-glycan chain must be present on the FSHβ subunit for efficient FSH dimer assembly and secretion. Moreover, macroheterogeneity observed uniquely on human FSHβ results in ratiometric changes in age-specific FSH glycoforms, particularly during menopausal transition. Despite the recognition of many prominent roles of sugars on FSH including dimer assembly and secretion, serum half-life, receptor binding and signal transduction, the N-glycosylation machinery in gonadotropes has never been defined. Here, we used a mouse model in which gonadotropes are GFP-labeled in vivo and achieved rapid purification of GFP+ gonadotropes from pituitaries of female mice at reproductively young, middle, and old ages. We identified by RNA-seq analysis 52 mRNAs encoding N-glycosylation pathway enzymes expressed in 3- and 8-10-month-old mouse gonadotropes. We hierarchically mapped and localized the enzymes to distinct subcellular organelles within the N-glycosylation biosynthetic pathway. Of the 52 mRNAs, we found 27 mRNAs are differentially expressed between the 3- and 8-10-month old mice. We subsequently selected 8 mRNAs which showed varying changes in expression for confirmation of abundance in vivo via qPCR analysis, using more expanded aging time points with distinct 8-month and 14-month age groups. Real time qPCR analysis indicated dynamic changes in expression of N-glycosylation pathway enzyme-encoding mRNAs across the life span. Notably, computational analysis predicted the promoters of genes encoding these 8 mRNAs contain multiple high probability binding sites for estrogen receptor-1 and progesterone receptor. Collectively, our studies define the N-glycome and identify age-specific dynamic changes in mRNAs encoding N-glycosylation pathway enzymes in mouse gonadotropes. Our studies suggest the age-related decline in ovarian steroids may regulate expression of N-glycosylation enzymes in mouse gonadotropes and explain the age-related N-glycosylation shift previously observed on human FSHβ subunit in pituitaries of women.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30770376",
+    "pmid": "30770376",
+    "pmcid": "PMC6886244",
+    "doi": "10.1373/clinchem.2018.296780",
+    "year": "2019",
+    "first_publication_date": "2019-02-15",
+    "journal": "Clinical chemistry",
+    "title": "Increased Clinical Sensitivity and Specificity of Plasma Protein N-Glycan Profiling for Diagnosing Congenital Disorders of Glycosylation by Use of Flow Injection-Electrospray Ionization-Quadrupole Time-of-Flight Mass Spectrometry.",
+    "abstract": "Background Congenital disorders of glycosylation (CDG) represent 1 of the largest groups of metabolic disorders with >130 subtypes identified to date. The majority of CDG subtypes are disorders of N-linked glycosylation, in which carbohydrate residues, namely, N-glycans, are posttranslationally linked to asparagine molecules in peptides. To improve the diagnostic capability for CDG, we developed and validated a plasma N-glycan assay using flow injection-electrospray ionization-quadrupole time-of-flight mass spectrometry. Methods After PNGase F digestion of plasma glycoproteins, N-glycans were linked to a quinolone using a transient amine group at the reducing end, isolated by a hydrophilic interaction chromatography column, and then identified by accurate mass and quantified using a stable isotope-labeled glycopeptide as the internal standard. Results This assay differed from other N-glycan profiling methods because it was free of any contamination from circulating free glycans and was semiquantitative. The low end of the detection range tested was at 63 nmol/L for disialo-biantennary N-glycan. The majority of N-glycans in normal plasma had <1% abundance. Abnormal N-glycan profiles from 19 patients with known diagnoses of 11 different CDG subtypes were generated, some of which had previously been reported to have normal N-linked protein glycosylation by carbohydrate-deficient transferrin analysis. Conclusions The clinical specificity and sensitivity of N-glycan analysis was much improved with this method. Additional CDGs can be diagnosed that would be missed by carbohydrate-deficient transferrin analysis. The assay provides novel biomarkers with diagnostic and potentially therapeutic significance.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27281477",
+    "pmid": "27281477",
+    "pmcid": "PMC4959863",
+    "doi": "10.1194/jlr.m068551",
+    "year": "2016",
+    "first_publication_date": "2016-06-08",
+    "journal": "Journal of lipid research",
+    "title": "Brefeldin A promotes the appearance of oligosaccharyl phosphates derived from Glc3Man9GlcNAc2-PP-dolichol within the endomembrane system of HepG2 cells.",
+    "abstract": "We reported an oligosaccharide diphosphodolichol (DLO) diphosphatase (DLODP) that generates dolichyl-phosphate and oligosaccharyl phosphates (OSPs) from DLO in vitro. This enzyme could underlie cytoplasmic OSP generation and promote dolichyl-phosphate recycling from truncated endoplasmic reticulum (ER)-generated DLO intermediates. However, during subcellular fractionation, DLODP distribution is closer to that of a Golgi apparatus (GA) marker than those of ER markers. Here, we examined the effect of brefeldin A (BFA), which fuses the GA with the ER on OSP metabolism. In order to increase the steady state level of truncated DLO while allowing formation of mature DLO (Glc3Man9GlcNAc2-PP-dolichol), dolichyl-P-mannose Man7GlcNAc2-PP-dolichol mannosyltransferase was partially downregulated in HepG2 cells. We show that BFA provokes GA endomannosidase trimming of Glc3Man9GlcNAc2-PP-dolichol to yield a Man8GlcNAc2-PP-dolichol structure that does not give rise to cytoplasmic Man8GlcNAc2-P. BFA also strikingly increased OSP derived from mature DLO within the endomembrane system without affecting levels of Man7GlcNAc2-PP-dolichol or cytoplasmic Man7GlcNAc2-P. The BFA-provoked increase in endomembrane-situated OSP is sensitive to nocodazole, and BFA causes partial redistribution of DLODP activity from GA- to ER-containing regions of density gradients. These findings are consistent with BFA-provoked microtubule-dependent GA-to-ER transport of a previously reported DLODP that acts to generate a novel endomembrane-situated OSP population.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37239976",
+    "pmid": "37239976",
+    "pmcid": "PMC10218694",
+    "doi": "10.3390/ijms24108632",
+    "year": "2023",
+    "first_publication_date": "2023-05-11",
+    "journal": "International journal of molecular sciences",
+    "title": "Metabolic Cardiomyopathies and Cardiac Defects in Inherited Disorders of Carbohydrate Metabolism: A Systematic Review.",
+    "abstract": "Heart failure (HF) is a progressive chronic disease that remains a primary cause of death worldwide, affecting over 64 million patients. HF can be caused by cardiomyopathies and congenital cardiac defects with monogenic etiology. The number of genes and monogenic disorders linked to development of cardiac defects is constantly growing and includes inherited metabolic disorders (IMDs). Several IMDs affecting various metabolic pathways have been reported presenting cardiomyopathies and cardiac defects. Considering the pivotal role of sugar metabolism in cardiac tissue, including energy production, nucleic acid synthesis and glycosylation, it is not surprising that an increasing number of IMDs linked to carbohydrate metabolism are described with cardiac manifestations. In this systematic review, we offer a comprehensive overview of IMDs linked to carbohydrate metabolism presenting that present with cardiomyopathies, arrhythmogenic disorders and/or structural cardiac defects. We identified 58 IMDs presenting with cardiac complications: 3 defects of sugar/sugar-linked transporters (GLUT3, GLUT10, THTR1); 2 disorders of the pentose phosphate pathway (G6PDH, TALDO); 9 diseases of glycogen metabolism (GAA, GBE1, GDE, GYG1, GYS1, LAMP2, RBCK1, PRKAG2, G6PT1); 29 congenital disorders of glycosylation (ALG3, ALG6, ALG9, ALG12, ATP6V1A, ATP6V1E1, B3GALTL, B3GAT3, COG1, COG7, DOLK, DPM3, FKRP, FKTN, GMPPB, MPDU1, NPL, PGM1, PIGA, PIGL, PIGN, PIGO, PIGT, PIGV, PMM2, POMT1, POMT2, SRD5A3, XYLT2); 15 carbohydrate-linked lysosomal storage diseases (CTSA, GBA1, GLA, GLB1, HEXB, IDUA, IDS, SGSH, NAGLU, HGSNAT, GNS, GALNS, ARSB, GUSB, ARSK). With this systematic review we aim to raise awareness about the cardiac presentations in carbohydrate-linked IMDs and draw attention to carbohydrate-linked pathogenic mechanisms that may underlie cardiac complications.",
+    "has_abstract": true,
+    "pub_types": [
+     "Systematic Review",
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29654385",
+    "pmid": "29654385",
+    "pmcid": "PMC5960425",
+    "doi": "10.1007/s10545-018-0156-5",
+    "year": "2018",
+    "first_publication_date": "2018-04-13",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Recognizable phenotypes in CDG.",
+    "abstract": "Pattern recognition, using a group of characteristic, or discriminating features, is a powerful tool in metabolic diagnostic. A classic example of this approach is used in biochemical analysis of urine organic acid analysis, where the reporting depends more on the correlation of pertinent positive and negative findings, rather than on the absolute values of specific markers. Similar uses of pattern recognition in the field of biochemical genetics include the interpretation of data obtained by metabolomics, like glycomics, where a recognizable pattern or the presence of a specific glycan sub-fraction can lead to the direct diagnosis of certain types of congenital disorders of glycosylation. Another indispensable tool is the use of clinical pattern recognition-or syndromology-relying on careful phenotyping. While genomics might uncover variants not essential in the final clinical expression of disease, and metabolomics could point to a mixture of primary but also secondary changes in biochemical pathways, phenomics describes the clinically relevant manifestations and the full expression of the disease. In the current review we apply phenomics to the field of congenital disorders of glycosylation, focusing on recognizable differentiating findings in glycosylation disorders, characteristic dysmorphic features and malformations in PMM2-CDG, and overlapping patterns among the currently known glycosylation disorders based on their pathophysiological basis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ALG12\" OR \"Congenital disorder of glycosylation 1G\"",
+    "query.intr": "\"UDP-galactose\" OR \"UDP-alpha-D-galactose\" OR \"Udp galactose\" OR \"UDP-D-galactopyranose\" OR \"Uridinediphosphogalactose\" OR \"Uridine diphosphogalactose\" OR \"UDP-alpha-D-galactopyranose\" OR \"Uridine pyrophosphogalactose\" OR \"Uridine diphosphate galactose\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "229f48870bb9181361e5f70125af67425aba8c57745f6018650d78fe8f2d1028",
+   "fetched_at_utc": "2026-11-20T17:50:53Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

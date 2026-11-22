@@ -1,0 +1,423 @@
+{
+ "pair_id": "Q0082",
+ "gene": "GALNT3",
+ "intervention_id": "N:1543",
+ "intervention_name": "UDP",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q14435",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 3",
+    "Protein-UDP acetylgalactosaminyltransferase 3",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3"
+   ],
+   "alternative_short": [
+    "GalNAc-T3",
+    "pp-GaNTase 3"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Tumoral calcinosis, hyperphosphatemic, familial, 1"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17659",
+  "chebi_label": "UDP",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT3",
+   "Polypeptide N-acetylgalactosaminyltransferase 3",
+   "Polypeptide GalNAc transferase 3",
+   "Protein-UDP acetylgalactosaminyltransferase 3",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3",
+   "GalNAc-T3",
+   "pp-GaNTase 3"
+  ],
+  "intervention_terms": [
+   "Uridine diphosphate",
+   "uridine 5'-(trihydrogen diphosphate)",
+   "Uridine 5'-diphosphate"
+  ],
+  "condition_terms": [
+   "GALNT3",
+   "Tumoral calcinosis, hyperphosphatemic, familial, 1"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT3\" OR \"Polypeptide N-acetylgalactosaminyltransferase 3\" OR \"Polypeptide GalNAc transferase 3\" OR \"Protein-UDP acetylgalactosaminyltransferase 3\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3\" OR \"GalNAc-T3\" OR \"pp-GaNTase 3\") AND TITLE_ABS:(\"Uridine diphosphate\" OR \"uridine 5'-(trihydrogen diphosphate)\" OR \"Uridine 5'-diphosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 6,
+   "n_returned": 6,
+   "message": "",
+   "cache_key": "ce99e9a7869d1c6ede25c155fdeced4e1fd0495a3970064bf831efe4b9c36be5",
+   "fetched_at_utc": "2026-11-20T17:52:59Z"
+  },
+  "q2": {
+   "query": "(\"GALNT3\" OR \"Polypeptide N-acetylgalactosaminyltransferase 3\" OR \"Polypeptide GalNAc transferase 3\" OR \"Protein-UDP acetylgalactosaminyltransferase 3\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3\" OR \"GalNAc-T3\" OR \"pp-GaNTase 3\") AND (\"Uridine diphosphate\" OR \"uridine 5'-(trihydrogen diphosphate)\" OR \"Uridine 5'-diphosphate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 63,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "0579626c30ac24acddceb99a1b34f6fc4d82cf7ba9c9b0768b75f38a2e76dd9f",
+   "fetched_at_utc": "2026-11-20T17:52:59Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "38396954",
+    "pmid": "38396954",
+    "pmcid": "PMC10889289",
+    "doi": "10.3390/ijms25042275",
+    "year": "2024",
+    "first_publication_date": "2024-02-14",
+    "journal": "International journal of molecular sciences",
+    "title": "Runx2 Regulates Galnt3 and Fgf23 Expressions and Galnt3 Decelerates Osteoid Mineralization by Stabilizing Fgf23.",
+    "abstract": "Runx2 (runt related transcription factor 2) is an essential transcription factor for osteoblast proliferation and differentiation. Uridine diphosphate (UDP)-N-acetylgalactosamine (GalNAc): polypeptide GalNAc-transferase 3 (Galnt3) prevents proteolytic processing of fibroblast growth factor 23 (Fgf23), which is a hormone that regulates the serum level of phosphorus. Runx2 and Galnt3 were expressed in osteoblasts and osteocytes, and Fgf23 expression was restricted to osteocytes in bone. Overexpression and knock-down of Runx2 upregulated and downregulated, respectively, the expressions of Galnt3 and Fgf23, and Runx2 directly regulated the transcriptional activity of Galnt3 in reporter assays. The expressions of Galnt3 and Fgf23 in osteoblast-specific Runx2 knockout (Runx2fl/flCre) mice were about half those in Runx2fl/fl mice. However, the serum levels of phosphorus and intact Fgf23 in Runx2fl/flCre mice were similar to those in Runx2fl/fl mice. The trabecular bone volume was increased during aging in both male and female Galnt3-/- mice, but the osteoid was reduced. The markers for bone formation and resorption in Galnt3-/- mice were similar to the control in both sexes. Galnt3-/- mice exhibited hyperphosphatemia and hypercalcemia, and the intact Fgf23 was about 40% that of wild-type mice. These findings indicated that Runx2 regulates the expressions of Galnt3 and Fgf23 and that Galnt3 decelerates the mineralization of osteoid by stabilizing Fgf23.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "22042768",
+    "pmid": "22042768",
+    "pmcid": "",
+    "doi": "10.1093/glycob/cwr159",
+    "year": "2012",
+    "first_publication_date": "2011-10-31",
+    "journal": "Glycobiology",
+    "title": "Elucidation of the sugar recognition ability of the lectin domain of UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3 by using unnatural glycopeptide substrates.",
+    "abstract": "Mucin-type glycosylation [α-N-acetyl-D-galactosamine (α-GalNAc)-O-Ser/Thr] on proteins is initiated biosynthetically by 16 homologous isoforms of GalNAc-Ts (uridine diphosphate-GalNAc:polypeptide N-acetylgalactosaminyltransferases). All the GalNAc-Ts consist of a catalytic domain and a lectin domain. Previous reports of GalNAc-T assays toward peptides and α-GalNAc glycopeptides showed that the lectin domain recognized the sugar on the substrates and affected the reaction; however, the details are not clear. Here, we report a new strategy to give insight on the sugar recognition ability and the function of the GalNAc-T3 lectin domain using chemically synthesized natural-type (α-GalNAc-O-Thr) and unnatural-type [β-GalNAc-O-Thr, α-Fuc-O-Thr and β-GlcNAc-O-Thr] MUC5AC glycopeptides. GalNAc-T3 is one of isoforms expressed in various organs, its substrate specificity extensively characterized and its anomalous expression has been identified in several types of cancer (e.g. pancreas and stomach). The glycopeptides used in this study were designed based on a preliminary peptide assay with a sequence derived from the MUC5AC tandem repeat. Through GalNAc-T3 and lectin-inactivated GalNAc-T3, competition assays between the glycopeptide substrates and product analyses (MALDI-TOF MS, RP-HPLC and ETD-MS/MS), we show that the lectin domain strictly recognized GalNAc on the substrate and this specificity controlled the glycosylation pathway.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "14555840",
+    "pmid": "14555840",
+    "pmcid": "",
+    "doi": "10.1159/000072957",
+    "year": "2004",
+    "first_publication_date": "2004-01-01",
+    "journal": "Pathobiology : journal of immunopathology, molecular and cellular biology",
+    "title": "Expression of uridine diphosphate N-acetyl-alpha-D-galactosamine: polypeptide N-acetylgalactosaminyl transferase 3 in adenocarcinoma of the pancreas.",
+    "abstract": "Uridine diphosphate (UDP) N-acetyl-alpha-D-galactosamine:polypeptide N-acetylgalactosaminyl transferase 3 (GalNAc-T3), one of the enzymes that catalyze the initial glycosylation of mucin type O-linked proteins, was shown to associate with the differentiation of cancer cell lines and the prognosis of some kinds of cancers. In the present study, the association of GalNAc-T3 expression with clinicopathologic features of pancreatic adenocarcinoma and patients' survival was examined. The level of expression of GalNAc-T3 was analyzed immunohistochemically in paraffin-embedded tumor samples from surgically resected specimens of 59 patients with pancreatic ductal adenocarcinoma. The correlations of GalNAc-T3 expression with clinicopathologic features and prognosis were studied. Thirty-five tumors showed high- intensity GalNAc-T3 staining, whereas 24 showed low-intensity staining. A close association was observed between GalNAc-T3 staining intensity and histologic differentiation and the stage of the tumors. The low-intensity group showed a high rate of the poorly differentiated subtype (p < 0.001) and T4 of the pTNM staging system (p < 0.05). These findings indicate that the expression of GalNAc-T3 is associated with the differentiation and aggressiveness of ductal adenocarcinoma of the pancreas.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "19213845",
+    "pmid": "19213845",
+    "pmcid": "",
+    "doi": "10.1210/en.2008-0877",
+    "year": "2009",
+    "first_publication_date": "2009-02-12",
+    "journal": "Endocrinology",
+    "title": "Ablation of the Galnt3 gene leads to low-circulating intact fibroblast growth factor 23 (Fgf23) concentrations and hyperphosphatemia despite increased Fgf23 expression.",
+    "abstract": "Familial tumoral calcinosis is characterized by ectopic calcifications and hyperphosphatemia. The disease is caused by inactivating mutations in fibroblast growth factor 23 (FGF23), Klotho (KL), and uridine diphosphate-N-acetyl-alpha-D-galactosamine:polypeptide N-acetylgalactosaminyltransferase 3 (GALNT3). In vitro studies indicate that GALNT3 O-glycosylates a phosphaturic hormone, FGF23, and prevents its proteolytic processing, thereby allowing secretion of intact FGF23. In this study we generated mice lacking the Galnt3 gene, which developed hyperphosphatemia without apparent calcifications. In response to hyperphosphatemia, Galnt3-deficient mice had markedly increased Fgf23 expression in bone. However, compared with wild-type and heterozygous littermates, homozygous mice had only about half of circulating intact Fgf23 levels and higher levels of C-terminal Fgf23 fragments in bone. Galnt3-deficient mice also exhibited an inappropriately normal 1,25-dihydroxyvitamin D level and decreased alkaline phosphatase activity. Furthermore, renal expression of sodium-phosphate cotransporters and Kl were elevated in Galnt3-deficient mice. Interestingly, there were sex-specific phenotypes; only Galnt3-deficient males showed growth retardation, infertility, and significantly increased bone mineral density. In summary, ablation of Galnt3 impaired secretion of intact Fgf23, leading to decreased circulating Fgf23 and hyperphosphatemia, despite increased Fgf23 expression. Our findings indicate that Galnt3-deficient mice have a biochemical phenotype of tumoral calcinosis and provide in vivo evidence that Galnt3 plays an essential role in proper secretion of Fgf23 in mice.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "16940445",
+    "pmid": "16940445",
+    "pmcid": "",
+    "doi": "10.1210/jc.2006-1247",
+    "year": "2006",
+    "first_publication_date": "2006-08-29",
+    "journal": "The Journal of clinical endocrinology and metabolism",
+    "title": "Tumoral calcinosis presenting with eyelid calcifications due to novel missense mutations in the glycosyl transferase domain of the GALNT3 gene.",
+    "abstract": "Context Familial tumoral calcinosis (TC) is a rare autosomal recessive disorder characterized by metastatic calcifications, often periarticular. Biochemical findings include hyperphosphatemia, high 1,25-dihydroxyvitamin D levels, and elevated tubular maximum for phosphate reabsorption per deciliter of glomerular filtrate (TmP/GFR). TC is caused by biallelic mutations of the genes encoding either fibroblast growth factor 23 (FGF23) or uridine diphosphate-N-acetyl-alpha-D-galactosamine:polypeptide N-acetylgalactosaminyltransferase 3 (GalNAc transferase 3 or GALNT3). Objective The objective was to identify mutations in FGF23 or GALNT3 responsible for a mild TC phenotype by DNA sequencing and to determine serum FGF23 levels by ELISA. Patients or other participants The subject was a 25-yr-old Caucasian woman with eyelid calcifications and biochemical features of TC. Results Eyelid biopsy revealed superficial dermis calcifications. There was no history of metastatic calcifications, mineral homeostasis abnormalities, or renal dysfunction. Biochemistry revealed normal levels of calcium, creatinine, PTH, and 25-hydroxyvitamin D, with elevated phosphorous, TmP/GFR, and high normal 1,25-dihydroxyvitamin D levels. Intact FGF23 was undetectable (< 3 pg/ml), whereas C-terminal FGF23 was elevated (698.2 RU/ml). Mutation detection revealed compound heterozygosity for two novel mutations in the glycosyl transferase domain of the GALNT3 gene. Conclusion Previously reported GALNT3 mutations in TC have been null mutations. This study shows that missense mutations affecting the glycosyl transferase domain of GalNAc transferase 3 also cause TC. Elevated C-terminal FGF23 fragments with undetectable intact FGF23 suggest that the mutant enzyme lacks the ability to glycosylate FGF23 and that glycosylation by GalNAc transferase 3 is necessary for secretion of functional full-length FGF23.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "9737858",
+    "pmid": "9737858",
+    "pmcid": "",
+    "doi": "10.1021/bi981034a",
+    "year": "1998",
+    "first_publication_date": "1998-09-01",
+    "journal": "Biochemistry",
+    "title": "Structural analysis of peptide substrates for mucin-type O-glycosylation.",
+    "abstract": "The structures of three nine-residue peptide substrates that show differential kinetics of O-linked glycosylation catalyzed by distinct recombinant uridine diphosphate-N-acetylgalactosamine:polypeptide N-acetylgalactosaminyltransferases (GalNAc transferases) were investigated by NMR spectroscopy. A combined use of NMR data, molecular modeling techniques, and kinetic data may explain some structural features required for O-glycosylation of these substrates by two GalNAc transferases, GalNAc-T1 and GalNAc-T3. In the proposed model, the formation of an extended backbone structure at the threonine residue to be glycosylated is likely to enhance the O-glycosylation process. The segment of extended structure includes the reactive residue in a beta-like or an inverse gamma-turn conformation and flanking residues in a beta-strand conformation. The hydroxyl group of the threonine to be glycosylated is exposed to solvent, and both the amide proton and carbonyl oxygen of the peptide backbone are exposed to solvent. The exchange rate of the amide proton for the reactive threonine correlated well with substrate efficiency, leading us to hypothesize that this proton may serve as a donor for hydrogen bonding with the active site of the enzyme. The oxygens of the residue to be glycosylated and several flanking residues may also be involved in a set of hydrogen bonds with the GalNAc-T1 and -T3 transferases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41993969",
+    "pmid": "41993969",
+    "pmcid": "PMC13082825",
+    "doi": "10.3892/br.2026.2137",
+    "year": "2026",
+    "first_publication_date": "2026-03-26",
+    "journal": "Biomedical reports",
+    "title": "Research progress in the role and mechanism of GALNT3 in human diseases (Review).",
+    "abstract": "Protein glycosylation is a crucial post-translational modification. Polypeptide N-acetylgalactosaminyltransferase 3 (GALNT3) is a glycosyltransferase that plays an essential role in various human diseases by modifying proteins, including fibroblast growth factor 23 and mucins. In non-tumor conditions, mutations in GALNT3 result in hyperphosphatemia in familial tumoral calcinosis, and its dysregulation has been linked to coronary artery disease. Notably, GALNT3 plays a seemingly opposing role in influenza A virus infection by potentially aiding early viral replication, and later exerting antiviral effects. In cancer, the functions of GALNT3 vary by context: it acts as a tumor suppressor in lung cancer but promotes tumor progression in colorectal and ovarian cancer. GALNT3 plays a context-dependent, dual role by exerting both tumor-suppressive and tumor-promoting functions in specific subtypes of pancreatic and breast cancers. This duality is influenced by the tissue environment, substrate specificity, and regulatory networks. Therefore, GALNT3 is emerging as a promising biomarker and therapeutic target across different pathological conditions owing to its pivotal role in disease processes.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41595542",
+    "pmid": "41595542",
+    "pmcid": "PMC12838155",
+    "doi": "10.3390/biomedicines14010005",
+    "year": "2025",
+    "first_publication_date": "2025-12-19",
+    "journal": "Biomedicines",
+    "title": "GalNAc-Transferases in Cancer.",
+    "abstract": "Background/Objectives: The polypeptide N-acetylgalactosaminyltransferase (GALNT) family initiates mucin-type O-glycosylation, a post-translational modification that plays a pivotal role in cellular signaling, adhesion, and immune evasion. Dysregulated GALNT expression has been increasingly implicated in carcinogenesis. Methods: We reviewed the literature on the expression, function, and clinical relevance of GALNT isoforms across various cancers, with a focus on their mechanistic roles, biomarker potential, and therapeutic implications. Results: Aberrant GALNT expression is observed in numerous malignancies, including breast, colorectal, gastric, lung, ovarian, and hepatocellular carcinomas. Isoforms such as GALNT1, -T2, -T3, and -T14 contribute to tumorigenesis by modulating the glycosylation of mucins such as Mucin-1 (MUC1), epithelial growth factor receptors (EGFR), and other signaling proteins. These alterations promote cancer cell proliferation, metastasis, epithelial-mesenchymal transition (EMT), and chemoresistance. Deranged GALNT expression is frequently associated with poor prognosis, and certain GALNT genotypes predict treatment response. However, functional redundancy among isoforms poses challenges for selective targeting. Conclusions: Despite their strong potential as modulators of cancer progression, GALNTs face substantial limitations in terms of substrate identification, mechanistic clarity, immune relevance, and therapeutic tractability. Overcoming these challenges requires advanced glycoproteomics, development of isoform-specific tools, and integrated studies across cancer and immunology to fully harness GALNT biology for clinical benefit.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41227294",
+    "pmid": "41227294",
+    "pmcid": "PMC12609975",
+    "doi": "10.3390/cells14211649",
+    "year": "2025",
+    "first_publication_date": "2025-10-22",
+    "journal": "Cells",
+    "title": "Modelling Osteoporosis in Pre-Clinical Research-Challenges, Trends and New Approaches.",
+    "abstract": "Osteoporosis is a bone disease characterized by low bone mass and changes in bone architecture, often leading to fractures and thereby decreased functional status in affected patients. About 200 million people worldwide suffer from osteoporosis, with women being affected earlier in life and more often than men. Various factors, such as genetic background, comorbidities, alcohol abuse, and medications such as glucocorticoids, are known to contribute to the development of osteoporosis. Due to the changing demographics, osteoporosis is becoming increasingly prevalent, and with this, the rate of fractures is expected to increase in the coming years. To investigate therapeutic options for treatment and to elucidate disease-causing mechanisms, various in vivo and in vitro osteoporosis models have been developed. In vivo models, in particular small animal models, remain the gold standard for osteoporosis research and the most used model to illustrate osteoporosis is the ovariectomized mouse. While in vivo models largely reflect the systemic and biological conditions, the transferability of findings to human patients is low and ethical concerns for laboratory animals must be considered. Thanks to tremendous technological improvements, such as on-a-chip platforms and high-end bioreactor systems, sophisticated in vitro models are of growing interest. These models offer the possibility of using complex cell systems, human cells from single donors, and 3D models, thus bridging the transferability gap, providing a platform for the introduction of personalized precision medicine, and ultimately replacing animal testing. Here, we summarize and discuss recent in vivo, in vitro, and in silico osteoporosis research approaches.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41278200",
+    "pmid": "41278200",
+    "pmcid": "PMC12634604",
+    "doi": "10.3389/fcell.2025.1661846",
+    "year": "2025",
+    "first_publication_date": "2025-11-07",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "ER-resident proteins are key players in cartilage and bone homeostasis.",
+    "abstract": "Hyaline cartilage is essential for bone formation and joint function. It contains a dense extracellular matrix that is produced in the ER of chondrocytes. Therefore, the ER contains a complex machinery of enzymes including chaperones, glycosyltransferases and hydroxylases that control folding, modification and secretion of newly synthesized matrix proteins. Loss or malfunction of ER-resident chaperones and proteins leads to misfolding and accumulation of matrix proteins in the ER. This causes ER stress and disrupts crucial cellular processes including chondrocyte differentiation, signaling and matrix production. During skeletal development, deficiency of ER chaperones disrupts cartilage and bone formation by impairing the folding and maturation of collagens and other matrix proteins, causing chondrodysplasia, pseudoachondroplasia and other skeletal diseases. Loss of ER-resident chaperones also impairs the integrity and stability of the cartilage matrix, promoting its degeneration during osteoarthritis. Due to the complexity of the ER protein processing machinery, the specific roles of ER-resident proteins in cartilage and bone homeostasis largely remain elusive. This review provides an overview of the most common ER-resident proteins and our current understanding of their function in cartilage homeostasis and disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36824040",
+    "pmid": "36824040",
+    "pmcid": "PMC10729283",
+    "doi": "10.1002/jbmr.4795",
+    "year": "2023",
+    "first_publication_date": "2023-03-13",
+    "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+    "title": "Rare and Common Variants in GALNT3 May Affect Bone Mass Independently of Phosphate Metabolism.",
+    "abstract": "Anabolic treatment options for osteoporosis remain limited. One approach to discovering novel anabolic drug targets is to identify genetic causes of extreme high bone mass (HBM). We investigated a pedigree with unexplained HBM within the UK HBM study, a national cohort of probands with HBM and their relatives. Whole exome sequencing (WES) in a family with HBM identified a rare heterozygous missense variant (NM_004482.4:c.1657C > T, p.Arg553Trp) in GALNT3, segregating appropriately. Interrogation of data from the UK HBM study and the Anglo-Australasian Osteoporosis Genetics Consortium (AOGC) revealed an unrelated individual with HBM with another rare heterozygous variant (NM_004482.4:c.831 T > A, p.Asp277Glu) within the same gene. In silico protein modeling predicted that p.Arg553Trp would disrupt salt-bridge interactions, causing instability of GALNT3, and that p.Asp277Glu would disrupt manganese binding and consequently GALNT3 catalytic function. Bi-allelic loss-of-function GALNT3 mutations alter FGF23 metabolism, resulting in hyperphosphatemia and causing familial tumoral calcinosis (FTC). However, bone mineral density (BMD) in FTC cases, when reported, has been either normal or low. Common variants in the GALNT3 locus show genome-wide significant associations with lumbar, femoral neck, and total body BMD. However, no significant associations with BMD are observed at loci coding for FGF23, its receptor FGFR1, or coreceptor klotho. Mendelian randomization analysis, using expression quantitative trait loci (eQTL) data from primary human osteoblasts and genome-wide association studies data from UK Biobank, suggested increased expression of GALNT3 reduces total body, lumbar spine, and femoral neck BMD but has no effect on phosphate concentrations. In conclusion, rare heterozygous loss-of-function variants in GALNT3 may cause HBM without altering phosphate concentration. These findings suggest that GALNT3 may affect BMD through pathways other than FGF23 regulation, the identification of which may yield novel anabolic drug targets for osteoporosis. © 2023 The Authors. Journal of Bone and Mineral Research published by Wiley Periodicals LLC on behalf of American Society for Bone and Mineral Research (ASBMR).",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38020290",
+    "pmid": "38020290",
+    "pmcid": "PMC10660188",
+    "doi": "10.3892/ol.2023.14131",
+    "year": "2023",
+    "first_publication_date": "2023-11-03",
+    "journal": "Oncology letters",
+    "title": "GALNT12 promotes fibrosarcoma growth by accelerating YAP1 nuclear localization.",
+    "abstract": "Fibrosarcoma is a highly malignant type of soft tissue sarcoma that currently lacks effective treatment options. Polypeptide N-acetylgalactosaminyltransferase 12 (GALNT12) belongs to the uridine diphosphate N-acetylgalactosamine gene family, which is involved in numerous biological processes of diseases, such as tumor progression. Its upregulated expression is closely associated with the development of colorectal cancer. However, research on the role of GALNT12 in fibrosarcoma is currently limited. The present study aimed to assess the expression and biological function of GALNT12 in fibrosarcoma. Patient data and tissue samples were collected and public datasets were obtained from the Gene Expression Omnibus (GSE24369 and GSE21124). Immunofluorescence assays were performed to observe the cellular localization of GALNT12. GALNT12 expression was measured using reverse transcription-quantitative PCR, western blotting and immunohistochemistry. Small interfering RNAs were constructed to knock down GALNT12 expression in HT-1080 cells. Cell Counting Kit-8 and EdU assays were used to assess fibrosarcoma cell proliferation. Wound healing and Transwell assays were used to detect migration. Gene set enrichment analysis was performed to identify key pathways. Paired and unpaired Student's t-test, Fisher's exact test and one-way ANOVA (followed by Tukey's Honest Significant Difference test) were used to analyze the data. It was demonstrated that GALNT12 expression was upregulated in both fibrosarcoma cell lines and tissue samples and predicted poor patient prognosis. In vitro experiments demonstrated that high GALNT12 expression levels significantly increased HT-1080 cell proliferation and migration. Furthermore, it was demonstrated that high GALNT12 expression levels were closely associated with the yes1 associated transcriptional regulator (YAP1) signaling pathway. Knockdown of GALNT12 inhibited YAP1 nuclear translocation, which affected activation of key downstream genes including AMOTL2, BIRC5 and CYR61. Therefore, the present study demonstrated that GALNT12 promoted fibrosarcoma progression. GALNT12 could be a potential biomarker for this disease and may potentially provide new ideas for targeted therapy of fibrosarcoma in the future.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41931467",
+    "pmid": "41931467",
+    "pmcid": "PMC13154189",
+    "doi": "10.1021/jasms.6c00005",
+    "year": "2026",
+    "first_publication_date": "2026-04-03",
+    "journal": "Journal of the American Society for Mass Spectrometry",
+    "title": "Mass Spectrometry-Based Proteomics Methods for Systematic Identification and Quantification of Protein O-Glycosylation in Complex Biological Samples.",
+    "abstract": "Protein O-glycosylation is one of the most common and important modifications in human cells. It regulates protein folding, trafficking, stability, and interactions with other molecules, and its dysregulation is directly related to numerous diseases such as cancer and neurodegenerative diseases. Modern mass spectrometry (MS)-based proteomics provides a unique opportunity to systematically characterize O-glycosylated proteins. However, it is still extremely challenging due to the low abundance of many glycoproteins, the heterogeneity of O-glycans, and the complexity of biological samples. In this review, we discuss recent advances in MS-based proteomics methods designed to overcome the challenges for global and site-specific characterization of protein O-glycosylation. We begin with an overview of the biosynthetic pathways underlying the major classes of protein O-glycosylation. Then, we discuss different methods to enrich O-glycopeptides with diverse structures of O-glycans. Furthermore, various MS dissociation techniques for intact glycopeptide profiling are covered. In addition, different quantitative approaches are included for studying protein O-glycosylation in biological and biomedical research. We also discuss computational tools for intact O-glycopeptide identification, highlighting the challenges in search space requirement, false discovery rate control, and glycosylation site localization. The advancements of MS-based glycoproteomics are critical for gaining insights into the critical roles of protein O-glycosylation in biology and human disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31932717",
+    "pmid": "31932717",
+    "pmcid": "PMC7923394",
+    "doi": "10.1038/s41589-019-0444-x",
+    "year": "2020",
+    "first_publication_date": "2020-01-13",
+    "journal": "Nature chemical biology",
+    "title": "Molecular basis for fibroblast growth factor 23 O-glycosylation by GalNAc-T3.",
+    "abstract": "Polypeptide GalNAc-transferase T3 (GalNAc-T3) regulates fibroblast growth factor 23 (FGF23) by O-glycosylating Thr178 in a furin proprotein processing motif RHT178R↓S. FGF23 regulates phosphate homeostasis and deficiency in GALNT3 or FGF23 results in hyperphosphatemia and familial tumoral calcinosis. We explored the molecular mechanism for GalNAc-T3 glycosylation of FGF23 using engineered cell models and biophysical studies including kinetics, molecular dynamics and X-ray crystallography of GalNAc-T3 complexed to glycopeptide substrates. GalNAc-T3 uses a lectin domain mediated mechanism to glycosylate Thr178 requiring previous glycosylation at Thr171. Notably, Thr178 is a poor substrate site with limiting glycosylation due to substrate clashes leading to destabilization of the catalytic domain flexible loop. We suggest GalNAc-T3 specificity for FGF23 and its ability to control circulating levels of intact FGF23 is achieved by FGF23 being a poor substrate. GalNAc-T3's structure further reveals the molecular bases for reported disease-causing mutations. Our findings provide an insight into how GalNAc-T isoenzymes achieve isoenzyme-specific nonredundant functions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39328774",
+    "pmid": "39328774",
+    "pmcid": "PMC11423303",
+    "doi": "10.1021/jacsau.4c00633",
+    "year": "2024",
+    "first_publication_date": "2024-09-11",
+    "journal": "JACS Au",
+    "title": "Rational Design of Dual-Domain Binding Inhibitors for N-Acetylgalactosamine Transferase 2 with Improved Selectivity over the T1 and T3 Isoforms.",
+    "abstract": "The GalNAc-transferase (GalNAc-T) family, consisting of 20 isoenzymes, regulates the O-glycosylation process of mucin glycopeptides by transferring GalNAc units to serine/threonine residues. Dysregulation of specific GalNAc-Ts is associated with various diseases, making these enzymes attractive targets for drug development. The development of inhibitors is key to understanding the implications of GalNAc-Ts in human diseases. However, developing selective inhibitors for individual GalNAc-Ts represents a major challenge due to shared structural similarities among the isoenzymes and some degree of redundancy among the natural substrates. Herein, we report the development of a GalNAc-T2 inhibitor with higher potency compared to those of the T1 and T3 isoforms. The most promising candidate features bivalent GalNAc and thiophene moieties on a peptide chain, enabling binding to both the lectin and catalytic domains of the enzyme. The binding mode was confirmed by competitive saturation transfer difference NMR experiments and validated through molecular dynamics simulations. The inhibitor demonstrated an IC50 of 21.4 μM for GalNAc-T2, with 8- and 32-fold higher selectivity over the T3 and T1 isoforms, respectively, representing a significant step forward in the synthesis of specific GalNAc-T inhibitors tailored to the unique structural features of the targeted isoform.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT3\" OR \"Tumoral calcinosis, hyperphosphatemic, familial, 1\"",
+    "query.intr": "\"Uridine diphosphate\" OR \"uridine 5'-(trihydrogen diphosphate)\" OR \"Uridine 5'-diphosphate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "38d80ea05d8d205d555250610b3f73ec6b116545f246feafca32596946bea58f",
+   "fetched_at_utc": "2026-11-20T17:52:59Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

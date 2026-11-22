@@ -1,0 +1,116 @@
+{
+ "pair_id": "Q0066",
+ "gene": "ALDOB",
+ "intervention_id": "N:1390",
+ "intervention_name": "pseudomonine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "P05062",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Liver-type aldolase"
+   ],
+   "alternative_short": [],
+   "recommended": "Fructose-bisphosphate aldolase B",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "ALDB"
+  ],
+  "uniprot_disorders": [
+   "Hereditary fructose intolerance"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:196587",
+  "chebi_label": "pseudomonine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "ALDOB",
+   "Fructose-bisphosphate aldolase B",
+   "ALDB",
+   "Liver-type aldolase"
+  ],
+  "intervention_terms": [
+   "pseudomonine",
+   "2-hydroxy-N-{(4S,5S)-2-[2-(1H-imidazol-4-yl)ethyl]-5-methyl-3-oxo-1,2-oxazolidin-4-yl}benzamide",
+   "2-hydroxy-N-[(4S,5S)-2-[2-(1H-imidazol-4-yl)ethyl]-5-methyl-3-oxo-4-isoxazolidinyl]benzamide"
+  ],
+  "condition_terms": [
+   "ALDOB",
+   "Hereditary fructose intolerance"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ALDOB\" OR \"Fructose-bisphosphate aldolase B\" OR \"ALDB\" OR \"Liver-type aldolase\") AND TITLE_ABS:(\"pseudomonine\" OR \"2-hydroxy-N-{(4S,5S)-2-[2-(1H-imidazol-4-yl)ethyl]-5-methyl-3-oxo-1,2-oxazolidin-4-yl}benzamide\" OR \"2-hydroxy-N-[(4S,5S)-2-[2-(1H-imidazol-4-yl)ethyl]-5-methyl-3-oxo-4-isoxazolidinyl]benzamide\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "865157e7d85266800a7ea594883b39fad8e8ee08c7a8b5ce281356c9ceb01268",
+   "fetched_at_utc": "2026-11-20T17:51:58Z"
+  },
+  "q2": {
+   "query": "(\"ALDOB\" OR \"Fructose-bisphosphate aldolase B\" OR \"ALDB\" OR \"Liver-type aldolase\") AND (\"pseudomonine\" OR \"2-hydroxy-N-{(4S,5S)-2-[2-(1H-imidazol-4-yl)ethyl]-5-methyl-3-oxo-1,2-oxazolidin-4-yl}benzamide\" OR \"2-hydroxy-N-[(4S,5S)-2-[2-(1H-imidazol-4-yl)ethyl]-5-methyl-3-oxo-4-isoxazolidinyl]benzamide\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "53856ddd45eb1659258e153a36ef9533f4602f94bf74f439142b73868b99e81a",
+   "fetched_at_utc": "2026-11-20T17:52:26Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ALDOB\" OR \"Hereditary fructose intolerance\"",
+    "query.intr": "\"pseudomonine\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "6178c894f97710222ade5447b1c77bbbfb964c4a1e89db2f64077485465b4caa",
+   "fetched_at_utc": "2026-11-20T17:52:27Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "2-hydroxy-N-{(4S,5S)-2-[2-(1H-imidazol-4-yl)ethyl]-5-methyl-3-oxo-1,2-oxazolidin-4-yl}benzamide",
+     "reason": "the service answered 'too complicated query'"
+    },
+    {
+     "field": "intervention",
+     "term": "2-hydroxy-N-[(4S,5S)-2-[2-(1H-imidazol-4-yl)ethyl]-5-methyl-3-oxo-4-isoxazolidinyl]benzamide",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

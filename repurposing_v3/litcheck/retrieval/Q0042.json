@@ -1,0 +1,422 @@
+{
+ "pair_id": "Q0042",
+ "gene": "TUSC3",
+ "intervention_id": "N:1062",
+ "intervention_name": "H+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q13454",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Magnesium uptake/transporter TUSC3",
+    "Protein N33",
+    "Tumor suppressor candidate 3"
+   ],
+   "alternative_short": [],
+   "recommended": "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3",
+   "recommended_short": [
+    "Oligosaccharyl transferase subunit TUSC3"
+   ]
+  },
+  "gene_synonyms": [
+   "N33"
+  ],
+  "uniprot_disorders": [
+   "Intellectual developmental disorder, autosomal recessive 7"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:24636",
+  "chebi_label": "proton",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TUSC3",
+   "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3",
+   "Oligosaccharyl transferase subunit TUSC3",
+   "Magnesium uptake/transporter TUSC3",
+   "Protein N33",
+   "Tumor suppressor candidate 3"
+  ],
+  "intervention_terms": [
+   "proton",
+   "protium",
+   "protium(1+)"
+  ],
+  "condition_terms": [
+   "TUSC3",
+   "Intellectual developmental disorder, autosomal recessive 7"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TUSC3\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3\" OR \"Oligosaccharyl transferase subunit TUSC3\" OR \"Magnesium uptake/transporter TUSC3\" OR \"Protein N33\" OR \"Tumor suppressor candidate 3\") AND TITLE_ABS:(\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "56d196042a578c4b68f5190c28a20906f4f10a1ca4b23a29284cbb90f466f69b",
+   "fetched_at_utc": "2026-11-20T17:49:41Z"
+  },
+  "q2": {
+   "query": "(\"TUSC3\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3\" OR \"Oligosaccharyl transferase subunit TUSC3\" OR \"Magnesium uptake/transporter TUSC3\" OR \"Protein N33\" OR \"Tumor suppressor candidate 3\") AND (\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 62,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "a9df386677970786970f50c865c0bc264a1ef9ac57c8acc1e15e43d60da65634",
+   "fetched_at_utc": "2026-11-20T17:49:51Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42193055",
+    "pmid": "42193055",
+    "pmcid": "PMC13204733",
+    "doi": "10.3390/cimb48050450",
+    "year": "2026",
+    "first_publication_date": "2026-04-25",
+    "journal": "Current issues in molecular biology",
+    "title": "Proton Irradiation Induces Differential Cellular Responses and Proteomic Signatures in Chondrosarcoma and Chondrocytes.",
+    "abstract": "Chondrosarcoma (CHS), the second most common primary malignant cartilage tumor, is largely resistant to conventional therapies, making surgical resection the standard treatment. Proton therapy offers a physical advantage through the Bragg peak, enabling targeted irradiation while sparing surrounding tissues. However, differential biological responses between malignant and normal cartilage cells remain poorly understood. In this study, CHS SW1353 cells and normal chondrocytes (MC615) were exposed to proton irradiation. Biological responses were assessed via clonogenic survival, cell viability, apoptosis (caspase 3/7), micronucleus formation, cell cycle profiling, and oxidative stress markers. Proteomic changes were analyzed using mass spectrometry and bioinformatics. CHS cells exhibited higher radioresistance (D10 = 6.45 Gy) than normal chondrocytes (D10 = 5.08 Gy), oxidative stress adaptation, G1 arrest and proteomic plasticity, whereas normal chondrocytes displayed increased oxidative stress, extracellular matrix fragility and impaired integrin signaling. Notably, the tumor-specific increased levels of Tyrosine-protein kinase Fyn and Yes1-associated transcriptional regulator (YAP1) signaling suggest molecular drivers of radioresistance. Overall, proton irradiation elicits distinct biological and proteomic responses in malignant versus normal cartilage cells. These findings highlight potential radiosensitization targets, including Fyn/Src and YAP1/Hippo pathways, while underscoring the need to optimize proton therapy to enhance tumor control while minimizing damage to healthy cartilage.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "20301507",
+    "pmid": "20301507",
+    "pmcid": "",
+    "doi": "",
+    "year": "1993",
+    "first_publication_date": "2017-01-12",
+    "journal": "University of Washington, Seattle, Seattle (WA)",
+    "title": "Congenital Disorders of N-Linked Glycosylation and Multiple Pathway Overview – RETIRED CHAPTER, FOR HISTORICAL REFERENCE ONLY",
+    "abstract": "NOTE: THIS PUBLICATION HAS BEEN RETIRED. THIS ARCHIVAL VERSION IS FOR HISTORICAL REFERENCE ONLY, AND THE INFORMATION MAY BE OUT OF DATE. Many human disorders of glycosylation pathways have now been identified; they include defects in synthetic pathways for N-linked oligosaccharides, O-linked oligosaccharides, shared substrates, glycophosphatidylinositol (GPI) anchors, and dolichols. This overview will focus on disorders of the N-linked glycan synthetic pathway and some disorders that overlap this metabolic network (multiple-pathway disorders). The purpose of this overview is to: 1.. Describe the clinical characteristics of congenital disorders of N-linked glycosylation; 2.. Review the causes of congenital disorders of N-linked glycosylation; 3.. Provide an evaluation strategy to identify the genetic cause of congenital disorders of glycosylation in a proband; 4.. Inform (when possible) management; 5.. Inform genetic counseling of family members of a proband with congenital disorders of N-linked glycosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Book",
+     "Review"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "43030278",
+    "pmid": "43030278",
+    "pmcid": "PMC13765440",
+    "doi": "10.3390/nu18213651",
+    "year": "2026",
+    "first_publication_date": "2026-11-03",
+    "journal": "Nutrients",
+    "title": "Mechanisms of Magnesium Transport Through Cell Membranes: The Primacy of the Free Divalent Cation and Implications for Magnesium Supplementation.",
+    "abstract": "Magnesium (Mg2+) is the second most abundant intracellular cation and an essential cofactor for more than 600 enzymatic reactions. Commercial claims that particular magnesium salts preferentially deliver magnesium to the brain, heart or muscle raise a mechanistic question: do established transport pathways support selective delivery of an intact magnesium complex? This narrative review examines the dissolution of magnesium salts in the gastrointestinal tract, paracellular and transcellular intestinal absorption, plasma magnesium speciation, the transport and regulatory proteins involved in cellular magnesium handling, and selected formulation-comparison studies. Magnesium is absorbed as the free divalent cation Mg2+, and the anion of an ingested salt is handled independently. In plasma, approximately 55% of magnesium is ionised, 30% is bound to albumin and 15% is complexed with small anions. All characterised magnesium transport proteins, including TRPM6, TRPM7, SLC41A1, CNNM proteins, MagT1 and MRS2, handle the free Mg2+ ion. The literature reviewed does not establish a pathway that recognises an ingested magnesium-ligand complex and delivers it selectively to a particular organ. Supplements may nevertheless differ in dissolution, gastrointestinal tolerability, systemic exposure and independent effects of the anion. Claims of organ-specific magnesium delivery based on salt form therefore lack a demonstrated mechanistic basis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39518074",
+    "pmid": "39518074",
+    "pmcid": "PMC11544870",
+    "doi": "10.3390/cancers16213635",
+    "year": "2024",
+    "first_publication_date": "2024-10-29",
+    "journal": "Cancers",
+    "title": "Evolution of Molecular Biomarkers and Precision Molecular Therapeutic Strategies in Glioblastoma.",
+    "abstract": "Glioblastoma is the most commonly occurring malignant brain tumor, with a high mortality rate despite current treatments. Its classification has evolved over the years to include not only histopathological features but also molecular findings. Given the heterogeneity of glioblastoma, molecular biomarkers for diagnosis have become essential for initiating treatment with current therapies, while new technologies for detecting specific variations using computational tools are being rapidly developed. Advances in molecular genetics have made possible the creation of tailored therapies based on specific molecular targets, with various degrees of success. This review provides an overview of the latest advances in the fields of histopathology and radiogenomics and the use of molecular markers for management of glioblastoma, as well as the development of new therapies targeting the most common molecular markers. Furthermore, we offer a summary of the results of recent preclinical and clinical trials to recognize the current trends of investigation and understand the possible future directions of molecular targeted therapies in glioblastoma.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41554664",
+    "pmid": "41554664",
+    "pmcid": "PMC12815614",
+    "doi": "10.1002/jimd.70133",
+    "year": "2026",
+    "first_publication_date": "2026-01-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "CDG due to Defective Membrane Transporters: Update.",
+    "abstract": "Congenital disorders of glycosylation are genetic defects in the glycoprotein and glycolipid glycan assembly and attachment. Some 200 CDG have been reported since the first clinical description in 1980. Most CDG are enzymatic deficiencies, but 13 (6.5%) are defects in the ER, Golgi apparatus (GA), and plasma membrane transporters. This review provides an update on the clinical, biochemical, genetic, and therapeutic aspects of these disorders and on animal models. Defects in other cellular trafficking mechanisms have been excluded from this update.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31511384",
+    "pmid": "31511384",
+    "pmcid": "PMC6854512",
+    "doi": "10.1128/jvi.01443-19",
+    "year": "2019",
+    "first_publication_date": "2019-11-13",
+    "journal": "Journal of virology",
+    "title": "Comprehensive Interactome Analysis Reveals that STT3B Is Required for N-Glycosylation of Lassa Virus Glycoprotein.",
+    "abstract": "Lassa virus (LASV) is the causative agent of a fatal hemorrhagic fever in humans. The glycoprotein (GP) of LASV mediates viral entry into host cells, and correct processing and modification of GP by host factors is a prerequisite for virus replication. Here, using an affinity purification-coupled mass spectrometry (AP-MS) strategy, 591 host proteins were identified as interactors of LASV GP. Gene ontology analysis was performed to functionally annotate these proteins, and the oligosaccharyltransferase (OST) complex was highly enriched. Functional studies conducted by using CRISPR-Cas9-mediated knockouts showed that STT3A and STT3B, the two catalytically active isoforms of the OST complex, are essential for the propagation of the recombinant arenavirus rLCMV/LASV glycoprotein precursor, mainly via affecting virus infectivity. Knockout of STT3B, but not STT3A, caused hypoglycosylation of LASV GP, indicating a preferential requirement of LASV for the STT3B-OST isoform. Furthermore, double knockout of magnesium transporter 1 (MAGT1) and tumor suppressor candidate 3 (TUSC3), two specific subunits of STT3B-OST, also caused hypoglycosylation of LASV GP and affected virus propagation. Site-directed mutagenesis analysis revealed that the oxidoreductase CXXC active-site motif of MAGT1 or TUSC3 is essential for the glycosylation of LASV GP. NGI-1, a small-molecule OST inhibitor, can effectively reduce virus infectivity without affecting cell viability. The STT3B-dependent N-glycosylation of GP is conserved among other arenaviruses, including both the Old World and New World groups. Our study provided a systematic view of LASV GP-host interactions and revealed the preferential requirement of STT3B for LASV GP N-glycosylation.IMPORTANCE Glycoproteins play vital roles in the arenavirus life cycle by facilitating virus entry and participating in the virus budding process. N-glycosylation of GPs is responsible for their proper functioning; however, little is known about the host factors on which the virus depends for this process. In this study, a comprehensive LASV GP interactome was characterized, and further study revealed that STT3B-dependent N-glycosylation was preferentially required by arenavirus GPs and critical for virus infectivity. The two specific thioredoxin subunits of STT3B-OST MAGT1 and TUSC3 were found to be essential for the N-glycosylation of viral GP. NGI-1, a small-molecule inhibitor of OST, also showed a robust inhibitory effect on arenavirus. Our study provides new insights into LASV GP-host interactions and extends the potential targets for the development of novel therapeutics against Lassa fever in the future.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42260303",
+    "pmid": "42260303",
+    "pmcid": "PMC13246759",
+    "doi": "10.1038/s42003-026-10467-7",
+    "year": "2026",
+    "first_publication_date": "2026-06-09",
+    "journal": "Communications biology",
+    "title": "Molecular insights into DNA damage response plasticity in glioma stem cells.",
+    "abstract": "High-grade gliomas frequently recur after radiotherapy and temozolomide because tumor cells can adapt to sustained DNA damage. This Review discusses how glioma stem cells contribute to this resistance by rewiring the DNA damage response rather than simply increasing DNA repair efficiency. We examine how checkpoint signaling, replication stress tolerance, DNA repair pathway choice, chromatin and RNA-based regulation, translational control, metabolism and microenvironmental cues cooperate to preserve survival under genotoxic stress. By integrating these mechanisms, we define DNA damage response plasticity as an adaptive network that supports tumor persistence and recurrence, while exposing vulnerabilities that may guide more effective therapeutic strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31487305",
+    "pmid": "31487305",
+    "pmcid": "PMC6728017",
+    "doi": "10.1371/journal.pone.0220995",
+    "year": "2019",
+    "first_publication_date": "2019-09-05",
+    "journal": "PloS one",
+    "title": "A systems biology approach towards the identification of candidate therapeutic genes and potential biomarkers for Parkinson's disease.",
+    "abstract": "Parkinson's disease (PD) is an irreversible and incurable multigenic neurodegenerative disorder. It involves progressive loss of mid brain dopaminergic neurons in the substantia nigra pars compacta (SN). We compared brain gene expression profiles with those from the peripheral blood cells of a separate sample of PD patients to identify disease-associated genes. Here, we demonstrate the use of gene expression profiling of brain and blood for detecting valid targets and identifying early PD biomarkers. Implementing this systematic approach, we discovered putative PD risk genes in brain, delineated biological processes and molecular functions that may be particularly disrupted in PD and also identified several putative PD biomarkers in blood. 20 of the differentially expressed genes in SN were also found to be differentially expressed in the blood. Further application of this methodology to other brain regions and neurological disorders should facilitate the discovery of highly reliable and reproducible candidate risk genes and biomarkers for PD. The identification of valid peripheral biomarkers for PD may ultimately facilitate early identification, intervention, and prevention efforts as well.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41026912",
+    "pmid": "41026912",
+    "pmcid": "PMC7619124",
+    "doi": "10.1152/physrev.00001.2024",
+    "year": "2026",
+    "first_publication_date": "2025-09-30",
+    "journal": "Physiological reviews",
+    "title": "The SLC-ome of membrane transport: from molecular discovery to physiology and clinical applications.",
+    "abstract": "Membrane transporters are essential for human health, mediating the movement of nutrients, electrolytes, metabolites, and other molecules across cellular and organellar membranes. Genes encoding these proteins account for approximately 5.2% of the human protein-coding genome. Nearly half of these belong to the solute carriers (SLC) supergroup, the largest class of membrane transport proteins, collectively termed the \"SLC-ome.\" The current SLC-ome comprises 464 SLCs organized into 76 SLC families, of which 24% (111 SLCs) remain orphan transporters with unknown or incompletely characterized function. An additional 52 SLC-like proteins bring the total to 516 membrane transport proteins. SLCs function as molecular gatekeepers, and their dysfunction contributes to a wide spectrum of human diseases, including cancer, diabetes, and immunological, cardiovascular, and neurodegenerative disorders. Pathological consequences of SLC defects include hypertension, hyperglycemia, hypercholesterolemia, nutritional deficiencies, metal ion imbalance, oxidative stress, and dysfunction of mitochondria, lysosomes, endoplasmic reticulum, and Golgi apparatus. In addition, genetic defects in SLCs are the cause of many rare diseases. Several SLCs require additional subunits to form functional heteromeric complexes, while others exhibit additional or alternative roles, such as acting as transceptors. In this review, we provide updated physiological, structural, mechanistic, and pharmacological insights for each of the 516 human SLC and SLC-like proteins. We also summarize their classification, structural architecture, transport mechanisms, and pharmaceutical relevance and present the most recent SLC gene nomenclature assignments approved by the HUGO Gene Nomenclature Committee (HGNC).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32316603",
+    "pmid": "32316603",
+    "pmcid": "PMC7226087",
+    "doi": "10.3390/biom10040624",
+    "year": "2020",
+    "first_publication_date": "2020-04-17",
+    "journal": "Biomolecules",
+    "title": "Structural Insight into the Mechanism of N-Linked Glycosylation by Oligosaccharyltransferase.",
+    "abstract": "Asparagine-linked glycosylation, also known as N-linked glycosylation is an essential and highly conserved post-translational protein modification that occurs in all three domains of life. This modification is essential for specific molecular recognition, protein folding, sorting in the endoplasmic reticulum, cell-cell communication, and stability. Defects in N-linked glycosylation results in a class of inherited diseases known as congenital disorders of glycosylation (CDG). N-linked glycosylation occurs in the endoplasmic reticulum (ER) lumen by a membrane associated enzyme complex called the oligosaccharyltransferase (OST). In the central step of this reaction, an oligosaccharide group is transferred from a lipid-linked dolichol pyrophosphate donor to the acceptor substrate, the side chain of a specific asparagine residue of a newly synthesized protein. The prokaryotic OST enzyme consists of a single polypeptide chain, also known as single subunit OST or ssOST. In contrast, the eukaryotic OST is a complex of multiple non-identical subunits. In this review, we will discuss the biochemical and structural characterization of the prokaryotic, yeast, and mammalian OST enzymes. This review explains the most recent high-resolution structures of OST determined thus far and the mechanistic implication of N-linked glycosylation throughout all domains of life. It has been shown that the ssOST enzyme, AglB protein of the archaeon Archaeoglobus fulgidus, and the PglB protein of the bacterium Campylobactor lari are structurally and functionally similar to the catalytic Stt3 subunit of the eukaryotic OST enzyme complex. Yeast OST enzyme complex contains a single Stt3 subunit, whereas the human OST complex is formed with either STT3A or STT3B, two paralogues of Stt3. Both human OST complexes, OST-A (with STT3A) and OST-B (containing STT3B), are involved in the N-linked glycosylation of proteins in the ER. The cryo-EM structures of both human OST-A and OST-B complexes were reported recently. An acceptor peptide and a donor substrate (dolichylphosphate) were observed to be bound to the OST-B complex whereas only dolichylphosphate was bound to the OST-A complex suggesting disparate affinities of two OST complexes for the acceptor substrates. However, we still lack an understanding of the independent role of each eukaryotic OST subunit in N-linked glycosylation or in the stabilization of the enzyme complex. Discerning the role of each subunit through structure and function studies will potentially reveal the mechanistic details of N-linked glycosylation in higher organisms. Thus, getting an insight into the requirement of multiple non-identical subunits in the N-linked glycosylation process in eukaryotes poses an important future goal.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35901096",
+    "pmid": "35901096",
+    "pmcid": "PMC9333335",
+    "doi": "10.1371/journal.pone.0271062",
+    "year": "2022",
+    "first_publication_date": "2022-07-28",
+    "journal": "PloS one",
+    "title": "Systematic in silico discovery of novel solute carrier-like proteins from proteomes.",
+    "abstract": "Solute carrier (SLC) proteins represent the largest superfamily of transmembrane transporters. While many of them play key biological roles, their systematic analysis has been hampered by their functional and structural heterogeneity. Based on available nomenclature systems, we hypothesized that many as yet unidentified SLC transporters exist in the human genome, which await further systematic analysis. Here, we present criteria for defining \"SLC-likeness\" to curate a set of \"SLC-like\" protein families from the Transporter Classification Database (TCDB) and Protein families (Pfam) databases. Computational sequence similarity searches surprisingly identified ~120 more proteins in human with potential SLC-like properties compared to previous annotations. Interestingly, several of these have documented transport activity in the scientific literature. To complete the overview of the \"SLC-ome\", we present an algorithm to classify SLC-like proteins into protein families, investigating their known functions and evolutionary relationships to similar proteins from 6 other clinically relevant experimental organisms, and pinpoint structural orphans. We envision that our work will serve as a stepping stone for future studies of the biological function and the identification of the natural substrates of the many under-explored SLC transporters, as well as for the development of new therapeutic applications, including strategies for personalized medicine and drug delivery.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42244995",
+    "pmid": "42244995",
+    "pmcid": "PMC13232477",
+    "doi": "10.7150/thno.126688",
+    "year": "2026",
+    "first_publication_date": "2026-05-18",
+    "journal": "Theranostics",
+    "title": "Primary Cilium Forces Neuroendocrine Shift in Prostate Cancer through YAP1 Repression and Reduced Mitochondrial Activity.",
+    "abstract": "Primary cilia are increasingly recognized as regulators of cellular signaling and plasticity. Here, we examined their distribution and potential relevance in neuroendocrine (NE) prostate cancer. While typically absent in localized hormone-sensitive prostate tumor cells, we detected primary cilia in neuroendocrine-like cells both in vitro and in castration-resistant prostate cancer (CRPC) samples. In vivo, cilia were consistently observed in CRPC tumor cells exhibiting FDG-PET positivity and NE features, supporting an association between ciliogenesis, metabolic reprogramming, and disease progression. These aggressive tumors also displayed reduced mitochondrial activity, consistent with a shift away from oxidative metabolism. Building on our work in ccRCC, we identified a GLI1⁺/IFT20⁺ or GLI1⁺/IFT80⁺ signature enriched in ciliated, NE-prone subpopulations. In vitro, YAP1 inhibition alone did not induce ciliogenesis, whereas cytoskeletal remodeling with jasplakinolide restored cilium assembly and enabled partial NE transdifferentiation. Single-cell RNA-seq analyses further showed enrichment of ciliogenesis-related genes within NE clusters in CRPC. Together, these observations support a model in which primary cilia are closely associated with NE identity and metabolic adaptation, rather than serving solely as passive markers, and suggest a structural-metabolic axis that may represent a source of biomarkers and therapeutic vulnerabilities.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40494352",
+    "pmid": "40494352",
+    "pmcid": "PMC13107401",
+    "doi": "10.1016/j.chembiol.2025.05.005",
+    "year": "2025",
+    "first_publication_date": "2025-06-09",
+    "journal": "Cell chemical biology",
+    "title": "Redundancy of the OST catalytic subunit facilitates therapeutic targeting of N-glycosylation.",
+    "abstract": "Protein asparagine (N)-glycosylation, which promotes the folding and trafficking of cell surface receptors, has not traditionally been viewed as a viable target in oncology due to the essential and non-redundant enzymatic activities required for glycan synthesis and transfer. However, in mammals, an exception is the presence of the oligosaccharyltransferase (OST) catalytic subunit paralogs, STT3A and STT3B. In this study, we investigate the biological activity of OST inhibitors and develop a strategy for selectively inhibiting N-glycosylation that is optimized for its downstream effects on the EGFR glycoprotein. Small molecules with improved pharmacokinetic properties and selective preferences for STT3A or STT3B were synthesized, characterized in vitro, and advanced to in vivo testing. The lead compound from this series, NGI-189, induces tumor regression or growth delay in patient-derived and TKI-resistant EGFR-mutant lung cancer xenografts without causing toxicity. Collectively, these findings suggest that bioavailable OST inhibitors can be developed as therapeutic agents for oncology.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40361356",
+    "pmid": "40361356",
+    "pmcid": "PMC12070984",
+    "doi": "10.3390/cancers17091430",
+    "year": "2025",
+    "first_publication_date": "2025-04-24",
+    "journal": "Cancers",
+    "title": "Deciphering Nicotine-Driven Oncogenesis in Head and Neck Cancer: Integrative Transcriptomics and Drug Repurposing Insights.",
+    "abstract": "Background: Chronic nicotine exposure drives head and neck cancer (HNC) progression, yet its molecular mechanisms remain underexplored. This study examines nicotine-induced transcriptomic changes and potential therapies via drug repurposing. Methods: HNC cell lines (OECM1, SAS, and CGHNC9) were exposed to an IC30 nicotine dose for three months to model chronic exposure in habitual smokers. Transcriptomic profiling of these sublines was integrated with TCGA-HNSC patient data. Differentially expressed genes (DEGs) underwent functional pathway enrichment analysis. Drug repurposing was conducted using gene-drug correlation analysis across GDSC, CTRP, and PRISM databases. Results: Transcriptomic analysis identified 1223 DEGs in nicotine-exposed HNC cells, and integration with TCGA-HNSC data defined a Nic-HNC gene set of 168 genes: 149 oncogenes and 19 tumor suppressors, with 36 oncogenes overexpressed in heavy smokers. Pathway analysis revealed the upregulation of oncogenic signaling, such as PI3K-AKT, alongside the suppression of immune regulation and metabolic reprogramming. Drug repurposing identified five compounds-AZD1332, JAK-8517, NU7441, BRD-K30748066, and neopeltolide-with the first two exhibiting the strongest inverse correlations with nicotine-induced oncogenes in heavy smokers, highlighting their potential as targeted therapies for tobacco-associated HNC. Conclusions: This study comprehensively characterizes nicotine-driven molecular dysregulation in HNC and proposes AZD1332 and JAK-8517 as promising therapeutic candidates through drug repurposing. These insights advance our understanding of nicotine's oncogenic role and provide a foundation for translational research to develop targeted interventions for tobacco-associated HNC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39859365",
+    "pmid": "39859365",
+    "pmcid": "PMC11766323",
+    "doi": "10.3390/ijms26020649",
+    "year": "2025",
+    "first_publication_date": "2025-01-14",
+    "journal": "International journal of molecular sciences",
+    "title": "Single-Cell RNA-Seq Uncovers Robust Glial Cell Transcriptional Changes in Methamphetamine-Administered Mice.",
+    "abstract": "Methamphetamine is a highly addictive stimulant known to cause neurotoxicity, cognitive deficits, and immune dysregulation in the brain. Despite significant research, the molecular mechanisms driving methamphetamine-induced neurotoxicity and glial cell dysfunction remain poorly understood. This study investigates how methamphetamine disrupts glial cell function and contributes to neurodevelopmental and neurodegenerative processes. Using single-cell RNA sequencing (scRNA-seq), we analyzed the transcriptomes of 4000 glial cell-associated genes from the cortical regions of mice chronically administered methamphetamine. Methamphetamine exposure altered the key pathways in astrocytes, including the circadian rhythm and cAMP signaling; in microglia, affecting autophagy, ubiquitin-mediated proteolysis, and mitophagy; and in oligodendrocytes, disrupting lysosomal function, cytoskeletal regulation, and protein processing. Notably, several transcription factors, such as Zbtb16, Hif3a, Foxo1, and Klf9, were significantly dysregulated in the glial cells. These findings reveal profound methamphetamine-induced changes in the glial transcriptomes, particularly in the cortical regions, highlighting potential molecular pathways and transcription factors as targets for therapeutic intervention. This study provides novel insights into the glial-mediated mechanisms of methamphetamine toxicity, contributing to our understanding of its effects on the central nervous system and laying the groundwork for future strategies to mitigate its neurotoxic consequences.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TUSC3\" OR \"Intellectual developmental disorder, autosomal recessive 7\"",
+    "query.intr": "\"proton\" OR \"protium\" OR \"protium(1+)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "b3607cafcf4276613804bfe1ca00fc81b42446205e4d023d0e7295c5d6e4b979",
+   "fetched_at_utc": "2026-11-20T17:49:51Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,416 @@
+{
+ "pair_id": "Q0214",
+ "gene": "ARV1",
+ "intervention_id": "N:1023",
+ "intervention_name": "glucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9H2C2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Protein ARV1",
+   "recommended_short": [
+    "hARV1"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 38"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4167",
+  "chebi_label": "D-glucopyranose",
+  "equivalence_group": "D-glucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "ARV1",
+   "Protein ARV1",
+   "hARV1"
+  ],
+  "intervention_terms": [
+   "glucose",
+   "D-glucose",
+   "D-glucopyranose",
+   "dextrose",
+   "Capd",
+   "D-Glcp",
+   "Clintec",
+   "Rapilose",
+   "Dextrogel",
+   "Gambrosol"
+  ],
+  "condition_terms": [
+   "ARV1",
+   "Developmental and epileptic encephalopathy 38"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ARV1\" OR \"Protein ARV1\" OR \"hARV1\") AND TITLE_ABS:(\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 4,
+   "n_returned": 4,
+   "message": "",
+   "cache_key": "a5db8ddf21d29a31d5e342e5a56915be886265206974066c74c30efab9779173",
+   "fetched_at_utc": "2026-11-20T18:01:05Z"
+  },
+  "q2": {
+   "query": "(\"ARV1\" OR \"Protein ARV1\" OR \"hARV1\") AND (\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 133,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "d60cb7bdda4b373fcee9258ff57180166bd9060fcfa7c1684ec7f61583748a3e",
+   "fetched_at_utc": "2026-11-20T18:01:06Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "39845563",
+    "pmid": "39845563",
+    "pmcid": "PMC11748065",
+    "doi": "10.1177/25152564251314601",
+    "year": "2025",
+    "first_publication_date": "2025-01-17",
+    "journal": "Contact (Thousand Oaks (Ventura County, Calif.))",
+    "title": "Arv1; a \"Mover and Shaker\" of Subcellular Lipids.",
+    "abstract": "The composition of eukaryotic membranes reflects a varied but precise amalgam of lipids. The genetic underpinning of how such diversity is achieved or maintained is surprisingly obscure, despite its clear metabolic and pathophysiological impact. The Arv1 protein is represented in all eukaryotes and was initially identified in the model eukaryote Sacccharomyces cerevisiae as a candidate transporter of lipids from the endoplasmic reticulum. Human Arv1 has been shown to directly bind cholesterol and fatty acid affinity probes. Murine in vivo studies point to a role for ARV1 in regulating obesity, glucose tolerance, insulin sensitivity and brain function. Multiple human ARV1 variants have been associated with epileptic encephalopathy, cerebellar ataxia, and severe intellectual deficits. We hypothesize that Arv1 acts as an energy independent, lipid scramblase at the endoplasmic reticulum thereby modulating membrane lipid asymmetry and thus the trafficking of sterols and the substituents of glycosyl-phosphatidylinositol and sphingolipid biosynthesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "AGR",
+    "id": "IND608495986",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "",
+    "year": "2024",
+    "first_publication_date": "2024-11-01",
+    "journal": "Industrial Crops & Products.",
+    "title": "Screening of seeds from wild Pennycress (Thlaspi arvense L.) populations for sinigrin levels using a blood glucose meter and test strips",
+    "abstract": "Field pennycress, Thlaspi arvense L., is a new oil seed cover crop being commercialized as a source of biofuel in the United States. Along the path to commercialization, pennycress seed and meal will be marketed as animal feed. As a member of the Brassicacaeae family, pennycress seed is abundant in glucosinolates which are anti-nutritional factors that make the seed and meal less palatable to animals. More specifically, sinigrin has been identified as the only glucosinolate present in pennycress seed. As work continues to develop varieties low in glucosinolates, a rapid assay is needed to determine the sinigrin level in pennycress seed. The objective of this study was to develop and utilize a high throughput, rapid assay to screen pennycress seeds from wild populations for total sinigrin content. Pennycress seeds were ground in potassium phosphate buffer with endogenous myrosinase to catalyze the enzymatic hydrolysis of sinigrin to equimolar amounts of glucose. Glucose content was determined using a blood glucose meter and test strips. From the molar concentration of glucose, the molar concentration of sinigrin was known and the sinigrin level in seeds was calculated in µmol/g. The results were confirmed by HPLC/MS analysis. A rapid and inexpensive method was developed and used to screen seeds of 429 wild pennycress lines for sinigrin. Sinigrin levels in seed ranged from 25 to 85 μmol/g in the pennycress lines screened. Environmental factors also seemed to contribute to the levels of sinigrin in seeds found within the line 'tt8-t/ARV1' grown at ten different locations in the Midwest, USA. This rapid and inexpensive assay will allow breeders to efficiently screen lines and select for varieties that produce seeds with low sinigrin levels for improved feed value.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "29491146",
+    "pmid": "29491146",
+    "pmcid": "PMC5912475",
+    "doi": "10.1074/jbc.ra117.000800",
+    "year": "2018",
+    "first_publication_date": "2018-02-28",
+    "journal": "The Journal of biological chemistry",
+    "title": "Mice lacking ARV1 have reduced signs of metabolic syndrome and non-alcoholic fatty liver disease.",
+    "abstract": "Metabolic syndrome (MetS) is a term used to characterize individuals having at least three of the following diseases: obesity, dyslipidemia, hyperglycemia, insulin resistance, hypertension, and nonalcoholic fatty liver disease (NAFLD). It is widespread, and the number of individuals with MetS is increasing. However, the events leading to the manifestation of MetS are not well-understood. Here, we show that loss of murine ARV1 (mARV1) results in resistance to acquiring diseases associated with MetS. Arv1-/- animals fed a high-fat diet were resistant to diet-induced obesity, had lower blood cholesterol and triglyceride levels, and retained glucose tolerance and insulin sensitivity. Livers showed no gross morphological changes, contained lower levels of cholesterol, triglycerides, and fatty acids, and showed fewer signs of NAFLD. Knockout animals had elevated levels of liver farnesol X receptor (FXR) protein and its target, small heterodimer protein (SHP). They also had decreased levels of CYP7α1, CYP8β1, and mature SREBP1 protein, evidence suggesting that liver FXR signaling was activated. Strengthening this hypothesis was the fact that peroxisome proliferator-activating receptor α (PPARα) protein was elevated, along with its target, fibroblast growth factor 21 (FGF21). Arv1-/- animals excreted more fecal cholesterol, free fatty acids, and bile acids. Their small intestines had 1) changes in bile acid composition, 2) an increase in the level of the intestinal FXR antagonist, tauromuricholic acid, and 3) showed signs of attenuated FXR signaling. Overall, we believe that ARV1 function is deleterious when consuming a high-fat diet. We further hypothesize that ARV1 is critical for initiating events required for the progression of diseases associated with MetS and NAFLD.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "26479315",
+    "pmid": "26479315",
+    "pmcid": "PMC4631934",
+    "doi": "10.1038/nutd.2015.32",
+    "year": "2015",
+    "first_publication_date": "2015-10-19",
+    "journal": "Nutrition & diabetes",
+    "title": "Deletion of murine Arv1 results in a lean phenotype with increased energy expenditure.",
+    "abstract": "Background ACAT-related enzyme 2 required for viability 1 (ARV1) is a putative lipid transporter of the endoplasmic reticulum that is conserved across eukaryotic species. The ARV1 protein contains a conserved N-terminal cytosolic zinc ribbon motif known as the ARV1 homology domain, followed by multiple transmembrane regions anchoring it in the ER. Deletion of ARV1 in yeast results in defective sterol trafficking, aberrant lipid synthesis, ER stress, membrane disorganization and hypersensitivity to fatty acids (FAs). We sought to investigate the role of Arv1 in mammalian lipid metabolism. Methods Homologous recombination was used to disrupt the Arv1 gene in mice. Animals were examined for alterations in lipid and lipoprotein levels, body weight, body composition, glucose tolerance and energy expenditure. Results Global loss of Arv1 significantly decreased total cholesterol and high-density lipoprotein cholesterol levels in the plasma. Arv1 knockout mice exhibited a dramatic lean phenotype, with major reductions in white adipose tissue (WAT) mass and body weight on a chow diet. This loss of WAT is accompanied by improved glucose tolerance, higher adiponectin levels, increased energy expenditure and greater rates of whole-body FA oxidation. Conclusions This work identifies Arv1 as an important player in mammalian lipid metabolism and whole-body energy homeostasis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42138369",
+    "pmid": "42138369",
+    "pmcid": "PMC13317216",
+    "doi": "10.1128/msphere.00853-25",
+    "year": "2026",
+    "first_publication_date": "2026-05-15",
+    "journal": "mSphere",
+    "title": "Insights into Aspergillus fumigatus morphogenesis and pathogenesis through the putative lipid transporter ArvA.",
+    "abstract": "Aspergillus fumigatus poses a significant threat to human well-being, in part due to the increasing emergence of strains resistant to frontline antifungal therapy. In this study, we observed that the gene arvA is required for A. fumigatus morphogenesis, antifungal drug susceptibility, and cell wall homeostasis. Intriguingly, our study reveals novel morphological and growth aberrations in the absence of arvA. Loss of arvA results in hyper-swollen conidia that give rise to stunted, polarity-deficient hyphae in numerous environmental conditions, indicating a pivotal role for arvA in A. fumigatus morphogenesis. Surprisingly, despite these severe in vitro morphological and cell wall defects, arvA was not required for morbidity and mortality in immunologically distinct murine models of invasive pulmonary aspergillosis. However, the mechanisms by which the arvA mutant can cause disease differ between the two models. Growth in natural calf lung surfactant was able to somewhat normalize ∆arvA growth with the wild-type strain, suggesting lung surfactant may partially complement the severe in vitro morphological defects of arvA loss in vivo. Taken together, our observations reveal arvA as a mediator of A. fumigatus antifungal drug susceptibility and highlight the complex and ill-defined pulmonary nutrient environment's role in mediating A. fumigatus pathogenesis and disease progression. Importance Aspergillus fumigatus is a challenging fungal pathogen in the clinic, in part due to increasing azole drug resistance. In this study, we observed that the loss of the A. fumigatus gene arvA results in increased azole susceptibility and significant in vitro morphological changes highlighted by hyper-swollen conidia that yield stunted and polarity-deficient hyphae. Importantly, despite these severe in vitro morphological and growth abnormalities, ∆arvA surprisingly retains full pathogenicity and virulence in two immunologically distinct murine models of invasive pulmonary aspergillosis. These results challenge our understanding of the in-host environment and how it mediates fungal morphogenesis and pathogenesis. These results, consequently, not only enhance our understanding of the role of arvA in A. fumigatus morphogenesis and drug susceptibility but also further emphasize the importance of in vivo animal models in fully evaluating potential antifungal drug targets.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40378954",
+    "pmid": "40378954",
+    "pmcid": "PMC12182360",
+    "doi": "10.1016/j.jbc.2025.110236",
+    "year": "2025",
+    "first_publication_date": "2025-05-14",
+    "journal": "The Journal of biological chemistry",
+    "title": "ARV1 is a component of the enzyme initiating glycosylphosphatidylinositol biosynthesis.",
+    "abstract": "Glycosylphosphatidylinositol (GPI) serves as a membrane anchor of numerous cell surface proteins. It is synthesized in the endoplasmic reticulum from phosphatidylinositol (PI) by stepwise reactions and transferred to the C terminus of the protein. Defects in genes involved in GPI biosynthesis affect the expression of GPI-anchored proteins or their structure, causing the neurological disorder, inherited GPI deficiency. Individuals with ARV1 deficiency have symptoms resembling inherited GPI deficiency, but how ARV1 regulates GPI biosynthesis is poorly understood. Here, we show that ARV1 acts as a component of the enzyme initiating GPI biosynthesis, GPI N-acetylglucosaminyltransferase (GPI-GnT) complex, which forms a ring structure as predicted by AlphaFold3. ARV1 associates with PIGQ, a GPI-GnT component, and ARV1 mutants defective in this association lose their ability to enhance GPI-GnT activity, showing that association with PIGQ is critical for ARV1's function. ARV1-containing GPI-GnT used PI more efficiently than ARV1-less GPI-GnT in an in vitro enzyme assay. Collectively, our results suggest that ARV1 facilitates efficient recruitment of PI to GPI-GnT, thereby playing a critical role in the regulation of GPI-anchored protein expression.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38588806",
+    "pmid": "38588806",
+    "pmcid": "PMC11089378",
+    "doi": "10.1016/j.jbc.2024.107273",
+    "year": "2024",
+    "first_publication_date": "2024-04-06",
+    "journal": "The Journal of biological chemistry",
+    "title": "ARV1 deficiency induces lipid bilayer stress and enhances rDNA stability by activating the unfolded protein response in Saccharomyces cerevisiae.",
+    "abstract": "The stability of ribosomal DNA (rDNA) is maintained through transcriptional silencing by the NAD+-dependent histone deacetylase Sir2 in Saccharomyces cerevisiae. Alongside proteostasis, rDNA stability is a crucial factor regulating the replicative lifespan of S. cerevisiae. The unfolded protein response (UPR) is induced by misfolding of proteins or an imbalance of membrane lipid composition and is responsible for degrading misfolded proteins and restoring endoplasmic reticulum (ER) membrane homeostasis. Recent investigations have suggested that the UPR can extend the replicative lifespan of yeast by enhancing protein quality control mechanisms, but the relationship between the UPR and rDNA stability remains unknown. In this study, we found that the deletion of ARV1, which encodes an ER protein of unknown molecular function, activates the UPR by inducing lipid bilayer stress. In arv1Δ cells, the UPR and the cell wall integrity pathway are activated independently of each other, and the high osmolarity glycerol (HOG) pathway is activated in a manner dependent on Ire1, which mediates the UPR. Activated Hog1 translocates the stress response transcription factor Msn2 to the nucleus, where it promotes the expression of nicotinamidase Pnc1, a well-known Sir2 activator. Following Sir2 activation, rDNA silencing and rDNA stability are promoted. Furthermore, the loss of other ER proteins, such as Pmt1 or Bst1, and ER stress induced by tunicamycin or inositol depletion also enhance rDNA stability in a Hog1-dependent manner. Collectively, these findings suggest that the induction of the UPR enhances rDNA stability in S. cerevisiae by promoting the Msn2-Pnc1-Sir2 pathway in a Hog1-dependent manner.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40597902",
+    "pmid": "40597902",
+    "pmcid": "PMC12220771",
+    "doi": "10.1186/s12882-025-04237-6",
+    "year": "2025",
+    "first_publication_date": "2025-07-01",
+    "journal": "BMC nephrology",
+    "title": "Involvement of dysregulated RNA binding protein and alternative splicing regulatory networks in diabetic nephropathy from type 2 albuminuric cohorts.",
+    "abstract": "Background Diabetic nephropathy (DN) is a primary contributor to end-stage renal disease, yet the underlying molecular mechanisms remain incompletely understood. This study aims to elucidate the role of RNA-binding proteins (RBPs) and RBP-alternative splicing (AS) regulatory networks in the pathogenesis of DN. Methods Two RNA-seq datasets (GSE117085 and GSE142025) were retrieved from the Sequence Read Archive (SRA) database. Regulated alternative splicing events (RASEs) and genes (RASGs) of RASEs, along with differentiated RBPs, were identified. Validated differentiated RBPs were correlated with clinical features using the Nephroseq v5 online platform. Using the DN mouse model and RT-qPCR, validated the alternative splicing of RNA. Results Our analysis revealed 15 differentiated RBP genes and 423 RASEs in the kidney cortex of DN rats compared to controls. Enrichment analysis highlighted lipid metabolism pathways for RASGs. Seven of the identified RBPs were validated in kidney biopsy samples from DN patients versus controls. A co-deregulatory network was constructed based on dysregulated RBPs and RASEs, with select RASGs identified. In vivo experiments, compared to normal mice, the mRNA levels of RPS19 were significantly elevated in the renal tissues of DN mice, while the levels of CPEB4 and CRYZ were markedly decreased. Conclusion In conclusion, this study provides evidence implicating dysregulated RBPs and RBP-AS regulatory networks in the development of diabetic nephropathy. The validated RBPs exhibited close associations with clinical biomarkers, reinforcing their potential as therapeutic targets for DN. These findings enhance our understanding of the molecular basis of DN and offer new insights for future research and intervention strategies. Clinical trial Not applicable.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36828365",
+    "pmid": "36828365",
+    "pmcid": "PMC9997660",
+    "doi": "10.1083/jcb.202208159",
+    "year": "2023",
+    "first_publication_date": "2023-02-24",
+    "journal": "The Journal of cell biology",
+    "title": "Accumulated precursors of specific GPI-anchored proteins upregulate GPI biosynthesis with ARV1.",
+    "abstract": "We previously reported that glycosylphosphatidylinositol (GPI) biosynthesis is upregulated when endoplasmic reticulum-associated degradation (ERAD) is defective; however, the underlying mechanistic basis remains unclear. Based on a genome-wide CRISPR-Cas9 screen, we show that a widely expressed GPI-anchored protein CD55 precursor and ER-resident ARV1 are involved in upregulation of GPI biosynthesis under ERAD-deficient conditions. In cells defective in GPI transamidase, GPI-anchored protein precursors fail to obtain GPI, with the remaining uncleaved GPI-attachment signal at the C-termini. We show that ERAD deficiency causes accumulation of the CD55 precursor, which in turn upregulates GPI biosynthesis, where the GPI-attachment signal peptide is the active element. Among the 31 GPI-anchored proteins tested, only the GPI-attachment signal peptides of CD55, CD48, and PLET1 enhance GPI biosynthesis. ARV1 is prerequisite for the GPI upregulation by CD55 precursor. Our data indicate that GPI biosynthesis is balanced to need by ARV1 and precursors of specific GPI-anchored proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36983731",
+    "pmid": "36983731",
+    "pmcid": "PMC10052610",
+    "doi": "10.3390/jpm13030550",
+    "year": "2023",
+    "first_publication_date": "2023-03-20",
+    "journal": "Journal of personalized medicine",
+    "title": "High-Throughput Sequencing Reveals That Rotundine Inhibits Colorectal Cancer by Regulating Prognosis-Related Genes.",
+    "abstract": "Background Rotundine is an herbal medicine with anti-cancer effects. However, little is known about the anti-cancer effect of rotundine on colorectal cancer. Therefore, our study aimed to investigate the specific molecular mechanism of rotundine inhibition of colorectal cancer. Methods MTT and cell scratch assay were performed to investigate the effects of rotundine on the viability, migration, and invasion ability of SW480 cells. Changes in cell apoptosis were analyzed by flow cytometry. DEGs were detected by high-throughput sequencing after the action of rotundine on SW480 cells, and the DEGs were subjected to function enrichment analysis. Bioinformatics analyses were performed to screen out prognosis-related DEGs of COAD. Followed by enrichment analysis of prognosis-related DEGs. Furthermore, prognostic models were constructed, including ROC analysis, risk curve analysis, PCA and t-SNE, Nomo analysis, and Kaplan-Meier prognostic analysis. Results In this study, we showed that rotundine concentrations of 50 μM, 100 μM, 150 μM, and 200 μM inhibited the proliferation, migration, and invasion of SW480 cells in a time- and concentration-dependent manner. Rotundine does not induce SW480 cell apoptosis. Compared to the control group, high-throughput results showed that there were 385 DEGs in the SW480 group. And DEGs were associated with the Hippo signaling pathway. In addition, 16 of the DEGs were significantly associated with poorer prognosis in COAD, with MEF2B, CCDC187, PSD2, RGS16, PLXDC1, HELB, ASIC3, PLCH2, IGF2BP3, CLHC1, DNHD1, SACS, H1-4, ANKRD36, and ZNF117 being highly expressed in COAD and ARV1 being lowly expressed. Prognosis-related DEGs were mainly enriched in cancer-related pathways and biological functions, such as inositol phosphate metabolism, enterobactin transmembrane transporter activity, and enterobactin transport. Prognostic modeling also showed that these 16 DEGs could be used as predictors of overall survival prognosis in COAD patients. Conclusions Rotundine inhibits the development and progression of colorectal cancer by regulating the expression of these prognosis-related genes. Our findings could further provide new directions for the treatment of colorectal cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27270415",
+    "pmid": "27270415",
+    "pmcid": "PMC5181598",
+    "doi": "10.1093/hmg/ddw157",
+    "year": "2016",
+    "first_publication_date": "2016-06-06",
+    "journal": "Human molecular genetics",
+    "title": "Neuronal deficiency of ARV1 causes an autosomal recessive epileptic encephalopathy.",
+    "abstract": "We report an individual who presented with severe neurodevelopmental delay and an intractable infantile-onset seizure disorder. Exome sequencing identified a homozygous single nucleotide change that abolishes a splice donor site in the ARV1 gene (c.294 + 1G > A homozygous). This variant completely prevented splicing in minigene assays, and resulted in exon skipping and an in-frame deletion of 40 amino acids in primary human fibroblasts (NP_073623.1: p.(Lys59_Asn98del). The p.(Lys59_Asn98del) and previously reported p.(Gly189Arg) ARV1 variants were evaluated for protein expression and function. The p.(Gly189Arg) variant partially rescued the temperature-dependent growth defect in arv1Δ yeast, while p.(Lys59-Asn98del) completely failed to rescue at restrictive temperature. In contrast to wild type human ARV1, neither variant expressed detectable levels of protein in mammalian cells. Mice with a neuronal deletion of Arv1 recapitulated the human phenotype, exhibiting seizures and a severe survival defect in adulthood. Our data support ARV1 deficiency as a cause of autosomal recessive epileptic encephalopathy.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35369708",
+    "pmid": "35369708",
+    "pmcid": "PMC9040569",
+    "doi": "10.1128/aem.01627-21",
+    "year": "2022",
+    "first_publication_date": "2022-04-04",
+    "journal": "Applied and environmental microbiology",
+    "title": "Mediator Engineering of Saccharomyces cerevisiae To Improve Multidimensional Stress Tolerance.",
+    "abstract": "Saccharomyces cerevisiae is a well-performing workhorse in chemical production, which encounters complex environmental stresses during industrial processes. We constructed a multiple stress tolerance mutant, Med15V76R/R84K, that was obtained by engineering the KIX domain of Mediator tail subunit Med15. Med15V76R/R84K interacted with transcription factor Hap5 to improve ARV1 expression for sterol homeostasis for decreasing membrane fluidity and thereby enhancing acid tolerance. Med15V76R/R84K interacted with transcription factor Mga2 to improve GIT1 expression for phospholipid biosynthesis for increasing membrane integrity and thereby improving oxidative tolerance. Med15V76R/R84K interacted with transcription factor Aft1 to improve NFT1 expression for inorganic ion transport for reducing membrane permeability and thereby enhancing osmotic tolerance. Based on this Med15 mutation, Med15V76R/R84K, the engineered S. cerevisiae strain, showed a 28.1% increase in pyruvate production in a 1.0-L bioreactor compared to that of S. cerevisiae with its native Med15. These results indicated that Mediator engineering provides a potential alternative for improving multidimensional stress tolerance in S. cerevisiae. IMPORTANCE This study identified the role of the KIX domain of Mediator tail subunit Med15 in response to acetic acid, H2O2, and NaCl in S. cerevisiae. Engineered KIX domain by protein engineering, the mutant strain Med15V76R/R84K, increased multidimensional stress tolerance and pyruvate production compared with that of S. cerevisiae with its native Med15. The Med15V76R/R84K could increase membrane related genes expression possibly by enhancing interaction with transcription factor to improve membrane physiological functions under stress conditions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40552363",
+    "pmid": "40552363",
+    "pmcid": "PMC12337919",
+    "doi": "10.1097/hjh.0000000000004080",
+    "year": "2025",
+    "first_publication_date": "2025-06-23",
+    "journal": "Journal of hypertension",
+    "title": "Genome-wide association study of angiotensinogen levels and key single nucleotide polymorphism associations with blood pressure.",
+    "abstract": "Objective The renin angiotensin aldosterone system plays a key role in circulatory homeostasis. We sought to identify genetic determinants of measured plasma angiotensinogen levels and subsequently evaluate the association of these single nucleotide polymorphisms (SNPs) with blood pressure (BP) and hypertension in a multiethnic population. Methods Genome-wide association study (GWAS) of plasma angiotensinogen levels, measured using an enzyme-linked immunoassay, was conducted in 4899 Multi-Ethnic Study of Atherosclerosis (MESA) participants (self-identified as White, n = 1865; Hispanic, n = 1113; Black, n = 1224; and Chinese, n = 629). Linear and logistic models examined the association between SNPs with angiotensinogen and hypertension, respectively. Mediation analysis evaluated the effect of angiotensinogen on BP/hypertension through the top SNPs identified by GWAS. Results In the analysis utilizing all participants, 115 SNPs were associated with angiotensinogen ( P < 5 × 10 -8 ), including lead SNP rs4762(G>A) in exon 2 ( P = 1.51E -100 ) and rs5050(T>G) in the promoter region ( P = 2.26E -69 ) of the AGT gene. Race/ethnic-specific analyses identified rs4762(G>A) as the lead SNP for White and Hispanic participants, whereas Black and Chinese participants had rs5050(T>G) and rs16852311(G>C), respectively. Both rs4762(G>A) and rs5050(T>G) indirectly increased systolic BP, diastolic BP, and the odds of hypertension through its effect of increasing angiotensinogen. Conclusions Our findings demonstrate racial/ethnic differences in genetic effects on angiotensinogen levels across multiple SNPs. AGT rs4762(G>A) and rs5050(T>G) impact BP and hypertension through a mediated effect via angiotensinogen, though opposing direct effects may mask the overall association.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42809395",
+    "pmid": "42809395",
+    "pmcid": "PMC13643318",
+    "doi": "10.1073/pnas.2536317123",
+    "year": "2026",
+    "first_publication_date": "2026-09-29",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "title": "SRSF3 plays a key role in liver cancer sex disparity by facilitating hepatocyte expression of ERα and FOXA.",
+    "abstract": "SRSF3 (SRp20) is an essential RNA splicing factor. By conditional knockout (KO) of Srsf3, we found Srsf3 at its physiological level plays a tumor-suppressive role in mouse liver carcinogenesis. Srsf3 KO in hepatocytes disrupted sex disparity in the development of DEN-induced liver cancer and resulted in high incidence of liver cancer in both male and female mice. In contrast, Srsf3 is oncogenic in the mouse mammary glands and Srsf3 KO significantly delayed the development of Erbb2 breast cancer. Srsf3 KO significantly increased the expression of transcription factors Sox4, E2f1, and Myc, calcium channel factor Trpv4, and zinc-binding Trim6 in liver cancer, but did not in Erbb2 breast cancer. Srsf3 KO enhanced the expression of glucose transmembrane transporter Mfsd4a and translation initiator Eif4a2 in DEN-induced liver cancer but reduced Mfsd4a and Eif4a2 expression in breast cancer. More importantly, Srsf3 KO reduced the expression of hepatocyte ERα and transcription factor Foxa family genes essential for sexual dimorphism in liver cancer and their downstream targets leukemia inhibitory factor receptor Lifr and epidermal growth factor receptor Egfr, but increased the expression of Myc. We further evidenced that SRSF3 binds to FOXA1 promoter and is responsible for FOXA1 promoter activity and FOXA1 expression in liver cancer cells. Together, our data highlight a functional paradigm of SRSF3 at its physiological level in tissue context-dependent gene regulation and in facilitating hepatocyte ERα and FOXA1 expression for sex disparity in liver cancer development.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38287338",
+    "pmid": "38287338",
+    "pmcid": "PMC10823697",
+    "doi": "10.1186/s12934-024-02298-0",
+    "year": "2024",
+    "first_publication_date": "2024-01-29",
+    "journal": "Microbial cell factories",
+    "title": "Genome-wide screen identifies new set of genes for improved heterologous laccase expression in Saccharomyces cerevisiae.",
+    "abstract": "The yeast Saccharomyces cerevisiae is widely used as a host cell for recombinant protein production due to its fast growth, cost-effective culturing, and ability to secrete large and complex proteins. However, one major drawback is the relatively low yield of produced proteins compared to other host systems. To address this issue, we developed an overlay assay to screen the yeast knockout collection and identify mutants that enhance recombinant protein production, specifically focusing on the secretion of the Trametes trogii fungal laccase enzyme. Gene ontology analysis of these mutants revealed an enrichment of processes including vacuolar targeting, vesicle trafficking, proteolysis, and glycolipid metabolism. We confirmed that a significant portion of these mutants also showed increased activity of the secreted laccase when grown in liquid culture. Notably, we found that the combination of deletions of OCA6, a tyrosine phosphatase gene, along with PMT1 or PMT2, two genes encoding ER membrane protein-O-mannosyltransferases involved in ER quality control, and SKI3, which encode for a component of the SKI complex responsible for mRNA degradation, further increased secreted laccase activity. Conversely, we also identified over 200 gene deletions that resulted in decreased secreted laccase activity, including many genes that encode for mitochondrial proteins and components of the ER-associated degradation pathway. Intriguingly, the deletion of the ER DNAJ co-chaperone gene SCJ1 led to almost no secreted laccase activity. When we expressed SCJ1 from a low-copy plasmid, laccase secretion was restored. However, overexpression of SCJ1 had a detrimental effect, indicating that precise dosing of key chaperone proteins is crucial for optimal recombinant protein expression. This study offers potential strategies for enhancing the overall yield of recombinant proteins and provides new avenues for further research in optimizing protein production systems.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ARV1\" OR \"Developmental and epileptic encephalopathy 38\"",
+    "query.intr": "\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d25c9835ced7d77c71f3ba3a6ff2ef9204d3979f14766fa90683c34c90e3d19a",
+   "fetched_at_utc": "2026-11-20T18:01:06Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

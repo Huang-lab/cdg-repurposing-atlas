@@ -1,0 +1,420 @@
+{
+ "pair_id": "Q0215",
+ "gene": "GALNT2",
+ "intervention_id": "N:1023",
+ "intervention_name": "glucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q10471",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 2",
+    "Protein-UDP acetylgalactosaminyltransferase 2",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2"
+   ],
+   "alternative_short": [
+    "GalNAc-T2",
+    "pp-GaNTase 2"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4167",
+  "chebi_label": "D-glucopyranose",
+  "equivalence_group": "D-glucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT2",
+   "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "Polypeptide GalNAc transferase 2",
+   "Protein-UDP acetylgalactosaminyltransferase 2",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2",
+   "GalNAc-T2",
+   "pp-GaNTase 2"
+  ],
+  "intervention_terms": [
+   "glucose",
+   "D-glucose",
+   "D-glucopyranose",
+   "dextrose",
+   "Capd",
+   "D-Glcp",
+   "Clintec",
+   "Rapilose",
+   "Dextrogel",
+   "Gambrosol"
+  ],
+  "condition_terms": [
+   "GALNT2",
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND TITLE_ABS:(\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 9,
+   "n_returned": 9,
+   "message": "",
+   "cache_key": "29ab8491cd4566a509b17a256f9ef1c025615e478a56175490bf73827a4ab4df",
+   "fetched_at_utc": "2026-11-20T18:01:06Z"
+  },
+  "q2": {
+   "query": "(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND (\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 559,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "3c33f9486c5ed92d80b5530a818e92129741d00cc05a11ea69060fa3f01a4dd2",
+   "fetched_at_utc": "2026-11-20T18:01:18Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41092902",
+    "pmid": "41092902",
+    "pmcid": "",
+    "doi": "10.1016/j.cmet.2025.09.006",
+    "year": "2025",
+    "first_publication_date": "2025-10-14",
+    "journal": "Cell metabolism",
+    "title": "Galnt2 neurons in the ventromedial hypothalamus counterregulate hypoglycemia via a brain-liver neurocircuit.",
+    "abstract": "The brain relies heavily on glucose for energy resources, and thus prompt counterregulatory responses to hypoglycemia in connection with glucose production are fundamental. We identified a biphasic pattern in blood and hypothalamic glucose dynamics during prolonged fasting, revealing an additional threshold-dependent mechanism for counterregulation. This mechanism is mediated by a ventromedial hypothalamus (VMH)→paraventricular hypothalamic nucleus (PVH)→lateral paragigantocellular nucleus (LPGi)→liver neurocircuit that detects neuroglycopenia and transmits neural signals to drive hepatic glucose production via intrahepatic sympathetic activation. Using viral tracing, single-nucleus RNA sequencing, and various unbiased methods, we identified Galnt2 as both a genetic marker and molecular brake of VMH glucose-inhibited neurons, modulating the glycemic threshold for hypoglycemia perception and metabolic homeostasis. Our results highlight a VMHGalnt2-originated brain-liver neurocircuit that perceives and counterregulates hypoglycemia and may pave the way to innovative therapeutic strategies against metabolic disorders characterized by glucose dysregulation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "38627282",
+    "pmid": "38627282",
+    "pmcid": "PMC11329529",
+    "doi": "10.1007/s00592-024-02280-7",
+    "year": "2024",
+    "first_publication_date": "2024-04-17",
+    "journal": "Acta diabetologica",
+    "title": "GALNT2 expression is associated with glucose control and serum metabolites in patients with type 2 diabetes.",
+    "abstract": "Aims Aim of this study was to investigate in type 2 diabetes whether expression level of GALNT2, a positive modulator of insulin sensitivity, is associated with a metabolic signature. Methods Five different metabolite families, including acylcarnitines, aminoacids, biogenic amines, phospholipids and sphingolipids were investigated in fasting serum of 70 patients with type 2 diabetes, by targeted metabolomics. GALNT2 expression levels were measured in peripheral white blood cells by RT-PCR. The association between GALNT2 expression and serum metabolites was assessed using false discovery rate followed by stepwise selection and, finally, multivariate model including several clinical parameters as confounders. The association between GALNT2 expression and the same clinical parameters was also investigated. Results GALNT2 expression was independently correlated with HbA1c levels (P value = 0.0052), a finding that is the likely consequence of the role of GALNT2 on insulin sensitivity. GALNT2 expression was also independently associated with serum levels of the aminoacid glycine (P value = 0.014) and two biogenic amines phenylethylamine (P value = 0.0065) and taurine (P value = 0.0011). The association of GALNT2 expression with HbA1c was not mediated by these three metabolites. Conclusions Our data indicate that in type 2 diabetes the expression of GALNT2 is associated with several serum metabolites. This association needs to be further investigated to understand in depth its role in mediating the effect of GALNT2 on insulin sensitivity, glucose control and other clinical features in people with diabetes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "39115727",
+    "pmid": "39115727",
+    "pmcid": "PMC11329413",
+    "doi": "10.1007/s00592-024-02346-6",
+    "year": "2024",
+    "first_publication_date": "2024-08-01",
+    "journal": "Acta diabetologica",
+    "title": "Correction: GALNT2 expression is associated with glucose control and serum metabolites in patients with type 2 diabetes.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Published Erratum",
+     "correction"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41696008",
+    "pmid": "41696008",
+    "pmcid": "PMC12896223",
+    "doi": "10.3389/fvets.2026.1758076",
+    "year": "2026",
+    "first_publication_date": "2026-01-29",
+    "journal": "Frontiers in veterinary science",
+    "title": "Genome-wide association study of nutrient composition in meat from three two-way crossbred pig populations using whole-genome resequencing.",
+    "abstract": "Pork is a major source of animal protein for humans, and as living standards have improved, consumer demand has shifted from quantity to quality. Amino acid and fatty acid compositions determine the nutritional value and flavor of pork. However, the genetic mechanisms underlying variation in these parameters have not been fully elucidated. In this study, we quantified 17 amino acids and 42 fatty acids in the longissimus dorsi muscle from three crossbred pig populations, namely Yorkshire × Tibetan (YT), Yorkshire × Neijiang (YN), and Duroc × Tibetan (DT). YT and YN pigs exhibited higher amino acid concentrations, while DT pigs showed elevated fatty acid levels. Subsequently, whole-genome resequencing of 73 pigs identified 24,125,658 high-quality SNPs, among which 146 were significantly associated with fatty acid traits, leading to the identification of 19 candidate genes linked to palmitic acid (i.e., GALNT2, RET, RHOU, PHYHIPL, FAM13C, BICC1, and TAF5L), oleic acid (i.e., ABCB10, LRP1B, ZNF37A, RHOBTB1, HNRNPF, TMEM26, URB2, FXYD4, PGBD5, LOC110256649, and LOC110256821), and total fatty acids (i.e., UBE2E2). Functional annotation revealed that these candidate genes participate primarily in pathways related to lipid metabolism, glucose homeostasis, and energy balance. The identified SNPs and candidate genes provide valuable insights into the genetic architecture of the fatty acid composition in pork and may serve as molecular targets for improving meat quality through breeding.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "33152927",
+    "pmid": "33152927",
+    "pmcid": "",
+    "doi": "10.1016/j.biopha.2020.110764",
+    "year": "2020",
+    "first_publication_date": "2020-10-23",
+    "journal": "Biomedicine & pharmacotherapy = Biomedecine & pharmacotherapie",
+    "title": "Type 2 diabetes mellitus facilitates endometrial hyperplasia progression by activating the proliferative function of mucin O-glycosylating enzyme GALNT2.",
+    "abstract": "Objective Type 2 diabetes mellitus (T2DM) is thought to be a risk factor for endometrial hyperplasia, but potential links between the two diseases are unknown. This study aims to evaluate the role of T2DM in the progression of endometrial hyperplasia. Methods Female Sprague-Dawley rats were randomly divided into normal (N) group, endometrial hyperplasia (NH) group, T2DM (T) group, and endometrial hyperplasia with T2DM (TH) group. Proteomics analysis was performed to determine the protein profile of endometrial tissues. Proliferation, migration, and invasion of cells with/without GLANT2-knockdown were assessed. Immunohistochemical staining and ELISA were used to examine the expression of GALNT2 in endometrial tissues and serum of clinical samples. Results The highest uterus index and endometrial thickness were observed in TH group, with the expression of proliferation marker PCNA increased significantly, indicating that T2DM facilitates the progress of endometrial hyperplasia. Proteomics analysis showed that there were significant differences in protein profiles among groups and differential proteins were mainly enriched in metabolic pathways. Further verification by molecular biology analysis indicated that GALNT2 is the key target for T2DM facilitating endometrial hyperplasia. The expression of GALNT2 was significantly decreased in high glucose environment. T2DM could synergize the proliferative function of GALNT2 aberration by activating EGFR/AKT/ERK pathway. The decreased expressions of GALNT2 in clinical samples were associated with worse subtypes of endometrial hyperplasia. Conclusion T2DM promoted the progression of endometrial hyperplasia by regulating the GALNT2-mediated phosphorylation of EGFR and enhancing cell proliferation. GALNT2 has the potential to be a novel biomarker in the treatment of endometrial hyperplasia.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "33171515",
+    "pmid": "33171515",
+    "pmcid": "",
+    "doi": "10.1007/s43032-020-00380-7",
+    "year": "2021",
+    "first_publication_date": "2020-11-10",
+    "journal": "Reproductive sciences (Thousand Oaks, Calif.)",
+    "title": "GALNT2 Gene Variant rs4846914 Is Associated with Insulin and Insulin Resistance Depending on BMI in PCOS Patients: a Case-Control Study.",
+    "abstract": "GALNT2 is a GalNAc transferase that regulates insulin signaling, lipogenesis, and serum lipid fractions. The objective of this study was to investigate the association of GALNT2 rs2144300 and rs4846914 single nucleotide polymorphisms (SNPs) with the risk of polycystic ovary syndrome (PCOS) and related traits. The two SNPs were genotyped in 616 PCOS patients and 482 control subjects. Genetic associations with related traits were also analyzed. The genotype distributions of the two SNPs in PCOS patients were similar to those of normal controls. However, significant differences were noted across the three groups of genotypes with respect to the examined variables. In the PCOS group, subjects with genotype AA at the rs4846914 SNP exhibited an increased fasting serum insulin and homeostasis model insulin resistance (HOMA-IR) index compared with that of corresponding GG or GA genotype carriers (all P < 0.05). When PCOS patients were further separated into obese and non-obese subgroups, the genotype-related effects on insulin and HOMA-IR were more obvious, and variations in BMI and FSH levels were exclusively observed in obese PCOS subjects (all P < 0.05). In addition, fasting plasma glucose levels were affected by the genotypes of the rs2144300 SNP in normal control women (P < 0.05). rs4846914 and rs2144300 polymorphisms in the GALNT2 gene are associated with insulin and HOMA-IR, BMI, and FSH levels in obese PCOS patients and glucose levels in normal control women, respectively, but not with PCOS. GALNT2 rs4846914 AA carrier status may be associated with insulin resistance and related traits in obese patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "23894607",
+    "pmid": "23894607",
+    "pmcid": "PMC3718685",
+    "doi": "10.1371/journal.pone.0070159",
+    "year": "2013",
+    "first_publication_date": "2013-07-22",
+    "journal": "PloS one",
+    "title": "GALNT2 expression is reduced in patients with Type 2 diabetes: possible role of hyperglycemia.",
+    "abstract": "Impaired insulin action plays a major role in the pathogenesis of type 2 diabetes, a chronic metabolic disorder which imposes a tremendous burden to morbidity and mortality worldwide. Unraveling the molecular mechanisms underlying insulin resistance would improve setting up preventive and treatment strategies of type 2 diabetes. Down-regulation of GALNT2, an UDPN-acetyl-alpha-D-galactosamine polypeptideN-acetylgalactosaminyltransferase-2 (ppGalNAc-T2), causes impaired insulin signaling and action in cultured human liver cells. In addition, GALNT2 mRNA levels are down-regulated in liver of spontaneously insulin resistant, diabetic Goto-Kakizaki rats. To investigate the role of GALNT2 in human hyperglycemia, we measured GALNT2 mRNA expression levels in peripheral whole blood cells of 84 non-obese and 46 obese non-diabetic individuals as well as of 98 obese patients with type 2 diabetes. We also measured GALNT2 mRNA expression in human U937 cells cultured under different glucose concentrations. In vivo studies indicated that GALNT2 mRNA levels were significantly reduced from non obese control to obese non diabetic and to obese diabetic individuals (p<0.001). In vitro studies showed that GALNT2 mRNA levels was reduced in U937 cells exposed to high glucose concentrations (i.e. 25 mmol/l glucose) as compared to cells exposed to low glucose concentration (i.e. 5.5 mmol/l glucose +19.5 mmol/l mannitol). In conclusion, our data indicate that GALNT2 is down-regulated in patients with type 2 diabetes and suggest that this association is, at least partly, secondary to hyperglycemia. Further studies are needed to understand whether GALNT2 down-regulation plays a pathogenic role in maintaining and/or aggravating the metabolic abnormalities of diabetic milieu.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q1",
+    "source": "PPR",
+    "id": "PPR80244",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/649996",
+    "year": "2019",
+    "first_publication_date": "2019-05-24",
+    "journal": "bioRxiv",
+    "title": "Altered protein expression of galactose and N -acetylgalactosamine transferases in schizophrenia superior temporal gyrus",
+    "abstract": "Abnormal glycosylation in schizophrenia brain has been previously implicated in disruptions to protein trafficking, localization, and function. Glycosylation is an enzyme-mediated posttranslational modification and, along with reports of altered glycan biosynthesis and abnormal glycan levels in peripheral fluids, growing evidence for altered glycosylation pathway activity in schizophrenia prompted investigation of specific enzymes which may be responsible for these abnormalities. Glycosylation is a highly variable yet tightly controlled cellular process and, depending on the molecule(s) affected, altered glycan modifications can influence the trajectory of many key functional pathways. In a preliminary gene array study, abnormal transcript expression of 36 glycosylation-associated enzymes was identified in schizophrenia brain. Subsequently, protein expression abnormalities of enzymes which act on glucose (UGGT2), mannose (EDEM2), fucose (FUT8, POFUT2), and N-acetylglucosamine (MGAT4A, B3GNT8) have been reported in this illness. The current study investigates protein expression levels by western blot analysis of the galactose and N-acetylgalactosamine (GalNAc) transferases B3GALTL1, B4GALT1, C1GALT1, GALNT2, GALNT7, GALNT16, and GALNTL5, as well as a related chaperone protein, COSMC, in superior temporal gyrus of age- and sex-matched pairs of schizophrenia and non-psychiatrically ill comparison subjects (N = 16 pairs). In schizophrenia, reduced β-1,4-galactosyltransferase 1 (B4GALT1) and polypeptide GalNAc-transferase 16 (GALNT16) were identified. These findings add support to the hypothesis that dysregulated glycosylation-associated enzyme expression contributes to altered protein glycosylation and downstream substrate-specific defects in schizophrenia.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "26343869",
+    "pmid": "26343869",
+    "pmcid": "",
+    "doi": "10.1016/j.atherosclerosis.2015.08.034",
+    "year": "2015",
+    "first_publication_date": "2015-09-05",
+    "journal": "Atherosclerosis",
+    "title": "Genome-wide association study on progression of carotid artery intima media thickness over 10 years in a Chinese cohort.",
+    "abstract": "Background Carotid artery intima media thickness (IMT) in human is a marker of subclinical atherosclerosis with high heritability. Many genome-wide association studies (GWAS) were performed in European and American populations, yet discovery efforts have been limited in Asians. Objective To identify the genetic determinants of 10-year progression of IMT using GWA approach in a Chinese cohort. Methods Cardiovascular epidemiologic survey was carried out in 810 Chinese adults in 2012. 302,218 single-nucleotide polymorphisms (SNP) in whole genome were genotyped using gene chip and carotid IMT was measured. Most of these participants, had previous carotid IMT measurements in 2002 (n = 572), 2005 (n = 750), 2007 (n = 747), and 2010 (n = 671). General linear model (GLM) and multiple linear mixed-model (MLM) were used to assess the association between SNPs and carotid IMT. Results The mean age (SD) of the sample was 61.3 (5.1) years; 33.6% were men. The adjusted GLM showed no SNP with significance association at genome-level (all p > 1 × 10(-7)). However, using MLM, after adjusting for age, sex, number of cigarettes smoked per day, systolic blood pressure, use of antihypertensive drugs in the past 2 weeks, serum cholesterol, body mass index, fasting glucose levels, use of insulin or hypoglycemic drugs, time of measuring IMT and its interaction with SNP, we identified two novel SNPs (rs36071027 in EBF1 gene on chromosome 5 and rs975809 close to PCDH15 gene on chromosome 10) that are significantly associated with carotid IMT at genome level (p < 1 × 10(-7)) and seven novel SNPs (rs2230307 in AGL gene on chromosome 1, rs12040273 in GALNT2 gene on chromosome 1, rs4536103 in NEUROG3 gene on chromosome 10, rs9855415 in LOC647323 gene on chromosome 3, rs2472647 in PCDHGA1 gene on chromosome 5, rs17433780 in GBP3 gene on chromosome 1, and rs7625806 in DLEC1 gene on chromosome 3) which are suggestive of significant association (p < 10(-5)). Conclusion The study represents the first GWAS of association between SNPs and carotid IMT in an Asian population. We identified 2 novel loci associated with carotid IMT progression over 10 years.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42464112",
+    "pmid": "42464112",
+    "pmcid": "PMC13579979",
+    "doi": "10.1186/s10020-026-01565-7",
+    "year": "2026",
+    "first_publication_date": "2026-07-16",
+    "journal": "Molecular medicine (Cambridge, Mass.)",
+    "title": "Glycosylation modification: a trigger for obesity and its complications?",
+    "abstract": "Obesity and its related metabolic diseases have increasingly become a significant public health challenge threatening the health of populations worldwide. The pathophysiological mechanisms contributing to the progression of obesity are intricate and diverse, highlighting the need for the creation of novel and effective intervention strategies aimed at the treatment of obesity and its associated metabolic diseases. An increasing number of studies indicate that glycosylation modifications play a crucial role in the onset and progression of obesity and its complications. Studies on glycosylation not only reveal its involvement in regulating the mechanisms of obesity and its complications but also provide new avenues for targeted therapies. Although significant advancements have been made in understanding the fundamental molecular mechanisms by which glycosylation modifications affect obesity and its related complications, many questions remain unanswered. For instance, through which specific sites does glycosylation regulate the occurrence of obesity and its complications? Furthermore, do glycosylation modifications interact with other post-translational modifications (PTMs) of proteins in the regulation of obesity and its complications? What are the specific pathways of O-linked β-N-acetylglucosamine (O-GlcNAc) signaling in obesity and its complications? This article summarizes recent research on the role of glycosylation in obesity and its complications, lists relevant specific glycosylation sites, and discusses the interactions between glycosylation modifications and other PTMs of proteins, providing new perspectives and insights for clinical treatment of obesity and its complications.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40175689",
+    "pmid": "40175689",
+    "pmcid": "PMC11965491",
+    "doi": "10.1038/s41598-025-96060-0",
+    "year": "2025",
+    "first_publication_date": "2025-04-02",
+    "journal": "Scientific reports",
+    "title": "Overexpression of Tn antigen induces chronic pancreatitis in mice.",
+    "abstract": "Altered O-glycosylation is a key contributor to various pathophysiological processes. Notably, the expression of the Tn antigen is primarily attributed to dysfunction of the chaperone Cosmc, while the overexpression of polypeptide N-acetylgalactosaminyltransferases (GalNAc-Ts) has also been implicated in numerous diseases. We generated a transgenic mouse model with conditional Cosmc-knockout and simultaneous overexpression of polypeptide N-acetylgalactosaminyltransferase 2 (GalNT2) mediated by the pancreas-specific transcription factor 1a (Ptf1a)-Cre mouse strain to investigate the effect of Tn antigen overexpression on the pancreas in vivo. Histopathological examination of the transgenic pancreas revealed a chronic pancreatitis phenotype with interlobular fibrosis and focal necrosis after only a few weeks as a result of Tn antigen overexpression. In the later stages, there was a progressive loss of pancreatic parenchyma with consecutive exocrine pancreatic insufficiency and malnutrition in the transgenic mice. Flow cytometric analyses have also confirmed that significant infiltration of immune cells occurs in the course of pancreatitis. In the transgenic mouse model presented here, we demonstrated that overexpression of the Tn antigen in the pancreas results in chronic pancreatitis, highlighting the pathophysiological importance of truncated O-glycosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42613859",
+    "pmid": "42613859",
+    "pmcid": "PMC13555225",
+    "doi": "10.3803/enm.2026.3077",
+    "year": "2026",
+    "first_publication_date": "2026-08-19",
+    "journal": "Endocrinology and metabolism (Seoul, Korea)",
+    "title": "Hypothalamus-Peripheral Organ Crosstalk in Energy Metabolism: A Bidirectional Regulatory Network.",
+    "abstract": "Systemic energy balance depends on the hypothalamus, a central brain hub composed of specialized nuclei that detect circulating hormones, nutrients, and metabolites and coordinate endocrine and autonomic responses. Although the arcuate nucleus (ARC), ventromedial hypothalamus (VMH), and paraventricular nucleus of the hypothalamus (PVH) are well established as central command centers that mediate top-down control of peripheral organs, metabolic homeostasis is not a unidirectional process. Recent evidence supports a dynamic, bidirectional interorgan communication network in which peripheral tissues secrete humoral signals that continuously modulate hypothalamic activity. These peripheral humoral signals, together with neuronal afferent pathways, provide feedback that reshapes these circuits in response to changing physiological demands. Moving beyond the traditional hierarchical \"brain-over-body\" model, this review focuses on reciprocal regulatory networks linking the central nervous system and peripheral metabolic organs. Specifically, we discuss how the hypothalamic ARC, VMH, and PVH coordinate systemic metabolism through sympathetic outflow to peripheral tissues and through the integration of ascending hormonal and neuronal inputs.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39206632",
+    "pmid": "39206632",
+    "pmcid": "PMC11880984",
+    "doi": "10.1111/febs.17257",
+    "year": "2025",
+    "first_publication_date": "2024-08-29",
+    "journal": "The FEBS journal",
+    "title": "Altered O-glycosylation of β1-adrenergic receptor N-terminal single-nucleotide variants modulates receptor processing and functional activity.",
+    "abstract": "N-terminal nonsynonymous single-nucleotide polymorphisms (SNPs) of G protein-coupled receptors (GPCRs) are common and often affect receptor post-translational modifications. Their functional implications are, however, largely unknown. We have previously shown that the human β1-adrenergic receptor (β1AR) is O-glycosylated in the N-terminal extracellular domain by polypeptide GalNAc transferase-2 that co-regulates receptor proteolytic cleavage. Here, we demonstrate that the common S49G and the rare A29T and R31Q SNPs alter these modifications, leading to distinct effects on receptor processing. This was achieved by in vitro O-glycosylation assays, analysis of native receptor N-terminal O-glycopeptides, and expression of receptor variants in cell lines and neonatal rat ventricular cardiomyocytes deficient in O-glycosylation. The SNPs eliminated (S49G) or introduced (A29T) regulatory O-glycosites that enhanced or inhibited cleavage at the adjacent sites (P52↓L53 and R31↓L32), respectively, or abolished the major site at R31↓L32 (R31Q). The inhibition of proteolysis of the T29 and Q31 variants correlated with increased full-length receptor levels at the cell surface. Furthermore, the S49 variant showed increased isoproterenol-mediated signaling in an enhanced bystander bioluminescence energy transfer β-arrestin2 recruitment assay in a coordinated manner with the common C-terminal R389G polymorphism. As Gly at position 49 is ancestral in placental mammals, the results suggest that its exchange to Ser has created a β1AR gain-of-function phenotype in humans. This study provides evidence for regulatory mechanisms by which GPCR SNPs outside canonical domains that govern ligand binding and activation can alter receptor processing and function. Further studies on other GPCR SNPs with clinical importance as drug targets are thus warranted.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39613794",
+    "pmid": "39613794",
+    "pmcid": "PMC11607353",
+    "doi": "10.1038/s41598-024-80276-7",
+    "year": "2024",
+    "first_publication_date": "2024-11-30",
+    "journal": "Scientific reports",
+    "title": "GalNT2-mediated O-glycosylation affects pancreas development and function in mice.",
+    "abstract": "GALNT2, also known as polypeptide N-acetylgalactosaminyltransferase 2, is an enzyme that catalyzes the initial step of O-linked glycosylation, a crucial posttranslational modification that affects protein folding, stability, and function. Alterations in GALNT2 activity have been implicated in various diseases, such as cancer, metabolic disorders, and cardiovascular diseases, highlighting its importance in maintaining normal physiological functions. To investigate the impact of GalNT2 overexpression in vivo for the first time, we generated a conditional transgenic mouse line in which GalNT2 was expressed specifically in the pancreas. Heterozygous overexpression leads to a loss of acinar mass and pancreatic steatosis, whereas homozygous overexpression causes complete pancreatic loss and results in a lethal phenotype. Using a reporter gene mouse line, we demonstrated that adipocytes originate through transdifferentiation from pancreatic cells. GalNT2 overexpression results in additional O-glycosylation sites, which we analyzed through PNA lectin enrichment and mass spectrometric proteome analysis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "43009853",
+    "pmid": "43009853",
+    "pmcid": "PMC13753226",
+    "doi": "10.1186/s12885-026-16745-1",
+    "year": "2026",
+    "first_publication_date": "2026-08-13",
+    "journal": "BMC cancer",
+    "title": "Integrated proteomics of FFPE tissues reveals that upregulation of GALNT2 and SEC24A across cervical disease stages correlates with aggressive phenotype and poor prognosis.",
+    "abstract": "Objective The objective of this investigation is to elucidate the molecular mechanisms underlying cervical carcinogenesis, encompassing the transition from precancerous lesions to invasive carcinoma, through the analysis of proteomic alterations and the identification of key driver proteins. Methods A comprehensive high-throughput proteomic analysis was conducted on 66 Formalin-Fixed, Paraffin-Embedded (FFPE) tissue samples, which included normal cervix (NC), high-grade squamous intraepithelial lesion (HSIL), and cervical cancer (CC). The employed bioinformatics methodologies included differential expression analysis, unsupervised clustering, Weighted Gene Co-expression Network Analysis (WGCNA), and multi-criteria screening based on consistent upregulation, prognostic relevance, module co-expression, and corroboration from existing literature. Validation was performed utilizing immunohistochemistry and external transcriptomic data from the TCGA-CESC cohort (n = 304). Results The analysis successfully identified over 9,000 proteins, revealing significant heterogeneity among the NC, HSIL, and CC groups. The differential expression analysis demonstrated a notable increase in glycolytic metabolism alongside a decrease in oxidative phosphorylation as the disease progresses from NC to HSIL and then to CC, coupled with dynamic reprogramming of immune-related pathways, including the complement cascade. Unsupervised clustering identified three distinct molecular subtypes, each characterized by unique metabolic and immune microenvironmental features. These subtypes were independently validated in the TCGA-CESC transcriptomic cohort, which recapitulated the prognostic gradient and confirmed the progressive upregulation of GALNT2 across the subtypes. WGCNA identified modules significantly associated with clinicopathological parameters, such as tumor size, differentiation, and invasion depth. Through integrated screening, GALNT2 and SEC24A were identified as critical candidate driver proteins; their elevated expression was correlated with poorer patient survival, with immunohistochemistry and transcriptomic data confirming their progressive upregulation throughout the carcinogenic process. Conclusion This study offers a comprehensive proteomic overview of cervical cancer progression and identifies GALNT2 and SEC24A as crucial regulators of metabolic-immune interactions, thereby providing novel mechanistic insights and potential therapeutic targets for cervical cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT2\" OR \"Congenital disorder of glycosylation 2T\"",
+    "query.intr": "\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "dac7887e589ec892c19cd368177dd514457a0cce86c41eafe368f573aeb4994a",
+   "fetched_at_utc": "2026-11-20T18:01:18Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

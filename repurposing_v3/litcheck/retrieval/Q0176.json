@@ -1,0 +1,246 @@
+{
+ "pair_id": "Q0176",
+ "gene": "TRAPPC11",
+ "intervention_id": "N:1437",
+ "intervention_name": "sapropterin",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q7Z392",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Trafficking protein particle complex subunit 11",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "C4orf41"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy, limb-girdle, autosomal recessive 18"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:59560",
+  "chebi_label": "sapropterin",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TRAPPC11",
+   "Trafficking protein particle complex subunit 11",
+   "C4orf41"
+  ],
+  "intervention_terms": [
+   "sapropterin",
+   "R-THBP",
+   "Dapropterin",
+   "sapropterina",
+   "sapropterine",
+   "sapropterinum",
+   "tetrahydrobiopterin",
+   "(6R)-2-amino-6-[(1R,2S)-1,2-dihydroxypropyl]-5,6,7,8-tetrahydropteridin-4(3H)-one",
+   "5,6,7,8-Tetrahydrobiopterin"
+  ],
+  "condition_terms": [
+   "TRAPPC11",
+   "Muscular dystrophy, limb-girdle, autosomal recessive 18"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TRAPPC11\" OR \"Trafficking protein particle complex subunit 11\" OR \"C4orf41\") AND TITLE_ABS:(\"sapropterin\" OR \"R-THBP\" OR \"Dapropterin\" OR \"sapropterina\" OR \"sapropterine\" OR \"sapropterinum\" OR \"tetrahydrobiopterin\" OR \"(6R)-2-amino-6-[(1R,2S)-1,2-dihydroxypropyl]-5,6,7,8-tetrahydropteridin-4(3H)-one\" OR \"5,6,7,8-Tetrahydrobiopterin\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "9d87f6e7f27d85f50c316817671a4f651c5e3c447c29eed67d04e57220a0ad32",
+   "fetched_at_utc": "2026-11-20T17:58:31Z"
+  },
+  "q2": {
+   "query": "(\"TRAPPC11\" OR \"Trafficking protein particle complex subunit 11\" OR \"C4orf41\") AND (\"sapropterin\" OR \"R-THBP\" OR \"Dapropterin\" OR \"sapropterina\" OR \"sapropterine\" OR \"sapropterinum\" OR \"tetrahydrobiopterin\" OR \"(6R)-2-amino-6-[(1R,2S)-1,2-dihydroxypropyl]-5,6,7,8-tetrahydropteridin-4(3H)-one\" OR \"5,6,7,8-Tetrahydrobiopterin\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 7,
+   "n_returned": 7,
+   "message": "",
+   "cache_key": "5c04c527f7fe5d340718729153042f29b4c3ecbe329f039ea7248e6a4255899c",
+   "fetched_at_utc": "2026-11-20T17:58:31Z"
+  },
+  "n_records": 7,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32971894",
+    "pmid": "32971894",
+    "pmcid": "PMC7564250",
+    "doi": "10.3390/biom10091352",
+    "year": "2020",
+    "first_publication_date": "2020-09-22",
+    "journal": "Biomolecules",
+    "title": "A Great Catch for Investigating Inborn Errors of Metabolism-Insights Obtained from Zebrafish.",
+    "abstract": "Inborn errors of metabolism cause abnormal synthesis, recycling, or breakdown of amino acids, neurotransmitters, and other various metabolites. This aberrant homeostasis commonly causes the accumulation of toxic compounds or depletion of vital metabolites, which has detrimental consequences for the patients. Efficient and rapid intervention is often key to survival. Therefore, it requires useful animal models to understand the pathomechanisms and identify promising therapeutic drug targets. Zebrafish are an effective tool to investigate developmental mechanisms and understanding the pathophysiology of disorders. In the past decades, zebrafish have proven their efficiency for studying genetic disorders owing to the high degree of conservation between human and zebrafish genes. Subsequently, several rare inherited metabolic disorders have been successfully investigated in zebrafish revealing underlying mechanisms and identifying novel therapeutic targets, including methylmalonic acidemia, Gaucher's disease, maple urine disorder, hyperammonemia, TRAPPC11-CDGs, and others. This review summarizes the recent impact zebrafish have made in the field of inborn errors of metabolism.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7087606",
+    "pmid": "",
+    "pmcid": "PMC7087606",
+    "doi": "",
+    "year": "2018",
+    "first_publication_date": "2018-01-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Oral Presentations",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Calendar"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC10772104",
+    "pmid": "",
+    "pmcid": "PMC10772104",
+    "doi": "",
+    "year": "2024",
+    "first_publication_date": "2024-01-01",
+    "journal": "European journal of human genetics : EJHG",
+    "title": "Abstracts from the 56th European Society of Human Genetics (ESHG) Conference: e-Posters",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC6876493",
+    "pmid": "",
+    "pmcid": "PMC6876493",
+    "doi": "",
+    "year": "2019",
+    "first_publication_date": "2019-10-01",
+    "journal": "European journal of human genetics : EJHG",
+    "title": "Abstracts from the 52nd European Society of Human Genetics (ESHG) Conference: Posters",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC11627200",
+    "pmid": "",
+    "pmcid": "PMC11627200",
+    "doi": "",
+    "year": "2024",
+    "first_publication_date": "2024-11-01",
+    "journal": "European journal of human genetics : EJHG",
+    "title": "Abstracts from the 57th European Society of Human Genetics (ESHG) Conference: Hybrid Posters",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC6777611",
+    "pmid": "",
+    "pmcid": "PMC6777611",
+    "doi": "",
+    "year": "2018",
+    "first_publication_date": "2018-10-01",
+    "journal": "European journal of human genetics : EJHG",
+    "title": "Abstracts from the 50th European Society of Human Genetics Conference: Posters",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 7
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TRAPPC11\" OR \"Muscular dystrophy, limb-girdle, autosomal recessive 18\"",
+    "query.intr": "\"sapropterin\" OR \"R-THBP\" OR \"Dapropterin\" OR \"sapropterina\" OR \"sapropterine\" OR \"sapropterinum\" OR \"tetrahydrobiopterin\" OR \"(6R)-2-amino-6-[(1R,2S)-1,2-dihydroxypropyl]-5,6,7,8-tetrahydropteridin-4(3H)-one\" OR \"5,6,7,8-Tetrahydrobiopterin\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "601a3a6ddc261eea71fb485cf5bfa672a3d38de2320e74573ac705abc09326a9",
+   "fetched_at_utc": "2026-11-20T17:58:31Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

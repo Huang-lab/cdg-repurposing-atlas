@@ -1,0 +1,239 @@
+{
+ "_embedded": {
+  "terms": [
+   {
+    "iri": "http://purl.obolibrary.org/obo/CHEBI_24636",
+    "lang": "en",
+    "description": [
+     "Nuclear particle of charge number +1, spin ½ and rest mass of 1.007276470(12) u."
+    ],
+    "synonyms": [
+     "(1)1H(+)",
+     "(1)H(+)",
+     "p",
+     "p(+)",
+     "protium(1+)",
+     "protium(1+)",
+     "proton",
+     "proton"
+    ],
+    "annotation": {
+     "charge": [
+      1.0
+     ],
+     "database_cross_reference": [
+      "cas:12408-02-5",
+      "kegg.compound:C00080"
+     ],
+     "generalized_empirical_formula": [
+      "H"
+     ],
+     "has_obo_namespace": [
+      "chebi_ontology"
+     ],
+     "id": [
+      "CHEBI:24636"
+     ],
+     "inchi_key_string": [
+      "GPRLSGONYQIRFK-FTGQXOHASA-N"
+     ],
+     "inchi_string": [
+      "InChI=1S/p+1/i/hH"
+     ],
+     "mass": [
+      "1.008"
+     ],
+     "monoisotopic_mass": [
+      "1.00728"
+     ],
+     "smiles_string": [
+      "[1H+]"
+     ]
+    },
+    "label": "proton",
+    "ontology_name": "chebi",
+    "ontology_prefix": "CHEBI",
+    "ontology_iri": "http://purl.obolibrary.org/obo/chebi.owl",
+    "is_obsolete": false,
+    "term_replaced_by": null,
+    "is_defining_ontology": true,
+    "has_children": false,
+    "is_root": false,
+    "short_form": "CHEBI_24636",
+    "obo_id": "CHEBI:24636",
+    "in_subset": [
+     "3_STAR"
+    ],
+    "obo_definition_citation": null,
+    "obo_xref": [
+     {
+      "database": "cas",
+      "id": "12408-02-5",
+      "description": "cas",
+      "url": "https://commonchemistry.cas.org/detail?cas_rn=12408-02-5"
+     },
+     {
+      "database": "kegg.compound",
+      "id": "C00080",
+      "description": "kegg.compound",
+      "url": null
+     }
+    ],
+    "obo_synonym": [
+     {
+      "name": "protium(1+)",
+      "scope": "hasExactSynonym",
+      "type": "IUPAC NAME",
+      "xrefs": [
+       {
+        "database": null,
+        "id": "IUPAC",
+        "description": null,
+        "url": null
+       }
+      ]
+     },
+     {
+      "name": "proton",
+      "scope": "hasExactSynonym",
+      "type": "IUPAC NAME",
+      "xrefs": [
+       {
+        "database": null,
+        "id": "IUPAC",
+        "description": null,
+        "url": null
+       }
+      ]
+     },
+     {
+      "name": "(1)1H(+)",
+      "scope": "hasRelatedSynonym",
+      "type": null,
+      "xrefs": [
+       {
+        "database": null,
+        "id": "iupac",
+        "description": null,
+        "url": null
+       }
+      ]
+     },
+     {
+      "name": "(1)H(+)",
+      "scope": "hasRelatedSynonym",
+      "type": null,
+      "xrefs": [
+       {
+        "database": null,
+        "id": "iupac",
+        "description": null,
+        "url": null
+       }
+      ]
+     },
+     {
+      "name": "p",
+      "scope": "hasRelatedSynonym",
+      "type": null,
+      "xrefs": [
+       {
+        "database": null,
+        "id": "iupac",
+        "description": null,
+        "url": null
+       }
+      ]
+     },
+     {
+      "name": "p(+)",
+      "scope": "hasRelatedSynonym",
+      "type": null,
+      "xrefs": [
+       {
+        "database": null,
+        "id": "iupac",
+        "description": null,
+        "url": null
+       }
+      ]
+     },
+     {
+      "name": "protium(1+)",
+      "scope": "hasRelatedSynonym",
+      "type": "IUPAC NAME",
+      "xrefs": [
+       {
+        "database": null,
+        "id": "iupac",
+        "description": null,
+        "url": null
+       }
+      ]
+     },
+     {
+      "name": "proton",
+      "scope": "hasRelatedSynonym",
+      "type": null,
+      "xrefs": [
+       {
+        "database": null,
+        "id": "chebi",
+        "description": null,
+        "url": null
+       }
+      ]
+     },
+     {
+      "name": "proton",
+      "scope": "hasRelatedSynonym",
+      "type": "IUPAC NAME",
+      "xrefs": [
+       {
+        "database": null,
+        "id": "iupac",
+        "description": null,
+        "url": null
+       }
+      ]
+     }
+    ],
+    "is_preferred_root": false,
+    "_links": {
+     "self": {
+      "href": "http://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_24636?lang=en"
+     },
+     "parents": {
+      "href": "http://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_24636/parents"
+     },
+     "ancestors": {
+      "href": "http://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_24636/ancestors"
+     },
+     "hierarchicalParents": {
+      "href": "http://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_24636/hierarchicalParents"
+     },
+     "hierarchicalAncestors": {
+      "href": "http://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_24636/hierarchicalAncestors"
+     },
+     "jstree": {
+      "href": "http://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_24636/jstree"
+     },
+     "graph": {
+      "href": "http://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms/http%253A%252F%252Fpurl.obolibrary.org%252Fobo%252FCHEBI_24636/graph"
+     }
+    }
+   }
+  ]
+ },
+ "_links": {
+  "self": {
+   "href": "http://www.ebi.ac.uk/ols4/api/ontologies/chebi/terms?obo_id=CHEBI%3A24636"
+  }
+ },
+ "page": {
+  "size": 1,
+  "totalElements": 1,
+  "totalPages": 1,
+  "number": 0
+ }
+}

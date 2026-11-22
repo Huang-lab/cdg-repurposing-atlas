@@ -1,0 +1,430 @@
+{
+ "pair_id": "Q0063",
+ "gene": "UGGT1",
+ "intervention_id": "N:1062",
+ "intervention_name": "H+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NYU2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "UDP--Glc:glycoprotein glucosyltransferase",
+    "UDP-glucose ceramide glucosyltransferase-like 1"
+   ],
+   "alternative_short": [],
+   "recommended": "UDP-glucose:glycoprotein glucosyltransferase 1",
+   "recommended_short": [
+    "UGT1",
+    "hUGT1"
+   ]
+  },
+  "gene_synonyms": [
+   "GT",
+   "UGCGL1",
+   "UGGT",
+   "UGT1",
+   "UGTR"
+  ],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2CC"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:24636",
+  "chebi_label": "proton",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "UGGT1",
+   "UDP-glucose:glycoprotein glucosyltransferase 1",
+   "UGCGL1",
+   "UGGT",
+   "UGT1 gene",
+   "UGT1 deficiency",
+   "UGTR",
+   "hUGT1",
+   "UDP--Glc:glycoprotein glucosyltransferase",
+   "UDP-glucose ceramide glucosyltransferase-like 1"
+  ],
+  "intervention_terms": [
+   "proton",
+   "protium",
+   "protium(1+)"
+  ],
+  "condition_terms": [
+   "UGGT1",
+   "Congenital disorder of glycosylation 2CC"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"UGGT1\" OR \"UDP-glucose:glycoprotein glucosyltransferase 1\" OR \"UGCGL1\" OR \"UGGT\" OR \"UGT1 gene\" OR \"UGT1 deficiency\" OR \"UGTR\" OR \"hUGT1\" OR \"UDP--Glc:glycoprotein glucosyltransferase\" OR \"UDP-glucose ceramide glucosyltransferase-like 1\") AND TITLE_ABS:(\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "d25c38905eacf5c8697b5cedeb8450ee50a3b154e0669497d75a6a2e20c8cd7d",
+   "fetched_at_utc": "2026-11-20T17:51:24Z"
+  },
+  "q2": {
+   "query": "(\"UGGT1\" OR \"UDP-glucose:glycoprotein glucosyltransferase 1\" OR \"UGCGL1\" OR \"UGGT\" OR \"UGT1 gene\" OR \"UGT1 deficiency\" OR \"UGTR\" OR \"hUGT1\" OR \"UDP--Glc:glycoprotein glucosyltransferase\" OR \"UDP-glucose ceramide glucosyltransferase-like 1\") AND (\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 117,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "21e6ebb88541097e87c0435956823ec9b09a3be692b2c79ffd369a5184f4d644",
+   "fetched_at_utc": "2026-11-20T18:08:12Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "8689937",
+    "pmid": "8689937",
+    "pmcid": "",
+    "doi": "10.1016/s0090-9556(25)06861-8",
+    "year": "1995",
+    "first_publication_date": "1995-12-01",
+    "journal": "Drug metabolism and disposition: the biological fate of chemicals",
+    "title": "Reduction and glucuronidation of naftazone by human and rat liver microsomes.",
+    "abstract": "Reduction and glucuronidation of the vasoprotectant drug, naftazone, by human and rat liver microsomes and by recombinant UDP-glucuronosyltransferases (UGT) stably expressed in V79 cells were studied. The oxo group was first reduced in the presence of NADPH or NADH, and was subsequently readily glucuronidated on the phenolic moiety leading to a 1 beta-O-glucuronide, as revealed from MS and by proton and 13C-NMR. Glucuronide extracted from the urine of rats treated with the drug presented the same structure. In all enzyme systems tested, NADH was the most efficient electron donor, when compared with NADPH. The reaction was strongly inhibited by quercitrin, a specific inhibitor of carbonyl reductase. Attempts to isolate the reduced intermediate were unsuccessful because of its marked instability. In humans, a large interindividual variation for the formation of glucuronide was observed with microsomes of seven different liver samples (3.98 +/- 3.22 nmol/min.mg). In rat, glucuronidation of reduced naftazone was strongly induced (12-fold) by 3-methylcholanthrene and, to a lesser extent (2.6-fold) by phenobarbital, but was not affected by clofibrate. In addition, liver microsomes from Gunn rats, which present a genetic defect in bilirubin and phenol UGTs could not form glucuronide of reduced naftazone. The drug, after addition of NADH, was a substrate of the human liver recombinant UGT1*6 that presents a strict specificity toward planar phenolic substances, but not that of UGT2B4 and UGT2B1 expressed in V79 fibroblasts. The reducing step by the endogenous V79 cellular reductase was rate-limiting. In conclusion, the powerful inducing effect exerted by 3-methylcholanthrene, the lack of glucuronidation in the Gunn rat and the ability of UGT1*6 encoded by the UGT1 gene to glucuronidate reduced naftazone suggest that, in humans and in the rat, the compound is metabolized by a UGT isoform (UGT1*6 and the rat orthologous form) belonging to family 1, with a restricted specificity toward the drug.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42854909",
+    "pmid": "42854909",
+    "pmcid": "PMC13769130",
+    "doi": "10.1016/j.jbc.2026.113629",
+    "year": "2026",
+    "first_publication_date": "2026-10-09",
+    "journal": "The Journal of biological chemistry",
+    "title": "The cysteine-rich domain of SEP15, a selenoprotein co-chaperone of the ER chaperone, UDP-glucose:glycoprotein glucosyltransferase, adopts a novel fold.",
+    "abstract": "Proteins targeted at the secretory pathway are involved in a myriad of biological processes but can only do so when properly folded. Within the endoplasmic reticulum, glycoprotein folding is regulated by the enzyme UDP-glucose:glycoprotein glucosyltransferase (UGGT) and its oxidoreductase partner, the 15-kDa selenoprotein (SEP15, aka SELENOF). The interaction between these two chaperones is poorly understood, limiting understanding of their function. SEP15 is comprised of two domains, a C-terminal thioredoxin-like domain, the structure of which has been reported (PDB 2A4H), and an approximately 50-residue-long N-terminal Cys-rich domain (CRD), of unknown structure. Here, we report the NMR solution structure of the SEP15 CRD, which mediates the interaction with UGGT. These data reveal that this domain adopts a dimer in solution and forms a previously undescribed helical fold, stabilized by three disulfide bonds between residues C10-C42, C21-C43, and C24-C39. Furthermore, our results validate a model of the UGGT/SEP15 complex and lay the foundation for future studies of its interaction with glycoprotein substrates.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40267907",
+    "pmid": "40267907",
+    "pmcid": "PMC12120171",
+    "doi": "10.1016/j.ajhg.2025.03.018",
+    "year": "2025",
+    "first_publication_date": "2025-04-22",
+    "journal": "American journal of human genetics",
+    "title": "Bi-allelic UGGT1 variants cause a congenital disorder of glycosylation.",
+    "abstract": "Congenital disorders of glycosylation (CDGs) comprise a large heterogeneous group of metabolic conditions caused by defects in glycoprotein and glycolipid glycan assembly and remodeling, a fundamental molecular process with wide-ranging biological roles. Herein, we describe bi-allelic UGGT1 variants in fifteen individuals from ten unrelated families of various ethnic backgrounds as a cause of a distinctive CDG of variable severity. The cardinal clinical features of UGGT1-CDG involve developmental delay, intellectual disability, seizures, characteristic facial features, and microcephaly in the majority (9/11 affected individuals for whom measurements were available). The more severely affected individuals display congenital heart malformations, variable skeletal abnormalities including scoliosis, and hepatic and renal involvement, including polycystic kidneys mimicking autosomal recessive polycystic kidney disease. Clinical studies defined genotype-phenotype correlations, showing bi-allelic UGGT1 loss-of-function variants associated with increased disease severity, including death in infancy. UGGT1 encodes UDP-glucose:glycoprotein glucosyltransferase 1, an enzyme critical for maintaining quality control of N-linked glycosylation. Molecular studies showed that pathogenic UGGT1 variants impair UGGT1 glucosylation and catalytic activity, disrupt mRNA splicing, or inhibit endoplasmic reticulum (ER) retention. Collectively, our data provide a comprehensive genetic, clinical, and molecular characterization of UGGT1-CDG, broadening the spectrum of N-linked glycosylation disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42567042",
+    "pmid": "42567042",
+    "pmcid": "PMC13475235",
+    "doi": "10.1016/j.redox.2026.104335",
+    "year": "2026",
+    "first_publication_date": "2026-08-05",
+    "journal": "Redox biology",
+    "title": "SELENOF functions as a tumor suppressor in skin cancer.",
+    "abstract": "Selenoprotein F (SELENOF) is one of the 25 human selenoproteins that is highly sensitive to fluctuations in bioavailable selenium, an essential micronutrient. Although SELENOF has been implicated in cancer etiology, its precise role remains unclear. To define its contribution to carcinogenesis, Selenof knockout (KO) mice were exposed to the potent carcinogen 7,12-dimethylbenz(a)anthracene (DMBA) and fed a high-fat, high-calorie Western diet. All Selenof KO mice developed tumors and did so more rapidly, whereas only 30% of wild-type mice developed tumors. This effect was further exacerbated by the Western diet regardless of Selenof status. Notably, the majority of DMBA-induced tumors in KO mice were skin lesions, predominantly cutaneous squamous cell carcinomas (SCCs) and benign papillomas. These tumors occurred at a four-fold higher frequency in KO mice than in wild-type controls, establishing SELENOF as a key tumor suppressor in the skin. To assess the relevance of these findings to human disease, we analyzed a skin cancer microarray containing patient samples of SCC, basal cell carcinoma, melanomas, and matched adjacent normal tissue. SELENOF expression was dramatically reduced across all tumor types relative to normal skin. Although the skin of Selenof KO mice appears histologically normal, transcriptomic profiling followed by enrichment analysis revealed significant downregulation of pathways related to epidermal development and keratinocyte differentiation as well as the upregulation of oxidative phosphorylation and mitochondrial metabolic pathways. Collectively, these findings support a causal link between SELENOF loss and skin cancer development and highlight a previously unrecognized role for SELENOF in safeguarding against skin carcinogenesis. Significance: Skin cancers are the most common human malignancies. SELENOF levels are significantly reduced in skin cancers, and experimental evidence establishes a critical tumor-suppressive role for SELENOF in the skin.",
+    "has_abstract": true,
+    "pub_types": [
+     "brief-report",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40404146",
+    "pmid": "40404146",
+    "pmcid": "PMC12291208",
+    "doi": "10.1021/acs.chemrev.5c00001",
+    "year": "2025",
+    "first_publication_date": "2025-05-22",
+    "journal": "Chemical reviews",
+    "title": "Advancing Covalent Ligand and Drug Discovery beyond Cysteine.",
+    "abstract": "Targeting intractable proteins remains a key challenge in drug discovery, as these proteins often lack well-defined binding pockets or possess shallow surfaces not readily addressed by traditional drug design. Covalent chemistry has emerged as a powerful solution for accessing protein sites in difficult to ligand regions. By leveraging activity-based protein profiling (ABPP) and LC-MS/MS technologies, academic groups and industry have identified cysteine-reactive ligands that enable selective targeting of challenging protein sites to modulate previously inaccessible biological pathways. Cysteines within a protein are rare, however, and developing covalent ligands that target additional residues hold great promise for further expanding the ligandable proteome. This review highlights recent advancements in targeting amino acids beyond cysteine binding with an emphasis on tyrosine- and lysine-directed covalent ligands and their applications in chemical biology and therapeutic development. We outline the process of developing covalent ligands using chemical proteomic methodology, highlighting recent successful examples and discuss considerations for future expansion to additional amino acid sites on proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41654503",
+    "pmid": "41654503",
+    "pmcid": "PMC12992542",
+    "doi": "10.1038/s41597-026-06792-5",
+    "year": "2026",
+    "first_publication_date": "2026-02-07",
+    "journal": "Scientific data",
+    "title": "Comprehensive Human Red Blood Cell Membrane and Cytoplasmic Proteome Analyses.",
+    "abstract": "Red blood cells (RBCs) are essential to human and involved in many clinical disorders. Many proteomics studies have been done on human RBCs, but the coverages are insufficient, limiting full understanding of protein profiles in RBCs and the mechanisms of their involved diseases. With major advances now available in the mass spectrometry-based proteomics filed, here we have isolated human RBCs into the membrane and cytoplasmic fractions and performed extensive offline basic pH RPLC fractionation followed by proteomic analyses. This in-depth proteomics approach has identified 4777 proteins in the RBC membrane fraction and 2350 proteins in the cytoplasmic fraction, yielding 5264 proteins in total which is probably the largest human RBC proteomics scale in the field. Such comprehensive RBC proteome datasets provide valuable data resource for elucidation of human RBCs and their involved diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Dataset",
+     "data-paper",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7258711",
+    "pmid": "",
+    "pmcid": "PMC7258711",
+    "doi": "",
+    "year": "2021",
+    "first_publication_date": "2021-01-01",
+    "journal": "Comprehensive Glycoscience",
+    "title": "Folding and Quality Control of Glycoproteins☆",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "chapter-article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41961897",
+    "pmid": "41961897",
+    "pmcid": "PMC13068346",
+    "doi": "10.1371/journal.pone.0346148",
+    "year": "2026",
+    "first_publication_date": "2026-04-10",
+    "journal": "PloS one",
+    "title": "The impact of high fat diet on global protein abundance and fractional synthetic rate in liver and mammary gland of peak lactation ICR mice.",
+    "abstract": "Maternal metabolic environment creates the developmental environment for offspring. Previous studies demonstrated high fat (HF) diet increased neonate growth rate during lactation, which related to increased milk lactose content and increased fatty acyl chain length and unsaturation of milk lipids. To understand how HF diet alters maternal metabolism, we measured liver and mammary gland global protein abundance and fractional synthetic rate (FSR) of peak lactation mice after enriching body water with deuterium oxide for 24 h. In both tissues, HF altered abundance of proteins that reflected less dependence on glycolysis and a greater dependence on fatty acid degradation for energy production. Alterations in fatty acid profiles of milk due to HF diet linked to decreased abundance of enzymes that mediate de novo fatty acid synthesis and mono-unsaturation, and increased abundance of enzymes that function in the elongation and desaturation of polyunsaturated fatty acids. In the liver, HF diet increased ketogenic and gluconeogenic enzymes, indicating higher production of ketones and glucose, the former potentially linked to reduction in mammalian target of rapamycin (mTOR) abundance and the latter potentially explaining increased milk lactose content. The higher abundance of ribosomal proteins in the mammary gland of HF mice may promote greater milk production capacity and thus partly explain greater growth rate of offspring. Among proteins with significantly different FSR, HF diet decreased FSR of ~82% of the proteins in liver and ~80% in mammary. These findings enhance understanding of the impacts of diets on maternal metabolism and milk production during lactation, and expand the general understanding of how HF diet impacts metabolic pathways and proteostatic processes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39953065",
+    "pmid": "39953065",
+    "pmcid": "PMC11828848",
+    "doi": "10.1038/s41598-025-89160-4",
+    "year": "2025",
+    "first_publication_date": "2025-02-14",
+    "journal": "Scientific reports",
+    "title": "The liver proteome of individuals with a natural UGT2B17 complete deficiency.",
+    "abstract": "Glucuronidation is a crucial pathway for the metabolism and detoxification of drugs and endobiotics, and primarily occurs in the liver. UGT2B17 is one of the 22 glycosyltransferases (UGT) that catalyze this reaction. In a large proportion of the population, UGT2B17 is absent due to complete gene deletion. We hypothesized that a UGT2B17 human deficiency affects the composition and function of the liver proteome, potentially provoking compensatory responses, and altering interconnected pathways and regulatory networks. The objective was to elucidate the liver proteome of UGT2B17-deficient individuals. Liver specimens from UGT2B17-deficient and proficient individuals were compared by mass spectrometry-based proteomics using data-independent acquisition. In UGT2B17-deficient livers, 80% of altered proteins showed increased abundance with a notable enrichment in various metabolic and chemical defense pathways, cellular stress and immune-related responses. Enzymes involved in the homeostasis of steroids, nicotinamide, carbohydrate and energy metabolism, and sugar pathways were also more abundant. Some of these changes support compensatory mechanisms, but do not involve other UGTs. An increased abundance of non-metabolic proteins suggests an adaptation to endoplasmic reticulum stress, and activation of immune responses. Data implies a disrupted hepatocellular homeostasis in UGT2B17-deficient individuals and offers new perspectives on functions and phenotypes associated with a complete UGT2B17 deficiency.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35458238",
+    "pmid": "35458238",
+    "pmcid": "PMC9032979",
+    "doi": "10.3390/nu14081676",
+    "year": "2022",
+    "first_publication_date": "2022-04-18",
+    "journal": "Nutrients",
+    "title": "iTRAQ-Based Quantitative Proteomics Reveals the Energy Metabolism Alterations Induced by Chlorogenic Acid in HepG2 Cells.",
+    "abstract": "Epidemiological studies have suggested that coffee consumption is associated with a decrease in the risk of developing obesity and diabetes; however, the detailed mechanisms underlying these effects of coffee consumption remain poorly understood. In this study, we examined the effects of chlorogenic acid on energy metabolism in vitro. Hepatocellular carcinoma G2 (HepG2) cells were cultured in a medium containing chlorogenic acid. Chlorogenic acid increased the activity of mitochondrial enzymes, including citrate synthase, isocitrate dehydrogenase, and malate dehydrogenase (MDH), which are involved in the tricarboxylic acid (TCA) cycle. Proteome analysis using the isobaric tags for the relative and absolute quantitation (iTRAQ) method revealed the upregulation of proteins involved in the glycolytic system, electron transport system, and ATP synthesis in mitochondria. Therefore, we propose a notable mechanism whereby chlorogenic acid enhances energy metabolism, including the TCA cycle, glycolytic system, electron transport, and ATP synthesis. This mechanism provides important insights into understanding the beneficial effects of coffee consumption.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40867823",
+    "pmid": "40867823",
+    "pmcid": "PMC12383099",
+    "doi": "10.3390/antiox14080926",
+    "year": "2025",
+    "first_publication_date": "2025-07-29",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Chronic Heat Stress Caused Lipid Metabolism Disorder and Tissue Injury in the Liver of Huso dauricus via Oxidative-Stress-Mediated Ferroptosis.",
+    "abstract": "High-temperature stress has become an important factor that has restricted the aquaculture industry. Huso dauricus is a high-economic-value fish that has faced the threat of thermal stress. Based on this point, our investigation aimed to explore the detailed mechanism of the negative impacts of heat stress on the liver metabolism functions in Huso dauricus. In this study, we set one control group (19 °C) and four high-temperature treatment groups (22 °C, 25 °C, 28 °C, 31 °C) with 40 fish in each group for continuous 53-day heat exposure. Histological analysis, biochemical detection, and transcriptome technology were used to explore the effects of heat stress on the liver structure and functions of juvenile Huso dauricus. It suggested heat-stress-induced obvious liver injury and reactive oxygen species accumulation in Huso dauricus with a time/temperature-dependent manner. Serum total protein, transaminase, and alkaline phosphatase activities showed significant changes under heat stress (p < 0.05). In addition, 6433 differentially expressed genes (DEGs) were identified based on the RNA-seq project. Gene Ontology enrichment analysis showed that various DEGs could be mapped to the lipid-metabolism-related terms. KEGG enrichment and immunohistochemistry analysis showed that ferroptosis and FoxO signaling pathways were significantly enriched (p < 0.05). These results demonstrated that thermal stress induced oxidative stress damage in the liver of juvenile Huso dauricus, which triggered lipid metabolism disorder and hepatocyte ferroptosis to disrupt normal liver functions. In conclusion, chronic thermal stress can cause antioxidant capacity imbalance in the liver of Huso dauricus to mediate the ferroptosis process, which would finally disturb the lipid metabolism homeostasis. In further research, it will be necessary to verify the detailed cellular signaling pathways that are involved in the heat-stress-induced liver function disorder response based on the in vitro experiment, while the multi-organ crosswalk mode under the thermal stress status is also essential for understanding the comprehensive mechanism of heat-stress-mediated negative effects on fish species.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38001759",
+    "pmid": "38001759",
+    "pmcid": "PMC10668967",
+    "doi": "10.3390/antiox12111906",
+    "year": "2023",
+    "first_publication_date": "2023-10-25",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Deciphering the Role of Selenoprotein M.",
+    "abstract": "Selenocysteine (Sec), the 21st amino acid, is structurally similar to cysteine but with a sulfur to selenium replacement. This single change retains many of the chemical properties of cysteine but often with enhanced catalytic and redox activity. Incorporation of Sec into proteins is unique, requiring additional translation factors and multiple steps to insert Sec at stop (UGA) codons. These Sec-containing proteins (selenoproteins) are found in all three domains of life where they often are involved in cellular homeostasis (e.g., reducing reactive oxygen species). The essential role of selenoproteins in humans requires us to maintain appropriate levels of selenium, the precursor for Sec, in our diet. Too much selenium is also problematic due to its toxic effects. Deciphering the role of Sec in selenoproteins is challenging for many reasons, one of which is due to their complicated biosynthesis pathway. However, clever strategies are surfacing to overcome this and facilitate production of selenoproteins. Here, we focus on one of the 25 human selenoproteins, selenoprotein M (SELENOM), which has wide-spread expression throughout our tissues. Its thioredoxin motif suggests oxidoreductase function; however, its mechanism and functional role(s) are still being uncovered. Furthermore, the connection of both high and low expression levels of SELENOM to separate diseases emphasizes the medical application for studying the role of Sec in this protein. In this review, we aim to decipher the role of SELENOM through detailing and connecting current evidence. With multiple proposed functions in diverse tissues, continued research is still necessary to fully unveil the role of SELENOM.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38249602",
+    "pmid": "38249602",
+    "pmcid": "PMC10799347",
+    "doi": "10.3389/fnut.2023.1321938",
+    "year": "2023",
+    "first_publication_date": "2024-01-05",
+    "journal": "Frontiers in nutrition",
+    "title": "Physiological and transcriptomic analysis dissects the molecular mechanism governing meat quality during postmortem aging in Hu sheep (Ovis aries).",
+    "abstract": "Introduction Hu sheep, known for its high quality and productivity, lack fundamental scientific research in China. Methods This study focused on the effects of 24 h postmortem aging on the meat physiological and transcriptomic alteration in Hu sheep. Results The results showed that the 24 h aging process exerts a substantial influence on the mutton color, texture, and water content as compared to untreated group. Transcriptomic analysis identified 1,668 differentially expressed genes. Functional enrichment analysis highlighted the importance of glycolysis metabolism, protein processing in endoplasmic reticulum, and the FcγR-mediated phagocytosis pathway in mediating meat quality modification following postmortem aging. Furthermore, protein-protein interaction analysis uncovered complex regulatory networks involving glycolysis, the MAPK signaling pathway, protein metabolism, and the immune response. Discussion Collectively, these findings offer valuable insights into the molecular mechanisms underlying meat quality changes during postmortem aging in Hu sheep, emphasizing the potential for improving quality control strategies in mutton production.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39938884",
+    "pmid": "39938884",
+    "pmcid": "PMC12174308",
+    "doi": "10.1152/physrev.00018.2024",
+    "year": "2025",
+    "first_publication_date": "2025-02-12",
+    "journal": "Physiological reviews",
+    "title": "Physiologic mechanisms underlying polycystic kidney disease.",
+    "abstract": "Polycystic kidney disease (PKD) encompasses a class of disorders presenting with bilateral cyst formation in the kidney. PKD can be inherited as a dominant (ADPKD) or a recessive (ARPKD) trait, due to mutations into multiple genes, the most frequent being PKD1, PKD2, and PKHD1. The protein products of these genes (polycystin-1, polycystin-2, and fibrocystin, respectively) have been shown to reside within the primary cilium or to be important for the maturation and trafficking of proteins to the primary cilium. The primary cilium is an organelle protruding from the apical surfaces of renal epithelial cells that functions to sense extracellular signals and translate them into intracellular biochemical information. PKD represents the most common monogenic disorder affecting the kidney and the most common manifestation of human ciliopathies. The precise functions of the polycystin and fibrocystin proteins have not yet been fully elucidated nor have the molecular basis underlying the renal tubule cyst formation that occurs in the absence of sufficient functional expression of these proteins. The genes that are muted in PKD were cloned three decades ago, and since their identification, a wealth of information regarding their structure, cell biology, and physiological properties has been developed. Here, we provide a broad review of the relevant literature and summarize a large body of experimental evidence, while focusing particularly on more recent findings that are poised to change our understanding of the field.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42114417",
+    "pmid": "42114417",
+    "pmcid": "PMC13191633",
+    "doi": "10.1016/j.ebiom.2026.106289",
+    "year": "2026",
+    "first_publication_date": "2026-05-11",
+    "journal": "EBioMedicine",
+    "title": "DNA methylation signatures of bilateral hippocampal volume, asymmetry and atrophy: a cross-omics analysis in the general population.",
+    "abstract": "Background Left-right hippocampal volumetric asymmetry and atrophy are implicated in neurodegenerative and neuropsychiatric disorders, yet their molecular basis in healthy adults remains poorly understood. Methods We conducted a meta-analysis of epigenome-wide association studies across six population-based cohorts (n = 8156; 53% women; mean age = 60.7 years) to identify DNA methylation signatures associated with left and right hippocampal volumes (LHCV, RHCV) and hippocampal asymmetry (i.e, differences between left and right volumes divided by their sums). Findings We identified five CpGs and 262 differentially methylated regions associated with LHCV, nine CpGs and 246 regions with RHCV, one CpG and 16 regions with asymmetry. Cross-omics integration uncovered 15 LHCV-related and 13 RHCV-related methylation-gene expression pairs, with five overlapping genes primarily involved in immune regulation. LHCV-specific genes were involved in cellular signalling, and Mendelian randomisation (MR) analyses supported a potential causal association between brain expression of DIP2C and increased risk of major depressive disorder. RHCV-specific genes were involved in neuronal differentiation pathways, with MR analyses suggesting that brain-tissue expression of BAIAP2, MACF1, SLC16A5, and CORO1B was associated with neuropsychiatric disorders. We also identified sex-specific patterns with hippocampal asymmetry. Notably, baseline methylation at these sites predicted hippocampal atrophy rates, explaining >10% of the variation. Associations with multiple healthy dietary patterns suggest modifiable influences on hippocampal structure. Interpretation These findings highlight distinct methylation profiles as potential biomarkers or therapeutic targets for neuropsychiatric and neurodegenerative conditions. Funding Institutional funds, Federal Ministry of Education and Research of Germany, Alzheimer's Association.",
+    "has_abstract": true,
+    "pub_types": [
+     "Meta-Analysis",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"UGGT1\" OR \"Congenital disorder of glycosylation 2CC\"",
+    "query.intr": "\"proton\" OR \"protium\" OR \"protium(1+)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "2ec5097fbec2e01c81c042f0cb94e93695f607c6efc81666cbd50bf2b12f2a0c",
+   "fetched_at_utc": "2026-11-20T17:52:07Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

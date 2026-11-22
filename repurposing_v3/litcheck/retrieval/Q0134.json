@@ -1,0 +1,373 @@
+{
+ "pair_id": "Q0134",
+ "gene": "SEC23B",
+ "intervention_id": "N:498",
+ "intervention_name": "5-formyl-THF",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q15437",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "SEC23-related protein B"
+   ],
+   "alternative_short": [],
+   "recommended": "Protein transport protein Sec23B",
+   "recommended_short": [
+    "hSec23B"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Cowden syndrome 7",
+   "Anemia, congenital dyserythropoietic, 2"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:15640",
+  "chebi_label": "5-formyltetrahydrofolic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "SEC23B",
+   "Protein transport protein Sec23B",
+   "hSec23B",
+   "SEC23-related protein B"
+  ],
+  "intervention_terms": [
+   "5-formyl-THF",
+   "5-formyltetrahydrofolic acid",
+   "folinate",
+   "Leucovorin",
+   "Folinic acid",
+   "Leucovorinum",
+   "Acide folinique",
+   "N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid",
+   "5-Formyltetrahydrofolate"
+  ],
+  "condition_terms": [
+   "SEC23B",
+   "Cowden syndrome 7",
+   "Anemia, congenital dyserythropoietic, 2"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"SEC23B\" OR \"Protein transport protein Sec23B\" OR \"hSec23B\" OR \"SEC23-related protein B\") AND TITLE_ABS:(\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid\" OR \"5-Formyltetrahydrofolate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "31adc3938e36cfe7645bc66329a290aed743bc949554fa601ef383b61430f68f",
+   "fetched_at_utc": "2026-11-20T17:56:30Z"
+  },
+  "q2": {
+   "query": "(\"SEC23B\" OR \"Protein transport protein Sec23B\" OR \"hSec23B\" OR \"SEC23-related protein B\") AND (\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid\" OR \"5-Formyltetrahydrofolate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 13,
+   "n_returned": 13,
+   "message": "",
+   "cache_key": "9a64629db6eb3f43c134beaad069153bdc35806a0d71f7a2acf66f6bfe43125f",
+   "fetched_at_utc": "2026-11-20T17:56:33Z"
+  },
+  "n_records": 13,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40242573",
+    "pmid": "40242573",
+    "pmcid": "PMC11997887",
+    "doi": "10.1021/acsptsci.4c00617",
+    "year": "2025",
+    "first_publication_date": "2025-01-09",
+    "journal": "ACS pharmacology & translational science",
+    "title": "PSP205, a Novel Phenyl Sulfonyl Piperidine, Induces Apoptotic Cell Death in Colon Cancer by Modulating Coat Protein Complex-Mediated Vesicle Trafficking.",
+    "abstract": "The endoplasmic reticulum (ER) stress and autophagic pathways offer attractive targets for the development of new cancer drugs. Here, we identified a novel phenyl sulfonyl piperidine, PSP205, that induces prolonged ER-stress-mediated autophagy and apoptosis in colon cancer cells. Transcriptome analysis of cells exposed to PSP205 unveiled transcriptional upregulation of genes associated with the ER stress response or unfolded protein response (UPR), in addition to vesicle transport. Among the top upregulated genes, DNAJB9, XBP1, PDIA4, HSPA5, SEC24D, and SEC11C are implicated in ER stress. Gene set enrichment analysis revealed the enrichment of gene sets involved in the UPR, mTORC1 signaling, hypoxia, the P53 pathway, apoptosis, and the ER-Golgi-vesicle-mediated transport pathway. Mechanistic studies showed that PSP205 acts on the IRE1-TRAF2-JNK pathway to modulate autophagic flux, leading to macroautophagy, ER-phagy, and deformation of Golgi. Our study also demonstrated that PSP205 decreases the expression of the COPI coat complex subunit beta 2 (COPB2) in the presence of COPB2 siRNA. Furthermore, PSP205 synergistically killed colon cancer cells in combination with proteasome and topoisomerase inhibitors. Cumulatively, our findings suggest that PSP205 targets cancer cells via a novel mechanism, specifically by decreasing the level of COPB2, which has not been extensively studied in the context of cancer therapy development and warrants further investigation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29700901",
+    "pmid": "29700901",
+    "pmcid": "PMC5989868",
+    "doi": "10.1111/cas.13622",
+    "year": "2018",
+    "first_publication_date": "2018-05-23",
+    "journal": "Cancer science",
+    "title": "Individualized predictive signatures for 5-fluorouracil-based chemotherapy in right- and left-sided colon cancer.",
+    "abstract": "5-Fluorouracil (5-FU)-based adjuvant chemotherapy (ACT) is widely used for the treatment of colon cancer. Colon cancers with different primary tumor locations are clinically and molecularly distinct, implied through their response to 5-FU-based ACT. In this work, using 69 and 133 samples of patients with stage II-III right-sided and left-sided colon cancer (RCC and LCC) treated with post-surgery 5-FU-based ACT, we preselected gene pairs whose relative expression orderings were significantly correlated with the disease-free survival of patients by univariate Cox proportional hazards model. Then, from the identified prognostic-related gene pairs, a forward-stepwise selection algorithm was formulated to search for an optimal subset of gene pairs that resulted in the highest concordance index, referred to as the gene pair signature (GPS). We identified prognostic signatures, 3-GPS and 5-GPS, for predicting response to 5-FU-based ACT of patients with RCC and LCC, respectively, which were validated in independent datasets of GSE14333 and GSE72970. With the aid of the signatures, the transcriptional and genomic characteristics between the predicted responders and non-responders were explored. Notably, both in RCC and LCC, the predicted responders to 5-FU-based ACT were characterized by hypermutation, whereas the predicted non-responders were characterized by frequent copy number alternations. Finally, in comparison with the established relative expression ordering-based signature, which was developed without considering the differences between RCC and LCC, the newly proposed signatures had a better predictive performance. In conclusion, 3-GPS or 5-GPS can robustly predict response to 5-FU-based ACT for patients with RCC or LCC, respectively, in an individual level.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC12535946",
+    "pmid": "",
+    "pmcid": "PMC12535946",
+    "doi": "",
+    "year": "2025",
+    "first_publication_date": "2025-10-17",
+    "journal": "Indian journal of hematology & blood transfusion : an official journal of Indian Society of Hematology and Blood Transfusion",
+    "title": "Abstracts of HAEMATOCON 2025",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "20934677",
+    "pmid": "20934677",
+    "pmcid": "PMC3011026",
+    "doi": "10.1016/j.ajog.2010.08.043",
+    "year": "2011",
+    "first_publication_date": "2011-01-01",
+    "journal": "American journal of obstetrics and gynecology",
+    "title": "A transcriptional profile of the decidua in preeclampsia.",
+    "abstract": "Objective We sought to obtain insight into possible mechanisms underlying preeclampsia using genomewide transcriptional profiling in decidua basalis. Study design Genomewide transcriptional profiling was performed on decidua basalis tissue from preeclamptic (n = 37) and normal (n = 58) pregnancies. Differentially expressed genes were identified and merged into canonical pathways and networks. Results Of the 26,504 expressed transcripts detected, 455 were differentially expressed (P < .05; false discovery rate, P < .1). Both novel (ARL5B, SLITRK4) and previously reported preeclampsia-associated (PLA2G7, HMOX1) genes were identified. Pathway analysis revealed that tryptophan metabolism, endoplasmic reticulum stress, linoleic acid metabolism, notch signaling, fatty acid metabolism, arachidonic acid metabolism, and NRF2-mediated oxidative stress response were overrepresented canonical pathways. Conclusion In the present study single genes, canonical pathways, and gene-gene networks that are likely to play an important role in the pathogenesis of preeclampsia have been identified. Future functional studies are needed to accomplish a greater understanding of the mechanisms involved.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC12163242",
+    "pmid": "",
+    "pmcid": "PMC12163242",
+    "doi": "",
+    "year": "2025",
+    "first_publication_date": "2025-06-01",
+    "journal": "HemaSphere",
+    "title": "Publication Only",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC3684198",
+    "pmid": "",
+    "pmcid": "PMC3684198",
+    "doi": "",
+    "year": "2013",
+    "first_publication_date": "2013-06-01",
+    "journal": "Haematologica",
+    "title": "18th Congress of the European Hematology Association, Stockholm, Sweden, June 13–16, 2013",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC2786102",
+    "pmid": "",
+    "pmcid": "PMC2786102",
+    "doi": "",
+    "year": "2009",
+    "first_publication_date": "2009-11-01",
+    "journal": "Haematologica",
+    "title": "42° Congress of the Italian Society of Hematology, Milano, Italy, October 18–21, 2009",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC3252636",
+    "pmid": "",
+    "pmcid": "PMC3252636",
+    "doi": "",
+    "year": "2011",
+    "first_publication_date": "2011-11-01",
+    "journal": "Haematologica",
+    "title": "43° Congress of the Italian Society of Hematology, Napoli, Italy, October 16–19, 2011",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC3442287",
+    "pmid": "",
+    "pmcid": "PMC3442287",
+    "doi": "",
+    "year": "2012",
+    "first_publication_date": "2012-07-01",
+    "journal": "Haematologica",
+    "title": "17th Congress of the European Hematology Association, Amsterdam, The Netherlands, June 14–17, 2012",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29603868",
+    "pmid": "29603868",
+    "pmcid": "PMC7167873",
+    "doi": "10.1002/pbc.27057",
+    "year": "2018",
+    "first_publication_date": "2018-06-01",
+    "journal": "Pediatric blood & cancer",
+    "title": "American Society of Pediatric Hematology/Oncology (ASPHO), David L. Lawrence Convention Center, Pittsburgh, PA, May 2-5, 2018.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "abstract",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13254489",
+    "pmid": "",
+    "pmcid": "PMC13254489",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-06-01",
+    "journal": "HemaSphere",
+    "title": "Publication Only",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC4060398",
+    "pmid": "",
+    "pmcid": "PMC4060398",
+    "doi": "",
+    "year": "2014",
+    "first_publication_date": "2014-06-01",
+    "journal": "Haematologica",
+    "title": "19th Congress of the European Hematology Association, Milan, Italy, June 12–15, 2014",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC4894295",
+    "pmid": "",
+    "pmcid": "PMC4894295",
+    "doi": "",
+    "year": "2016",
+    "first_publication_date": "2016-06-01",
+    "journal": "Haematologica",
+    "title": "21st Congress of the European Hematology Association Copenhagen, Denmark, June 9–12, 2016",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 13
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"SEC23B\" OR \"Cowden syndrome 7\" OR \"Anemia, congenital dyserythropoietic, 2\"",
+    "query.intr": "\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"5-Formyltetrahydrofolate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a4cabfc8701dc3df891f1fffe6358a755cc812e5c229da720bbf8bea8a4c67d1",
+   "fetched_at_utc": "2026-11-20T17:56:34Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

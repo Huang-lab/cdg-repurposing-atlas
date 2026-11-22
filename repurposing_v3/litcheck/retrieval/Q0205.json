@@ -1,0 +1,309 @@
+{
+ "pair_id": "Q0205",
+ "gene": "PGAP3",
+ "intervention_id": "N:1444",
+ "intervention_name": "selenium atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q96FM1",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "COS16 homolog",
+    "Gene coamplified with ERBB2 protein",
+    "PER1-like domain-containing protein 1",
+    "Post-GPI attachment to proteins factor 3"
+   ],
+   "alternative_short": [
+    "hCOS16"
+   ],
+   "recommended": "GPI-specific phospholipase A2-like PGAP3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "CAB2",
+   "PERLD1"
+  ],
+  "uniprot_disorders": [
+   "Hyperphosphatasia with impaired intellectual development syndrome 4"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27568",
+  "chebi_label": "selenium atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PGAP3",
+   "GPI-specific phospholipase A2-like PGAP3",
+   "CAB2 gene",
+   "CAB2 deficiency",
+   "PERLD1",
+   "COS16 homolog",
+   "Gene coamplified with ERBB2 protein",
+   "PER1-like domain-containing protein 1",
+   "Post-GPI attachment to proteins factor 3",
+   "hCOS16"
+  ],
+  "intervention_terms": [
+   "selenium atom",
+   "selenium",
+   "Selen",
+   "selenio",
+   "B-traxim se",
+   "Selsaf 2000"
+  ],
+  "condition_terms": [
+   "PGAP3",
+   "Hyperphosphatasia with impaired intellectual development syndrome 4"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PGAP3\" OR \"GPI-specific phospholipase A2-like PGAP3\" OR \"CAB2 gene\" OR \"CAB2 deficiency\" OR \"PERLD1\" OR \"COS16 homolog\" OR \"Gene coamplified with ERBB2 protein\" OR \"PER1-like domain-containing protein 1\" OR \"Post-GPI attachment to proteins factor 3\" OR \"hCOS16\") AND TITLE_ABS:(\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "70d8432e15fafb3ce5d271b14dfd97575bca51f337d558b834a22a5274bce0ce",
+   "fetched_at_utc": "2026-11-20T18:00:26Z"
+  },
+  "q2": {
+   "query": "(\"PGAP3\" OR \"GPI-specific phospholipase A2-like PGAP3\" OR \"CAB2 gene\" OR \"CAB2 deficiency\" OR \"PERLD1\" OR \"COS16 homolog\" OR \"Gene coamplified with ERBB2 protein\" OR \"PER1-like domain-containing protein 1\" OR \"Post-GPI attachment to proteins factor 3\" OR \"hCOS16\") AND (\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 9,
+   "n_returned": 9,
+   "message": "",
+   "cache_key": "19d2917603f409973b906d3860ef9f4d39f96a38abceaf9eebfb6a8318a32f46",
+   "fetched_at_utc": "2026-11-20T18:00:38Z"
+  },
+  "n_records": 9,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41876995",
+    "pmid": "41876995",
+    "pmcid": "PMC13134290",
+    "doi": "10.1186/s12864-026-12780-1",
+    "year": "2026",
+    "first_publication_date": "2026-03-24",
+    "journal": "BMC genomics",
+    "title": "Tracing the vertebrate selenoproteome evolution reveals expansions in ray-finned fishes and convergent depletions in tetrapods.",
+    "abstract": "Selenoproteins incorporate the rare selenium-containing amino acid selenocysteine (Sec) and play crucial roles for redox homeostasis, stress response, and hormone regulation. Sec is inserted by co-translational recoding of the UGA codon, normally a stop. As a consequence, selenoproteins are often misannotated in public databases and require specialized bioinformatic methods and resources.Here, we present a refined characterization of the composition and evolution of the vertebrate selenoproteome. Based on analyses of 19 gene families across hundreds of genomes, we show that extant selenoproteomes were shaped by extensive gene duplications (56 selenoproteins), losses (50), and Sec-to-cysteine (Cys) conversions (21). Tetrapods including mammals encode 24–25 selenoproteins, with variations in 6 families. Notably, the same genes underwent convergent evolutionary events in multiple tetrapods, namely Sec-to-Cys substitutions (SELENOU1, GPX6) and gene losses (SELENOV). In contrast, ray-finned fish exhibit larger and more dynamic selenoproteomes, reinforcing the hypothesis that the selective advantage of Sec is stronger in aquatic environments. We detected selenoprotein duplications spread across the actinopterygian clade involving 13 families, mainly involved in antioxidant defense. The richest selenoproteomes were found in Salmonidae and Cyprinoidei fish with 56 and 44 selenoproteins, respectively, owing to whole genome duplications. Among our findings, the SELENOP family stands out in lampreys, carrying up to an unprecedented 162 UGAs putatively recoded to Sec.Our study presents the most comprehensive evolutionary map of vertebrate selenoproteins to date and delineates the specific selenoproteome of each lineage, establishing a foundational framework for selenium biology research in the era of biodiversity genomics.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38060592",
+    "pmid": "38060592",
+    "pmcid": "PMC10729974",
+    "doi": "10.1371/journal.pcbi.1011686",
+    "year": "2023",
+    "first_publication_date": "2023-12-07",
+    "journal": "PLoS computational biology",
+    "title": "multi-GPA-Tree: Statistical approach for pleiotropy informed and functional annotation tree guided prioritization of GWAS results.",
+    "abstract": "Genome-wide association studies (GWAS) have successfully identified over two hundred thousand genotype-trait associations. Yet some challenges remain. First, complex traits are often associated with many single nucleotide polymorphisms (SNPs), most with small or moderate effect sizes, making them difficult to detect. Second, many complex traits share a common genetic basis due to 'pleiotropy' and and though few methods consider it, leveraging pleiotropy can improve statistical power to detect genotype-trait associations with weaker effect sizes. Third, currently available statistical methods are limited in explaining the functional mechanisms through which genetic variants are associated with specific or multiple traits. We propose multi-GPA-Tree to address these challenges. The multi-GPA-Tree approach can identify risk SNPs associated with single as well as multiple traits while also identifying the combinations of functional annotations that can explain the mechanisms through which risk-associated SNPs are linked with the traits. First, we implemented simulation studies to evaluate the proposed multi-GPA-Tree method and compared its performance with existing statistical approaches. The results indicate that multi-GPA-Tree outperforms existing statistical approaches in detecting risk-associated SNPs for multiple traits. Second, we applied multi-GPA-Tree to a systemic lupus erythematosus (SLE) and rheumatoid arthritis (RA), and to a Crohn's disease (CD) and ulcertive colitis (UC) GWAS, and functional annotation data including GenoSkyline and GenoSkylinePlus. Our results demonstrate that multi-GPA-Tree can be a powerful tool that improves association mapping while facilitating understanding of the underlying genetic architecture of complex traits and potential mechanisms linking risk-associated SNPs with complex traits.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31552186",
+    "pmid": "31552186",
+    "pmcid": "PMC6738349",
+    "doi": "10.3389/fonc.2019.00868",
+    "year": "2019",
+    "first_publication_date": "2019-09-04",
+    "journal": "Frontiers in oncology",
+    "title": "Emerging Role of Migration and Invasion Enhancer 1 (MIEN1) in Cancer Progression and Metastasis.",
+    "abstract": "Tumor metastasis is a sequential event accounting for numerous cancer-related fatalities worldwide. The process of metastasis serially involves invasion, intravasation, extravasation, and tumor growth at the secondary site. Migration and invasion enhancer 1 (MIEN1) is a membrane associated protein overexpressed in various human cancers. Biological activity of MIEN1 is driven by geranylgeranyltransferase-I mediated prenylation at CAAX motif and methylation of the prenylated protein that anchors MIEN1 into the cellular membrane. Post-translationally modified MIEN1 interacts with Syk kinase and Annexin A2 protein; polymerizes G-actin and stabilizes F-actin filament; induces focal adhesion kinase phosphorylation and decrease cofilin phosphorylation implicated in both invasion and metastasis of different cancer types. In the present review, we discuss the structure, function, and involvement of MIEN1 in cancer progression. We also highlight the future prospects of MIEN1 as an emerging molecule and novel target in cancer cell invasion and metastasis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32641412",
+    "pmid": "32641412",
+    "pmcid": "PMC7861352",
+    "doi": "10.1158/0008-5472.can-20-0447",
+    "year": "2020",
+    "first_publication_date": "2020-07-08",
+    "journal": "Cancer research",
+    "title": "Genome-Wide Association Study Data Reveal Genetic Susceptibility to Chronic Inflammatory Intestinal Diseases and Pancreatic Ductal Adenocarcinoma Risk.",
+    "abstract": "Registry-based epidemiologic studies suggest associations between chronic inflammatory intestinal diseases and pancreatic ductal adenocarcinoma (PDAC). As genetic susceptibility contributes to a large proportion of chronic inflammatory intestinal diseases, we hypothesize that the genomic regions surrounding established genome-wide associated variants for these chronic inflammatory diseases are associated with PDAC. We examined the association between PDAC and genomic regions (±500 kb) surrounding established common susceptibility variants for ulcerative colitis, Crohn's disease, inflammatory bowel disease, celiac disease, chronic pancreatitis, and primary sclerosing cholangitis. We analyzed summary statistics from genome-wide association studies data for 8,384 cases and 11,955 controls of European descent from two large consortium studies using the summary data-based adaptive rank truncated product method to examine the overall association of combined genomic regions for each inflammatory disease group. Combined genomic susceptibility regions for ulcerative colitis, Crohn disease, inflammatory bowel disease, and chronic pancreatitis were associated with PDAC at P values < 0.05 (0.0040, 0.0057, 0.011, and 3.4 × 10-6, respectively). After excluding the 20 PDAC susceptibility regions (±500 kb) previously identified by GWAS, the genomic regions for ulcerative colitis, Crohn disease, and inflammatory bowel disease remained associated with PDAC (P = 0.0029, 0.0057, and 0.0098, respectively). Genomic regions for celiac disease (P = 0.22) and primary sclerosing cholangitis (P = 0.078) were not associated with PDAC. Our results support the hypothesis that genomic regions surrounding variants associated with inflammatory intestinal diseases, particularly, ulcerative colitis, Crohn disease, inflammatory bowel disease, and chronic pancreatitis are associated with PDAC. SIGNIFICANCE: The joint effects of common variants in genomic regions containing susceptibility loci for inflammatory bowel disease and chronic pancreatitis are associated with PDAC and may provide insights to understanding pancreatic cancer etiology.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33572626",
+    "pmid": "33572626",
+    "pmcid": "PMC7911462",
+    "doi": "10.3390/antiox10020205",
+    "year": "2021",
+    "first_publication_date": "2021-01-31",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Antioxidants for the Treatment of Breast Cancer: Are We There Yet?",
+    "abstract": "Breast cancer is the most frequent cancer and the leading cause of cancer death in women. Oxidative stress and the generation of reactive oxygen species (ROS) have been related to cancer progression. Compared to their normal counterparts, tumor cells show higher ROS levels and tight regulation of REDOX homeostasis to maintain a low degree of oxidative stress. Traditionally antioxidants have been extensively investigated to counteract breast carcinogenesis and tumor progression as chemopreventive agents; however, there is growing evidence indicating their potential as adjuvants for the treatment of breast cancer. Aimed to elucidate whether antioxidants could be a reality in the management of breast cancer patients, this review focuses on the latest investigations regarding the ambivalent role of antioxidants in the development of breast cancer, with special attention to the results derived from clinical trials, as well as their potential use as plausible agents in combination therapy and their power to ameliorate the side effects attributed to standard therapeutics. Data retrieved herein suggest that antioxidants play an important role in breast cancer prevention and the improvement of therapeutic efficacy; nevertheless, appropriate patient stratification based on \"redoxidomics\" or tumor subtype is mandatory in order to define the dosage for future standardized and personalized treatments of patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39033128",
+    "pmid": "39033128",
+    "pmcid": "PMC11271278",
+    "doi": "10.1038/s41467-024-50387-w",
+    "year": "2024",
+    "first_publication_date": "2024-07-20",
+    "journal": "Nature communications",
+    "title": "3D genomic analysis reveals novel enhancer-hijacking caused by complex structural alterations that drive oncogene overexpression.",
+    "abstract": "Cancer genomes are composed of many complex structural alterations on chromosomes and extrachromosomal DNA (ecDNA), making it difficult to identify non-coding enhancer regions that are hijacked to activate oncogene expression. Here, we describe a 3D genomics-based analysis called HAPI (Highly Active Promoter Interactions) to characterize enhancer hijacking. HAPI analysis of HiChIP data from 34 cancer cell lines identified enhancer hijacking events that activate both known and potentially novel oncogenes such as MYC, CCND1, ETV1, CRKL, and ID4. Furthermore, we found enhancer hijacking among multiple oncogenes from different chromosomes, often including MYC, on the same complex amplicons such as ecDNA. We characterized a MYC-ERBB2 chimeric ecDNA, in which ERBB2 heavily hijacks MYC's enhancers. Notably, CRISPRi of the MYC promoter led to increased interaction of ERBB2 with MYC enhancers and elevated ERBB2 expression. Our HAPI analysis tool provides a robust strategy to detect enhancer hijacking and reveals novel insights into oncogene activation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC6876492",
+    "pmid": "",
+    "pmcid": "PMC6876492",
+    "doi": "",
+    "year": "2019",
+    "first_publication_date": "2019-10-01",
+    "journal": "European journal of human genetics : EJHG",
+    "title": "Abstracts from the 52nd European Society of Human Genetics (ESHG) Conference: Posters",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC1079226",
+    "pmid": "",
+    "pmcid": "PMC1079226",
+    "doi": "",
+    "year": "1995",
+    "first_publication_date": "1995-12-19",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "title": "",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Admin"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "1549183",
+    "pmid": "1549183",
+    "pmcid": "PMC7100739",
+    "doi": "",
+    "year": "1992",
+    "first_publication_date": "1992-01-01",
+    "journal": "Naunyn-Schmiedeberg's archives of pharmacology",
+    "title": "German Society for Pharmacology and Toxicology, 33rd spring meeting. 10-12 March 1992, Mainz. Abstracts.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Overall",
+     "Conference Proceedings",
+     "abstract"
+    ],
+    "rank_in_query": 9
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PGAP3\" OR \"Hyperphosphatasia with impaired intellectual development syndrome 4\"",
+    "query.intr": "\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "831db73320758b9b5ef6911e0186a4fedfb727bd2412e36de5205071a601544a",
+   "fetched_at_utc": "2026-11-20T18:00:38Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

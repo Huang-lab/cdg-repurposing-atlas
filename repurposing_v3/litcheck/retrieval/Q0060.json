@@ -1,0 +1,425 @@
+{
+ "pair_id": "Q0060",
+ "gene": "GFPT1",
+ "intervention_id": "N:1028",
+ "intervention_name": "glutamate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q06210",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "D-fructose-6-phosphate amidotransferase 1",
+    "Glutamine:fructose-6-phosphate amidotransferase 1",
+    "Hexosephosphate aminotransferase 1"
+   ],
+   "alternative_short": [
+    "GFAT 1",
+    "GFAT1"
+   ],
+   "recommended": "Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GFAT",
+   "GFPT"
+  ],
+  "uniprot_disorders": [
+   "Myasthenic syndrome, congenital, 12"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16015",
+  "chebi_label": "L-glutamic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GFPT1",
+   "Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1",
+   "GFAT",
+   "GFPT",
+   "D-fructose-6-phosphate amidotransferase 1",
+   "Glutamine:fructose-6-phosphate amidotransferase 1",
+   "Hexosephosphate aminotransferase 1",
+   "GFAT 1",
+   "GFAT1"
+  ],
+  "intervention_terms": [
+   "glutamate",
+   "L-glutamic acid",
+   "glutamic acid",
+   "acido glutamico",
+   "acide glutamique",
+   "L-Glutaminsaeure",
+   "acidum glutamicum",
+   "L-Glutaminic acid",
+   "(2S)-2-aminopentanedioic acid"
+  ],
+  "condition_terms": [
+   "GFPT1",
+   "Myasthenic syndrome, congenital, 12"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GFPT1\" OR \"Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1\" OR \"GFAT\" OR \"GFPT\" OR \"D-fructose-6-phosphate amidotransferase 1\" OR \"Glutamine:fructose-6-phosphate amidotransferase 1\" OR \"Hexosephosphate aminotransferase 1\" OR \"GFAT 1\" OR \"GFAT1\") AND TITLE_ABS:(\"glutamate\" OR \"L-glutamic acid\" OR \"glutamic acid\" OR \"acido glutamico\" OR \"acide glutamique\" OR \"L-Glutaminsaeure\" OR \"acidum glutamicum\" OR \"L-Glutaminic acid\" OR \"(2S)-2-aminopentanedioic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 11,
+   "n_returned": 11,
+   "message": "",
+   "cache_key": "ab4860a8bc13bd6ad2fe705c7ffff726a543c52c8041550dcf80da130cb94943",
+   "fetched_at_utc": "2026-11-20T17:51:06Z"
+  },
+  "q2": {
+   "query": "(\"GFPT1\" OR \"Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1\" OR \"GFAT\" OR \"GFPT\" OR \"D-fructose-6-phosphate amidotransferase 1\" OR \"Glutamine:fructose-6-phosphate amidotransferase 1\" OR \"Hexosephosphate aminotransferase 1\" OR \"GFAT 1\" OR \"GFAT1\") AND (\"glutamate\" OR \"L-glutamic acid\" OR \"glutamic acid\" OR \"acido glutamico\" OR \"acide glutamique\" OR \"L-Glutaminsaeure\" OR \"acidum glutamicum\" OR \"L-Glutaminic acid\" OR \"(2S)-2-aminopentanedioic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 853,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "3c9177b0607f452fec4b263b6bb2eadd91e2d7bf894a92d2d84bdca63021bda4",
+   "fetched_at_utc": "2026-11-20T17:51:20Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "PPR",
+    "id": "PPR1056856",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2025.07.28.666006",
+    "year": "2025",
+    "first_publication_date": "2025-07-30",
+    "journal": "bioRxiv",
+    "title": "UBR-1 enzyme network regulates glutamate homeostasis to affect organismal behavior and developmental viability",
+    "abstract": "Johanson-Blizzard Syndrome (JBS) is an autosomal recessive spectrum disorder associated with the UBR-1 ubiquitin ligase that features developmental delay including motor abnormalities. Here, we demonstrate that C. elegans UBR-1 regulates high-intensity locomotor behavior and developmental viability via both ubiquitin ligase and scaffolding mechanisms. Super-resolution imaging with CRISPR-engineered UBR-1 and genetic results demonstrated that UBR-1 is expressed and functions in the nervous system including in pre-motor interneurons. To decipher mechanisms of UBR-1 function, we deployed CRISPR-based proteomics using C. elegans which identified a cadre of glutamate metabolic enzymes physically associated with UBR-1 including GLN-3, GOT-2.2, GFAT-1 and GDH-1. Similar to UBR-1, all four glutamate enzymes are genetically linked to human developmental and neurological deficits. Proteomics, multi-gene interaction studies, and pharmacological findings indicated that UBR-1, GLN-3 and GOT-2.2 form a signaling axis that regulates glutamate homeostasis. Developmentally, UBR-1 is expressed in embryos and functions with GLN-3 to regulate viability. Overall, our results suggest UBR-1 is an enzyme hub in a GOT-2.2/UBR-1/GLN-3 axis that maintains glutamate homeostasis required for efficient locomotion and organismal viability. Given the prominent role of glutamate within and outside the nervous system, the UBR-1 glutamate homeostatic network we have identified could contribute to JBS etiology.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "38999025",
+    "pmid": "38999025",
+    "pmcid": "PMC11243490",
+    "doi": "10.3390/molecules29133072",
+    "year": "2024",
+    "first_publication_date": "2024-06-27",
+    "journal": "Molecules (Basel, Switzerland)",
+    "title": "Enzymatic Fructosylation of Phenolic Compounds: A New Alternative for the Development of Antidiabetic Drugs.",
+    "abstract": "Enzymatic fructosylation has emerged as a strategy to enhance the hydrophilicity of polyphenols by introducing sugar moieties, leading to the development of phenolic glycosides, which exhibit improved solubility, stability, and biological activities compared to their non-glycosylated forms. This study provides a detailed analysis of the interactions between five phenolic fructosides (4MFPh, MFF, DFPh, MFPh, and MFPu) and twelve proteins (11β-HS1, CRP, DPPIV, IRS, PPAR-γ, GK, AMPK, IR, GFAT, IL-1ß, IL-6, and TNF-α) associated with the pathogenesis of T2DM. The strongest interactions were observed for phlorizin fructosides (DFPh) with IR (-16.8 kcal/mol) and GFAT (-16.9 kcal/mol). MFPh with 11β-HS1 (-13.99 kcal/mol) and GFAT (-12.55 kcal/mol). 4MFPh with GFAT (-11.79 kcal/mol) and IR (-12.11 kcal/mol). MFF with AMPK (-9.10 kcal/mol) and PPAR- γ (-9.71 kcal/mol), followed by puerarin and ferulic acid monofructosides. The fructoside group showed lower free energy binding values than the controls, metformin and sitagliptin. Hydrogen bonding (HB) was identified as the primary interaction mechanism, with specific polar amino acids such as serin, glutamine, glutamic acid, threonine, aspartic acid, and lysine identified as key contributors. ADMET results indicated favorable absorption and distribution characteristics of the fructosides. These findings provide valuable information for further exploration of phenolic fructosides as potential therapeutic agents for T2DM.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "40625603",
+    "pmid": "40625603",
+    "pmcid": "PMC12229293",
+    "doi": "10.1007/s12291-024-01208-w",
+    "year": "2025",
+    "first_publication_date": "2024-03-06",
+    "journal": "Indian journal of clinical biochemistry : IJCB",
+    "title": "Lack of Glutamate Synthase in Streptococcus zooepidemicus makes a Natural Driving Force for Increasing Hyaluronic Acid Production.",
+    "abstract": "Hyaluronic acid (HA) has many applications in the pharmaceutical and cosmetic industries. Streptococcus zooepidemicus is naturally producing HA with high yield. There have been many attempts to produce HA in GRS strains but none have been able to produce HA as much as S. zooepidemicus. This study was undertaken to prove the dependence of S. zooepidemicus life on Glutamate produced by Glutamine fructose 6-phosphate transaminase (GFAT) related to the HA pathway. The presence of Glutamate synthase (GOGAT) in S. zooepidemicus was investigated by in-silico, genome annotation, and enzymatic assay methods, respectively. Recombinant expression of GOGAT was investigated. The deletion of GFAT was done by the homologous recombination method. Recombinant expression of GOGAT and deletion of GFAT were performed simultaneously. In these last three steps, growth rate and HA production were determined. Not only the absence of GOGAT but also the presence of GFAT as the only enzyme-producing glutamate was observed. Recombinant expression of GOGAT led to alack of HA production along with any change in the bacterial growth rate. A lack of bacterial growth in the glutamate-free medium was observed. Also, no HA production was seen in the glutamate-supplemented medium. The almost natural growth rate of bacteria, as well as no HA production, was shown. Overall, the S.zooepidemicus genome lacks GOGAT leading to a natural driving force to increase HA production. Knocking out of GOGAT in recombinant HA-producing strains like those coli and B. subtilis aimed to increase HA production would be welcomed.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "35945223",
+    "pmid": "35945223",
+    "pmcid": "PMC9363421",
+    "doi": "10.1038/s41421-022-00423-0",
+    "year": "2022",
+    "first_publication_date": "2022-08-09",
+    "journal": "Cell discovery",
+    "title": "GFAT1-linked TAB1 glutamylation sustains p38 MAPK activation and promotes lung cancer cell survival under glucose starvation.",
+    "abstract": "Reprogrammed cell metabolism is deemed as one of the hallmarks of cancer. Hexosamine biosynthesis pathway (HBP) acts as an \"energy sensor\" in cells to regulate metabolic fluxes. Glutamine-fructose-6-phosphate amidotransferase 1 (GFAT1), the rate-limiting enzyme of HBP, is broadly found with elevated expression in human cancers though its exact and concrete role in tumorigenesis still remains unknown and needs further investigation. P38 mitogen-activated protein kinase (MAPK) is an important component of stress-signaling pathway and plays a critical role in cell fate decision, whereas the underlying mechanism of its activation under nutrient stress also remains elusive. In this study, we show that glucose deprivation induces the interaction of GFAT1 with transforming growth factor β-activated kinase 1 binding protein 1 (TAB1) in a TAB1 S438 phosphorylation-dependent manner. Subsequently, the binding of GFAT1 to TAB1 facilitates TTLL5-GFAT1-TAB1 complex formation, and the metabolic activity of GFAT1 for glutamate production further contributes to TTLL5-mediated TAB1 glutamylation. In consequence, TAB1 glutamylation promotes the recruitment of p38α MAPK and thus drives p38 MAPK activation. Physiologically, GFAT1-TAB1-p38 signaling promotes autophagy occurrence and thus protects tumor cell survival under glucose deficiency. Clinical analysis indicates that both GFAT1 and TAB1 S438 phosphorylation levels correlate with the poor prognosis of lung adenocarcinoma patients. These findings altogether uncover an unidentified mechanism underlying p38 MAPK signaling regulation by metabolic enzyme upon nutrient stress and provide theoretical rationality of targeting GFAT1 for cancer treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "30771196",
+    "pmid": "30771196",
+    "pmcid": "PMC11469801",
+    "doi": "10.1007/s10571-019-00659-7",
+    "year": "2019",
+    "first_publication_date": "2019-02-15",
+    "journal": "Cellular and molecular neurobiology",
+    "title": "Mammalian Target of Rapamycin 2 (MTOR2) and C-MYC Modulate Glucosamine-6-Phosphate Synthesis in Glioblastoma (GBM) Cells Through Glutamine: Fructose-6-Phosphate Aminotransferase 1 (GFAT1).",
+    "abstract": "Glucose and glutamine are two essential ingredients for cell growth. Glycolysis and glutaminolysis can be linked by glutamine: fructose-6-phosphate aminotransferase (GFAT, composed of GFAT1 and GFAT2) that catalyzes the synthesis of glucosamine-6-phosphate and glutamate by using fructose-6-phosphate and glutamine as substrates. The role of mammalian target of rapamycin (MTOR, composed of MTOR1 and MTOR2) in regulating glycolysis has been explored in human cancer cells. However, whether MTOR can interact with GFAT to regulate glucosamine-6-phosphate is poorly understood. In this study, we report that GFAT1 is essential to maintain the malignant features of GBM cells. And MTOR2 rather than MTOR1 plays a robust role in promoting GFAT1 protein activity, and accelerating the progression of glucosamine-6-phosphate synthesis, which is not controlled by the PI3K/AKT signaling. Intriguingly, high level of glucose or glutamine supply promotes MTOR2 protein activity. In turn, up-regulating glycolytic and glutaminolytic metabolisms block MTOR dimerization, enhancing the release of MTOR2 from the MTOR complex. As a transcriptional factor, C-MYC, directly targeted by MTOR2, promotes the relative mRNA expression level of GFAT1. Notably, our data reveal that GFAT1 immunoreactivity is positively correlated with the malignant grades of glioma patients. Kaplan-Meier assay reveals the correlations between patients' 5-year survival and high GFAT1 protein expression. Taken together, we propose that the MTOR2/C-MYC/GFAT1 axis is responsible for the modulation on the crosstalk between glycolysis and glutaminolysis in GBM cells. Under the condition of accelerated glycolytic and/or glutaminolytic metabolisms, the MTOR2/C-MYC/GFAT1 axis will be up-regulated in GBM cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "33897873",
+    "pmid": "33897873",
+    "pmcid": "PMC8058707",
+    "doi": "10.7150/thno.55482",
+    "year": "2021",
+    "first_publication_date": "2021-03-24",
+    "journal": "Theranostics",
+    "title": "Endogenous glutamate determines ferroptosis sensitivity via ADCY10-dependent YAP suppression in lung adenocarcinoma.",
+    "abstract": "Rationale: Ferroptosis, a newly identified form of regulated cell death, can be induced following the inhibition of cystine-glutamate antiporter system XC- because of the impaired uptake of cystine. However, the outcome following the accumulation of endogenous glutamate in lung adenocarcinoma (LUAD) has not yet been determined. Yes-associated protein (YAP) is sustained by the hexosamine biosynthesis pathway (HBP)-dependent O-linked beta-N-acetylglucosaminylation (O-GlcNAcylation), and glutamine-fructose-6-phosphate transaminase (GFPT1), the rate-limiting enzyme of the HBP, can be phosphorylated and inhibited by adenylyl cyclase (ADCY)-mediated activation of protein kinase A (PKA). However, whether accumulated endogenous glutamate determines ferroptosis sensitivity by influencing the ADCY/PKA/HBP/YAP axis in LUAD cells is not understood. Methods: Cell viability, cell death and the generation of lipid reactive oxygen species (ROS) and malondialdehyde (MDA) were measured to evaluate the responses to the induction of ferroptosis following the inhibition of system XC-. Tandem mass tags (TMTs) were employed to explore potential factors critical for the ferroptosis sensitivity of LUAD cells. Immunoblotting (IB) and quantitative RT-PCR (qPCR) were used to analyze protein and mRNA expression. Co-immunoprecipitation (co-IP) assays were performed to identify protein-protein interactions and posttranslational modifications. Metabolite levels were measured using the appropriate kits. Transcriptional regulation was evaluated using a luciferase reporter assay, chromatin immunoprecipitation (ChIP), and electrophoretic mobility shift assay (EMSA). Drug administration and limiting dilution cell transplantation were performed with cell-derived xenograft (CDX) and patient-derived xenograft (PDX) mouse models. The associations among clinical outcome, drug efficacy and ADCY10 expression were determined based on data from patients who underwent curative surgery and evaluated with patient-derived primary LUAD cells and tissues. Results: The accumulation of endogenous glutamate following system XC- inhibition has been shown to determine ferroptosis sensitivity by suppressing YAP in LUAD cells. YAP O-GlcNAcylation and expression cannot be sustained in LUAD cells upon impairment of GFPT1. Thus, Hippo pathway-like phosphorylation and ubiquitination of YAP are enhanced. ADCY10 acts as a key downstream target and diversifies the effects of glutamate on the PKA-dependent suppression of GFPT1. We also discovered that the protumorigenic and proferroptotic effects of ADCY10 are mediated separately. Advanced-stage LUADs with high ADCY10 expression are sensitive to ferroptosis. Moreover, LUAD cells with acquired therapy resistance are also prone to higher ADCY10 expression and are more likely to respond to ferroptosis. Finally, a varying degree of secondary labile iron increase is caused by the failure to sustain YAP-stimulated transcriptional compensation for ferritin at later stages further explains why ferroptosis sensitivity varies among LUAD cells. Conclusions: Endogenous glutamate is critical for ferroptosis sensitivity following the inhibition of system XC- in LUAD cells, and ferroptosis-based treatment is a good choice for LUAD patients with later-stage and/or therapy-resistant tumors.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "33430126",
+    "pmid": "33430126",
+    "pmcid": "PMC7826960",
+    "doi": "10.3390/nu13010179",
+    "year": "2021",
+    "first_publication_date": "2021-01-08",
+    "journal": "Nutrients",
+    "title": "Iron Deficiency Reprograms Phosphorylation Signaling and Reduces O-GlcNAc Pathways in Neuronal Cells.",
+    "abstract": "Micronutrient sensing is critical for cellular growth and differentiation. Deficiencies in essential nutrients such as iron strongly affect neuronal cell development and may lead to defects in neuronal function that cannot be remedied by subsequent iron supplementation. To understand the adaptive intracellular responses to iron deficiency in neuronal cells, we developed and utilized a Stable Isotopic Labeling of Amino acids in Cell culture (SILAC)-based quantitative phosphoproteomics workflow. Our integrated approach was designed to comprehensively elucidate the changes in phosphorylation signaling under both acute and chronic iron-deficient cell models. In addition, we analyzed the differential cellular responses between iron deficiency and hypoxia (oxygen-deprived) in neuronal cells. Our analysis identified nearly 16,000 phosphorylation sites in HT-22 cells, a hippocampal-derived neuronal cell line, more than ten percent of which showed at least 2-fold changes in response to either hypoxia or acute/chronic iron deficiency. Bioinformatic analysis revealed that iron deficiency altered key metabolic and epigenetic pathways including the phosphorylation of proteins involved in iron sequestration, glutamate metabolism, and histone methylation. In particular, iron deficiency increased glutamine-fructose-6-phosphate transaminase (GFPT1) phosphorylation, which is a key enzyme in the glucosamine biosynthesis pathway and a target of 5' AMP-activated protein kinase (AMPK), leading to reduced GFPT1 enzymatic activity and consequently lower global O-GlcNAc modification in neuronal cells. Taken together, our analysis of the phosphoproteome dynamics in response to iron and oxygen deprivation demonstrated an adaptive cellular response by mounting post-translational modifications that are critical for intracellular signaling and epigenetic programming in neuronal cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "12018941",
+    "pmid": "12018941",
+    "pmcid": "",
+    "doi": "10.1006/abio.2002.5625",
+    "year": "2002",
+    "first_publication_date": "2002-06-01",
+    "journal": "Analytical biochemistry",
+    "title": "A radiometric assay for glutamine:fructose-6-phosphate amidotransferase.",
+    "abstract": "Glutamine:fructose-6-phosphate amidotransferase (GFAT) catalyzes the first step in the biosynthesis of amino sugars by transferring the amino group from l-glutamine to the acceptor substrate, fructose 6-phosphate, generating the products glucosamine 6-phosphate and glutamic acid. We describe a method for the synthesis and purification of the substrate, fructose 6-phosphate, and methods for a radiometric assay of human GFAT1 that can be performed in either of two formats: a small disposable-column format and a high-throughput 96-well-plate format. The method performed in the column format can detect 1 pmol of glucosamine 6-phosphate, much less than that required by previously published assays that measure GlcN 6-phosphate. The column assay demonstrates a broad linear range with low variability. In both formats, the assay is linear with time and enzyme concentration and is highly reproducible. This method greatly improves the sensitivity and speed with which GFAT1 activity can be measured and facilitates direct kinetic measurement of the transferase activity.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "11842094",
+    "pmid": "11842094",
+    "pmcid": "",
+    "doi": "10.1074/jbc.m201056200",
+    "year": "2002",
+    "first_publication_date": "2002-02-12",
+    "journal": "The Journal of biological chemistry",
+    "title": "Kinetic characterization of human glutamine-fructose-6-phosphate amidotransferase I: potent feedback inhibition by glucosamine 6-phosphate.",
+    "abstract": "Glutamine-fructose-6-phosphate amidotransferase (GFAT) catalyzes the first committed step in the pathway for biosynthesis of hexosamines in mammals. A member of the N-terminal nucleophile class of amidotransferases, GFAT transfers the amino group from the L-glutamine amide to D-fructose 6-phosphate, producing glutamic acid and glucosamine 6-phosphate. The kinetic constants reported previously for mammalian GFAT implicate a relatively low affinity for the acceptor substrate, fructose 6-phosphate (Fru-6-P, K(m) 0.2-1 mm). Utilizing a new sensitive assay that measures the production of glucosamine 6-phosphate (GlcN-6-P), purified recombinant human GFAT1 (hGFAT1) exhibited a K(m) for Fru-6-P of 7 microm, and was highly sensitive to product inhibition by GlcN-6-P. In a second assay method that measures the stimulation of glutaminase activity, a K(d) of 2 microm was measured for Fru-6-P binding to hGFAT1. Further, we report that the product, GlcN-6-P, is a potent competitive inhibitor for the Fru-6-P site, with a K(i) measured of 6 microm. Unlike other members of the amidotransferase family, where glutamate production is loosely coupled to amide transfer, we have demonstrated that hGFAT1 production of glutamate and GlcN-6-P are strictly coupled in the absence of inhibitors. Similar to other amidotransferases, competitive inhibitors that bind at the synthase site may inhibit the synthase activity without inhibiting the glutaminase activity at the hydrolase domain. GlcN-6-P, for example, inhibited the transfer reaction while fully activating the glutaminase activity at the hydrolase domain. Inhibition of hGFAT1 by the end product of the pathway, UDP-GlcNAc, was competitive with a K(i) of 4 microm. These data suggest that hGFAT1 is fully active at physiological levels of Fru-6-P and may be regulated by its product GlcN-6-P in addition to the pathway end product, UDP-GlcNAc.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "15165751",
+    "pmid": "15165751",
+    "pmcid": "",
+    "doi": "10.1016/j.jbbm.2003.02.001",
+    "year": "2004",
+    "first_publication_date": "2004-06-01",
+    "journal": "Journal of biochemical and biophysical methods",
+    "title": "A simple and sensitive method for glutamine:fructose-6-phosphate amidotransferase assay.",
+    "abstract": "For measuring glutamine:fructose-6-phosphate amidotransferase (GFAT) activity in cultured cells, an enzyme method -GDH method- was set up with high-efficiency, high-sensitivity and simple operation by determining the formed glutamate. During the process of making samples, reduced glutathione (GSH, 5 mM) and glucose-6-phosphate Na2 (5 mM) were added to the buffer for scraping the cells. The range of protein content in the samples was 80-150 microg. In the GFAT activity assay, the end product reduced acetylpyridine adenine dinucleotide (APADH) was determined at 370 nm directly. The suitable concentrations of the reactants fructose-6-phosphate (F-6-P), glutamine, acetylpyridine adenine dinucleotide (APAD) and glutamate dehydrogenase (GDH) were 0.8, 6 and 0.3 mM and 6 U, respectively. However, the excess of APAD may interfere with the APADH measurement. The reaction time course was 90 min. The GFAT activity in 3T3-L1, L6, HepG2 and HIRc cells were 1.84-8.51 nmol glutamate/mg protein.min.",
+    "has_abstract": true,
+    "pub_types": [
+     "Evaluation Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "17379537",
+    "pmid": "17379537",
+    "pmcid": "",
+    "doi": "10.1016/j.pep.2007.01.015",
+    "year": "2007",
+    "first_publication_date": "2007-02-09",
+    "journal": "Protein expression and purification",
+    "title": "Expression and purification of active human internal His(6)-tagged L-glutamine: D-Fructose-6P amidotransferase I.",
+    "abstract": "Human L-glutamine: D-fructose-6-phosphate amidotransferase (Gfat1), a recognized target in type 2 diabetes complications, was expressed in Sf9 insect cells with an internal His(6)-tag and purified to homogenity. Two different microplate assays that quantify, respectively D-glucosamine-6-phosphate and L-glutamate were used to analyze the enzyme kinetic properties. The recombinant human L-glutamine: D-fructose-6-phosphate amidotransferase isoform 1 exhibits Michaelis parameters K(m)(Fru-6P)=0.98 mM and K(m)(Gln)=0.84 mM which are similar to the values reported for the same enzyme from different sources. The stimulation of hydrolysis of the alternate substrate L-glutamine para-nitroanilide by D-fructose-6P (Fru-6P) afforded a K(d) of 5 microM for Fru-6P.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41390473",
+    "pmid": "41390473",
+    "pmcid": "PMC12847842",
+    "doi": "10.1038/s41420-025-02898-8",
+    "year": "2025",
+    "first_publication_date": "2025-12-14",
+    "journal": "Cell death discovery",
+    "title": "Glutamine: fructose-6-phosphate amidotransferase (GFAT) in the pathology of diseases: a review.",
+    "abstract": "Glutamine: fructose-6-phosphate amidotransferase (GFAT), a conserved enzyme across prokaryotic and eukaryotic species, is the first and rate-limiting step in the hexosamine biosynthetic pathway (HBP), diverting 2-5% of fructose-6-phosphate derived from glucose toward the synthesis of uridine diphosphate N-acetylglucosamine (UDP-GlcNAc), a key substrate for the glycosylation of proteins and lipids. While substantial progress has been made in elucidating the basic biochemical properties and regulatory mechanisms of GFAT, its functional impact on pathological processes remains incompletely understood. Emerging evidence implicates GFAT in a spectrum of human diseases, including cancer, diabetes, cardiovascular disorders, and neurodegenerative conditions such as Alzheimer's disease. This review aims to provide a comprehensive synthesis of current insights into GFAT's role in disease etiology, with the goal of informing future research and therapeutic strategies targeting this essential metabolic regulator.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13653159",
+    "pmid": "",
+    "pmcid": "PMC13653159",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-09-01",
+    "journal": "Reviews in cardiovascular medicine",
+    "title": "Glutamine Metabolism in Cardiac Hypertrophy",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42387671",
+    "pmid": "42387671",
+    "pmcid": "PMC13599463",
+    "doi": "10.1002/mus.70065",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Muscle & nerve",
+    "title": "Review of Congenital Myasthenic Syndrome Caused by Pathogenic Variants in GFPT1.",
+    "abstract": "Glutamine:fructose-6-phosphate transaminase 1 (GFPT1) catalyzes the first and rate-limiting step of the hexosamine biosynthetic pathway (HBP) to generate UDP-GlcNAc. GFPT1 exon 9 is specifically spliced in in striated muscles, which makes a long isoform of GFPT1 (GFPT1-L). In contrast, a short isoform (GFPT1-S) is generated in the other tissues. GFPT1-L was likely acquired in evolution to suppress the HBP in striated muscles to flow more glucose into the glycolytic pathway. Loss-of-function variants of GFPT1 cause limb-girdle congenital myasthenic syndrome (CMS). A total of 146 patients in 115 pedigrees with GFPT1-CMS have been reported with 71 pathogenic variants. The mean age of onset was 8.3 ± 10.1 years (range 0 to 69 years). Limb-girdle muscle weakness, tubular aggregates in muscle biopsy, and elevated serum CK were observed in 100%, 66.7%, and 42.5%, respectively. Involvements of palpebral, extraocular, facial, bulbar, and respiratory muscles were rare and were observed in less than one in seven patients. Pyridostigmine, amifampridine, and salbutamol were effective in 95.8%, 76.3%, and 86.4%, respectively. Mechanistic studies show that hypoglycosylation of the acetylcholine receptor δ subunit is likely to be a key for defective acetylcholine receptor clustering. In mouse models, complete lack of GFPT1 in skeletal muscle developed CMS in 6 weeks of age, whereas lack of GFPT1-L in skeletal muscle required 12 months to develop CMS, which was likely to be accounted for by the expression of a low level of GFPT1-S. In accordance with this notion, null variants were enriched in exon 9 in GFPT1-CMS.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40830088",
+    "pmid": "40830088",
+    "pmcid": "PMC12365115",
+    "doi": "10.1038/s41420-025-02687-3",
+    "year": "2025",
+    "first_publication_date": "2025-08-19",
+    "journal": "Cell death discovery",
+    "title": "Exploring the metabolic signaling network of GFPT in cancer.",
+    "abstract": "Metabolic homeostasis is essential for cellular function in living organisms. In cancer cells, metabolic processes are reprogrammed to meet the energy demands and biosynthetic needs for rapid growth. This reprogramming enhances nutrient flux through the glycolytic pathway, supporting ATP production and branching into pathways that synthesize macromolecules required for cell proliferation. One critical branching pathway is the hexosamine biosynthesis pathway (HBP), which, driven by metabolic reprogramming, facilitates the synthesis of uridine-5'-diphospho-N-acetylglucosamine (UDP-GlcNAc), a glycosylation substrate. This pathway is regulated by the rate-limiting enzyme glutamine-fructose-6-phosphate transaminase (GFPT), a key controller of cellular UDP-GlcNAc levels and protein glycosylation. Dysregulation of GFPT is linked to metabolic disorders, like in diabetes, and it is also frequently upregulated in cancers. Given that GFPT plays a pivotal role in cancer metabolism, elucidating its regulatory interactions with other metabolic signaling pathways under metabolic stress is crucial to identifying therapeutic vulnerabilities in cancer. This review discusses the interaction network of GFPT with other metabolic pathways, its role in nutrient sensing, and the implications of GFPT deregulation in cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GFPT1\" OR \"Myasthenic syndrome, congenital, 12\"",
+    "query.intr": "\"glutamate\" OR \"L-glutamic acid\" OR \"glutamic acid\" OR \"acido glutamico\" OR \"acide glutamique\" OR \"L-Glutaminsaeure\" OR \"acidum glutamicum\" OR \"L-Glutaminic acid\" OR \"(2S)-2-aminopentanedioic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "8da7385df88f8b59be727db4adff3c373896d1d0e6752e8268e3d3c71fb6e6c4",
+   "fetched_at_utc": "2026-11-20T17:51:20Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

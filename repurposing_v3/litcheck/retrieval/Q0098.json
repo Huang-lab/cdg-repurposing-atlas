@@ -1,0 +1,119 @@
+{
+ "pair_id": "Q0098",
+ "gene": "CHST6",
+ "intervention_id": "N:258",
+ "intervention_name": "13,14-dihydro-15-oxolipoxin A4",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9GZX3",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Corneal N-acetylglucosamine-6-O-sulfotransferase",
+    "Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 4-beta",
+    "N-acetylglucosamine 6-O-sulfotransferase 5"
+   ],
+   "alternative_short": [
+    "C-GlcNAc6ST",
+    "hCGn6ST",
+    "GST4-beta",
+    "GlcNAc6ST-5",
+    "Gn6st-5"
+   ],
+   "recommended": "Carbohydrate sulfotransferase 6",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Macular dystrophy, corneal"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:63993",
+  "chebi_label": "13,14-dihydro-15-oxolipoxin A4",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "CHST6",
+   "Carbohydrate sulfotransferase 6",
+   "Corneal N-acetylglucosamine-6-O-sulfotransferase",
+   "Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 4-beta",
+   "N-acetylglucosamine 6-O-sulfotransferase 5",
+   "C-GlcNAc6ST",
+   "hCGn6ST",
+   "GST4-beta",
+   "GlcNAc6ST-5",
+   "Gn6st-5"
+  ],
+  "intervention_terms": [
+   "13,14-dihydro-15-oxolipoxin A4",
+   "(5S,6R,7E,9E,11Z)-5,6-dihydroxy-15-oxoicosa-7,9,11-trienoic acid",
+   "13,14-dihydro-15-keto-LXA4",
+   "13,14-dihydro-15-keto-Lipoxin A4",
+   "15-oxo-5S,6R-dihydroxy-7E,9E,11Z-eicosatrienoic acid"
+  ],
+  "condition_terms": [
+   "CHST6",
+   "Macular dystrophy, corneal"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"CHST6\" OR \"Carbohydrate sulfotransferase 6\" OR \"Corneal N-acetylglucosamine-6-O-sulfotransferase\" OR \"Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 4-beta\" OR \"N-acetylglucosamine 6-O-sulfotransferase 5\" OR \"C-GlcNAc6ST\" OR \"hCGn6ST\" OR \"GST4-beta\" OR \"GlcNAc6ST-5\" OR \"Gn6st-5\") AND TITLE_ABS:(\"13,14-dihydro-15-oxolipoxin A4\" OR \"(5S,6R,7E,9E,11Z)-5,6-dihydroxy-15-oxoicosa-7,9,11-trienoic acid\" OR \"13,14-dihydro-15-keto-LXA4\" OR \"13,14-dihydro-15-keto-Lipoxin A4\" OR \"15-oxo-5S,6R-dihydroxy-7E,9E,11Z-eicosatrienoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "397202f534db8c404a213c66c7795b7e553e7528a098aca79bfc5107943d8329",
+   "fetched_at_utc": "2026-11-20T17:54:36Z"
+  },
+  "q2": {
+   "query": "(\"CHST6\" OR \"Carbohydrate sulfotransferase 6\" OR \"Corneal N-acetylglucosamine-6-O-sulfotransferase\" OR \"Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 4-beta\" OR \"N-acetylglucosamine 6-O-sulfotransferase 5\" OR \"C-GlcNAc6ST\" OR \"hCGn6ST\" OR \"GST4-beta\" OR \"GlcNAc6ST-5\" OR \"Gn6st-5\") AND (\"13,14-dihydro-15-oxolipoxin A4\" OR \"(5S,6R,7E,9E,11Z)-5,6-dihydroxy-15-oxoicosa-7,9,11-trienoic acid\" OR \"13,14-dihydro-15-keto-LXA4\" OR \"13,14-dihydro-15-keto-Lipoxin A4\" OR \"15-oxo-5S,6R-dihydroxy-7E,9E,11Z-eicosatrienoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "900056a2d41ebb25be4e971c49ee18826bb40ea01dbc697ae0d858529b38a88c",
+   "fetched_at_utc": "2026-11-20T17:54:49Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"CHST6\" OR \"Macular dystrophy, corneal\"",
+    "query.intr": "\"13,14-dihydro-15-oxolipoxin A4\" OR \"(5S,6R,7E,9E,11Z)-5,6-dihydroxy-15-oxoicosa-7,9,11-trienoic acid\" OR \"13,14-dihydro-15-keto-LXA4\" OR \"13,14-dihydro-15-keto-Lipoxin A4\" OR \"15-oxo-5S,6R-dihydroxy-7E,9E,11Z-eicosatrienoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c9fc9f592f9ac1fe162f10241d6c8bf81c4005037568011163ff6a54e568fc9b",
+   "fetched_at_utc": "2026-11-20T17:54:49Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

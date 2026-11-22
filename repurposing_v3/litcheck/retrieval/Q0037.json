@@ -1,0 +1,114 @@
+{
+ "pair_id": "Q0037",
+ "gene": "GNPTG",
+ "intervention_id": "N:98",
+ "intervention_name": "(5Z,11Z,14Z)-8,9-dihydroxyicosatrienoic acid",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9UJJ9",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GlcNAc-1-phosphotransferase subunit gamma",
+    "UDP-N-acetylglucosamine-1-phosphotransferase subunit gamma"
+   ],
+   "alternative_short": [],
+   "recommended": "N-acetylglucosamine-1-phosphotransferase subunit gamma",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "C16orf27",
+   "GNPTAG"
+  ],
+  "uniprot_disorders": [
+   "Mucolipidosis type III complementation group C"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:63970",
+  "chebi_label": "(5Z,11Z,14Z)-8,9-dihydroxyicosatrienoic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GNPTG",
+   "N-acetylglucosamine-1-phosphotransferase subunit gamma",
+   "C16orf27",
+   "GNPTAG",
+   "GlcNAc-1-phosphotransferase subunit gamma",
+   "UDP-N-acetylglucosamine-1-phosphotransferase subunit gamma"
+  ],
+  "intervention_terms": [
+   "(5Z,11Z,14Z)-8,9-dihydroxyicosatrienoic acid",
+   "(5Z,11Z,14Z)-8,9-Dihydroxyicosa-5,11,14-trienoic acid",
+   "8,9-DHET",
+   "8,9-DiHETrE",
+   "8,9-dihydroxyeicosatrienoic acid",
+   "8,9-dihydroxy-5Z,11Z,14Z-icosatrienoic acid",
+   "8,9-dihydroxy-5Z,11Z,14Z-eicosatrienoic acid",
+   "(5Z,11Z,14Z)-8,9-Dihydroxyeicosa-5,11,14-trienoic acid"
+  ],
+  "condition_terms": [
+   "GNPTG",
+   "Mucolipidosis type III complementation group C"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GNPTG\" OR \"N-acetylglucosamine-1-phosphotransferase subunit gamma\" OR \"C16orf27\" OR \"GNPTAG\" OR \"GlcNAc-1-phosphotransferase subunit gamma\" OR \"UDP-N-acetylglucosamine-1-phosphotransferase subunit gamma\") AND TITLE_ABS:(\"(5Z,11Z,14Z)-8,9-dihydroxyicosatrienoic acid\" OR \"(5Z,11Z,14Z)-8,9-Dihydroxyicosa-5,11,14-trienoic acid\" OR \"8,9-DHET\" OR \"8,9-DiHETrE\" OR \"8,9-dihydroxyeicosatrienoic acid\" OR \"8,9-dihydroxy-5Z,11Z,14Z-icosatrienoic acid\" OR \"8,9-dihydroxy-5Z,11Z,14Z-eicosatrienoic acid\" OR \"(5Z,11Z,14Z)-8,9-Dihydroxyeicosa-5,11,14-trienoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "52aecb94d010e5a1eed5958dea65cc7bb14e2d86d6ce69a436e1aa9db09c8d67",
+   "fetched_at_utc": "2026-11-20T17:49:17Z"
+  },
+  "q2": {
+   "query": "(\"GNPTG\" OR \"N-acetylglucosamine-1-phosphotransferase subunit gamma\" OR \"C16orf27\" OR \"GNPTAG\" OR \"GlcNAc-1-phosphotransferase subunit gamma\" OR \"UDP-N-acetylglucosamine-1-phosphotransferase subunit gamma\") AND (\"(5Z,11Z,14Z)-8,9-dihydroxyicosatrienoic acid\" OR \"(5Z,11Z,14Z)-8,9-Dihydroxyicosa-5,11,14-trienoic acid\" OR \"8,9-DHET\" OR \"8,9-DiHETrE\" OR \"8,9-dihydroxyeicosatrienoic acid\" OR \"8,9-dihydroxy-5Z,11Z,14Z-icosatrienoic acid\" OR \"8,9-dihydroxy-5Z,11Z,14Z-eicosatrienoic acid\" OR \"(5Z,11Z,14Z)-8,9-Dihydroxyeicosa-5,11,14-trienoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e2de256c6b3c67873fa4fa413601d95b36296062aeb8b4dbfadec54c13a2a3f2",
+   "fetched_at_utc": "2026-11-20T17:49:25Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GNPTG\" OR \"Mucolipidosis type III complementation group C\"",
+    "query.intr": "\"(5Z,11Z,14Z)-8,9-dihydroxyicosatrienoic acid\" OR \"(5Z,11Z,14Z)-8,9-Dihydroxyicosa-5,11,14-trienoic acid\" OR \"8,9-DHET\" OR \"8,9-DiHETrE\" OR \"8,9-dihydroxyeicosatrienoic acid\" OR \"8,9-dihydroxy-5Z,11Z,14Z-icosatrienoic acid\" OR \"8,9-dihydroxy-5Z,11Z,14Z-eicosatrienoic acid\" OR \"(5Z,11Z,14Z)-8,9-Dihydroxyeicosa-5,11,14-trienoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "1ac701a994f287eb4466fb93b3a61ad1909badee24b1f8476deb4da771710b8c",
+   "fetched_at_utc": "2026-11-20T17:49:25Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

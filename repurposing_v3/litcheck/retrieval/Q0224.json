@@ -1,0 +1,192 @@
+{
+ "pair_id": "Q0224",
+ "gene": "B3GALNT2",
+ "intervention_id": "N:1054",
+ "intervention_name": "glyoxalate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q8NCR0",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Beta-1,3-N-acetylgalactosaminyltransferase II"
+   ],
+   "alternative_short": [],
+   "recommended": "UDP-GalNAc:beta-1,3-N-acetylgalactosaminyltransferase 2",
+   "recommended_short": [
+    "Beta-1,3-GalNAc-T2"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A11"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16891",
+  "chebi_label": "glyoxylic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "B3GALNT2",
+   "UDP-GalNAc:beta-1,3-N-acetylgalactosaminyltransferase 2",
+   "Beta-1,3-GalNAc-T2",
+   "Beta-1,3-N-acetylgalactosaminyltransferase II"
+  ],
+  "intervention_terms": [
+   "glyoxalate",
+   "glyoxylic acid",
+   "oxoacetic acid",
+   "Glyoxylate",
+   "Glyoxalsaeure",
+   "Glyoxylsaeure",
+   "oxoethanoic acid",
+   "formylformic acid",
+   "oxalaldehydic acid"
+  ],
+  "condition_terms": [
+   "B3GALNT2",
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A11"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"B3GALNT2\" OR \"UDP-GalNAc:beta-1,3-N-acetylgalactosaminyltransferase 2\" OR \"Beta-1,3-GalNAc-T2\" OR \"Beta-1,3-N-acetylgalactosaminyltransferase II\") AND TITLE_ABS:(\"glyoxalate\" OR \"glyoxylic acid\" OR \"oxoacetic acid\" OR \"Glyoxylate\" OR \"Glyoxalsaeure\" OR \"Glyoxylsaeure\" OR \"oxoethanoic acid\" OR \"formylformic acid\" OR \"oxalaldehydic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0bb5bff5d248d643d3ed595a51a10b9ed3893314f06a37472d48cf9bb5f435d2",
+   "fetched_at_utc": "2026-11-20T18:01:41Z"
+  },
+  "q2": {
+   "query": "(\"B3GALNT2\" OR \"UDP-GalNAc:beta-1,3-N-acetylgalactosaminyltransferase 2\" OR \"Beta-1,3-GalNAc-T2\" OR \"Beta-1,3-N-acetylgalactosaminyltransferase II\") AND (\"glyoxalate\" OR \"glyoxylic acid\" OR \"oxoacetic acid\" OR \"Glyoxylate\" OR \"Glyoxalsaeure\" OR \"Glyoxylsaeure\" OR \"oxoethanoic acid\" OR \"formylformic acid\" OR \"oxalaldehydic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 4,
+   "n_returned": 4,
+   "message": "",
+   "cache_key": "e01bcda34459c20cd56e2d5fc5e6fcfd9e2a53c9cf69a728696c77426b43e6a3",
+   "fetched_at_utc": "2026-11-20T18:01:41Z"
+  },
+  "n_records": 4,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36766431",
+    "pmid": "36766431",
+    "pmcid": "PMC9913514",
+    "doi": "10.3390/ani13030544",
+    "year": "2023",
+    "first_publication_date": "2023-02-03",
+    "journal": "Animals : an open access journal from MDPI",
+    "title": "African Elephant Milk Short Saccharide and Metabolite Composition and Their Changes over Lactation.",
+    "abstract": "Elephant milk composition is unique, as are its changes over lactation. Presented here is the milk non-dedicated metabolite composition of three African elephants. Their lactation times are overlapping and span day one to thirty months. Metabolites were identified and quantified by 1H nuclear magnetic resonance spectroscopy. Lactose and short oligosaccharides are a large component of the metabolites, with lacto-N-difucohexaose I as the major oligosaccharide. These were followed by metabolites of lipids, amino acids, and the citric acid cycle. The content of lactose, lacto-N-difucohexaose I, 2'-fucosyllactose, and some unidentified oligosaccharides decrease over lactation, while that of difucosyllactose and other unidentified ones increase. The high content of glutamate, as a glucogenic amino acid, supported the uprated synthesis of saccharides by the milk gland cells. The content of succinate and choline increase over lactation, indicating higher energy expenditure and phospholipid synthesis during later lactation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33324640",
+    "pmid": "33324640",
+    "pmcid": "PMC7726231",
+    "doi": "10.3389/fcell.2020.583801",
+    "year": "2020",
+    "first_publication_date": "2020-11-26",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "mTORC1 Transcriptional Regulation of Ribosome Subunits, Protein Synthesis, and Molecular Transport in Primary Human Trophoblast Cells.",
+    "abstract": "Mechanistic Target of Rapamycin Complex 1 (mTORC1) serves as positive regulator of placental nutrient transport and mitochondrial respiration. The role of mTORC1 signaling in modulating other placental functions is largely unexplored. We used gene array following silencing of raptor to identify genes regulated by mTORC1 in primary human trophoblast (PHT) cells. Seven hundred and thirty-nine genes were differentially expressed; 487 genes were down-regulated and 252 up-regulated. Bioinformatic analyses demonstrated that inhibition of mTORC1 resulted in decreased expression of genes encoding ribosomal proteins in the 60S and 40S ribosome subunits. Furthermore, down-regulated genes were functionally enriched in genes involved in eIF2, sirtuin and mTOR signaling, mitochondrial function, and glutamine and zinc transport. Stress response genes were enriched among up-regulated genes following mTORC1 inhibition. The protein expression of ribosomal proteins RPL26 (RPL26) and Ribosomal Protein S10 (RPS10) was decreased and positively correlated to mTORC1 signaling and System A amino acid transport in human placentas collected from pregnancies complicated by intrauterine growth restriction (IUGR). In conclusion, mTORC1 signaling regulates the expression of trophoblast genes involved in ribosome and protein synthesis, mitochondrial function, lipid metabolism, nutrient transport, and angiogenesis, representing novel links between mTOR signaling and multiple placental functions critical for normal fetal growth and development.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29264374",
+    "pmid": "29264374",
+    "pmcid": "PMC5726758",
+    "doi": "10.1016/j.dib.2017.11.067",
+    "year": "2018",
+    "first_publication_date": "2017-11-22",
+    "journal": "Data in brief",
+    "title": "Time course gene expression data in colon of mice after exposure to food-grade E171.",
+    "abstract": "We investigated gene expression responses in BALB/c mice exposed by gavage to 5 mg/kg bw/day of E171 for 2, 7, 14 and 21 days. Food additive E171 (titanium dioxide) has been shown to induce oxidative stress and DNA damage in vitro as well as facilitating growth of colorectal tumours in vivo. Full genome expression changes of the colon of mice were investigated by using Agilent SurePrint G3 mouse Gene exp 60kv2 microarrays slides. The data presented in this DiB include all differentially expressed for each time point with EntrezGeneID, gene symbols, gene names and Log2FC as well as genes included in pathways after over-representation analysis in ConsensusPathDataBase. The functions of these genes in relation to the colon were described in our associated article (Proquin et al., 2017 in press) [1]. Raw and normalized gene expression data are available through NCBI GEO (GEO accession: GSE92563).",
+    "has_abstract": true,
+    "pub_types": [
+     "other",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"B3GALNT2\" OR \"Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A11\"",
+    "query.intr": "\"glyoxalate\" OR \"glyoxylic acid\" OR \"oxoacetic acid\" OR \"Glyoxylate\" OR \"Glyoxalsaeure\" OR \"Glyoxylsaeure\" OR \"oxoethanoic acid\" OR \"formylformic acid\" OR \"oxalaldehydic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d8cbac698c5882e72fb6f3a91e2044c8a0c851db440504b91bd665ea2f4fae50",
+   "fetched_at_utc": "2026-11-20T18:01:41Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

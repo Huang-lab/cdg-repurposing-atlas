@@ -1,0 +1,132 @@
+{
+ "pair_id": "Q0090",
+ "gene": "GALNT2",
+ "intervention_id": "N:1351",
+ "intervention_name": "pregnenolone",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q10471",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 2",
+    "Protein-UDP acetylgalactosaminyltransferase 2",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2"
+   ],
+   "alternative_short": [
+    "GalNAc-T2",
+    "pp-GaNTase 2"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16581",
+  "chebi_label": "pregnenolone",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT2",
+   "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "Polypeptide GalNAc transferase 2",
+   "Protein-UDP acetylgalactosaminyltransferase 2",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2",
+   "GalNAc-T2",
+   "pp-GaNTase 2"
+  ],
+  "intervention_terms": [
+   "pregnenolone",
+   "3beta-hydroxypregn-5-en-20-one",
+   "5-Pregnen-3beta-ol-20-one",
+   "(3BETA)-3-HYDROXYPREGN-5-EN-20-ONE"
+  ],
+  "condition_terms": [
+   "GALNT2",
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND TITLE_ABS:(\"pregnenolone\" OR \"3beta-hydroxypregn-5-en-20-one\" OR \"5-Pregnen-3beta-ol-20-one\" OR \"(3BETA)-3-HYDROXYPREGN-5-EN-20-ONE\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "725b9ab9c9d17d7bcfc1e1342865e257b7af049ef6833053f596413ed68f880e",
+   "fetched_at_utc": "2026-11-20T17:53:35Z"
+  },
+  "q2": {
+   "query": "(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND (\"pregnenolone\" OR \"3beta-hydroxypregn-5-en-20-one\" OR \"5-Pregnen-3beta-ol-20-one\" OR \"(3BETA)-3-HYDROXYPREGN-5-EN-20-ONE\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "e20a6918fa991efe0cbac2d38fdee7ea45f875da50c5f7cfbaee06f79c3eb7e3",
+   "fetched_at_utc": "2026-11-20T17:53:42Z"
+  },
+  "n_records": 1,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7104427",
+    "pmid": "",
+    "pmcid": "PMC7104427",
+    "doi": "",
+    "year": "2018",
+    "first_publication_date": "2018-03-01",
+    "journal": "Reproductive sciences (Thousand Oaks, Calif.)",
+    "title": "Abstracts",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 1
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT2\" OR \"Congenital disorder of glycosylation 2T\"",
+    "query.intr": "\"pregnenolone\" OR \"3beta-hydroxypregn-5-en-20-one\" OR \"5-Pregnen-3beta-ol-20-one\" OR \"(3BETA)-3-HYDROXYPREGN-5-EN-20-ONE\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "f8a2e82bd9a036f20d004833978020b4fb3f8c2450ff07502d040553167729b0",
+   "fetched_at_utc": "2026-11-20T17:53:43Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

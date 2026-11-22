@@ -1,0 +1,423 @@
+{
+ "pair_id": "Q0022",
+ "gene": "DSE",
+ "intervention_id": "N:863",
+ "intervention_name": "copper atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9UL01",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": true,
+  "protein_names": {
+   "alternative": [
+    "Chondroitin-glucuronate 5-epimerase",
+    "Squamous cell carcinoma antigen recognized by T-cells 2"
+   ],
+   "alternative_short": [
+    "SART-2"
+   ],
+   "recommended": "Dermatan-sulfate epimerase",
+   "recommended_short": [
+    "DS epimerase"
+   ]
+  },
+  "gene_synonyms": [
+   "SART2"
+  ],
+  "uniprot_disorders": [
+   "Ehlers-Danlos syndrome, musculocontractural type 2"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28694",
+  "chebi_label": "copper atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "DSE gene",
+   "DSE deficiency",
+   "Dermatan-sulfate epimerase",
+   "SART2",
+   "DS epimerase",
+   "Chondroitin-glucuronate 5-epimerase",
+   "Squamous cell carcinoma antigen recognized by T-cells 2",
+   "SART-2"
+  ],
+  "intervention_terms": [
+   "copper atom",
+   "copper",
+   "cobre",
+   "cuivre",
+   "cuprum",
+   "Kupfer"
+  ],
+  "condition_terms": [
+   "DSE gene",
+   "DSE deficiency",
+   "Ehlers-Danlos syndrome, musculocontractural type 2"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"DSE gene\" OR \"DSE deficiency\" OR \"Dermatan-sulfate epimerase\" OR \"SART2\" OR \"DS epimerase\" OR \"Chondroitin-glucuronate 5-epimerase\" OR \"Squamous cell carcinoma antigen recognized by T-cells 2\" OR \"SART-2\") AND TITLE_ABS:(\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c371e8b0874bef003db4b6623fd1288299978de2b549bf7a08d98c89dfcc8edb",
+   "fetched_at_utc": "2026-11-20T17:48:33Z"
+  },
+  "q2": {
+   "query": "(\"DSE gene\" OR \"DSE deficiency\" OR \"Dermatan-sulfate epimerase\" OR \"SART2\" OR \"DS epimerase\" OR \"Chondroitin-glucuronate 5-epimerase\" OR \"Squamous cell carcinoma antigen recognized by T-cells 2\" OR \"SART-2\") AND (\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 39,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "06101224456528804fda177fc8194e2528498a938b6be805b7cba69516fb2b81",
+   "fetched_at_utc": "2026-11-20T17:48:37Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42165694",
+    "pmid": "42165694",
+    "pmcid": "PMC13731937",
+    "doi": "10.1111/febs.70598",
+    "year": "2026",
+    "first_publication_date": "2026-05-21",
+    "journal": "The FEBS journal",
+    "title": "Characterization of dermatan sulfate and chondroitin sulfate profiles during brain regeneration in Styela plicata.",
+    "abstract": "Neuroregeneration is the ability of nervous tissue to renew itself after injury. This process is highly limited in mammals. In contrast, marine chordates such as ascidians display a remarkable regenerative capacity, making them valuable models to understand neural regeneration. This study investigated dermatan sulfate (DS) and chondroitin sulfate (CS) profiles during brain regeneration in the ascidian Styela plicata. Neurodegeneration was induced by 3-acetylpyridine (3-AP), after which neural complex (NC) analyses were conducted using histology, RT-qPCR, liquid chromatography, behavioral testing, and phylogenetic methods at 1,5 and 10-day postinjection. One day after treatment, the cerebral ganglion exhibited significant degeneration, followed by morphological and molecular recovery at 10 days, when neuronal and synaptic markers returned to control levels. Gene expression analyses revealed early upregulation of C-6, C-4, and C-2 sulfotransferases in the final stage. For the first time, the presence of dermatan 2,6 sulfate (D2,6S) and chondroitin 4 sulfate (C4S) in the cortex of the cerebral ganglion was described and 2,6 sulfate disaccharides were found to make up the majority of the NC, emphasizing their relationship with regeneration. A behavioral test revealed that co-injecting 3-AP and D2,6S restored the compromised siphon movements. Finally, ascidian DS epimerase (DSE) was most closely related to vertebrate DSE type 2, which is found in the brains of mammals. Together, these results indicate that specific glycosaminoglycan sulfation patterns are dynamically regulated during neural regeneration in ascidians. This study provides new insights into the molecules and strategies promoting neuroregeneration in vertebrates and advances the field of regenerative medicine.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41835542",
+    "pmid": "41835542",
+    "pmcid": "PMC12980235",
+    "doi": "10.1021/acsomega.5c10686",
+    "year": "2026",
+    "first_publication_date": "2026-02-27",
+    "journal": "ACS omega",
+    "title": "Inhibition of Dermatan Sulfate Epimerase 1 by Substituted Glucuronic Acids.",
+    "abstract": "Dermatan sulfate epimerase 1 (DS-epi1) is a key enzyme in the biosynthesis of the glycosaminoglycan chondroitin sulfate/dermatan sulfate, catalyzing the conversion of glucuronic acid to iduronic acid at the polymer level. Chondroitin sulfate/dermatan sulfate chains are found on at least 32 proteoglycans, many of which are implicated in human diseases and syndromes, as well as in both malignant and normal cell development. DS-epi1 therefore represents a promising target for drug development, and recent structural studies have provided insights into its active site and catalytic mechanism. Here, we report the synthesis and biological evaluation of inhibitors based on 1,4-disubstituted glucuronic acids. These compounds were synthesized from glucose through a divergent approach, yielding 19 derivatives that were tested in a functional assay. To explore the importance of the carboxylic acid moiety, we also tested the methyl ester analog and the analogous xylose derivative. The most potent compound exhibited an IC50 of 42 ± 4 μM. Molecular dynamics simulations showed a strong interaction with the active site of DS-epi1.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40141107",
+    "pmid": "40141107",
+    "pmcid": "PMC11941851",
+    "doi": "10.3390/ijms26062463",
+    "year": "2025",
+    "first_publication_date": "2025-03-10",
+    "journal": "International journal of molecular sciences",
+    "title": "CANT1 Is Involved in Collagen Fibrogenesis in Tendons by Regulating the Synthesis of Dermatan/Chondroitin Sulfate Attached to the Decorin Core Protein.",
+    "abstract": "Tendons are connective tissues that join muscles and bones and are rich in glycosaminoglycans (GAGs). Decorin is a proteoglycan with one dermatan sulfate (DS) or chondroitin sulfate (CS) chain (a type of GAG) attached to its core protein and is involved in regulating the assembly of collagen fibrils in the tendon extracellular matrix (ECM). Calcium-activated nucleotidase 1 (CANT1), a nucleotidase that hydrolyzes uridine diphosphate into uridine monophosphate and phosphate, plays an important role in GAG synthesis in cartilage. In the present study, we performed detailed histological and biochemical analyses of the tendons from Cant1 knockout (Cant1-/-) mice. No abnormalities were observed in the tendons on postnatal day 1 (P1); however, remarkable hypoplasia was observed on P30 and P180. The collagen fibrils were more angular and larger in the Cant1-/- tendons than in the control (Ctrl) tendons. In the Cant1-/- tendons, the DS/CS content was significantly reduced, and the DC/CS chains attached to the decorin core protein became shorter than those in the Ctrl tendons. No abnormalities were observed in the proliferation and differentiation of tendon fibroblasts (tenocytes) in the Cant1-/- mice. These results strongly suggest that CANT1 dysfunction causes defective DS/CS synthesis, followed by impairment of decorin function, which regulates collagen fibrogenesis in the tendon ECM. Multiple joint dislocations are a clinical feature of Desbuquois dysplasia type 1 caused by human CANT1 mutations. The multiple joint dislocations associated with this genetic disorder may be attributed to tendon fragility resulting from CANT1 dysfunction.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40981152",
+    "pmid": "40981152",
+    "pmcid": "PMC12452550",
+    "doi": "10.3390/medsci13030155",
+    "year": "2025",
+    "first_publication_date": "2025-08-25",
+    "journal": "Medical sciences (Basel, Switzerland)",
+    "title": "The Expanding Genetic Architecture of Arteriopathies: From Canonical TAAD Genes to Emerging Connective Tissue and Signaling Pathways.",
+    "abstract": "Thoracic aortic aneurysm and dissection (TAAD) encompasses a clinically heterogeneous group of diseases characterized by high morbidity and mortality. Genetic studies over the past two decades have significantly expanded our understanding of the molecular landscape underlying heritable TAAD, revealing contributions from multiple interconnected biological pathways. This review systematically summarizes more than 75 genes implicated in TAAD pathogenesis, categorizing them according to major mechanistic roles including TGF-β signaling, extracellular matrix remodeling, smooth muscle cell contractility and cytoskeletal regulation, cell-matrix and cell-cell adhesion, metabolic processes, ion transport, and transcriptional regulation. Special emphasis is placed on emerging genes with variable or overlapping clinical phenotypes, dual-mechanism candidates, and their implications for personalized clinical management, including surveillance and surgical intervention thresholds. The integration of molecular insights into clinical practice, along with cautious consideration of genes of uncertain significance, promises to enhance diagnostic precision and risk stratification in individuals and families affected by heritable aortic disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37492233",
+    "pmid": "37492233",
+    "pmcid": "PMC10365027",
+    "doi": "10.3389/fgene.2023.1249585",
+    "year": "2023",
+    "first_publication_date": "2023-07-10",
+    "journal": "Frontiers in genetics",
+    "title": "Editorial: Next generation sequencing (NGS) for rare diseases diagnosis - Volume II.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Editorial"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42139064",
+    "pmid": "42139064",
+    "pmcid": "PMC13196589",
+    "doi": "10.1093/glycob/cwag037",
+    "year": "2026",
+    "first_publication_date": "2026-05-01",
+    "journal": "Glycobiology",
+    "title": "Comprehensive analysis of the skeletal phenotype in Chst14-/- mice: implications for dermatan sulfate in bone structure and strength.",
+    "abstract": "Dermatan sulfate (DS) is a glycosaminoglycan known to contribute to tissue strength through collagen fibril assembly. Musculocontractural Ehlers-Danlos syndrome (mcEDS) caused by pathogenic variants in the gene that encodes carbohydrate sulfotransferase 14 (CHST14) (mcEDS-CHST14) is a representative disorder of DS deficiency. Skeletal lesions, such as progressive spinal deformity and osteoporosis/osteopenia, are significant manifestations of mcEDS-CHST14, which can lead to deterioration in quality of life. To characterize skeletal alterations associated with DS deficiency, we performed comprehensive analyses of the skeletal phenotypes in Chst14 gene-deleted (Chst14-/-) mice. Chst14-/- mice exhibited progressive kyphosis, proximal femoral deformities, and decreased bone strength, as well as reduced trabecular bone mass and structural parameters, from a young age. Qualitative ultrastructural alterations of collagen fibrils in cortical bone were observed in middle-aged Chst14-/- mice by transmission electron microscopy. In addition, cortical bone showed increased expression of receptor activator of NF-κB (Rank), a gene involved in osteoclast differentiation, in middle age. Histomorphometric analyses of cancellous bone demonstrated reduced trabecular structural parameters in Chst14-/- mice, including decreases in bone volume and trabecular number. These findings indicate age-dependent alterations in both cortical and cancellous bone compartments that may contribute to progressive skeletal deformation. The present study provides insight into skeletal alterations associated with mcEDS-CHST14 and highlights a broader role of DS in maintaining bone structure and strength.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36915997",
+    "pmid": "36915997",
+    "pmcid": "PMC10014319",
+    "doi": "10.1631/jzus.b2200405",
+    "year": "2023",
+    "first_publication_date": "2023-03-01",
+    "journal": "Journal of Zhejiang University. Science. B",
+    "title": "Disulfiram enhances the antitumor activity of cisplatin by inhibiting the Fanconi anemia repair pathway.",
+    "abstract": "A series of chemotherapeutic drugs that induce DNA damage, such as cisplatin (DDP), are standard clinical treatments for ovarian cancer, testicular cancer, and other diseases that lack effective targeted drug therapy. Drug resistance is one of the main factors limiting their application. Sensitizers can overcome the drug resistance of tumor cells, thereby enhancing the antitumor activity of chemotherapeutic drugs. In this study, we aimed to identify marketable drugs that could be potential chemotherapy sensitizers and explore the underlying mechanisms. We found that the alcohol withdrawal drug disulfiram (DSF) could significantly enhance the antitumor activity of DDP. JC-1 staining, propidium iodide (PI) staining, and western blotting confirmed that the combination of DSF and DDP could enhance the apoptosis of tumor cells. Subsequent RNA sequencing combined with Gene Set Enrichment Analysis (GSEA) pathway enrichment analysis and cell biology studies such as immunofluorescence suggested an underlying mechanism: DSF makes cells more vulnerable to DNA damage by inhibiting the Fanconi anemia (FA) repair pathway, exerting a sensitizing effect to DNA damaging agents including platinum chemotherapy drugs. Thus, our study illustrated the potential mechanism of action of DSF in enhancing the antitumor effect of DDP. This might provide an effective and safe solution for combating DDP resistance in clinical treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39548572",
+    "pmid": "39548572",
+    "pmcid": "PMC11566864",
+    "doi": "10.1186/s13048-024-01529-7",
+    "year": "2024",
+    "first_publication_date": "2024-11-15",
+    "journal": "Journal of ovarian research",
+    "title": "Correction: Transcriptomics of cumulus cells - a window into oocyte maturation in humans.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Published Erratum",
+     "correction"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42236475",
+    "pmid": "42236475",
+    "pmcid": "PMC13233979",
+    "doi": "10.1038/s41467-026-74007-x",
+    "year": "2026",
+    "first_publication_date": "2026-06-03",
+    "journal": "Nature communications",
+    "title": "Flipping antimicrobial peptides in the exit tunnel of the bacterial ribosome.",
+    "abstract": "Proline-rich antimicrobial peptides (PrAMPs) kill bacteria by binding in the ribosomal nascent peptide exit tunnel. Type II PrAMPs bind in an orientation matching that of the nascent protein, trap the release factors and arrest ribosomes at stop codons. Conversely, Type I PrAMPs bind in an opposite orientation: their N-terminus invades the peptidyl transferase center arresting translation at start codons. Here, by mining the genome databases, we identify a number of PrAMPs with high sequence similarity to the Type II PrAMP Drosocin. Notably, many of the new PrAMPs do not stall ribosomes at stop codons, but act as Type I PrAMPs arresting translation at start codons. Structural analysis shows that such peptides bind with a Type I orientation. Minimal alterations in the peptide structure can flip the orientation of the PrAMP in the exit tunnel, switching the mechanism of translation inhibition. Altering the mode of binding and action of a PrAMP by only few mutations could be exploited by the host to combat newly emerging bacterial pathogens.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35023559",
+    "pmid": "35023559",
+    "pmcid": "PMC8767278",
+    "doi": "10.1242/jcs.258879",
+    "year": "2022",
+    "first_publication_date": "2022-01-13",
+    "journal": "Journal of cell science",
+    "title": "Supply chain logistics - the role of the Golgi complex in extracellular matrix production and maintenance.",
+    "abstract": "The biomechanical and biochemical properties of connective tissues are determined by the composition and quality of their extracellular matrix. This, in turn, is highly dependent on the function and organisation of the secretory pathway. The Golgi complex plays a vital role in directing matrix output by co-ordinating the post-translational modification and proteolytic processing of matrix components prior to their secretion. These modifications have broad impacts on the secretion and subsequent assembly of matrix components, as well as their function in the extracellular environment. In this Review, we highlight the role of the Golgi in the formation of an adaptable, healthy matrix, with a focus on proteoglycan and procollagen secretion as example cargoes. We then discuss the impact of Golgi dysfunction on connective tissue in the context of human disease and ageing.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40947455",
+    "pmid": "40947455",
+    "pmcid": "PMC12433928",
+    "doi": "10.1007/s12672-025-02985-3",
+    "year": "2025",
+    "first_publication_date": "2025-09-15",
+    "journal": "Discover oncology",
+    "title": "Identifying potential therapeutic targets for prostate cancer with mediating role in tumor immunity.",
+    "abstract": "Background Prostate cancer (PCa) is a leading malignancy with a rising global incidence, posing significant challenges in treatment. The immunosuppressive tumor microenvironment (TME) in castration-resistant prostate cancer (CRPC) is a major barrier to effective immunotherapy. Identifying therapeutic targets that modulate the immune response within TME is crucial for advancing PCa treatment. Materials and methods In this study, we employed Mendelian randomization (MR) to investigate the causal relationships between gene expression of blood proteins and PCa risk. We utilized cis-eQTL data from the eQTLGen Consortium and immune cell phenotype data from the NHGRI-EBI GWAS Catalog. Our analysis included primary and secondary cohorts, totaling over 800,000 individuals. Colocalization analysis was performed to confirm the genetic associations, and mediation MR analysis was used to explore the mediating role of proteins in tumor immunity. Drug prediction and molecular docking were applied to assess the potential of identified targets as druggable candidates. Results Our MR analysis identified 557 proteins associated with PCa in the primary cohort, with 85 proteins remaining significant in another independent cohort. Mediation analysis revealed nine proteins that mediated the impact of immune cells on PCa. Colocalization analysis confirmed the causality of five proteins, which were further supported by phenome-wide association studies (PheWAS) and protein-protein interaction (PPI) networks. Molecular docking demonstrated strong binding affinity of potential drugs to these targets. Conclusions This study identified five drug targets in prostate cancer that modulate the tumor immune response. These targets may expedite drug development and personalize medicine, potentially enhancing treatment efficacy and reducing side effects.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR701068",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2023.07.31.551349",
+    "year": "2023",
+    "first_publication_date": "2023-08-02",
+    "journal": "bioRxiv",
+    "title": "Single-cell RNA sequencing reveals characteristics of myeloid cells in pulmonary post-acute sequelae of SARS-CoV-2",
+    "abstract": "Background Although our understanding of the immunopathology and subsequent risk and severity of COVID-19 disease is evolving, a detailed account of immune responses that contribute to the long-term consequences of pulmonary complication in COVID-19 infection remain unclear. Few studies have detailed the immune and cytokine profiles associated with post-acute sequalae of SARS-CoV-2 infection with persistent pulmonary symptoms (PPASC). However, the dysregulation of the immune system that drives pulmonary sequelae in COVID-19 survivors and PASC sufferers remains largely unknown. Results To characterize the immunological features of pulmonary PASC (PPASC), we performed droplet-based single-cell RNA sequencing to study the transcriptomic profiles of peripheral blood mononuclear cells (PBMCs) from participants naïve to SARS-CoV-2 (Control) and infected with SARS-CoV-2 with chronic pulmonary symptoms (PPASC). We analyzed more than 34,139 PBMCs by integrating our dataset with previously reported control datasets (GSM4509024) cell distribution. In total, 11 distinct cell populations were identified based on the expression of canonical markers. The proportion of myeloid-lineage cells ([MLCs]; CD14 + /CD16 + monocytes and dendritic cells) was increased in PPASC compared to controls. MLCs from PPASC displayed up-regulation of genes associated with pulmonary symptoms/fibrosis, while glycolysis metabolism-related genes were downregulated. Similarly, pathway analysis showed that fibrosis- related ( VEGF , WNT , and SMAD ) and cell death pathways were up-regulated, but immune pathways were down-regulated in PPASC. In PPASC, we observed interactive VEGF ligand- receptor pairs among MLCs, and network modules in CD14 + (cluster 4) and CD16 + (Cluster 5) monocytes displayed a significant enrichment for biological pathways linked to adverse COVID- 19 outcomes, fibrosis, and angiogenesis. Further analysis revealed a distinct metabolic alteration in MLCs with a down-regulation of glycolysis/gluconeogenesis in PPASC compared to SARS- CoV-2 naïve samples. Conclusion This study offers valuable insights into the immune response and cellular landscape in PPASC. The presence of elevated MLC levels and their corresponding gene signatures associated with fibrosis, immune response suppression, and altered metabolic states suggests their potential role as a driver of PPASC.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32351957",
+    "pmid": "32351957",
+    "pmcid": "PMC7174673",
+    "doi": "10.3389/fcell.2020.00237",
+    "year": "2020",
+    "first_publication_date": "2020-04-15",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "Site-Dependent Lineage Preference of Adipose Stem Cells.",
+    "abstract": "Adult stem cells have unique properties in both proliferation and differentiation preference. In this study, we hypothesized that adipose stem cells have a depot-dependent lineage preference. Four rabbits were used to provide donor-matched adipose stem cells from either subcutaneous adipose tissue (ScAT) or infrapatellar fat pad (IPFP). Proliferation and multi-lineage differentiation were evaluated in adipose stem cells from donor-matched ScAT and IPFP. RNA sequencing (RNA-seq) and proteomics were conducted to uncover potential molecular discrepancy in adipose stem cells and their corresponding matrix microenvironments. We found that stem cells from ScAT exhibited significantly higher proliferation and adipogenic capacity compared to those from donor-matched IPFP while stem cells from IPFP displayed significantly higher chondrogenic potential compared to those from donor-matched ScAT. Our findings are strongly endorsed by supportive data from transcriptome and proteomics analyses, indicating a site-dependent lineage preference of adipose stem cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28705394",
+    "pmid": "28705394",
+    "pmcid": "",
+    "doi": "10.1016/j.funbio.2017.04.004",
+    "year": "2017",
+    "first_publication_date": "2017-04-29",
+    "journal": "Fungal biology",
+    "title": "Melanization and ageing are not drawbacks for successful agro-transformation of dark septate endophytes.",
+    "abstract": "Dark septate endophytes (DSEs) are melanin-enriched ascomycetous fungi that are abundant in stressed environments. However, little is known about their physiology and metabolism, and DSE genes have not been functionally characterized yet. Therefore developing molecular genetic tools to investigate the biological function of genes of interest in DSEs is of major significance. We investigated Agrobacterium tumefaciens-mediated transformation (ATMT) efficiency in eight DSE strains belonging to Cadophora sp., Cadophora malorum, Leptodontidium sp., Phialophora mustea, and Cladosporium cladosporioides. ATMT efficiency was DSE-dependent and ranged from 0.6 to 125 %. We further focused on the effect of mycelium ageing on ATMT efficiency. Leptodontidium sp. Me07, Leptodontidium sp. Pr30, and C. cladosporioides CBS 101367 were significantly more transformed using 15-d-old mycelium (44.5, 6.9, and 1.1 %, respectively) as compared to 2-d-old mycelium (121, 28.7, and 25.1, respectively), whereas P. mustea Pr29 was more transformed using young mycelium (21.5 % compared to 5.3 % for the old mycelium). Finally, we focused on the effect of melanin content on ATMT efficiency. Melanin content in mycelium ranged from 0.9 to 3.2 mg g-1 DW. Tricyclazole negatively modulated melanin content, while copper positively modulated it. However there was no correlation between hyphal melanin content and ATMT efficiency.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"DSE gene\" OR \"DSE deficiency\" OR \"Ehlers-Danlos syndrome, musculocontractural type 2\"",
+    "query.intr": "\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "003964c1c8b853946fa365dcdd3406e8df5a8f12a52491202bfcde422094c1f5",
+   "fetched_at_utc": "2026-11-20T17:48:37Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,341 @@
+{
+ "pair_id": "Q0202",
+ "gene": "GALNT3",
+ "intervention_id": "N:854",
+ "intervention_name": "cobalt atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q14435",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 3",
+    "Protein-UDP acetylgalactosaminyltransferase 3",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3"
+   ],
+   "alternative_short": [
+    "GalNAc-T3",
+    "pp-GaNTase 3"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Tumoral calcinosis, hyperphosphatemic, familial, 1"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27638",
+  "chebi_label": "cobalt atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT3",
+   "Polypeptide N-acetylgalactosaminyltransferase 3",
+   "Polypeptide GalNAc transferase 3",
+   "Protein-UDP acetylgalactosaminyltransferase 3",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3",
+   "GalNAc-T3",
+   "pp-GaNTase 3"
+  ],
+  "intervention_terms": [
+   "cobalt atom",
+   "cobalt",
+   "Kobalt",
+   "cobalto",
+   "cobaltum"
+  ],
+  "condition_terms": [
+   "GALNT3",
+   "Tumoral calcinosis, hyperphosphatemic, familial, 1"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT3\" OR \"Polypeptide N-acetylgalactosaminyltransferase 3\" OR \"Polypeptide GalNAc transferase 3\" OR \"Protein-UDP acetylgalactosaminyltransferase 3\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3\" OR \"GalNAc-T3\" OR \"pp-GaNTase 3\") AND TITLE_ABS:(\"cobalt atom\" OR \"cobalt\" OR \"Kobalt\" OR \"cobalto\" OR \"cobaltum\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "6c31a427f55ae1cf49c8da36ab915243eac9c70aa98b1b06dd527852997a7160",
+   "fetched_at_utc": "2026-11-20T18:00:16Z"
+  },
+  "q2": {
+   "query": "(\"GALNT3\" OR \"Polypeptide N-acetylgalactosaminyltransferase 3\" OR \"Polypeptide GalNAc transferase 3\" OR \"Protein-UDP acetylgalactosaminyltransferase 3\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3\" OR \"GalNAc-T3\" OR \"pp-GaNTase 3\") AND (\"cobalt atom\" OR \"cobalt\" OR \"Kobalt\" OR \"cobalto\" OR \"cobaltum\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 11,
+   "n_returned": 11,
+   "message": "",
+   "cache_key": "40e363a6c8739228a408ccebd27318ccc16de78e711703bb2a4626974ad7d41e",
+   "fetched_at_utc": "2026-11-20T18:00:28Z"
+  },
+  "n_records": 11,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40661832",
+    "pmid": "40661832",
+    "pmcid": "PMC12259319",
+    "doi": "10.1155/humu/6382674",
+    "year": "2025",
+    "first_publication_date": "2025-02-18",
+    "journal": "Human mutation",
+    "title": "High Occurrence of a Missense Variant (c.471C>A) in the FGF23 Gene Related to Hyperostosis-Hyperphosphatemia Syndrome With a Possible Founder Effect.",
+    "abstract": "Background: The autosomal recessive metabolic disorder hyperostosis-hyperphosphatemia syndrome (HHS) is characterized by hyperphosphatemia, hyperostosis, and recurrent bone lesions. Patients may develop ectopic and vascular calcification and may present diaphyseal pain of the long bones that is misdiagnosed as osteomyelitis. Mutations in GALNT3 and FGF23 genes were detected in patients with HHS. The main manifestations of these patients are increased levels of phosphate reabsorption from kidneys and painful swelling of long bones alongside with normal levels of vitamin D and parathormone. Method: We performed whole-exome sequencing (WES) in seven Iranian patients. These patients were referred from several specialist clinics. Seven irrelevant families were examined for genetic mutations. Results: WES revealed the deleterious missense mutation c.471C>A, p. F157L in all affected members of six families. The variant c.1524+1G>A in the GALNT3 gene was found in the remaining patient which is reported previously. These variants were confirmed utilizing segregation studies in the pedigrees. Conclusion: Our data together with previous studies related to mutations in FGF23 in Iran strongly support that p. F157L mutation is abundantly prevalent in patients with Iranian origin and is likely to be a founder mutation; however, it requires further confirmative study. The result of this study suggests that p. F157L mutation should be investigated at the first step in genetic analysis of patients with HHS. This enables fast and accurate focused molecular diagnosis and would be effective for use in carrier screening as well as in prenatal diagnosis (PND) and preimplantation genetic diagnosis (PGD).",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40082629",
+    "pmid": "40082629",
+    "pmcid": "PMC11906780",
+    "doi": "10.1038/s41598-025-92886-w",
+    "year": "2025",
+    "first_publication_date": "2025-03-13",
+    "journal": "Scientific reports",
+    "title": "Structures of respiratory syncytial virus G bound to broadly reactive antibodies provide insights into vaccine design.",
+    "abstract": "Respiratory syncytial virus (RSV) is a leading cause of severe lower respiratory tract disease in infants and older adults. The attachment glycoprotein (RSV G) binds to the chemokine receptor CX3CR1 to promote viral entry and modulate host immunity. Antibodies against RSV G are a known correlate of protection. Previously, several broadly reactive, high-affinity anti-RSV G human monoclonal antibodies were isolated from RSV-exposed individuals and were shown to be protective in vitro and in vivo. Here, we determined the structures of three of these antibodies in complex with RSV G and defined distinct conformational epitopes comprised of highly conserved RSV G residues. Binding competition and structural studies demonstrated that this highly conserved region displays two non-overlapping antigenic sites. Analyses of anti-RSV G antibody sequences reveal that antigenic site flexibility may promote the elicitation of diverse antibody germlines. Together, these findings provide a foundation for next-generation RSV prophylactics, and they expand concepts in vaccine design for the elicitation of germline lineage-diverse, broadly reactive, high-affinity antibodies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39806451",
+    "pmid": "39806451",
+    "pmcid": "PMC11727182",
+    "doi": "10.1186/s12943-024-02215-4",
+    "year": "2025",
+    "first_publication_date": "2025-01-13",
+    "journal": "Molecular cancer",
+    "title": "Emerging role of exosomes in cancer therapy: progress and challenges.",
+    "abstract": "This review highlights recent progress in exosome-based drug delivery for cancer therapy, covering exosome biogenesis, cargo selection mechanisms, and their application across multiple cancer types. As small extracellular vesicles, exosomes exhibit high biocompatibility and low immunogenicity, making them ideal drug delivery vehicles capable of efficiently targeting cancer cells, minimizing off-target damage and side effects. This review aims to explore the potential of exosomes in cancer therapy, with a focus on applications in chemotherapy, gene therapy, and immunomodulation. Additionally, challenges related to exosome production and standardization are analyzed, highlighting the importance of addressing these issues for their clinical application. In conclusion, exosome-based drug delivery systems offer promising potential for future cancer therapies. Further research should aim to enhance production efficiency and facilitate clinical translation, paving the way for innovative cancer treatment strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30591584",
+    "pmid": "30591584",
+    "pmcid": "PMC6398145",
+    "doi": "10.1074/jbc.ra118.005524",
+    "year": "2019",
+    "first_publication_date": "2018-12-27",
+    "journal": "The Journal of biological chemistry",
+    "title": "Biosynthesis of O-N-acetylgalactosamine glycans in the human cell nucleus.",
+    "abstract": "Biological functions of nuclear proteins are regulated by post-translational modifications (PTMs) that modulate gene expression and cellular physiology. However, the role of O-linked glycosylation (O-GalNAc) as a PTM of nuclear proteins in the human cell has not been previously reported. Here, we examined in detail the initiation of O-GalNAc glycan biosynthesis, representing a novel PTM of nuclear proteins in the nucleus of human cells, with an emphasis on HeLa cells. Using soluble nuclear fractions from purified nuclei, enzymatic assays, fluorescence microscopy, affinity chromatography, MS, and FRET analyses, we identified all factors required for biosynthesis of O-GalNAc glycans in nuclei: the donor substrate (UDP-GalNAc), nuclear polypeptide GalNAc -transferase activity, and a GalNAc transferase (polypeptide GalNAc-T3). Moreover, we identified O-GalNAc glycosylated proteins in the nucleus and present solid evidence for O-GalNAc glycan synthesis in this organelle. The demonstration of O-GalNAc glycosylation of nuclear proteins in mammalian cells reported here has important implications for cell and chemical biology.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39201617",
+    "pmid": "39201617",
+    "pmcid": "PMC11354327",
+    "doi": "10.3390/ijms25168934",
+    "year": "2024",
+    "first_publication_date": "2024-08-16",
+    "journal": "International journal of molecular sciences",
+    "title": "Nanoparticles-Delivered Circular RNA Strategy as a Novel Antitumor Approach.",
+    "abstract": "Anticancer therapy urgently needs the development of novel strategies. An innovative molecular target is represented by circular RNAs (circRNAs), single-strand RNA molecules with the 5' and 3' ends joined, characterized by a high stability. Although circRNA properties and biological functions have only been partially elucidated, their relationship and involvement in the onset and progression of cancer have emerged. Specific targeting of circRNAs may be obtained with antisense oligonucleotides and silencing RNAs. Nanotechnology is at the forefront of research for perfecting their delivery. Continuous efforts have been made to develop novel nanoparticles (NPs) and improve their performance, materials, and properties regarding biocompatibility and targeting capabilities. Applications in various fields, from imaging to gene therapy, have been explored. This review sums up the smart strategies developed to directly target circRNAs with the fruitful application of NPs in this context.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26244149",
+    "pmid": "26244149",
+    "pmcid": "PMC4517332",
+    "doi": "10.12998/wjcc.v3.i7.556",
+    "year": "2015",
+    "first_publication_date": "2015-07-01",
+    "journal": "World journal of clinical cases",
+    "title": "From variome to phenome: Pathogenesis, diagnosis and management of ectopic mineralization disorders.",
+    "abstract": "Ectopic mineralization - inappropriate biomineralization in soft tissues - is a frequent finding in physiological aging processes and several common disorders, which can be associated with significant morbidity and mortality. Further, pathologic mineralization is seen in several rare genetic disorders, which often present life-threatening phenotypes. These disorders are classified based on the mechanisms through which the mineralization occurs: metastatic or dystrophic calcification or ectopic ossification. Underlying mechanisms have been extensively studied, which resulted in several hypotheses regarding the etiology of mineralization in the extracellular matrix of soft tissue. These hypotheses include intracellular and extracellular mechanisms, such as the formation of matrix vesicles, aberrant osteogenic and chondrogenic signaling, apoptosis and oxidative stress. Though coherence between the different findings is not always clear, current insights have led to improvement of the diagnosis and management of ectopic mineralization patients, thus translating pathogenetic knowledge (variome) to the phenotype (phenome). In this review, we will focus on the clinical presentation, pathogenesis and management of primary genetic soft tissue mineralization disorders. As examples of dystrophic calcification disorders Pseudoxanthoma elasticum, Generalized arterial calcification of infancy, Keutel syndrome, Idiopathic basal ganglia calcification and Arterial calcification due to CD73 (NT5E) deficiency will be discussed. Hyperphosphatemic familial tumoral calcinosis will be reviewed as an example of mineralization disorders caused by metastatic calcification.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27667696",
+    "pmid": "27667696",
+    "pmcid": "PMC5294914",
+    "doi": "10.1016/j.chom.2016.08.013",
+    "year": "2016",
+    "first_publication_date": "2016-09-22",
+    "journal": "Cell host & microbe",
+    "title": "Inflammation-Induced Adhesin-Receptor Interaction Provides a Fitness Advantage to Uropathogenic E. coli during Chronic Infection.",
+    "abstract": "Uropathogenic E. coli (UPEC) is the dominant cause of urinary tract infections, clinically described as cystitis. UPEC express CUP pili, which are extracellular fibers tipped with adhesins that bind mucosal surfaces of the urinary tract. Here we identify the role of the F9/Yde/Fml pilus for UPEC persistence in the inflamed urothelium. The Fml adhesin FmlH binds galactose β1-3 N-acetylgalactosamine found in core-1 and -2 O-glycans. Deletion of fmlH had no effect on UPEC virulence in an acute mouse model of cystitis. However, FmlH provided a fitness advantage during chronic cystitis, which is manifested as persistent bacteriuria, high bladder bacterial burdens, and chronic inflammation. In situ binding confirmed that FmlH bound avidly to the inflamed, but not the naive bladder. In accordance with its pathogenic profile, vaccination with FmlH significantly protected mice from chronic cystitis. Thus, UPEC employ separate CUP pili to adapt to the rapidly changing niche during bladder infection.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30761080",
+    "pmid": "30761080",
+    "pmcid": "PMC6361756",
+    "doi": "10.3389/fendo.2019.00006",
+    "year": "2019",
+    "first_publication_date": "2019-01-29",
+    "journal": "Frontiers in endocrinology",
+    "title": "Zebrafish as an Emerging Model for Osteoporosis: A Primary Testing Platform for Screening New Osteo-Active Compounds.",
+    "abstract": "Osteoporosis is metabolic bone disease caused by an altered balance between bone anabolism and catabolism. This dysregulated balance is responsible for fragile bones that fracture easily after minor falls. With an aging population, the incidence is rising and as yet pharmaceutical options to restore this imbalance is limited, especially stimulating osteoblast bone-building activity. Excitingly, output from large genetic studies on people with high bone mass (HBM) cases and genome wide association studies (GWAS) on the population, yielded new insights into pathways containing osteo-anabolic players that have potential for drug target development. However, a bottleneck in development of new treatments targeting these putative osteo-anabolic genes is the lack of animal models for rapid and affordable testing to generate functional data and that simultaneously can be used as a compound testing platform. Zebrafish, a small teleost fish, are increasingly used in functional genomics and drug screening assays which resulted in new treatments in the clinic for other diseases. In this review we outline the zebrafish as a powerful model for osteoporosis research to validate potential therapeutic candidates, describe the tools and assays that can be used to study bone homeostasis, and affordable (semi-)high-throughput compound testing.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26755400",
+    "pmid": "26755400",
+    "pmcid": "PMC4709596",
+    "doi": "10.1038/srep18493",
+    "year": "2016",
+    "first_publication_date": "2016-01-12",
+    "journal": "Scientific reports",
+    "title": "Ammonia-induced miRNA expression changes in cultured rat astrocytes.",
+    "abstract": "Hepatic encephalopathy is a neuropsychiatric syndrome evolving from cerebral osmotic disturbances and oxidative/nitrosative stress. Ammonia, the main toxin of hepatic encephalopathy, triggers astrocyte senescence in an oxidative stress-dependent way. As miRNAs are critically involved in cell cycle regulation and their expression may be regulated by oxidative stress, we analysed, whether astrocyte senescence is a consequence of ammonia-induced miRNA expression changes. Using a combined miRNA and gene microarray approach, 43 miRNA species which were downregulated and 142 genes which were upregulated by NH4Cl (5 mmol/l, 48 h) in cultured rat astrocytes were found. Ammonia-induced miRNA and gene expression changes were validated by qPCR and 43 potential miRNA target genes, including HO-1, were identified by matching upregulated mRNA species with predicted targets of miRNA species downregulated by ammonia. Inhibition of HO-1 targeting miRNAs which were downregulated by NH4Cl strongly upregulated HO-1 mRNA and protein levels and inhibited astrocyte proliferation in a HO-1-dependent way. Preventing ammonia-induced upregulation of HO-1 by taurine (5 mmol/l) as well as blocking HO-1 activity by tin-protoporphyrine IX fully prevented ammonia-induced proliferation inhibition and senescence. The data suggest that ammonia induces astrocyte senescence through NADPH oxidase-dependent downregulation of HO-1 targeting miRNAs and concomitant upregulation of HO-1 at both mRNA and protein level.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35616073",
+    "pmid": "35616073",
+    "pmcid": "PMC9149627",
+    "doi": "10.1177/21925682221096075",
+    "year": "2022",
+    "first_publication_date": "2022-06-01",
+    "journal": "Global spine journal",
+    "title": "E-Posters.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "other",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC9429973",
+    "pmid": "",
+    "pmcid": "PMC9429973",
+    "doi": "",
+    "year": "2022",
+    "first_publication_date": "2022-06-01",
+    "journal": "HemaSphere",
+    "title": "Abstract Book for the 27th Congress of the European Hematology Association",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 11
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT3\" OR \"Tumoral calcinosis, hyperphosphatemic, familial, 1\"",
+    "query.intr": "\"cobalt atom\" OR \"cobalt\" OR \"Kobalt\" OR \"cobalto\" OR \"cobaltum\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "243c397654975baaaf8e01187adab6e94dca64c1cd34f9a5d140918061b54234",
+   "fetched_at_utc": "2026-11-20T18:00:28Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

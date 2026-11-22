@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0027",
+ "gene": "NDST1",
+ "intervention_id": "N:1346",
+ "intervention_name": "Pi",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "P52848",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Glucosaminyl N-deacetylase/N-sulfotransferase 1",
+    "N-heparan sulfate sulfotransferase 1",
+    "[Heparan sulfate]-glucosamine N-sulfotransferase 1"
+   ],
+   "alternative_short": [
+    "NDST-1",
+    "N-HSST 1",
+    "HSNST 1"
+   ],
+   "recommended": "Bifunctional heparan sulfate N-deacetylase/N-sulfotransferase 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "HSST",
+   "HSST1"
+  ],
+  "uniprot_disorders": [
+   "Intellectual developmental disorder, autosomal recessive 46"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18367",
+  "chebi_label": "phosphate(3-)",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "NDST1",
+   "Bifunctional heparan sulfate N-deacetylase/N-sulfotransferase 1",
+   "HSST",
+   "HSST1",
+   "Glucosaminyl N-deacetylase/N-sulfotransferase 1",
+   "N-heparan sulfate sulfotransferase 1",
+   "[Heparan sulfate]-glucosamine N-sulfotransferase 1",
+   "NDST-1",
+   "N-HSST 1",
+   "HSNST 1"
+  ],
+  "intervention_terms": [
+   "phosphate",
+   "phosphate(3-)",
+   "PHOSPHATE ION",
+   "Orthophosphate",
+   "tetraoxophosphate",
+   "tetraoxidophosphate",
+   "tetraoxophosphate(V)",
+   "tetraoxophosphate(3-)"
+  ],
+  "condition_terms": [
+   "NDST1",
+   "Intellectual developmental disorder, autosomal recessive 46"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"NDST1\" OR \"Bifunctional heparan sulfate N-deacetylase/N-sulfotransferase 1\" OR \"HSST\" OR \"HSST1\" OR \"Glucosaminyl N-deacetylase/N-sulfotransferase 1\" OR \"N-heparan sulfate sulfotransferase 1\" OR \"[Heparan sulfate]-glucosamine N-sulfotransferase 1\" OR \"NDST-1\" OR \"N-HSST 1\" OR \"HSNST 1\") AND TITLE_ABS:(\"phosphate\" OR \"phosphate(3-)\" OR \"PHOSPHATE ION\" OR \"Orthophosphate\" OR \"tetraoxophosphate\" OR \"tetraoxidophosphate\" OR \"tetraoxophosphate(V)\" OR \"tetraoxophosphate(3-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 3,
+   "n_returned": 3,
+   "message": "",
+   "cache_key": "5fb73a4973ddf7bb92689b6e471c6f279cad185de6f27752c283c0ea1e66da6e",
+   "fetched_at_utc": "2026-11-20T17:48:45Z"
+  },
+  "q2": {
+   "query": "(\"NDST1\" OR \"Bifunctional heparan sulfate N-deacetylase/N-sulfotransferase 1\" OR \"HSST\" OR \"HSST1\" OR \"Glucosaminyl N-deacetylase/N-sulfotransferase 1\" OR \"N-heparan sulfate sulfotransferase 1\" OR \"[Heparan sulfate]-glucosamine N-sulfotransferase 1\" OR \"NDST-1\" OR \"N-HSST 1\" OR \"HSNST 1\") AND (\"phosphate\" OR \"phosphate(3-)\" OR \"PHOSPHATE ION\" OR \"Orthophosphate\" OR \"tetraoxophosphate\" OR \"tetraoxidophosphate\" OR \"tetraoxophosphate(V)\" OR \"tetraoxophosphate(3-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 643,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "7320bb6189cd5f7e9dad179712a890c77343aa18044f002dddddacc7f60a8268",
+   "fetched_at_utc": "2026-11-20T17:48:46Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "23940657",
+    "pmid": "23940657",
+    "pmcid": "PMC3733922",
+    "doi": "10.1371/journal.pone.0070880",
+    "year": "2013",
+    "first_publication_date": "2013-08-05",
+    "journal": "PloS one",
+    "title": "Insights into the N-sulfation mechanism: molecular dynamics simulations of the N-sulfotransferase domain of NDST1 and mutants.",
+    "abstract": "Sulfation patterns along glycosaminoglycan (GAG) chains dictate their functional role. The N-deacetylase N-sulfotransferase family (NDST) catalyzes the initial downstream modification of heparan sulfate and heparin chains by removing acetyl groups from subsets of N-acetylglucosamine units and, subsequently, sulfating the residual free amino groups. These enzymes transfer the sulfuryl group from 3'-phosphoadenosine-5'-phosphosulfate (PAPS), yielding sulfated sugar chains and 3'-phosphoadenosine-5'-phosphate (PAP). For the N-sulfotransferase domain of NDST1, Lys833 has been implicated to play a role in holding the substrate glycan moiety close to the PAPS cofactor. Additionally, Lys833 together with His716 interact with the sulfonate group, stabilizing the transition state. Such a role seems to be shared by Lys614 through donation of a proton to the bridging oxygen of the cofactor, thereby acting as a catalytic acid. However, the relevance of these boundary residues at the hydrophobic cleft is still unclear. Moreover, whether Lys833, His716 and Lys614 play a role in both glycan recognition and glycan sulfation remains elusive. In this study we evaluate the contribution of NDST mutants (Lys833, His716 and Lys614) to dynamical effects during sulfate transfer using comprehensive combined docking and essential dynamics. In addition, the binding location of the glycan moiety, PAPS and PAP within the active site of NDST1 throughout the sulfate transfer were determined by intermediate state analysis. Furthermore, NDST1 mutants unveiled Lys833 as vital for both the glycan binding and subsequent N-sulfotransferase activity of NDST1.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "14966466",
+    "pmid": "14966466",
+    "pmcid": "",
+    "doi": "10.1016/j.lab.2003.10.012",
+    "year": "2004",
+    "first_publication_date": "2004-02-01",
+    "journal": "The Journal of laboratory and clinical medicine",
+    "title": "Altered expression of NDST-1 messenger RNA in puromycin aminonucleoside nephrosis.",
+    "abstract": "Sulfated portions of glycosaminoglycan (GAG) side chains in heparan sulfate proteoglycan (HSPG) are thought to play an important role in charge-dependent selectivity of glomerular filtration against plasma proteins. Heparan sulfate N-acetylglucosamine N-deacetylase/adenosine 3'-phosphate 5'-phosphosulfate: unsubstituted glucosamine N-sulfotransferase (NDST) is the key enzyme regulating sulfation of GAG chains. In this study we investigated transcriptional expression of NDST-1, 1 of 4 isozymes of NDST, in glomeruli of rats with puromycin aminonucleoside (PAN) nephrosis. Nephrosis was induced in rats with a single intraperitoneal injection of 150 mg/kg PAN. On days 10 and 35, expression of NDST-1 messenger RNA (mRNA) in glomeruli was analyzed with the use of Northern-blot analysis. Immunohistochemical studies were also performed with the use of monoclonal antibodies that react specifically with the N-sulfated portion of the GAG chain of HSPG and agrin, a major core protein of HSPG in glomerular basement membrane (GBM). In addition, we studied the expression of NDST-1 mRNA in cultured glomerular epithelial cells (GECs) and glomerular mesangial cells in the presence of PAN. On day 10, when significant proteinuria developed, the ratios of glomerular expression of NDST-1 mRNA against glyceraldehyde-phosphate dehydrogenase mRNA in PAN-treated rats were decreased to 48% +/- 6% of those in controls (P<.05). Immunohistochemical studies revealed that staining for N-sulfated GAG chains of HSPG on GBM was markedly reduced on day 10 in PAN-treated rats but that staining for agrin was unchanged. In contrast, on day 35, when PAN-treated rats recovered from proteinuria, we noted no differences in glomerular expression of NDST-1 mRNA and staining intensity for N-sulfated GAG chains on GBM between PAN-treated rats and controls. Incubation of GECs for 24 hours in the presence of 50 ng/mL PAN resulted in the reduction of the expression of NDST-1 mRNA (67% +/- 12% of those in controls, P<.05). In summary, we found alteration of the expression of NDST-1 mRNA, accompanying a loss of N-sulfated GAG chains of HSPG on GBM without changes in the core protein agrin, in the course of PAN nephrosis. These data suggest an important role for this enzyme in heparan sulfate assembly in GBM and GEC and in the pathogenesis of proteinuria in PAN nephrosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "10196134",
+    "pmid": "10196134",
+    "pmcid": "",
+    "doi": "10.1074/jbc.274.16.10673",
+    "year": "1999",
+    "first_publication_date": "1999-04-01",
+    "journal": "The Journal of biological chemistry",
+    "title": "Crystal structure of the sulfotransferase domain of human heparan sulfate N-deacetylase/ N-sulfotransferase 1.",
+    "abstract": "Heparan sulfate N-deacetylase/N-sulfotransferase (HSNST) catalyzes the first and obligatory step in the biosynthesis of heparan sulfates and heparin. The crystal structure of the sulfotransferase domain (NST1) of human HSNST-1 has been determined at 2.3-A resolution in a binary complex with 3'-phosphoadenosine 5'-phosphate (PAP). NST1 is approximately spherical with an open cleft, and consists of a single alpha/beta fold with a central five-stranded parallel beta-sheet and a three-stranded anti-parallel beta-sheet bearing an interstrand disulfide bond. The structural regions alpha1, alpha6, beta1, beta7, 5'-phosphosulfate binding loop (between beta1 and alpha1), and a random coil (between beta8 and alpha13) constitute the PAP binding site of NST1. The alpha6 and random coil (between beta2 and alpha2), which form an open cleft near the 5'-phosphate of the PAP molecule, may provide interactions for substrate binding. The conserved residue Lys-614 is in position to form a hydrogen bond with the bridge oxygen of the 5'-phosphate.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR717882",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2023.08.30.555497",
+    "year": "2023",
+    "first_publication_date": "2023-08-31",
+    "journal": "bioRxiv",
+    "title": "Structural and mechanistic characterization of bifunctional heparan sulfate N-deacetylase-N-sulfotransferase 1",
+    "abstract": "Heparan sulfate (HS) polysaccharides are major constituents of the extracellular matrix, involved in myriad structural and signaling processes. Mature HS polysaccharides contain complex, non-templated patterns of sulfation and epimerization, which mediate interactions with diverse protein partners. Complex HS modifications form around initial clusters of glucosamine-N-sulfate (GlcNS) on nascent polysaccharide chains, but the mechanistic basis underpinning incorporation of the GlcNS modification itself into HS remains unclear. We have determined cryo-electron microscopy structures of human N-deacetylase-N-sulfotransferase (NDST)1, the bifunctional enzyme responsible for initial GlcNS modification of HS. Our structures reveal the architecture of both NDST1 deacetylase and sulfotransferase catalytic domains, alongside a previously unreported non-catalytic N-terminal domain. Surprisingly, the two catalytic domains of NDST1 adopt an unusual back-to-back topology that limits direct cooperativity. Binding analyses, aided by novel activity modulating nanobodies, suggest that sulfotransferase domain substrate anchoring initiates the NDST1 catalytic cycle, providing a plausible mechanism for cooperativity despite spatial domain separation. Our data shed light on key determinants of NDST1 activity, and describe tools to probe NDST1 function in vitro and in vivo .",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42230885",
+    "pmid": "42230885",
+    "pmcid": "PMC13462749",
+    "doi": "10.1038/s41598-026-56175-4",
+    "year": "2026",
+    "first_publication_date": "2026-06-02",
+    "journal": "Scientific reports",
+    "title": "Selective photocatalytic mineralization of organic pollutants using eggshell- and seashell-based hydroxyapatite-TiO2 composites.",
+    "abstract": "Biogenic hydroxyapatite (HAp)-TiO2 composites were synthesized from waste eggshells and seashells as calcium precursors and evaluated as sustainable photocatalysts for organic pollutant degradation. The resulting HAp-derived seashell-TiO2 (HSST) and eggshell-TiO2 (HEST) catalysts exhibited comparable crystalline phases and porous structures, indicating minimal structural differences. Under UVA irradiation, both catalysts achieved high decomposition efficiencies (> 90%) for BPA, BTA, and MB; however, CR degradation with HEST was comparatively lower, at approximately 80%. Distinct differences were observed in mineralization behavior: HEST showed superior total organic carbon removal for BPA, BTA, and MB, whereas HSST exhibited enhanced mineralization of CR, primarily due to its higher dye adsorption capacity. Reactive oxygen species (ROS) scavenging experiments identified 1O2 and O2•⁻ as the dominant oxidizing species, with OH• playing a secondary role. Both composites maintained stable degradation performance across a wide pH range, while mineralization was strongly influenced by solution pH and pollutant type through surface charge effects, adsorption-degradation coupling, and reactive species dynamics. Overall, HEST favored mineralization of non-dye and selected dye contaminants, whereas HSST more effectively removed anionic dyes via enhanced adsorption. This study demonstrates a scalable approach for converting shell waste into tailored photocatalysts for sustainable water purification.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42282125",
+    "pmid": "42282125",
+    "pmcid": "PMC13250528",
+    "doi": "10.1016/j.jncc.2026.03.009",
+    "year": "2026",
+    "first_publication_date": "2026-04-18",
+    "journal": "Journal of the National Cancer Center",
+    "title": "Migrasomes program tissue microenvironment: from physiology to oncology, future perspectives in clinical advances.",
+    "abstract": "Cancer remains a critical global health challenge, necessitating an in-depth investigation into spatiotemporal dimensions. Migrasomes, a class of migration-dependent organelles that sequester spatiotemporal and biochemical cues, offer a previously overlooked pathway for microenvironmental programming during tumor evolution. At the cellular level, migrasomes mediate extensive intercellular communication and material transfer, while facilitating cellular quality control via the extrusion of damaged organelles. Within tissue microenvironments, these organelles exert context-dependent, bidirectional effects, modulating homeostasis in processes such as wound healing, senescence, inflammation, and microbial infection, while being exploited in cancer to drive proliferation, angiogenesis, immunomodulation, and metastasis. This review elucidates the intricate role of migrasomes within tumor microenvironments and other tissue settings, discusses their potential involvement in the transition from tissue homeostasis to malignancy, and evaluates their potential implications for clinical therapeutic strategies, as well as diagnostic and prognostic biomarkers.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42505386",
+    "pmid": "42505386",
+    "pmcid": "PMC13407145",
+    "doi": "10.3390/cells15141277",
+    "year": "2026",
+    "first_publication_date": "2026-07-16",
+    "journal": "Cells",
+    "title": "Changes in Expression of Syndecans and Heparan Sulfate Biosynthesis Enzymes in Short-Term Streptozotocin-Induced Diabetic Rat Kidneys.",
+    "abstract": "Background The aim of this study was to determine the temporal expression patterns of syndecan family members (SDC1, SDC2, SDC4) and heparan sulfate biosynthesis enzymes (NDST1, NDST2) in kidneys of diabetic rats and age-matched controls. Methods Male Sprague-Dawley rats received intraperitoneal streptozotocin (55 mg/kg; DM1 group) or citrate buffer (control group). Kidney samples were harvested after 2 weeks and 2 months and processed for immunofluorescence. Results SDC1 showed significant temporal upregulation in controls that was abolished in diabetic animals. SDC2 exhibited high early expression in the control group with significant decline as the kidneys matured but remained elevated in diabetic kidneys at 2 months compared to controls. SDC4 showed no significant difference between groups, though an age-related decrease was observed in controls. NDST1 was significantly upregulated in diabetic rats at 2 weeks, followed by profound suppression at 2 months (p < 0.0001). NDST2 showed modest but significant early elevation in diabetic animals. Transcript-level analysis of two independent public datasets of streptozotocin-induced diabetic rat renal cortex reproduced the principal directional findings-an early increase in SDC1 and a progressive elevation of SDC2-while indicating post-transcriptional regulation of SDC4 and the early NDST response. Conclusions Diabetes disrupts normal temporal expression of syndecans and heparan sulfate biosynthesis enzymes in rat kidneys. Early compensatory upregulation of NDST1 and NDST2, followed by progressive NDST1 suppression, suggests a deteriorating heparan sulfate biosynthetic capacity, potentially contributing to the progression of diabetic nephropathy.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38351061",
+    "pmid": "38351061",
+    "pmcid": "PMC10864358",
+    "doi": "10.1038/s41467-024-45419-4",
+    "year": "2024",
+    "first_publication_date": "2024-02-13",
+    "journal": "Nature communications",
+    "title": "Structural and mechanistic characterization of bifunctional heparan sulfate N-deacetylase-N-sulfotransferase 1.",
+    "abstract": "Heparan sulfate (HS) polysaccharides are major constituents of the extracellular matrix, which are involved in myriad structural and signaling processes. Mature HS polysaccharides contain complex, non-templated patterns of sulfation and epimerization, which mediate interactions with diverse protein partners. Complex HS modifications form around initial clusters of glucosamine-N-sulfate (GlcNS) on nascent polysaccharide chains, but the mechanistic basis underpinning incorporation of GlcNS itself into HS remains unclear. Here, we determine cryo-electron microscopy structures of human N-deacetylase-N-sulfotransferase (NDST)1, the bifunctional enzyme primarily responsible for initial GlcNS modification of HS. Our structures reveal the architecture of both NDST1 deacetylase and sulfotransferase catalytic domains, alongside a non-catalytic N-terminal domain. The two catalytic domains of NDST1 adopt a distinct back-to-back topology that limits direct cooperativity. Binding analyses, aided by activity-modulating nanobodies, suggest that anchoring of the substrate at the sulfotransferase domain initiates the NDST1 catalytic cycle, providing a plausible mechanism for cooperativity despite spatial domain separation. Our data shed light on key determinants of NDST1 activity, and describe tools to probe NDST1 function in vitro and in vivo.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42216003",
+    "pmid": "42216003",
+    "pmcid": "PMC13435801",
+    "doi": "10.1186/s12951-026-04619-4",
+    "year": "2026",
+    "first_publication_date": "2026-05-29",
+    "journal": "Journal of nanobiotechnology",
+    "title": "A migrasome-based osteoinductive strategy: reprogramming the bone microenvironment for accelerated coupling of angiogenesis and osteogenesis.",
+    "abstract": "The spatiotemporal coupling of osteogenesis and angiogenesis mediated by type H vessels represents a fundamental mechanism in bone formation. Although macrophages, the key immunomodulatory cells in the bone microenvironment, are known to participate in the regulation of type H vessels, the underlying mechanisms still remain insufficiently understood. The role of migrasomes, a newly discovered class of substrate-anchored extracellular vesicles, in macrophage-type H vessel crosstalk during bone regeneration were investigated in this study. M2 macrophage-derived migrasomes (RAW-MS) were produced by stimulating RAW 264.7 cells with fibronectin (FN). In vitro experiments indicated that RAW-MS were internalized by recipient cells, thereby promoting anti-inflammatory macrophage polarization, enhancing angiogenic activity, and facilitating osteogenic differentiation. Proteomic analysis revealed that RAW-MS were enriched with numerous angiogenesis-associated proteins. Transcriptome sequencing and subsequently in vitro experiments demonstrated that RAW-MS activated the endothelial tip cells phenotype and sprouting angiogenesis via TGFβ1/Smad2 signaling pathway. When incorporated into GelMA hydrogels, RAW-MS significantly improved vascularized bone regeneration in a critical-sized rat cranial defect model. Both in vitro and in vivo investigations consistently showed that RAW-MS enhanced the coupling of angiogenesis and osteogenesis accompanied by an increased density of type H vessel formation through upregulation of the TGFβ1/Smad2 signaling. In conclusion, this study highlighted the potential of migrasomes as innovative signaling vehicles for manipulating the regenerative microenvironment in tissue engineering.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41673779",
+    "pmid": "41673779",
+    "pmcid": "PMC12922388",
+    "doi": "10.1186/s40364-026-00904-4",
+    "year": "2026",
+    "first_publication_date": "2026-02-12",
+    "journal": "Biomarker research",
+    "title": "Migrasomes: a journey from biogenesis to multifaceted roles in health and disease.",
+    "abstract": "Migrasomes are newly identified extracellular organelles that form on the retraction fibers of migrating cells. Characterized by their pomegranate-like, membrane-bound structure, they encapsulate diverse molecular cargo, including proteins, lipids, RNA, and even damaged mitochondria. The biogenesis of migrasomes is a highly regulated, multi-stage process that depends on cell migration and requires an interplay between specific molecules and membrane mechanical stresses. Functionally, migrasomes play pivotal roles in intercellular communication by mediating the spatial transfer of signals and components. This review provides an overview of migrasome biology, covering their biogenesis mechanisms, distinctions from other types of vesicles, and their dual roles in physiology and pathology. Furthermore, we discuss the potential of migrasomes in disease diagnosis and therapeutic applications.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41072794",
+    "pmid": "41072794",
+    "pmcid": "PMC12555841",
+    "doi": "10.1016/j.molmet.2025.102267",
+    "year": "2025",
+    "first_publication_date": "2025-10-08",
+    "journal": "Molecular metabolism",
+    "title": "Adipocyte heparan sulfate determines type 2 diabetes susceptibility in mice via FGF1-Mediated glucose regulation.",
+    "abstract": "Obesity is the principal driver of insulin resistance, and lipodystrophy is also linked with insulin resistance, emphasizing the vital role of adipose tissue in glucose homeostasis. The quality of adipose tissue expansion is a critical determinant of insulin resistance predisposition, with individuals suffering from metabolic unhealthy adipose expansion exhibiting greater risk. Adipocytes are pivotal in orchestrating metabolic adjustments in response to nutrient intake and cell intrinsic factors that positively regulate these adjustments are key to prevent Type-2 diabetes. Employing unique genetic mouse models, we established the critical involvement of heparan sulfate (HS), a fundamental element of the adipocyte glycocalyx, in upholding glucose homeostasis during dietary stress. Genetic models that compromise adipocyte HS accelerate the development of high-fat diet-induced hyperglycemia and insulin resistance, independent of weight gain. Mechanistically, we show that perturbations in adipocyte HS disrupts endogenous FGF1 signaling, a key nutrient-sensitive effector. Furthermore, compromising adipocyte HS composition detrimentally impacts FGF1-FGFR1-mediated endocrinization, with no significant improvement observed in glucose homeostasis. Our data establish adipocyte HS composition as a determinant of Type 2 diabetes susceptibility and the critical dependency of the endogenous adipocyte FGF1 metabolic pathway on HS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41671472",
+    "pmid": "41671472",
+    "pmcid": "PMC13141488",
+    "doi": "10.1182/bloodadvances.2025017943",
+    "year": "2026",
+    "first_publication_date": "2026-05-01",
+    "journal": "Blood advances",
+    "title": "Halofuginone suppresses hepcidin by a heparan sulfate-dependent mechanism to treat iron disorders in mice.",
+    "abstract": "Abstract Hepcidin, a liver-derived hormone, is the central regulator of systemic iron homeostasis. Elevated hepcidin levels contribute to iron-refractory iron-deficiency anemia and anemia of inflammation, both characterized by restricted iron availability. Current treatments, such as parenteral iron infusions, are often ineffective and pose risks of adverse reactions, underscoring the need for alternative therapeutic strategies targeting hepcidin. We previously identified a novel hepcidin regulatory pathway involving liver heparan sulfate (HS) proteoglycans (HSPGs), which modulate receptor-ligand interactions through their sulfated HS chains. Recently, we found that halofuginone (HF) impairs HS biosynthesis and considered whether it could be used as a hepcidin modulator. Here, we demonstrate that in human hepatoma (Hep3B) cells, HF inhibits both basal and bone morphogenetic protein 6-induced hepcidin expression and SMAD1 phosphorylation signaling in a dose- and time-dependent manner. Consistently, Hep3B cells lacking HS (EXT1-/-) show no hepcidin suppression in response to HF. In vivo administration of HF reduces hepcidin expression in an iron-overload mouse model (8.3 g/kg carbonyl iron). This effect was absent in mice with impaired liver HS sulfation (Ndst1f/fAlbCre+), confirming that HF suppresses hepcidin via HSPG-mediated mechanisms. Additionally, HF decreased hepcidin expression in mice subjected to acute inflammation. These findings establish HF as a potential therapeutic for mitigating hepcidin-driven iron restriction in anemic disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42922407",
+    "pmid": "42922407",
+    "pmcid": "PMC13694260",
+    "doi": "10.1042/bst20260952",
+    "year": "2026",
+    "first_publication_date": "2026-10-01",
+    "journal": "Biochemical Society transactions",
+    "title": "Migrasomes in kidney diseases: emerging molecular mechanisms, diagnostic value, and therapeutic prospects.",
+    "abstract": "Migrasomes are migration-dependent extracellular organelles that form on retraction fibers of migrating cells. Although they can enter the extracellular space, their biogenesis and membrane organization are distinct from those of conventional extracellular vesicle subtypes. They are involved in intercellular signaling, clearance of cellular material, and maintenance of mitochondrial homeostasis. Emerging evidence suggests their involvement in the development of kidney diseases, such as podocyte injury, membranous nephropathy, diabetic kidney disease (DKD), and renal cell carcinoma (RCC). Podocyte-derived migrasomes in urine have shown potential as non-invasive biomarkers for early detection of kidney injury, with levels correlating with PLA2R antigen expression in membranous nephropathy. In DKD, migrasomes may help mitigate oxidative stress by removing damaged mitochondria. In clear cell renal cell carcinoma, they appear to influence the tumor microenvironment, affecting disease progression and prognosis. However, research on migrasomes in kidney diseases is still in its early stages. Challenges, including an incomplete understanding of their mechanisms and a lack of standardized detection methods, limit clinical application. This review outlines recent advances in understanding migrasomes and explores their potential for early diagnosis, disease monitoring, and prognosis evaluation in kidney diseases, while discussing existing barriers to guide future research efforts.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42181690",
+    "pmid": "42181690",
+    "pmcid": "PMC13194442",
+    "doi": "10.3389/fcell.2026.1742425",
+    "year": "2026",
+    "first_publication_date": "2026-05-08",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "Decoding atherosclerosis through lactylation: multi-omics integration with experimental validation.",
+    "abstract": "Background Atherosclerosis (AS) remains a major cause of cardiovascular morbidity and mortality. Lactylation-a recently described post-translational modification linking cellular metabolism to gene regulation-has been implicated in vascular inflammation, yet its roles in AS are not fully defined. Method We modelled AS by exposing HUVECs to oxidised LDL and performed data-independent proteomics. Public AS transcriptomes were integrated and batch-corrected; lactylation-related genes (LRGs) were profiled; consensus clustering and WGCNA defined subtypes/modules. Candidate biomarkers were prioritised by intersecting proteomic, differential and network features, then evaluated using an ensemble of 12 machine-learning algorithms with cross-validation and external validation. Immune infiltration (CIBERSORT) and single-cell data characterised immune contexts. Connectivity Map, molecular docking and molecular dynamics (MD) explored therapeutics. Core genes were validated by RT-qPCR, Western blotting and immunofluorescence in Apoe-/- mice. Results Proteomics identified 472 differentially expressed proteins; GEO analyses yielded 2,544 DEGs and WGCNA 2,059 module genes, converging on 25 candidates. The top ensemble (LASSO + GBM) achieved a mean AUC 0.979 across training and external sets, nominating UAP1, NRP1, QPRT and NDST1 as hub genes. These genes associated with immune-cell infiltration and showed prominent single-cell expression in macrophages and smooth muscle cells. RT-qPCR in vivo showed NRP1/NDST1/QPRT upregulated and UAP1 downregulated versus controls (all P < 0.05); WB/IF confirmed higher NRP1 and lower UAP1 protein abundance. CMap analysis suggested several candidate compounds. Among them, rivaroxaban was prioritised for further in silico evaluation because NRP1 emerged as a validated hub gene, and docking and molecular dynamics simulations supported a stable predicted interaction between rivaroxaban and NRP1. Conclusion UAP1, NRP1, QPRT and NDST1 represent lactylation-linked biomarkers of AS with diagnostic potential and plausible mechanistic relevance within immune-vascular pathways. Computational screening further prioritised a putative NRP1-rivaroxaban interaction as a hypothesis-generating lead for future experimental validation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42327991",
+    "pmid": "42327991",
+    "pmcid": "PMC13281952",
+    "doi": "10.1099/acmi.0.001167.v3",
+    "year": "2026",
+    "first_publication_date": "2026-06-19",
+    "journal": "Access microbiology",
+    "title": "Meta-analysis of functional genomics studies reveals conserved cellular pathways required by viruses of pandemic concern.",
+    "abstract": "The coronavirus disease 2019 pandemic illustrated the need to develop medical countermeasures against emerging infectious diseases. As viruses rely on cellular machinery for replication, host-directed antivirals (HDAs) may complement conventional antiviral strategies in a manner that offers broad-spectrum efficacy, including against novel viruses, and a potentially higher barrier to viral escape. Despite their potential, HDAs are under-represented as therapeutics, partly due to a lack of consensus on druggable host targets. To address this, we have performed a meta-analysis of 62 functional genomics studies involving viral families of pandemic concern, including Arenaviridae, Coronaviridae, Filoviridae, Flaviviridae, Orthomyxoviridae, Paramyxoviridae, Phenuiviridae, Picornaviridae, Poxviridae and Togaviridae. Using a RRA and protein-protein interaction network approach, host factors and cellular processes required by multiple virus families were identified, including the V-type ATPase complex, glycosaminoglycan synthesis, Golgi trafficking and endoplasmic reticulum membrane protein insertion. These pathways include those with known relevance to infection by some viruses while providing novel insights into the life cycles of others. Therapeutic targeting of these top ranked host factors is also discussed, with several already possessing small-molecule inhibitors, highlighting their therapeutic potential. Antivirals are an essential component of medical countermeasures against viral disease and fulfil a complementary role to vaccines. Importantly, they may provide the only therapeutic option for pathogens lacking effective vaccines or for individuals unable to be vaccinated. This analysis furthers our understanding of the virus-host interface and nominates cellular targets for the future development of HDAs as medical countermeasures for pandemic resilience.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"NDST1\" OR \"Intellectual developmental disorder, autosomal recessive 46\"",
+    "query.intr": "\"phosphate\" OR \"phosphate(3-)\" OR \"PHOSPHATE ION\" OR \"Orthophosphate\" OR \"tetraoxophosphate\" OR \"tetraoxidophosphate\" OR \"tetraoxophosphate(V)\" OR \"tetraoxophosphate(3-)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7b5af94d50323b92fe0e164bd223bf2dd2988df13ec42462b132792ffa42a0f8",
+   "fetched_at_utc": "2026-11-20T17:48:46Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

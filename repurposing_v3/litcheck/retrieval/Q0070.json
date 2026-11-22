@@ -1,0 +1,414 @@
+{
+ "pair_id": "Q0070",
+ "gene": "GNPNAT1",
+ "intervention_id": "N:1062",
+ "intervention_name": "H+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q96EK6",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Phosphoglucosamine acetylase",
+    "Phosphoglucosamine transacetylase"
+   ],
+   "alternative_short": [],
+   "recommended": "Glucosamine 6-phosphate N-acetyltransferase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GNA1"
+  ],
+  "uniprot_disorders": [
+   "Rhizomelic dysplasia, Ain-Naz type"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:24636",
+  "chebi_label": "proton",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GNPNAT1",
+   "Glucosamine 6-phosphate N-acetyltransferase",
+   "GNA1",
+   "Phosphoglucosamine acetylase",
+   "Phosphoglucosamine transacetylase"
+  ],
+  "intervention_terms": [
+   "proton",
+   "protium",
+   "protium(1+)"
+  ],
+  "condition_terms": [
+   "GNPNAT1",
+   "Rhizomelic dysplasia, Ain-Naz type"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GNPNAT1\" OR \"Glucosamine 6-phosphate N-acetyltransferase\" OR \"GNA1\" OR \"Phosphoglucosamine acetylase\" OR \"Phosphoglucosamine transacetylase\") AND TITLE_ABS:(\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "8c3aa7adfdbf29dfdbf920869fe22118b3900d0c261cb9a2593645380ee85631",
+   "fetched_at_utc": "2026-11-20T17:52:27Z"
+  },
+  "q2": {
+   "query": "(\"GNPNAT1\" OR \"Glucosamine 6-phosphate N-acetyltransferase\" OR \"GNA1\" OR \"Phosphoglucosamine acetylase\" OR \"Phosphoglucosamine transacetylase\") AND (\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 76,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "ec0b4d4ae17ff0560386d37a1eada7a1fe7fd76eb3a58c30558819e273acf114",
+   "fetched_at_utc": "2026-11-20T17:52:28Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41602956",
+    "pmid": "41602956",
+    "pmcid": "PMC12833624",
+    "doi": "10.1021/cbe.5c00070",
+    "year": "2026",
+    "first_publication_date": "2025-09-26",
+    "journal": "Chem & bio engineering",
+    "title": "Metabolic Engineering of Saccharomyces cerevisiae for the Efficient Production of Human Milk Oligosaccharide, Lacto‑N‑neotetraose (LNnT).",
+    "abstract": "Lacto-N-neotetraose (LNnT) is one of the important ingredients of human milk oligosaccharides, with various promising health effects for infants. In this study, the biosynthetic pathway of LNnT was constituted in GRAS (generally recognized as safe) host Saccharomyces cerevisiae by coexpressing β1,3-N-acetylglucosaminyltransferase (LgtA), β1,4-galactosyltransferase (LgtB), lactose permease (Lac12), and UDP galactose 4-epimerase (Gal10). The engineered yeast strain designated LN1, coexpressing all these enzymes, achieved an LNnT production level of 1.54 g/L. To further enhance LNnT yield, the flux through the pathway was improved by employing both protein fusion and modular assembly strategies. The assembly of LgtA and LgtB using short peptide tags resulted in a significant increase in LNnT titers, reaching 2.42 g/L. Finally, the LNnT titer reached 6.25 g/L under fed-batch fermentation conditions in a 500 mL flask, representing the highest reported production level of LNnT in S. cerevisiae to date.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41976457",
+    "pmid": "41976457",
+    "pmcid": "PMC13073038",
+    "doi": "10.3390/foods15071163",
+    "year": "2026",
+    "first_publication_date": "2026-03-30",
+    "journal": "Foods (Basel, Switzerland)",
+    "title": "Glucosamine Yield Improvement in Engineered Saccharomyces cerevisiae with Ethanol Yield Reduction by Carbon Flux Redistribution.",
+    "abstract": "Glucosamine (GlcN) is an essential amino monosaccharide widely used in pharmaceuticals, nutraceuticals, and cosmetics. Microbial fermentation presents a sustainable alternative to its traditional chemical production. However, in Saccharomyces cerevisiae, competitive carbon flux towards ethanol significantly limits GlcN yields. In this study, an S. cerevisiae strain for GlcN biosynthesis was engineered by integrating heterologous GlmD (glucosamine-6-phosphate deaminase) and GlmP (glucosamine-6-phosphate phosphatase) genes. To redirect carbon flux, the pyruvate decarboxylase genes pdc1, pdc5, and pdc6 were sequentially knocked out using the Clustered Regularly Interspaced Short Palindromic Repeats Cas9 (CRISPR-Cas9) approach, generating strains S. cerevisiaeGlmDP/pdc1Δ, GlmDP/pdc1Δpdc5Δ, and GlmDP/pdc1Δpdc5Δpdc6Δ. S. cerevisiae GlmDP/pdc1Δpdc5Δpdc6Δ achieved a GlcN titer of 2.20 ± 0.11 g/L, a 1.54-fold increase over the parental S. cerevisia GlmDP strain, while its ethanol yield decreased by 26%. This enhancement was achieved without significantly affecting cell growth or glucose consumption. Comparative transcriptomics between the triple-knockout and parental yeasts revealed 892 differentially expressed genes. Pathways related to glycolysis and ethanol formation were predominantly downregulated, whereas pathways potentially supporting GlcN synthesis were upregulated. The engineered strain demonstrated high genetic stability over 50 generations. Our findings demonstrate that disrupting ethanol formation is an effective strategy to enhance GlcN production in S. cerevisiae, providing valuable insights for carbon flux redistribution.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42827792",
+    "pmid": "42827792",
+    "pmcid": "PMC13630754",
+    "doi": "10.3389/fimmu.2026.1906242",
+    "year": "2026",
+    "first_publication_date": "2026-09-18",
+    "journal": "Frontiers in immunology",
+    "title": "An efficient functional screening method for anti ATP hydrolase antibody based on fluorescent probes.",
+    "abstract": "Antibody drugs as one of the important categories of drugs in the modern biomedicine filed have been successfully applied in various fields, such as cancer diseases and immune disorders. In the early stage of monoclonal antibody drug development, scientists need to accurately select the highly functional antibodies from the numerous candidates obtained from immunized animals for subsequent development. However, due to the diverse binding sites between antigens and antibodies, the high-scoring antibodies obtained through traditional methods, such as enzyme linked immunosorbent assay (ELISA), western blot, surface plasmon resonance (SPR) affinity detection, cannot fully represent their high sealing function towards the target protein. This uncertainty prolongs the research and development cycle and increases inspection costs. This article takes ectonucleoside triphosphate diphosphohydrolase 2 (ENTPD2) as an example to introduce a patented (application number 202511470362.1, China) method for direct antibody screening at the functional level. This screening method mixes the ENTPD2 enzyme, substrate ATP and antibody in a strict dosage ratio to establish precise reaction conditions; upon completion of the reaction, the residual ATP content is detected to evaluate the inhibitory effect of the antibody on the enzyme. To ensure the accuracy of the screening process, we established cell systems and mouse models to verify the function of the antibodies. Using this method, we initially screened 5 antibodies from the supernatants of 214 rabbit monoclonal B cells. These 5 antibodies all demonstrated inhibitory function in both the cell system and the mouse model. These results show that this function screening method possesses the characteristics of high accuracy, high efficiency and high throughput, which can significantly shorten the research and development time and reduce cost.",
+    "has_abstract": true,
+    "pub_types": [
+     "methods-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13643073",
+    "pmid": "",
+    "pmcid": "PMC13643073",
+    "doi": "",
+    "year": "",
+    "first_publication_date": "2026-10-08",
+    "journal": "Frontiers in pharmacology",
+    "title": "Targeting UAP1 with rabeprazole: a novel repurposed therapeutic strategy for multiple myeloma",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41797922",
+    "pmid": "41797922",
+    "pmcid": "PMC12962117",
+    "doi": "10.1016/j.isci.2026.115035",
+    "year": "2026",
+    "first_publication_date": "2026-02-17",
+    "journal": "iScience",
+    "title": "APOE4 drives widespread changes to the hepatic proteome and alters metabolic function.",
+    "abstract": "Apolipoprotein E (APOE) is essential for lipid homeostasis and has been extensively studied in Alzheimer's disease (AD). Individuals carrying an APOE4 allele have an increased risk of AD and exhibit deficits in energy metabolism, including glucose utilization and mitochondrial dysfunction. While the role of APOE in the liver is well characterized, the impact of APOE genotype on hepatic health and metabolism remains poorly understood. We sought to investigate this using young APOE3 and APOE4-targeted replacement mice and isogenic-induced pluripotent stem cell (iPSC)-derived hepatocyte-like cells (iHLCs). Proteomic and functional assays show that APOE4 causes extensive changes to liver mitochondrial function in a sex-specific manner in mice and alters glucose and lipid metabolism. APOE4 also impairs mitochondrial function in iHLCs, shifts metabolism towards glycolysis, increases reliance on fatty acid utilization, and drives lipid accumulation. Together, these findings show that APOE genetic variation causes mitochondrial dysfunction and rewires hepatic metabolism.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37999570",
+    "pmid": "37999570",
+    "pmcid": "PMC10674461",
+    "doi": "10.3390/toxics11110918",
+    "year": "2023",
+    "first_publication_date": "2023-11-10",
+    "journal": "Toxics",
+    "title": "Daphnia magna Multigeneration Exposure to Carbendazim: Gene Transcription Responses.",
+    "abstract": "The world population is experiencing colossal growth and thus demand for food, leading to an increase in the use of pesticides. Persistent pesticide contamination, such as carbendazim, remains a pressing environmental concern, with potentially long-term impacts on aquatic ecosystems. In the present study, Daphnia magna was exposed to carbendazim (5 µg L-1) for 12 generations, with the aim of assessing gene transcription alterations induced by carbendazim (using a D. magna custom microarray). The results showed that carbendazim caused changes in genes involved in the response to stress, DNA replication/repair, neurotransmission, ATP production, and lipid and carbohydrate metabolism at concentrations already found in the environment. These outcomes support the results of previous studies, in which carbendazim induced genotoxic effects and reproduction impairment (increasing the number of aborted eggs with the decreasing number of neonates produced). The exposure of daphnids to carbendazim did not cause a stable change in gene transcription between generations, with more genes being differentially expressed in the F0 generation than in the F12 generation. This could show some possible daphnid acclimation after 12 generations and is aligned with previous multigenerational studies where few ecotoxicological effects at the individual and populational levels and other subcellular level effects (e.g., biochemical biomarkers) were found.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41988354",
+    "pmid": "41988354",
+    "pmcid": "PMC13077270",
+    "doi": "10.3892/etm.2026.13143",
+    "year": "2026",
+    "first_publication_date": "2026-03-30",
+    "journal": "Experimental and therapeutic medicine",
+    "title": "Multi-omics analysis of glutamine and fish collagen peptides in alleviating post-antibiotic Streptococcus pneumoniae injury in feline lung cells.",
+    "abstract": "Streptococcus pneumoniae (SP) infection often leads to persistent lung injury even after antibiotic treatment. Despite this phenomenon, the mechanisms underlying host cell recovery remain poorly understood. Upon breaching the epithelial barrier, SP primarily targets the pulmonary interstitial cells, which constitute the major mesenchymal component of the lung. These cells serve as essential effectors of tissue repair, extracellular matrix remodeling and epithelial restoration. Therefore, a feline pulmonary interstitial cell (FCA-L2) model of SP infection was established to investigate the protective effects of glutamine (GLU) and fish collagen peptides (FCP) through integrated transcriptomic and metabolomic analyses. Cells were infected with SP (0.05 McFarland units for 4 h) and then treated with doxycycline (7.5 µg/ml for 18 h) followed by GLU (40 mM) or FCP (500 µg/ml). Notably, SP infection increased lactate dehydrogenase (LDH) release by 3.5-fold, induced secretion of IL-1β, TNF-α and IL-8, disrupted tight-junction proteins (claudin, ZO-1 and occludin) and caused oxidative imbalance and apoptosis despite antibiotic (doxycycline) treatment. However, treatment with GLU or FCP significantly reduced LDH release by ~40%, restored junctional proteins, suppressed inflammatory cytokines and enhanced antioxidant enzyme activities. Multi-omics analysis revealed that GLU promoted amino acid biosynthesis and energy metabolism and suppressed aminoacyl-tRNA synthetases and cell-cycle regulators, thereby enhancing metabolic adaptability. By contrast, FCP activated amino and nucleotide sugar metabolism, increased polyunsaturated fatty-acid synthesis and supported glycocalyx repair and membrane reconstruction. GLU and FCP provided complementary metabolic and structural protection, which mitigated post-infectious stress and promoted cellular recovery. The findings of the present study underscore the potential of bioactive food-derived compounds as adjunctive therapies that may accelerate lung tissue repair and enhance the efficacy of conventional antibiotics.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42248851",
+    "pmid": "42248851",
+    "pmcid": "PMC13354580",
+    "doi": "10.1038/s41467-026-73407-3",
+    "year": "2026",
+    "first_publication_date": "2026-06-05",
+    "journal": "Nature communications",
+    "title": "A chemoproteomic atlas of the human purine interactome for regioselective ligand discovery.",
+    "abstract": "Purines are essential bioactive molecules that interact with a large fraction of the human proteome. Despite their importance, the scope of actionable purine-binding pockets for ligand discovery remains limited. Here, we develop a quantitative chemoproteomics platform using sulfonyl-purine (SuPUR) chemistry to produce a massive and functional map of the human purine interactome. The SuPUR platform captures 31,000+ targetable tyrosine and lysine sites, representing the most comprehensive beyond cysteine chemoproteomics database for enabling protein ligand discovery. SuPUR ligands that bind through a regioselective fashion serve as enabling starting points for developing potent (nanomolar) and proteome-wide-selective modulators of enzymatic and protein-protein interaction function. Phenotypic screening identifies a site-specific (Y237) and regioselective SuPUR ligand of ACAT2 to reveal an unexpected metabolic dependency in cancer cells. A crystal structure of SuPUR ligand-bound ACAT2 reveals the purine group binds deep in the CoA pocket forming key interactions with catalytic residues via a water bridge to guide future structure-based ligand design.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42718732",
+    "pmid": "42718732",
+    "pmcid": "PMC13553361",
+    "doi": "10.3389/fphar.2026.1881703",
+    "year": "2026",
+    "first_publication_date": "2026-08-26",
+    "journal": "Frontiers in pharmacology",
+    "title": "Multi-omics integrated analysis to explore the molecular mechanisms of Xinkai Kujiang formula in treating gastric intestinal metaplasia in rats.",
+    "abstract": "Background Gastric intestinal metaplasia (GIM) is a typical precancerous lesion of gastric cancer (PLGC). Previous studies have demonstrated that Xinkai Kujiang formula can effectively alleviate GIM, but its underlying mechanism remains largely unclear. Methods The GIM rat model was established using 2% sodium salicylate and 20 mmol/L sodium deoxycholate, and then the rats were treated with Banxia Xiexin Decoction (BXD) and Xinkai Kujiang Decoction (XKD) for 4 weeks. Multi-omics analyses including 16 S ribosomal RNA gene sequencing, transcriptomics, single-cell RNA sequencing, network pharmacology, and component identification were performed to explore the therapeutic mechanisms of Xinkai Kujiang formula on GIM. Results In the model rats, severe gastric mucosal atrophy was observed, characterized by disordered glands and goblet cells. Following intervention with BXD and XKD, gastric mucosal thickness was restored, glandular structures became regularly arranged, and the number of metaplastic goblet cells markedly decreased. Microbiota profiling of gastric mucosa revealed significant enrichment of Lactobacillus and Enterococcus in the model group. These abundances were reduced in the BXD group, and short-chain fatty acid-producing bacteria such as Alistipes and Lachnospira were enriched. In the intestine, opportunistic pathogens like Streptococcus and Enterococcus were enriched in the model group, whereas Corynebacterium and Bifidobacterium were enriched in the XKD group. Transcriptomic analysis presented that BXD upregulated innate immune-related genes in the gastric mucosa, and single-cell RNA sequencing (scRNA-Seq) showed that XKD alleviated GIM by inhibiting the VEGF and HIF-1α pathways, reducing angiogenesis, suppressing inflammatory infiltration, and regulating energy metabolism. Conclusion BXD and XKD improve gastrointestinal microbiota disorders and metabolic disorders, enhance gastric mucosal immunity, and inhibit the VEGF and HIF-1α pathway. Collectively, these multi-omics data provide novel insights into the therapeutic mechanisms of Xinkai Kujiang formula for GIM.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39678496",
+    "pmid": "39678496",
+    "pmcid": "PMC11638046",
+    "doi": "10.3389/fonc.2024.1511810",
+    "year": "2024",
+    "first_publication_date": "2024-11-29",
+    "journal": "Frontiers in oncology",
+    "title": "The role of ATP6V0D2 in breast cancer: associations with prognosis, immune characteristics, and TNBC progression.",
+    "abstract": "Objective Researches have identified ATPase H+ transporting V0 subunit d2 (ATP6V0D2) as a significant factor in various cancers. However, its prognostic value in breast cancer (BRCA) and its biological role in BRCA cells remain unclear. Methods In this research, we examined the varying expression levels of ATP6V0D2 in both BRCA and normal breast tissue by utilizing information derived from databases including the Cancer Genome Atlas (TCGA) and the Gene Expression Omnibus (GEO), along with clinical samples. Survival studies were carried out to investigate the link between ATP6V0D2 levels and prognosis in BRCA patients. A series of enrichment analyses identified possible pathways associated with the differentially expressed genes in BRCA. The relationships among ATP6V0D2 expression, immune characteristics, and gene mutation were evaluated using Spearman's test. Finally, the expression of ATP6V0D2 was identified by quantitative real-time polymerase chain reaction (RT-qPCR) alongside western blot analysis. Additionally, Cell Counting kit-8 (CCK-8), Colony formation, Transwell, Scratch healing, and Mouse xenograft tumor assays were conducted to assessed the impact of ATP6V0D2 knockdown on the biological functions in TNBC. Results ATP6V0D2 exhibited high expression in a range of cancers and correlated with unfavorable prognosis in BRCA. Functional enrichment analyses revealed enrichment of extracellular matrix-receptor interaction, focal adhesion, and the signaling pathway of tumor growth factor-beta in the high ATP6V0D2 expression group. Additionally, ATP6V0D2 was closely associated with immune checkpoints. Its expression positively associated with the infiltration levels of macrophage and neutrophil, but inversely with CD8+ T and plasmacytoid dendritic cells. Mutation analysis revealed that PIK3CA, linked to decreased OS, exhibited a higher mutation rate in the ATP6V0D2 high expression group. Furthermore, ATP6V0D2 knockdown inhibited TNBC cells invasion, migration, and proliferation abilities. Conclusion ATP6V0D2 acts as a promising indicator for both diagnosis and prediction of outcomes in breast cancer and could potentially be a novel therapeutic target for BRCA.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41961897",
+    "pmid": "41961897",
+    "pmcid": "PMC13068346",
+    "doi": "10.1371/journal.pone.0346148",
+    "year": "2026",
+    "first_publication_date": "2026-04-10",
+    "journal": "PloS one",
+    "title": "The impact of high fat diet on global protein abundance and fractional synthetic rate in liver and mammary gland of peak lactation ICR mice.",
+    "abstract": "Maternal metabolic environment creates the developmental environment for offspring. Previous studies demonstrated high fat (HF) diet increased neonate growth rate during lactation, which related to increased milk lactose content and increased fatty acyl chain length and unsaturation of milk lipids. To understand how HF diet alters maternal metabolism, we measured liver and mammary gland global protein abundance and fractional synthetic rate (FSR) of peak lactation mice after enriching body water with deuterium oxide for 24 h. In both tissues, HF altered abundance of proteins that reflected less dependence on glycolysis and a greater dependence on fatty acid degradation for energy production. Alterations in fatty acid profiles of milk due to HF diet linked to decreased abundance of enzymes that mediate de novo fatty acid synthesis and mono-unsaturation, and increased abundance of enzymes that function in the elongation and desaturation of polyunsaturated fatty acids. In the liver, HF diet increased ketogenic and gluconeogenic enzymes, indicating higher production of ketones and glucose, the former potentially linked to reduction in mammalian target of rapamycin (mTOR) abundance and the latter potentially explaining increased milk lactose content. The higher abundance of ribosomal proteins in the mammary gland of HF mice may promote greater milk production capacity and thus partly explain greater growth rate of offspring. Among proteins with significantly different FSR, HF diet decreased FSR of ~82% of the proteins in liver and ~80% in mammary. These findings enhance understanding of the impacts of diets on maternal metabolism and milk production during lactation, and expand the general understanding of how HF diet impacts metabolic pathways and proteostatic processes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36743308",
+    "pmid": "36743308",
+    "pmcid": "PMC9892945",
+    "doi": "10.3389/fcimb.2023.1123393",
+    "year": "2023",
+    "first_publication_date": "2023-01-19",
+    "journal": "Frontiers in cellular and infection microbiology",
+    "title": "Physiological and transcriptome analysis of Candida albicans in response to X33 antimicrobial oligopeptide treatment.",
+    "abstract": "Introduction Candida albicans is an opportunistic pathogenic fungus, which frequently causes systemic or local fungal infections in humans. The evolution of its drug-resistant mutants necessitate an urgent development of novel antimicrobial agents. Results Here, we explored the antimicrobial activity and inhibitory mechanisms of X33 antimicrobial oligopeptide (X33 AMOP) against C. albicans. The oxford cup test results showed that X33 AMOP had strong inhibitory activity against C. albicans, and its MIC and MFC were 0.625 g/L and 2.5 g/L, respectively. Moreover, SEM and TEM showed that X33 AMOP disrupted the integrity of cell membrane. The AKP, ROS, H2O2 and MDA contents increased, while the reducing sugar, soluble protein, and pyruvate contents decreased after the X33 AMOP treatment. This indicated that X33 AMOP could damage the mitochondrial integrity of the cells, thereby disrupting the energy metabolism by inducing oxidative stress in C. albicans. Furthermore, transcriptome analysis showed that X33 AMOP treatment resulted in the differential expression of 1140 genes, among which 532 were up-regulated, and 608 were down-regulated. These DEGs were related to protein, nucleic acid, and carbohydrate metabolism, and their expression changes were consistent with the changes in physiological characteristics. Moreover, we found that X33 AMOP could effectively inhibit the virulence attributes of C. albicans by reducing phospholipase activity and disrupting hypha formation. Discussion These findings provide the first-ever detailed reference for the inhibitory mechanisms of X33 AMOP against C. albicans and suggest that X33 AMOP is a potential drug candidate for treating C. albicans infections.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40883767",
+    "pmid": "40883767",
+    "pmcid": "PMC12395700",
+    "doi": "10.1186/s12935-025-03944-2",
+    "year": "2025",
+    "first_publication_date": "2025-08-29",
+    "journal": "Cancer cell international",
+    "title": "Integration of multi-omics approaches in exploring intra-tumoral heterogeneity.",
+    "abstract": "Intra-tumoral heterogeneity (ITH) is common in malignant tumors and arises from dynamic variations across genetic, epigenetic, transcriptomic, proteomic, metabolic, and microenvironmental factors. This complexity drives tumor evolution and treatment resistance, undermining the accuracy of clinical diagnosis, prognosis, and treatment planning. Despite recent advances in multi-omics technologies that enable comprehensive mapping of ITH across molecular layers, major challenges remain in clinical translation. This review outlines the principles and clinical applications of eight major omics modalities in the context of ITH: genomics, single-cell genomics, transcriptomics, epigenomics, proteomics, radiomics, microbiome, and metabolomics. We highlight the unique contributions of each omics platform to tumor profiling and emphasize how their integration enhances biological interpretation, patient stratification, and biomarker discovery. Furthermore, we will focus more extensively on the limitations of applying these approaches to ITH analysis. Instead of providing an exhaustive catalog, this review highlights major controversies, technical hurdles, and conceptual gaps that impede the clinical translation of multi-omics-based ITH analysis, with the aim of addressing ITH-related clinical challenges.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27367672",
+    "pmid": "27367672",
+    "pmcid": "PMC4964394",
+    "doi": "10.3390/ijms17071018",
+    "year": "2016",
+    "first_publication_date": "2016-06-28",
+    "journal": "International journal of molecular sciences",
+    "title": "Structure and Functional Diversity of GCN5-Related N-Acetyltransferases (GNAT).",
+    "abstract": "General control non-repressible 5 (GCN5)-related N-acetyltransferases (GNAT) catalyze the transfer of an acyl moiety from acyl coenzyme A (acyl-CoA) to a diverse group of substrates and are widely distributed in all domains of life. This review of the currently available data acquired on GNAT enzymes by a combination of structural, mutagenesis and kinetic methods summarizes the key similarities and differences between several distinctly different families within the GNAT superfamily, with an emphasis on the mechanistic insights obtained from the analysis of the complexes with substrates or inhibitors. It discusses the structural basis for the common acetyltransferase mechanism, outlines the factors important for the substrate recognition, and describes the mechanism of action of inhibitors of these enzymes. It is anticipated that understanding of the structural basis behind the reaction and substrate specificity of the enzymes from this superfamily can be exploited in the development of novel therapeutics to treat human diseases and combat emerging multidrug-resistant microbial infections.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39581161",
+    "pmid": "39581161",
+    "pmcid": "PMC12646366",
+    "doi": "10.1016/j.yjmcc.2024.11.002",
+    "year": "2025",
+    "first_publication_date": "2024-11-23",
+    "journal": "Journal of molecular and cellular cardiology",
+    "title": "PERM1 regulates mitochondrial energetics through O-GlcNAcylation in the heart.",
+    "abstract": "PERM1 was initially identified as a new downstream target of PGC-1α and ERRs that regulates mitochondrial bioenergetics in skeletal muscle. Subsequently, we and other groups demonstrated that PERM1 is also a positive regulator of mitochondrial bioenergetics in the heart. However, the exact mechanisms of regulatory functions of PERM1 remain poorly understood. O-GlcNAcylation is a post-translational modification of proteins that are regulated by two enzymes: O-GlcNAc transferase (OGT) that adds O-GlcNAc to proteins; O-GlcNAcase (OGA) that removes O-GlcNAc from proteins. O-GlcNAcylation is a powerful signaling mechanism mediating cellular responses to stressors and nutrient availability, which, among other targets, may influence cardiac metabolism. We hypothesized that PERM1 regulates mitochondrial energetics in cardiomyocytes through modulation of O-GlcNAcylation. We found that overexpression of PERM1 decreased the total levels of O-GlcNAcylated proteins, concomitant with decreased OGT and increased OGA expression levels. Luciferase gene reporter assay showed that PERM1 significantly decreases the promoter activity of Ogt without changing the promoter activity of Oga. The downregulation of OGT by PERM1 overexpression was mediated through its interaction with E2F1, a known transcription repressor of Ogt. A deliberate increase of O-GlcNAcylation through Oga silencing in cardiomyocytes decreased the basal and maximal mitochondrial respiration and ATP production rates, all of which were completely restored by PERM1 overexpression. Furthermore, excessive O-GlcNAcylation caused by the loss of PERM1 led to the increase of O-GlcNAcylated PGC-1α, a master regulator of mitochondrial bioenergetics, concurrent with the dissociation of PGC-1α from PPARα, a well-known transcription factor that regulates fatty acid β-oxidation. We conclude that PERM1 positively regulates mitochondrial energetics, in part, via suppressing O-GlcNAcylation in cardiac myocytes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GNPNAT1\" OR \"Rhizomelic dysplasia, Ain-Naz type\"",
+    "query.intr": "\"proton\" OR \"protium\" OR \"protium(1+)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ddbf83ea168fc8a4aad37603348404650804089cbb2367043c8a36c3cb2cde92",
+   "fetched_at_utc": "2026-11-20T17:52:28Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

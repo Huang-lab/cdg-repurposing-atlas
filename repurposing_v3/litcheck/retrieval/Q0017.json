@@ -1,0 +1,436 @@
+{
+ "pair_id": "Q0017",
+ "gene": "POMGNT1",
+ "intervention_id": "N:1286",
+ "intervention_name": "nickel atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q8WZA1",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2"
+   ],
+   "alternative_short": [
+    "GnT I.2"
+   ],
+   "recommended": "Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1",
+   "recommended_short": [
+    "POMGnT1"
+   ]
+  },
+  "gene_synonyms": [
+   "MGAT1.2"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3",
+   "Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3",
+   "Muscular dystrophy-dystroglycanopathy limb-girdle C3",
+   "Retinitis pigmentosa 76"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28112",
+  "chebi_label": "nickel atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "POMGNT1",
+   "Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1",
+   "MGAT1.2",
+   "UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2",
+   "GnT I.2"
+  ],
+  "intervention_terms": [
+   "nickel atom",
+   "nickel",
+   "niquel",
+   "niccolum",
+   "Raney alloy"
+  ],
+  "condition_terms": [
+   "POMGNT1",
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3",
+   "Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3",
+   "Muscular dystrophy-dystroglycanopathy limb-girdle C3",
+   "Retinitis pigmentosa 76"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"POMGNT1\" OR \"Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1\" OR \"MGAT1.2\" OR \"UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2\" OR \"GnT I.2\") AND TITLE_ABS:(\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a1f45702afc65d9a70823ba62fdbea947c90e7a10d978c74f8216bc61eb8c789",
+   "fetched_at_utc": "2026-11-20T17:48:18Z"
+  },
+  "q2": {
+   "query": "(\"POMGNT1\" OR \"Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1\" OR \"MGAT1.2\" OR \"UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2\" OR \"GnT I.2\") AND (\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 18,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "3bc53c0fbea54813e7bfc5552bcd2a20339196f085cdd0ffa8451b3a45446fac",
+   "fetched_at_utc": "2026-11-20T17:48:19Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42603102",
+    "pmid": "42603102",
+    "pmcid": "PMC13703833",
+    "doi": "10.1002/1873-3468.70438",
+    "year": "2026",
+    "first_publication_date": "2026-08-15",
+    "journal": "FEBS letters",
+    "title": "Golgi enzymes are retrieved from the plasma membrane to the trans-Golgi network.",
+    "abstract": "The Golgi complex is not only a central hub for bidirectional protein trafficking, but also a key site for post-translational modifications; the enzymes responsible are trafficked to the Golgi. To determine whether Golgi-resident enzymes can be recaptured from distal sites, we employed a nanobody-based transport assay. While most enzymes studied localized predominantly to the Golgi complex, some were also observed at the plasma membrane. Using sulfation-competent and fluorescently marked nanobody, we observed that certain enzymes are capable of retrograde transport to the trans-Golgi network. In contrast, classical and abundant recycling receptors readily internalized the nanobody but did not undergo retrograde transport. Our findings provide evidence that select Golgi enzymes can be retrieved from the cell surface to the sulfation compartment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41812880",
+    "pmid": "41812880",
+    "pmcid": "PMC13084666",
+    "doi": "10.1016/j.jbc.2026.111361",
+    "year": "2026",
+    "first_publication_date": "2026-03-09",
+    "journal": "The Journal of biological chemistry",
+    "title": "Structural basis of EGF-repeat O-glucosylation by the protein O-glucosyltransferase POGLUT2.",
+    "abstract": "Human protein O-glucosyltransferase 2 (POGLUT2) catalyzes the O-glucosylation of Notch receptors and extracellular matrix proteins, with its dysfunction linked to human disorders. Despite its physiological importance, the structural and mechanistic basis of POGLUT2 has remained elusive. Here, we report the first 1.79 Å structure of POGLUT2 in complex with UDP, revealing a three-domain architecture stabilized by an N-terminal filamin domain, which is unique in Notch-modifying enzymes. Integrated structural, computational, and functional analyses demonstrate that POGLUT2 recognizes structural features within epidermal growth factor-like repeats, including a conserved hydrophobic patch, which explains its stringent substrate selectivity. Our findings further identify Asp238 as the catalytic base, supporting an SN2-type inverting mechanism. Furthermore, we show that cancer-associated mutations impair enzymatic activity through distinct structural and mechanistic disruptions. By delineating conserved and divergent features between POGLUT2 and POGLUT1, our study advances the mechanistic understanding of epidermal growth factor-like-repeat O-glucosylation and establishes a framework for investigating its dysregulation in human diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41651821",
+    "pmid": "41651821",
+    "pmcid": "PMC12987934",
+    "doi": "10.1038/s41467-026-69234-1",
+    "year": "2026",
+    "first_publication_date": "2026-02-06",
+    "journal": "Nature communications",
+    "title": "Molecular basis of collagen galactosylation by GLT25D1.",
+    "abstract": "GLT25D1 O-galactosylates hydroxylysine residues in collagen and is essential for collagen maturation and function. Dysfunctions of GLT25D1 cause various tissue disorders. Despite its biological significance, the action mechanism of GLT25D1 remains enigmatic. Here we report the cryo-EM structures of human GLT25D1 and its ternary complex with UDP and hydroxylated acceptor substrates, revealing a bi-lobe architecture for the GLT25D1 monomer that organizes into dimeric and hexameric oligomers. The N-lobe of GLT25D1 contains a high-affinity UDP-galactose binding site, and the C-lobe is the catalytic domain of the enzyme. The structures together with biochemical analyses unravel the key recognition of the consensus \"Hyl-Gly\" motif from collagen acceptor substrates and associated catalytic mechanism. We further demonstrate that GLT25D1 mutations linked to cerebral small vessel disease and musculoskeletal defects adversely affect its function via distinct mechanisms. Our findings elucidate the molecular mechanism underlying collagen glycosylation and provide a molecular framework for understanding GLT25D1-related diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36634851",
+    "pmid": "36634851",
+    "pmcid": "PMC9950532",
+    "doi": "10.1016/j.jbc.2023.102890",
+    "year": "2023",
+    "first_publication_date": "2023-01-10",
+    "journal": "The Journal of biological chemistry",
+    "title": "Protein tyrosine phosphatase 69D is a substrate of protein O-mannosyltransferases 1-2 that is required for the wiring of sensory axons in Drosophila.",
+    "abstract": "Mutations in protein O-mannosyltransferases (POMTs) result in severe brain defects and congenital muscular dystrophies characterized by abnormal glycosylation of α-dystroglycan (α-Dg). However, neurological phenotypes of POMT mutants are not well understood, and the functional substrates of POMTs other than α-Dg remain unknown. Using a Drosophila model, here we reveal that Dg alone cannot account for the phenotypes of POMT mutants, and identify Protein tyrosine phosphatase 69D (PTP69D) as a gene interacting with POMTs in producing the abdomen rotation phenotype. Using RNAi-mediated knockdown, mutant alleles, and a dominant-negative form of PTP69D, we reveal that PTP69D is required for the wiring of larval sensory axons. We also found that PTP69D and POMT genes interact in this process, and that their interactions lead to complex synergistic or antagonistic effects on axon wiring phenotypes, depending on the mode of genetic manipulation. Using glycoproteomic approaches, we further characterized the glycosylation of the PTP69D transgenic construct expressed in genetic strains with different levels of POMT activity. We found that the PTP69D construct carries many O-linked mannose modifications when expressed in Drosophila with wild-type or ectopically upregulated expression of POMTs. These modifications were absent in POMT mutants, suggesting that PTP69D is a substrate of POMT-mediated O-mannosylation. Taken together, our results indicate that PTP69D is a novel functional substrate of POMTs that is required for axon connectivity. This mechanism of POMT-mediated regulation of receptor-type protein tyrosine phosphatase functions could potentially be conserved in mammals and may shed new light on the etiology of neurological defects in muscular dystrophies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28512129",
+    "pmid": "28512129",
+    "pmcid": "PMC5500819",
+    "doi": "10.1074/jbc.m117.794487",
+    "year": "2017",
+    "first_publication_date": "2017-05-16",
+    "journal": "The Journal of biological chemistry",
+    "title": "Mammalian O-mannosylation of cadherins and plexins is independent of protein O-mannosyltransferases 1 and 2.",
+    "abstract": "Protein O-mannosylation is found in yeast and metazoans, and a family of conserved orthologous protein O-mannosyltransferases is believed to initiate this important post-translational modification. We recently discovered that the cadherin superfamily carries O-linked mannose (O-Man) glycans at highly conserved residues in specific extracellular cadherin domains, and it was suggested that the function of E-cadherin was dependent on the O-Man glycans. Deficiencies in enzymes catalyzing O-Man biosynthesis, including the two human protein O-mannosyltransferases, POMT1 and POMT2, underlie a subgroup of congenital muscular dystrophies designated α-dystroglycanopathies, because deficient O-Man glycosylation of α-dystroglycan disrupts laminin interaction with α-dystroglycan and the extracellular matrix. To explore the functions of O-Man glycans on cadherins and protocadherins, we used a combinatorial gene-editing strategy in multiple cell lines to evaluate the role of the two POMTs initiating O-Man glycosylation and the major enzyme elongating O-Man glycans, the protein O-mannose β-1,2-N-acetylglucosaminyltransferase, POMGnT1. Surprisingly, O-mannosylation of cadherins and protocadherins does not require POMT1 and/or POMT2 in contrast to α-dystroglycan, and moreover, the O-Man glycans on cadherins are not elongated. Thus, the classical and evolutionarily conserved POMT O-mannosylation pathway is essentially dedicated to α-dystroglycan and a few other proteins, whereas a novel O-mannosylation process in mammalian cells is predicted to serve the large cadherin superfamily and other proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27932460",
+    "pmid": "27932460",
+    "pmcid": "PMC5313085",
+    "doi": "10.1074/jbc.m116.764712",
+    "year": "2017",
+    "first_publication_date": "2016-12-08",
+    "journal": "The Journal of biological chemistry",
+    "title": "Protein O-Linked Mannose β-1,4-N-Acetylglucosaminyl-transferase 2 (POMGNT2) Is a Gatekeeper Enzyme for Functional Glycosylation of α-Dystroglycan.",
+    "abstract": "Disruption of the O-mannosylation pathway involved in functional glycosylation of α-dystroglycan gives rise to congenital muscular dystrophies. Protein O-linked mannose β-1,4-N-acetylglucosaminyltransferase 2 (POMGNT2) catalyzes the first step toward the functional matriglycan structure on α-dystroglycan that is responsible for binding extracellular matrix proteins and certain arenaviruses. Alternatively, protein O-linked mannose β-1,2-N-acetylglucosaminyltransferase 1 (POMGNT1) catalyzes the first step toward other various glycan structures present on α-dystroglycan of unknown function. Here, we demonstrate that POMGNT1 is promiscuous for O-mannosylated peptides, whereas POMGNT2 displays significant primary amino acid selectivity near the site of O-mannosylation. We define a POMGNT2 acceptor motif, conserved among 59 vertebrate species, in α-dystroglycan that when engineered into a POMGNT1-only site is sufficient to convert the O-mannosylated peptide to a substrate for POMGNT2. Additionally, an acceptor glycopeptide is a less efficient substrate for POMGNT2 when two of the conserved amino acids are replaced. These findings begin to define the selectivity of POMGNT2 and suggest that this enzyme functions as a gatekeeper enzyme to prevent the vast majority of O-mannosylated sites on proteins from becoming modified with glycan structures functional for binding laminin globular domain-containing proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "11742540",
+    "pmid": "11742540",
+    "pmcid": "PMC1222290",
+    "doi": "10.1042/0264-6021:3610153",
+    "year": "2002",
+    "first_publication_date": "2002-01-01",
+    "journal": "The Biochemical journal",
+    "title": "Cloning and expression of a novel UDP-GlcNAc:alpha-D-mannoside beta1,2-N-acetylglucosaminyltransferase homologous to UDP-GlcNAc:alpha-3-D-mannoside beta1,2-N-acetylglucosaminyltransferase I.",
+    "abstract": "A TBLASTN search with human UDP-GlcNAc:alpha-3-d-mannoside beta-1,2-N-acetylglucosaminyltransferase I (GnT I; EC 2.4.1.101) as a probe identified human and mouse Unigenes encoding a protein similar to human GnT I (34% identity over 340 amino acids). The recombinant protein converted Man(alpha1-6)[Man(alpha1-3)]Man(beta1-)O-octyl to Man(alpha1-6)[GlcNAc(beta1-2)Man(alpha1-3)]Man(beta1-)O-octyl, the reaction catalysed by GnT I. The enzyme also added GlcNAc to Man(alpha1-6)[GlcNAc(beta1-2)Man(alpha1-3)]Man(beta1-)O-octyl (the substrate for beta-1,2-N-acetylglucosaminyltransferase II), Man(alpha1-)O-benzyl [with K(m) values of approximately 0.3 and >30 mM for UDP-GlcNAc and Man(alpha1-)O-benzyl respectively] and the glycopeptide CYA[Man(alpha1-)O-T]AV (K(m) approximately 12 mM). The product formed with Man(alpha1-)O-benzyl was identified as GlcNAc(beta1-2)Man(alpha1-)O-benzyl by proton NMR spectroscopy. The enzyme was named UDP-GlcNAc:alpha-d-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2 (GnT I.2). The human gene mapped to chromosome 1. Northern-blot analysis showed a 3.3 kb message with a wide tissue distribution. The cDNA has a 1980 bp open reading frame encoding a 660 amino acid protein with a type-2 domain structure typical of glycosyltransferases. Man(beta1-)O-octyl, Man(beta1-)O-p-nitrophenyl and GlcNAc(beta1-2)Man(alpha1-6)[GlcNAc(beta1-2)Man(alpha1-3)]Man(beta1-4)GlcNAc(beta1-4)GlcNAc(beta1-)O-Asn were not acceptors, indicating that GnT I.2 is specific for alpha-linked terminal Man and does not have N-acetylglucosaminyltransferase III, IV, V, VII or VIII activities. CYA[Man(alpha1-)O-T]AV was between three and seven times more effective as an acceptor than the other substrates, suggesting that GnT I.2 may be responsible for the synthesis of the GlcNAc(beta1-2)Man(alpha1-)O-Ser/Thr moiety on alpha-dystroglycan and other O-mannosylated proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "21460210",
+    "pmid": "21460210",
+    "pmcid": "PMC3122180",
+    "doi": "10.1074/jbc.m110.203281",
+    "year": "2011",
+    "first_publication_date": "2011-04-01",
+    "journal": "The Journal of biological chemistry",
+    "title": "Glycomic analyses of mouse models of congenital muscular dystrophy.",
+    "abstract": "Dystroglycanopathies are a subset of congenital muscular dystrophies wherein α-dystroglycan (α-DG) is hypoglycosylated. α-DG is an extensively O-glycosylated extracellular matrix-binding protein and a key component of the dystrophin-glycoprotein complex. Previous studies have shown α-DG to be post-translationally modified by both O-GalNAc- and O-mannose-initiated glycan structures. Mutations in defined or putative glycosyltransferase genes involved in O-mannosylation are associated with a loss of ligand-binding activity of α-DG and are causal for various forms of congenital muscular dystrophy. In this study, we sought to perform glycomic analysis on brain O-linked glycan structures released from proteins of three different knock-out mouse models associated with O-mannosylation (POMGnT1, LARGE (Myd), and DAG1(-/-)). Using mass spectrometry approaches, we were able to identify nine O-mannose-initiated and 25 O-GalNAc-initiated glycan structures in wild-type littermate control mouse brains. Through our analysis, we were able to confirm that POMGnT1 is essential for the extension of all observed O-mannose glycan structures with β1,2-linked GlcNAc. Loss of LARGE expression in the Myd mouse had no observable effect on the O-mannose-initiated glycan structures characterized here. Interestingly, we also determined that similar amounts of O-mannose-initiated glycan structures are present on brain proteins from α-DG-lacking mice (DAG1) compared with wild-type mice, indicating that there must be additional proteins that are O-mannosylated in the mammalian brain. Our findings illustrate that classical β1,2-elongation and β1,6-GlcNAc branching of O-mannose glycan structures are dependent upon the POMGnT1 enzyme and that O-mannosylation is not limited solely to α-DG in the brain.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13742829",
+    "pmid": "",
+    "pmcid": "PMC13742829",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-10-14",
+    "journal": "Research square",
+    "title": "Astrocyte metabolic programs diverge across primate evolution and are linked to species-specific neuronal development",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31949166",
+    "pmid": "31949166",
+    "pmcid": "PMC6965139",
+    "doi": "10.1038/s41467-019-14220-z",
+    "year": "2020",
+    "first_publication_date": "2020-01-16",
+    "journal": "Nature communications",
+    "title": "Crystal structures of fukutin-related protein (FKRP), a ribitol-phosphate transferase related to muscular dystrophy.",
+    "abstract": "α-Dystroglycan (α-DG) is a highly-glycosylated surface membrane protein. Defects in the O-mannosyl glycan of α-DG cause dystroglycanopathy, a group of congenital muscular dystrophies. The core M3 O-mannosyl glycan contains tandem ribitol-phosphate (RboP), a characteristic feature first found in mammals. Fukutin and fukutin-related protein (FKRP), whose mutated genes underlie dystroglycanopathy, sequentially transfer RboP from cytidine diphosphate-ribitol (CDP-Rbo) to form a tandem RboP unit in the core M3 glycan. Here, we report a series of crystal structures of FKRP with and without donor (CDP-Rbo) and/or acceptor [RboP-(phospho-)core M3 peptide] substrates. FKRP has N-terminal stem and C-terminal catalytic domains, and forms a tetramer both in crystal and in solution. In the acceptor complex, the phosphate group of RboP is recognized by the catalytic domain of one subunit, and a phosphate group on O-mannose is recognized by the stem domain of another subunit. Structure-based functional studies confirmed that the dimeric structure is essential for FKRP enzymatic activity.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27008861",
+    "pmid": "27008861",
+    "pmcid": "PMC4900256",
+    "doi": "10.1074/jbc.m116.720789",
+    "year": "2016",
+    "first_publication_date": "2016-03-23",
+    "journal": "The Journal of biological chemistry",
+    "title": "Mammalian α-1,6-Fucosyltransferase (FUT8) Is the Sole Enzyme Responsible for the N-Acetylglucosaminyltransferase I-independent Core Fucosylation of High-mannose N-Glycans.",
+    "abstract": "Understanding the biosynthetic pathway of protein glycosylation in various expression cell lines is important for controlling and modulating the glycosylation profiles of recombinant glycoproteins. We found that expression of erythropoietin (EPO) in a HEK293S N-acetylglucosaminyltransferase I (GnT I)(-/-) cell line resulted in production of the Man5GlcNAc2 glycoforms, in which more than 50% were core-fucosylated, implicating a clear GnT I-independent core fucosylation pathway. Expression of GM-CSF and the ectodomain of FcγIIIA receptor led to ∼30% and 3% core fucosylation, suggesting that the level of core fucosylation also depends on the nature of the recombinant proteins. To elucidate the GnT I-independent core fucosylation pathway, we generated a stable HEK293S GnT I(-/-) cell line with either knockdown or overexpression of FUT8 by a highly efficient lentivirus-mediated gene transfer approach. We found that the EPO produced from the FUT8 knockdown cell line was the pure Man5GlcNAc2 glycoform, whereas that produced from the FUT8-overexpressing cell line was found to be fully core-fucosylated oligomannose glycan (Man5GlcNAc2Fuc). These results provide direct evidence that FUT8, the mammalian α1,6-fucosyltransferase, is the sole enzyme responsible for the GnT I-independent core fucosylation pathway. The production of the homogeneous core-fucosylated Man5GlcNAc2 glycoform of EPO in the FUT8-overexpressed HEK293S GnT I(-/-) cell line represents the first example of production of fully core-fucosylated high-mannose glycoforms.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "16956587",
+    "pmid": "16956587",
+    "pmcid": "PMC1850382",
+    "doi": "10.1016/j.brainres.2006.08.008",
+    "year": "2006",
+    "first_publication_date": "2006-09-07",
+    "journal": "Brain research",
+    "title": "Absence of the basilar pons in mice lacking a functional Large glycosyltransferase gene suggests a defect in pontine neuron migration.",
+    "abstract": "Several forms of congenital muscular dystrophy result from mutations in glycosyltransferases that modify alpha-dystroglycan. As pontine hypoplasia has been reported in some clinical cases of congenital muscular dystrophy, we have begun to examine whether these glycosyltransferases are required for the normal development of the basilar pons, one of several precerebellar nuclei of the hindbrain. In veils (Large(vls)) mice, which carry a loss-of-function mutation in the Large glycosyltransferase gene, the basilar pons is absent. Instead, ectopic clusters of pontine neurons are found lateral to their normal site, suggesting that these neurons are unable to migrate to their appropriate site. Two other precerebellar nuclei, the lateral reticular nucleus and the inferior olive, are present in Large(vls) mice. In addition, the basilar pons forms normally in dystrophin-deficient mice. These results demonstrate that the Large glycosyltransferase but not dystrophin is required for normal basilar pontine development.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31227230",
+    "pmid": "31227230",
+    "pmcid": "PMC6660356",
+    "doi": "10.1016/j.molcel.2019.05.017",
+    "year": "2019",
+    "first_publication_date": "2019-06-18",
+    "journal": "Molecular cell",
+    "title": "An Atlas of Human Glycosylation Pathways Enables Display of the Human Glycome by Gene Engineered Cells.",
+    "abstract": "The structural diversity of glycans on cells-the glycome-is vast and complex to decipher. Glycan arrays display oligosaccharides and are used to report glycan hapten binding epitopes. Glycan arrays are limited resources and present saccharides without the context of other glycans and glycoconjugates. We used maps of glycosylation pathways to generate a library of isogenic HEK293 cells with combinatorially engineered glycosylation capacities designed to display and dissect the genetic, biosynthetic, and structural basis for glycan binding in a natural context. The cell-based glycan array is self-renewable and reports glycosyltransferase genes required (or blocking) for interactions through logical sequential biosynthetic steps, which is predictive of structural glycan features involved and provides instructions for synthesis, recombinant production, and genetic dissection strategies. Broad utility of the cell-based glycan array is demonstrated, and we uncover higher order binding of microbial adhesins to clustered patches of O-glycans organized by their presentation on proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33111073",
+    "pmid": "33111073",
+    "pmcid": "PMC7580198",
+    "doi": "10.1016/j.xpro.2020.100017",
+    "year": "2020",
+    "first_publication_date": "2020-06-03",
+    "journal": "STAR protocols",
+    "title": "Cell-Based Glycan Arrays-A Practical Guide to Dissect the Human Glycome.",
+    "abstract": "Exploring the biological functions of the human glycome is highly challenging given its tremendous structural diversity. We have developed stable libraries of isogenic HEK293 cells with loss or gain of glycosylation features that together form the cell-based glycan array, a self-renewable resource for the display of the human glycome in the natural context. This protocol describes the use of the cell-based glycan array for dissection of molecular interactions and biological functions of glycans using a wide range of biological assays. For complete details on the use and execution of this protocol, please refer to (Narimatsu et al., 2019).",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "20694146",
+    "pmid": "20694146",
+    "pmcid": "PMC2915920",
+    "doi": "10.1371/journal.pone.0011940",
+    "year": "2010",
+    "first_publication_date": "2010-08-04",
+    "journal": "PloS one",
+    "title": "Calpain 3 is a rapid-action, unidirectional proteolytic switch central to muscle remodeling.",
+    "abstract": "Calpain 3 (CAPN3) is a cysteine protease that when mutated causes Limb Girdle Muscular Dystrophy 2A. It is thereby the only described Calpain family member that genetically causes a disease. Due to its inherent instability little is known of its substrates or its mechanism of activity and pathogenicity. In this investigation we define a primary sequence motif underlying CAPN3 substrate cleavage. This motif can transform non-related proteins into substrates, and identifies >300 new putative CAPN3 targets. Bioinformatic analyses of these targets demonstrate a critical role in muscle cytoskeletal remodeling and identify novel CAPN3 functions. Among the new CAPN3 substrates are three E3 SUMO ligases of the Protein Inhibitor of Activated Stats (PIAS) family. CAPN3 can cleave PIAS proteins and negatively regulates PIAS3 sumoylase activity. Consequently, SUMO2 is deregulated in patient muscle tissue. Our study thus uncovers unexpected crosstalk between CAPN3 proteolysis and protein sumoylation, with strong implications for muscle remodeling.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"POMGNT1\" OR \"Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3\" OR \"Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3\" OR \"Muscular dystrophy-dystroglycanopathy limb-girdle C3\" OR \"Retinitis pigmentosa 76\"",
+    "query.intr": "\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ad2f7a3e70ee403535aa6a24763005e995a84574c934a64e448e7f2b2959251b",
+   "fetched_at_utc": "2026-11-20T17:48:19Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0107",
+ "gene": "B4GALNT1",
+ "intervention_id": "N:742",
+ "intervention_name": "alpha-tocopherol",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q00973",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "(N-acetylneuraminyl)-galactosylglucosylceramide",
+    "GM2/GD2 synthase",
+    "GalNAc-T"
+   ],
+   "alternative_short": [],
+   "recommended": "Beta-1,4 N-acetylgalactosaminyltransferase 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GALGT",
+   "SIAT2"
+  ],
+  "uniprot_disorders": [
+   "Spastic paraplegia 26, autosomal recessive"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18145",
+  "chebi_label": "(R,R,R)-alpha-tocopherol",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "B4GALNT1",
+   "Beta-1,4 N-acetylgalactosaminyltransferase 1",
+   "GALGT",
+   "SIAT2",
+   "(N-acetylneuraminyl)-galactosylglucosylceramide",
+   "GM2/GD2 synthase",
+   "GalNAc-T"
+  ],
+  "intervention_terms": [
+   "alpha-tocopherol",
+   "(R,R,R)-alpha-tocopherol",
+   "Vitamin E",
+   "d-alpha-tocopherol",
+   "RRR-alpha-tocopherol",
+   "(2R)-2,5,7,8-tetramethyl-2-[(4R,8R)-4,8,12-trimethyltridecyl]-3,4-dihydro-2H-chromen-6-ol",
+   "(+)-alpha-tocopherol",
+   "5,7,8-trimethyltocol",
+   "(all-R)-alpha-tocopherol"
+  ],
+  "condition_terms": [
+   "B4GALNT1",
+   "Spastic paraplegia 26, autosomal recessive"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"B4GALNT1\" OR \"Beta-1,4 N-acetylgalactosaminyltransferase 1\" OR \"GALGT\" OR \"SIAT2\" OR \"(N-acetylneuraminyl)-galactosylglucosylceramide\" OR \"GM2/GD2 synthase\" OR \"GalNAc-T\") AND TITLE_ABS:(\"alpha-tocopherol\" OR \"(R,R,R)-alpha-tocopherol\" OR \"Vitamin E\" OR \"d-alpha-tocopherol\" OR \"RRR-alpha-tocopherol\" OR \"(2R)-2,5,7,8-tetramethyl-2-[(4R,8R)-4,8,12-trimethyltridecyl]-3,4-dihydro-2H-chromen-6-ol\" OR \"(+)-alpha-tocopherol\" OR \"5,7,8-trimethyltocol\" OR \"(all-R)-alpha-tocopherol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "93e8cb951467a451c133d187f2cb0b6fbb118d9176aa6b13e5c52cb22537bd52",
+   "fetched_at_utc": "2026-11-20T17:55:05Z"
+  },
+  "q2": {
+   "query": "(\"B4GALNT1\" OR \"Beta-1,4 N-acetylgalactosaminyltransferase 1\" OR \"GALGT\" OR \"SIAT2\" OR \"(N-acetylneuraminyl)-galactosylglucosylceramide\" OR \"GM2/GD2 synthase\" OR \"GalNAc-T\") AND (\"alpha-tocopherol\" OR \"(R,R,R)-alpha-tocopherol\" OR \"Vitamin E\" OR \"d-alpha-tocopherol\" OR \"RRR-alpha-tocopherol\" OR \"(2R)-2,5,7,8-tetramethyl-2-[(4R,8R)-4,8,12-trimethyltridecyl]-3,4-dihydro-2H-chromen-6-ol\" OR \"(+)-alpha-tocopherol\" OR \"5,7,8-trimethyltocol\" OR \"(all-R)-alpha-tocopherol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 22,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "055de5da9a151bbc22758d82b4876cc3ae70f2e189b33cad8b11d6f755740371",
+   "fetched_at_utc": "2026-11-20T17:55:06Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42792205",
+    "pmid": "42792205",
+    "pmcid": "PMC13603629",
+    "doi": "10.3390/antiox15091166",
+    "year": "2026",
+    "first_publication_date": "2026-09-14",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Sphingolipid Remodeling and Extracellular Vesicle Signatures Reflect Disease Severity in Facioscapulohumeral Dystrophy Driven by Mitochondrial Dysfunction and Endoplasmic Reticulum Stress.",
+    "abstract": "Background Facioscapulohumeral muscular dystrophy (FSHD) is a progressive and heterogeneous disorder lacking reliable circulating biomarkers for disease monitoring and therapeutic response. We hypothesized that metabolic dysregulation, lipotoxicity, and endoplasmic reticulum (ER) stress induce sphingolipid remodeling that is reflected in serum and correlates with disease severity. Methods We performed RNA sequencing, differential expression, and pathway analyses on biceps brachii muscle biopsies from mild (n = 9) and severe (n = 5) FSHD patients and healthy controls (n = 6). Selected transcripts were validated by OpenArray quantitative PCR. Serum samples from mild (n = 9), severe (n = 13), and control subjects (n = 10) were analyzed by targeted and untargeted LC-MS/MS sphingolipidomics. Results Severe FSHD exhibited transcriptomic signatures of mitochondrial dysfunction, ER stress, inflammation, and extracellular vesicle biogenesis. RNA-seq revealed activation of the de novo ceramide synthesis pathway, with increased SPTLC1-3, CERS2, CERS5, and DEGS1, reduced SMPD1/4 and SMPDL3A, and dysregulation of cerebroside metabolism. Migrasome/extracellular vesicle markers (TSPAN4, TM4SF1, PIGK, CPQ, ITGA5, and ITGB1) were predominantly upregulated in patients with severe disease. Serum lipidomics showed severity-dependent increases in dihydroceramides, ceramides, sphingomyelins, and dihydrosphingomyelins, while the Cer/HexCer d18:1/18:0 ratio progressively increased with disease severity. Conclusions Integrated transcriptomic and lipidomic analyses identify sphingolipid dysregulation and extracellular vesicle biogenesis as hallmarks of severe FSHD and support circulating sphingolipids as candidate biomarkers for disease severity and therapeutic monitoring.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29607312",
+    "pmid": "29607312",
+    "pmcid": "PMC5828413",
+    "doi": "10.1155/2018/9025841",
+    "year": "2018",
+    "first_publication_date": "2018-02-11",
+    "journal": "International journal of genomics",
+    "title": "Metabolic Pathway Genes Associated with Susceptibility Genes to Coronary Artery Disease.",
+    "abstract": "Coronary artery disease (CAD) is one of the leading threats to global health. Previous research has proven that metabolic pathway disorders, such as high blood lipids and diabetes, are one of the risk factors that mostly cause CAD. However, the crosstalk between metabolic pathways and CAD was mostly studied on physiology processes by analyzing a single gene function. A canonical correlation analysis was used to identify the metabolic pathways, which were integrated as a unit to coexpress with CAD susceptibility genes, and to resolve additional metabolic factors that are related to CAD. Seven pathways, including citrate cycle, ubiquinone, terpenoid quinone biosynthesis, and N-glycan biosynthesis, were identified as an integrated unit coexpressed with CAD genes. These pathways could not be revealed as a coexpressed pathway through traditional methods as each single gene has weak correlation. Furthermore, sets of genes in these pathways were candidate markers for diagnosis and detection from patients' serum.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30061825",
+    "pmid": "30061825",
+    "pmcid": "PMC6054920",
+    "doi": "10.3389/fnagi.2018.00213",
+    "year": "2018",
+    "first_publication_date": "2018-07-16",
+    "journal": "Frontiers in aging neuroscience",
+    "title": "Vitamin K Deficiency Induced by Warfarin Is Associated With Cognitive and Behavioral Perturbations, and Alterations in Brain Sphingolipids in Rats.",
+    "abstract": "Initially discovered for its role in blood coagulation, there is now convincing evidence that vitamin K (VK) has important actions in the nervous system. In brain, VK is present in the form of menaquinone-4 (MK-4), a byproduct of the main dietary source, phylloquinone. It contributes to the biological activation of various proteins (i.e., Gas6), and participates in the synthesis of sphingolipids, a class of lipids widely present in brain cell membranes with important cell signaling functions. In a previous study, we reported that lifetime consumption of a low VK diet resulted in mild cognitive impairment in aged rats, a finding associated with an alteration of the sphingolipid profile. To confirm the role of VK as it relates to sphingolipids, cognition, and behavior outside the context of aging, we conducted a study of acute VK deficiency using a pharmacological model of VK deficiency in brain. In this procedure, rats (8 weeks) are maintained on a ratio of warfarin (a VK antagonist) to VK whereby coagulation is maintained while inducing VK deficiency in extrahepatic tissues. After 10 weeks of treatment, rats who were subjected to the warfarin plus phylloquinone protocol (WVK) exhibited longer latencies in the Morris water maze test as well as lower locomotor activity and exploratory behavior in the open field test, when compared to control rats. The WVK treatment resulted in a dramatic decrease in MK-4 level in all brain regions despite the presence of high local concentrations of phylloquinone, which suggests an inhibition of the biosynthetic MK-4 pathway in the presence of warfarin. Additionally, WVK treatment affected sphingolipid concentrations in key brain regions, notably those of the ganglioside family. Finally, brain MK-4 was correlated with performances in the open field test. This study confirms the modulatory role of VK in cognition and behavior and the implication of sphingolipids, notably those of the ganglioside family.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "43042868",
+    "pmid": "43042868",
+    "pmcid": "PMC13776616",
+    "doi": "10.1111/acel.70841",
+    "year": "2026",
+    "first_publication_date": "2026-11-01",
+    "journal": "Aging cell",
+    "title": "Ageing Reshapes Mouse Visceral Adipocyte Identity and Metabolism Through Coordinated Epigenomic, Transcriptomic and Lipidomic Remodelling.",
+    "abstract": "Ageing is associated with profound remodelling of white adipose tissue, yet the cell-intrinsic mechanisms linking ageing to epigenetic and transcriptional remodelling and metabolic dysfunction remain poorly understood. Here, we integrated transcriptomic, DNA methylation and lipidomic profiling of adipocytes and purified pre-adipocytes isolated from visceral fat of young (3-month-old) and aged (18-month-old) male mice. Ageing induced extensive, predominantly cell type-specific transcriptional remodelling, alongside shared inflammatory activation and erosion of cellular identity, particularly in adipocytes, where chromatin regulators and adipocyte-enriched metabolic programmes, including lipid metabolism, were co-ordinately suppressed. Whole-genome bisulphite sequencing revealed divergent ageing-associated DNA methylation landscapes, dominated by hypomethylation in pre-adipocytes and hypermethylation in adipocytes. Ageing-differentially methylated regions (ageing-DMRs) preferentially accumulated at regulatory elements, including promoters, super-enhancers and distal regulatory regions, and increased the likelihood that associated genes were differentially expressed with age (ageing-DEGs). Ageing-DMRs proximal to ageing-DEGs showed higher CpG and GC content, preferential localization within active chromatin, and enrichment for motifs of ageing-relevant transcription factors. Targeted lipidomic analysis revealed pronounced remodelling of adipocyte lipidome with age, including selective depletion of triglycerides and age-associated shifts in specific ceramide species, largely uncoupled from systemic lipid changes. Integration of lipidomic and transcriptomic data highlighted coordinated downregulation of glycerolipid biosynthesis and lipolysis, alongside upregulation of sphingolipid and ceramide metabolism, with both ageing-DEGs and ageing-DMRs enriched in these pathways. Collectively, our findings define distinct molecular ageing trajectories across the adipose tissue lineages and reveal cell-intrinsic regulatory mechanisms linking epigenetic remodelling, loss of adipocyte identity and lipid-species-specific metabolic rewiring in ageing mouse visceral fat.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39083076",
+    "pmid": "39083076",
+    "pmcid": "PMC11377048",
+    "doi": "10.1097/wco.0000000000001307",
+    "year": "2024",
+    "first_publication_date": "2024-07-31",
+    "journal": "Current opinion in neurology",
+    "title": "The evolving spectrum of complex inherited neuropathies.",
+    "abstract": "Purpose of review Inherited peripheral neuropathies can be divided into those diseases in which peripheral neuropathy is the sole or main feature of the disease (Charcot-Marie-Tooth disease) and those in which peripheral neuropathy is just one feature of a more complex syndrome. In recent years there has been a substantial expansion in the number of genes associated with complex neuropathy syndromes. Recent findings This review will focus on emerging themes in this group of diseases, namely the increasing number of diseases due to repeat expansions; the emergence of both recessive and dominant negative alleles in the same gene producing a common phenotype and diseases in which there is selective loss of the allele from haematopoietic stem cells making genetic diagnosis on blood derived DNA problematic. Summary In this review we provide a practical approach to investigating and diagnosing patients with peripheral neuropathy as part of a complex syndrome and provide an updated table of the genes associated with this group of diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "25758904",
+    "pmid": "25758904",
+    "pmcid": "PMC4424374",
+    "doi": "10.1007/s00439-015-1536-7",
+    "year": "2015",
+    "first_publication_date": "2015-03-11",
+    "journal": "Human genetics",
+    "title": "Delving into the complexity of hereditary spastic paraplegias: how unexpected phenotypes and inheritance modes are revolutionizing their nosology.",
+    "abstract": "Hereditary spastic paraplegias (HSP) are rare neurodegenerative diseases sharing the degeneration of the corticospinal tracts as the main pathological characteristic. They are considered one of the most heterogeneous neurological disorders. All modes of inheritance have been described for the 84 different loci and 67 known causative genes implicated up to now. Recent advances in molecular genetics have revealed clinico-genetic heterogeneity of these disorders including their clinical and genetic overlap with other diseases of the nervous system. The systematic analysis of a large set of genes, including exome sequencing, is unmasking unusual phenotypes or inheritance modes associated with mutations in HSP genes and related genes involved in various neurological diseases. A new nosology may emerge after integration and understanding of these new data to replace the current classification. Collectively, functions of the known genes implicate the disturbance of intracellular membrane dynamics and trafficking as the consequence of alterations of cytoskeletal dynamics, lipid metabolism and organelle structures, which represent in fact a relatively small number of cellular processes that could help to find common curative approaches, which are still lacking.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31267374",
+    "pmid": "31267374",
+    "pmcid": "PMC6867988",
+    "doi": "10.1007/s12311-019-01052-2",
+    "year": "2019",
+    "first_publication_date": "2019-12-01",
+    "journal": "Cerebellum (London, England)",
+    "title": "The Classification of Autosomal Recessive Cerebellar Ataxias: a Consensus Statement from the Society for Research on the Cerebellum and Ataxias Task Force.",
+    "abstract": "There is currently no accepted classification of autosomal recessive cerebellar ataxias, a group of disorders characterized by important genetic heterogeneity and complex phenotypes. The objective of this task force was to build a consensus on the classification of autosomal recessive ataxias in order to develop a general approach to a patient presenting with ataxia, organize disorders according to clinical presentation, and define this field of research by identifying common pathogenic molecular mechanisms in these disorders. The work of this task force was based on a previously published systematic scoping review of the literature that identified autosomal recessive disorders characterized primarily by cerebellar motor dysfunction and cerebellar degeneration. The task force regrouped 12 international ataxia experts who decided on general orientation and specific issues. We identified 59 disorders that are classified as primary autosomal recessive cerebellar ataxias. For each of these disorders, we present geographical and ethnical specificities along with distinctive clinical and imagery features. These primary recessive ataxias were organized in a clinical and a pathophysiological classification, and we present a general clinical approach to the patient presenting with ataxia. We also identified a list of 48 complex multisystem disorders that are associated with ataxia and should be included in the differential diagnosis of autosomal recessive ataxias. This classification is the result of a consensus among a panel of international experts, and it promotes a unified understanding of autosomal recessive cerebellar disorders for clinicians and researchers.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Consensus Statement",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30621069",
+    "pmid": "30621069",
+    "pmcid": "PMC6356353",
+    "doi": "10.3390/cells8010027",
+    "year": "2019",
+    "first_publication_date": "2019-01-07",
+    "journal": "Cells",
+    "title": "The Role of Lipids in Parkinson's Disease.",
+    "abstract": "Parkinson's disease (PD) is a neurodegenerative disease characterized by a progressive loss of dopaminergic neurons from the nigrostriatal pathway, formation of Lewy bodies, and microgliosis. During the past decades multiple cellular pathways have been associated with PD pathology (i.e., oxidative stress, endosomal-lysosomal dysfunction, endoplasmic reticulum stress, and immune response), yet disease-modifying treatments are not available. We have recently used genetic data from familial and sporadic cases in an unbiased approach to build a molecular landscape for PD, revealing lipids as central players in this disease. Here we extensively review the current knowledge concerning the involvement of various subclasses of fatty acyls, glycerolipids, glycerophospholipids, sphingolipids, sterols, and lipoproteins in PD pathogenesis. Our review corroborates a central role for most lipid classes, but the available information is fragmented, not always reproducible, and sometimes differs by sex, age or PD etiology of the patients. This hinders drawing firm conclusions about causal or associative effects of dietary lipids or defects in specific steps of lipid metabolism in PD. Future technological advances in lipidomics and additional systematic studies on lipid species from PD patient material may improve this situation and lead to a better appreciation of the significance of lipids for this devastating disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30111801",
+    "pmid": "30111801",
+    "pmcid": "PMC6093925",
+    "doi": "10.1038/s41598-018-30713-1",
+    "year": "2018",
+    "first_publication_date": "2018-08-15",
+    "journal": "Scientific reports",
+    "title": "Unraveling the Plasmodium vivax sporozoite transcriptional journey from mosquito vector to human host.",
+    "abstract": "Malaria parasites transmitted by mosquito bite are remarkably efficient in establishing human infections. The infection process requires roughly 30 minutes and is highly complex as quiescent sporozoites injected with mosquito saliva must be rapidly activated in the skin, migrate through the body, and infect the liver. This process is poorly understood for Plasmodium vivax due to low infectivity in the in vitro models. To study this skin-to-liver-stage of malaria, we used quantitative bioassays coupled with transcriptomics to evaluate parasite changes linked with mammalian microenvironmental factors. Our in vitro phenotyping and RNA-seq analyses revealed key microenvironmental relationships with distinct biological functions. Most notable, preservation of sporozoite quiescence by exposure to insect-like factors coupled with strategic activation limits untimely activation of invasion-associated genes to dramatically increase hepatocyte invasion rates. We also report the first transcriptomic analysis of the P. vivax sporozoite interaction in salivary glands identifying 118 infection-related differentially-regulated Anopheles dirus genes. These results provide important new insights in malaria parasite biology and identify priority targets for antimalarial therapeutic interventions to block P. vivax infection.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37544972",
+    "pmid": "37544972",
+    "pmcid": "PMC10404590",
+    "doi": "10.1038/s41392-023-01536-y",
+    "year": "2023",
+    "first_publication_date": "2023-08-07",
+    "journal": "Signal transduction and targeted therapy",
+    "title": "Nanomedicine in cancer therapy.",
+    "abstract": "Cancer remains a highly lethal disease in the world. Currently, either conventional cancer therapies or modern immunotherapies are non-tumor-targeted therapeutic approaches that cannot accurately distinguish malignant cells from healthy ones, giving rise to multiple undesired side effects. Recent advances in nanotechnology, accompanied by our growing understanding of cancer biology and nano-bio interactions, have led to the development of a series of nanocarriers, which aim to improve the therapeutic efficacy while reducing off-target toxicity of the encapsulated anticancer agents through tumor tissue-, cell-, or organelle-specific targeting. However, the vast majority of nanocarriers do not possess hierarchical targeting capability, and their therapeutic indices are often compromised by either poor tumor accumulation, inefficient cellular internalization, or inaccurate subcellular localization. This Review outlines current and prospective strategies in the design of tumor tissue-, cell-, and organelle-targeted cancer nanomedicines, and highlights the latest progress in hierarchical targeting technologies that can dynamically integrate these three different stages of static tumor targeting to maximize therapeutic outcomes. Finally, we briefly discuss the current challenges and future opportunities for the clinical translation of cancer nanomedicines.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "17558466",
+    "pmid": "17558466",
+    "pmcid": "PMC11136246",
+    "doi": "10.1007/s00018-007-7076-0",
+    "year": "2007",
+    "first_publication_date": "2007-09-01",
+    "journal": "Cellular and molecular life sciences : CMLS",
+    "title": "The metabolism and function of sphingolipids and glycosphingolipids.",
+    "abstract": "Sphingolipids and glycosphingolipids are emerging as major players in many facets of cell physiology and pathophysiology. We now present an overview of sphingolipid biochemistry and physiology, followed by a brief presentation of recent advances in translational research related to sphingolipids. In discussing sphingolipid biochemistry, we focus on the structure of sphingolipids, and their biosynthetic pathways--the recent identification of most of the enzymes in this pathway has led to significant advances and better characterization of a number of the biosynthetic steps, and the relationship between them. We then discuss some roles of sphingolipids in cell physiology, particularly those of ceramide and sphingosine-1-phosphate, and mention current views about how these lipids act in signal transduction pathways. We end with a discussion of sphingolipids and glycosphingolipids in the etiology and pathology of a number of diseases, such as cancer, immunity, cystic fibrosis, emphysema, diabetes, and sepsis, areas in which sphingolipids are beginning to take a central position, even though many of the details remain to be elucidated.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37217505",
+    "pmid": "37217505",
+    "pmcid": "PMC10203365",
+    "doi": "10.1038/s41439-023-00238-9",
+    "year": "2023",
+    "first_publication_date": "2023-05-22",
+    "journal": "Human genome variation",
+    "title": "Clinical diagnosis of genetic disorders at both single-nucleotide and chromosomal levels based on BGISEQ-500 platform.",
+    "abstract": "Most variations in the human genome refer to single-nucleotide variation (SNV), small fragment insertions and deletions, and genomic copy number variation (CNV). Many human diseases including genetic disorders are associated with variations in the genome. These disorders are often difficult to be diagnosed because of their complex clinical conditions, therefore, an effective detection method is needed to facilitate clinical diagnosis and prevent birth defects. With the development of high-throughput sequencing technology, the method of targeted sequence capture chip has been extensively used owing to its high throughput, high accuracy, fast speed, and low cost. In this study, we designed a chip that potentially captured the coding region of 3043 genes associated with 4013 monogenic diseases, with an addition of 148 chromosomal abnormalities that can be identified by targeting specific regions. To assess the efficiency, a strategy of combining the BGISEQ500 sequencing platform with the designed chip was utilized to screen variants in 63 patients. Eventually, 67 disease-associated variants were found, 31 of which were novel. The results of the evaluation test also show that this combined strategy complies with the requirements of clinical testing and has proper clinical application value.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41188417",
+    "pmid": "41188417",
+    "pmcid": "PMC12588390",
+    "doi": "10.1038/s41431-025-01935-5",
+    "year": "2025",
+    "first_publication_date": "2025-11-01",
+    "journal": "European journal of human genetics : EJHG",
+    "title": "Abstracts from the 58th European Society of Human Genetics (ESHG) Conference: Hybrid Posters.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "abstract",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7087606",
+    "pmid": "",
+    "pmcid": "PMC7087606",
+    "doi": "",
+    "year": "2018",
+    "first_publication_date": "2018-01-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Oral Presentations",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Calendar"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"B4GALNT1\" OR \"Spastic paraplegia 26, autosomal recessive\"",
+    "query.intr": "\"alpha-tocopherol\" OR \"(R,R,R)-alpha-tocopherol\" OR \"Vitamin E\" OR \"d-alpha-tocopherol\" OR \"RRR-alpha-tocopherol\" OR \"(2R)-2,5,7,8-tetramethyl-2-[(4R,8R)-4,8,12-trimethyltridecyl]-3,4-dihydro-2H-chromen-6-ol\" OR \"(+)-alpha-tocopherol\" OR \"5,7,8-trimethyltocol\" OR \"(all-R)-alpha-tocopherol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "16e5c50aed539502c7d56ebee419890e0fd69c45c535abad47430999e968bfd2",
+   "fetched_at_utc": "2026-11-20T17:55:06Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

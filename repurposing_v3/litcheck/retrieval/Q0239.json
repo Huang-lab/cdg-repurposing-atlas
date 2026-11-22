@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0239",
+ "gene": "GANAB",
+ "intervention_id": "N:757",
+ "intervention_name": "arginine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q14697",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Alpha-glucosidase 2",
+    "Glucosidase II subunit alpha"
+   ],
+   "alternative_short": [],
+   "recommended": "Neutral alpha-glucosidase AB",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "G2AN",
+   "KIAA0088"
+  ],
+  "uniprot_disorders": [
+   "Polycystic kidney disease 3 with or without polycystic liver disease"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16467",
+  "chebi_label": "L-arginine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GANAB",
+   "Neutral alpha-glucosidase AB",
+   "G2AN",
+   "KIAA0088",
+   "Alpha-glucosidase 2",
+   "Glucosidase II subunit alpha"
+  ],
+  "intervention_terms": [
+   "arginine",
+   "L-arginine",
+   "L-Arginin",
+   "L-(+)-arginine",
+   "(S)-2-Amino-5-guanidinovaleric acid",
+   "(S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-(carbamimidamido)pentanoic acid"
+  ],
+  "condition_terms": [
+   "GANAB",
+   "Polycystic kidney disease 3 with or without polycystic liver disease"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GANAB\" OR \"Neutral alpha-glucosidase AB\" OR \"G2AN\" OR \"KIAA0088\" OR \"Alpha-glucosidase 2\" OR \"Glucosidase II subunit alpha\") AND TITLE_ABS:(\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c2ecca25cb72d051c91df472a755e02c8f95a64eed21d4a0d14f01afa5871b1b",
+   "fetched_at_utc": "2026-11-20T18:02:46Z"
+  },
+  "q2": {
+   "query": "(\"GANAB\" OR \"Neutral alpha-glucosidase AB\" OR \"G2AN\" OR \"KIAA0088\" OR \"Alpha-glucosidase 2\" OR \"Glucosidase II subunit alpha\") AND (\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 257,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "088195ef6ee056e3b57845b5bf8363ae38435bcfd745af17968bcd2793c618ea",
+   "fetched_at_utc": "2026-11-20T18:02:58Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42519490",
+    "pmid": "42519490",
+    "pmcid": "PMC13381505",
+    "doi": "10.3389/fbinf.2026.1809047",
+    "year": "2026",
+    "first_publication_date": "2026-07-06",
+    "journal": "Frontiers in bioinformatics",
+    "title": "Integrative analysis of YTHDC1 phosphoproteome unveils its phosphomodulatory network linked to splicing and tumorigenesis.",
+    "abstract": "Introduction YTH domain-containing protein 1 (YTHDC1) is a nuclear m6A reader with well-known roles in mRNA splicing, nuclear mRNA export, and DNA damage response. Although over 44 phosphosites, including those within the YTH domain, are detected in phosphoproteomic datasets, the phosphoregulatory mechanism that governs YTHDC1 function remains unknown. Methods To delineate the phosphoregulatory landscape of YTHDC1, we conducted an integrative analysis of large-scale human phosphoproteomic datasets. The phosphosites were ranked according to their frequency of occurrence, and most recurrent sites were considered predominant. To explore their biological significance, we combined co-phosphorylation analysis with upstream kinase prediction and protein-interaction network mapping. Result Three phosphosites, S308 and S146 located in the intrinsically disordered regions and S424 in the YTH domain, were identified as predominantly perturbed across datasets. Functional enrichment analysis of phosphosites in other proteins (PsOPs) co-regulated with these YTHDC1 phosphosites revealed their potential association with mRNA processing and splicing. Considering that no kinases are validated for these sites, phosphomotif-based analysis identified upstream kinases such as MAPK14, CDK7, AKT1, and PAK1. Annotation of phosphosites in these kinases co-regulated with the predominant YTHDC1 phosphosites demonstrated their association with kinase activity, reiterating their potential role as upstream kinases. The PsOPs, including these kinases, as well as many validated binary interactors associated with splicing-related functions, were enriched in the YTHDC1 phosphoregulatory network. Notably, 30 of the co-regulated PsOPs were enriched in pathways that are linked to carcinogenesis, and 4 were in DNA repair inhibition, thereby corroborating their possible role in phosphorylation-dependent signaling associated with cancer. Conclusion Considering that targeted molecular biology experiments to explore the role of multiple phosphosites are challenging, our approach provides a suitable framework to infer phospho-site centric regulatory networks. Current findings suggest a putative role of YTHDC1 and its predominant phosphosites in RNA splicing and highlight its regulatory potential in tumor-associated signaling networks.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34697378",
+    "pmid": "34697378",
+    "pmcid": "PMC8546126",
+    "doi": "10.1038/s41598-021-00494-1",
+    "year": "2021",
+    "first_publication_date": "2021-10-25",
+    "journal": "Scientific reports",
+    "title": "Nitric oxide-targeted protein phosphorylation during human sperm capacitation.",
+    "abstract": "Among many other molecules, nitric oxide insures the correct progress of sperm capacitation by mediating phosphorylation events. For a more comprehensive understanding of how this happens, we capacitated human spermatozoa from healthy men in the presence/absence of S-Nitrosoglutathione, a nitric oxide donor, two nitric oxide synthase inhibitors, NG-Nitro-L-arginine Methyl Ester Hydrochloride and Aminoguanidine Hemisulfate salt and, finally, with/without L-Arginine, the substrate for nitric oxide synthesis, and/or human follicular fluid. When analyzing the phosphorylation of protein kinase A substrates and tyrosine residues, we particularly observed how the inhibition of nitric oxide synthesis affects certain protein bands (~ 110, ~ 87, ~ 75 and ~ 62 kD) by lowering their phosphorylation degree, even when spermatozoa were incubated with L-Arginine and/or follicular fluid. Mass spectrometry analysis identified 29 proteins in these species, related to: spermatogenesis, binding to the zona pellucida, energy and metabolism, stress response, motility and structural organization, signaling and protein turnover. Significant changes in the phosphorylation degree of specific proteins could impair their biological activity and result in severe fertility-related phenotypes. These findings provide a deeper understanding of nitric oxide's role in the capacitation process, and consequently, future studies in infertile patients should determine how nitric oxide mediates phosphorylation events in the species here described.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42701438",
+    "pmid": "42701438",
+    "pmcid": "PMC13545369",
+    "doi": "10.1016/j.jceh.2026.103633",
+    "year": "2026",
+    "first_publication_date": "2026-08-05",
+    "journal": "Journal of clinical and experimental hepatology",
+    "title": "Scoping Review on Polycystic Liver Disease in PKD1/PKD2 Gene Carriers: Genetic Aspects, Pathophysiology, and Therapeutic Approaches.",
+    "abstract": "Polycystic liver disease (PLD) comprises hereditary disorders characterized by the progressive cystic replacement of liver parenchyma, leading to variable degrees of hepatomegaly and potential liver dysfunction. Depending on the affected gene, it may appear as isolated autosomal dominant polycystic liver disease (ADPLD) or in association with renal cysts as autosomal dominant or recessive polycystic kidney disease (ADPKD/ARPKD). This scoping review analyzed the genetic, pathophysiological, and therapeutic aspects of PLD in PKD1 and PKD2 mutation carriers, following Preferred Reporting Items for Systematic Reviews and Meta-Analyses (PRISMA) guidelines and including 29 relevant studies published between 2014 and 2024. Several included studies suggested an association between PKD1 and PKD2 mutations and differences in disease severity and hepatic cyst burden, confirming their central role in the molecular pathogenesis of PLD. Current therapeutic strategies primarily rely on somatostatin analogs, which have demonstrated benefits in reducing liver volume and symptom burden in selected patients, whereas mechanistic target of rapamycin (mTOR) inhibitors have shown variable and modest results and remain under continued investigation. Surgical interventions, such as cyst fenestration, hepatic resection, or transplantation, are reserved for advanced cases. Emerging therapies targeting molecular pathways and personalized approaches show promise for future clinical application. Advances in genetics and molecular biology have enhanced the understanding of hepatic cystogenesis and provide the basis for the development of precision treatments and standardized clinical management protocols for patients with PLD.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40499561",
+    "pmid": "40499561",
+    "pmcid": "PMC12794858",
+    "doi": "10.1152/ajprenal.00116.2025",
+    "year": "2025",
+    "first_publication_date": "2025-06-11",
+    "journal": "American journal of physiology. Renal physiology",
+    "title": "Kidney organoid models of polycystic kidney disease: challenges and future directions.",
+    "abstract": "Kidney organoids are an increasingly established model of polycystic kidney disease (PKD). Derived from human pluripotent stem cells (hPSCs), organoids may be generated from induced pluripotent stem cells (iPSCs) of patients that bear naturally occurring mutations or from CRISPR mutant hPSCs by virtue of their genetic tractability. PKD is the leading inheritable cause of kidney failure (KF), accounting for ∼5%-10% of the kidney transplant and dialysis needs worldwide. PKD is a disorder of considerable genetic heterogeneity, composed of typical adult-onset autosomal dominant (ADPKD) and fetal-onset autosomal recessive (ARPKD) forms, which share pathomechanisms. Despite advances in our understanding of the genetic and molecular underpinnings of PKD, the limited clinical treatment options have raised concerns regarding the faithfulness of preclinical models. Kidney organoids have emerged as a promising platform to study PKD by mimicking human-specific responses, enabling personalized medicine, and supporting high-throughput screens. Yet, valid criticisms have related to the relative immaturity of kidney organoids for modeling adult-onset forms of PKD, the faithfulness of organoids in modeling the cystic distribution of afflicted patients, and their batch-to-batch variability limiting experimental reproducibility. Here, we summarize a decade of kidney organoid models of PKD, emphasizing their role in advancing translational and therapeutic applications while addressing their limitations and future potential.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42650166",
+    "pmid": "42650166",
+    "pmcid": "PMC13512304",
+    "doi": "10.3390/genes17080973",
+    "year": "2026",
+    "first_publication_date": "2026-08-19",
+    "journal": "Genes",
+    "title": "RNA Modifications Modulate Biomolecular Condensates in Stress and Disease.",
+    "abstract": "Biomolecular condensates are dynamic membraneless organelles composed of proteins and RNAs that assemble through multivalent interactions and provide cells with powerful means to regulate gene expression in space and time. Different epitranscriptomic marks such as m6A, m1A, and m5C can reshape RNA structure-binding interfaces and multivalency and, in this manner, tuning which transcripts nucleate or partition into specific condensates and influencing their material state. This review summarizes how individual RNA modifications and their associated proteins regulate the formation and function of BMCs such as stress granules, P-bodies, nuclear bodies and disease-linked condensates in cancer and neurodegeneration. It highlights emerging concepts of combinatorial \"epitranscriptomic codes\" and bidirectional feedback between condensates and RNA-modifying enzymes and discusses the current experimental and technical gaps that still limit our understanding of modification crosstalk and condensate topology.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41563390",
+    "pmid": "41563390",
+    "pmcid": "PMC13241268",
+    "doi": "10.1681/asn.0000001025",
+    "year": "2026",
+    "first_publication_date": "2026-01-12",
+    "journal": "Journal of the American Society of Nephrology : JASN",
+    "title": "Toward Physiologically Relevant Organoid Models of Polycystic Kidney Disease through Microenvironment Reconstruction.",
+    "abstract": "The tissue microenvironment plays a pivotal role in polycystic kidney disease (PKD) progression, orchestrating cyst initiation and expansion through dynamic interactions among kidney epithelial, stromal, and immune cells, alongside systemic factors. Accurately reconstructing this complex in vivo milieu is essential to elucidate the mechanisms of PKD pathogenesis and to develop effective therapeutics. Human pluripotent stem cell-derived kidney organoids and patient-specific tubuloids have emerged as powerful platforms for modeling PKD within defined genetic contexts, faithfully recapitulating key pathological features of tubular cystogenesis. However, current organoid culture systems remain limited in their ability to replicate the full complexities of the native disease niche. Integrating bioengineering with developmental and biological insights will be essential to recreating physiologically relevant microenvironments. Such innovations will enhance the fidelity, predictive power, and translational utility of PKD organoid models, ultimately enabling more accurate drug testing and personalized therapeutics.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38467653",
+    "pmid": "38467653",
+    "pmcid": "PMC10928085",
+    "doi": "10.1038/s41467-024-46600-5",
+    "year": "2024",
+    "first_publication_date": "2024-03-11",
+    "journal": "Nature communications",
+    "title": "Simultaneous proteome localization and turnover analysis reveals spatiotemporal features of protein homeostasis disruptions.",
+    "abstract": "The spatial and temporal distributions of proteins are critical to protein function, but cannot be directly assessed by measuring protein bundance. Here we describe a mass spectrometry-based proteomics strategy, Simultaneous Proteome Localization and Turnover (SPLAT), to measure concurrently protein turnover rates and subcellular localization in the same experiment. Applying the method, we find that unfolded protein response (UPR) has different effects on protein turnover dependent on their subcellular location in human AC16 cells, with proteome-wide slowdown but acceleration among stress response proteins in the ER and Golgi. In parallel, UPR triggers broad differential localization of proteins including RNA-binding proteins and amino acid transporters. Moreover, we observe newly synthesized proteins including EGFR that show a differential localization under stress than the existing protein pools, reminiscent of protein trafficking disruptions. We next applied SPLAT to an induced pluripotent stem cell derived cardiomyocyte (iPSC-CM) model of cancer drug cardiotoxicity upon treatment with the proteasome inhibitor carfilzomib. Paradoxically, carfilzomib has little effect on global average protein half-life, but may instead selectively disrupt sarcomere protein homeostasis. This study provides a view into the interactions of protein spatial and temporal dynamics and demonstrates a method to examine protein homeostasis regulations in stress and drug response.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40362206",
+    "pmid": "40362206",
+    "pmcid": "PMC12072103",
+    "doi": "10.3390/ijms26093965",
+    "year": "2025",
+    "first_publication_date": "2025-04-23",
+    "journal": "International journal of molecular sciences",
+    "title": "Autosomal Dominant Polycystic Kidney Disease-Related Multifocal Renal Cell Carcinoma: A Narrative Iconographic Review.",
+    "abstract": "Autosomal Dominant Polycystic Kidney Disease (ADPKD) is the most common inheritable disease of cystic degeneration in the kidney. ADPKD is a significant cause of end-stage renal disease (ESRD). Autosomal Dominant Polycystic Liver Disease (ADPLD) results in substantial PLD with minimal PKD. Currently, there are eight genes which have been associated with ADPKD (PKD1 and PKD2), ADPLD (PRKCSH, SEC63, LRP5, ALG8, and SEC61B), or both (GANAB). The severity of ADPKD can show an extremely broad range, but the evolution to ESRD is doubtless unavoidable. In some patients, carcinogenesis develops with inflammation as a potential promoting factor. In this chapter, we illustrate the severity of ADPKD and the fate to develop renal cell carcinoma (RCC).",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42545671",
+    "pmid": "42545671",
+    "pmcid": "PMC13627175",
+    "doi": "10.1007/s40618-026-02949-6",
+    "year": "2026",
+    "first_publication_date": "2026-08-03",
+    "journal": "Journal of endocrinological investigation",
+    "title": "Multiomics profiling of bone in the Dpp3-deficient mice unveils altered protein and lipid composition.",
+    "abstract": "Purpose Bone is a unique specialized connective tissue comprising inorganic and organic components which continuously undergoes remodeling through the activity of anabolic and catabolic pathways. Peptidases are enzymes cleaving peptide bonds in a broad range of substrates and hence involved in many pathophysiological mechanisms. We previously reported that lack of Dpp3 in the mouse model results in bone loss and here we aimed to establish whether it also affected bone matrix composition. Methods We performed proteomic and lipidomics analysis of the flushed bone of 6-month-old wild type (WT) and Dpp3 knock-out (ko) male mice (4 mice/genotype); Western blot analysis of selected upregulated proteins and gene expression analysis of genes potentially involved in the identified pathways. Results We found that Dpp3 deficiency was associated with a proteomic signature in the bone matrix consistent with sustained oxidative stress and altered matrix turnover and pointing to a metabolic adaptation within the skeletal tissue. Accordingly, lack of Dpp3 resulted in a shift in lipid composition in the bone matrix, with enrichment of specific structural lipids and lack of others for energy production. Conclusion Our work confirms the importance of DPP3 in the context of bone homeostasis and sheds some light on the matrix composition of DPP3-depleted bone. Owing to the foreseen translational implications of this evidence, further investigation is deserved to complete a comprehensive characterization.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39568435",
+    "pmid": "39568435",
+    "pmcid": "PMC11726282",
+    "doi": "10.1002/prca.202400101",
+    "year": "2025",
+    "first_publication_date": "2024-11-21",
+    "journal": "Proteomics. Clinical applications",
+    "title": "Advancements in Single-Cell Proteomics and Mass Spectrometry-Based Techniques for Unmasking Cellular Diversity in Triple Negative Breast Cancer.",
+    "abstract": "Background Triple-negative breast cancer (TNBC) is an aggressive and complex subtype of breast cancer characterized by a lack of targeted treatment options. Intratumoral heterogeneity significantly drives disease progression and complicates therapeutic responses, necessitating advanced analytical approaches to understand its underlying biology. This review aims to explore the advancements in single-cell proteomics and their application in uncovering cellular diversity in TNBC. It highlights innovations in sample preparation, mass spectrometry-based techniques, and the potential for integrating proteomics into multi-omics platforms. Methods The review discusses the combination of improved sample preparation methods and cutting-edge mass spectrometry techniques in single-cell proteomics. It emphasizes the challenges associated with protein analysis, such as the inability to amplify proteins akin to transcripts, and examines strategies to overcome these limitations. Results Single-cell proteomics provides a direct link to phenotype and cell behavior, complementing transcriptomic approaches and offering new insights into the mechanisms driving TNBC. The integration of advanced techniques has enabled deeper exploration of cellular heterogeneity and disease mechanisms. Conclusion Despite the challenges, single-cell proteomics holds immense potential to evolve into a high-throughput and scalable multi-omics platform. Addressing existing hurdles will enable deeper biological insights, ultimately enhancing the diagnosis and treatment of TNBC.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42224304",
+    "pmid": "42224304",
+    "pmcid": "PMC13225635",
+    "doi": "10.1371/journal.pone.0350646",
+    "year": "2026",
+    "first_publication_date": "2026-06-01",
+    "journal": "PloS one",
+    "title": "Proteome analysis refines molecular processes underlying metamorphosis in the ascidian Ciona intestinalis.",
+    "abstract": "Tunicates, including ascidians, are recognized as the true 'sister group' of vertebrates and are emerging as models to study larval and post-larval development, including degeneration of central nervous system (CNS), in chordates. Ascidian larvae have the typical chordate body plan that includes a dorsal neural tube. During their metamorphosis, a deep tissue reorganization takes place, with some tissues that degenerate while others develop to become functional during the adult life. The larval CNS also degenerates, and most neurons disappear, making room for the formation of adult CNS. The genome of the ascidian Ciona intestinalis has been sequenced and annotated, with several CNS specific genes that have been characterized. These features make ascidian metamorphosis a good model to study the mechanisms underlying physiological CNS degeneration. To shed light on the molecular determinants of C. intestinalis metamorphosis, we analyzed the proteome at three stages of development: swimming larva (SwL, Hotta stage 28), settled larva (SetL, Hotta stage 32) and metamorphosing larva (MetL, Hotta stage 34). A total of 405 modulated proteins were identified by mass spectrometry by comparing the three stages. Enrichment and network analysis showed the involvement of several processes/pathways, including autophagy and mTOR pathways, and actin cytoskeleton organization and remodeling among the most significant ones. This study helps to elucidate the molecular processes underlying ascidian metamorphosis and provides insight into mechanisms of physiological neurodegeneration in ascidians.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42355547",
+    "pmid": "42355547",
+    "pmcid": "PMC13300883",
+    "doi": "10.3390/life16061022",
+    "year": "2026",
+    "first_publication_date": "2026-06-18",
+    "journal": "Life (Basel, Switzerland)",
+    "title": "Polyphenols and ADPKD: A Further Aid from Nature?",
+    "abstract": "Treating autosomal dominant polycystic kidney disease (ADPKD) has always been a challenge because the disease is too complex for single-target drugs, which are often held back by side effects. This narrative review explores a different strategy: using plant-derived polyphenols to target multiple disease pathways at the same time. Looking at research from 2005 to 2026, we break down how key compounds like resveratrol, curcumin, naringenin, quercetin, and epigallocatechin-3-gallate (EGCG) actually work. Preclinical studies show these molecules can slow down cyst growth by tackling inflammation, rapid cell division, and tissue scarring all at once, while also resetting the skewed energy metabolism of cystic cells. Some mechanisms are strikingly specific, such as naringenin's direct interaction with polycystin-2 and quercetin's ability to clear senescent cells. Yet, the real-world hurdle is poor absorption; a recent clinical trial with standard curcumin fell short simply because the compound could not reach the kidneys in high enough concentrations. Moving forward, the field needs to focus on testing these compounds in realistic animal models, designing smart nanoformulations to improve bioavailability, and exploring combinations that could safely complement current therapies like tolvaptan.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39634429",
+    "pmid": "39634429",
+    "pmcid": "PMC11615473",
+    "doi": "10.1016/j.heliyon.2024.e40407",
+    "year": "2024",
+    "first_publication_date": "2024-11-15",
+    "journal": "Heliyon",
+    "title": "Genetic analysis and counseling of ADPKD caused by novel heterozygous mutations of PKD1 in two Chinese families: Case report.",
+    "abstract": "Autosomal dominant polycystic kidney disease (ADPKD) is the most common hereditary kidney disease, characterized by the progressive formation of multiple cysts in both kidneys, destruction of the renal structure, changes in renal function and eventually leading to end-stage renal failure and renal transplantation. In our study, Whole-exome sequencing (WES) was used to identify the responsible mutation of ADPKD in two unrelated Chinese PKD families. The WES revealed three variants in the PKD1 gene, c.9857T > C in family 1, c.9860T > G and c.3496G > A in family 2. The comprehensive analysis of population frequency, conservation, structural prediction, and pathogenicity prediction by multiple software suggests that c.9857T > C and c.9860T > G in the PKD1 gene are the primary causes of occurrence and inheritance of ADPKD in family 1 and family 2, respectively. Due to the significant genetic heterogeneity of ADPKD, it's necessary to understand molecular mechanisms further and collect more data on gene mutations that cause ADPKD. The newly discovered PKD1 variant in this study can expand the database of gene variants and understanding of ADPKD, and provide valuable information for accurate diagnosis and genetic counseling of ADPKD families.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37628703",
+    "pmid": "37628703",
+    "pmcid": "PMC10454741",
+    "doi": "10.3390/genes14081652",
+    "year": "2023",
+    "first_publication_date": "2023-08-19",
+    "journal": "Genes",
+    "title": "Novel α-1,3-Glucosyltransferase Variants and Their Broad Clinical Polycystic Liver Disease Spectrum.",
+    "abstract": "Protein-truncating variants in α-1,3-glucosyltransferase (ALG8) are a risk factor for a mild cystic kidney disease phenotype. The association between these variants and liver cysts is limited. We aim to identify pathogenic ALG8 variants in our cohort of autosomal dominant polycystic liver disease (ADPLD) individuals. In order to fine-map the phenotypical spectrum of pathogenic ALG8 variant carriers, we performed targeted ALG8 screening in 478 ADPLD singletons, and exome sequencing in 48 singletons and 4 patients from two large ADPLD families. Eight novel and one previously reported pathogenic variant in ALG8 were discovered in sixteen patients. The ALG8 clinical phenotype ranges from mild to severe polycystic liver disease, and from innumerable small to multiple large hepatic cysts. The presence of <5 renal cysts that do not affect renal function is common in this population. Three-dimensional homology modeling demonstrated that six variants cause a truncated ALG8 protein with abnormal functioning, and one variant is predicted to destabilize ALG8. For the seventh variant, immunostaining of the liver tissue showed a complete loss of ALG8 in the cystic cells. ALG8-associated ADPLD has a broad clinical spectrum, including the possibility of developing a small number of renal cysts. This broadens the ADPLD genotype-phenotype spectrum and narrows the gap between liver-specific ADPLD and kidney-specific ADPKD.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41942430",
+    "pmid": "41942430",
+    "pmcid": "PMC13184242",
+    "doi": "10.1038/s41419-026-08691-4",
+    "year": "2026",
+    "first_publication_date": "2026-04-06",
+    "journal": "Cell death & disease",
+    "title": "PSMD11 stabilizes PGM3 by antagonizing Parkin to promote bladder cancer progression through energy metabolism reprogramming.",
+    "abstract": "Bladder cancer (BCa), a highly prevalent and aggressive tumor of the urinary system, typically exhibits poor clinical outcomes, particularly in advanced stages where therapeutic efficacy remains inadequate. A key characteristic of tumorigenesis, metabolic reprogramming, contributes substantially to cancer cell proliferation and metastatic progression. In the current investigation, phosphoglucomutase 3 (PGM3) was markedly overexpressed in BCa tissues, with elevated PGM3 expression strongly associated with unfavorable prognosis. Downregulation of PGM3 inhibited BCa tumor growth and metastasis by suppressing energy metabolism pathways, including glycolysis and oxidative phosphorylation (OXPHOS). Mechanistically, proteasome 26S subunit non-ATPase 11 (PSMD11) interacted with PGM3, reducing its ubiquitination and proteasomal degradation. Additionally, Parkin acted as a ubiquitinase, destabilizing PGM3, whereas PSMD11 competed with Parkin for PGM3 binding, thereby attenuating Parkin-mediated ubiquitination and stabilizing PGM3. Further analysis demonstrated that PSMD11 enhanced glycolysis and OXPHOS through PGM3, promoting BCa malignancy. Higher PSMD11 expression positively correlated with increased PGM3 expression. Collectively, these findings suggest that targeting the PSMD11/PGM3 axis could provide a promising therapeutic strategy for BCa.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GANAB\" OR \"Polycystic kidney disease 3 with or without polycystic liver disease\"",
+    "query.intr": "\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "997240e61a21cbc7779f8cc61d8b25111212779281ef9878e66c9a0d9bfa2ca7",
+   "fetched_at_utc": "2026-11-20T18:02:58Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

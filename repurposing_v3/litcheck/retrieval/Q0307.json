@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0307",
+ "gene": "UGGT1",
+ "intervention_id": "N:1242",
+ "intervention_name": "methanol",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NYU2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "UDP--Glc:glycoprotein glucosyltransferase",
+    "UDP-glucose ceramide glucosyltransferase-like 1"
+   ],
+   "alternative_short": [],
+   "recommended": "UDP-glucose:glycoprotein glucosyltransferase 1",
+   "recommended_short": [
+    "UGT1",
+    "hUGT1"
+   ]
+  },
+  "gene_synonyms": [
+   "GT",
+   "UGCGL1",
+   "UGGT",
+   "UGT1",
+   "UGTR"
+  ],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2CC"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17790",
+  "chebi_label": "methanol",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "UGGT1",
+   "UDP-glucose:glycoprotein glucosyltransferase 1",
+   "UGCGL1",
+   "UGGT",
+   "UGT1 gene",
+   "UGT1 deficiency",
+   "UGTR",
+   "hUGT1",
+   "UDP--Glc:glycoprotein glucosyltransferase",
+   "UDP-glucose ceramide glucosyltransferase-like 1"
+  ],
+  "intervention_terms": [
+   "methanol",
+   "methyl alcohol",
+   "MeOH",
+   "carbinol",
+   "wood spirit",
+   "wood alcohol",
+   "wood naphtha",
+   "Methylalkohol",
+   "spirit of wood"
+  ],
+  "condition_terms": [
+   "UGGT1",
+   "Congenital disorder of glycosylation 2CC"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"UGGT1\" OR \"UDP-glucose:glycoprotein glucosyltransferase 1\" OR \"UGCGL1\" OR \"UGGT\" OR \"UGT1 gene\" OR \"UGT1 deficiency\" OR \"UGTR\" OR \"hUGT1\" OR \"UDP--Glc:glycoprotein glucosyltransferase\" OR \"UDP-glucose ceramide glucosyltransferase-like 1\") AND TITLE_ABS:(\"methanol\" OR \"methyl alcohol\" OR \"MeOH\" OR \"carbinol\" OR \"wood spirit\" OR \"wood alcohol\" OR \"wood naphtha\" OR \"Methylalkohol\" OR \"spirit of wood\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "b1c7ecac3af3fe560b0dbbbe8f4e13825e201ffe33699d7ac6c398f851c85677",
+   "fetched_at_utc": "2026-11-20T18:06:52Z"
+  },
+  "q2": {
+   "query": "(\"UGGT1\" OR \"UDP-glucose:glycoprotein glucosyltransferase 1\" OR \"UGCGL1\" OR \"UGGT\" OR \"UGT1 gene\" OR \"UGT1 deficiency\" OR \"UGTR\" OR \"hUGT1\" OR \"UDP--Glc:glycoprotein glucosyltransferase\" OR \"UDP-glucose ceramide glucosyltransferase-like 1\") AND (\"methanol\" OR \"methyl alcohol\" OR \"MeOH\" OR \"carbinol\" OR \"wood spirit\" OR \"wood alcohol\" OR \"wood naphtha\" OR \"Methylalkohol\" OR \"spirit of wood\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 265,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "552e0097d71e57c3f5d6a76194085c3ed33fb178b226bead5df7c50ed05e9818",
+   "fetched_at_utc": "2026-11-20T18:06:58Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42854909",
+    "pmid": "42854909",
+    "pmcid": "PMC13769130",
+    "doi": "10.1016/j.jbc.2026.113629",
+    "year": "2026",
+    "first_publication_date": "2026-10-09",
+    "journal": "The Journal of biological chemistry",
+    "title": "The cysteine-rich domain of SEP15, a selenoprotein co-chaperone of the ER chaperone, UDP-glucose:glycoprotein glucosyltransferase, adopts a novel fold.",
+    "abstract": "Proteins targeted at the secretory pathway are involved in a myriad of biological processes but can only do so when properly folded. Within the endoplasmic reticulum, glycoprotein folding is regulated by the enzyme UDP-glucose:glycoprotein glucosyltransferase (UGGT) and its oxidoreductase partner, the 15-kDa selenoprotein (SEP15, aka SELENOF). The interaction between these two chaperones is poorly understood, limiting understanding of their function. SEP15 is comprised of two domains, a C-terminal thioredoxin-like domain, the structure of which has been reported (PDB 2A4H), and an approximately 50-residue-long N-terminal Cys-rich domain (CRD), of unknown structure. Here, we report the NMR solution structure of the SEP15 CRD, which mediates the interaction with UGGT. These data reveal that this domain adopts a dimer in solution and forms a previously undescribed helical fold, stabilized by three disulfide bonds between residues C10-C42, C21-C43, and C24-C39. Furthermore, our results validate a model of the UGGT/SEP15 complex and lay the foundation for future studies of its interaction with glycoprotein substrates.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42828349",
+    "pmid": "42828349",
+    "pmcid": "PMC13632887",
+    "doi": "10.1021/acsptsci.6c00197",
+    "year": "2026",
+    "first_publication_date": "2026-08-15",
+    "journal": "ACS pharmacology & translational science",
+    "title": "Regulation of Diverse Endogenous Metabolic and Signaling Pathways by UDP-Glucuronosyltransferases (UGTs) Revealed by Metabolomics of Knockout Mice.",
+    "abstract": "Uridine 5'-diphospho-glucuronosyltransferase (UGT) enzymes play a critical role in hepatic and other metabolism of endogenous and exogenous small molecules. The addition of glucuronic acid via UGT increases the polarity and subsequent solubility of small molecules, helping direct them for biliary excretion and renal excretion by organic anion transporter OAT3 (SLC22A8). Mutations in UGTs are associated with disorders in biliary metabolism (e.g., Gilbert's syndrome, Crigler-Najjar syndrome). Here, we used comprehensive serum metabolomic profiling of pan Ugt1-knockout (Ugt1-/- ) mice to define the metabolic consequences of UGT deficiency. All 7 knockout mice exhibited markedly elevated bilirubin (mean = 5.96 mg/dL). Partial Least Squares Discriminant Analysis (PLS-DA) showed clear separation between Ugt1-/- and wild type (WT), and volcano plots revealed significant endogenous metabolite alterations. These included upregulation of numerous bilirubin degradation products as well as major disturbances in lipid and amino acid metabolism. In particular, pathway enrichment analyses identified disruptions in fatty acid biosynthesis, glycine-serine metabolism, heme breakdown, porphyrin metabolism, and β-oxidation of fatty acids. Thus, the UGT1 proteins regulate different aspects of endogenous metabolism and signaling. Consistent with this notion, there were increases in liver expression of several nuclear receptors (e.g., HNF4a, PPARa, PXR) involved in metabolic signaling. These results support the remote sensing and signaling theory (RSST), which proposes that UGT1 proteins play a key role in organ crosstalk via routing small molecules between the liver and kidney, with glucuronidated molecules being mainly directed to the multispecific SLC kidney transporter OAT3. We propose that this glucuronidation-regulated RSST loop is essential to signaling along the gut-liver-kidney axis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42443275",
+    "pmid": "42443275",
+    "pmcid": "PMC13661233",
+    "doi": "10.1038/s41598-026-61280-5",
+    "year": "2026",
+    "first_publication_date": "2026-07-13",
+    "journal": "Scientific reports",
+    "title": "Differential role for hepatic glucuronidation and sulfonation in controlling the 24S-hydroxycholesterol ability to activate LXR.",
+    "abstract": "24S-hydroxycholesterol (24SOH-Chol) is a bioactive cholesterol metabolite formed in the brain. This endogenous activator of the cholesterol sensor, liver X receptor (LXR) is abundantly found as a sulfate-glucuronide diconjugate in the human plasma. The present study characterizes the human sulfonating (SULT) and glucuronidating (UGT) enzymes; and evaluates how these enzymes impact its ability to bind to and activate LXR. In vitro enzymatic assays identified the human SULT2A1 and UGT1A4 as the major isoforms for hepatic 24SOH-Chol sulfonation and glucuronidation, respectively. Additional assays demonstrated that 24SOH-Chol-3Sulfate,24Glucuronide formation requires the successive involvement of UGT1A4 and SULT2A1. TR-FRET and transient transfection experiments revealed that glucuronidation, but not sulfonation, inactivates 24SOH-Chol. Exposure of human liver cells and humanized UGT1 mice to LXR ligands identified UGT1A4, but not SULT2A1, as a positively regulated LXR target gene, while chromatin immunoprecipitation assays, luciferase reporter and siRNA knock down assays demonstrated the ability of LXR to bind to and activate the human UGT1A4 gene promoter. The present study establishes the complementary roles played by SULT2A1 and UGT1A4 in 24SOH-Chol conjugation. We also identify glucuronidation as a mechanism allowing this cholesterol derivative to self-stimulate its own inactivation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39273021",
+    "pmid": "39273021",
+    "pmcid": "PMC11394445",
+    "doi": "10.3390/cells13171449",
+    "year": "2024",
+    "first_publication_date": "2024-08-29",
+    "journal": "Cells",
+    "title": "Cell-Sonar, a Novel Method for Intracellular Tracking of Secretory Pathways.",
+    "abstract": "Background Intracellular tracking is commonly used in trafficking research. Until today, the respective techniques have remained complex, and complicated, mostly transgenic target protein changes are necessary, often requiring expensive equipment and expert knowledge. Methods We present a novel method, which we term \"cell-sonar\", that enables the user to track expression changes of specific protein markers that serve as points of interaction. Our study provides comparable analyses of expression changes of these marker proteins by in-cell Western analyses in two otherwise isogenic cell lines that only differ in the overexpression of the tracked target protein. Using the overexpressed human adult muscle-type nicotinic acetylcholine receptor as an example, we demonstrate that cell-sonar can cover multiple intracellular compartments such as the endoplasmic reticulum, the pathway between it and the Golgi apparatus, and the endocytic pathway. Results We provide evidence for receptor maturation in the Golgi and storage in recycling endosomes, rather than the fate of increased insertion into the plasma membrane. Additionally, we demonstrate with the implementation of nicotine that the receptor's destiny is exasperated up to secondary degradation. Conclusions Cell-sonar is an affordable, easy-to-implement, and cheap method that can be adapted to a broad variety of proteins and cellular pathways of interest to researchers.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42680103",
+    "pmid": "42680103",
+    "pmcid": "PMC13639171",
+    "doi": "10.1016/j.mcpro.2026.101653",
+    "year": "2026",
+    "first_publication_date": "2026-09-01",
+    "journal": "Molecular & cellular proteomics : MCP",
+    "title": "Micro- and Macro-Heterogeneity of N-Glycoproteome Remodeling in Endoplasmic Reticulum Stress.",
+    "abstract": "N-glycosylation plays essential roles in the folding, trafficking, and maturation of proteins in the secretory pathways, but how individual protein- and site-specific glycosylation rewires under endoplasmic reticulum (ER) stress is unknown. Particularly, intact glycopeptide data that retain the connectivity between glycosylation sites and the attached glycans are needed to reveal the micro- and macro-heterogeneity of N-glycosylation sites and their permutations in stressed cells. Here, we developed and optimized a magnetic polyethylenimine boronic acid-containing scaffold (mPBA) enrichment workflow to achieve sensitive and broad enrichment of intact glycopeptides for mass spectrometry analysis, requiring only 0.1 to 0.5 mg total peptide input. With this method, we performed a large intact glycopeptide comparative study, systematically analyzing 13,759 unique protein-, site-, and glycoform combinations, termed glycopeptidoforms, in normal and stressed human cells. The data reveal a dynamic rewiring of N-glycosylation involving hundreds of proteins with complex protein-, site-, and glycan-specific granularity. The magnitude of differential glycosylation far exceeds that of protein expression changes. Individual glycoform reconfigurations can be observed that indicate likely disruptions within specific steps in protein maturation and trafficking. Mannose trimming emerges as a shared disruption across multiple proteins, suggesting a processing bottleneck of the ER stress glycoproteome. Together, these results reveal molecular details into the remodeling of protein secretory pathways upon ER stress and highlight the utility of mPBA for sensitive N-glycoproteomics studies. The data can be visualized on https://glycoproteome.info.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36508673",
+    "pmid": "36508673",
+    "pmcid": "PMC9907099",
+    "doi": "10.1073/pnas.2214957119",
+    "year": "2022",
+    "first_publication_date": "2022-12-12",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "title": "Selective involvement of UGGT variant: UGGT2 in protecting mouse embryonic fibroblasts from saturated lipid-induced ER stress.",
+    "abstract": "Secretory proteins and lipids are biosynthesized in the endoplasmic reticulum (ER). The \"protein quality control\" system (PQC) monitors glycoprotein folding and supports the elimination of terminally misfolded polypeptides. A key component of the PQC system is Uridine diphosphate glucose:glycoprotein glucosyltransferase 1 (UGGT1). UGGT1 re-glucosylates unfolded glycoproteins, to enable the re-entry in the protein-folding cycle and impede the aggregation of misfolded glycoproteins. In contrast, a complementary \"lipid quality control\" (LQC) system that maintains lipid homeostasis remains elusive. Here, we demonstrate that cytotoxic phosphatidic acid derivatives with saturated fatty acyl chains are one of the physiological substrates of UGGT2, an isoform of UGGT1. UGGT2 produces lipid raft-resident phosphatidylglucoside regulating autophagy. Under the disruption of lipid metabolism and hypoxic conditions, UGGT2 inhibits PERK-ATF4-CHOP-mediated apoptosis in mouse embryonic fibroblasts. Moreover, the susceptibility of UGGT2 KO mice to high-fat diet-induced obesity is elevated. We propose that UGGT2 is an ER-localized LQC component that mitigates saturated lipid-associated ER stress via lipid glucosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42988807",
+    "pmid": "42988807",
+    "pmcid": "PMC13740312",
+    "doi": "10.1038/s41420-026-03285-7",
+    "year": "2026",
+    "first_publication_date": "2026-08-10",
+    "journal": "Cell death discovery",
+    "title": "Crosstalk between SELENOF and the unfolded protein response in breast epithelium dictates cell fate.",
+    "abstract": "SELENOF is an understudied selenoprotein that contains selenium in the form of selenocysteine. Our previous findings indicate that SELENOF likely functions as a tumor suppressor in breast cancer; however, its precise molecular role and regulatory mechanisms remain poorly understood. SELENOF localizes to the endoplasmic reticulum (ER) through a strong association with UDP-glucose glycoprotein glucosyltransferase 1 (UGGT1) and is thought to participate in protein folding quality control. Impaired protein folding efficiency leads to the accumulation of unfolded or misfolded proteins, thereby inducing ER stress and activating the unfolded protein response (UPR), an adaptive signaling network that restores ER homeostasis. Whether SELENOF modulates the UPR specifically in mammary epithelial cells and how this impacts cellular outcomes remain unknown. Here, we demonstrate that SELENOF establishes a feedforward regulatory loop with the inositol-requiring enzyme 1α (IRE1α) and X-box binding protein 1 (XBP1) arm of the UPR. SELENOF expression is upregulated by ER stress through the IRE1α-XBP1 pathway in normal immortalized human epithelial cells, murine mammary glands, and human breast cancer cells, thereby amplifying UPR signaling. In cancer cells, SELENOF overexpression exacerbates UPR activation, leading to IRE1α-dependent cell death. Conversely, SELENOF loss in normal breast epithelial cells limits the UPR to adaptive levels, allowing cells to evade senescence. Moreover, silencing UGGT1, a key enzyme in the glycan quality control pathway and interacting partner of SELENOF, reduced SELENOF protein levels and phenocopied its effects in limiting stress-induced activation of the IRE1-XBP1s axis of the UPR. Collectively, these findings identify SELENOF as a critical modulator of the UPR and highlight a complex and context-dependent role for SELENOF and IRE1α-UPR in breast tumorigenesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38272446",
+    "pmid": "38272446",
+    "pmcid": "PMC10832616",
+    "doi": "10.1111/tra.12927",
+    "year": "2024",
+    "first_publication_date": "2024-01-01",
+    "journal": "Traffic (Copenhagen, Denmark)",
+    "title": "Rescue of secretion of rare-disease-associated misfolded mutant glycoproteins in UGGT1 knock-out mammalian cells.",
+    "abstract": "Endoplasmic reticulum (ER) retention of misfolded glycoproteins is mediated by the ER-localized eukaryotic glycoprotein secretion checkpoint, UDP-glucose glycoprotein glucosyl-transferase (UGGT). The enzyme recognizes a misfolded glycoprotein and flags it for ER retention by re-glucosylating one of its N-linked glycans. In the background of a congenital mutation in a secreted glycoprotein gene, UGGT-mediated ER retention can cause rare disease, even if the mutant glycoprotein retains activity (\"responsive mutant\"). Using confocal laser scanning microscopy, we investigated here the subcellular localization of the human Trop-2-Q118E, E227K and L186P mutants, which cause gelatinous drop-like corneal dystrophy (GDLD). Compared with the wild-type Trop-2, which is correctly localized at the plasma membrane, these Trop-2 mutants are retained in the ER. We studied fluorescent chimeras of the Trop-2 Q118E, E227K and L186P mutants in mammalian cells harboring CRISPR/Cas9-mediated inhibition of the UGGT1 and/or UGGT2 genes. The membrane localization of the Trop-2 Q118E, E227K and L186P mutants was successfully rescued in UGGT1-/- cells. UGGT1 also efficiently reglucosylated Trop-2-Q118E-EYFP in cellula. The study supports the hypothesis that UGGT1 modulation would constitute a novel therapeutic strategy for the treatment of pathological conditions associated to misfolded membrane glycoproteins (whenever the mutation impairs but does not abrogate function), and it encourages the testing of modulators of ER glycoprotein folding quality control as broad-spectrum rescue-of-secretion drugs in rare diseases caused by responsive secreted glycoprotein mutants.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37569550",
+    "pmid": "37569550",
+    "pmcid": "PMC10418772",
+    "doi": "10.3390/ijms241512171",
+    "year": "2023",
+    "first_publication_date": "2023-07-29",
+    "journal": "International journal of molecular sciences",
+    "title": "Identification of EGF Receptor and Thrombospondin-1 as Endogenous Targets of ER-Associated Degradation Enhancer EDEM1 in HeLa Cells.",
+    "abstract": "Secretory and membrane proteins are vital for cell activities, including intra- and intercellular communication. Therefore, protein quality control in the endoplasmic reticulum (ER) is an essential and crucial process for eukaryotic cells. Endoplasmic reticulum-associated degradation (ERAD) targets misfolded proteins during the protein maturation process in the ER and leads to their disposal. This process maintains the ER productive function and prevents misfolded protein stress (i.e., ER stress). The ERAD-stimulating factor ER degradation-enhancing α mannosidase-like 1 protein (EDEM1) acts on misfolded proteins to accelerate ERAD, thereby maintaining the productivity of the ER. However, the detail mechanism underlying the function of EDEM1 in ERAD is not completely understood due to a lack of established physiological substrate proteins. In this study, we attempted to identify substrate proteins for EDEM1 using siRNA. The matrix component thrombospondin-1 (TSP1) and epidermal growth factor receptor (EGFR) were identified as candidate targets of EDEM1. Their protein maturation status and cellular localization were markedly affected by knockdown of EDEM1. We also showed that EDEM1 physically associates with EGFR and enhances EGFR degradation via ERAD. Our data highlight the physiological role of EDEM1 in maintaining specific target proteins and provide a potential approach to the regulation of expression of clinically important proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR667796",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2023.05.30.542711",
+    "year": "2023",
+    "first_publication_date": "2023-05-31",
+    "journal": "bioRxiv",
+    "title": "Rescue of secretion of a rare-disease associated mis-folded mutant glycoprotein in UGGT1 knock-out mammalian cells",
+    "abstract": "Endoplasmic reticulum (ER) retention of mis-folded glycoproteins is mediated by the ER- localised eukaryotic glycoprotein secretion checkpoint, UDP-glucose glycoprotein glucosyl-transferase (UGGT). The enzyme recognises a mis-folded glycoprotein and flags it for ER retention by reglucosylating one of its N-linked glycans. In the background of a congenital mutation in a secreted glycoprotein gene, UGGT-mediated ER retention can cause rare disease even if the mutant glycoprotein retains activity (“responsive mutant”). Here, we investigated the subcellular localisation of the human Trop-2 Q118E variant, which causes gelatinous drop- like corneal dystrophy (GDLD). Compared with the wild type Trop-2, which is correctly localised at the plasma membrane, the Trop-2-Q118E variant is found to be heavily retained in the ER. Using Trop-2-Q118E, we tested UGGT modulation as a rescue-of-secretion therapeutic strategy for congenital rare disease caused by responsive mutations in genes encoding secreted glycoproteins. We investigated secretion of a EYFP-fusion of Trop-2-Q118E by confocal laser scanning microscopy. As a limiting case of UGGT inhibition, mammalian cells harbouring CRISPR/Cas9-mediated inhibition of the UGGT1 and/or UGGT2 gene expressions were used. The membrane localisation of the Trop-2-Q118E-EYFP mutant was successfully rescued in UGGT1 -/- and UGGT1/2 -/- cells. UGGT1 also efficiently reglucosylated Trop-2-Q118E-EYFP in cellula . The study supports the hypothesis that UGGT1 modulation constitutes a novel therapeutic strategy for the treatment of Trop-2-Q118E associated GDLD, and it encourages the testing of modulators of ER glycoprotein folding Quality Control (ERQC) as broad-spectrum rescue- of-secretion drugs in rare diseases caused by responsive secreted glycoprotein mutants. Synopsis Deletion of the UGGT1 and UGGT1/2 genes in HEK 293T cells rescues secretion of an EYFP-fusion of the human Trop-2-Q118E glycoprotein mutant. The mutant is retained in the secretory pathway in wild type cells and it localises to the cell membrane in UGGT1 -/- single and UGGT1/2 -/- double knock-out cells. The Trop-2-Q118E glycoprotein disease mutant is efficiently glucosylated by UGGT1 in human cells demonstrating that it is a bona fide cellular UGGT1 substrate.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36028536",
+    "pmid": "36028536",
+    "pmcid": "PMC9418190",
+    "doi": "10.1038/s41598-022-18902-5",
+    "year": "2022",
+    "first_publication_date": "2022-08-26",
+    "journal": "Scientific reports",
+    "title": "UDP-glucose, cereblon-dependent proinsulin degrader.",
+    "abstract": "Insulin secretion is regulated in multiple steps, and one of the main steps is in the endoplasmic reticulum (ER). Here, we show that UDP-glucose induces proinsulin ubiquitination by cereblon, and uridine binds and competes for proinsulin degradation and behaves as sustainable insulin secretagogue. Using insulin mutagenesis of neonatal diabetes variant-C43G and maturity-onset diabetes of the young 10 (MODY10) variant-R46Q, UDP-glucose:glycoprotein glucosyltransferase 1 (UGGT1) protects cereblon-dependent proinsulin ubiquitination in the ER. Cereblon is a ligand-inducible E3 ubiquitin ligase, and we found that UDP-glucose is the first identified endogenous proinsulin protein degrader. Uridine-containing compounds, such as uridine, UMP, UTP, and UDP-galactose, inhibit cereblon-dependent proinsulin degradation and stimulate insulin secretion from 3 to 24 h after administration in β-cell lines as well as mice. This late and long-term insulin secretion stimulation is designated a day sustainable insulin secretion stimulation. Uridine-containing compounds are designated as proinsulin degradation regulators.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41470721",
+    "pmid": "41470721",
+    "pmcid": "PMC12736495",
+    "doi": "10.3390/plants14243839",
+    "year": "2025",
+    "first_publication_date": "2025-12-17",
+    "journal": "Plants (Basel, Switzerland)",
+    "title": "First Insights into the Anti-Inflammatory Potential of Colliguaja odorifera Molina Leaf Extracts and Their Isolated Phenolic Compounds.",
+    "abstract": "Despite the ethnobotanical significance of Chilean Colliguaja species, research on their biological activities and phytochemical composition remains limited. Among these species, Colliguaja odorifera Molina (Euphorbiaceae), traditionally used in folk medicine to alleviate toothaches, stands out for its potential for medicinal applications. This study aims to investigate the anti-inflammatory activity of the C. odorifera leaf extracts and their secondary metabolites isolated from the most active extract. A hydroalcoholic extract of C. odorifera leaves was prepared, and subsequently ethyl acetate (EA-E), n-butanol (B-E), and water (W-E) extracts were obtained by liquid-liquid partition. The extracts were first evaluated for their ability to inhibit lipoxygenase, and the most active extract was subsequently tested for hyaluronidase (HA) and secretory phospholipase A2 (sPLA2). The most active extract was EA-E, with IC50 values of 11.75, 31.09, and 6.60 µg/mL for anti-LOX activity, hyaluronidase, and sPLA2, respectively. This extract was analyzed by chromatography coupled to mass spectrometry and 1H and 13C NMR spectroscopy, allowing the identification, for the first time, of shikimic acid, gallic acid, methyl gallate, ethyl gallate, and a putative galloyl-luteolin. These results suggest that C. odorifera is a promising candidate for the development of natural alternatives to nonsteroidal anti-inflammatory drugs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31551978",
+    "pmid": "31551978",
+    "pmcid": "PMC6743029",
+    "doi": "10.3389/fmicb.2019.02043",
+    "year": "2019",
+    "first_publication_date": "2019-09-06",
+    "journal": "Frontiers in microbiology",
+    "title": "SR-BI Interactome Analysis Reveals a Proviral Role for UGGT1 in Hepatitis C Virus Entry.",
+    "abstract": "Hepatitis C virus (HCV) entry is mediated by multiple co-receptors including scavenger receptor class B, type I (SR-BI). To elucidate the interactome of human SR-BI, we performed immunoprecipitation (IP) experiment coupled with mass spectrometry (MS) analysis. UDP-glucose:glycoprotein glucosyltransferase 1 (UGGT1), a key component of calnexin cycle involved in protein glycosylation, was identified as a SR-BI-interacting protein. Silencing UGGT1 or N-glycosylation inhibitor treatment reduced SR-BI protein level. Further study demonstrated that human SR-BI was N-glycosylated at nine asparagines. Moreover, HCV entry and infection were reduced by the absence of UGGT1. Interestingly, silencing SR-BI reduced protein stability of UGGT1 and protein quality control function mediated by UGGT1. Our finding not only identified UGGT1 as a HCV host factor, but also identified a UGGT1-mediated protein folding function for SR-BI.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39959296",
+    "pmid": "39959296",
+    "pmcid": "PMC11825303",
+    "doi": "10.21769/bioprotoc.5206",
+    "year": "2025",
+    "first_publication_date": "2025-02-05",
+    "journal": "Bio-protocol",
+    "title": "Cell-Sonar, an Easy and Low-cost Method to Track a Target Protein by Expression Changes of Specific Protein Markers.",
+    "abstract": "Different research methods aim to clarify the intracellular trafficking of target proteins or unknown pathways. Currently, existing methods are mostly complex and expensive, requiring expert knowledge. Detailed microscopy for protein co-localization detection or omic technologies, which provide holistic network data, are elaborate, mostly complex, and expensive to apply. Our protocol illustrates a method to track a target protein by detecting expression changes of user-selected marker proteins that directly or indirectly interact with the target. Modulation of protein expression indicates interactions between the target and marker protein. Even without co-localization analysis, the results of the protein expression change are the first insights into the target's fate. Moreover, the use of the cell-sonar is straightforward and affordable, and the results are rapidly available. Furthermore, this method could also be used to determine if and how pathways are affected by compounds added to the cells. In conclusion, our method is adaptable to a wide range of proteins, easy to apply, inexpensive, and expandable with substances that affect proteins. Key features • Easy-to-implement method to track intracellular proteins. • Marker protein expression change demonstrates protein interaction. • Combined data of all marker proteins is used to give an indirect overview of protein localization. • This method is also applicable to different compounds and thus provides information about protein induction or influence on pathways.",
+    "has_abstract": true,
+    "pub_types": [
+     "methods-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42064070",
+    "pmid": "42064070",
+    "pmcid": "PMC13124576",
+    "doi": "10.3389/fimmu.2026.1756668",
+    "year": "2026",
+    "first_publication_date": "2026-04-15",
+    "journal": "Frontiers in immunology",
+    "title": "Mouse TAPBPR shows functional similarity to human TAPBPR in shaping the MHC-I immunopeptidome.",
+    "abstract": "Human TAPBPR is known to function as a Major Histocompatibility Complex class I (MHC-I) peptide exchange catalyst that shapes the peptide repertoire presented to immune cells. However, investigations characterizing TAPBPR from other species are limited. Here, we characterize mouse TAPBPR, exploring its association partners in mouse cell lines and comparing its function to human TAPBPR. We find that mouse TAPBPR binds MHC-I and calnexin, with a notably sustained interaction with H2-Db compared to H2-Kb. We reveal that mouse TAPBPR restricts the peptide repertoire presented on H2-Db and H2-Kb on MC-38 cells. Intriguingly, mouse TAPBPR presence promotes the selection of peptides with a C-terminal methionine on H2-Kb. We reveal that in the presence of high-affinity peptides, mouse TAPBPR can promote loading of both H2-Db and H2-Kb. Furthermore, mouse TAPBPR efficiently loaded a peptide with a C-terminal methionine onto H2-Kb. Together, our findings suggest that mouse TAPBPR plays an important role in shaping the MHC-I immunopeptidome by functioning as a peptide editor, similar to its human counterpart.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"UGGT1\" OR \"Congenital disorder of glycosylation 2CC\"",
+    "query.intr": "\"methanol\" OR \"methyl alcohol\" OR \"MeOH\" OR \"carbinol\" OR \"wood spirit\" OR \"wood alcohol\" OR \"wood naphtha\" OR \"Methylalkohol\" OR \"spirit of wood\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a2e3993f355febe527ab61017ee711884ded7e328d982064fb314231cd280919",
+   "fetched_at_utc": "2026-11-20T18:06:58Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

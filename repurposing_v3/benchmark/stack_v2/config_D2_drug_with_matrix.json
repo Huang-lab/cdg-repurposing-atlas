@@ -1,0 +1,36 @@
+{
+ "library_dir": "/private/tmp/claude-502/-Users-kuan-lin-huang-Downloads-CDG/94fc41b8-0880-4ded-8b63-aa4aa9eeb637/scratchpad/repurposing/shared/library_v2",
+ "libraries": [
+  "L_drug"
+ ],
+ "adjacency": "/private/tmp/claude-502/-Users-kuan-lin-huang-Downloads-CDG/94fc41b8-0880-4ded-8b63-aa4aa9eeb637/scratchpad/repurposing/shared/library_v2/baseline_adjacency.csv.gz",
+ "max_listed_per_gene": 1500,
+ "C_grid": [
+  0.01,
+  0.1,
+  1.0
+ ],
+ "folds": 8,
+ "seed": 20261119,
+ "dev_truth": [
+  "/private/tmp/claude-502/-Users-kuan-lin-huang-Downloads-CDG/94fc41b8-0880-4ded-8b63-aa4aa9eeb637/scratchpad/repurposing/shared/truth_v2_dev.csv",
+  "/private/tmp/claude-502/-Users-kuan-lin-huang-Downloads-CDG/94fc41b8-0880-4ded-8b63-aa4aa9eeb637/scratchpad/repurposing/shared/library_v2/truth_cdg33_mapped.csv"
+ ],
+ "methods": [
+  {
+   "name": "targets",
+   "scores": "/private/tmp/claude-502/-Users-kuan-lin-huang-Downloads-CDG/94fc41b8-0880-4ded-8b63-aa4aa9eeb637/scratchpad/repurposing/baselines_v2/targets/results/scores_long.csv.gz",
+   "scope": "/private/tmp/claude-502/-Users-kuan-lin-huang-Downloads-CDG/94fc41b8-0880-4ded-8b63-aa4aa9eeb637/scratchpad/repurposing/baselines_v2/targets/results/scope.json"
+  },
+  {
+   "name": "accumulation_v2",
+   "scores": "/private/tmp/claude-502/-Users-kuan-lin-huang-Downloads-CDG/94fc41b8-0880-4ded-8b63-aa4aa9eeb637/scratchpad/repurposing/accumulation_v2/results/scores_long.csv.gz",
+   "scope": "/private/tmp/claude-502/-Users-kuan-lin-huang-Downloads-CDG/94fc41b8-0880-4ded-8b63-aa4aa9eeb637/scratchpad/repurposing/accumulation_v2/results/scope.json"
+  },
+  {
+   "name": "matrix",
+   "scores": "/private/tmp/claude-502/-Users-kuan-lin-huang-Downloads-CDG/94fc41b8-0880-4ded-8b63-aa4aa9eeb637/scratchpad/repurposing/baselines_v2/matrix/results/scores_long.csv.gz",
+   "scope": "/private/tmp/claude-502/-Users-kuan-lin-huang-Downloads-CDG/94fc41b8-0880-4ded-8b63-aa4aa9eeb637/scratchpad/repurposing/baselines_v2/matrix/results/scope.json"
+  }
+ ]
+}

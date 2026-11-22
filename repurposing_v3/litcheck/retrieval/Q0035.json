@@ -1,0 +1,417 @@
+{
+ "pair_id": "Q0035",
+ "gene": "VPS53",
+ "intervention_id": "N:757",
+ "intervention_name": "arginine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q5VIR6",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Vacuolar protein sorting-associated protein 53 homolog",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Pontocerebellar hypoplasia 2E"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16467",
+  "chebi_label": "L-arginine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "VPS53",
+   "Vacuolar protein sorting-associated protein 53 homolog"
+  ],
+  "intervention_terms": [
+   "arginine",
+   "L-arginine",
+   "L-Arginin",
+   "L-(+)-arginine",
+   "(S)-2-Amino-5-guanidinovaleric acid",
+   "(S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-(carbamimidamido)pentanoic acid"
+  ],
+  "condition_terms": [
+   "VPS53",
+   "Pontocerebellar hypoplasia 2E"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"VPS53\" OR \"Vacuolar protein sorting-associated protein 53 homolog\") AND TITLE_ABS:(\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "1ba5e1ee037ef95a6082afb12395ef3d9a655d18583bb4d4ae48efc43144a27e",
+   "fetched_at_utc": "2026-11-20T17:49:06Z"
+  },
+  "q2": {
+   "query": "(\"VPS53\" OR \"Vacuolar protein sorting-associated protein 53 homolog\") AND (\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 75,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "322d7584caac03c0bf13fc98e9898b4e9bd83239533ed55cb89877035f1ba462",
+   "fetched_at_utc": "2026-11-20T17:49:09Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41904574",
+    "pmid": "41904574",
+    "pmcid": "PMC13151324",
+    "doi": "10.1186/s13041-026-01294-2",
+    "year": "2026",
+    "first_publication_date": "2026-03-28",
+    "journal": "Molecular brain",
+    "title": "Platelet proteomic signatures of amyloid β-positive mild cognitive impairment and Alzheimer's disease.",
+    "abstract": "Early detection of Alzheimer's disease (AD) is critical for preventing disease progression. Blood platelets have emerged as a useful peripheral source for AD diagnosis. However, the identification of proteomics-based platelet biomarkers of mild cognitive impairment (MCI) and AD in relation to amyloid β (Aβ) deposition remains largely unexplored. In this study, we compared four groups from 18 participants: subjective memory impairment (SMI, n = 4) as cognitive normal controls, MCI without Aβ deposition (MCI-A(+), n = 5), MCI with Aβ deposition (MCI-A(-), n = 5), and AD (n = 4). We conducted in-depth platelet protein profiling using high-throughput LC-MS/MS with tandem mass tag labeling. Among the total 4,524 proteins detected, we identified both unique and overlapping differentially expressed proteins in MCI-A(+), MCI-A(-), and AD compared with SMI. Hierarchical clustering analysis revealed seven distinct patterns of proteomic alterations across groups. Functional network and gene ontology enrichment analyses indicated that each cluster was associated with specific processes, including platelet activation, AD, and apoptotic signaling pathways. Notably, upregulated proteins in MCI-A(-) and AD were linked to endomembrane system organization. Furthermore, we quantified the relative abundance of multiple protein candidates that were significantly altered in MCI-A(-) and AD compared with SMI and MCI-A(+). Our findings highlight several platelet proteins-ATP6V0C, AP4B1, RAB2B, PSMD9, FKBP1B, and mTOR-as potential molecular targets for predicting AD at the stage of MCI with Aβ deposition, providing new insights into amyloid-related neurodegeneration.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41300378",
+    "pmid": "41300378",
+    "pmcid": "PMC12649833",
+    "doi": "10.3390/biology14111589",
+    "year": "2025",
+    "first_publication_date": "2025-11-13",
+    "journal": "Biology",
+    "title": "Integrated Multi-Omics Analysis Reveals Stage-Specific Molecular Modules Regulating Uterine Function and Fecundity in Large White Pigs Across Reproductive Lifespan.",
+    "abstract": "This study systematically explored the regulatory mechanisms of uterine function across four reproductive stages: sexual maturity sow (SMS), low-yield sow (LYS), high-yield sow (HYS), and culled sow (CS) in Large White (LW) pigs through integrated transcriptomic, proteomic, and metabolomic analyses. Twelve healthy LW sows were selected, and uterine tissues were collected for multi-omics detection. Combined with bioinformatics analysis, molecular regulatory networks were constructed. Results showed that transcriptomics identified 12 types of alternative splicing and 1243 novel genes, which were enriched in energy metabolism and signal transduction pathways. Proteomics revealed 430 differentially co-expressed proteins, indicating high protein synthesis activity in the SMS stage and extracellular inflammatory characteristics in the CS stage. Metabolomics detected numerous differential metabolites, among which XTP and DHA ethyl ester were associated with high fecundity and aging, respectively. Integrated multi-omics analysis identified hub genes such as PLA2G4A, which influence reproductive performance by regulating inflammatory and metabolic balance, and clarified stage-specific \"gene-protein-metabolite\" modules. This study provides a molecular map for understanding dynamic changes in uterine function in Large White pigs and offers a theoretical basis for optimizing reproductive lifespan and breeding strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40560401",
+    "pmid": "40560401",
+    "pmcid": "PMC12367314",
+    "doi": "10.1091/mbc.e25-02-0084",
+    "year": "2025",
+    "first_publication_date": "2025-06-25",
+    "journal": "Molecular biology of the cell",
+    "title": "Phosphorylation of Golgin Imh1 by AMPK/Snf1 compromises Golgi compartmentalization by releasing Arl1-Imh1 axis.",
+    "abstract": "Golgins, coiled-coil proteins, are crucial for Golgi architecture and intracellular transport. Mammals have four GRIP-domain-containing Golgins, while budding yeast has a single conserved Golgin, Imh1. Imh1 is recruited to the Golgi membrane by the active small GTPase Arl1 via its GRIP domain. Despite extensive phosphorylation of Imh1 under various stress conditions observed in previous screenings, the biological significance and regulatory mechanisms of Imh1 phosphorylation remain unclear. This study reveals that Snf1, a yeast AMPK homologue, regulates the dissociation of the Arl1-Imh1 axis from the Golgi during glucose deprivation by phosphorylating Imh1 at Ser606, Ser802, and Ser804. The phosphomimetic mutant Imh1S606D,S802D,S804D mislocalizes away from the Golgi, while the phospho-deficient mutant Imh1S606A,S802A,S804A, prevents this mislocalization in an Arl1-dependent manner under glucose deprivation, indicating that this change is not due to Arl1 inactivation. We also provide evidence that AMPK/Snf1 associates with Imh1 and directly phosphorylates Imh1, resulting in conformational change. Furthermore, we demonstrate that AMPK/Snf1-regulated Imh1 phosphorylation impairs its ability to support SNARE recycling in ypt6Δ mutants and compromises Golgi homeostasis. Collectively, these findings reveal how AMPK/Snf1-mediated phosphorylation drives the disassembly of the Arl1-Imh1 axis from the Golgi in response to low-energy conditions, highlighting the critical role of Imh1 phosphorylation in regulating Golgi function.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41590488",
+    "pmid": "41590488",
+    "pmcid": "PMC12843039",
+    "doi": "10.3390/jof12010076",
+    "year": "2026",
+    "first_publication_date": "2026-01-20",
+    "journal": "Journal of fungi (Basel, Switzerland)",
+    "title": "Genomic Insights into Candidozyma auris Clade II: Comparative Phylogenomics and Structural Validation of Fluconazole Resistance Mechanisms.",
+    "abstract": "Candidozyma auris (formerly Candida auris) is an emerging multidrug-resistant fungal pathogen with confirmed cases in over 30 countries. Although whole-genome sequencing (WGS) analysis defined distinct clades during characterization of underlying genetic mechanism behind multidrug resistance, Clade II remains under-evaluated. In this study, a three-level comparative genomic strategy (Global, Clade, Phenotype) was employed by integration of unbiased genome-wide comparative SNP screening (GATK v4.1.9.0), targeted BLAST profiling (BLAST+ v2.17.0), and in silico protein analysis (ColabFold v1.5.5; DynaMut2 v2.0) for systematic evaluation of mechanisms of antifungal resistance in thirty-nine Clade II C. auris clinical isolates and fourteen reference strains. Global and clade-level analyses confirmed that all the clinical isolates belong to Clade II, according to phylogenetic clustering and mating type locus (MTL) conservation. At the phenotype level, a distinct subclade of fluconazole-resistant mutants was identified to have a heterogenous network of mutations in seven key enzymes associated with cell membrane dynamics and the metabolic stress response. Among these, four core mutations (TAC1B, CAN2, NIC96, PMA1) were confirmed as functional drivers based on strict criteria during multitier in silico protein analysis: cross-species conservation, surface exposure, active site proximity, thermodynamic stability, and protein interface interaction. On the other hand, three high-level fluconazole-resistant clinical isolates (≥128 μg/mL) that lacked these functional drivers were subjected to comprehensive subtractive genomic profiling analysis. The absence of coding mutations in validated resistance drivers, yeast orthologs, and convergent variants suggests that there is an alternative novel non-coding or regulatory mechanism behind fluconazole resistance. These findings highlight Clade II's evolutionary divergence into two distinct trajectories towards the development of a high level of fluconazole resistance: canonical protein alteration versus regulatory modulation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41315592",
+    "pmid": "41315592",
+    "pmcid": "PMC12663406",
+    "doi": "10.1038/s42003-025-09121-5",
+    "year": "2025",
+    "first_publication_date": "2025-11-28",
+    "journal": "Communications biology",
+    "title": "A proximity map of RAB GTPases delineates roles for RAB14 in EARP complex and UHRF1BP1 endosomal recruitments.",
+    "abstract": "RAB GTPases, the most abundant small GTPase family, regulate membrane trafficking, including cargo sorting, vesicle budding, transport, docking, and fusion. Guanine exchange factors and GTPase-activating proteins control their activity. Activated RABs recruit effectors to mediate trafficking, but identifying RAB-associated proteins is challenging due to the transient nature of their interactions. Recent proximity labeling techniques enable covalent tagging of nearby proteins, allowing for comprehensive mapping of RAB GTPases neighboring proteins. Here we report APEX2 proximity labeling of 23 human RABs and their neighboring proteomes. Bioinformatic analyses revealed proximal proteins for a broad range of RABs. Notably, we identified a novel interaction between RAB25 and DENND6A, with RAB25 overexpression promoting DENND6A recruitment to recycling endosomes. We also uncovered functional links between RAB14 and the EARP complex, as well as SHIP164 and its ortholog UHRF1BP1. Our dataset offers a valuable resource for exploring new functional connections between RAB GTPases and their associated proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39485829",
+    "pmid": "39485829",
+    "pmcid": "PMC11708910",
+    "doi": "10.1093/genetics/iyae178",
+    "year": "2025",
+    "first_publication_date": "2025-01-01",
+    "journal": "Genetics",
+    "title": "Leveraging a new data resource to define the response of Cryptococcus neoformans to environmental signals.",
+    "abstract": "Cryptococcus neoformans is an opportunistic fungal pathogen with a polysaccharide capsule that becomes greatly enlarged in the mammalian host and during in vitro growth under host-like conditions. To understand how individual environmental signals affect capsule size and gene expression, we grew cells in all combinations of 5 signals implicated in capsule size and systematically measured cell and capsule sizes. We also sampled these cultures over time and performed RNA-seq in quadruplicate, yielding 881 RNA-seq samples. Analysis of the resulting data sets showed that capsule induction in tissue culture medium, typically used to represent host-like conditions, requires the presence of either CO2 or exogenous cyclic AMP. Surprisingly, adding either of these pushes overall gene expression in the opposite direction from tissue culture media alone, even though both are required for capsule development. Another unexpected finding was that rich medium blocks capsule growth completely. Statistical analysis further revealed many genes whose expression is associated with capsule thickness; deletion of one of these significantly reduced capsule size. Beyond illuminating capsule induction, our massive, uniformly collected data set will be a significant resource for the research community.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41338459",
+    "pmid": "41338459",
+    "pmcid": "PMC12796746",
+    "doi": "10.1016/j.jbc.2025.110991",
+    "year": "2026",
+    "first_publication_date": "2025-12-01",
+    "journal": "The Journal of biological chemistry",
+    "title": "Profiling the TRPV4 ankyrin repeat domain interactome and its disruption by neuromuscular disease-causing mutations.",
+    "abstract": "The ankyrin repeat is one of the most abundant protein-protein interaction motifs in eukaryotes yet occurs in only a small number of ion channels. These channels are all members of the transient receptor potential (TRP) superfamily and contain prominent ankyrin repeat domains (ARDs) in their cytoplasmic N termini. In transient receptor potential vanilloid 4 (TRPV4), the importance of this domain has been highlighted by the finding that gain-of-function neuromuscular disease-causing missense mutations cluster on the ARD surface. Little is known currently about the extent of the TRPV4-ARD interactome, nor how it may be altered by disease-causing mutations. Here, we utilized a human proteome microarray to profile the ARD interactomes of WT and mutant TRPV4. Probing of the microarray with TRPV4WT-ARD revealed 78 interactors, including proteins related to ubiquitination and small GTPase signaling, such as the ubiquitin ligase NEDD4L and the RhoGEF ARHGEF10. In parallel experiments, we also identified the deubiquitinase OTUB2 as an interactor of the proximal N terminus. Comparison of the ARD interactomes of WT and mutant TRPV4 revealed 21 interactions affected by disease-causing mutations. Strikingly, one of these interactors, ARHGEF10, is also mutated in neuromuscular disease. Cell-based studies confirmed that ARHGEF10 exhibits a reduced capacity to coimmunoprecipitate with mutant TRPV4. Furthermore, calcium imaging studies demonstrated that ARHGEF10 overexpression suppressed TRPV4WT channel activity, but that this inhibition is abrogated by disease-causing mutations. Together, these findings provide insights into the functional roles of an ion channel ARD, as well as their disruption in disease, and offer a resource for future cell-based studies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36353974",
+    "pmid": "36353974",
+    "pmcid": "PMC10099382",
+    "doi": "10.1111/tra.12871",
+    "year": "2022",
+    "first_publication_date": "2022-12-01",
+    "journal": "Traffic (Copenhagen, Denmark)",
+    "title": "Developmental program-independent secretory granule degradation in larval salivary gland cells of Drosophila.",
+    "abstract": "Both constitutive and regulated secretion require cell organelles that are able to store and release the secretory cargo. During development, the larval salivary gland of Drosophila initially produces high amount of glue-containing small immature secretory granules, which then fuse with each other and reach their normal 3-3.5 μm in size. Following the burst of secretion, obsolete glue granules directly fuse with late endosomes or lysosomes by a process called crinophagy, which leads to fast degradation and recycling of the secretory cargo. However, hindering of endosome-to-TGN retrograde transport in these cells causes abnormally small glue granules which are not able to fuse with each other. Here, we show that loss of function of the SNARE genes Syntaxin 16 (Syx16) and Synaptobrevin (Syb), the small GTPase Rab6 and the GARP tethering complex members Vps53 and Scattered (Vps54) all involved in retrograde transport cause intense early degradation of immature glue granules via crinophagy independently of the developmental program. Moreover, silencing of these genes also provokes secretory failure and accelerated crinophagy during larval development. Our results provide a better understanding of the relations among secretion, secretory granule maturation and degradation and paves the way for further investigation of these connections in other metazoans.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35518571",
+    "pmid": "35518571",
+    "pmcid": "PMC9067583",
+    "doi": "10.1212/nxg.0000000000000677",
+    "year": "2022",
+    "first_publication_date": "2022-05-03",
+    "journal": "Neurology. Genetics",
+    "title": "Biallelic ATOH1 Gene Variant in Siblings With Pontocerebellar Hypoplasia, Developmental Delay, and Hearing Loss.",
+    "abstract": "Background and objectives To report on the novel association of biallelic variant in atonal basic helix-loop-helix transcription factor 1 (ATOH1) gene and pontocerebellar hypoplasia (PCH), severe global developmental delay, intellectual disability, and hearing loss in a family with 2 affected siblings. Methods A detailed clinical assessment and exome sequencing of peripheral blood sample were performed. Segregation analysis with Sanger sequencing and structural modeling of the variant was performed to support the pathogenicity of the variant. Results A homozygous missense variant (NM_005172.1:c.481C>G) in the ATOH1 gene was identified in the proband and his affected sister. The segregation analysis subsequently confirmed its segregation with an apparently recessive PCH in this family. ATOH1 encodes for the atonal basic helix-loop-helix (bHLH) transcription factor 1, a core transcription factor in the developing cerebellum, brainstem, and dorsal spinal cord, and in the ear. The identified variant results in the p.(Arg161Gly) amino acid substitution in the evolutionarily conserved DNA-binding bHLH domain of the ATOH1 protein. Biallelic missense variants in this domain were previously reported to result in disordered cerebellar development and hearing loss in animal models. In silico homology modeling revealed that p.Arg161Gly in ATOH1 protein probably disrupts a salt bridge with DNA backbone phosphate and increases the flexibility of the bHLH helix-both of which together affect the binding capability of the bHLH domain to the DNA. Discussion Based on the sequencing results and evidence from structural modeling of the identified variant, as well as with previous reports of ATOH1 gene disruption, we conclude that ATOH1 may represent a novel candidate gene associated with the phenotype of PCH, global developmental delay, and hearing loss in humans.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38347586",
+    "pmid": "38347586",
+    "pmcid": "PMC10863249",
+    "doi": "10.1186/s12920-024-01810-0",
+    "year": "2024",
+    "first_publication_date": "2024-02-13",
+    "journal": "BMC medical genomics",
+    "title": "Broadening the phenotype and genotype spectrum of novel mutations in pontocerebellar hypoplasia with a comprehensive molecular literature review.",
+    "abstract": "Background Pontocerebellar hypoplasia is an umbrella term describing a heterogeneous group of prenatal neurodegenerative disorders mostly affecting the pons and cerebellum, with 17 types associated with 25 genes. However, some types of PCH lack sufficient information, which highlights the importance of investigating and introducing more cases to further elucidate the clinical, radiological, and biochemical features of these disorders. The aim of this study is to provide an in-depth review of PCH and to identify disease genes and their inheritance patterns in 12 distinct Iranian families with clinically confirmed PCH. Methods Cases included in this study were selected based on their phenotypic and genetic information available at the Center for Comprehensive Genetic Services. Whole-exome sequencing (WES) was used to discover the underlying genetic etiology of participants' problems, and Sanger sequencing was utilized to confirm any suspected alterations. We also conducted a comprehensive molecular literature review to outline the genetic features of the various subtypes of PCH. Results This study classified and described the underlying etiology of PCH into three categories based on the genes involved. Twelve patients also were included, eleven of whom were from consanguineous parents. Ten different variations in 8 genes were found, all of which related to different types of PCH. Six novel variations were reported, including SEPSECS, TSEN2, TSEN54, AMPD2, TOE1, and CLP1. Almost all patients presented with developmental delay, hypotonia, seizure, and microcephaly being common features. Strabismus and elevation in lactate levels in MR spectroscopy were novel phenotypes for the first time in PCH types 7 and 9. Conclusions This study merges previously documented phenotypes and genotypes with unique novel ones. Due to the diversity in PCH, we provided guidance for detecting and diagnosing these heterogeneous groups of disorders. Moreover, since certain critical conditions, such as spinal muscular atrophy, can be a differential diagnosis, providing cases with novel variations and clinical findings could further expand the genetic and clinical spectrum of these diseases and help in better diagnosis. Therefore, six novel genetic variants and novel clinical and paraclinical findings have been reported for the first time. Further studies are needed to elucidate the underlying mechanisms and potential therapeutic targets for PCH.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32209057",
+    "pmid": "32209057",
+    "pmcid": "PMC7092478",
+    "doi": "10.1186/s12881-020-00998-z",
+    "year": "2020",
+    "first_publication_date": "2020-03-24",
+    "journal": "BMC medical genetics",
+    "title": "Novel variants underlying autosomal recessive intellectual disability in Pakistani consanguineous families.",
+    "abstract": "Background Intellectual disability (ID) is both a clinically diverse and genetically heterogeneous group of disorder, with an onset of cognitive impairment before the age of 18 years. ID is characterized by significant limitations in intellectual functioning and adaptive behaviour. The identification of genetic variants causing ID and neurodevelopmental disorders using whole-exome sequencing (WES) has proven to be successful. So far more than 1222 primary and 1127 candidate genes are associated with ID. Methods To determine pathogenic variants causative of ID in three unrelated consanguineous Pakistani families, we used a combination of WES, homozygosity-by-descent mapping, de-deoxy sequencing and bioinformatics analysis. Results Rare pathogenic single nucleotide variants identified by WES which passed our filtering strategy were confirmed by traditional Sanger sequencing and segregation analysis. Novel and deleterious variants in VPS53, GLB1, and MLC1, genes previously associated with variable neurodevelopmental anomalies, were found to segregate with the disease in the three families. Conclusions This study expands our knowledge on the molecular basis of ID as well as the clinical heterogeneity associated to different rare genetic causes of neurodevelopmental disorders. This genetic study could also provide additional knowledge to help genetic assessment as well as clinical and social management of ID in Pakistani families.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31998373",
+    "pmid": "31998373",
+    "pmcid": "PMC6965150",
+    "doi": "10.3389/fgene.2019.01320",
+    "year": "2019",
+    "first_publication_date": "2020-01-10",
+    "journal": "Frontiers in genetics",
+    "title": "SHU00238 Promotes Colorectal Cancer Cell Apoptosis Through miR-4701-3p and miR-4793-3p.",
+    "abstract": "Colorectal cancer is one of the most leading causes of death. Searching for new therapeutic targets for colorectal cancer is urgently needed. SHU00238, an isoxazole derivative, was reported to suppress colorectal tumor growth through microRNAs. But the underlying mechanisms still remain unknown. Here, we explored the mechanism of SHU00238 on colorectal cancer by RT-PCR, CCK-8, flow cytometry, mirTarBase, and GO enrichment analysis. We screened partial microRNAs regulated by SHU00238 in colorectal cancer cells. Furthermore, we identified that miR-4701-3p and miR-4793-3p can reverse the acceleration of SHU00238 on colorectal cancer cell apoptosis in HCT116 Cells. Finally, we found that SMARCA5, MBD3, VPS53, EHD4 are estimated to mediate the regulation of miR-4701-3p and miR-4793-3p on colorectal cancer cell apoptosis, which targets ATP-dependent chromatin remodeling pathway and endocytic recycling pathway. Taken together, our study reveals that SHU00238 promotes colorectal cancer cell apoptosis through miR-4701-3p and miR-4793-3p, which provide a potential drug target and therapeutic strategy for colorectal cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31208443",
+    "pmid": "31208443",
+    "pmcid": "PMC6572760",
+    "doi": "10.1186/s12964-019-0381-z",
+    "year": "2019",
+    "first_publication_date": "2019-06-17",
+    "journal": "Cell communication and signaling : CCS",
+    "title": "Novel interconnections of HOG signaling revealed by combined use of two proteomic software packages.",
+    "abstract": "Modern quantitative mass spectrometry (MS)-based proteomics enables researchers to unravel signaling networks by monitoring proteome-wide cellular responses to different stimuli. MS-based analysis of signaling systems usually requires an integration of multiple quantitative MS experiments, which remains challenging, given that the overlap between these datasets is not necessarily comprehensive. In a previous study we analyzed the impact of the yeast mitogen-activated protein kinase (MAPK) Hog1 on the hyperosmotic stress-affected phosphorylome. Using a combination of a series of hyperosmotic stress and kinase inhibition experiments, we identified a broad range of direct and indirect substrates of the MAPK. Here we re-evaluate this extensive MS dataset and demonstrate that a combined analysis based on two software packages, MaxQuant and Proteome Discoverer, increases the coverage of Hog1-target proteins by 30%. Using protein-protein proximity assays we show that the majority of new targets gained by this analysis are indeed Hog1-interactors. Additionally, kinetic profiles indicate differential trends of Hog1-dependent versus Hog1-independent phosphorylation sites. Our findings highlight a previously unrecognized interconnection between Hog1 signaling and the RAM signaling network, as well as sphingolipid homeostasis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34131250",
+    "pmid": "34131250",
+    "pmcid": "PMC8206103",
+    "doi": "10.1038/s41598-021-92089-z",
+    "year": "2021",
+    "first_publication_date": "2021-06-15",
+    "journal": "Scientific reports",
+    "title": "Quantitative proteomics analysis of glioblastoma cell lines after lncRNA HULC silencing.",
+    "abstract": "Glioblastoma multiforme (GBM) is a life-threatening brain tumor. This study aimed to identify potential targets of the long noncoding RNA (lncRNA) HULC that promoted the progression of GBM. Two U87 cell lines were constructed: HULC-siRNA and negative control (NC). Quantitative real-time PCR (qRT-PCR) was performed to validate the transfection efficiency of HULC silencing vector. Mass spectrometry (MS) was used to generate proteomic profiles for the two cell lines. Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) pathway enrichment analyses were performed to distinguish HULC-related genes and pathway mapping. Colony formation, Transwell, and wound-healing assays were used to investigate the functional effects of HULC knockdown on GBM. We identified 112 up-regulated proteins and 24 down-regulated proteins from a total of 4360 quantified proteins. GO enrichment illustrated that these proteins were mainly involved in organelle structure, catalysis, cell movement, and material metabolism. KEGG pathway analysis indicated that some of these proteins were significantly enriched in tight junction, metabolic pathways, and arachidonic acid metabolism. In vitro experiments demonstrated that HULC knockdown inhibited GBM cell proliferation, invasion, and migration. Our KEGG analyses revealed that PLA2G4A was a shared protein in several enriched pathways. HULC silencing significantly down-regulated the expression of PLA2G4A. Knockdown of HULC changed the proteomic characteristics of GBM and altered the behaviors of GBM cells. Specifically, we identified PLA2G4A as an HULC target in GBM. This study provides a new perspective on the mechanisms and potential drug targets of GBM treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30624672",
+    "pmid": "30624672",
+    "pmcid": "PMC6489419",
+    "doi": "10.1093/hmg/ddy423",
+    "year": "2019",
+    "first_publication_date": "2019-05-01",
+    "journal": "Human molecular genetics",
+    "title": "A neurodevelopmental disorder caused by mutations in the VPS51 subunit of the GARP and EARP complexes.",
+    "abstract": "Golgi-associated retrograde protein (GARP) and endosome-associated recycling protein (EARP) are related heterotetrameric complexes that associate with the cytosolic face of the trans-Golgi network and recycling endosomes, respectively. At these locations, GARP and EARP function to promote the fusion of endosome-derived transport carriers with their corresponding compartments. GARP and EARP share three subunits, VPS51, VPS52 and VPS53, and each has an additional complex-specific subunit, VPS54 or VPS50, respectively. The role of these complexes in human physiology, however, remains poorly understood. By exome sequencing, we have identified compound heterozygous mutations in the gene encoding the shared GARP/EARP subunit VPS51 in a 6-year-old patient with severe global developmental delay, microcephaly, hypotonia, epilepsy, cortical vision impairment, pontocerebellar abnormalities, failure to thrive, liver dysfunction, lower extremity edema and dysmorphic features. The mutation in one allele causes a frameshift that produces a longer but highly unstable protein that is degraded by the proteasome. In contrast, the other mutant allele produces a protein with a single amino acid substitution that is stable but assembles less efficiently with the other GARP/EARP subunits. Consequently, skin fibroblasts from the patient have reduced levels of fully assembled GARP and EARP complexes. Likely because of this deficiency, the patient's fibroblasts display altered distribution of the cation-independent mannose 6-phosphate receptor, which normally sorts acid hydrolases to lysosomes. Furthermore, a fraction of the patient's fibroblasts exhibits swelling of lysosomes. These findings thus identify a novel genetic locus for a neurodevelopmental disorder and highlight the critical importance of GARP/EARP function in cellular and organismal physiology.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"VPS53\" OR \"Pontocerebellar hypoplasia 2E\"",
+    "query.intr": "\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0133f679f96e00a6b737ca6ae9535c4e2d817afa7bdca5e7080afed15ab94ddc",
+   "fetched_at_utc": "2026-11-20T17:49:09Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,439 @@
+{
+ "pair_id": "Q0075",
+ "gene": "POMGNT1",
+ "intervention_id": "N:1217",
+ "intervention_name": "manganese atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q8WZA1",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2"
+   ],
+   "alternative_short": [
+    "GnT I.2"
+   ],
+   "recommended": "Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1",
+   "recommended_short": [
+    "POMGnT1"
+   ]
+  },
+  "gene_synonyms": [
+   "MGAT1.2"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3",
+   "Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3",
+   "Muscular dystrophy-dystroglycanopathy limb-girdle C3",
+   "Retinitis pigmentosa 76"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18291",
+  "chebi_label": "manganese atom",
+  "equivalence_group": "manganese"
+ },
+ "terms": {
+  "gene_terms": [
+   "POMGNT1",
+   "Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1",
+   "MGAT1.2",
+   "UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2",
+   "GnT I.2"
+  ],
+  "intervention_terms": [
+   "manganese atom",
+   "manganese",
+   "Mangan",
+   "manganum",
+   "manganeso"
+  ],
+  "condition_terms": [
+   "POMGNT1",
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3",
+   "Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3",
+   "Muscular dystrophy-dystroglycanopathy limb-girdle C3",
+   "Retinitis pigmentosa 76"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"POMGNT1\" OR \"Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1\" OR \"MGAT1.2\" OR \"UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2\" OR \"GnT I.2\") AND TITLE_ABS:(\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "dbe5078ad3668793671f651b2681e7ae682adfb213f7c7efbffde116b65ef93d",
+   "fetched_at_utc": "2026-11-20T17:52:51Z"
+  },
+  "q2": {
+   "query": "(\"POMGNT1\" OR \"Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1\" OR \"MGAT1.2\" OR \"UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2\" OR \"GnT I.2\") AND (\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 24,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "17d2bf6a2fe030bfc9de12ab8a92f2e06e90dc40152881b9e58b0c6ba390eb27",
+   "fetched_at_utc": "2026-11-20T17:52:52Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42689126",
+    "pmid": "42689126",
+    "pmcid": "PMC13536898",
+    "doi": "10.3389/fneur.2026.1878916",
+    "year": "2026",
+    "first_publication_date": "2026-08-19",
+    "journal": "Frontiers in neurology",
+    "title": "Glycosylation disorders in pediatric epilepsy: pathophysiology, imaging and precision therapy.",
+    "abstract": "Epilepsy is a common neurological disorder in children and about 30% of children with epilepsy develop drug-resistant epilepsy. Epilepsy resulting from genetic variations and structural brain abnormalities has been extensively studied. Based on the current evidence, however, glycosylation, a major post-translational modification on over 70% of human brain proteins, is necessary for the stability of neural networks. This article delves into the many aspects of glycosylation abnormalities in epilepsy, including impairing early neural development, affecting the transport and function of ion channels, disrupting synaptic receptor and vesicular transport, and exacerbating neuroinflammatory damage. At the same time, the relationship between glycosylation and epilepsy is bidirectional. Glycosylation disorders induce seizures and chronic seizures induce a glycomic remodeling of the brain. This forms a vicious cycle and becomes a \"background mechanism\" of susceptibility and drug resistance for epilepsy. Specific and individualized approaches to clinical management must be adopted, including substrate supplementation, the ketogenic diet, and new specific drugs, such as enzyme inhibitors, pharmacological chaperones, and gene therapy. Future studies should focus on combining multi-omics data with high resolution neuroimaging to gain insights into the spatiotemporal dynamics of glycosylation abnormalities; the development of more targeted drugs according to the level of post-translational modification; and the formulation of more precise intervention strategies involving pediatric patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40993721",
+    "pmid": "40993721",
+    "pmcid": "PMC12462111",
+    "doi": "10.1186/s13023-025-04016-4",
+    "year": "2025",
+    "first_publication_date": "2025-09-24",
+    "journal": "Orphanet journal of rare diseases",
+    "title": "Zebrafish models for congenital disorders of glycosylation (CDG): a systematic review.",
+    "abstract": "Glycosylation is a post-translational modification of proteins that involves the addition of glycan groups and is essential for their proper functionality. This highly complex process affects 70% of all human proteins. Mutations in genes involved in glycosylation pathways can lead to a group of rare genetic syndromes known as Congenital Disorders of Glycosylation (CDG). One of the workflows applied to study human diseases includes animal models, such as the zebrafish. This systematic review aims to explore the utility of the zebrafish model in studying congenital disorders of glycosylation. For this purpose, searches were conducted in PubMed, Web of Science, and Scopus using terms related to congenital disorders of glycosylation and zebrafish, covering studies published up to November 2024. A total of 36 articles were identified based on the inclusion criteria. The results provide a comprehensive overview of these studies. The analysis reveals that CDGs related to N-glycosylation are the most frequently studied, morpholinos are the predominant technique used, zebrafish glycosylation genes exhibit a high degree of homology with human genes, and zebrafish models successfully replicate many of the clinical features observed in human CDG patients. This review highlights that zebrafish is a valuable strategy for studying CDG, offering important insights into the pathophysiology of these disorders and contributing to the development of potential therapeutic approaches.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Systematic Review",
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39533428",
+    "pmid": "39533428",
+    "pmcid": "PMC11556128",
+    "doi": "10.1186/s13104-024-06981-8",
+    "year": "2024",
+    "first_publication_date": "2024-11-12",
+    "journal": "BMC research notes",
+    "title": "TraceEyeDisease: a web-based database for investigating trace elements and their imbalances in eye diseases.",
+    "abstract": "Eye diseases remain a significant global health concern, with trace elements crucial in maintaining ocular health and preventing ocular disorders. In ocular health, trace elements have been recognized as critical factors influencing the development and progression of multiple eye diseases. In this study, we conducted a thorough literature search through PubMed to acquire data concerning different eye diseases associated with trace elements. These diseases are essential in trace element imbalances or deficiencies in their progression. Our approach included a meticulous compilation of information from various databases, systematically integrated into a carefully curated database. In total, we identified 178 distinct genes that encode proteins linked to fourteen trace elements in this comprehensive list. A web-based database designed to formulate evidence-based hypotheses regarding the impact of trace element deficiency and imbalance on eye diseases was presented using Shiny R. This study underscores the vital role of trace elements in preserving ocular health. The Shiny R application facilitates subsequent investigations, fostering enhanced insights into public health, clinical practices, and eye disease research. The URL of TraceEyeDiseas is https://tredis.shinyapps.io/TraceEyeDisease/ .",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33825709",
+    "pmid": "33825709",
+    "pmcid": "PMC8025878",
+    "doi": "10.1107/s2059798321001261",
+    "year": "2021",
+    "first_publication_date": "2021-03-30",
+    "journal": "Acta crystallographica. Section D, Structural biology",
+    "title": "Crystal structures of β-1,4-N-acetylglucosaminyltransferase 2: structural basis for inherited muscular dystrophies.",
+    "abstract": "The canonical O-mannosylation pathway in humans is essential for the functional glycosylation of α-dystroglycan. Disruption of this post-translational modification pathway leads to congenital muscular dystrophies. The first committed step in the construction of a functional matriglycan structure involves the post-translational modification of α-dystroglycan. This is essential for binding extracellular matrix proteins and arenaviruses, and is catalyzed by β-1,4-N-acetylglucosaminyltransferase 2 (POMGNT2). While another glycosyl transferase, β-1,4-N-acetylglucosaminyltransferase 1 (POMGNT1), has been shown to be promiscuous in extending O-mannosylated sites, POMGNT2 has been shown to display significant primary amino-acid selectivity near the site of O-mannosylation. Moreover, several single point mutations in POMGNT2 have been identified in patients with assorted dystroglycanopathies such as Walker-Warburg syndrome and limb girdle muscular dystrophy. To gain insight into POMGNT2 function in humans, the enzyme was expressed as a soluble, secreted fusion protein by transient infection of HEK293 suspension cultures. Here, crystal structures of POMGNT2 (amino-acid residues 25-580) with and without UDP bound are reported. Consistent with a novel fold and a unique domain organization, no molecular-replacement model was available and phases were obtained through crystallization of a selenomethionine variant of the enzyme in the same space group. Tetragonal (space group P4212; unit-cell parameters a = b = 129.8, c = 81.6 Å, α = γ = β = 90°) crystals with UDP bound diffracted to 1.98 Å resolution and contained a single monomer in the asymmetric unit. Orthorhombic (space group P212121; unit-cell parameters a = 142.3, b = 153.9, c = 187.4 Å, α = γ = β = 90°) crystals were also obtained; they diffracted to 2.57 Å resolution and contained four monomers with differential glycosylation patterns and conformations. These structures provide the first rational basis for an explanation of the loss-of-function mutations and offer significant insights into the mechanics of this important human enzyme.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41651821",
+    "pmid": "41651821",
+    "pmcid": "PMC12987934",
+    "doi": "10.1038/s41467-026-69234-1",
+    "year": "2026",
+    "first_publication_date": "2026-02-06",
+    "journal": "Nature communications",
+    "title": "Molecular basis of collagen galactosylation by GLT25D1.",
+    "abstract": "GLT25D1 O-galactosylates hydroxylysine residues in collagen and is essential for collagen maturation and function. Dysfunctions of GLT25D1 cause various tissue disorders. Despite its biological significance, the action mechanism of GLT25D1 remains enigmatic. Here we report the cryo-EM structures of human GLT25D1 and its ternary complex with UDP and hydroxylated acceptor substrates, revealing a bi-lobe architecture for the GLT25D1 monomer that organizes into dimeric and hexameric oligomers. The N-lobe of GLT25D1 contains a high-affinity UDP-galactose binding site, and the C-lobe is the catalytic domain of the enzyme. The structures together with biochemical analyses unravel the key recognition of the consensus \"Hyl-Gly\" motif from collagen acceptor substrates and associated catalytic mechanism. We further demonstrate that GLT25D1 mutations linked to cerebral small vessel disease and musculoskeletal defects adversely affect its function via distinct mechanisms. Our findings elucidate the molecular mechanism underlying collagen glycosylation and provide a molecular framework for understanding GLT25D1-related diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35504880",
+    "pmid": "35504880",
+    "pmcid": "PMC9065035",
+    "doi": "10.1038/s41467-022-29833-0",
+    "year": "2022",
+    "first_publication_date": "2022-05-03",
+    "journal": "Nature communications",
+    "title": "Structural basis for the synthesis of the core 1 structure by C1GalT1.",
+    "abstract": "C1GalT1 is an essential inverting glycosyltransferase responsible for synthesizing the core 1 structure, a common precursor for mucin-type O-glycans found in many glycoproteins. To date, the structure of C1GalT1 and the details of substrate recognition and catalysis remain unknown. Through biophysical and cellular studies, including X-ray crystallography of C1GalT1 complexed to a glycopeptide, we report that C1GalT1 is an obligate GT-A fold dimer that follows a SN2 mechanism. The binding of the glycopeptides to the enzyme is mainly driven by the GalNAc moiety while the peptide sequence provides optimal kinetic and binding parameters. Interestingly, to achieve glycosylation, C1GalT1 recognizes a high-energy conformation of the α-GalNAc-Thr linkage, negligibly populated in solution. By imposing this 3D-arrangement on that fragment, characteristic of α-GalNAc-Ser peptides, C1GalT1 ensures broad glycosylation of both acceptor substrates. These findings illustrate a structural and mechanistic blueprint to explain glycosylation of multiple acceptor substrates, extending the repertoire of mechanisms adopted by glycosyltransferases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36634851",
+    "pmid": "36634851",
+    "pmcid": "PMC9950532",
+    "doi": "10.1016/j.jbc.2023.102890",
+    "year": "2023",
+    "first_publication_date": "2023-01-10",
+    "journal": "The Journal of biological chemistry",
+    "title": "Protein tyrosine phosphatase 69D is a substrate of protein O-mannosyltransferases 1-2 that is required for the wiring of sensory axons in Drosophila.",
+    "abstract": "Mutations in protein O-mannosyltransferases (POMTs) result in severe brain defects and congenital muscular dystrophies characterized by abnormal glycosylation of α-dystroglycan (α-Dg). However, neurological phenotypes of POMT mutants are not well understood, and the functional substrates of POMTs other than α-Dg remain unknown. Using a Drosophila model, here we reveal that Dg alone cannot account for the phenotypes of POMT mutants, and identify Protein tyrosine phosphatase 69D (PTP69D) as a gene interacting with POMTs in producing the abdomen rotation phenotype. Using RNAi-mediated knockdown, mutant alleles, and a dominant-negative form of PTP69D, we reveal that PTP69D is required for the wiring of larval sensory axons. We also found that PTP69D and POMT genes interact in this process, and that their interactions lead to complex synergistic or antagonistic effects on axon wiring phenotypes, depending on the mode of genetic manipulation. Using glycoproteomic approaches, we further characterized the glycosylation of the PTP69D transgenic construct expressed in genetic strains with different levels of POMT activity. We found that the PTP69D construct carries many O-linked mannose modifications when expressed in Drosophila with wild-type or ectopically upregulated expression of POMTs. These modifications were absent in POMT mutants, suggesting that PTP69D is a substrate of POMT-mediated O-mannosylation. Taken together, our results indicate that PTP69D is a novel functional substrate of POMTs that is required for axon connectivity. This mechanism of POMT-mediated regulation of receptor-type protein tyrosine phosphatase functions could potentially be conserved in mammals and may shed new light on the etiology of neurological defects in muscular dystrophies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "11742540",
+    "pmid": "11742540",
+    "pmcid": "PMC1222290",
+    "doi": "10.1042/0264-6021:3610153",
+    "year": "2002",
+    "first_publication_date": "2002-01-01",
+    "journal": "The Biochemical journal",
+    "title": "Cloning and expression of a novel UDP-GlcNAc:alpha-D-mannoside beta1,2-N-acetylglucosaminyltransferase homologous to UDP-GlcNAc:alpha-3-D-mannoside beta1,2-N-acetylglucosaminyltransferase I.",
+    "abstract": "A TBLASTN search with human UDP-GlcNAc:alpha-3-d-mannoside beta-1,2-N-acetylglucosaminyltransferase I (GnT I; EC 2.4.1.101) as a probe identified human and mouse Unigenes encoding a protein similar to human GnT I (34% identity over 340 amino acids). The recombinant protein converted Man(alpha1-6)[Man(alpha1-3)]Man(beta1-)O-octyl to Man(alpha1-6)[GlcNAc(beta1-2)Man(alpha1-3)]Man(beta1-)O-octyl, the reaction catalysed by GnT I. The enzyme also added GlcNAc to Man(alpha1-6)[GlcNAc(beta1-2)Man(alpha1-3)]Man(beta1-)O-octyl (the substrate for beta-1,2-N-acetylglucosaminyltransferase II), Man(alpha1-)O-benzyl [with K(m) values of approximately 0.3 and >30 mM for UDP-GlcNAc and Man(alpha1-)O-benzyl respectively] and the glycopeptide CYA[Man(alpha1-)O-T]AV (K(m) approximately 12 mM). The product formed with Man(alpha1-)O-benzyl was identified as GlcNAc(beta1-2)Man(alpha1-)O-benzyl by proton NMR spectroscopy. The enzyme was named UDP-GlcNAc:alpha-d-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2 (GnT I.2). The human gene mapped to chromosome 1. Northern-blot analysis showed a 3.3 kb message with a wide tissue distribution. The cDNA has a 1980 bp open reading frame encoding a 660 amino acid protein with a type-2 domain structure typical of glycosyltransferases. Man(beta1-)O-octyl, Man(beta1-)O-p-nitrophenyl and GlcNAc(beta1-2)Man(alpha1-6)[GlcNAc(beta1-2)Man(alpha1-3)]Man(beta1-4)GlcNAc(beta1-4)GlcNAc(beta1-)O-Asn were not acceptors, indicating that GnT I.2 is specific for alpha-linked terminal Man and does not have N-acetylglucosaminyltransferase III, IV, V, VII or VIII activities. CYA[Man(alpha1-)O-T]AV was between three and seven times more effective as an acceptor than the other substrates, suggesting that GnT I.2 may be responsible for the synthesis of the GlcNAc(beta1-2)Man(alpha1-)O-Ser/Thr moiety on alpha-dystroglycan and other O-mannosylated proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37156804",
+    "pmid": "37156804",
+    "pmcid": "PMC10167254",
+    "doi": "10.1038/s41398-023-02446-x",
+    "year": "2023",
+    "first_publication_date": "2023-05-08",
+    "journal": "Translational psychiatry",
+    "title": "Glycosylation and behavioral symptoms in neurological disorders.",
+    "abstract": "Glycosylation, the addition of glycans or carbohydrates to proteins, lipids, or other glycans, is a complex post-translational modification that plays a crucial role in cellular function. It is estimated that at least half of all mammalian proteins undergo glycosylation, underscoring its importance in the functioning of cells. This is reflected in the fact that a significant portion of the human genome, around 2%, is devoted to encoding enzymes involved in glycosylation. Changes in glycosylation have been linked to various neurological disorders, including Alzheimer's disease, Parkinson's disease, autism spectrum disorder, and schizophrenia. Despite its widespread occurrence, the role of glycosylation in the central nervous system remains largely unknown, particularly with regard to its impact on behavioral abnormalities in brain diseases. This review focuses on examining the role of three types of glycosylation: N-glycosylation, O-glycosylation, and O-GlcNAcylation, in the manifestation of behavioral and neurological symptoms in neurodevelopmental, neurodegenerative, and neuropsychiatric disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31427814",
+    "pmid": "31427814",
+    "pmcid": "PMC6820136",
+    "doi": "10.1038/s41589-019-0350-2",
+    "year": "2019",
+    "first_publication_date": "2019-08-19",
+    "journal": "Nature chemical biology",
+    "title": "Emerging structural insights into glycosyltransferase-mediated synthesis of glycans.",
+    "abstract": "Glycans linked to proteins and lipids play key roles in biology; thus, accurate replication of cellular glycans is crucial for maintaining function following cell division. The fact that glycans are not copied from genomic templates suggests that fidelity is provided by the catalytic templates of glycosyltransferases that accurately add sugars to specific locations on growing oligosaccharides. To form new glycosidic bonds, glycosyltransferases bind acceptor substrates and orient a specific hydroxyl group, frequently one of many, for attack of the donor sugar anomeric carbon. Several recent crystal structures of glycosyltransferases with bound acceptor substrates reveal that these enzymes have common core structures that function as scaffolds upon which variable loops are inserted to confer substrate specificity and correctly orient the nucleophilic hydroxyl group. The varied approaches for acceptor binding site assembly suggest an ongoing evolution of these loop regions provides templates for assembly of the diverse glycan structures observed in biology.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37884496",
+    "pmid": "37884496",
+    "pmcid": "PMC10603120",
+    "doi": "10.1038/s41413-023-00293-6",
+    "year": "2023",
+    "first_publication_date": "2023-10-26",
+    "journal": "Bone research",
+    "title": "Glycobiology in osteoclast differentiation and function.",
+    "abstract": "Glycans, either alone or in complex with glycan-binding proteins, are essential structures that can regulate cell biology by mediating protein stability or receptor dimerization under physiological and pathological conditions. Certain glycans are ligands for lectins, which are carbohydrate-specific receptors. Bone is a complex tissue that provides mechanical support for muscles and joints, and the regulation of bone mass in mammals is governed by complex interplay between bone-forming cells, called osteoblasts, and bone-resorbing cells, called osteoclasts. Bone erosion occurs when bone resorption notably exceeds bone formation. Osteoclasts may be activated during cancer, leading to a range of symptoms, including bone pain, fracture, and spinal cord compression. Our understanding of the role of protein glycosylation in cells and tissues involved in osteoclastogenesis suggests that glycosylation-based treatments can be used in the management of diseases. The aims of this review are to clarify the process of bone resorption and investigate the signaling pathways mediated by glycosylation and their roles in osteoclast biology. Moreover, we aim to outline how the lessons learned about these approaches are paving the way for future glycobiology-focused therapeutics.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31936666",
+    "pmid": "31936666",
+    "pmcid": "PMC7014118",
+    "doi": "10.3390/ijms21020437",
+    "year": "2020",
+    "first_publication_date": "2020-01-09",
+    "journal": "International journal of molecular sciences",
+    "title": "3D Structure and Function of Glycosyltransferases Involved in N-glycan Maturation.",
+    "abstract": "Glycosylation is the most ubiquitous post-translational modification in eukaryotes. N-glycan is attached to nascent glycoproteins and is processed and matured by various glycosidases and glycosyltransferases during protein transport. Genetic and biochemical studies have demonstrated that alternations of the N-glycan structure play crucial roles in various physiological and pathological events including progression of cancer, diabetes, and Alzheimer's disease. In particular, the formation of N-glycan branches regulates the functions of target glycoprotein, which are catalyzed by specific N-acetylglucosaminyltransferases (GnTs) such as GnT-III, GnT-IVs, GnT-V, and GnT-IX, and a fucosyltransferase, FUT8s. Although the 3D structures of all enzymes have not been solved to date, recent progress in structural analysis of these glycosyltransferases has provided insights into substrate recognition and catalytic reaction mechanisms. In this review, we discuss the biological significance and structure-function relationships of these enzymes.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27604308",
+    "pmid": "27604308",
+    "pmcid": "PMC5091046",
+    "doi": "10.1093/brain/aww221",
+    "year": "2016",
+    "first_publication_date": "2016-11-01",
+    "journal": "Brain : a journal of neurology",
+    "title": "Advantages and pitfalls of an extended gene panel for investigating complex neurometabolic phenotypes.",
+    "abstract": "Neurometabolic disorders are markedly heterogeneous, both clinically and genetically, and are characterized by variable neurological dysfunction accompanied by suggestive neuroimaging or biochemical abnormalities. Despite early specialist input, delays in diagnosis and appropriate treatment initiation are common. Next-generation sequencing approaches still have limitations but are already enabling earlier and more efficient diagnoses in these patients. We designed a gene panel targeting 614 genes causing inborn errors of metabolism and tested its diagnostic efficacy in a paediatric cohort of 30 undiagnosed patients presenting with variable neurometabolic phenotypes. Genetic defects that could, at least partially, explain observed phenotypes were identified in 53% of cases. Where biochemical abnormalities pointing towards a particular gene defect were present, our panel identified diagnoses in 89% of patients. Phenotypes attributable to defects in more than one gene were seen in 13% of cases. The ability of in silico tools, including structure-guided prediction programmes to characterize novel missense variants were also interrogated. Our study expands the genetic, clinical and biochemical phenotypes of well-characterized (POMGNT1, TPP1) and recently identified disorders (PGAP2, ACSF3, SERAC1, AFG3L2, DPYS). Overall, our panel was accurate and efficient, demonstrating good potential for applying similar approaches to clinically and biochemically diverse neurometabolic disease cohorts.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29606283",
+    "pmid": "29606283",
+    "pmcid": "PMC5959770",
+    "doi": "10.1016/j.tig.2018.03.002",
+    "year": "2018",
+    "first_publication_date": "2018-03-29",
+    "journal": "Trends in genetics : TIG",
+    "title": "Perspectives on Glycosylation and Its Congenital Disorders.",
+    "abstract": "Congenital disorders of glycosylation (CDG) are a rapidly expanding group of metabolic disorders that result from abnormal protein or lipid glycosylation. They are often difficult to clinically diagnose because they broadly affect many organs and functions and lack clinical uniformity. However, recent technological advances in next-generation sequencing have revealed a treasure trove of new genetic disorders, expanded the knowledge of known disorders, and showed a critical role in infectious diseases. More comprehensive genetic tools specifically tailored for mammalian cell-based models have revealed a critical role for glycosylation in pathogen-host interactions, while also identifying new CDG susceptibility genes. We highlight recent advancements that have resulted in a better understanding of human glycosylation disorders, perspectives for potential future therapies, and mysteries for which we continue to seek new insights and solutions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"POMGNT1\" OR \"Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3\" OR \"Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3\" OR \"Muscular dystrophy-dystroglycanopathy limb-girdle C3\" OR \"Retinitis pigmentosa 76\"",
+    "query.intr": "\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "3fd2e544f34ac0f3f74fac35955c6b5e6f77e993615b0c1f9698e82615c58807",
+   "fetched_at_utc": "2026-11-20T17:52:52Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

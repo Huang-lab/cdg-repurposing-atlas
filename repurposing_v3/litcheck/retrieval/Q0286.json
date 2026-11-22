@@ -1,0 +1,424 @@
+{
+ "pair_id": "Q0286",
+ "gene": "GALNT14",
+ "intervention_id": "N:1201",
+ "intervention_name": "lysine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q96FL9",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 14",
+    "Protein-UDP acetylgalactosaminyltransferase 14",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14"
+   ],
+   "alternative_short": [
+    "GalNAc-T14",
+    "pp-GaNTase 14"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 14",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": []
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18019",
+  "chebi_label": "L-lysine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT14",
+   "Polypeptide N-acetylgalactosaminyltransferase 14",
+   "Polypeptide GalNAc transferase 14",
+   "Protein-UDP acetylgalactosaminyltransferase 14",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14",
+   "GalNAc-T14",
+   "pp-GaNTase 14"
+  ],
+  "intervention_terms": [
+   "lysine",
+   "L-lysine",
+   "lysina",
+   "L-Lysin",
+   "lysinum",
+   "Lysine acid",
+   "(2S)-2,6-diaminohexanoic acid",
+   "(S)-lysine",
+   "6-ammonio-L-norleucine"
+  ],
+  "condition_terms": [
+   "GALNT14"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT14\" OR \"Polypeptide N-acetylgalactosaminyltransferase 14\" OR \"Polypeptide GalNAc transferase 14\" OR \"Protein-UDP acetylgalactosaminyltransferase 14\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14\" OR \"GalNAc-T14\" OR \"pp-GaNTase 14\") AND TITLE_ABS:(\"lysine\" OR \"L-lysine\" OR \"lysina\" OR \"L-Lysin\" OR \"lysinum\" OR \"Lysine acid\" OR \"(2S)-2,6-diaminohexanoic acid\" OR \"(S)-lysine\" OR \"6-ammonio-L-norleucine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "dd65279bc89f9c1e1dcf84923915d34de2fe0315c7e0c0eefa450ce31f26ef7f",
+   "fetched_at_utc": "2026-11-20T18:06:02Z"
+  },
+  "q2": {
+   "query": "(\"GALNT14\" OR \"Polypeptide N-acetylgalactosaminyltransferase 14\" OR \"Polypeptide GalNAc transferase 14\" OR \"Protein-UDP acetylgalactosaminyltransferase 14\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14\" OR \"GalNAc-T14\" OR \"pp-GaNTase 14\") AND (\"lysine\" OR \"L-lysine\" OR \"lysina\" OR \"L-Lysin\" OR \"lysinum\" OR \"Lysine acid\" OR \"(2S)-2,6-diaminohexanoic acid\" OR \"(S)-lysine\" OR \"6-ammonio-L-norleucine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 102,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "aab2587b0a5d3fac6ebb1472d77b60bb46ebea0eb7f7e3a9ac4e1a24770b7e6f",
+   "fetched_at_utc": "2026-11-20T18:06:11Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41008983",
+    "pmid": "41008983",
+    "pmcid": "PMC12466758",
+    "doi": "10.3390/antiox14091077",
+    "year": "2025",
+    "first_publication_date": "2025-09-02",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "The Intersection of Glycosylation and Ferroptosis in Cancer.",
+    "abstract": "Ferroptosis, an iron-dependent form of regulated cell death characterized by lipid peroxidation, has emerged as a critical mechanism in cancer biology and therapy. Aberrant glycosylation is a hallmark of cancer, influencing cellular processes from proliferation to immune evasion. Recent evidence has revealed previously underappreciated crosstalk between glycosylation and ferroptosis in cancer cells, where specific glycosylation modifications can determine cellular susceptibility to ferroptotic cell death. This review summarizes the current understanding of how N-linked glycosylation, O-linked glycosylation, and glycosaminoglycan biosynthesis modulate sensitivity to ferroptosis in various cancers. We examine the molecular mechanisms underlying glycosylation-dependent ferroptosis regulation, including the roles of key glycosyltransferases and glycan structures in the oxidative stress response. Furthermore, we discuss the therapeutic potential of targeting the glycosylation-ferroptosis axis for cancer treatment in this emerging field.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40870030",
+    "pmid": "40870030",
+    "pmcid": "PMC12385310",
+    "doi": "10.3390/genes16080983",
+    "year": "2025",
+    "first_publication_date": "2025-08-20",
+    "journal": "Genes",
+    "title": "Replication of the GWAS-Identified GALNT13 rs10196189 Polymorphism in Relation to Speed-Power Elite Active Athlete Status and Multidimensional Phenotypic Differences in Chinese Han Males: A Pilot Study.",
+    "abstract": "Background/Objectives: Previous multi-ethnic genome-wide association studies (GWAS) have identified the GALNT13 rs10196189 polymorphism as a potential genetic marker linked to sprint-power performance. However, its relevance in East Asian populations, particularly the Han Chinese, remains untested. This study aimed to replicate the association of rs10196189 with elite sprint-power athlete status in Han Chinese males and examine its potential influence on physical performance traits and tissue-specific gene regulation. Methods: A total of 188 healthy Han Chinese males (49 elite sprint-power athletes and 139 non-athletic controls) were genotyped using the TaqMan assay. Assessments included strength, sprint, jump, anaerobic power, DXA-derived body composition, and muscle ultrasound. Logistic regression and ROC analyses evaluated the predictive value of rs10196189. Linear regression models adjusted for age and BMI tested genotype-phenotype associations. Tissue expression and functional networks were analyzed using GTEx and HumanBase databases. Results: The G allele frequency was significantly higher in athletes (12.2%) than in controls (5.4%, p = 0.042). Dominant and additive models effectively predicted athlete status (OR = 2.53-2.58, p < 0.05). Although most traits showed no significant associations post-correction, medial gastrocnemius thickness showed a nominal association (β = 0.371, p = 0.011). Functional analyses revealed high GALNT13 expression in brain tissue and co-expression networks enriched in synaptic signaling and glycosylation pathways. Conclusions: This is the first study to validate the association of GALNT13 rs10196189 with elite athletic status in Han Chinese males. Findings provide novel population-specific evidence and propose tissue-specific glycosylation and neural mechanisms as pathways linking this variant to sprint-power phenotypes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40083861",
+    "pmid": "40083861",
+    "pmcid": "PMC11904754",
+    "doi": "10.3892/mco.2025.2832",
+    "year": "2025",
+    "first_publication_date": "2025-03-05",
+    "journal": "Molecular and clinical oncology",
+    "title": "Mechanism of the GALNT family proteins in regulating tumorigenesis and development of lung cancer (Review).",
+    "abstract": "Lung cancer is one of the most common and lethal malignant tumors. Currently, surgical resection is the most effective treatment for early-stage lung cancer, and often results in favorable recovery outcomes. Therefore, early detection and control of lung cancer occurrence, invasion and metastasis are crucial for improving patient survival rates. Identifying tumor markers for lung cancer plays a vital role in facilitating early detection and control of its progression. The GALNT family proteins are enzymes that regulate the initial step in mucin O-glycan synthesis. It has been revealed that the expression of polypeptide N-acetyl-galactosamine-transferase (GALNT) family members is dysregulated in various tumors, and is closely associated with tumorigenesis, tumor cell growth, metastasis, adhesion, and serves as an important early indicator of tumor development. The present review compiles and analyzes findings concerning the role of GALNT family proteins in regulating lung cancer, with the goals of elucidating their mechanisms in lung cancer occurrence and progression and providing insights for improving the prognosis and therapeutic treatment of patients with lung cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39305520",
+    "pmid": "39305520",
+    "pmcid": "PMC11570773",
+    "doi": "10.1002/cac2.12610",
+    "year": "2024",
+    "first_publication_date": "2024-09-21",
+    "journal": "Cancer communications (London, England)",
+    "title": "Altered glycosylation in cancer: molecular functions and therapeutic potential.",
+    "abstract": "Glycosylation, a key mode of protein modification in living organisms, is critical in regulating various biological functions by influencing protein folding, transportation, and localization. Changes in glycosylation patterns are a significant feature of cancer, are associated with a range of pathological activities in cancer-related processes, and serve as critical biomarkers providing new targets for cancer diagnosis and treatment. Glycoproteins like human epidermal growth factor receptor 2 (HER2) for breast cancer, alpha-fetoprotein (AFP) for liver cancer, carcinoembryonic antigen (CEA) for colon cancer, and prostate-specific antigen (PSA) for prostate cancer are all tumor biomarkers approved for clinical use. Here, we introduce the diversity of glycosylation structures and newly discovered glycosylation substrate-glycosylated RNA (glycoRNA). This article focuses primarily on tumor metastasis, immune evasion, metabolic reprogramming, aberrant ferroptosis responses, and cellular senescence to illustrate the role of glycosylation in cancer. Additionally, we summarize the clinical applications of protein glycosylation in cancer diagnostics, treatment, and multidrug resistance. We envision a promising future for the clinical applications of protein glycosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37892181",
+    "pmid": "37892181",
+    "pmcid": "PMC10604983",
+    "doi": "10.3390/biom13101499",
+    "year": "2023",
+    "first_publication_date": "2023-10-10",
+    "journal": "Biomolecules",
+    "title": "Revisiting Concurrent Radiation Therapy, Temozolomide, and the Histone Deacetylase Inhibitor Valproic Acid for Patients with Glioblastoma-Proteomic Alteration and Comparison Analysis with the Standard-of-Care Chemoirradiation.",
+    "abstract": "Background Glioblastoma (GBM) is the most common brain tumor with an overall survival (OS) of less than 30% at two years. Valproic acid (VPA) demonstrated survival benefits documented in retrospective and prospective trials, when used in combination with chemo-radiotherapy (CRT). Purpose The primary goal of this study was to examine if the differential alteration in proteomic expression pre vs. post-completion of concurrent chemoirradiation (CRT) is present with the addition of VPA as compared to standard-of-care CRT. The second goal was to explore the associations between the proteomic alterations in response to VPA/RT/TMZ correlated to patient outcomes. The third goal was to use the proteomic profile to determine the mechanism of action of VPA in this setting. Materials and methods Serum obtained pre- and post-CRT was analyzed using an aptamer-based SOMAScan® proteomic assay. Twenty-nine patients received CRT plus VPA, and 53 patients received CRT alone. Clinical data were obtained via a database and chart review. Tests for differences in protein expression changes between radiation therapy (RT) with or without VPA were conducted for individual proteins using two-sided t-tests, considering p-values of <0.05 as significant. Adjustment for age, sex, and other clinical covariates and hierarchical clustering of significant differentially expressed proteins was carried out, and Gene Set Enrichment analyses were performed using the Hallmark gene sets. Univariate Cox proportional hazards models were used to test the individual protein expression changes for an association with survival. The lasso Cox regression method and 10-fold cross-validation were employed to test the combinations of expression changes of proteins that could predict survival. Predictiveness curves were plotted for significant proteins for VPA response (p-value < 0.005) to show the survival probability vs. the protein expression percentiles. Results A total of 124 proteins were identified pre- vs. post-CRT that were differentially expressed between the cohorts who received CRT plus VPA and those who received CRT alone. Clinical factors did not confound the results, and distinct proteomic clustering in the VPA-treated population was identified. Time-dependent ROC curves for OS and PFS for landmark times of 20 months and 6 months, respectively, revealed AUC of 0.531, 0.756, 0.774 for OS and 0.535, 0.723, 0.806 for PFS for protein expression, clinical factors, and the combination of protein expression and clinical factors, respectively, indicating that the proteome can provide additional survival risk discrimination to that already provided by the standard clinical factors with a greater impact on PFS. Several proteins of interest were identified. Alterations in GALNT14 (increased) and CCL17 (decreased) (p = 0.003 and 0.003, respectively, FDR 0.198 for both) were associated with an improvement in both OS and PFS. The pre-CRT protein expression revealed 480 proteins predictive for OS and 212 for PFS (p < 0.05), of which 112 overlapped between OS and PFS. However, FDR-adjusted p values were high, with OS (the smallest p value of 0.586) and PFS (the smallest p value of 0.998). The protein PLCD3 had the lowest p-value (p = 0.002 and 0.0004 for OS and PFS, respectively), and its elevation prior to CRT predicted superior OS and PFS with VPA administration. Cancer hallmark genesets associated with proteomic alteration observed with the administration of VPA aligned with known signal transduction pathways of this agent in malignancy and non-malignancy settings, and GBM signaling, and included epithelial-mesenchymal transition, hedgehog signaling, Il6/JAK/STAT3, coagulation, NOTCH, apical junction, xenobiotic metabolism, and complement signaling. Conclusions Differential alteration in proteomic expression pre- vs. post-completion of concurrent chemoirradiation (CRT) is present with the addition of VPA. Using pre- vs. post-data, prognostic proteins emerged in the analysis. Using pre-CRT data, potentially predictive proteins were identified. The protein signals and hallmark gene sets associated with the alteration in the proteome identified between patients who received VPA and those who did not, align with known biological mechanisms of action of VPA and may allow for the identification of novel biomarkers associated with outcomes that can help advance the study of VPA in future prospective trials.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39457593",
+    "pmid": "39457593",
+    "pmcid": "PMC11505293",
+    "doi": "10.3390/biomedicines12102280",
+    "year": "2024",
+    "first_publication_date": "2024-10-08",
+    "journal": "Biomedicines",
+    "title": "Polycystic Ovary Syndrome and Ferroptosis: Following Ariadne's Thread.",
+    "abstract": "Background: Recent literature suggests that ferroptosis (FPT) may be a key player in polycystic ovary syndrome (PCOS) pathogenesis, but the underlying mechanism(s) remain(s) unclear. Aim: Therefore, herein, we made an effort to reproduce the molecular signature of the syndrome by including FPT and exploring novel drug targets for PCOS. Methods: (a) Our previously constructed PCOS interactions molecular network was extended with the addition of FPT-associated genes (interaction score above 0.7) and (b) gene set enrichment analysis was performed so as to detect over-represented KEGG pathways. Results: The updated interactome includes 140 molecules, 20 of which are predicted/novel, with an interaction score of 7.3, and 12 major hubs. Moreover, we identified 16 over-represented KEGG pathways, with FPT being the most overexpressed pathway. The FPT subnetwork is connected with the PCOS network through KDM1A. Conclusions: FPT cell death is involved in PCOS development, as its major hub TP53 was shown to be the most important hub in the whole PCOS interactome, hence representing a prioritized drug target.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41170318",
+    "pmid": "41170318",
+    "pmcid": "PMC12568457",
+    "doi": "10.3389/fragi.2025.1509267",
+    "year": "2025",
+    "first_publication_date": "2025-10-15",
+    "journal": "Frontiers in aging",
+    "title": "Exploring the involvement of ferroptosis-associated genes and pathways in mesenchymal stem cell aging through bioinformatics analysis.",
+    "abstract": "Mesenchymal stem cells (MSCs) exhibit self-renewal and multipotent differentiation capabilities, and play roles in tissue repair and regeneration. However, age-related alterations can impair MSCs functions, potentially contributing to accelerated aging processes. Ferroptosis, a regulated form of cell death involving iron-mediated lipid peroxidation, is implicated in age-related diseases, although its specific role in MSCs aging remains unclear. Herein, the GSE68374 dataset was analyzed to obtain ferroptosis-related differentially expressed genes (FRDEGs). Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) pathway analyses were performed, and potential drugs targeting FRDEGs were predicted. Protein-protein interaction (PPI) analysis was conducted and hub genes were identified, which were validated using two independent datasets. Furthermore, an integrated regulatory network of kinases, transcription factors (TFs), and microRNAs was constructed. A total of 131 FRDEGs were screened, which were involved in cellular responses to starvation, oxidative stress, lipid metabolism, cellular senescence, ferroptosis, and cancer pathways. Among twenty hub genes, eight key FRDEGs, including activating transcription factor 3 (ATF3), Enhancer of zeste homolog 2 (EZH2), synuclein alpha (SNCA), prostaglandin-endoperoxide synthase 2 (PTGS2), NADPH oxidase 4 (NOX4), cyclin-dependent kinase inhibitor 2A (CDKN2A), sequestosome 1 (SQSTM1), and interleukin 6 (IL6), were similarly regulated across external datasets, and the expression of these genes was also confirmed by qRT-PCR. These findings highlight the pivotal role of these genes in MSCs aging and ferroptosis, suggesting that targeting them could enhance MSCs regenerative capacity and mitigate the progression of aging-related alterations in MSCs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36949462",
+    "pmid": "36949462",
+    "pmcid": "PMC10035225",
+    "doi": "10.1186/s12885-023-10740-6",
+    "year": "2023",
+    "first_publication_date": "2023-03-23",
+    "journal": "BMC cancer",
+    "title": "Comprehensive analyses of A 12-metabolism-associated gene signature and its connection with tumor metastases in clear cell renal cell carcinoma.",
+    "abstract": "Background The outcomes of patients with clear cell renal cell carcinoma (ccRCC) were dreadful due to lethal local recurrence and distant metastases. Accumulating evidence suggested that ccRCC was considered a metabolic disease and metabolism-associated genes (MAGs) exerted essential functions in tumor metastases. Thus, this study intends to seek whether the dysregulated metabolism promotes ccRCC metastases and explores underlying mechanisms. Method Weighted gene co-expression network analysis (WGCNA) was employed based on 2131 MAGs to select genes mostly associated with ccRCC metastases for subsequent univariate Cox regression. On this basis, least absolute shrinkage and selection operator (LASSO) regression and multivariate Cox regression were employed to create a prognostic signature based on the cancer genome atlas kidney renal clear cell carcinoma (TCGA-KIRC) cohort. The prognostic signature was confirmed using E-MTAB-1980 and GSE22541 cohorts. Kaplan-Meier, receiver operating characteristic (ROC) curve, and univariate and multivariate Cox regression were applied to detect the predictability and independence of the signature in ccRCC patients. Functional enrichment analyses, immune cell infiltration examinations, and somatic variant investigations were employed to detect the biological roles of the signature. Result A 12-gene-metabolism-associated prognostic signature, termed the MAPS by our team, was constructed. According to the MAPS, patients were divided into low- and high-risk subgroups and high-risk patients displayed inferior outcomes. The MAPS was validated as an independent and reliable biomarker in ccRCC patients for forecasting the prognosis and progression of ccRCC patients. Functionally, the MAPS was closely associated with metabolism dysregulation, tumor metastases, and immune responses in which the high-risk tumors were in an immunosuppressive status. Besides, high-risk patients benefited more from immunotherapy and held a higher tumor mutation burden (TMB) than low-risk patients. Conclusion The 12-gene MAPS with prominent biological roles could independently and reliably forecast the outcomes of ccRCC patients, and provide clues to uncover the latent mechanism in which dysregulated metabolism controlled ccRCC metastases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40209466",
+    "pmid": "40209466",
+    "pmcid": "PMC12005278",
+    "doi": "10.1016/j.psj.2025.105043",
+    "year": "2025",
+    "first_publication_date": "2025-03-15",
+    "journal": "Poultry science",
+    "title": "Exploring the effects of feeding methods on the growth and meat flavor of Wenchang chicken.",
+    "abstract": "Wenchang chicken, renowned for its high-quality meat, is the economic meat breed in Hainan Province, China. This study compared cage-rearing (CR) and free-range (FR) groups in terms of growth performance, slaughter performance, meat quality, IMP (inosine monophosphate) content, AAs, FAs, serum lipid metabolites, and transcriptomic and metabolomic analyses. The CR group showed increased body weight, live weight, and abdominal fat but lower leg muscle percentage and breast muscle redness, suggesting flavor differences. CR chickens had higher IMP, threonine (Thr), and pentadecanoic, oleic, and linoleic acids, while glutamate (Glu) and alpha-linolenic acid were lower compared to FR. Glycine was elevated, but histidine, myristic, and tricosanoic acids were lower in CR leg muscle. Serum analysis revealed higher total cholesterol (TC), triglycerides (TG), high-density lipoprotein (HDL), lipoprotein lipase (LPL), hormone-sensitive lipase (HSL), fatty acid synthase (FAS), thyroid-stimulating hormone (TSH), leptin (LEP), and adiponectin (ADP) in the CR group. Transcriptomic and metabolomic studies identified 252 differentially expressed genes and 34 metabolites linked to metabolic pathways. In summary, CR system can improve production performance, FR system is considered more flavorful. The results can act as a theoretical basis for selecting a suitable rearing method for this unique breed.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42729074",
+    "pmid": "42729074",
+    "pmcid": "PMC13561738",
+    "doi": "10.21037/tau-2026-0435",
+    "year": "2026",
+    "first_publication_date": "2026-07-30",
+    "journal": "Translational andrology and urology",
+    "title": "Integrated transcriptome analysis and machine learning to construct a homeostatic model of acetylation for bladder cancer and validate the key gene CES1.",
+    "abstract": "Background Bladder cancer (BLCA) is one of the most common malignant tumors of the urinary system. Protein acetylation (PA) plays a critical role in regulating multiple biological processes (BPs), cellular homeostasis, and cancer-related signaling pathways. This study aimed to construct a homeostatic model of acetylation for BLCA using integrated transcriptome analysis and machine learning and to validate the key gene CES1. Methods RNA sequencing (RNA-seq) and clinical data were obtained from The Cancer Genome Atlas (TCGA) and Gene Expression Omnibus (GEO) databases. Acetylation-related differentially expressed genes (DEGs) in BLCA were screened using differential expression analysis (DEA). An acetylation homeostatic model was constructed via univariate, machine learning-based least absolute shrinkage and selection operator (LASSO) and multivariate Cox regression analyses, followed by validation in multiple cohorts. Single-cell RNA-seq analysis was used to explore gene expression patterns in diverse cell types. Enrichment analysis (EA), immune infiltration, and drug sensitivity analysis (DSA) were performed to characterize molecular features of different risk groups. Finally, the biological function of CES1 as the key gene was verified by in vitro knockdown experiments. Results We established a robust acetylation homeostatic model consisting of five genes, which effectively predicted overall survival (OS) and served as an independent prognostic factor in BLCA. High-risk patients showed significantly poorer prognosis, distinct immune infiltration profiles, and differential drug sensitivity. CES1 was identified and validated as the key gene in this model, which was highly expressed in BLCA and associated with poor prognosis. Knockdown of CES1 markedly suppressed cell proliferation, invasion, and migration, and reduced intracellular coenzyme A (CoA) levels, thereby regulating PA homeostasis. Conclusions We developed and validated a novel acetylation homeostatic model for survival stratification and personalized treatment guidance in BLCA, based on integrated transcriptome analysis and machine learning. CES1 is closely associated with intracellular CoA levels and the malignant progression of BLCA. Its potential association with PA homeostasis requires further mechanistic validation, and it may act as a candidate therapeutic biomarker for BLCA.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42159682",
+    "pmid": "42159682",
+    "pmcid": "PMC13375833",
+    "doi": "10.1007/s00216-026-06540-z",
+    "year": "2026",
+    "first_publication_date": "2026-05-20",
+    "journal": "Analytical and bioanalytical chemistry",
+    "title": "Integrated data-independent acquisition and thermal proteome profiling for proteomic characterization of lamotrigine-treated MCF-7 cells.",
+    "abstract": "Lamotrigine, a clinically approved anticonvulsant, has recently gained interest for its potential anticancer effects. However, the molecular mechanisms underlying its activity in breast cancer remain poorly understood. Here, an integrated mass spectrometry-based proteomic strategy combining data-independent acquisition (DIA) and thermal proteome profiling (TPP) was applied to investigate the cellular effects and potential targets of lamotrigine in the human breast cancer cell line MCF-7. The DIA-based quantitative approach identified 6622 proteins, of which 142 were significantly modulated following lamotrigine exposure. Differentially expressed proteins were mainly associated with mitochondrial energy metabolism, chromatin organization, and protein translation. TPP experiments identified significant thermal stability alterations in ABRAXAS2, MT-CYB, TMEM97, and MTA2 upon lamotrigine treatment. Notably, both DIA and TPP analyses highlighted mitochondrial alterations, with consistent involvement of MT-CYB, suggesting mitochondrial dysfunction as a potential central mechanism of lamotrigine's action. Overall, these findings characterize proteome-level alterations induced by lamotrigine and support its further evaluation in breast cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37434783",
+    "pmid": "37434783",
+    "pmcid": "PMC10332306",
+    "doi": "10.3389/fcimb.2023.1198115",
+    "year": "2023",
+    "first_publication_date": "2023-06-26",
+    "journal": "Frontiers in cellular and infection microbiology",
+    "title": "Transcriptomic identification of genes expressed in invasive S. aureus diabetic foot ulcer infection.",
+    "abstract": "Introduction Infection in diabetic foot ulcers (DFUs) is one of the major complications associated with patients with diabetes. Staphylococcus aureus is the most common offending pathogen in patients with infected DFU. Previous studies have suggested the application of species-specific antibodies against S. aureus for diagnosis and monitoring treatment response. Early and accurate identification of the main pathogen is critical for management of DFU infection. Understanding the host immune response against species-specific infection may facilitate diagnosis and may suggest potential intervention options to promote healing infected DFUs. We sought to investigate evolving host transcriptome associated with surgical treatment of S. aureus- infected DFU. Methods This study compared the transcriptome profile of 21 patients with S. aureus- infected DFU who underwent initial foot salvage therapy with irrigation and debridement followed by intravenous antibiotic therapy. Blood samples were collected at the recruitment (0 weeks) and 8 weeks after therapy to isolate peripheral blood mononuclear cells (PBMCs). We analyzed the PBMC expression of transcriptomes at two different time points (0 versus 8 weeks). Subjects were further divided into two groups at 8 weeks: healed (n = 17, 80.95%) versus non-healed (n = 4, 19.05%) based on the wound healing status. DESeq2 differential gene analysis was performed. Results and discussion An increased expression of IGHG1, IGHG2, IGHG3, IGLV3-21, and IGLV6-57 was noted during active infection at 0 weeks compared with that at 8 weeks. Lysine- and arginine-rich histones (HIST1H2AJ, HIST1H2AL, HIST1H2BM, HIST1H3B, and HIST1H3G) were upregulated at the initial phase of active infection at 0 weeks. CD177 and RRM2 were also upregulated at the initial phase of active infection (0 weeks) compared with that at 8 weeks of follow-up. Genes of heat shock protein members (HSPA1A, HSPE1, and HSP90B1) were high in not healed patients compared with that in healed patients 8 weeks after therapy. The outcome of our study suggests that the identification of genes evolution based on a transcriptomic profiling could be a useful tool for diagnosing infection and assessing severity and host immune response to therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38072908",
+    "pmid": "38072908",
+    "pmcid": "PMC10711040",
+    "doi": "10.1038/s41392-023-01720-0",
+    "year": "2023",
+    "first_publication_date": "2023-12-10",
+    "journal": "Signal transduction and targeted therapy",
+    "title": "Targeting epigenetic and posttranslational modifications regulating ferroptosis for the treatment of diseases.",
+    "abstract": "Ferroptosis, a unique modality of cell death with mechanistic and morphological differences from other cell death modes, plays a pivotal role in regulating tumorigenesis and offers a new opportunity for modulating anticancer drug resistance. Aberrant epigenetic modifications and posttranslational modifications (PTMs) promote anticancer drug resistance, cancer progression, and metastasis. Accumulating studies indicate that epigenetic modifications can transcriptionally and translationally determine cancer cell vulnerability to ferroptosis and that ferroptosis functions as a driver in nervous system diseases (NSDs), cardiovascular diseases (CVDs), liver diseases, lung diseases, and kidney diseases. In this review, we first summarize the core molecular mechanisms of ferroptosis. Then, the roles of epigenetic processes, including histone PTMs, DNA methylation, and noncoding RNA regulation and PTMs, such as phosphorylation, ubiquitination, SUMOylation, acetylation, methylation, and ADP-ribosylation, are concisely discussed. The roles of epigenetic modifications and PTMs in ferroptosis regulation in the genesis of diseases, including cancers, NSD, CVDs, liver diseases, lung diseases, and kidney diseases, as well as the application of epigenetic and PTM modulators in the therapy of these diseases, are then discussed in detail. Elucidating the mechanisms of ferroptosis regulation mediated by epigenetic modifications and PTMs in cancer and other diseases will facilitate the development of promising combination therapeutic regimens containing epigenetic or PTM-targeting agents and ferroptosis inducers that can be used to overcome chemotherapeutic resistance in cancer and could be used to prevent other diseases. In addition, these mechanisms highlight potential therapeutic approaches to overcome chemoresistance in cancer or halt the genesis of other diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42288157",
+    "pmid": "42288157",
+    "pmcid": "PMC13333300",
+    "doi": "10.1016/j.molmet.2026.102400",
+    "year": "2026",
+    "first_publication_date": "2026-06-13",
+    "journal": "Molecular metabolism",
+    "title": "Cross-talk between glycosylation pathways: Mechanistic insights and implications for human diseases.",
+    "abstract": "Glycosylation encompasses a broad spectrum of post-translational modifications (PTMs) that shape protein stability, spatial organization, and function. Traditionally, it is classified into two major categories: complex glycosylation within the secretory pathway - including N-glycosylation, mucin-type O-glycosylation, glycosaminoglycans (GAGs), and glycolipids - which generate structurally stable and long-lived modifications; and O-GlcNAcylation, a highly dynamic modification of nucleocytoplasmic and mitochondrial proteins that rapidly responds to metabolic and environmental cues. While this dichotomous framework has guided our understanding of glycan biology, emerging evidence now reveals that glycosylations are functionally interconnected through shared metabolic substrates, and regulatory circuits. Here, we revisit this classical classification and integrate it into a modern, systems-level view of glycosylation. We highlight the nucleotide sugar UDP-N-acetylglucosamine (UDP-GlcNAc) as a metabolic node reflecting cellular nutrient status and fuelling both complex glycan synthesis and O-GlcNAcylation. UDP-GlcNAc pool fluctuations drive coordinated remodeling across glycosylation pathways, and dysregulation of this hub is associated with diverse human diseases. We discuss how O-GlcNAcylation functions as a supplementary regulatory PTM, modulating glycosylation-related enzymes and proteins through both direct effects on their interactions, stability, localisation and activity, and via broader transcriptional and epigenetic programs, thereby dynamically controlling otherwise stable glycosylation processes. Examples from metabolic, cardiovascular, neurological diseases, cancer and congenital disorders of glycosylation (CDGs) illustrate how perturbations in one glycosylation pathway propagate through the glycosylation network, reshaping cellular identity and disease trajectories. We support a paradigm in which glycosylation operates as an integrated regulatory framework linking metabolism, signaling, and extracellular architecture, providing new perspectives for disease stratification and therapeutic intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42793167",
+    "pmid": "42793167",
+    "pmcid": "PMC13604374",
+    "doi": "10.3390/biom16091335",
+    "year": "2026",
+    "first_publication_date": "2026-09-14",
+    "journal": "Biomolecules",
+    "title": "Integrated Multi-Omic Analyses Reveal Gender-Specific Molecular Mechanisms Regulating Growth and Muscle Development in Zhongshan Partridge Ducks.",
+    "abstract": "Zhongshan Partridge duck is a unique indigenous dual-purpose waterfowl native to China's Pearl River Delta. This once endangered breed has been restored through conserved breeding. Its slow growth and low breast muscle yield limit industrial application, and obvious sexual dimorphism in pectoral muscle growth and metabolism lacks systematic molecular explanation. Herein, we combined GWAS, pectoral RNA-seq and untargeted metabolome to dissect regulatory networks of growth and carcass traits using 365 standardized ducks. Ten growth and carcass phenotypes were collected, and the Gompertz model fitted growth trajectories with mean R2 > 0.98. Critical trait-related genes, including FTO, ACVR2B and IGFBP3, were identified by GWAS. We detected 313 differentially expressed genes (DEGs) showed differentially expressed pattern between high- and low-breast-weight groups in males and 309 DEGs in females. Distinct sex-specific metabolic patterns were observed: males depended on pentose phosphate and glycine-serine-threonine pathways for muscle protein deposition, whereas females utilized fatty acid β-oxidation for energy and lipid control. Lipid gene ECHS1 and growth factor PRDM16 were identified as candidate regulators mediating sexually dimorphic breast muscle development. Joint enrichment of DEGs and differentially expressed metabolites (DEMs) pinpointed key pathways for myogenesis. This study elucidates multi-level sexual dimorphism in duck pectoral development, supplies molecular markers for indigenous duck conservation and breeding, and advances our understanding of poultry growth regulation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT14\"",
+    "query.intr": "\"lysine\" OR \"L-lysine\" OR \"lysina\" OR \"L-Lysin\" OR \"lysinum\" OR \"Lysine acid\" OR \"(2S)-2,6-diaminohexanoic acid\" OR \"(S)-lysine\" OR \"6-ammonio-L-norleucine\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "909dc4c6c1682f923ea5cc9f825f2e5fa1c1d7f513dc78a89461339dc78808cf",
+   "fetched_at_utc": "2026-11-20T18:06:11Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

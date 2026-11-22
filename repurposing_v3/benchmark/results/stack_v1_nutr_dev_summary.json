@@ -1,0 +1,212 @@
+{
+  "n_library": 1572,
+  "n_universe_genes": 3380,
+  "seed": 20261119,
+  "nboot": 10000,
+  "nperm": 10000,
+  "coverage": {
+    "positives_total": 246,
+    "positives_covered": 143,
+    "fraction": 0.5813008130081301,
+    "uncovered_reasons": {
+      "intervention_outside_method_library": 86,
+      "intervention_not_in_library": 17
+    },
+    "by_class": {
+      "chaperone_or_stabilizer": {
+        "total": 4,
+        "covered": 0
+      },
+      "cofactor_or_vitamin_responsive": {
+        "total": 45,
+        "covered": 43
+      },
+      "detox_or_scavenger": {
+        "total": 38,
+        "covered": 13
+      },
+      "other": {
+        "total": 28,
+        "covered": 11
+      },
+      "product_replacement_or_bypass": {
+        "total": 75,
+        "covered": 64
+      },
+      "substrate_reduction_or_blocking": {
+        "total": 49,
+        "covered": 5
+      },
+      "transport_or_uptake_support": {
+        "total": 7,
+        "covered": 7
+      }
+    },
+    "strict_only": {
+      "total": 43,
+      "covered": 18
+    }
+  },
+  "skill": {
+    "n_covered_positives": 143,
+    "n_genes": 67,
+    "n_clusters": 39,
+    "mpr": 0.21256828413316958,
+    "mpr_ci": [
+      0.11294981218950684,
+      0.3896424349446368
+    ],
+    "mpr_cluster_balanced": 0.3631270022902437,
+    "auc_equivalent": 0.7874317158668305,
+    "gene_shuffle": {
+      "p": 1.0,
+      "null_mean": 0.09603830250538267,
+      "null_ci": [
+        0.09536424135660777,
+        0.09672325130340398
+      ]
+    },
+    "topk": {
+      "1": {
+        "recall": 0.06993006993006994,
+        "ci": [
+          0.02666666666666667,
+          0.15625
+        ],
+        "expected_random": 0.0006361323155216285,
+        "fold": 109.93006993006993
+      },
+      "5": {
+        "recall": 0.2097902097902098,
+        "ci": [
+          0.1411746661854926,
+          0.35714285714285715
+        ],
+        "expected_random": 0.0031806615776081423,
+        "fold": 65.95804195804196
+      },
+      "10": {
+        "recall": 0.2517482517482518,
+        "ci": [
+          0.18045015890241065,
+          0.3974358974358974
+        ],
+        "expected_random": 0.006361323155216285,
+        "fold": 39.57482517482518
+      },
+      "25": {
+        "recall": 0.4965034965034965,
+        "ci": [
+          0.2954491341991342,
+          0.6117226890756303
+        ],
+        "expected_random": 0.015903307888040712,
+        "fold": 31.22013986013986
+      },
+      "100": {
+        "recall": 0.6783216783216783,
+        "ci": [
+          0.39472419028340083,
+          0.8406817781948271
+        ],
+        "expected_random": 0.06361323155216285,
+        "fold": 10.663216783216784
+      }
+    },
+    "mpr_strict_only": 0.5038167938931298,
+    "n_strict_covered": 18
+  },
+  "baselines": {
+    "popularity": {
+      "baseline_mpr": 0.2035645652057865,
+      "mean_diff": 0.009003718927383051,
+      "diff_ci": [
+        -0.05314131222103843,
+        0.15088439832651865
+      ],
+      "p_better": 0.6060393960603939
+    },
+    "adjacency": {
+      "baseline_mpr": 0.43521237032687415,
+      "mean_diff": -0.22264408619370452,
+      "diff_ci": [
+        -0.3411720284263483,
+        -0.015902015744274828
+      ],
+      "p_better": 0.014498550144985502
+    }
+  },
+  "by_class": {
+    "cofactor_or_vitamin_responsive": {
+      "n": 43,
+      "mpr": 0.12328392212556957,
+      "top10": 0.3488372093023256
+    },
+    "detox_or_scavenger": {
+      "n": 13,
+      "mpr": 0.04832158935212371,
+      "top10": 0.07692307692307693
+    },
+    "other": {
+      "n": 11,
+      "mpr": 0.0986294240111034,
+      "top10": 0.36363636363636365
+    },
+    "product_replacement_or_bypass": {
+      "n": 64,
+      "mpr": 0.32329934001272265,
+      "top10": 0.21875
+    },
+    "substrate_reduction_or_blocking": {
+      "n": 5,
+      "mpr": 0.21151399491094147,
+      "top10": 0.2
+    },
+    "transport_or_uptake_support": {
+      "n": 7,
+      "mpr": 0.23346055979643765,
+      "top10": 0.14285714285714285
+    }
+  },
+  "by_library": {
+    "N": {
+      "n": 143,
+      "mpr": 0.21256828413316958,
+      "top10": 0.2517482517482518
+    }
+  },
+  "contraindicated": {
+    "n_covered": 38,
+    "assessable": true,
+    "mean_pct": 0.16082429355832328,
+    "fraction_in_top10pct": 0.7368421052631579,
+    "mannwhitney_p": 0.03536028832211839
+  },
+  "gate": {
+    "G1_power": true,
+    "G2_skill": false,
+    "G3_beats_baselines": false,
+    "G4_enrichment": true,
+    "G5_safety": true,
+    "min_covered": 20,
+    "verdict": "not validated"
+  },
+  "label": "stack v1 dev (in sample)",
+  "inputs": {
+    "scores": "<build-tree>/benchmark_v2/stack_v1/nutr/scores_long.csv.gz",
+    "scope": {
+      "genes_file": "universe_genes.txt",
+      "libraries": [
+        "L_nutr"
+      ],
+      "mechanism_classes": [
+        "stacked"
+      ],
+      "notes": "combined ranker trained on dev only"
+    },
+    "truth": [
+      "<build-tree>/shared/truth_v2_dev.csv",
+      "<build-tree>/shared/library_v2/truth_cdg33_mapped.csv"
+    ]
+  }
+}

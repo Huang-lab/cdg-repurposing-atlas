@@ -1,0 +1,162 @@
+{
+ "pair_id": "Q0297",
+ "gene": "PGAP3",
+ "intervention_id": "N:1328",
+ "intervention_name": "pantothenate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q96FM1",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "COS16 homolog",
+    "Gene coamplified with ERBB2 protein",
+    "PER1-like domain-containing protein 1",
+    "Post-GPI attachment to proteins factor 3"
+   ],
+   "alternative_short": [
+    "hCOS16"
+   ],
+   "recommended": "GPI-specific phospholipase A2-like PGAP3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "CAB2",
+   "PERLD1"
+  ],
+  "uniprot_disorders": [
+   "Hyperphosphatasia with impaired intellectual development syndrome 4"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:7916",
+  "chebi_label": "pantothenic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PGAP3",
+   "GPI-specific phospholipase A2-like PGAP3",
+   "CAB2 gene",
+   "CAB2 deficiency",
+   "PERLD1",
+   "COS16 homolog",
+   "Gene coamplified with ERBB2 protein",
+   "PER1-like domain-containing protein 1",
+   "Post-GPI attachment to proteins factor 3",
+   "hCOS16"
+  ],
+  "intervention_terms": [
+   "pantothenate",
+   "pantothenic acid",
+   "3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid",
+   "N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine"
+  ],
+  "condition_terms": [
+   "PGAP3",
+   "Hyperphosphatasia with impaired intellectual development syndrome 4"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PGAP3\" OR \"GPI-specific phospholipase A2-like PGAP3\" OR \"CAB2 gene\" OR \"CAB2 deficiency\" OR \"PERLD1\" OR \"COS16 homolog\" OR \"Gene coamplified with ERBB2 protein\" OR \"PER1-like domain-containing protein 1\" OR \"Post-GPI attachment to proteins factor 3\" OR \"hCOS16\") AND TITLE_ABS:(\"pantothenate\" OR \"pantothenic acid\" OR \"3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid\" OR \"N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7b58b306f3a2836c1152c574fb4f123eed9557e2bf9076ff97fae823b8c100c9",
+   "fetched_at_utc": "2026-11-20T18:06:32Z"
+  },
+  "q2": {
+   "query": "(\"PGAP3\" OR \"GPI-specific phospholipase A2-like PGAP3\" OR \"CAB2 gene\" OR \"CAB2 deficiency\" OR \"PERLD1\" OR \"COS16 homolog\" OR \"Gene coamplified with ERBB2 protein\" OR \"PER1-like domain-containing protein 1\" OR \"Post-GPI attachment to proteins factor 3\" OR \"hCOS16\") AND (\"pantothenate\" OR \"pantothenic acid\" OR \"3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid\" OR \"N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "254be5011c6e564b26e1027e58e01ee20e91f454ee305391c8ae5c9388299ed6",
+   "fetched_at_utc": "2026-11-20T18:06:36Z"
+  },
+  "n_records": 2,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29205472",
+    "pmid": "29205472",
+    "pmcid": "PMC5847115",
+    "doi": "10.1002/ana.25110",
+    "year": "2017",
+    "first_publication_date": "2017-12-01",
+    "journal": "Annals of neurology",
+    "title": "Progressive deafness-dystonia due to SERAC1 mutations: A study of 67 cases.",
+    "abstract": "Objective 3-Methylglutaconic aciduria, dystonia-deafness, hepatopathy, encephalopathy, Leigh-like syndrome (MEGDHEL) syndrome is caused by biallelic variants in SERAC1. Methods This multicenter study addressed the course of disease for each organ system. Metabolic, neuroradiological, and genetic findings are reported. Results Sixty-seven individuals (39 previously unreported) from 59 families were included (age range = 5 days-33.4 years, median age = 9 years). A total of 41 different SERAC1 variants were identified, including 20 that have not been reported before. With the exception of 2 families with a milder phenotype, all affected individuals showed a strikingly homogeneous phenotype and time course. Severe, reversible neonatal liver dysfunction and hypoglycemia were seen in >40% of all cases. Starting at a median age of 6 months, muscular hypotonia (91%) was seen, followed by progressive spasticity (82%, median onset = 15 months) and dystonia (82%, 18 months). The majority of affected individuals never learned to walk (68%). Seventy-nine percent suffered hearing loss, 58% never learned to speak, and nearly all had significant intellectual disability (88%). Magnetic resonance imaging features were accordingly homogenous, with bilateral basal ganglia involvement (98%); the characteristic \"putaminal eye\" was seen in 53%. The urinary marker 3-methylglutaconic aciduria was present in virtually all patients (98%). Supportive treatment focused on spasticity and drooling, and was effective in the individuals treated; hearing aids or cochlear implants did not improve communication skills. Interpretation MEGDHEL syndrome is a progressive deafness-dystonia syndrome with frequent and reversible neonatal liver involvement and a strikingly homogenous course of disease. Ann Neurol 2017;82:1004-1015.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Multicenter Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27452435",
+    "pmid": "27452435",
+    "pmcid": "PMC11583243",
+    "doi": "10.1016/j.placenta.2016.05.010",
+    "year": "2016",
+    "first_publication_date": "2016-05-30",
+    "journal": "Placenta",
+    "title": "Comprehensive RNA profiling of villous trophoblast and decidua basalis in pregnancies complicated by preterm birth following intra-amniotic infection.",
+    "abstract": "Introduction We performed RNA sequencing with the primary goal of discovering key placental villous trophoblast (VT) and decidua basalis (DB) transcripts differentially expressed in intra-amniotic infection (IAI)-induced preterm birth (PTB). Methods RNA was extracted from 15 paired VT and DB specimens delivered of women with: 1) spontaneous PTB in the setting of amniocentesis-proven IAI and histological chorioamnionitis (n = 5); 2) spontaneous idiopathic PTB (iPTB, n = 5); and 3) physiologic term pregnancy (n = 5). RNA sequencing was performed using the Illumina HiSeq 2500 platform, and a spectrum of computational tools was used for gene prioritization and pathway analyses. Results In the VT specimens, 128 unique long transcripts and 7 mature microRNAs differed significantly between pregnancies complicated by IAI relative to iPTB (FDR<0.1). The up-regulated transcripts included many characteristic of myeloblast-derived cells, and bioinformatic analyses revealed enrichment for multiple pathways associated with acute inflammation. In an expanded cohort including additional IAI and iPTB specimens, the expression of three proteins (cathepsin S, lysozyme, and hexokinase 3) and two microRNAs (miR-133a and miR-223) was validated using immunohistochemistry and quantitative PCR, respectively. In the DB specimens, only 11 long transcripts and no microRNAs differed significantly between IAI cases and iPTB controls (FDR<0.1). Comparison of the VT and DB specimens in each clinical scenario revealed signatures distinguishing these placental regions. Discussion IAI is associated with a transcriptional signature consistent with acute inflammation in the villous trophoblast. The present findings illuminate novel signaling pathways involved in IAI, and suggest putative therapeutic targets and potential biomarkers associated with this condition.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PGAP3\" OR \"Hyperphosphatasia with impaired intellectual development syndrome 4\"",
+    "query.intr": "\"pantothenate\" OR \"pantothenic acid\" OR \"3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid\" OR \"N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "71e80901c154d6c489cfef8abe161642e2d174afeb8afd90029e83cc36024055",
+   "fetched_at_utc": "2026-11-20T18:06:36Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,425 @@
+{
+ "pair_id": "Q0283",
+ "gene": "NANS",
+ "intervention_id": "N:1542",
+ "intervention_name": "ubiquinone",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NR45",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase",
+    "N-acetylneuraminic acid phosphate synthase",
+    "Sialic acid phosphate synthase",
+    "Sialic acid synthase"
+   ],
+   "alternative_short": [
+    "NANS"
+   ],
+   "recommended": "N-acetylneuraminate-9-phosphate synthase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "SAS"
+  ],
+  "uniprot_disorders": [
+   "Spondyloepimetaphyseal dysplasia, Genevieve type"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:46245",
+  "chebi_label": "coenzyme Q10",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "NANS",
+   "N-acetylneuraminate-9-phosphate synthase",
+   "3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase",
+   "N-acetylneuraminic acid phosphate synthase",
+   "Sialic acid phosphate synthase",
+   "Sialic acid synthase"
+  ],
+  "intervention_terms": [
+   "ubiquinone",
+   "coenzyme Q10",
+   "ubidecarenone",
+   "Adelir",
+   "Oristar ubq",
+   "ubidecarenona",
+   "all-trans-ubiquinone",
+   "Ubidecarenone for system suitability",
+   "ubiquinone-10"
+  ],
+  "condition_terms": [
+   "NANS",
+   "Spondyloepimetaphyseal dysplasia, Genevieve type"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"NANS\" OR \"N-acetylneuraminate-9-phosphate synthase\" OR \"3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase\" OR \"N-acetylneuraminic acid phosphate synthase\" OR \"Sialic acid phosphate synthase\" OR \"Sialic acid synthase\") AND TITLE_ABS:(\"ubiquinone\" OR \"coenzyme Q10\" OR \"ubidecarenone\" OR \"Adelir\" OR \"Oristar ubq\" OR \"ubidecarenona\" OR \"all-trans-ubiquinone\" OR \"Ubidecarenone for system suitability\" OR \"ubiquinone-10\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "1a0c5dc00f8aec29a6349b7f81f193d3f0346cf39fec634af3dc3449540325b8",
+   "fetched_at_utc": "2026-11-20T18:05:48Z"
+  },
+  "q2": {
+   "query": "(\"NANS\" OR \"N-acetylneuraminate-9-phosphate synthase\" OR \"3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase\" OR \"N-acetylneuraminic acid phosphate synthase\" OR \"Sialic acid phosphate synthase\" OR \"Sialic acid synthase\") AND (\"ubiquinone\" OR \"coenzyme Q10\" OR \"ubidecarenone\" OR \"Adelir\" OR \"Oristar ubq\" OR \"ubidecarenona\" OR \"all-trans-ubiquinone\" OR \"Ubidecarenone for system suitability\" OR \"ubiquinone-10\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 56,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "b6d8395d8dce2cdbe7ac07dbf4d506e8202549a2721d50348216c6f97bb7570e",
+   "fetched_at_utc": "2026-11-20T18:05:50Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "30931934",
+    "pmid": "30931934",
+    "pmcid": "PMC6443654",
+    "doi": "10.1038/s41387-019-0081-1",
+    "year": "2019",
+    "first_publication_date": "2019-04-01",
+    "journal": "Nutrition & diabetes",
+    "title": "Fasting differentially alters the hypothalamic proteome of chickens from lines with the propensity to be anorexic or obese.",
+    "abstract": "Background The hypothalamus is the ultimate modulator of appetite and energy balance and therefore sensitive to changes in nutritional state. Chicks from lines selected for low (LWS) and high (HWS) body weight are hypophagic and compulsive eaters, respectively, and differ in their propensity to become obese and in their hypothalamic mRNA response to fasting. Methods As fasting-induced changes in hypothalamic proteins are unknown, we investigated the hypothalamic proteomes of 5-day old LWS and HWS chicks in the fed and fasted states using a label-free liquid chromatography-tandem mass spectrometry (LC-MS/MS) approach. Results A total of 744 proteins were identified in the chicken hypothalamus, and 268 differentially abundant proteins were identified among four pairwise comparisons. Ninety-five proteins were associated with the response to fasting in HWS chicks, and 23 proteins were associated with the response to fasting in LWS chicks. Fasting-responsive proteins in HWS chicks were significantly enriched in ATP metabolic processes, glyoxylate/dicarboxylate metabolism, and ribosome function. There was no enrichment for any pathways in LWS chicks in response to fasting. In the fasted and fed states, 159 and 119 proteins differed between HWS and LWS, respectively. Oxidative phosphorylation, citric acid cycle, and carbon metabolism were the main pathways associated with differences between the two lines of chicks. Enzymes associated with metabolic pathways differed between HWS and LWS in both nutritional states, including fumarase, aspartate aminotransferase, mitochondrial GOT2, 3-hydroxyisobutyrate dehydrogenase, chondrogenesis associated lipocalin, sialic acid synthase, arylamine N-acetyltransferase, pineal gland isozyme NAT-3, and succinate dehydrogenase [ubiquinone] flavoprotein subunit, mitochondrial. Conclusions These results provide insights into the hypothalamic metabolic pathways that are affected by nutritional status and the regulation of appetite and eating behavior.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41459346",
+    "pmid": "41459346",
+    "pmcid": "PMC12743418",
+    "doi": "10.1016/j.ymgmr.2025.101284",
+    "year": "2025",
+    "first_publication_date": "2025-12-08",
+    "journal": "Molecular genetics and metabolism reports",
+    "title": "A novel SLC17A5 variant in infantile sialic acid storage disease with hyporegenerative anemia: Neuroimaging insights and literature review.",
+    "abstract": "Infantile sialic acid storage disorder (ISSD) represents the most severe form of free sialic acid storage disease (FSASD), a rare lysosomal storage disorder caused by mutations in SLC17A5, which encodes the lysosomal sialic acid transporter sialin. These mutations lead to the accumulation of free sialic acid within lysosomes, resulting in multisystemic involvement. Through a case report and literature review, we explored the phenotypic spectrum of FSASD, with a particular focus on neurological manifestations and characteristic neuroimaging findings of ISSD. Our patient exhibited severe hypotonia shortly after birth, dysmorphic features, and hyporegenerative anemia, a clinical presentation that has not previously described in ISSD. Brain MRI revealed hypomyelination, periventricular white matter T1-hyperintensity and T2-hypointensity, callosal thinning, and optic atrophy, providing critical diagnostic clues. MR spectroscopy showed an elevated NAA-like peak, further supporting the suspicion of ISSD. Laboratory tests demonstrated increased chitotriosidase activity and elevated urinary excretion of free sialic acid. Next-generation sequencing identified compound heterozygosity for a known pathogenic variant and a previously unreported SLC17A5 variant (c.709G>A), affecting a highly conserved transmembrane domain residue and predicted to be pathogenic. Our findings underscore the role of neuroimaging in the early diagnosis of ISSD and suggest a potential link between sialic acid metabolism and erythropoiesis, suggesting further investigation. Despite the lack of targeted therapies, recognizing FSASD remains essential for patient management and genetic counselling, ensuring appropriate clinical care and family support.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40502453",
+    "pmid": "40502453",
+    "pmcid": "PMC12156234",
+    "doi": "10.1016/j.ymgmr.2025.101232",
+    "year": "2025",
+    "first_publication_date": "2025-05-26",
+    "journal": "Molecular genetics and metabolism reports",
+    "title": "Adrenal insufficiency in inborn errors of metabolism and vice versa: Case reports and review of the literature.",
+    "abstract": "Primary adrenal insufficiency (PAI) in children is rare. It is mainly due to monogenetic disorders, with congenital adrenal hyperplasia being the most common cause in the first year of life. Although several inborn errors of metabolism (IEM) have been associated with PAI, increased awareness of PAI in IEM among both metabolic specialists and endocrinologists may improve patient outcomes. Here, we present a case series of patients with PAI and an IEM. Through a literature review, we discuss the various IEM that have been associated with adrenal insufficiency and explore the pathophysiological mechanisms linking these IEM to PAI. Based on the available data, pitfalls in the diagnosis of PAI in IEM are discussed and recommendations for early diagnosis are suggested. In addition, a non-exhaustive list of susceptible IEM was elaborated to encourage screening for PAI in IEM and vice versa.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36552557",
+    "pmid": "36552557",
+    "pmcid": "PMC9774699",
+    "doi": "10.3390/antiox11122349",
+    "year": "2022",
+    "first_publication_date": "2022-11-28",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Effects of Hyperoxia and Hyperoxic Oscillations on the Proteome of Murine Lung Microvascular Endothelium.",
+    "abstract": "Patients presenting with insufficient tissue oxygenation and impaired lung function as in acute respiratory distress syndrome (ARDS) frequently require mechanical ventilation with supplemental oxygen. Despite the lung being used to experiencing the highest partial pressure of oxygen during healthy breathing, the organ is susceptible to oxygen-induced injury at supraphysiological concentrations. Hyperoxia-induced lung injury (HALI) has been regarded as a second hit to pre-existing lung injury and ventilator-induced lung injury (VILI) attributed to oxidative stress. The injured lung has a tendency to form atelectasis, a cyclic collapse and reopening of alveoli. The affected lung areas experience oxygen conditions that oscillate between hyperoxia and hypoxia rather than remaining in a constant hyperoxic state. Mechanisms of HALI have been investigated in many animal models previously. These studies provided insights into the effects of hyperoxia on the whole organism. However, cell type-specific responses have not been dissected in detail, but are necessary for a complete mechanistic understanding of ongoing pathological processes. In our study, we investigated the effects of constant and intermittent hyperoxia on the lung endothelium from a mouse by an in vitro proteomic approach. We demonstrate that these oxygen conditions have characteristic effects on the pulmonary endothelial proteome that underlie the physiological (patho)mechanisms.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39063339",
+    "pmid": "39063339",
+    "pmcid": "PMC11276209",
+    "doi": "10.3390/foods13142255",
+    "year": "2024",
+    "first_publication_date": "2024-07-17",
+    "journal": "Foods (Basel, Switzerland)",
+    "title": "Revitalising Riboflavin: Unveiling Its Timeless Significance in Human Physiology and Health.",
+    "abstract": "Since the early twentieth century, research on vitamins has revealed their therapeutic potential beyond their role as essential micronutrients. Riboflavin, known as vitamin B2, stands out for its unique characteristics. Despite numerous studies, riboflavin remains vital, with implications for human health. Abundantly present in various foods, riboflavin acts as a coenzyme in numerous enzymatic reactions crucial for human metabolism. Its role in energy production, erythrocyte synthesis, and vitamin metabolism underscores its importance in maintaining homeostasis. The impact of riboflavin extends to neurological function, skin health, and cardiovascular well-being, with adequate levels linked to reduced risks of various ailments. However, inadequate intake or physiological stress can lead to deficiency, a condition that poses serious health risks, including severe complications. This underscores the importance of maintaining sufficient levels of riboflavin for general wellness. The essential role of riboflavin in immune function further emphasises its significance for human health and vitality. This paper examines the diverse effects of riboflavin on health and stresses the importance of maintaining sufficient levels for overall well-being.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39682211",
+    "pmid": "39682211",
+    "pmcid": "PMC11639782",
+    "doi": "10.3390/cancers16234025",
+    "year": "2024",
+    "first_publication_date": "2024-11-30",
+    "journal": "Cancers",
+    "title": "Proteomic Analysis Identifies Multiple Mechanisms of 5-Fluorouracil-Induced Gut Mucositis in Mice.",
+    "abstract": "Background/Objectives. Damage of the gastrointestinal mucosa is a major side effect of the anticancer drug 5-fluorouracil (5-FU). Insight into the molecular pathogenesis of 5-FU-induced gut mucositis is expected to justify the strategies of prophylaxis. Methods. We analyzed intestinal specimens obtained from Balb/c mice treated with 70 mg/kg 5-FU daily for up to 6 days. Results. Manifestations of mucositis in the ileum and the colon included diarrhea, weight loss, and morphological lesions. The proteomic analysis revealed dozens of differentially expressed proteins governed by a set of master regulator proteins that regulated downstream pathways culminating in the complexes of specific transcription factors. Among the most important mechanisms of 5-FU-induced gut damage predicted by bioinformatics tools was stimulation of insulin-like growth factor 1 concomitant with inhibition of insulin receptor substrate 1, suggesting an involvement of the insulin pathway. Furthermore, the levels of 14-3-3γ protein and epinephrin B2 tyrosine kinase were interpreted as key inhibitory effects of 5-FU. These changes were detectable in the ileum as well as in the colon, pointing to the commonality of 5-FU responses across the gut. Conclusion. These results demonstrated a hierarchical network of gut injury mechanisms differentially regulated in the course of the emergence of 5-FU-induced mucositis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42544263",
+    "pmid": "42544263",
+    "pmcid": "PMC13429132",
+    "doi": "10.2147/jir.s603162",
+    "year": "2026",
+    "first_publication_date": "2026-07-29",
+    "journal": "Journal of inflammation research",
+    "title": "Identification of N4-Acetylcytidine-Related Biomarkers in Adult Asthma: An Integrative Multi-Omics Study.",
+    "abstract": "Purpose Adult asthma (AA) is a chronic respiratory disease that significantly affects morbidity and quality of life. N4-acetylcytidine (ac4C) might have a crucial part in facilitating the occurrence and development of inflammatory diseases. The objective of this research was to find biomarkers associated with ac4C in AA, potentially paving the way for targeted therapies. Methods The data of AA were procured from a public database, and ac4C-related genes (ac4CRGs) were downloaded from the literature. Candidate genes were obtained by overlapping the results of differentially expressed genes (DEGs) and ac4CRGs. We conducted two-sample Mendelian randomization (MR) analysis with ac4C-related candidate genes as exposures and adult asthma as the outcome; instrumental variables were selected from genome-wide association study (GWAS) data, and causal associations were validated via inverse variance weighted (IVW), MR-Egger, weighted median and other MR methods, with heterogeneity and horizontal pleiotropy tested to guarantee the reliability of causal inferences. The identification of biomarkers was facilitated by Mendelian randomization (MR), machine learning, receiver operating characteristic (ROC) curve, and gene expression analyses. Of great significance was the employment of the nomogram to assess the diagnostic effectiveness of the biomarkers. Following this, immune infiltration and drug prediction analyses were performed. Single-cell analysis was performed to acquire cell types and identify key cells by biomarker expression. Ultimately, in vitro, reverse transcription quantitative polymerase chain reaction (RT-qPCR) was utilized to measure the expression levels of biomarkers. Results MR analysis verified that MCM5, TRIP6 and PALM were protective factors for AA (OR<1, P<0.05), while PUM1 and NPEPL1 were risk factors (OR>1, P<0.05). MCM5, PUM1, TRIP6, PALM, and NPEPL1 were identified as biomarkers. The nomogram developed utilizing these biomarkers demonstrated a satisfactory capacity for differentiating among various sample types. Moreover, MCM5 demonstrated substantial positive correlation with B cells and CD8 T cells (r > 0.30, P < 0.05). Furthermore, valproic acid simultaneously affected the 3 biomarkers PUM1, TRIP6, and NPEPL1. Single-cell analysis revealed that alveolar epithelial cells and mononuclear macrophages were considered key cell types that played a critical role in AA. A marked decrease in the levels of the 5 biomarkers were observed in the asthma mice samples as compared to the control mice samples. Conclusion This study preliminary identified MCM5, PUM1, TRIP6, PALM, and NPEPL1 as biomarkers for AA, offering valuable insights that could provide preliminary clues for future mechanistic and therapeutic studies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38755661",
+    "pmid": "38755661",
+    "pmcid": "PMC11097536",
+    "doi": "10.1186/s12943-024-02010-1",
+    "year": "2024",
+    "first_publication_date": "2024-05-16",
+    "journal": "Molecular cancer",
+    "title": "RICTOR/mTORC2 downregulation in BRAFV600E melanoma cells promotes resistance to BRAF/MEK inhibition.",
+    "abstract": "Background The main drawback of BRAF/MEK inhibitors (BRAF/MEKi)-based targeted therapy in the management of BRAF-mutated cutaneous metastatic melanoma (MM) is the development of therapeutic resistance. We aimed to assess in this context the role of mTORC2, a signaling complex defined by the presence of the essential RICTOR subunit, regarded as an oncogenic driver in several tumor types, including MM. Methods After analyzing The Cancer Genome Atlas MM patients' database to explore both overall survival and molecular signatures as a function of intra-tumor RICTOR levels, we investigated the effects of RICTOR downregulation in BRAFV600E MM cell lines on their response to BRAF/MEKi. We performed proteomic screening to identify proteins modulated by changes in RICTOR expression, and Seahorse analysis to evaluate the effects of RICTOR depletion on mitochondrial respiration. The combination of BRAFi with drugs targeting proteins and processes emerged in the proteomic screening was carried out on RICTOR-deficient cells in vitro and in a xenograft setting in vivo. Results Low RICTOR levels in BRAF-mutated MM correlate with a worse clinical outcome. Gene Set Enrichment Analysis of low-RICTOR tumors display gene signatures suggestive of activation of the mitochondrial Electron Transport Chain (ETC) energy production. RICTOR-deficient BRAFV600E cells are intrinsically tolerant to BRAF/MEKi and anticipate the onset of resistance to BRAFi upon prolonged drug exposure. Moreover, in drug-naïve cells we observed a decline in RICTOR expression shortly after BRAFi exposure. In RICTOR-depleted cells, both mitochondrial respiration and expression of nicotinamide phosphoribosyltransferase (NAMPT) are enhanced, and their pharmacological inhibition restores sensitivity to BRAFi. Conclusions Our work unveils an unforeseen tumor-suppressing role for mTORC2 in the early adaptation phase of BRAFV600E melanoma cells to targeted therapy and identifies the NAMPT-ETC axis as a potential therapeutic vulnerability of low RICTOR tumors. Importantly, our findings indicate that the evaluation of intra-tumor RICTOR levels has a prognostic value in metastatic melanoma and may help to guide therapeutic strategies in a personalized manner.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29445992",
+    "pmid": "29445992",
+    "pmcid": "PMC5959958",
+    "doi": "10.1007/s10545-018-0146-7",
+    "year": "2018",
+    "first_publication_date": "2018-02-14",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "The functional genomics laboratory: functional validation of genetic variants.",
+    "abstract": "Currently, one of the main challenges in human molecular genetics is the interpretation of rare genetic variants of unknown clinical significance. A conclusive diagnosis is of importance for the patient to obtain certainty about the cause of the disease, for the clinician to be able to provide optimal care to the patient and to predict the disease course, and for the clinical geneticist for genetic counseling of the patient and family members. Conclusive evidence for pathogenicity of genetic variants is therefore crucial. This review gives an introduction to the problem of the interpretation of genetic variants of unknown clinical significance in view of the recent advances in genetic screening, and gives an overview of the possibilities for functional tests that can be performed to answer questions about the function of genes and the functional consequences of genetic variants (\"functional genomics\") in the field of inborn errors of metabolism (IEM), including several examples of functional genomics studies of mitochondrial disorders and several other IEM.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34150879",
+    "pmid": "34150879",
+    "pmcid": "PMC8207199",
+    "doi": "10.3389/fvets.2021.639792",
+    "year": "2021",
+    "first_publication_date": "2021-06-02",
+    "journal": "Frontiers in veterinary science",
+    "title": "Biological Mechanisms Induced by Soybean Agglutinin Using an Intestinal Cell Model of Monogastric Animals.",
+    "abstract": "Soybean agglutinin (SBA) has a toxic effect on most animals. The anti-nutritional mechanisms of SBA are not fully understood, in terms of cell survival activity and metabolism of intestinal cells. This study aims to investigate the effects of SBA on the cell cycle, apoptosis, and to verify the mechanism of SBA anti-nutritional characters based on proteomic-based analysis. The IPEC-J2 cell line was cultured with medium containing 0.0, 0.5, or 2.0 mg/mL SBA. With increasing SBA levels, the percentage of the cells at G0/G1 phase, cell apoptosis rates, expressions of Bax and p21, and the activities of Casp-3 and Casp-9 were increased, while cyclin D1 and Bcl-2 expressions were declined (p < 0.05). The proteomic analysis showed that the numbers of differentially expressed proteins, induced by SBA, were mainly enriched in different pathways including DNA replication, base excision repair, nucleus excision repair, mismatch repair, amide and peptide biosynthesis, ubiquitin-mediated proteolysis, as well as structures and functions of mitochondria and ribosome. In conclusion, the anti-nutritional mechanism of SBA is a complex cellular process. Such process including DNA related activities; protein synthesis and metabolism; signal-conducting relation; as well as subcellular structure and function. This study provides comprehensive information to understand the toxic mechanism of SBA in monogastrics.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32878211",
+    "pmid": "32878211",
+    "pmcid": "PMC7554904",
+    "doi": "10.3390/diagnostics10090655",
+    "year": "2020",
+    "first_publication_date": "2020-08-31",
+    "journal": "Diagnostics (Basel, Switzerland)",
+    "title": "Molecular Changes in Tissue Proteome during Prostate Cancer Development: Proof-of-Principle Investigation.",
+    "abstract": "(1) Background: Prostate cancer (PCa) is characterized by high heterogeneity. The aim of this study was to investigate molecular alterations underlying PCa development based on proteomics data. (2) Methods: Liquid chromatography coupled to tandem mass spectrometry was conducted for 22 fresh-frozen tissue specimens from patients with benign prostatic hyperplasia (BPH, n = 5) and PCa (n = 17). Mann Whitney test was used to define significant differences between the two groups. Association of protein abundance with PCa progression was evaluated using Spearman correlation, followed by verification through investigating the Prostate Cancer Transcriptome Atlas. Functional enrichment and interactome analysis were carried out using Metascape and String. (3) Results: Proteomics analysis identified 1433 proteins, including 145 proteins as differentially abundant between patients with PCa and BPH. In silico analysis revealed alterations in several pathways and hallmarks implicated in metabolism and signalling, represented by 67 proteins. Among the latter, 21 proteins were correlated with PCa progression at both the protein and mRNA levels. Interactome analysis of these 21 proteins predicted interactions between Myc proto-oncogene (MYC) targets, protein processing in the endoplasmic reticulum, and oxidative phosphorylation, with MYC targets having a central role. (4) Conclusions: Tissue proteomics allowed for characterization of proteins and pathways consistently affected during PCa development. Further validation of these findings is required.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32636874",
+    "pmid": "32636874",
+    "pmcid": "PMC7316992",
+    "doi": "10.3389/fgene.2020.00610",
+    "year": "2020",
+    "first_publication_date": "2020-06-19",
+    "journal": "Frontiers in genetics",
+    "title": "Integration of Transcriptome, Gross Morphology and Histopathology in the Gill of Sea Farmed Atlantic Salmon (Salmo salar): Lessons From Multi-Site Sampling.",
+    "abstract": "The gill of teleost fish is a multifunctional organ involved in many physiological processes such as gas exchange, osmotic and ionic regulation, acid-base balance and excretion of nitrogenous waste. Due to its extensive interface with the environment, the gill plays a key role as a primary mucosal defense tissue against pathogens, as manifested by the presence of the gill-associated lymphoid tissue (GIALT). In recent years, the prevalence of multifactorial gill pathologies has increased significantly, causing substantial losses in Atlantic salmon aquaculture. The transition from healthy to unhealthy gill phenotypes and the progression of multifactorial gill pathologies, such as proliferative gill disease (PGD), proliferative gill inflammation (PGI) and complex gill disorder (CGD), are commonly characterized by epithelial hyperplasia, lamellar fusion and inflammation. Routine monitoring for PGD relies on visual inspection and non-invasive scoring of the gill tissue (gross morphology), coupled with histopathological examination of gill sections. To explore the underlying molecular events that are associated with the progression of PGD, we sampled Atlantic salmon from three different marine production sites in Scotland and examined the gill tissue at three different levels of organization: gross morphology with the use of PGD scores (macroscopic examination), whole transcriptome (gene expression by RNA-seq) and histopathology (microscopic examination). Our results strongly suggested that the changes in PGD scores of the gill tissue were not associated with the changes in gene expression or histopathology. In contrast, integration of the gill RNA-seq data with the gill histopathology enabled us to identify common gene expression patterns associated with multifactorial gill disease, independently from the origin of samples. We demonstrated that the gene expression patterns associated with multifactorial gill disease were dominated by two processes: a range of immune responses driven by pro-inflammatory cytokines and the events associated with tissue damage and repair, driven by caspases and angiogenin.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42781238",
+    "pmid": "42781238",
+    "pmcid": "PMC13600778",
+    "doi": "10.7759/cureus.115101",
+    "year": "2026",
+    "first_publication_date": "2026-08-24",
+    "journal": "Cureus",
+    "title": "Proteome of Human Scalp Hair Follicles.",
+    "abstract": "Proteomic analysis of hair follicles aids in the basic understanding of human scalp hair biology and can serve as a foundation for biomarker identification and targeted therapy in precision medicine. Proteomics of scalp hair follicles in the Indian population has not been reported previously. We performed Orbitrap mass spectrometry analysis of proteins extracted from plucked scalp hair follicles of five healthy, nonbalding donors. Proteins from hair follicles were resolved by SDS-PAGE, extracted, trypsin-digested, cleaned up using ZipTips, and purified on C18 reversed-phase Easy-columns for Orbitrap analysis. The Orbitrap mass spectrometry data were processed using Proteome Discoverer (Thermo Fisher Scientific, Waltham, MA, USA). The mass spectrometry proteomics data have been deposited in the ProteomeXchange Consortium via PRIDE, with the dataset identifier PXD034166. In this study, we identified 2,961 unique (nonredundant) proteins across all five samples and 190 proteins common to these samples. Ontology and pathway analyses were performed on the identified proteins. This study provides a well-annotated hair follicle proteomics repository of Indian scalp hair follicles.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37217505",
+    "pmid": "37217505",
+    "pmcid": "PMC10203365",
+    "doi": "10.1038/s41439-023-00238-9",
+    "year": "2023",
+    "first_publication_date": "2023-05-22",
+    "journal": "Human genome variation",
+    "title": "Clinical diagnosis of genetic disorders at both single-nucleotide and chromosomal levels based on BGISEQ-500 platform.",
+    "abstract": "Most variations in the human genome refer to single-nucleotide variation (SNV), small fragment insertions and deletions, and genomic copy number variation (CNV). Many human diseases including genetic disorders are associated with variations in the genome. These disorders are often difficult to be diagnosed because of their complex clinical conditions, therefore, an effective detection method is needed to facilitate clinical diagnosis and prevent birth defects. With the development of high-throughput sequencing technology, the method of targeted sequence capture chip has been extensively used owing to its high throughput, high accuracy, fast speed, and low cost. In this study, we designed a chip that potentially captured the coding region of 3043 genes associated with 4013 monogenic diseases, with an addition of 148 chromosomal abnormalities that can be identified by targeting specific regions. To assess the efficiency, a strategy of combining the BGISEQ500 sequencing platform with the designed chip was utilized to screen variants in 63 patients. Eventually, 67 disease-associated variants were found, 31 of which were novel. The results of the evaluation test also show that this combined strategy complies with the requirements of clinical testing and has proper clinical application value.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "19832994",
+    "pmid": "19832994",
+    "pmcid": "PMC2766392",
+    "doi": "10.1186/1471-2164-10-476",
+    "year": "2009",
+    "first_publication_date": "2009-10-15",
+    "journal": "BMC genomics",
+    "title": "Identification of novel androgen-responsive genes by sequencing of LongSAGE libraries.",
+    "abstract": "Background The development and maintenance of the prostate is dependent on androgens and the androgen receptor. The androgen pathway continues to be important in prostate cancer. Here, we evaluated the transcriptome of prostate cancer cells in response to androgen using long serial analysis of gene expression (LongSAGE) libraries. Results There were 131 tags (87 genes) that displayed statistically significant (p <or= 0.001) differences in expression in response to androgen. Many of the genes identified by LongSAGE (35/87) have not been previously reported to change expression in the direction or sense observed. In regulatory regions of the promoter and/or enhancer regions of some of these genes there are confirmed or potential androgen response elements (AREs). The expression trends of 24 novel genes were validated using quantitative real time-polymerase chain reaction (qRT-PCR). These genes were: ARL6IP5, BLVRB, C19orf48, C1orf122, C6orf66, CAMK2N1, CCNI, DERA, ERRFI1, GLUL, GOLPH3, HM13, HSP90B1, MANEA, NANS, NIPSNAP3A, SLC41A1, SOD1, SVIP, TAOK3, TCP1, TMEM66, USP33, and VTA1. The physiological relevance of these expression trends was evaluated in vivo using the LNCaP Hollow Fibre model. Novel androgen-responsive genes identified here participate in protein synthesis and trafficking, response to oxidative stress, transcription, proliferation, apoptosis, and differentiation. Conclusion These processes may represent the molecular mechanisms of androgen-dependency of the prostate. Genes that participate in these pathways may be targets for therapies or biomarkers of prostate cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"NANS\" OR \"Spondyloepimetaphyseal dysplasia, Genevieve type\"",
+    "query.intr": "\"ubiquinone\" OR \"coenzyme Q10\" OR \"ubidecarenone\" OR \"Adelir\" OR \"Oristar ubq\" OR \"ubidecarenona\" OR \"all-trans-ubiquinone\" OR \"Ubidecarenone for system suitability\" OR \"ubiquinone-10\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "68a20c60ffbd9b9f51d081d3b723c6eac03a6bd7dd32faef99f75fc74bbf795a",
+   "fetched_at_utc": "2026-11-20T18:05:50Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

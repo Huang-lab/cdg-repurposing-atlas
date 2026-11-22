@@ -1,0 +1,185 @@
+{
+ "catalog": [
+  "ng_nosology_2024",
+  "panelapp_uk",
+  "panelapp_aus",
+  "hgnc"
+ ],
+ "negatives": [
+  "nct:NCT04925960",
+  "nct:NCT04679389",
+  "nct:NCT03442985",
+  "pmid:41188357"
+ ],
+ "nutrition": [
+  "pmid:34567084",
+  "pmid:35562242",
+  "pmid:32266963",
+  "pmid:32103184",
+  "pmid:28007989"
+ ],
+ "slc-contexts": [
+  "pmid:30817854",
+  "pmid:36307217"
+ ],
+ "slc-constitutional": [
+  "pmid:25778940",
+  "pmid:32103184",
+  "pmid:42927181"
+ ],
+ "slc-moghe": [
+  "pmid:37278968",
+  "pmid:36307217"
+ ],
+ "slc-models": [
+  "pmid:40576648",
+  "pmid:40418734",
+  "pmid:39460689",
+  "pmid:41008563",
+  "pmid:41144763"
+ ],
+ "omics": [
+  "geo_gse145082",
+  "geo_gse8440"
+ ],
+ "txgnn-verdict": [
+  "txgnn_paper",
+  "txgnn_repo"
+ ],
+ "txgnn-heldout": [
+  "txgnn_paper"
+ ],
+ "txgnn-curated": [
+  "txgnn_paper"
+ ],
+ "txgnn-sameness": [
+  "txgnn_paper"
+ ],
+ "alt-matrix": [
+  "matrix_platform",
+  "orevid_preprint",
+  "sigcom_lincs",
+  "human_gem"
+ ],
+ "alt-metabolic": [
+  "human_gem",
+  "cobrapy"
+ ],
+ "alt-cofactor": [
+  "uniprot",
+  "chebi",
+  "ctd"
+ ],
+ "alt-negative": [
+  "open_targets",
+  "sigcom_lincs",
+  "matrix_platform",
+  "orevid_preprint"
+ ],
+ "alt-evidence": [
+  "europe_pmc",
+  "clinicaltrials_gov",
+  "pubtator3"
+ ],
+ "alt-shortlist": [
+  "pmid:40879313",
+  "pmid:36456551",
+  "pmid:38900808",
+  "pmid:37162335",
+  "pmid:41178719"
+ ],
+ "how-overview": [
+  "uniprot",
+  "rhea",
+  "human_gem"
+ ],
+ "how-layers": [
+  "uniprot",
+  "rhea",
+  "clinvar",
+  "alphafold_db",
+  "ctd"
+ ],
+ "how-example": [
+  "uniprot",
+  "efsa_ul"
+ ],
+ "how-maps": [
+  "human_gem",
+  "highs"
+ ],
+ "how-flux": [
+  "human_gem",
+  "matrix_platform",
+  "autodock_vina",
+  "pride_pxd050018"
+ ],
+ "how-lit": [
+  "europe_pmc",
+  "clinicaltrials_gov"
+ ],
+ "val-design": [
+  "genereviews",
+  "treatable_id_2021",
+  "chembl"
+ ],
+ "val-drug": [
+  "matrix_platform"
+ ],
+ "val-cdg": [
+  "ng_nosology_2024",
+  "pmid:37023243",
+  "pmid:32103184",
+  "pmid:41529427",
+  "pmid:38013006"
+ ],
+ "val-lit": [
+  "europe_pmc",
+  "clinicaltrials_gov"
+ ],
+ "om-stack": [
+  "matrix_platform",
+  "chembl",
+  "open_targets"
+ ],
+ "om-targets": [
+  "chembl",
+  "open_targets",
+  "dgidb",
+  "omnipath",
+  "signor"
+ ],
+ "om-matrix": [
+  "matrix_platform",
+  "matrix_repo",
+  "matrix_scores",
+  "medic_nar"
+ ],
+ "om-mechanism": [
+  "human_gem",
+  "cobrapy",
+  "veiga_da_cunha_2019",
+  "wortmann_2020"
+ ],
+ "om-l1000": [
+  "lincs_l1000",
+  "sigcom_lincs"
+ ],
+ "om-orevid": [
+  "orevid_preprint",
+  "orevid_software",
+  "geo_gse197454",
+  "pride_pxd044647"
+ ],
+ "conf-papers": [
+  "txgnn_paper",
+  "orevid_preprint",
+  "lincs_l1000",
+  "pmid:34475469",
+  "pmid:31774912"
+ ],
+ "conf-txgnn": [
+  "txgnn_paper",
+  "orevid_preprint"
+ ]
+}

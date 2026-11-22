@@ -1,0 +1,400 @@
+{
+ "n_genes": 198,
+ "in_L1000_gene_space": 149,
+ "feature_space": {
+  "best inferred": 126,
+  "landmark": 22,
+  "inferred": 1
+ },
+ "not_in_space": [
+  "ALG1",
+  "ALG10",
+  "ALG11",
+  "ALG14",
+  "ALG2",
+  "ALG9",
+  "ARV1",
+  "B3GALNT2",
+  "B3GALT6",
+  "B3GLCT",
+  "C18orf32",
+  "CHST14",
+  "CHST6",
+  "COG1",
+  "COG3",
+  "COG6",
+  "COG8",
+  "CRPPA",
+  "DHRSX",
+  "FCSK",
+  "GALM",
+  "GET4",
+  "GMPPB",
+  "GNPNAT1",
+  "GNPTG",
+  "GORAB",
+  "HS6ST2",
+  "JAGN1",
+  "LYSET",
+  "NUS1",
+  "OSTC",
+  "PIGM",
+  "PIGS",
+  "PIGU",
+  "PIGW",
+  "PIGY",
+  "POMGNT2",
+  "POMK",
+  "RFT1",
+  "SLC10A7",
+  "SLC35B2",
+  "ST3GAL3",
+  "STT3B",
+  "STX5",
+  "TMTC3",
+  "TREX1",
+  "VMA12",
+  "VMA21",
+  "VMA22"
+ ],
+ "in_enrichr_chem_consensus_universe": 128,
+ "in_enrichr_ko_consensus_universe": 124,
+ "crispr_ko": 46,
+ "shrna_kd": 48,
+ "either_ko_or_kd": 77,
+ "both_ko_and_kd": 17,
+ "ko_or_kd_and_in_space": 69,
+ "promiscuous_cdg_genes_fold_ge3": [
+  "ALDOB",
+  "CANT1",
+  "COG2",
+  "CSGALNACT1",
+  "EXT1",
+  "GALNT12",
+  "GALNT3",
+  "GLS",
+  "PAPSS2",
+  "PMM2",
+  "SLC26A2",
+  "SLC39A8",
+  "UGDH"
+ ],
+ "cdg_median_promiscuity_fold": 0.36393737418921945,
+ "hits_rows": 3722,
+ "hits_by_arm": {
+  "B_reversal": 2348,
+  "A_up": 699,
+  "A_down": 675
+ },
+ "hits_by_tier": {
+  "B5_top25_nominal": 2308,
+  "wrong_direction": 675,
+  "4_flagged": 552,
+  "3_nominal_tool": 54,
+  "2_nominal_clinical": 51,
+  "1_supported_clinical": 37,
+  "B4_class_supported_only": 31,
+  "B3_decoy_supported_flagged": 9,
+  "2_supported_tool": 5
+ },
+ "A_up_genes_with_hits": 113,
+ "A_up_tier1_2_pairs": 42,
+ "A_up_tier1_2_genes": [
+  "ALDOB",
+  "ALG13",
+  "ATP6V1A",
+  "CAD",
+  "CAMLG",
+  "DPM1",
+  "PIGP",
+  "PIGV",
+  "PRKCSH",
+  "ST3GAL5",
+  "VPS13B",
+  "VPS51"
+ ],
+ "A_up_flagged_fraction": 0.7896995708154506,
+ "A_up_unannotated_fraction": 0.5121602288984263,
+ "A_down_pairs": 675,
+ "A_class_tests": 12300,
+ "A_class_q_lt_0.05": 694,
+ "A_class_q_lt_0.05_meanz_ge2": 85,
+ "A_n_classes_tested": 82,
+ "B_class_tests": 7708,
+ "B_class_q_lt_0.05": 287,
+ "B_queries": {
+  "shRNA_KD": 48,
+  "CRISPR_KO": 46
+ },
+ "B_crispr_self_knockdown_z_le_-2": [
+  [
+   "CANT1",
+   -6.31
+  ],
+  [
+   "COG2",
+   -2.24
+  ],
+  [
+   "PIGH",
+   -2.04
+  ],
+  [
+   "ST3GAL5",
+   -2.99
+  ]
+ ],
+ "B_queries_with_any_decoy_q_le_0.10": {
+  "CRISPR_KO": 0,
+  "shRNA_KD": 5
+ },
+ "B_queries_top25_percentile_ge_0.9": {
+  "CRISPR_KO": 2,
+  "shRNA_KD": 5
+ },
+ "B_mimicry_auroc": {
+  "n_ko_genes": 240,
+  "median": 0.5388568043708801,
+  "frac_gt_0.5": 0.6166666666666667,
+  "n_ge_0.9": 15
+ },
+ "universe_primary": {
+  "universe": "primary",
+  "n_universe": 4471,
+  "n_total": 33609,
+  "strata_sizes": [
+   1042,
+   1733,
+   985,
+   458,
+   253
+  ]
+ },
+ "universe_sensitivity": {
+  "universe": "sensitivity",
+  "n_universe": 15081,
+  "n_total": 33609,
+  "strata_sizes": [
+   6459,
+   3708,
+   1996,
+   2166,
+   752
+  ]
+ },
+ "calibration_hdaci": {
+  "primary|sanity_gene_CDKN1A_mean_z": [
+   1.3868974,
+   "z_perm=5.02; q_up=0.00037; percentile among all genes=0.923; passes FDR<0.05: True"
+  ],
+  "primary|fraction_of_all_genes_q_up<0.05": [
+   0.31491847164760284,
+   "3882 of 12327 genes: the chance a random L1000 gene shows this HDAC-inhibitor class effect"
+  ],
+  "primary|fraction_of_CDG_covered_genes_q_up<0.05": [
+   0.348993288590604,
+   "52 of 149; random 149-gene sets reach this count with p=0.204"
+  ],
+  "primary|fraction_of_all_genes_mean_z>=1": [
+   0.14366837024417944,
+   "1771 of 12327 genes: the chance a random L1000 gene shows this HDAC-inhibitor class effect"
+  ],
+  "primary|fraction_of_CDG_covered_genes_mean_z>=1": [
+   0.18791946308724833,
+   "28 of 149; random 149-gene sets reach this count with p=0.0798"
+  ],
+  "primary|fraction_of_all_genes_mean_z>=2": [
+   0.026932749249614668,
+   "332 of 12327 genes: the chance a random L1000 gene shows this HDAC-inhibitor class effect"
+  ],
+  "primary|fraction_of_CDG_covered_genes_mean_z>=2": [
+   0.020134228187919462,
+   "3 of 149; random 149-gene sets reach this count with p=0.766"
+  ],
+  "primary|fraction_of_all_genes_mean_z>=3": [
+   0.003163786809442687,
+   "39 of 12327 genes: the chance a random L1000 gene shows this HDAC-inhibitor class effect"
+  ],
+  "primary|fraction_of_CDG_covered_genes_mean_z>=3": [
+   0.0,
+   "0 of 149; random 149-gene sets reach this count with p=1"
+  ],
+  "primary|fraction_of_all_genes_z_perm>=5": [
+   0.1610286363267624,
+   "1985 of 12327 genes: the chance a random L1000 gene shows this HDAC-inhibitor class effect"
+  ],
+  "primary|fraction_of_CDG_covered_genes_z_perm>=5": [
+   0.20134228187919462,
+   "30 of 149; random 149-gene sets reach this count with p=0.11"
+  ],
+  "sensitivity|sanity_gene_CDKN1A_mean_z": [
+   2.7742217,
+   "z_perm=11.52; q_up=8e-05; percentile among all genes=0.979; passes FDR<0.05: True"
+  ],
+  "sensitivity|fraction_of_all_genes_q_up<0.05": [
+   0.3558854546929504,
+   "4387 of 12327 genes: the chance a random L1000 gene shows this HDAC-inhibitor class effect"
+  ],
+  "sensitivity|fraction_of_CDG_covered_genes_q_up<0.05": [
+   0.3959731543624161,
+   "59 of 149; random 149-gene sets reach this count with p=0.176"
+  ],
+  "sensitivity|fraction_of_all_genes_mean_z>=1": [
+   0.1921797679889673,
+   "2369 of 12327 genes: the chance a random L1000 gene shows this HDAC-inhibitor class effect"
+  ],
+  "sensitivity|fraction_of_CDG_covered_genes_mean_z>=1": [
+   0.2214765100671141,
+   "33 of 149; random 149-gene sets reach this count with p=0.21"
+  ],
+  "sensitivity|fraction_of_all_genes_mean_z>=2": [
+   0.057434899002190315,
+   "708 of 12327 genes: the chance a random L1000 gene shows this HDAC-inhibitor class effect"
+  ],
+  "sensitivity|fraction_of_CDG_covered_genes_mean_z>=2": [
+   0.087248322147651,
+   "13 of 149; random 149-gene sets reach this count with p=0.0829"
+  ],
+  "sensitivity|fraction_of_all_genes_mean_z>=3": [
+   0.015169952137584165,
+   "187 of 12327 genes: the chance a random L1000 gene shows this HDAC-inhibitor class effect"
+  ],
+  "sensitivity|fraction_of_CDG_covered_genes_mean_z>=3": [
+   0.006711409395973154,
+   "1 of 149; random 149-gene sets reach this count with p=0.897"
+  ],
+  "sensitivity|fraction_of_all_genes_z_perm>=5": [
+   0.225521213596171,
+   "2780 of 12327 genes: the chance a random L1000 gene shows this HDAC-inhibitor class effect"
+  ],
+  "sensitivity|fraction_of_CDG_covered_genes_z_perm>=5": [
+   0.24161073825503357,
+   "36 of 149; random 149-gene sets reach this count with p=0.349"
+  ],
+  "nan|PIGM_covered": [
+   0.0,
+   "PIGM (Entrez 93183) is absent from the L1000 12,327-gene space, from the Enrichr LINCS library gene universes and from the SigCom data-API gene index"
+  ]
+ },
+ "benchmark_rows": 38,
+ "benchmark_in_scope_rows": 21,
+ "benchmark_recovered": 0,
+ "benchmark_negative_hits": 0,
+ "concordance": {
+  "enrichr_consensus_vs_matrix_top250": "5422 compounds matched by normalised name; mean fraction of the Enrichr up set found in the matrix top-250 = 0.9995; down = 0.9995; fraction of compounds with identical containment (>=0.99): 0.999",
+  "binary_presence_baseline": "15038 (gene, compound) presence events over 807878 tests; events with BH q<0.05 using p = the gene's base rate of appearing in a consensus up set = 0; minimum base rate among presence events = 0.0001844",
+  "replicate_support_rate_nominal_A_up_hits": "249 of 699 nominal A-up hits are testable in the per-signature library; 13 have binomial q<0.05 (0.052); background rate over all testable (gene, compound) pairs of universe compounds = 0.0036 (115497 pairs)"
+ },
+ "supplementary_pigm": [
+  {
+   "library": "Sciplex_Drug_Perturbation_Signatures_2025",
+   "variant": "all_HDACi",
+   "n_hdac_units": 57,
+   "PIGM_k": 19.0,
+   "PIGM_frac_hdac_units_up": 0.33333,
+   "PIGM_base_rate": 0.10736,
+   "PIGM_p_binom": 0.0,
+   "PIGM_percentile_of_frac_among_genes": 0.87808,
+   "frac_genes_q_lt_0.05": 0.08826
+  },
+  {
+   "library": "Sciplex_Drug_Perturbation_Signatures_2025",
+   "variant": "potent_HDACi_excluding_SCFA",
+   "n_hdac_units": 48,
+   "PIGM_k": 17.0,
+   "PIGM_frac_hdac_units_up": 0.35417,
+   "PIGM_base_rate": 0.10736,
+   "PIGM_p_binom": 1e-05,
+   "PIGM_percentile_of_frac_among_genes": 0.8931,
+   "frac_genes_q_lt_0.05": 0.09432
+  },
+  {
+   "library": "Ginkgo_reFRAME_DrugSeq_2026",
+   "variant": "all_HDACi",
+   "n_hdac_units": 26,
+   "PIGM_k": NaN,
+   "PIGM_frac_hdac_units_up": NaN,
+   "PIGM_base_rate": NaN,
+   "PIGM_p_binom": NaN,
+   "PIGM_percentile_of_frac_among_genes": NaN,
+   "frac_genes_q_lt_0.05": 0.14729
+  },
+  {
+   "library": "Ginkgo_reFRAME_DrugSeq_2026",
+   "variant": "potent_HDACi_excluding_SCFA",
+   "n_hdac_units": 17,
+   "PIGM_k": NaN,
+   "PIGM_frac_hdac_units_up": NaN,
+   "PIGM_base_rate": NaN,
+   "PIGM_p_binom": NaN,
+   "PIGM_percentile_of_frac_among_genes": NaN,
+   "frac_genes_q_lt_0.05": 0.15849
+  },
+  {
+   "library": "RummaGEO_DrugPerturbations_2025",
+   "variant": "all_HDACi",
+   "n_hdac_units": 141,
+   "PIGM_k": 15.0,
+   "PIGM_frac_hdac_units_up": 0.10638,
+   "PIGM_base_rate": 0.04336,
+   "PIGM_p_binom": 0.00126,
+   "PIGM_percentile_of_frac_among_genes": 0.85659,
+   "frac_genes_q_lt_0.05": 0.14756
+  },
+  {
+   "library": "RummaGEO_DrugPerturbations_2025",
+   "variant": "potent_HDACi_excluding_SCFA",
+   "n_hdac_units": 113,
+   "PIGM_k": 14.0,
+   "PIGM_frac_hdac_units_up": 0.12389,
+   "PIGM_base_rate": 0.04336,
+   "PIGM_p_binom": 0.0004,
+   "PIGM_percentile_of_frac_among_genes": 0.87158,
+   "frac_genes_q_lt_0.05": 0.14368
+  },
+  {
+   "library": "Drug_Perturbations_from_GEO",
+   "variant": "all_HDACi",
+   "n_hdac_units": 5,
+   "PIGM_k": 0.0,
+   "PIGM_frac_hdac_units_up": 0.0,
+   "PIGM_base_rate": 0.00333,
+   "PIGM_p_binom": 1.0,
+   "PIGM_percentile_of_frac_among_genes": 0.47595,
+   "frac_genes_q_lt_0.05": 0.00267
+  },
+  {
+   "library": "Drug_Perturbations_from_GEO",
+   "variant": "potent_HDACi_excluding_SCFA",
+   "n_hdac_units": 1,
+   "PIGM_k": 0.0,
+   "PIGM_frac_hdac_units_up": 0.0,
+   "PIGM_base_rate": 0.00333,
+   "PIGM_p_binom": 1.0,
+   "PIGM_percentile_of_frac_among_genes": 0.48858,
+   "frac_genes_q_lt_0.05": 0.00057
+  },
+  {
+   "library": "NIBR_DRUGseq_2025",
+   "variant": "all_HDACi",
+   "n_hdac_units": 19,
+   "PIGM_k": 0.0,
+   "PIGM_frac_hdac_units_up": 0.0,
+   "PIGM_base_rate": 0.00056,
+   "PIGM_p_binom": 1.0,
+   "PIGM_percentile_of_frac_among_genes": 0.42462,
+   "frac_genes_q_lt_0.05": 0.00765
+  },
+  {
+   "library": "NIBR_DRUGseq_2025",
+   "variant": "potent_HDACi_excluding_SCFA",
+   "n_hdac_units": 16,
+   "PIGM_k": 0.0,
+   "PIGM_frac_hdac_units_up": 0.0,
+   "PIGM_base_rate": 0.00056,
+   "PIGM_p_binom": 1.0,
+   "PIGM_percentile_of_frac_among_genes": 0.42624,
+   "frac_genes_q_lt_0.05": 0.01039
+  }
+ ]
+}
