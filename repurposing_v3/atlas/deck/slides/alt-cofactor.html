@@ -1,0 +1,22 @@
+<section id="alt-cofactor" class="light" data-transition="fade">
+<div class="head"><p class="eyebrow">Hit finding · Cofactor and activator sweep</p><h2>The cofactor sweep recovers the 4 rows the model cannot reach</h2></div>
+<div class="row">
+<div class="card f1" style="gap:8px"><p class="cnt blue">33 genes</p><p class="sm">have a non-ubiquitous UniProt cofactor comment; 18 rest on experimental evidence</p></div>
+<div class="card f1" style="gap:8px"><p class="cnt blue">25 genes</p><p class="sm">list manganese as a cofactor, 14 of them experimentally</p></div>
+<div class="card f1" style="gap:8px"><p class="cnt blue">44 genes</p><p class="sm">have a direction-compatible curated hit; most are metals</p></div>
+</div>
+<div class="row">
+<div class="panel f1" style="gap:10px">
+<p class="chip keep">Benchmark: 4 rows in scope, 4 recovered</p>
+<p class="sm">SLC35A2 with galactose, SLC35C1 with fucose and TMEM165 with manganese rank 1. SLC39A8 with manganese ranks 2, tied with iron, zinc, cobalt and selenite.</p>
+<p class="sm">The 4 of 4 is high by construction, because the scope came from the truth labels. The 5 enzyme-row bypasses belong to the metabolic model.</p>
+</div>
+<div class="panel f1" style="gap:10px">
+<p class="chip arch">Read with care</p>
+<p class="sm">A listed Mn2+ cofactor is not a limiting one: the signal holds only for the Mn transporters TMEM165 and SLC39A8.</p>
+<p class="sm">Mn2+ inhibits POMT1 and POMT2, so it is flagged as the wrong direction there. 329 of 433 hits are CTD toxicology records and count as noise.</p>
+</div>
+</div>
+<p class="src">UniProt 2026_04, ChEBI, CTD 2026-10-29, PDBe; CTD terms require citation and notification before publication</p>
+<p class="pg"></p>
+</section>

@@ -1,0 +1,41 @@
+WRONG
+1. D1 "the menu is the same as in D2". other_methods.json menu blocks: D1 has allopurinol (195 genes) where D2 has selegiline (127); 9 of 10 shared. Fix: "nearly the same menu".
+
+UNSUPPORTED
+2. D1/D2 "logistic stack of the target matcher ... drug popularity prior, trained on development data and frozen"; "CDG truth set was part of the stack's development data". sources/ holds only the two sealed-B summaries. Fix: add the stack README.
+3. Flux "declared after the truth labels were seen", "annotation ranker", "bypass leads of the atlas". In no source (metabolic_v2_README l.25: only tuning weights were declared before dev scoring). Fix: cite or cut.
+4. Reversal "one contrast of four new series", "PMM2 organoid". scoreboard.csv l.4 says "the only passing contrast"; "four" and "organoid" appear nowhere. Fix: drop both.
+5. OREVID "Rows listed here: 1,340 rebuilt-variant rows". orevid_full_summary l.24 has 1,240 top-20 slots; the page lists 335 rebuilt plus 96 panel rows. Fix: state 335.
+6. Page "TxGNN ... AUROC 0.384", "Only the nutrient ranker passed the sealed test in part". No source for either. Fix: add the files.
+7. Page "Not validated means ... below 0.02 or rested on one or two disorders". No gate definition in sources; accumulation dev is "not validated" (accumulation_v2_README l.26, 31, 35-36) with gains +0.058/+0.039/+0.021 on three clusters. Fix: quote the scorer rule.
+
+OVERSTATED
+8. MATRIX "beats the popularity table". matrix_sealedA summary l.17, 19: better mean percentile only (0.072 v 0.339); MRR 0.028 v 0.114, top-10 recall -0.183, "G3b not met". Fix: "better mean percentile only".
+9. D2 "far above chance"; intro "several rank ... far above chance". Only D2 (0.062) and MATRIX (0.072) are far from 0.5; the rest are 0.312 to 0.500; D2's gain over another gene's list is +0.006; MATRIX may have seen the pairs (matrix_v2_LEAKAGE_NOTE l.3-5). Fix: "two methods rank covered treatments well above chance".
+10. Targets "it ranks below a popularity table". targets_sealedA summary l.17: +0.111, CI -0.023 to +0.315. Fix: "does not beat".
+11. Accumulation "Recovers 3 of 25". accumulation_v2_README l.34: two rows rest on "a truth-motivated patch"; sealed A scores no positive (inferred from MPR 0.500, recall 0; summary l.8, 12-16). Fix: "Reproduces 3 of 25, two after a truth-motivated patch".
+12. Flux "Finds the four enzyme bypasses", "finds enzyme bypasses". metabolic_v2_README l.19, 30: textbook bypasses; GFUS fucose only via a gap-filled uptake step. Fix: "Reproduces".
+13. Flux "shows no gene-specific skill". metabolic_v2_sealedA summary l.7-8: gain +0.015, shuffle p 0.0002; below the 0.02 gate, +0.000 with two clusters out. Fix: "gain below the gate, not robust".
+14. OREVID "Does not place any treatment of the CDG truth set in its top 100", "no better than its own popularity feature". orevid_full_summary l.16-17, 19: only 7 rankable positives (11 of 21 in scope, scoreboard.csv l.7); popularity ranks the truth drug better on 7 of 7. Fix: "none of the 7 rankable positives; worse than popularity on all 7".
+
+AMBIGUOUS
+15. D2 "31% are in the top 25", MATRIX "45% to 58% of the CDG genes". The 31% is 19 of the 61 covered pairs, 12% of 157 (D2 summary l.4, 15); the 45% to 58% uses the 183 genes with a MATRIX list (matrix_v2_README l.35), 41% to 54% of 198. Fix: name the denominators.
+16. D2 "No ... safety is read; contraindicated drugs are not pushed down by the target and MATRIX parts". Facts show contraindicated pairs rank worse (p 2.9e-4); the safety gate passes for D1 and D2 (summaries l.21, 23). Fix: say they rank worse, cause undocumented.
+17. Targets "a protein of the same family (T1c)". targets_summary l.21: T1c is a "complex, family or multi-target row" on the gene's own protein; family members are T2. Fix: reword.
+18. Accumulation comparison row: 'top25' 0.12 is the README's top-10 recall (l.31); in-sample dev numbers (0.440, +0.058) sit among sealed rows, while its sealed A is 0.500, +0.000, recall 0 (summary l.7-16). Fix: relabel, show sealed row.
+19. L1000 "42 ... pairs reach tiers 1 and 2". l1000_summary_numbers.json l.94-98: tiers 1-2 hold 37+5+51 = 93 rows; 42 are class-supported. "The others are mTOR, bromodomain, HDAC" omits the page's own ATPase inhibitor class. Fix: "42 class-supported pairs"; add ATPase.
+20. OREVID "Unsigned: no direction of effect". scoreboard.csv l.7-8: direction_aware = partial; orevid_full_summary l.5 removes only the QTL path. Fix: "partial direction (QTL path removed)".
+21. Page "None of them passed the sealed test". L1000, OREVID, reversal were never scored on it. Fix: "None of the six scored".
+
+CORRECT (all Facts-list numbers and comparison rows matched; examples)
+- D1/D2 sealed-B figures (sealedB summaries l.4-21).
+- Targets sealed-A figures; 284 of 3,395 genes (targets_v2_README l.25).
+- MATRIX CDG-33: 12 of 22, MPR 0.140 (smoke summary); first program 15 of 21 (scoreboard.csv l.6).
+- Flux CDG-33: 5 of 21 in scope, 4 recovered (scoreboard.csv l.9).
+- L1000 HDAC calibration: 52 of 149, p 0.204 (l1000_calibration_hdaci.csv l.5).
+- OREVID: 0 of 7, best rank 306 of 7,751 (orevid_full_summary l.16).
+
+NOT FULLY CHECKED (all nine methods and page-level lines were read)
+- Checked against other_methods.json only: "8 of 198 genes", menu shares, ALDOB example, bromodomain class, shuffle-null means.
+- Not examined: "Files named" paths, table rows, slide text beyond titles, sealed blocks being "other disorders" (no source states it), 78 v 85 L1000 class pairs.
+- Also found: targets "silent" block sums to 199 for 198 genes (targets_summary l.16).

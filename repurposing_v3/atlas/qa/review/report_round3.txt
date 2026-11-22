@@ -1,0 +1,196 @@
+# Round 3 review of packet_round3.json (87 records: 38 recheck, 49 fresh)
+
+Basis: my own judgement. Web lookups only for gene, enzyme and metabolite facts: this round SLC26A2 and iodide, MAN2C1 and CHSY1 metals, PANK and pantetheine, GMPPA deficiency. Earlier lookups reused.
+
+Legend
+- Route: ok / questionable / wrong / n/a (no route shown). For participant records that list precursor legs in the text, I judge the legs.
+- Explanation: ok / overclaim / wrong, with "(caveat)" if the fault is in the caveats.
+- "Tier check" applies the tier definitions you gave.
+- "mismatch (C or E)" means the tier should be lower, with the tier I would give.
+- "fixed" means no substantive issue left; cosmetic leftovers are noted.
+
+Headline
+- Fresh set: 13 of 49 records (27%) still have a route, explanation or tier problem, and 4 more have a caution gap. No fresh route is wrong. One fresh explanation is wrong (1935).
+- Round 2 fresh set, for comparison: 7 of 28 explanations (25%) overclaim or wrong, and 1 wrong route.
+- Tier mismatches are the main new finding: 3 of 5 fresh tier A records and 5 of 14 fresh tier B records.
+- Most round 2 findings are fixed.
+
+## A. Recheck set (38)
+
+| id item, tier | route | explanation | caution | reason | vs round 2 |
+|---|---|---|---|---|---|
+| 1864 SLC35A1 / CMP, C | n/a | ok | covered (raising CMP competes with the import) | antiporter logic now correct: CMP is the counter-substrate, not what the lumen lacks | fixed |
+| 180 ATP6AP1 / ATP, C | n/a | ok | none known (bulk species) | false "ATP transporter" text replaced by "listed from the annotation, not a lead"; mechanism label "transported" is still wrong for a V-ATPase subunit | fixed |
+| 1846 SLC26A2 / iodide, A | n/a | ok | covered (thyroid) | false direction and compartment text gone; now "rests on the annotation alone". Still tier A (mismatch, I would give C), item_class "metal" (iodide is a halide), and the evidence line shows an exchange reaction while the text says the model has none. Iodide data look mouse-only (unsure) | improved |
+| 1347 NPL / ManNAc, C | n/a | overclaim (caveat) | unsure: caveat says NPL loss "does not lack this product", but a JCI report seen via search found reduced ManNAc in patient cells and zebrafish rescue by ManNAc/GlcNAc | direction error fixed ("product of NPL"); the new template caveat may demote a lead that has literature support | improved |
+| 782 FAM20B / ADP, C | n/a | ok | none known | impossible thioredoxin-hop route removed; honest "reaction-adjacency baseline" | fixed |
+| 1847 SLC26A2 / oxalate, C | n/a | wrong | covered by caveat (toxic end product, competes with sulfate) | explanation text unchanged: still says a higher outside concentration "can partly compensate" for a toxic waste product, contradicting its own caveat | unchanged |
+| 1332 NDST1 / sulfite, C | n/a | ok | covered (toxic) | false "product of NDST1" replaced by "Human-GEM lists it, UniProt does not, model annotation" | fixed |
+| 125 ALG5 / UDP-glucuronate, C | n/a | ok | none (nucleotide sugar) | same provenance fix; the model reaction is still a likely mislabel (ALG5 uses UDP-glucose) but is disclosed as model-only | fixed |
+| 989 GFPT1 / ManNAc, A | ok | ok | none known | canonical GNE/NANS/NANP/CMAS route. Text now says the model "allows every route", the drawn route reaches 1 of 12 objectives, and other branches are undrawn (they need a RENBP-type step, minor in vivo, unsure). Tier A borderline | fixed |
+| 1071 GNPNAT1 / ManNAc, A | ok | ok | none known | as 989 | fixed |
+| 985 GFPT1 / Neu5Ac, A | questionable | ok | none known | text honest now, but the route still names SLC17A5 as importer while its own caveat says it exports from lysosomes; undrawn branches need NPL then RENBP (low flux, unsure). Tier A borderline | improved |
+| 1068 GNPNAT1 / Neu5Ac, A | questionable | ok | none known | as 985 | improved |
+| 905 GALNT2 / Mn, A | n/a | ok | covered | "fewer than 5 variants known, too few to say" replaces "no enrichment" beside p = 0.00067 | fixed |
+| 428 CANT1 / GDP, C | ok | ok | GDP is CANT1's preferred substrate; "raising it can worsen the block" still absent (mechanism labelled participant, unlike the substrate records) | xanthosine/HPRT1 leg removed; guanine and deoxyguanosine legs canonical | improved |
+| 1963 SRD5A3 / nicotinamide riboside, B | n/a | ok | none known | annotated ligand (NADPH) and vitamin-family link now disclosed; tier B generous (family-only link) | fixed |
+| 2050 TGDS / nicotinamide riboside, B | n/a | ok | none known | as 1963 | fixed |
+| 998 GFUS / nicotinamide riboside, B | n/a | ok | none known | as 1963 | fixed |
+| 855 GALE / lactose, B | ok | ok | contraindicated (restricted or harmful), now stated first and in caveats | "Caution" line first; contradictory "more direct supplement" line removed; E-level labels removed; "1 objective" grammar fixed | fixed |
+| 857 GALE / galactosylglycerol, B | questionable | ok | contraindicated, stated | contradictory line removed; still a non-absorbable nutrient (gap-fill caveat duplicated), GLA and GLB1 lumped for one linkage | improved |
+| 854 GALE / galactose, B | ok | ok | contraindicated, stated | as 855 | fixed |
+| 856 GALE / galactitol, C | n/a | ok | covered (toxic dead end) | unchanged; still a listed "bypass" lead whose "rests on the annotation alone" has no annotation | unchanged (still ok) |
+| 391 CAD / deoxycytidine, A | ok | ok | none known (in dCK-rich cells most dCyd goes into dNTP pools; minor, not stated) | UPRT leg replaced by UPP1/UPP2 + UCK via uridine | fixed |
+| 393 CAD / uracil, A | ok | ok | none known | same replacement | fixed |
+| 404 CAD / UDP, B | ok | ok | none known | legs canonical (UPRT gone) | fixed |
+| 1718 POMGNT1 / UDP, C | ok | ok | none known (UDP product inhibition not stated; minor) | UPRT leg replaced | fixed |
+| 1277 MGAT2 / UDP, C | ok | ok | as 1718 | | fixed |
+| 746 EXT1 / UDP, C | ok | ok | as 1718 | | fixed |
+| 102 ALG2 / GDP, C | ok | ok | as 1718 | xanthosine leg removed | fixed |
+| 1040 GMPPB / GTP, C | ok | ok | none known | xanthosine leg removed | fixed |
+| 1855 SLC35A1 / ribitol, A | questionable | overclaim | none known | unknown-enzyme step now caveated; "not shown for SLC35A1" added. Still omits that CDP-ribitol transport is redundant with SLC35A4 (2021 report) and SLC35A1-CDG lacks dystroglycanopathy; "non-experimental" evidence yet stated as fact. Tier A mismatch (B or C) | improved |
+| 636 DHRSX / NAD+, B | ok | ok | none known | wording fixed | fixed |
+| 641 DHRSX / nicotinate, B | ok | ok | none known | wording fixed | fixed |
+| 1936 SLC39A8 / zinc, A | n/a | ok | covered (copper deficiency; "manganese, not zinc, is the disease ion") | caveat added; tier A fits the mechanism rule but the caveat says off-target | fixed |
+| 1014 GLS / glutamate, C | n/a | ok | unsure | doubtful "only Human-GEM" caveat removed; new template "defect stores the substrate and does not lack this product" is doubtful for neuronal GLS loss (unsure) | fixed |
+| 1244 MAN2B2 / mannose, C | n/a | ok | none known | "not a rescue" caveat added | fixed |
+| 1875 SLC35A2 / GlcNAc, A | ok | overclaim | none known | unchanged: UDP-GlcNAc still stated as an SLC35A2 substrate ("experimental" tag; contested, SLC35A3's); old amplification sentence not updated. Tier A mismatch (B) | unchanged |
+| 1911 SLC35D1 / galactose, A | ok | overclaim (minor) | none known | UDP-Gal is a weak SLC35D1 substrate; the disease-relevant ones are UDP-GlcA and UDP-GalNAc; "not shown for SLC35D1" added. Tier A mismatch (B) | unchanged |
+| 1355 NPL / Neu5Ac, C | n/a | ok | covered (adding it raises the substrate pool) | no round 2 id; correct substrate and caveat; tier C fits | new record |
+
+## B. Fresh set (49)
+
+| id item, tier | route | explanation | caution | tier check | reason |
+|---|---|---|---|---|---|
+| 748 EXT2 / Mn, A | n/a | ok | covered | ok | experimental UniProt cofactor; EXT1/2 disease is haploinsufficiency, so supplementation is implausible (hedged) |
+| 495 CHSY1 / cobalt, A | n/a | ok | covered (toxic, no nutrient role) | mismatch (D or exclude) | cobalt is not supplementable; Co2+ (also Mn2+ and Cd2+ per GeneCards) activates the enzyme in vitro, the physiological metal is Mn2+ (unsure); the caveats contradict a tier A |
+| 1945 SLC39A8 / cobalt, A | n/a | ok | covered | mismatch (D or exclude) | rests on a non-experimental transport annotation; cobalt toxic and not a supplement; the ZIP8 disease ion is Mn |
+| 378 CAD / zinc, A | n/a | ok | covered (copper deficiency) | ok | DHOase zinc is a tightly bound catalytic metal, so a supplement is unlikely to matter (hedged) |
+| 1264 MAN2C1 / cobalt, A | n/a | ok | covered | mismatch (D or exclude) | Co2+ is the UniProt cofactor and an in vitro activator of the cytosolic mannosidase; not a supplement |
+| 639 DHRSX / NADPH, B | questionable | overclaim (minor) | none known | ok | route ends at NAD+, not NADPH (NADK and reductase steps not shown), yet the text says NADPH is made from it; says NADPH is listed by vitamin family only, although DHRSX's reductase step uses NADPH |
+| 871 GALM / glucose, B | n/a | overclaim (minor) | none known | mismatch (C or E) | GALM is a mutarotase: glucose is the other anomer, not a net product; the base-rate caveat is honest |
+| 1243 MAN2B2 / zinc, B | n/a | ok | covered | ok | non-experimental cofactor; grammar "1 of 4 ... lie" |
+| 760 EXTL3 / Mn, B | n/a | ok | covered | ok | non-experimental cofactor |
+| 2159 UGDH / bilirubin-monoglucuronoside, B | n/a | overclaim (minor) | none known; a bile pigment conjugate cannot be supplemented | mismatch (drop) | no route and no evidence, yet "rests on the annotation alone"; item_class "sugar" is wrong |
+| 853 GALE / NADPH, B | questionable | overclaim (minor) | none known | mismatch (family-only; C or E) | as 639; GALE uses NAD+, so NADPH has no mechanism at GALE |
+| 257 B3GAT3 / Mn, B | n/a | ok | covered | ok | non-experimental cofactor |
+| 988 GFPT1 / "hyaluronan biosynthesis, precursor 1", B | n/a | overclaim | none known; not a compound | mismatch (drop) | model pseudo-species (polymer intermediate), not a supplement; "rests on the annotation alone" with none; gap-filled uptake |
+| 2148 UGDH / NAD+, B | ok | ok | none known | ok | p = 0.66 stated as no enrichment |
+| 401 CAD / CMP, B | ok | ok | none known | ok | reached via cytidine; legs canonical |
+| 1418 PGAP2 / CoA, B | questionable | ok | none known | ok | pantetheine -> phosphopantetheine by PANK is not the canonical route (vanin hydrolysis to pantothenate, then PANK); unsure whether human PANK acts on pantetheine; COASY steps fine |
+| 1298 MPI / zinc, B | n/a | ok | covered | ok | non-experimental cofactor; p = 0.55 stated |
+| 2056 TGDS / NADH, B | n/a | overclaim (minor) | none known | mismatch (family-only; C or E) | "no route from NADH to NAD+" is a search artefact; their interconversion is trivial |
+| 1966 SRD5A3 / NAD+, B | n/a | ok | none known | ok | NAD+ as direct NADPH precursor stated correctly |
+| 90 ALG14 / UDP, C | ok | ok | none known (UDP product inhibition not stated; minor) | ok | legs canonical |
+| 1320 NANS / PEP, C | n/a | ok | PEP is a phosphate ester and cannot be supplied; no bulk-species caveat (minor) | ok | true substrate |
+| 178 ATP6AP1 / Pi, C | n/a | ok | none known | ok | honest "not a lead"; mechanism label "transported" wrong |
+| 68 ALG12 / GDP, C | ok | overclaim (caveat) | none known | questionable | ALG12 uses Dol-P-Man (luminal), so GDP is not a participant of its reaction; model artefact without a provenance caveat (unsure about the model reaction) |
+| 1027 GMPPA / GTP, C | ok | ok | GMPPA loss raises GDP-Man (GMPPB loses feedback inhibition) and mannose restriction corrected a mouse model; raising substrates could worsen; not stated | ok | "not a rescue" stated; legs canonical |
+| 1402 PAPSS2 / sulfate, C | n/a | ok | none known | ok | true substrate; caveat correct |
+| 1231 MAN1B1 / calcium, C | n/a | ok | excess calcium (hypercalcaemia, stones; EFSA sets a UL) not stated; caveats empty | ok | Ca2+ is a real catalytic ion |
+| 11 A4GALT / UDP-Gal, C | n/a | ok | none known | ok | true substrate |
+| 316 B4GALT5 / UDP, C | ok | ok | as 90 | ok | |
+| 758 EXT2 / UDP, C | ok | ok | as 90 | ok | |
+| 2035 STT3B / UDP-Gal, C | n/a | ok | none known | questionable | honestly labelled model annotation; the gene-reaction link is almost certainly spurious (STT3B is an OST subunit), so not a participant |
+| 612 CSGALNACT1 / UDP, C | ok | ok | as 90 | ok | |
+| 1345 NPL / pyruvate, C | n/a | ok | none known | ok | true product; "not a rescue" |
+| 1935 SLC39A8 / iron, C | n/a | wrong | covered (iron overload) | inconsistent | calls iron a catalytic or structural cofactor of "an enzyme encoded by SLC39A8"; ZIP8 is a transporter and iron a transported substance (evidence lines show transport); mechanism label wrong; zinc and cobalt on the same non-experimental evidence are tier A |
+| 57 ALG11 / GDP, C | ok | ok | as 90 | ok | |
+| 1567 PIGM / UDP-Gal, C | ok | overclaim (caveat) | none known | questionable | PIGM uses Dol-P-Man, so UDP-Gal is not a participant; spurious model annotation without the provenance caveat that 2035 has |
+| 981 GFPT1 / nickel, D | n/a | ok | mostly covered (allergen, no nutrient role); carcinogenicity not stated (minor) | ok | |
+| 1876 SLC35A2 / nickel, D | n/a | ok | as 981 | ok | |
+| 1124 GOSR2 / nickel, D | n/a | ok | as 981 | ok | |
+| 1115 GOSR2 / copper, D | n/a | ok | covered | ok | |
+| 1003 GLS / copper, D | n/a | ok | covered | ok | |
+| 999 GFUS / selenium, D | n/a | ok | covered | ok | |
+| 464 CHST3 / vitamin D3, D | n/a | ok | hypercalcaemia at excess (EFSA sets a UL); not stated | ok | |
+| 1220 MAN1B1 / vitamin E, D | n/a | ok | bleeding risk at high dose (EFSA sets a UL); not stated | ok | |
+| 1443 PGM1 / pyridoxine, E | n/a | ok | chronic high doses cause sensory neuropathy; no caveat (minor) | ok | honest base-rate text |
+| 787 FCSK / folate, E | n/a | ok | high-dose folic acid masks B12 deficiency; no caveat (minor) | ok | |
+| 1799 RXYLT1 / 5-formyl-THF, E | n/a | ok | none known | ok | |
+| 312 B4GALT5 / thiamine, E | n/a | ok | none known | ok | |
+| 2094 TRAPPC11 / arginine, E | n/a | ok | none known | ok | |
+| 332 B4GAT1 / arginine, E | n/a | ok | none known | ok | |
+
+## 1. Tallies
+
+Recheck set (38)
+
+| | route | explanation | vs round 2 |
+|---|---|---|---|
+| ok / fixed | 17 | 33 | 26 |
+| questionable / overclaim / improved | 4 | 4 (1347 caveat, 1855, 1875, 1911) | 7 |
+| wrong / unchanged | 0 | 1 (1847) | 4 (1847, 856 still ok, 1875, 1911) |
+| n/a | 17 | - | - |
+| worse | - | - | 0 |
+| new problem | - | - | 0 |
+| new record | - | - | 1 (1355) |
+
+Fresh set (49) by tier
+
+| tier (n) | route ok / questionable / wrong / n/a | explanation ok / overclaim / wrong | tier mismatches |
+|---|---|---|---|
+| A (5) | 0 / 0 / 0 / 5 | 5 / 0 / 0 | 3 (495, 1945, 1264; all cobalt) |
+| B (14) | 2 / 3 / 0 / 9 | 8 / 6 / 0 | 5 (871, 2159, 853, 988, 2056) |
+| C (16) | 8 / 0 / 0 / 8 | 13 / 2 / 1 | 4 questionable (68, 1567, 2035, 1935) |
+| D (8) | 0 / 0 / 0 / 8 | 8 / 0 / 0 | 0 |
+| E (6) | 0 / 0 / 0 / 6 | 6 / 0 / 0 | 0 |
+| total (49) | 10 / 3 / 0 / 36 | 40 / 8 / 1 | 8 clear + 4 questionable |
+
+Tier A: 748 and 378 fit your definition (experimental cofactor, supplementable). Tier B: 9 of 14 fit; 639 is acceptable but its route ends at the wrong species.
+
+## 2. Remaining patterns of error
+
+1. **Tier inflation by the "direct mechanism" rule.**
+   - Cobalt at tier A (495, 1945, 1264). Cobalt is toxic and not supplementable, and the Co2+ "cofactor" data are in vitro activation; GeneCards also lists Cd2+ for CHSY1.
+   - Iodide at A on an annotation alone (1846).
+   - Family-only vitamin links at B: 853, 2056, 639, and nicotinamide riboside 1963, 2050, 998.
+   - Mutarotase "product" at B (871).
+   - Iron at C against zinc and cobalt at A on the same non-experimental evidence (1935 vs 1936, 1945).
+   - Weak premises still at A (1855, 1875, 1911); Neu5Ac and ManNAc at A with 1 of 12 objectives drawn (985, 1068, 989, 1071; borderline).
+2. **Non-compounds and non-supplements listed as leads.**
+   - 988 (model pseudo-species) and 2159 (bile pigment conjugate with item_class "sugar"), both tier B "bypass" with no route and no evidence.
+   - "Rests on the annotation alone" is printed where no annotation exists (856, 988, 2159).
+3. **Model-artefact participation not labelled.**
+   - 1567 (PIGM, UDP-Gal) and 68 (ALG12, GDP): the true donor is Dol-P-Man.
+   - 2035 (STT3B, UDP-Gal) is labelled as a model annotation but the link is spurious.
+   - Participant vs substrate labelling is inconsistent (428 CANT1 GDP is the preferred substrate but labelled participant).
+4. **Mechanism mislabels on transporter and pump genes.** 1935 (iron called a cofactor of a transporter); 180 and 178 (ATP and Pi "transported" for a V-ATPase subunit).
+5. **Residual false or misleading text.**
+   - 1847 (oxalate compensation sentence unchanged).
+   - 871 (GALM "product" is an anomer).
+   - 639 and 853 (NADPH made from routes that end at NAD+).
+   - 2056 ("no route NADH to NAD+" is an artefact).
+6. **Over-general "not a rescue" caveat for catabolic enzymes.** 1347 and 1345 (NPL: ManNAc is reduced in patient cells and rescued zebrafish), 1244, 1014 (neuronal GLS loss, unsure).
+7. **Caution gaps.**
+   - 1027 (GMPPA loss raises GDP-Man; mannose restriction helped mice; raising substrate may worsen).
+   - 428 (CANT1 substrate warning).
+   - 1231 (calcium); 464 (vitamin D3); 1220 (vitamin E).
+   - Tier E items carry no caveats at all (1443 B6 neuropathy, 787 B12 masking), unlike tier D metals.
+   - 1320 (PEP not suppliable); nickel carcinogenicity (981, 1876, 1124).
+   - UDP and GDP leaving-group product inhibition not stated (1718, 1277, 746, 102, 90, 316, 758, 612, 57; minor).
+8. **Route enzyme leftovers.** SLC17A5 named importer against its own caveat (985, 1068); GLA and GLB1 lumped (857); pantetheine to PANK (1418, unsure).
+9. **SLC35 premises unchanged since round 2.** 1855 (off-target, redundancy with SLC35A4), 1875 (UDP-GlcNAc at SLC35A2), 1911 (UDP-Gal at SLC35D1).
+10. **Cosmetic.** "1 of 4 ... lie" (1243); duplicated gap-fill caveat (857).
+
+## 3. Five most serious remaining problems
+
+1. **Cobalt promoted to tier A (495, 1945, 1264).** A toxic non-nutrient is a top-tier lead on in vitro activator data, and the caveats contradict the tier.
+2. **Round 2 findings still unfixed.** 1847 oxalate text still claims compensation. 1875 and 1911 still state weak SLC35 premises as fact at tier A. 1855 still omits the SLC35A4 redundancy and the missing dystroglycan phenotype.
+3. **Non-compound and non-supplement leads.** 988 (model pseudo-species) and 2159 (bile pigment conjugate), both tier B "bypass" with nothing behind them. 1846 iodide at tier A on annotation alone.
+4. **Model artefacts presented as real participation.** 1567 and 68 with no provenance caveat. 1935 (iron as a cofactor of a transporter, tier inconsistent). 2035 listed although spurious.
+5. **Template caveats over-general or cautions missing.** NPL and GLS "does not lack this product" (1347, 1014), GMPPA/GTP (1027), CANT1/GDP (428), vitamin D, vitamin E and calcium (464, 1220, 1231).
+
+## 4. Could not judge or unsure
+
+- **Iodide at SLC26A2 (1846).** Whether it is a human substrate; my search found only mouse Slc26a2 data.
+- **NPL (1347).** I saw only a search summary of the JCI report (reduced ManNAc in patient cells, zebrafish rescue by ManNAc/GlcNAc); human supplementation value is unknown.
+- **GLS (1014).** Whether neuronal GLS loss lacks glutamate.
+- **Model reaction definitions.** Whether the ALG12, PIGM, STT3B and ALG5 reactions in the model really use the species listed. I judged from the known donors and cannot see the model.
+- **Physiological cofactor metal.** Whether Co2+ is physiological for MAN2C1 (UniProt lists it; the cloned-enzyme link is not rigorous); Mn2+ is the physiological metal for CHSY1 (unsure).
+- **Pantetheine and PANK.** Whether human PANK phosphorylates pantetheine (1418).
+- **UDP-GlcNAc at SLC35A2 (1875).** Sources conflict.
+- **Undrawn branches.** The flux behind the undrawn branches in 985, 1068, 989, 1071.
+- **NADPH at DHRSX (639).** Whether the pipeline knew NADPH is a DHRSX co-substrate.
+- **NADH to NAD+ (2056).** Whether "no route" is a pipeline exclusion or a model limit.
+- **Tiers C, D and E.** I judged these loosely against your definitions; only A and B were specified in detail.

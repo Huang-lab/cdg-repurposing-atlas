@@ -1,0 +1,178 @@
+# Round 4 review of packet_round4.json (71 records: 22 recheck, 49 fresh)
+
+Basis: my own judgement. Web lookups only for gene, enzyme and metabolite facts: this round DSE and POFUT1 metal dependence; earlier lookups reused.
+
+Legend
+- Route: ok / questionable / wrong / n/a (no route shown). For participant records that list precursor legs in the text, I judge the legs.
+- Explanation: ok / overclaim / wrong, with "(caveat)" if the fault is in the caveats.
+- "Caveat noise": the new caveat "No reaction of this gene in UniProt or in the extended Human-GEM ... contains this species" fires on a UniProt-cofactor record, where there is no reaction claim. I score the explanation ok and count the noise separately.
+- Tier check: ok, or mismatch with the tier I would give ("drop" = should not be listed).
+
+Headline
+- Fresh set: 12 of 49 records (24%) have a route, explanation or tier problem. The count is 18 of 49 (37%) if the 6 caveat-noise records are included. Round 3 fresh was 13 of 49 (27%).
+- Fresh tier A is clean: 0 of 5 mismatches. Fresh tier B has 4 of 14 mismatches.
+- One fresh record has both a wrong route and a wrong explanation: 405.
+- Recheck: 13 fixed, 8 improved, 1 unchanged, 0 worse. Four recheck records carry a new, partly false "no reaction contains this species" caveat.
+
+## A. Recheck set (22)
+
+| id item (tier) | route | explanation | caution | tier check | reason | vs round 3 |
+|---|---|---|---|---|---|---|
+| 1935 SLC39A8 / iron (B) | n/a | overclaim (caveat) | covered (iron overload) | ok | cofactor mislabel fixed: now "transported substance, lead rests on the annotation alone". New caveat "no reaction in UniProt contains this species" contradicts the record's own UniProt transport line and its first sentence | improved |
+| 1847 SLC26A2 / oxalate (C) | n/a | overclaim (caveat) | covered (toxic end product, competes with sulfate) | ok | compensation sentence replaced by "toxic end product, not something the cell lacks, a higher outside concentration would not help" (fixed). New "no reaction contains this species" caveat contradicts the oxalate exchange line and the gene function text; sentence starts in lower case | improved |
+| 639 DHRSX / NADPH (C) | ok | overclaim (minor) | none known | ok | route ends at NAD+, with the NAD+/NADPH pool and NAD kinase now stated (fixed). New sentence "nothing else ties NADPH to DHRSX" is false: the gene function text makes NADPH the co-substrate of the reductase step | improved |
+| 853 GALE / NADPH (C) | ok | ok | none known | ok | pool statement correct (GALE uses NAD+); family-only link; tier C acceptable | fixed |
+| 2056 TGDS / NADH (C) | n/a | ok | none known | ok | "no route NADH to NAD+" artefact removed; the parenthetical "(redox reactions, NAD kinase)" is wrong for NADH (cosmetic) | fixed |
+| 988 GFPT1 / "hyaluronan biosynthesis, precursor 1" (C) | n/a | ok | none known; not a compound | mismatch (drop) | wording now honest ("rests on the flux model alone", "flux method did not pass the sealed test"); still a model pseudo-species listed as a "bypass" nutrient and not labelled as one | improved |
+| 2159 UGDH / bilirubin-monoglucuronoside (C) | n/a | ok | none known; a bile pigment conjugate cannot be supplemented | mismatch (drop) | honest flux-only wording; item_class "sugar" still wrong | improved |
+| 495 CHSY1 / cobalt (C) | n/a | ok | covered | ok | tier lowered from A; Co2+ is an in vitro activating ion (physiological metal Mn2+, unsure) | fixed |
+| 1945 SLC39A8 / cobalt (C) | n/a | ok | covered | ok | tier lowered from A | fixed |
+| 1264 MAN2C1 / cobalt (C) | n/a | ok | covered | ok | tier lowered from A | fixed |
+| 1846 SLC26A2 / iodide (B) | n/a | overclaim (caveat) | covered (thyroid) | ok (B acceptable, C defensible) | tier lowered from A; item_class still "metal" (iodide is a halide). New "no reaction contains this species" caveat contradicts the record's own iodide/chloride exchange line | improved |
+| 1855 SLC35A1 / ribitol (B) | questionable | overclaim (minor) | none known | ok | tier lowered from A; unknown-enzyme step caveated. Still states as fact that SLC35A1 moves CDP-ribitol (evidence "non-experimental"), with no mention of SLC35A4 redundancy or that SLC35A1-CDG lacks a dystroglycan phenotype | improved |
+| 1875 SLC35A2 / GlcNAc (B) | ok | ok | none known | ok | new caveat "sources conflict; SLC35A3 is the main UDP-GlcNAc carrier"; tier lowered from A | fixed |
+| 1911 SLC35D1 / galactose (B) | ok | ok | none known | ok | new caveat "UDP-Gal is at most a weak substrate; main substrates UDP-GlcA and UDP-GalNAc"; tier lowered from A | fixed |
+| 1347 NPL / ManNAc (C) | n/a | ok | none known | ok | caveat softened to "a deficit of this product is not established"; direction correct | fixed |
+| 1231 MAN1B1 / calcium (C) | n/a | overclaim | covered (hypercalcaemia, stones) | ok | caution added (fixed). The explanation still says calcium "appears in a reaction of an enzyme encoded by MAN1B1" while the new caveat says no reaction contains it: self-contradiction | improved |
+| 871 GALM / glucose (C) | n/a | ok | none known | ok | tier lowered to C; caveat now says the "product" is the other anomer and a deficit is not established | fixed |
+| 1567 PIGM / UDP-Gal (C) | ok | ok | none known | ok | new "cannot be traced to a reaction" caveat (the provenance fix I asked for); the generic "participant of the gene's reaction" caveat still contradicts it | fixed |
+| 68 ALG12 / GDP (C) | ok | ok | none known | ok | as 1567 | fixed |
+| 2035 STT3B / UDP-Gal (C) | n/a | ok | none known | questionable | unchanged: honest "model annotation", but the gene-reaction link is almost certainly spurious (STT3B is an OST subunit) and the record stays listed | unchanged |
+| 1443 PGM1 / pyridoxine (E) | n/a | ok | covered (sensory neuropathy) | ok | caveat added | fixed |
+| 787 FCSK / folate (E) | n/a | ok | covered (B12 masking) | ok | caveat added | fixed |
+
+## B. Fresh set (49)
+
+| id item (tier) | route | explanation | caution | tier check | reason |
+|---|---|---|---|---|---|
+| 1708 POMGNT1 / Mn (A) | n/a | ok (caveat noise) | covered | ok | experimental UniProt cofactor; 4/35, p = 0.037 stated as clustering, not rescue |
+| 928 GALT / zinc (A) | n/a | ok (caveat noise) | covered (copper deficiency) | ok | experimental cofactor; 55/206, p = 0.0032 |
+| 330 B4GAT1 / Mn (A) | n/a | ok (caveat noise) | covered | ok | Mn-dependent glycosyltransferase |
+| 705 DSE / Mn (A) | n/a | ok (caveat noise) | covered | ok | a Mn(II) ion is bound in the crystal structure; functional dependence not shown (unsure) |
+| 1245 MAN2B2 / Mn (A) | n/a | ok | covered | ok (borderline, B) | evidence is an in vitro "activity activator", weaker than a cofactor; the hedge sentence still says "cofactor" |
+| 1416 PGAP1 / palmitate (B) | n/a | ok | none known | mismatch (C) | true model-annotated product of the deacylation, but a deacylase defect stores the acylated GPI and does not lack palmitate; no "not a rescue" caveat, which the C-tier catabolic records have |
+| 2153 UGDH / nicotinamide riboside (B) | n/a | ok | none known | ok | family link disclosed; p = 0.66 stated as no enrichment |
+| 843 GALE / UDP-Gal (B) | n/a | overclaim | UDP-Gal is the substrate that accumulates in GALE deficiency and its sugar precursors (galactose, lactose) are restricted; not stated | mismatch (C) | "product of GALE" is one-sided (reversible reaction). The caveat says UDP-Gal is "reached through its sugar precursors" with no GALE warning, unlike the galactose records |
+| 1687 POFUT1 / Mn (B) | n/a | ok | covered | ok | "UniProt lists it as a cofactor (manganese)" with no evidence line or tag; Mn looks like a stimulator rather than a requirement (C. elegans enzyme is active without it; human unsure) |
+| 645 DHRSX / nicotinamide (B) | ok | ok | none known | ok | n = 2 stated correctly |
+| 1056 GNPNAT1 / CoA (B) | questionable | ok | none known | ok | pantetheine -> phosphopantetheine by PANK is not the canonical route (vanin hydrolysis, then PANK; unsure); the enzyme's real co-substrate is acetyl-CoA |
+| 1070 GNPNAT1 / CMP-Neu5Ac (B) | questionable | ok | none known | ok | SLC17A5 named importer with no caveat (it exports from lysosomes); GlcNAc -> ManNAc by RENBP runs against the favoured direction (minor) |
+| 305 B4GALT1 / lactose (B) | n/a | ok | none known | mismatch (C) | true only as lactose synthase (B4GALT1 + alpha-lactalbumin, mammary gland), irrelevant to B4GALT1-CDG; no "not a rescue" caveat |
+| 2207 VMA22 / iron (B) | n/a | ok | covered (iron overload) | ok | honest "no reaction-level link"; rationale unsure |
+| 2047 TGDS / NAD+ (B) | ok | ok (caveat noise) | none known | ok | computed route |
+| 2049 TGDS / nicotinate (B) | ok | ok | covered (flushing, liver toxicity) | ok | niacin caution now present |
+| 1189 LFNG / Mn (B) | n/a | ok (caveat noise) | covered | ok | non-experimental cofactor; n = 3 stated |
+| 2059 TGDS / nicotinamide (B) | ok | ok | none known | ok | |
+| 405 CAD / UDP-glucose (B) | wrong | wrong | none known (misleading) | mismatch (drop) | UGP2 makes UDP-glucose from glucose-1-P and UTP, the pool a CAD defect lacks, so glucose, fructose and lactose cannot bypass CAD; mass-balanced but not a bypass |
+| 2149 UGDH / NADH (C) | n/a | overclaim (minor) | none known | ok | "nothing else ties NADH to UGDH" is false: NADH is the product of the UGDH dehydrogenation (2 NAD+ -> 2 NADH) |
+| 204 ATP6V0A2 / ATP (C) | n/a | ok | none known | ok | honest "not a lead" |
+| 1026 GMPPA / GDP (C) | ok | ok | none known | ok | legs canonical; unsure which reaction makes GDP a participant of an inactive regulatory subunit |
+| 10 A4GALT / UDP (C) | ok | ok | none known | ok | |
+| 1454 PGM1 / ADP-glucose (C) | n/a | ok | none known | mismatch (drop) | flux-only (caveat says the method failed the sealed test); ADP-glucose is a bacterial/plant nucleotide sugar with no established role in human cells |
+| 292 B4GALNT1 / UDP (C) | ok | ok | none known | ok | |
+| 682 DPM1 / calcium (C) | n/a | overclaim | covered | questionable | explanation says calcium "appears in a reaction"; the new caveat says no reaction contains it |
+| 242 B3GALNT2 / UDP (C) | ok | ok | none known | ok | |
+| 1054 GNE / ADP (C) | n/a | ok | none known | ok | true product of the kinase domain |
+| 1309 MPI / ADP-mannose (C) | n/a | ok | none known | mismatch (drop) | as 1454 |
+| 2182 UGP2 / glucose-1-P (C) | n/a | ok | covered | ok | "substrate" and "not taken up as such" stated |
+| 1998 ST3GAL3 / CMP (C) | ok | ok | none known | ok | |
+| 46 ALG10 / Pi (C) | n/a | overclaim | none known | questionable | explanation says Pi is a substrate, product or cofactor of an ALG10 reaction; ALG10's reaction (Dol-P-Glc donor) has no Pi, as its own caveat concedes |
+| 840 G6PC3 / Pi (C) | n/a | ok | none known | ok | true product |
+| 1934 SLC37A4 / Pi (C) | n/a | overclaim (caveat) | none known | ok | caveat "no reaction contains this species" is false: Pi is the antiport partner of glucose-6-P (gene function text) |
+| 1253 MAN2B2 / cobalt (C) | n/a | ok | covered | ok | |
+| 1018 GMPPA / zinc (D) | n/a | ok | covered | ok | |
+| 333 B4GAT1 / selenium (D) | n/a | ok | covered | ok | |
+| 206 ATP6V1A / copper (D) | n/a | ok | covered | ok | |
+| 443 CHST11 / vitamin D3 (D) | n/a | ok | covered (hypercalcaemia) | ok | |
+| 1400 PAPSS2 / nickel (D) | n/a | ok | covered (carcinogenicity now stated) | ok | |
+| 2139 TUSC3 / selenium (D) | n/a | ok | covered | ok | |
+| 1344 NGLY1 / cobalt (D) | n/a | ok | covered | ok | |
+| 254 B3GALT6 / nickel (D) | n/a | ok | covered | ok | |
+| 1955 SLC9A7 / riboflavin (E) | n/a | ok | none known | ok | |
+| 1412 PGAP1 / L-dopa (E) | n/a | ok | covered (drug) | ok | |
+| 259 B3GAT3 / arginine (E) | n/a | ok | none known | ok | |
+| 365 C1GALT1C1 / glucose (E) | n/a | ok | none known | ok | |
+| 1709 POMGNT1 / glucose (E) | n/a | ok | none known | ok | |
+| 1542 PIGK / riboflavin (E) | n/a | ok | none known | ok | |
+
+## 1. Tallies
+
+Recheck set (22)
+
+| | route | explanation | tier check | vs round 3 |
+|---|---|---|---|---|
+| ok / fixed | 6 | 16 | 19 | 13 |
+| questionable / overclaim / improved | 1 | 6 | 1 (2035) | 8 |
+| wrong / mismatch / unchanged | 0 | 0 | 2 (988, 2159) | 1 (2035) |
+| n/a | 15 | - | - | - |
+| worse / new problem | - | - | - | 0 / 0 |
+
+- The 6 explanation overclaims: 1935, 1847 and 1846 (caveat contradicts the record's own UniProt line), 1231 (self-contradiction), 639 (minor), 1855 (minor).
+
+Fresh set (49) by tier
+
+| tier (n) | route ok / questionable / wrong / n/a | explanation ok / overclaim / wrong | tier mismatches | records with any problem |
+|---|---|---|---|---|
+| A (5) | 0 / 0 / 0 / 5 | 5 / 0 / 0 | 0 (1245 borderline) | 0 |
+| B (14) | 4 / 2 / 1 / 7 | 12 / 1 / 1 | 4 (1416, 843, 305, 405) | 6 (1416, 843, 1056, 1070, 305, 405) |
+| C (16) | 6 / 0 / 0 / 10 | 12 / 4 / 0 | 2 (1454, 1309) + 2 questionable (682, 46) | 6 (2149, 1454, 682, 1309, 46, 1934) |
+| D (8) | 0 / 0 / 0 / 8 | 8 / 0 / 0 | 0 | 0 |
+| E (6) | 0 / 0 / 0 / 6 | 6 / 0 / 0 | 0 | 0 |
+| total (49) | 10 / 2 / 1 / 36 | 43 / 5 / 1 | 6 clear + 2 questionable | 12 (24%) |
+
+Fresh records with any route, explanation or tier problem: 12 of 49.
+- The 12 are 1056, 1070, 405, 843, 2149, 682, 46, 1934, 1416, 305, 1454, 1309.
+- Adding the 6 caveat-noise records (1708, 928, 330, 705, 1189, 2047) gives 18 of 49.
+
+## 2. Remaining patterns of error
+
+1. **The new "no reaction of this gene contains this species" caveat misfires.**
+   - Contradicts the record's own UniProt reaction or function evidence: 1935, 1847, 1846, 1934.
+   - Contradicts the explanation's first sentence: 1231, 682, 46. In 1567 and 68 it contradicts the generic "participant of the gene's reaction" caveat.
+   - Noise on UniProt-cofactor records with no reaction claim: 1708, 928, 330, 705, 1189, 2047. It is absent on equivalent records (1245, 1687).
+2. **Invalid "bypass" through a nucleotide-consuming step for a nucleotide-synthesis gene.** 405 (UGP2 needs UTP). Any UDP- or CTP-linked objective offered to CAD as "UDP-sugar from glucose" has the same flaw.
+3. **Flux-model-only items still listed as "bypass" leads**, although the caveat says the flux method failed the sealed test: 988 (pseudo-species), 2159 (bile pigment conjugate; item_class "sugar"), 1454 and 1309 (ADP-sugars). Also item_class "metal" for iodide (1846).
+4. **Product-type records kept at tier B without the "not a rescue" logic**, while analogous catabolic products went to C: 1416 (hydrolase product), 305 (side activity), 843 (and 843 lacks the GALE warning that galactose and lactose are restricted).
+5. **"Nothing else ties X to GENE" template false when the cofactor form participates:** 639 (NADPH in the DHRSX reductase step), 2149 (NADH as the UGDH product). The parenthetical "(redox reactions, NAD kinase)" is wrong for NADH (2056, 2149).
+6. **Unresolved explanation overclaim:** 1855 (SLC35A4 redundancy and missing dystroglycan phenotype not stated).
+7. **Route leftovers.**
+   - Pantetheine to PANK (1056, unsure).
+   - SLC17A5 named as importer with no caveat (1070).
+   - RENBP direction (1070).
+8. **Tier and evidence provenance.**
+   - 1687 (no evidence line; Mn is a stimulator in the C. elegans enzyme).
+   - 1245 (an in vitro activator at tier A).
+   - 682 and 46 (link untraceable by their own caveat).
+   - 2035 (spurious model link still listed).
+9. **Cosmetic.** Lower-case sentence start (1847); "cofactor" hedge sentence on an "activator" record (1245).
+10. **Round 3 patterns now fixed:**
+    - cobalt promoted to tier A;
+    - the oxalate "compensation" sentence;
+    - vitamin, calcium and nickel cautions;
+    - the NPL and GLS "not a rescue" overreach;
+    - provenance labelling of model artefacts (1567, 68);
+    - the SLC35A2 and SLC35D1 premises, now caveated;
+    - NADPH and NADH family-only links moved to C.
+
+## 3. Five most serious remaining problems
+
+1. **405 CAD / UDP-glucose.** Route and explanation both wrong: sugars cannot bypass CAD because UGP2 consumes the UTP pool that CAD deficiency lacks. It is tier B with no caveat.
+2. **The untraceable-adjacency caveat.** It is false against the record's own UniProt evidence on 4 transporter records (1935, 1847, 1846, 1934), self-contradictory on 3 more (1231, 682, 46), and noise on 6 cofactor records. It weakens valid UniProt links and cannot be trusted as written.
+3. **Flux-only, non-compound or non-human items still listed as "bypass" leads:** 988, 2159, 1454, 1309. They are acknowledged as unvalidated, yet appear as candidates with no route.
+4. **Product-type records at tier B.** 843 omits that galactose and lactose are restricted in GALE deficiency; 1416 and 305 lack the not-a-rescue logic.
+5. **Template statements that are false for specific genes.** "Nothing else ties NADPH to DHRSX" (639), "nothing else ties NADH to UGDH" (2149), and the unresolved SLC35A1 ribitol overclaim (1855).
+
+## 4. Could not judge or unsure
+
+- **The untraceable-adjacency rule.** I cannot see the rule that sets the flag, so I judged it by effect.
+- **405.** Whether the flux model's UDP-glucose "restoration" for CAD relies on a UTP source in the medium.
+- **DSE (705).** Whether DSE activity depends on Mn (a bound Mn(II) is in the crystal structure).
+- **POFUT1 (1687).** Whether the human UniProt cofactor field lists Mn.
+- **GMPPA (1026).** Which reaction makes GDP a participant of an inactive regulatory subunit.
+- **VMA22 (2207).** Whether iron supplementation has any rationale.
+- **ADP-sugars (1454, 1309).** Whether ADP-glucose and ADP-mannose exist as human species in the model.
+- **PANK (1056).** Whether human PANK phosphorylates pantetheine.
+- **CDP-ribitol (1855).** My SLC35A1/SLC35A4 point rests on a search summary of a 2021 report.
+- **GALT (928).** Whether 55 of 206 variants within 6 angstrom of a single zinc site is a plausible count.
+- **Flux-only items.** No tier rule was given for them.
+- **GNPNAT1 records.** No function text, so disease relevance is unjudged.

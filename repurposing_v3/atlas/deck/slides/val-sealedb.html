@@ -1,0 +1,22 @@
+<section id="val-sealedb" class="light" data-transition="fade">
+<div class="head"><p class="eyebrow">Validation · Sealed block B</p><h2>On fresh data the true nutrient is in the top 10 for 36% of pairs</h2></div>
+<div class="row" style="gap:56px; align-items:flex-start">
+<div class="col" style="gap:14px; width:860px">
+<p class="strong">Covered treatments found within the top k of 1,572 items</p>
+<div class="row" style="gap:32px; align-items:center"><div class="crow" style="gap:10px"><div class="bar blue" style="width:44px; height:20px"></div><p class="small">Nutrient ranker</p></div><div class="crow" style="gap:10px"><div class="bar gray" style="width:44px; height:20px"></div><p class="small">Popularity table</p></div></div>
+<div class="row" style="gap:16px; align-items:center"><p class="sm" style="width:84px">Top 1</p><div class="col" style="gap:6px"><div class="crow" style="gap:12px"><div class="bar blue" style="width:62px; height:24px"></div><p class="sm b600">8%</p></div><div class="crow" style="gap:12px"><div class="bar gray" style="width:3px; height:24px"></div><p class="sm" style="color:#4A5865">0%</p></div></div></div>
+<div class="row" style="gap:16px; align-items:center"><p class="sm" style="width:84px">Top 5</p><div class="col" style="gap:6px"><div class="crow" style="gap:12px"><div class="bar blue" style="width:210px; height:24px"></div><p class="sm b600">27%</p></div><div class="crow" style="gap:12px"><div class="bar gray" style="width:46px; height:24px"></div><p class="sm" style="color:#4A5865">6%</p></div></div></div>
+<div class="row" style="gap:16px; align-items:center"><p class="sm" style="width:84px">Top 10</p><div class="col" style="gap:6px"><div class="crow" style="gap:12px"><div class="bar blue" style="width:280px; height:24px"></div><p class="sm b600">36%</p></div><div class="crow" style="gap:12px"><div class="bar gray" style="width:149px; height:24px"></div><p class="sm" style="color:#4A5865">19%</p></div></div></div>
+<div class="row" style="gap:16px; align-items:center"><p class="sm" style="width:84px">Top 25</p><div class="col" style="gap:6px"><div class="crow" style="gap:12px"><div class="bar blue" style="width:403px; height:24px"></div><p class="sm b600">52%</p></div><div class="crow" style="gap:12px"><div class="bar gray" style="width:210px; height:24px"></div><p class="sm" style="color:#4A5865">27%</p></div></div></div>
+<p class="small">Chance is 0.6% at top 10 and 1.6% at top 25. The popularity table ranks items by how many other disorder clusters are treated with them. 88 of 157 sealed positives are covered (44 genes, 33 clusters, no CDG gene); the files were hashed before block B was opened and scored once.</p>
+</div>
+<div class="panel f1" style="gap:12px">
+<p class="chip keep">Partly validated</p>
+<p class="sm"><b>Skill.</b> Mean rank percentile 0.115 (popularity 0.235, adjacency 0.428, chance 0.5). The gain over a gene-shuffle null is +0.088, and still +0.036 without the two most influential disorders.</p>
+<p class="sm"><b>Precision.</b> Mean reciprocal rank 0.195 against 0.074 for popularity (difference +0.121, p &lt; 0.0001).</p>
+<p class="sm"><b>Safety not met.</b> 21 contraindicated pairs rank no lower than the treatments (p = 0.55), so a hit is never a recommendation.</p>
+</div>
+</div>
+<p class="src">Source: benchmark_v2/results/stack_v2_N1_nutr_primary_sealedB_summary.md</p>
+<p class="pg"></p>
+</section>

@@ -1,0 +1,23 @@
+<section id="val-drivers" class="light" data-transition="fade">
+<div class="head"><p class="eyebrow">Validation · What carries the signal</p><h2>Pathway products, cofactors and vitamins carry the signal</h2></div>
+<div class="row" style="gap:48px; align-items:flex-start">
+<div class="col" style="gap:14px; width:1000px">
+<p class="strong">Top-10 recall on block A, rankers trained on dev only</p>
+<div class="crow" style="gap:14px"><p class="sm" style="width:400px; line-height:1.2">Popularity and contraindication priors only</p><div class="bar gray" style="width:126px; height:26px"></div><p class="sm b600">11%</p></div>
+<div class="crow" style="gap:14px"><p class="sm" style="width:400px; line-height:1.2">+ reaction adjacency</p><div class="bar blue" style="width:281px; height:26px"></div><p class="sm b600">24%</p></div>
+<div class="crow" style="gap:14px"><p class="sm" style="width:400px; line-height:1.2">+ cofactor sweep instead of adjacency</p><div class="bar blue" style="width:478px; height:26px"></div><p class="sm b600">41%</p></div>
+<div class="crow" style="gap:14px"><p class="sm" style="width:400px; line-height:1.2">Full ranker: priors, adjacency, sweep</p><div class="bar blue" style="width:506px; height:26px"></div><p class="sm b600">43%</p></div>
+<div class="crow" style="gap:14px"><p class="sm" style="width:400px; line-height:1.2">+ metabolic bypass model</p><div class="bar blue" style="width:519px; height:26px"></div><p class="sm b600">44%</p></div>
+<div class="crow" style="gap:14px"><p class="sm" style="width:400px; line-height:1.2">Gene-specific part alone (priors removed)</p><div class="bar slate" style="width:393px; height:26px"></div><p class="sm b600">33%</p></div>
+<p class="small">Block A is spent, so this ablation is descriptive. Each layer of the sweep alone (cofactor keyword, product, transport, Km or pathway) still gains +0.04 to +0.06.</p>
+</div>
+<div class="panel f1" style="gap:12px">
+<p class="chip keep">Block B, top 10</p>
+<p class="sm"><b>Product replacement or bypass:</b> 21 of 46. Creatine for GAMT, cholesterol for DHCR7, serine for PHGDH and PSPH, ubiquinone for seven CoQ genes, carnitine for TMLHE.</p>
+<p class="sm"><b>Cofactor or vitamin responsive:</b> 8 of 19. Pyridoxine for CBS, biotin for BTD, riboflavin for ETFA, ETFDH and FMO3, sapropterin for PAH.</p>
+<p class="sm"><b>Blind spots:</b> substrate reduction 0 of 4, detox or scavenger 0 of 5, other 2 of 11.</p>
+</div>
+</div>
+<p class="src">Sources: benchmark_v2/ablation_A/ablation_table.csv; stack_v2_N1_nutr_primary_sealedB_pairs.csv</p>
+<p class="pg"></p>
+</section>

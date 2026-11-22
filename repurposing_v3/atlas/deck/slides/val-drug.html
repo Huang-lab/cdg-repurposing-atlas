@@ -1,0 +1,14 @@
+<section id="val-drug" class="light" data-transition="fade">
+<div class="head"><p class="eyebrow neg">Validation · Drug side</p><h2>No drug-side method is validated, so drug hits stay literature-based</h2></div>
+<div class="row" style="align-items:stretch">
+<div class="card f1" style="gap:14px"><p class="chip drop">Target matcher and accumulation</p><p class="cnt org">+0.003</p><p class="sm">Gene-specific gain once one disorder cluster is left out (+0.022 with all). Mean rank percentile 0.312, popularity 0.338: no better than a popularity table.</p></div>
+<div class="card f1" style="gap:14px"><p class="chip drop">MATRIX added</p><p class="cnt org">+0.006</p><p class="sm">Gene-specific gain. Its mean rank percentile of 0.062 is excellent, but the same drugs rank high for any gene, so it is a generic prior, with possible train-test leakage.</p></div>
+<div class="card f1" style="gap:14px"><p class="chip arch">Accumulation module alone</p><p class="cnt blue">3 rows</p><p class="sm">Nitisinone for HGD (rank 1 of 11,155) and empagliflozin for G6PC3 and SLC37A4 are recovered. Only 5 of 723 genes get a scored drug; dev verdict not validated.</p></div>
+</div>
+<div class="panel" style="gap:12px">
+<p class="sm"><b>Consequence.</b> Empagliflozin for G6PC3 and SLC37A4, phenylbutyrate for the PIGM promoter and the other drug leads keep the evidence class they had from the literature; no model ranking adds to them.</p>
+<p class="sm"><b>Why drugs fail where nutrients pass.</b> A nutrient has a mechanistic link to the gene's reaction or cofactor in public annotation; a drug needs a direction-aware effect on the same protein, and Open Targets records a drug mechanism for only 2 of the 198 CDG genes.</p>
+</div>
+<p class="src">Sources: benchmark_v2/results/stack_v2_D1_*, D2_*_sealedB_summary.md; accumulation_v2/results</p>
+<p class="pg"></p>
+</section>

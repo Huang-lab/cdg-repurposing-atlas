@@ -1,0 +1,17 @@
+<section id="val-verdicts" class="light" style="gap:28px" data-transition="fade">
+<div class="head"><p class="eyebrow">Validation · Verdicts</p><h2>Only annotation-driven nutrient ranking passes; flux, target and graph methods do not</h2></div>
+<table class="tbl">
+<tr style="background:#14232F"><th style="width:41%; color:#F5F3EC">Method</th><th style="width:29%; color:#F5F3EC">Sealed block A</th><th style="width:30%; color:#F5F3EC">Sealed block B</th></tr>
+<tr><td>Cofactor and annotation sweep (UniProt, Rhea, ChEBI, CTD)</td><td>Partly validated, gain +0.17</td><td>Inside the ranker below</td></tr>
+<tr style="background:#ECE8DC"><td><b>Nutrient ranker: sweep, priors, adjacency</b></td><td><b>Partly validated</b></td><td><b>Partly validated</b></td></tr>
+<tr><td>Same ranker plus the metabolic model</td><td>Not scored</td><td>Partly validated, adds nothing</td></tr>
+<tr style="background:#ECE8DC"><td>Metabolic bypass model (extended Human-GEM)</td><td>Not validated, gain +0.015</td><td>Not scored alone</td></tr>
+<tr><td>Accumulation and substrate reduction</td><td>No scored gene; dev not validated</td><td>Inside drug rankers</td></tr>
+<tr style="background:#ECE8DC"><td>Drug target matcher</td><td>Not validated</td><td>Drug ranker not validated</td></tr>
+<tr><td>MATRIX scores</td><td>Not validated, possible leakage</td><td>Drug ranker not validated</td></tr>
+<tr style="background:#ECE8DC"><td>PMM2 chaperone docking, GLM101 protein rescue</td><td>Not validated; layout reconstructable only for the treatment split</td><td>Not scored</td></tr>
+</table>
+<p class="small">Partly validated: skill, both baselines and enrichment pass; the safety criterion (contraindicated pairs rank lower) does not.</p>
+<p class="src">Sources: benchmark_v2/results (scorer summaries for every row), B_FREEZE.json</p>
+<p class="pg"></p>
+</section>

@@ -1,0 +1,2138 @@
+[
+ {
+  "id": 380,
+  "round1_id": 380,
+  "fresh_record": false,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "(S)-dihydroorotate",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "(S)-dihydroorotate →[DHODH] orotate →[UMPS] orotidine-5-P →[UMPS] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP",
+  "explanation": [
+   "(S)-dihydroorotate reaches UTP without passing CAD: (S)-dihydroorotate →[DHODH] orotate →[UMPS] orotidine-5-P →[UMPS] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP.",
+   "In the flux model this restores 11 objectives that are lost when CAD is removed (CMP-Sia, CTP, UDP-Gal, UDP-GalNAc, UDP-Glc, UDP-GlcA and others)."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "(S)-dihydroorotate"
+ },
+ {
+  "id": 388,
+  "round1_id": 388,
+  "fresh_record": false,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "orotate",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "orotate →[SLC22A12/SLC22A13/SLC22A7] orotate →[UMPS] orotidine-5-P →[UMPS] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP",
+  "explanation": [
+   "orotate reaches UTP without passing CAD: orotate →[SLC22A12/SLC22A13/SLC22A7] orotate →[UMPS] orotidine-5-P →[UMPS] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP.",
+   "In the flux model this restores 11 objectives that are lost when CAD is removed (CMP-Sia, CTP, UDP-Gal, UDP-GalNAc, UDP-Glc, UDP-GlcA and others)."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "orotate"
+ },
+ {
+  "id": 389,
+  "round1_id": 389,
+  "fresh_record": false,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "cytidine",
+  "item_class": "nucleoside or base",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "cytidine →[SLC28A1] cytidine →[UCK1/UCK2/UCKL1] CMP →[CMPK1] CDP →[NME1/NME2/NME4+1] CTP",
+  "explanation": [
+   "cytidine reaches CTP without passing CAD: cytidine →[SLC28A1] cytidine →[UCK1/UCK2/UCKL1] CMP →[CMPK1] CDP →[NME1/NME2/NME4+1] CTP.",
+   "In the flux model this restores 11 objectives that are lost when CAD is removed (CMP-Sia, CTP, UDP-Gal, UDP-GalNAc, UDP-Glc, UDP-GlcA and others)."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "cytidine"
+ },
+ {
+  "id": 391,
+  "round1_id": 391,
+  "fresh_record": false,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "deoxycytidine",
+  "item_class": "nucleoside or base",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "deoxycytidine →[SLC28A1] deoxycytidine →[CDA] deoxyuridine →[UPP1/UPP2] uracil →[UPRT] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP",
+  "explanation": [
+   "deoxycytidine reaches UTP without passing CAD: deoxycytidine →[SLC28A1] deoxycytidine →[CDA] deoxyuridine →[UPP1/UPP2] uracil →[UPRT] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP.",
+   "In the flux model this restores 11 objectives that are lost when CAD is removed (CMP-Sia, CTP, UDP-Gal, UDP-GalNAc, UDP-Glc, UDP-GlcA and others)."
+  ],
+  "caveats": [
+   "A route shown here uses UPRT; human uracil phosphoribosyltransferase activity could not be shown in the earlier validation package.",
+   "deoxycytidine reaches the target only after conversion to deoxyuridine; deoxyuridine is the more direct supplement for the same route."
+  ],
+  "evidence_records": [],
+  "model_species": "deoxycytidine"
+ },
+ {
+  "id": 392,
+  "round1_id": 392,
+  "fresh_record": false,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "deoxyuridine",
+  "item_class": "nucleoside or base",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "deoxyuridine →[SLC28A1/SLC28A2/SLC28A3] deoxyuridine →[UPP1/UPP2] uracil →[UPRT] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP",
+  "explanation": [
+   "deoxyuridine reaches UTP without passing CAD: deoxyuridine →[SLC28A1/SLC28A2/SLC28A3] deoxyuridine →[UPP1/UPP2] uracil →[UPRT] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP.",
+   "In the flux model this restores 11 objectives that are lost when CAD is removed (CMP-Sia, CTP, UDP-Gal, UDP-GalNAc, UDP-Glc, UDP-GlcA and others)."
+  ],
+  "caveats": [
+   "A route shown here uses UPRT; human uracil phosphoribosyltransferase activity could not be shown in the earlier validation package.",
+   "deoxyuridine reaches the target only after conversion to uracil; uracil is the more direct supplement for the same route."
+  ],
+  "evidence_records": [],
+  "model_species": "deoxyuridine"
+ },
+ {
+  "id": 393,
+  "round1_id": 393,
+  "fresh_record": false,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "uracil",
+  "item_class": "nucleoside or base",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "uracil →[SLC29A2] uracil →[UPRT] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP",
+  "explanation": [
+   "uracil reaches UTP without passing CAD: uracil →[SLC29A2] uracil →[UPRT] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP.",
+   "In the flux model this restores 11 objectives that are lost when CAD is removed (CMP-Sia, CTP, UDP-Gal, UDP-GalNAc, UDP-Glc, UDP-GlcA and others)."
+  ],
+  "caveats": [
+   "A route shown here uses UPRT; human uracil phosphoribosyltransferase activity could not be shown in the earlier validation package."
+  ],
+  "evidence_records": [],
+  "model_species": "uracil"
+ },
+ {
+  "id": 394,
+  "round1_id": 394,
+  "fresh_record": false,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "uridine",
+  "item_class": "nucleoside or base",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "uridine →[SLC28A1/SLC28A2] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP",
+  "explanation": [
+   "uridine reaches UTP without passing CAD: uridine →[SLC28A1/SLC28A2] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP →[NME1/NME2/NME3+2] UTP.",
+   "In the flux model this restores 11 objectives that are lost when CAD is removed (CMP-Sia, CTP, UDP-Gal, UDP-GalNAc, UDP-Glc, UDP-GlcA and others)."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "uridine"
+ },
+ {
+  "id": 395,
+  "round1_id": 395,
+  "fresh_record": false,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "5,6-Dihydrouracil",
+  "item_class": "other",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": null,
+  "explanation": [
+   "No route from 5,6-Dihydrouracil to the product of CAD that avoids CAD was found in the model; the lead rests on the annotation alone."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "5,6-Dihydrouracil"
+ },
+ {
+  "id": 845,
+  "round1_id": 845,
+  "fresh_record": false,
+  "gene": "GALE",
+  "gene_function": "Catalyzes two distinct but analogous reactions: the reversible epimerization of UDP-glucose to UDP-galactose and the reversible epimerization of UDP-N-acetylglucosamine to UDP-N-acetylgalactosamine. The reaction with UDP-Gal plays a critical role in the Leloir pathway of galactose catabolism in whic",
+  "nutrient": "nicotinate",
+  "item_class": "vitamin",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": "nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+",
+  "explanation": [
+   "UniProt lists it as a cofactor for GALE (NAD(+), experimental evidence).",
+   "The annotated ligand is NAD+; nicotinate is listed because it belongs to the same vitamin family, which is how the ranker links them.",
+   "nicotinate is converted to the active cofactor: nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+.",
+   "9 of 23 disease missense variants lie within 6 angstrom of the NAD(+) site (p = 0.22): no enrichment that supports cofactor responsiveness.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: NAD(+) (experimental)",
+   "Km: 9/23 disease missense 3-D within 6 A of the NAD(+) site (p=0.22)"
+  ],
+  "model_species": "nicotinate"
+ },
+ {
+  "id": 855,
+  "round1_id": 854,
+  "fresh_record": false,
+  "gene": "GALE",
+  "gene_function": "Catalyzes two distinct but analogous reactions: the reversible epimerization of UDP-glucose to UDP-galactose and the reversible epimerization of UDP-N-acetylglucosamine to UDP-N-acetylgalactosamine. The reaction with UDP-Gal plays a critical role in the Leloir pathway of galactose catabolism in whic",
+  "nutrient": "lactose",
+  "item_class": "sugar",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": "lactose →[GLB1/GLB1L/LCT+1] galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose",
+  "explanation": [
+   "lactose reaches UDP-galactose without passing GALE: lactose →[GLB1/GLB1L/LCT+1] galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose.",
+   "In the flux model this restores 1 objectives that are lost when GALE is removed (UDP-Gal)."
+  ],
+  "caveats": [
+   "The model reaches this nutrient through a gap-filled uptake step (no known transporter).",
+   "The earlier prior-art check found this pair contradicted (evidence level E0): it is restricted or harmful in patients.",
+   "Hydrolysed in the gut: its glucose and galactose halves, not lactose, reach cells.",
+   "Galactose is restricted or harmful in GALE deficiency (earlier prior-art check); this item reaches the target through it.",
+   "lactose reaches the target only after conversion to galactose; galactose is the more direct supplement for the same route."
+  ],
+  "evidence_records": [],
+  "model_species": "lactose"
+ },
+ {
+  "id": 856,
+  "round1_id": 855,
+  "fresh_record": false,
+  "gene": "GALE",
+  "gene_function": "Catalyzes two distinct but analogous reactions: the reversible epimerization of UDP-glucose to UDP-galactose and the reversible epimerization of UDP-N-acetylglucosamine to UDP-N-acetylgalactosamine. The reaction with UDP-Gal plays a critical role in the Leloir pathway of galactose catabolism in whic",
+  "nutrient": "galactitol",
+  "item_class": "other",
+  "tier": "C",
+  "mechanism": "bypass",
+  "route": null,
+  "explanation": [
+   "No route from galactitol to the product of GALE that avoids GALE was found in the model; the lead rests on the annotation alone."
+  ],
+  "caveats": [
+   "Galactitol is the toxic polyol of galactosemia (it causes cataract) and a dead end in human metabolism.",
+   "Not a nutrient; it is the toxic dead-end polyol of galactose."
+  ],
+  "evidence_records": [],
+  "model_species": "galactitol"
+ },
+ {
+  "id": 857,
+  "round1_id": 856,
+  "fresh_record": false,
+  "gene": "GALE",
+  "gene_function": "Catalyzes two distinct but analogous reactions: the reversible epimerization of UDP-glucose to UDP-galactose and the reversible epimerization of UDP-N-acetylglucosamine to UDP-N-acetylgalactosamine. The reaction with UDP-Gal plays a critical role in the Leloir pathway of galactose catabolism in whic",
+  "nutrient": "galactosylglycerol",
+  "item_class": "other",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": "galactosylglycerol →[GLA/GLB1] galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose",
+  "explanation": [
+   "galactosylglycerol reaches UDP-galactose without passing GALE: galactosylglycerol →[GLA/GLB1] galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose.",
+   "In the flux model this restores 1 objectives that are lost when GALE is removed (UDP-Gal)."
+  ],
+  "caveats": [
+   "The model reaches this nutrient through a gap-filled uptake step (no known transporter).",
+   "Not an absorbable nutrient; the model reaches it through a gap-filled uptake step.",
+   "Galactose is restricted or harmful in GALE deficiency (earlier prior-art check); this item reaches the target through it.",
+   "galactosylglycerol reaches the target only after conversion to galactose; galactose is the more direct supplement for the same route."
+  ],
+  "evidence_records": [],
+  "model_species": "galactosylglycerol"
+ },
+ {
+  "id": 858,
+  "round1_id": 857,
+  "fresh_record": false,
+  "gene": "GALE",
+  "gene_function": "Catalyzes two distinct but analogous reactions: the reversible epimerization of UDP-glucose to UDP-galactose and the reversible epimerization of UDP-N-acetylglucosamine to UDP-N-acetylgalactosamine. The reaction with UDP-Gal plays a critical role in the Leloir pathway of galactose catabolism in whic",
+  "nutrient": "lactose-6-phosphate",
+  "item_class": "other",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": null,
+  "explanation": [
+   "No route from lactose-6-phosphate to the product of GALE that avoids GALE was found in the model; the lead rests on the annotation alone."
+  ],
+  "caveats": [
+   "The model reaches this nutrient through a gap-filled uptake step (no known transporter).",
+   "A bacterial intermediate, not a human metabolite; it is not absorbed."
+  ],
+  "evidence_records": [],
+  "model_species": "lactose-6-phosphate"
+ },
+ {
+  "id": 984,
+  "round1_id": 983,
+  "fresh_record": false,
+  "gene": "GFPT1",
+  "gene_function": "Rate-limiting enzyme of the hexosamine biosynthetic pathway (HBP) that catalyzes the formation of glucosamine-6-phosphate from fructose-6-phosphate and glutamine, thereby controlling the flux of glucose into this pathway. Inhibited by UDP-N-acetylglucosamine (UDP-GlcNAc) through a feedback loop. Fin",
+  "nutrient": "N-acetylglucosamine",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "N-acetylglucosamine →[UNC93A] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc",
+  "explanation": [
+   "N-acetylglucosamine reaches UDP-GlcNAc without passing GFPT1: N-acetylglucosamine →[UNC93A] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc.",
+   "In the flux model this restores 12 objectives that are lost when GFPT1 is removed (CMP-Sia, EGF-O-GlcNAc, GPI-AP-mature, GPI-anchor, LLO, N-glycoprotein and others)."
+  ],
+  "caveats": [
+   "UNC93A is an orphan transporter with a reported N-acetylglucosamine transport activity; uptake of N-acetylglucosamine by human cells is not well established."
+  ],
+  "evidence_records": [],
+  "model_species": "N-acetylglucosamine"
+ },
+ {
+  "id": 985,
+  "round1_id": 984,
+  "fresh_record": false,
+  "gene": "GFPT1",
+  "gene_function": "Rate-limiting enzyme of the hexosamine biosynthetic pathway (HBP) that catalyzes the formation of glucosamine-6-phosphate from fructose-6-phosphate and glutamine, thereby controlling the flux of glucose into this pathway. Inhibited by UDP-N-acetylglucosamine (UDP-GlcNAc) through a feedback loop. Fin",
+  "nutrient": "N-acetylneuraminate",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "N-acetylneuraminate →[SLC17A5] Neu5Ac →[CMAS] CMP-Neu5Ac",
+  "explanation": [
+   "N-acetylneuraminate reaches CMP-Neu5Ac without passing GFPT1: N-acetylneuraminate →[SLC17A5] Neu5Ac →[CMAS] CMP-Neu5Ac.",
+   "In the flux model this restores 12 objectives that are lost when GFPT1 is removed (CMP-Sia, EGF-O-GlcNAc, GPI-AP-mature, GPI-anchor, LLO, N-glycoprotein and others)."
+  ],
+  "caveats": [
+   "SLC17A5 (sialin) exports sialic acid from lysosomes; free sialic acid enters cells mainly by endocytosis."
+  ],
+  "evidence_records": [],
+  "model_species": "N-acetylneuraminate"
+ },
+ {
+  "id": 986,
+  "round1_id": 985,
+  "fresh_record": false,
+  "gene": "GFPT1",
+  "gene_function": "Rate-limiting enzyme of the hexosamine biosynthetic pathway (HBP) that catalyzes the formation of glucosamine-6-phosphate from fructose-6-phosphate and glutamine, thereby controlling the flux of glucose into this pathway. Inhibited by UDP-N-acetylglucosamine (UDP-GlcNAc) through a feedback loop. Fin",
+  "nutrient": "chitobiose",
+  "item_class": "sugar",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": "chitobiose →[HEXA/HEXB/HEXD] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc",
+  "explanation": [
+   "chitobiose reaches UDP-GlcNAc without passing GFPT1: chitobiose →[HEXA/HEXB/HEXD] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc.",
+   "In the flux model this restores 12 objectives that are lost when GFPT1 is removed (CMP-Sia, EGF-O-GlcNAc, GPI-AP-mature, GPI-anchor, LLO, N-glycoprotein and others)."
+  ],
+  "caveats": [
+   "Not absorbed intact; the canonical chitobiase is lysosomal.",
+   "chitobiose reaches the target only after conversion to N-acetylglucosamine; N-acetylglucosamine is the more direct supplement for the same route."
+  ],
+  "evidence_records": [],
+  "model_species": "chitobiose"
+ },
+ {
+  "id": 989,
+  "round1_id": 988,
+  "fresh_record": false,
+  "gene": "GFPT1",
+  "gene_function": "Rate-limiting enzyme of the hexosamine biosynthetic pathway (HBP) that catalyzes the formation of glucosamine-6-phosphate from fructose-6-phosphate and glutamine, thereby controlling the flux of glucose into this pathway. Inhibited by UDP-N-acetylglucosamine (UDP-GlcNAc) through a feedback loop. Fin",
+  "nutrient": "N-acetyl-D-mannosamine",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "N-acetyl-D-mannosamine →[GNE] ManNAc-6-P →[NANS] Neu5Ac-9-P →[NANP] Neu5Ac →[CMAS] CMP-Neu5Ac",
+  "explanation": [
+   "N-acetyl-D-mannosamine reaches CMP-Neu5Ac without passing GFPT1: N-acetyl-D-mannosamine →[GNE] ManNAc-6-P →[NANS] Neu5Ac-9-P →[NANP] Neu5Ac →[CMAS] CMP-Neu5Ac.",
+   "In the flux model this restores 12 objectives that are lost when GFPT1 is removed (CMP-Sia, EGF-O-GlcNAc, GPI-AP-mature, GPI-anchor, LLO, N-glycoprotein and others)."
+  ],
+  "caveats": [
+   "The model reaches this nutrient through a gap-filled uptake step (no known transporter).",
+   "N-acetyl-D-mannosamine reaches the target only after conversion to N-acetylneuraminate; N-acetylneuraminate is the more direct supplement for the same route."
+  ],
+  "evidence_records": [],
+  "model_species": "N-acetyl-D-mannosamine"
+ },
+ {
+  "id": 997,
+  "round1_id": 996,
+  "fresh_record": false,
+  "gene": "GFUS",
+  "gene_function": "Catalyzes the two-step NADP-dependent conversion of GDP-4-dehydro-6-deoxy-D-mannose to GDP-fucose, involving an epimerase and a reductase reaction",
+  "nutrient": "nicotinate",
+  "item_class": "vitamin",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": "nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+",
+  "explanation": [
+   "UniProt has it as a binding ligand for GFUS (NADP(3-), experimental evidence).",
+   "The annotated ligand is NADP+; nicotinate is listed because it belongs to the same vitamin family, which is how the ranker links them.",
+   "nicotinate is converted to NAD+: nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+. Cells then make NADP+ from NAD+ (NAD kinase and redox reactions).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one."
+  ],
+  "evidence_records": [
+   "binding ligand in a structure or annotation: NADP(3-) (experimental)"
+  ],
+  "model_species": "nicotinate"
+ },
+ {
+  "id": 1000,
+  "round1_id": 999,
+  "fresh_record": false,
+  "gene": "GFUS",
+  "gene_function": "Catalyzes the two-step NADP-dependent conversion of GDP-4-dehydro-6-deoxy-D-mannose to GDP-fucose, involving an epimerase and a reductase reaction",
+  "nutrient": "nicotinamide",
+  "item_class": "vitamin",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": "nicotinamide →[SLC29A1/SLC29A2] nicotinamide →[NAMPT] nicotinamide D-ribonucleotide →[NMNAT2/NMNAT3] NAD+",
+  "explanation": [
+   "UniProt has it as a binding ligand for GFUS (NADP(3-), experimental evidence).",
+   "The annotated ligand is NADP+; nicotinamide is listed because it belongs to the same vitamin family, which is how the ranker links them.",
+   "nicotinamide is converted to NAD+: nicotinamide →[SLC29A1/SLC29A2] nicotinamide →[NAMPT] nicotinamide D-ribonucleotide →[NMNAT2/NMNAT3] NAD+. Cells then make NADP+ from NAD+ (NAD kinase and redox reactions).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one."
+  ],
+  "evidence_records": [
+   "binding ligand in a structure or annotation: NADP(3-) (experimental)"
+  ],
+  "model_species": "nicotinamide"
+ },
+ {
+  "id": 1065,
+  "round1_id": 1063,
+  "fresh_record": false,
+  "gene": "GNPNAT1",
+  "gene_function": "(no function text in the table)",
+  "nutrient": "pantothenate",
+  "item_class": "other",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": "pantothenate →[SLC5A6] pantothenate →[PANK1/PANK2/PANK3] D-4-phosphopantothenate →[PPCS] (R)-4-phosphopantothenoyl-cysteine →[PPCDC] phosphopantetheine →[COASY] dephospho-CoA →[COASY] CoA",
+  "explanation": [
+   "UniProt lists it as a cofactor or co-substrate (binding ligand) for GNPNAT1 (coenzyme A(4-), experimental evidence).",
+   "pantothenate is converted to the active cofactor: pantothenate →[SLC5A6] pantothenate →[PANK1/PANK2/PANK3] D-4-phosphopantothenate →[PPCS] (R)-4-phosphopantothenoyl-cysteine →[PPCDC] phosphopantetheine →[COASY] dephospho-CoA →[COASY] CoA.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one."
+  ],
+  "evidence_records": [
+   "cosubstrate cofactor: coenzyme A(4-) (experimental)"
+  ],
+  "model_species": "pantothenate"
+ },
+ {
+  "id": 1067,
+  "round1_id": 1065,
+  "fresh_record": false,
+  "gene": "GNPNAT1",
+  "gene_function": "(no function text in the table)",
+  "nutrient": "N-acetylglucosamine",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "N-acetylglucosamine →[UNC93A] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc",
+  "explanation": [
+   "N-acetylglucosamine reaches UDP-GlcNAc without passing GNPNAT1: N-acetylglucosamine →[UNC93A] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc.",
+   "In the flux model this restores 12 objectives that are lost when GNPNAT1 is removed (CMP-Sia, EGF-O-GlcNAc, GPI-AP-mature, GPI-anchor, LLO, N-glycoprotein and others)."
+  ],
+  "caveats": [
+   "UNC93A is an orphan transporter with a reported N-acetylglucosamine transport activity; uptake of N-acetylglucosamine by human cells is not well established."
+  ],
+  "evidence_records": [],
+  "model_species": "N-acetylglucosamine"
+ },
+ {
+  "id": 1068,
+  "round1_id": 1066,
+  "fresh_record": false,
+  "gene": "GNPNAT1",
+  "gene_function": "(no function text in the table)",
+  "nutrient": "N-acetylneuraminate",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "N-acetylneuraminate →[SLC17A5] Neu5Ac →[CMAS] CMP-Neu5Ac",
+  "explanation": [
+   "N-acetylneuraminate reaches CMP-Neu5Ac without passing GNPNAT1: N-acetylneuraminate →[SLC17A5] Neu5Ac →[CMAS] CMP-Neu5Ac.",
+   "In the flux model this restores 12 objectives that are lost when GNPNAT1 is removed (CMP-Sia, EGF-O-GlcNAc, GPI-AP-mature, GPI-anchor, LLO, N-glycoprotein and others)."
+  ],
+  "caveats": [
+   "SLC17A5 (sialin) exports sialic acid from lysosomes; free sialic acid enters cells mainly by endocytosis."
+  ],
+  "evidence_records": [],
+  "model_species": "N-acetylneuraminate"
+ },
+ {
+  "id": 1069,
+  "round1_id": 1067,
+  "fresh_record": false,
+  "gene": "GNPNAT1",
+  "gene_function": "(no function text in the table)",
+  "nutrient": "chitobiose",
+  "item_class": "sugar",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": "chitobiose →[HEXA/HEXB/HEXD] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc",
+  "explanation": [
+   "chitobiose reaches UDP-GlcNAc without passing GNPNAT1: chitobiose →[HEXA/HEXB/HEXD] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc.",
+   "In the flux model this restores 12 objectives that are lost when GNPNAT1 is removed (CMP-Sia, EGF-O-GlcNAc, GPI-AP-mature, GPI-anchor, LLO, N-glycoprotein and others)."
+  ],
+  "caveats": [
+   "Not absorbed intact; the canonical chitobiase is lysosomal.",
+   "chitobiose reaches the target only after conversion to N-acetylglucosamine; N-acetylglucosamine is the more direct supplement for the same route."
+  ],
+  "evidence_records": [],
+  "model_species": "chitobiose"
+ },
+ {
+  "id": 1071,
+  "round1_id": 1069,
+  "fresh_record": false,
+  "gene": "GNPNAT1",
+  "gene_function": "(no function text in the table)",
+  "nutrient": "N-acetyl-D-mannosamine",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "N-acetyl-D-mannosamine →[GNE] ManNAc-6-P →[NANS] Neu5Ac-9-P →[NANP] Neu5Ac →[CMAS] CMP-Neu5Ac",
+  "explanation": [
+   "N-acetyl-D-mannosamine reaches CMP-Neu5Ac without passing GNPNAT1: N-acetyl-D-mannosamine →[GNE] ManNAc-6-P →[NANS] Neu5Ac-9-P →[NANP] Neu5Ac →[CMAS] CMP-Neu5Ac.",
+   "In the flux model this restores 12 objectives that are lost when GNPNAT1 is removed (CMP-Sia, EGF-O-GlcNAc, GPI-AP-mature, GPI-anchor, LLO, N-glycoprotein and others)."
+  ],
+  "caveats": [
+   "The model reaches this nutrient through a gap-filled uptake step (no known transporter).",
+   "N-acetyl-D-mannosamine reaches the target only after conversion to N-acetylneuraminate; N-acetylneuraminate is the more direct supplement for the same route."
+  ],
+  "evidence_records": [],
+  "model_species": "N-acetyl-D-mannosamine"
+ },
+ {
+  "id": 1308,
+  "round1_id": 1306,
+  "fresh_record": false,
+  "gene": "MPI",
+  "gene_function": "Isomerase that catalyzes the interconversion of fructose-6-P and mannose-6-P and has a critical role in the supply of D-mannose derivatives required for many eukaryotic glycosylation reactions",
+  "nutrient": "mannose",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "mannose →[SLC5A9] mannose →[HK1/HK2/HK3+1] mannose-6-P →[PMM1/PMM2] mannose-1-P →[GMPPA/GMPPB] GDP-mannose",
+  "explanation": [
+   "mannose reaches GDP-mannose without passing MPI: mannose →[SLC5A9] mannose →[HK1/HK2/HK3+1] mannose-6-P →[PMM1/PMM2] mannose-1-P →[GMPPA/GMPPB] GDP-mannose.",
+   "In the flux model this restores 13 objectives that are lost when MPI is removed (Dol-P-Man, GDP-Fuc, GDP-Man, GPI-AP-mature, GPI-anchor, IPT-O-Man and others)."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "mannose"
+ },
+ {
+  "id": 1453,
+  "round1_id": 1450,
+  "fresh_record": false,
+  "gene": "PGM1",
+  "gene_function": "Catalyzes the reversible isomerization of alpha-D-glucose 1-phosphate to alpha-D-glucose 6-phosphate. The mechanism proceeds via the intermediate compound alpha-D-glucose 1,6-bisphosphate. This enzyme participates in both the breakdown and synthesis of glucose",
+  "nutrient": "lactose",
+  "item_class": "sugar",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": "lactose →[GLB1/GLB1L/LCT+1] galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose",
+  "explanation": [
+   "lactose reaches UDP-galactose without passing PGM1: lactose →[GLB1/GLB1L/LCT+1] galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose.",
+   "In the flux model this restores 11 objectives that are lost when PGM1 is removed (Dol-P-Glc, EGF-Xyl-Xyl-Glc, LLO, N-glycoprotein, TSR-Glc-Fuc, UDP-Gal and others)."
+  ],
+  "caveats": [
+   "The model reaches this nutrient through a gap-filled uptake step (no known transporter).",
+   "Hydrolysed in the gut: its glucose and galactose halves, not lactose, reach cells.",
+   "lactose reaches the target only after conversion to galactose; galactose is the more direct supplement for the same route."
+  ],
+  "evidence_records": [],
+  "model_species": "lactose"
+ },
+ {
+  "id": 1455,
+  "round1_id": 1452,
+  "fresh_record": false,
+  "gene": "PGM1",
+  "gene_function": "Catalyzes the reversible isomerization of alpha-D-glucose 1-phosphate to alpha-D-glucose 6-phosphate. The mechanism proceeds via the intermediate compound alpha-D-glucose 1,6-bisphosphate. This enzyme participates in both the breakdown and synthesis of glucose",
+  "nutrient": "galactitol",
+  "item_class": "other",
+  "tier": "C",
+  "mechanism": "bypass",
+  "route": null,
+  "explanation": [
+   "No route from galactitol to the product of PGM1 that avoids PGM1 was found in the model; the lead rests on the annotation alone."
+  ],
+  "caveats": [
+   "Galactitol is the toxic polyol of galactosemia (it causes cataract) and a dead end in human metabolism.",
+   "Not a nutrient; it is the toxic dead-end polyol of galactose."
+  ],
+  "evidence_records": [],
+  "model_species": "galactitol"
+ },
+ {
+  "id": 1456,
+  "round1_id": 1453,
+  "fresh_record": false,
+  "gene": "PGM1",
+  "gene_function": "Catalyzes the reversible isomerization of alpha-D-glucose 1-phosphate to alpha-D-glucose 6-phosphate. The mechanism proceeds via the intermediate compound alpha-D-glucose 1,6-bisphosphate. This enzyme participates in both the breakdown and synthesis of glucose",
+  "nutrient": "galactosylglycerol",
+  "item_class": "other",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": "galactosylglycerol →[GLA/GLB1] galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose",
+  "explanation": [
+   "galactosylglycerol reaches UDP-galactose without passing PGM1: galactosylglycerol →[GLA/GLB1] galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose.",
+   "In the flux model this restores 11 objectives that are lost when PGM1 is removed (Dol-P-Glc, EGF-Xyl-Xyl-Glc, LLO, N-glycoprotein, TSR-Glc-Fuc, UDP-Gal and others)."
+  ],
+  "caveats": [
+   "The model reaches this nutrient through a gap-filled uptake step (no known transporter).",
+   "Not an absorbable nutrient; the model reaches it through a gap-filled uptake step.",
+   "galactosylglycerol reaches the target only after conversion to galactose; galactose is the more direct supplement for the same route."
+  ],
+  "evidence_records": [],
+  "model_species": "galactosylglycerol"
+ },
+ {
+  "id": 1457,
+  "round1_id": 1454,
+  "fresh_record": false,
+  "gene": "PGM1",
+  "gene_function": "Catalyzes the reversible isomerization of alpha-D-glucose 1-phosphate to alpha-D-glucose 6-phosphate. The mechanism proceeds via the intermediate compound alpha-D-glucose 1,6-bisphosphate. This enzyme participates in both the breakdown and synthesis of glucose",
+  "nutrient": "lactose-6-phosphate",
+  "item_class": "other",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": null,
+  "explanation": [
+   "No route from lactose-6-phosphate to the product of PGM1 that avoids PGM1 was found in the model; the lead rests on the annotation alone."
+  ],
+  "caveats": [
+   "The model reaches this nutrient through a gap-filled uptake step (no known transporter).",
+   "A bacterial intermediate, not a human metabolite; it is not absorbed."
+  ],
+  "evidence_records": [],
+  "model_species": "lactose-6-phosphate"
+ },
+ {
+  "id": 1844,
+  "round1_id": 1841,
+  "fresh_record": false,
+  "gene": "SLC26A2",
+  "gene_function": "Sulfate transporter which mediates sulfate uptake into chondrocytes in order to maintain adequate sulfation of proteoglycans which is needed for cartilage development. Mediates electroneutral anion exchange of sulfate ions for oxalate ions and of sulfate and oxalate ions for chloride ions. Mediates ",
+  "nutrient": "sulfate",
+  "item_class": "other nutrient",
+  "tier": "A",
+  "mechanism": "transported",
+  "route": null,
+  "explanation": [
+   "SLC26A2 imports sulfate from the extracellular space into the cytosol, where PAPSS2, PAPSS1, STS use or release it.",
+   "Loss of the importer lowers cellular supply; a higher outside concentration can partly compensate if the transporter has residual activity or another importer takes over."
+  ],
+  "caveats": [],
+  "evidence_records": [
+   "transported substance: sulfate (experimental)",
+   "sulfate(out) + 2 chloride(in) = sulfate(in) + 2 chloride(out)"
+  ],
+  "model_species": "sulfate"
+ },
+ {
+  "id": 1847,
+  "round1_id": 1844,
+  "fresh_record": false,
+  "gene": "SLC26A2",
+  "gene_function": "Sulfate transporter which mediates sulfate uptake into chondrocytes in order to maintain adequate sulfation of proteoglycans which is needed for cartilage development. Mediates electroneutral anion exchange of sulfate ions for oxalate ions and of sulfate and oxalate ions for chloride ions. Mediates ",
+  "nutrient": "oxalate",
+  "item_class": "other",
+  "tier": "C",
+  "mechanism": "transported",
+  "route": null,
+  "explanation": [
+   "SLC26A2 imports oxalate from the extracellular space into the cytosol.",
+   "Loss of the importer lowers cellular supply; a higher outside concentration can partly compensate if the transporter has residual activity or another importer takes over."
+  ],
+  "caveats": [
+   "Oxalate is a toxic end product (kidney stones, systemic oxalosis); it competes with sulfate at SLC26A2 and is not a nutrient that the cell lacks."
+  ],
+  "evidence_records": [
+   "oxalate(out) + 2 chloride(in) = oxalate(in) + 2 chloride(out)"
+  ],
+  "model_species": "oxalate"
+ },
+ {
+  "id": 1855,
+  "round1_id": 1852,
+  "fresh_record": false,
+  "gene": "SLC35A1",
+  "gene_function": "Transports CMP-sialic acid from the cytosol into the Golgi apparatus, functioning as an antiporter that exchanges CMP-sialic acid for CMP. Binds both CMP-sialic acid and free CMP, but has higher affinity for free CMP. Also able to exchange CMP-sialic acid for AMP and UMP. Also mediates the transport",
+  "nutrient": "ribitol",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "precursor_transported",
+  "route": "ribitol →[enzyme unknown] D-ribitol 5-P →[CRPPA] CDP-L-ribitol",
+  "explanation": [
+   "ribitol is a salvage precursor of CDP-L-ribitol, the nucleotide sugar that SLC35A1 moves into the Golgi: ribitol →[enzyme unknown] D-ribitol 5-P →[CRPPA] CDP-L-ribitol.",
+   "This is substrate amplification: it can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate (shown for some SLC35C1 variants, variable for SLC35A2); it cannot help a null allele."
+  ],
+  "caveats": [],
+  "evidence_records": [
+   "precursor of transported: CDP-ribitol(2-) (non-experimental)"
+  ],
+  "model_species": "ribitol"
+ },
+ {
+  "id": 1862,
+  "round1_id": 1859,
+  "fresh_record": false,
+  "gene": "SLC35A1",
+  "gene_function": "Transports CMP-sialic acid from the cytosol into the Golgi apparatus, functioning as an antiporter that exchanges CMP-sialic acid for CMP. Binds both CMP-sialic acid and free CMP, but has higher affinity for free CMP. Also able to exchange CMP-sialic acid for AMP and UMP. Also mediates the transport",
+  "nutrient": "N-acetylneuraminate",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "precursor_transported",
+  "route": "N-acetylneuraminate →[SLC17A5] Neu5Ac →[CMAS] CMP-Neu5Ac",
+  "explanation": [
+   "N-acetylneuraminate is a salvage precursor of CMP-Neu5Ac, the nucleotide sugar that SLC35A1 moves into the Golgi: N-acetylneuraminate →[SLC17A5] Neu5Ac →[CMAS] CMP-Neu5Ac.",
+   "This is substrate amplification: it can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate (shown for some SLC35C1 variants, variable for SLC35A2); it cannot help a null allele."
+  ],
+  "caveats": [
+   "SLC17A5 (sialin) exports sialic acid from lysosomes; free sialic acid enters cells mainly by endocytosis."
+  ],
+  "evidence_records": [
+   "precursor of transported: CMP-N-acetyl-beta-neuraminate(2-) (experimental)"
+  ],
+  "model_species": "N-acetylneuraminate"
+ },
+ {
+  "id": 1865,
+  "round1_id": 1862,
+  "fresh_record": false,
+  "gene": "SLC35A2",
+  "gene_function": "Transports uridine diphosphate galactose (UDP-galactose) from the cytosol into the Golgi apparatus, functioning as an antiporter that exchanges UDP-galactose for UMP. It is also able to exchange UDP-galactose for AMP and CMP, and to transport UDP-N-acetylgalactosamine (UDP-GalNAc) and other nucleoti",
+  "nutrient": "galactose",
+  "item_class": "sugar",
+  "tier": "A",
+  "mechanism": "precursor_transported",
+  "route": "galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose",
+  "explanation": [
+   "galactose is a salvage precursor of UDP-galactose, the nucleotide sugar that SLC35A2 moves into the Golgi: galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose.",
+   "This is substrate amplification: it can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate (shown for some SLC35C1 variants, variable for SLC35A2); it cannot help a null allele."
+  ],
+  "caveats": [],
+  "evidence_records": [
+   "precursor of transported: UDP-alpha-D-galactose(2-) (experimental)"
+  ],
+  "model_species": "galactose"
+ },
+ {
+  "id": 1875,
+  "round1_id": 1872,
+  "fresh_record": false,
+  "gene": "SLC35A2",
+  "gene_function": "Transports uridine diphosphate galactose (UDP-galactose) from the cytosol into the Golgi apparatus, functioning as an antiporter that exchanges UDP-galactose for UMP. It is also able to exchange UDP-galactose for AMP and CMP, and to transport UDP-N-acetylgalactosamine (UDP-GalNAc) and other nucleoti",
+  "nutrient": "N-acetylglucosamine",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "precursor_transported",
+  "route": "N-acetylglucosamine →[UNC93A] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc",
+  "explanation": [
+   "N-acetylglucosamine is a salvage precursor of UDP-GlcNAc, the nucleotide sugar that SLC35A2 moves into the Golgi: N-acetylglucosamine →[UNC93A] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc.",
+   "This is substrate amplification: it can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate (shown for some SLC35C1 variants, variable for SLC35A2); it cannot help a null allele."
+  ],
+  "caveats": [
+   "UNC93A is an orphan transporter with a reported N-acetylglucosamine transport activity; uptake of N-acetylglucosamine by human cells is not well established."
+  ],
+  "evidence_records": [
+   "precursor of transported: UDP-N-acetyl-alpha-D-glucosamine(2-) (experimental)"
+  ],
+  "model_species": "N-acetylglucosamine"
+ },
+ {
+  "id": 1888,
+  "round1_id": 1885,
+  "fresh_record": false,
+  "gene": "SLC35A3",
+  "gene_function": "Transports diphosphate-N-acetylglucosamine (UDP-GlcNAc) from the cytosol into the lumen of the Golgi apparatus, functioning as an antiporter that exchanges UDP-N-acetyl-alpha-D-glucosamine for UMP. May supply UDP-GlcNAc as substrate for Golgi-resident glycosyltransferases that generate highly branch",
+  "nutrient": "N-acetylglucosamine",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "precursor_transported",
+  "route": "N-acetylglucosamine →[UNC93A] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc",
+  "explanation": [
+   "N-acetylglucosamine is a salvage precursor of UDP-GlcNAc, the nucleotide sugar that SLC35A3 moves into the Golgi: N-acetylglucosamine →[UNC93A] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc.",
+   "This is substrate amplification: it can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate (shown for some SLC35C1 variants, variable for SLC35A2); it cannot help a null allele."
+  ],
+  "caveats": [
+   "UNC93A is an orphan transporter with a reported N-acetylglucosamine transport activity; uptake of N-acetylglucosamine by human cells is not well established."
+  ],
+  "evidence_records": [
+   "precursor of transported: UDP-N-acetyl-alpha-D-glucosamine(2-) (experimental)"
+  ],
+  "model_species": "N-acetylglucosamine"
+ },
+ {
+  "id": 1902,
+  "round1_id": 1899,
+  "fresh_record": false,
+  "gene": "SLC35C1",
+  "gene_function": "Antiporter specific for GDP-l-fucose and depending on the concomitant reverse transport of GMP. Involved in GDP-fucose import from the cytoplasm into the Golgi lumen",
+  "nutrient": "α-L-fucose",
+  "item_class": "sugar",
+  "tier": "A",
+  "mechanism": "precursor_transported",
+  "route": "α-L-fucose →[FCSK] L-fucose-1-P →[FPGT] GDP-L-fucose",
+  "explanation": [
+   "α-L-fucose is a salvage precursor of GDP-L-fucose, the nucleotide sugar that SLC35C1 moves into the Golgi: α-L-fucose →[FCSK] L-fucose-1-P →[FPGT] GDP-L-fucose.",
+   "This is substrate amplification: it can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate (shown for some SLC35C1 variants, variable for SLC35A2); it cannot help a null allele."
+  ],
+  "caveats": [],
+  "evidence_records": [
+   "precursor of transported: GDP-beta-L-fucose(2-) (experimental)"
+  ],
+  "model_species": "6-deoxy-L-galactose"
+ },
+ {
+  "id": 1911,
+  "round1_id": 1908,
+  "fresh_record": false,
+  "gene": "SLC35D1",
+  "gene_function": "Antiporter that transports nucleotide sugars across the endoplasmic reticulum (ER) membrane in exchange for either their cognate nucleoside monophosphate or another nucleotide sugar. Transports various UDP-sugars including UDP-N-acetyl-alpha-D-glucosamine (UDP-GlcNAc), UDP-N-acetyl-alpha-D-galactosa",
+  "nutrient": "galactose",
+  "item_class": "sugar",
+  "tier": "A",
+  "mechanism": "precursor_transported",
+  "route": "galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose",
+  "explanation": [
+   "galactose is a salvage precursor of UDP-galactose, the nucleotide sugar that SLC35D1 moves into the ER: galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose.",
+   "This is substrate amplification: it can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate (shown for some SLC35C1 variants, variable for SLC35A2); it cannot help a null allele."
+  ],
+  "caveats": [],
+  "evidence_records": [
+   "precursor of transported: UDP-alpha-D-galactose(2-) (experimental)"
+  ],
+  "model_species": "galactose"
+ },
+ {
+  "id": 1921,
+  "round1_id": 1918,
+  "fresh_record": false,
+  "gene": "SLC35D1",
+  "gene_function": "Antiporter that transports nucleotide sugars across the endoplasmic reticulum (ER) membrane in exchange for either their cognate nucleoside monophosphate or another nucleotide sugar. Transports various UDP-sugars including UDP-N-acetyl-alpha-D-glucosamine (UDP-GlcNAc), UDP-N-acetyl-alpha-D-galactosa",
+  "nutrient": "N-acetylglucosamine",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "precursor_transported",
+  "route": "N-acetylglucosamine →[UNC93A] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc",
+  "explanation": [
+   "N-acetylglucosamine is a salvage precursor of UDP-GlcNAc, the nucleotide sugar that SLC35D1 moves into the ER: N-acetylglucosamine →[UNC93A] GlcNAc →[NAGK] GlcNAc-6-P →[PGM3] GlcNAc-1-P →[UAP1/UAP1L1] UDP-GlcNAc.",
+   "This is substrate amplification: it can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate (shown for some SLC35C1 variants, variable for SLC35A2); it cannot help a null allele."
+  ],
+  "caveats": [
+   "UNC93A is an orphan transporter with a reported N-acetylglucosamine transport activity; uptake of N-acetylglucosamine by human cells is not well established."
+  ],
+  "evidence_records": [
+   "precursor of transported: UDP-N-acetyl-alpha-D-glucosamine(2-) (experimental)"
+  ],
+  "model_species": "N-acetylglucosamine"
+ },
+ {
+  "id": 1962,
+  "round1_id": 1959,
+  "fresh_record": false,
+  "gene": "SRD5A3",
+  "gene_function": "Plays a key role in early steps of protein N-linked glycosylation by being involved in the conversion of polyprenol into dolichol. Acts as a polyprenal reductase that mediates the reduction of polyprenal into dolichal in a NADP-dependent mechanism. Dolichols are required for the synthesis of dolicho",
+  "nutrient": "nicotinate",
+  "item_class": "vitamin",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": "nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+",
+  "explanation": [
+   "UniProt lists it as a cofactor or co-substrate (binding ligand) for SRD5A3 (NADPH(4-), experimental evidence).",
+   "The annotated ligand is NADPH; nicotinate is listed because it belongs to the same vitamin family, which is how the ranker links them.",
+   "nicotinate is converted to NAD+: nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+. Cells then make NADPH from NAD+ (NAD kinase and redox reactions).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one."
+  ],
+  "evidence_records": [
+   "cosubstrate cofactor: NADPH(4-) (experimental)"
+  ],
+  "model_species": "nicotinate"
+ },
+ {
+  "id": 2152,
+  "round1_id": 2149,
+  "fresh_record": false,
+  "gene": "UGDH",
+  "gene_function": "Catalyzes the formation of UDP-alpha-D-glucuronate, a constituent of complex glycosaminoglycans. Required for the biosynthesis of chondroitin sulfate and heparan sulfate. Required for embryonic development via its role in the biosynthesis of glycosaminoglycans. Required for proper brain and neuronal",
+  "nutrient": "nicotinate",
+  "item_class": "vitamin",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": "nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+",
+  "explanation": [
+   "UniProt has it as a binding ligand for UGDH (NAD(1-), experimental evidence).",
+   "The annotated ligand is NAD+; nicotinate is listed because it belongs to the same vitamin family, which is how the ranker links them.",
+   "nicotinate is converted to the active cofactor: nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+.",
+   "5 of 22 disease missense variants lie within 6 angstrom of the NAD(+) site (p = 0.66): no enrichment that supports cofactor responsiveness.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one."
+  ],
+  "evidence_records": [
+   "binding ligand in a structure or annotation: NAD(1-) (experimental)",
+   "Km: 5/22 disease missense 3-D within 6 A of the NAD(+) site (p=0.66)"
+  ],
+  "model_species": "nicotinate"
+ },
+ {
+  "id": 2257,
+  "round1_id": 2254,
+  "fresh_record": false,
+  "gene": "XYLT2",
+  "gene_function": "Catalyzes the first step in the biosynthesis of chondroitin sulfate, heparan sulfate and dermatan sulfate proteoglycans, such as DCN. Transfers D-xylose from UDP-D-xylose to specific serine residues of the core protein",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for XYLT2 (Mn(2+), experimental evidence).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Mn(2+) (experimental)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 293,
+  "round1_id": 293,
+  "fresh_record": false,
+  "gene": "B4GALT1",
+  "gene_function": "Galactosyltransferase acting in the Golgi stacks. Catalyzes the transfer of galactose (Gal) from UDP-alpha-D-galactose in beta(1->4) linkage to the non-reducing terminal N-acetylglucosamine (GlcNAc) moieties of glycolipids and complex-type N-linked glycans. Adds one Gal residue to both GlcNAc beta(1",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for B4GALT1 (Mn(2+), experimental evidence).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Mn(2+) (experimental)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 917,
+  "round1_id": 916,
+  "fresh_record": false,
+  "gene": "GALNT3",
+  "gene_function": "Catalyzes the initial reaction in O-linked oligosaccharide biosynthesis, the transfer of an N-acetyl-D-galactosamine residue to a serine or threonine residue on the protein receptor. Has activity toward HIV envelope glycoprotein gp120, EA2, MUC2, MUC1A and MUC5AC. Probably glycosylates fibronectin i",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for GALNT3 (Mn(2+), experimental evidence).",
+   "4 of 14 disease missense variants lie within 6 angstrom of the Mn(2+) site (p = 0.0043): disease variants cluster at the site, which does not show that the cofactor rescues them.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Mn(2+) (experimental)",
+   "Km: 4/14 disease missense 3-D within 6 A of the Mn(2+) site (p=0.0043)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 2160,
+  "round1_id": 2157,
+  "fresh_record": false,
+  "gene": "UGGT1",
+  "gene_function": "Recognizes glycoproteins with minor folding defects. Reglucosylates single N-glycans near the misfolded part of the protein, thus providing quality control for protein folding in the endoplasmic reticulum. Reglucosylated proteins are recognized by calreticulin for recycling to the endoplasmic reticu",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for UGGT1 (Mn(2+), experimental evidence).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Mn(2+) (experimental)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 1936,
+  "round1_id": 1933,
+  "fresh_record": false,
+  "gene": "SLC39A8",
+  "gene_function": "Electroneutral divalent metal cation:bicarbonate symporter of the plasma membrane mediating the cellular uptake of zinc and manganese, two divalent metal cations important for development, tissue homeostasis and immunity. Transports an electroneutral complex composed of a divalent metal cation and t",
+  "nutrient": "zinc",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "transported",
+  "route": null,
+  "explanation": [
+   "SLC39A8 imports zinc from the extracellular space into the cytosol.",
+   "Loss of the importer lowers cellular supply; a higher outside concentration can partly compensate if the transporter has residual activity or another importer takes over."
+  ],
+  "caveats": [
+   "Excess zinc causes copper deficiency (anaemia, neutropenia).",
+   "EFSA adult tolerable upper intake level: 25 mg/d."
+  ],
+  "evidence_records": [
+   "transported substance: zinc(2+) (non-experimental)",
+   "pathway_keyword (keyword Zinc transport)",
+   "selenite(out) + Zn(2+)(out) + hydrogencarbonate(out) = selenite(in) + Zn(2+)(in) + hydrogencarbonate(in)"
+  ],
+  "model_species": "zinc"
+ },
+ {
+  "id": 905,
+  "round1_id": 904,
+  "fresh_record": false,
+  "gene": "GALNT2",
+  "gene_function": "Catalyzes the initial reaction in O-linked oligosaccharide biosynthesis, the transfer of an N-acetyl-D-galactosamine residue to a serine or threonine residue on the protein receptor. Has a broad spectrum of substrates for peptides such as EA2, Muc5AC, Muc1a, Muc1b. Probably involved in O-linked glyc",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for GALNT2 (Mn(2+), experimental evidence).",
+   "3 of 4 disease missense variants lie within 6 angstrom of the Mn(2+) site (p = 0.00067): no enrichment that supports cofactor responsiveness.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Mn(2+) (experimental)",
+   "Km: 3/4 disease missense 3-D within 6 A of the Mn(2+) site (p=0.00067)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 244,
+  "round1_id": 244,
+  "fresh_record": false,
+  "gene": "B3GALT6",
+  "gene_function": "Beta-1,3-galactosyltransferase that transfers galactose from UDP-galactose to substrates with a terminal beta-linked galactose residue. Has a preference for galactose-beta-1,4-xylose that is found in the linker region of glycosaminoglycans, such as heparan sulfate and chondroitin sulfate. Has no act",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for B3GALT6 (Mn(2+), experimental evidence).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Mn(2+) (experimental)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 2060,
+  "round1_id": 2057,
+  "fresh_record": false,
+  "gene": "TMEM165",
+  "gene_function": "Putative divalent cation:proton antiporter that exchanges calcium or manganese ions for protons across the Golgi membrane. Mediates the reversible transport of calcium or manganese to the Golgi lumen driven by the proton gradient and possibly the membrane potential generated by V-ATPase. Provides ca",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "transported",
+  "route": null,
+  "explanation": [
+   "TMEM165 moves Mn2+ from the cytosol into the Golgi lumen.",
+   "Loss of the transporter starves the lumen of this species. Raising the cytosolic supply (substrate amplification) can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate: shown for some SLC35C1 variants, variable for SLC35A2; it cannot help a null allele."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "transported substance: manganese(2+) (non-experimental)",
+   "transport (Mn(2+)(in) + n H(+)(out) = Mn(2+)(out) + n H(+)(in))",
+   "Mn(2+)(in) + n H(+)(out) = Mn(2+)(out) + n H(+)(in)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 404,
+  "round1_id": 404,
+  "fresh_record": false,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "UDP",
+  "item_class": "nucleotide",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": null,
+  "explanation": [
+   "UDP cannot be given as such. Precursors that reach it in the model: uridine (uridine →[SLC28A1/SLC28A2] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP); uracil (uracil →[SLC29A2] uracil →[UPRT] UMP →[CMPK1] UDP); cytidine (cytidine →[SLC28A1] cytidine →[CDA] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP)."
+  ],
+  "caveats": [
+   "A route shown here uses UPRT; human uracil phosphoribosyltransferase activity could not be shown in the earlier validation package.",
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "UDP"
+ },
+ {
+  "id": 1244,
+  "round1_id": 1242,
+  "fresh_record": false,
+  "gene": "MAN2B2",
+  "gene_function": "Specifically cleaves terminal alpha 1,6-linked mannose residues on Man3GlcNAc and Man2GlcNAc core oligosaccharides generated by N-glycan degradation pathways, having little activity, if any, on larger mannose oligosaccharides. Does not cleave terminal alpha 1,6-linked mannose on Man3GlcNAc2, and is ",
+  "nutrient": "mannose",
+  "item_class": "other",
+  "tier": "B",
+  "mechanism": "product",
+  "route": null,
+  "explanation": [
+   "mannose is itself a product of MAN2B2 (alpha-mannosidase ((alpha-D-mannosyl)2-beta-D-mannosyl-N-acetylglucosamine))."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "mannose"
+ },
+ {
+  "id": 1853,
+  "round1_id": 1850,
+  "fresh_record": false,
+  "gene": "SLC35A1",
+  "gene_function": "Transports CMP-sialic acid from the cytosol into the Golgi apparatus, functioning as an antiporter that exchanges CMP-sialic acid for CMP. Binds both CMP-sialic acid and free CMP, but has higher affinity for free CMP. Also able to exchange CMP-sialic acid for AMP and UMP. Also mediates the transport",
+  "nutrient": "CMP-N-acetylneuraminate",
+  "item_class": "nucleotide sugar",
+  "tier": "B",
+  "mechanism": "transported",
+  "route": null,
+  "explanation": [
+   "SLC35A1 moves CMP-Neu5Ac from the cytosol into the Golgi lumen, where ST3GAL3, ST3GAL5, ST3GAL1, ST3GAL2 use it.",
+   "Loss of the transporter starves the lumen of this species. Raising the cytosolic supply (substrate amplification) can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate: shown for some SLC35C1 variants, variable for SLC35A2; it cannot help a null allele."
+  ],
+  "caveats": [
+   "Nucleotide sugar: made inside cells, not given as such; reached through its sugar precursors."
+  ],
+  "evidence_records": [
+   "UMP(out) + CMP-N-acetyl-beta-neuraminate(in) = UMP(in) + CMP-N-acetyl-beta-neuraminate(out)"
+  ],
+  "model_species": "CMP-N-acetylneuraminate"
+ },
+ {
+  "id": 1963,
+  "round1_id": 1960,
+  "fresh_record": false,
+  "gene": "SRD5A3",
+  "gene_function": "Plays a key role in early steps of protein N-linked glycosylation by being involved in the conversion of polyprenol into dolichol. Acts as a polyprenal reductase that mediates the reduction of polyprenal into dolichal in a NADP-dependent mechanism. Dolichols are required for the synthesis of dolicho",
+  "nutrient": "N-ribosylnicotinamide",
+  "item_class": "nucleoside or base",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor or co-substrate (binding ligand) for SRD5A3 (NADPH(4-), experimental evidence).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one."
+  ],
+  "evidence_records": [
+   "cosubstrate cofactor: NADPH(4-) (experimental)"
+  ],
+  "model_species": null
+ },
+ {
+  "id": 1812,
+  "round1_id": 1809,
+  "fresh_record": false,
+  "gene": "SEC23B",
+  "gene_function": "Component of the coat protein complex II (COPII) which promotes the formation of transport vesicles from the endoplasmic reticulum (ER). The coat has two main functions, the physical deformation of the endoplasmic reticulum membrane into vesicles and the selection of cargo molecules for their transp",
+  "nutrient": "zinc",
+  "item_class": "metal",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt has it as a binding ligand for SEC23B (zinc(2+), non-experimental evidence).",
+   "A bound metal is often structural (a zinc finger, for example), and a supplement cannot load a structural site.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Bound ligand, not a catalytic cofactor record: the metal may be structural.",
+   "Excess zinc causes copper deficiency (anaemia, neutropenia).",
+   "EFSA adult tolerable upper intake level: 25 mg/d."
+  ],
+  "evidence_records": [
+   "binding ligand in a structure or annotation: zinc(2+) (non-experimental)"
+  ],
+  "model_species": "zinc"
+ },
+ {
+  "id": 1323,
+  "round1_id": 1321,
+  "fresh_record": false,
+  "gene": "NDST1",
+  "gene_function": "Essential bifunctional enzyme that catalyzes both the N-deacetylation and the N-sulfation of glucosamine (GlcNAc) of the glycosaminoglycan in heparan sulfate. Modifies the GlcNAc-GlcA disaccharide repeating sugar backbone to make N-sulfated heparosan, a prerequisite substrate for later modifications",
+  "nutrient": "acetate",
+  "item_class": "other",
+  "tier": "B",
+  "mechanism": "product",
+  "route": null,
+  "explanation": [
+   "No route from acetate to the product of NDST1 that avoids NDST1 was found in the model; the lead rests on the annotation alone."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "acetate"
+ },
+ {
+  "id": 1334,
+  "round1_id": 1332,
+  "fresh_record": false,
+  "gene": "NGLY1",
+  "gene_function": "Protein N-glycosidase that mediates deglycosylation of N-linked glycoproteins by cleaving the beta-aspartyl-glucosamine (GlcNAc) of the glycan and the amide side chain of asparagine (Asn), converting Asn to aspartate (Asp). Prefers proteins containing high-mannose over those bearing complex type oli",
+  "nutrient": "zinc",
+  "item_class": "metal",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for NGLY1 (Zn(2+), non-experimental evidence).",
+   "2 of 11 disease missense variants lie within 6 angstrom of the Zn(2+) site (p = 0.047): disease variants cluster at the site, which does not show that the cofactor rescues them.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess zinc causes copper deficiency (anaemia, neutropenia).",
+   "EFSA adult tolerable upper intake level: 25 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Zn(2+) (non-experimental)",
+   "Km: 2/11 disease missense 3-D within 6 A of the Zn(2+) site (p=0.047)"
+  ],
+  "model_species": "zinc"
+ },
+ {
+  "id": 636,
+  "round1_id": 636,
+  "fresh_record": false,
+  "gene": "DHRSX",
+  "gene_function": "Oxidoreductase that plays a key role in early steps of protein N-linked glycosylation by mediating two non-consecutive steps in dolichol biosynthesis. Acts both as a NAD(+)-dependent dehydrogenase and as a NADPH-dependent reductase during the conversion of polyprenol into dolichol. First catalyzes t",
+  "nutrient": "NAD+",
+  "item_class": "cofactor form",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": "nicotinamide →[SLC29A1/SLC29A2] nicotinamide →[NAMPT] nicotinamide D-ribonucleotide →[NMNAT2/NMNAT3] NAD+",
+  "explanation": [
+   "NAD+ is made inside cells from a precursor: nicotinamide (nicotinamide →[SLC29A1/SLC29A2] nicotinamide →[NAMPT] nicotinamide D-ribonucleotide →[NMNAT2/NMNAT3] NAD+); nicotinate (nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+).",
+   "UniProt has it as a binding ligand for DHRSX (NAD(1-), non-experimental evidence).",
+   "2 of 2 disease missense variants lie within 6 angstrom of the NAD(+) site (p = 0.032): no enrichment that supports cofactor responsiveness.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one.",
+   "Activated cofactor: made inside cells from a vitamin precursor."
+  ],
+  "evidence_records": [
+   "binding ligand in a structure or annotation: NAD(1-) (non-experimental)",
+   "Km: 2/2 disease missense 3-D within 6 A of the NAD(+) site (p=0.032)"
+  ],
+  "model_species": "NAD+"
+ },
+ {
+  "id": 2057,
+  "round1_id": 2054,
+  "fresh_record": false,
+  "gene": "TGDS",
+  "gene_function": "UDP-glucose 4,6-dehydratase that converts UDP-glucose into UDP-4-keto-6-deoxyglucose, and which is required for glycosaminoglycan biosynthesis and skeletal development. UDP-4-keto-6-deoxyglucose is a mimic of the reaction intermediate of UXS1 and acts as an enzyme-rescue metabolite to promote the co",
+  "nutrient": "NADP+",
+  "item_class": "cofactor form",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "No route from NADP+ to NAD+ was found in the model within eight steps; the link to this cofactor is by vitamin family only.",
+   "UniProt lists it as a cofactor for TGDS (NAD(+), non-experimental evidence).",
+   "The annotated ligand is NAD+; NADP+ is listed because it belongs to the same vitamin family, which is how the ranker links them.",
+   "6 of 10 disease missense variants lie within 6 angstrom of the NAD(+) site (p = 0.031): disease variants cluster at the site, which does not show that the cofactor rescues them.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one.",
+   "Activated cofactor: made inside cells from a vitamin precursor."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: NAD(+) (non-experimental)",
+   "Km: 6/10 disease missense 3-D within 6 A of the NAD(+) site (p=0.031)"
+  ],
+  "model_species": "NADP+"
+ },
+ {
+  "id": 390,
+  "round1_id": 390,
+  "fresh_record": false,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "cytosine",
+  "item_class": "nucleoside or base",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": null,
+  "explanation": [
+   "No route from cytosine to the product of CAD that avoids CAD was found in the model; the lead rests on the annotation alone."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "cytosine"
+ },
+ {
+  "id": 428,
+  "round1_id": 428,
+  "fresh_record": false,
+  "gene": "CANT1",
+  "gene_function": "Calcium-dependent nucleotidase with a preference for ribonucleosides diphosphate UDP, GDP and IDP, while having very low activity towards ADP and CDP. In vitro, it can also act with low or negligible efficiency on ribonucletides triphosphate UTP, GTP, ITP, ATP and CTP. Does not hydrolyze AMP and GMP",
+  "nutrient": "GDP",
+  "item_class": "nucleotide",
+  "tier": "C",
+  "mechanism": "participant",
+  "route": null,
+  "explanation": [
+   "GDP cannot be given as such. Precursors that reach it in the model: guanine (guanine →[SLC29A2] guanine →[HPRT1] GMP →[GUK1] GDP); deoxyguanosine (deoxyguanosine →[SLC28A2] deoxyguanosine →[PNP] guanine →[HPRT1] GMP →[GUK1] GDP); xanthosine (xanthosine →[PNP] xanthine →[HPRT1] xanthosine-5-P →[GMPS] GMP →[GUK1] GDP)."
+  ],
+  "caveats": [
+   "A participant of the gene's reaction (substrate, product or leaving group). It is listed because the ranker uses reaction adjacency; it is not a rescue.",
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "GDP"
+ },
+ {
+  "id": 1332,
+  "round1_id": 1330,
+  "fresh_record": false,
+  "gene": "NDST1",
+  "gene_function": "Essential bifunctional enzyme that catalyzes both the N-deacetylation and the N-sulfation of glucosamine (GlcNAc) of the glycosaminoglycan in heparan sulfate. Modifies the GlcNAc-GlcA disaccharide repeating sugar backbone to make N-sulfated heparosan, a prerequisite substrate for later modifications",
+  "nutrient": "sulfite",
+  "item_class": "bulk species",
+  "tier": "C",
+  "mechanism": "product",
+  "route": null,
+  "explanation": [
+   "sulfite is itself a product of NDST1 (6-hydroxymelatonin-sulfate to 6-hydroxymelatonin conversion)."
+  ],
+  "caveats": [
+   "Sulfite is toxic (sulfite oxidase deficiency, sulfite sensitivity).",
+   "Only the extended Human-GEM, not UniProt, lists this species for the gene's reaction.",
+   "Bulk or energy species: not a rescue."
+  ],
+  "evidence_records": [],
+  "model_species": "sulfite"
+ },
+ {
+  "id": 681,
+  "round1_id": 681,
+  "fresh_record": false,
+  "gene": "DPM1",
+  "gene_function": "Transfers mannose from GDP-mannose to dolichol monophosphate to form dolichol phosphate mannose (Dol-P-Man) which is the mannosyl donor in pathways leading to N-glycosylation, glycosyl phosphatidylinositol membrane anchoring, and O-mannosylation of proteins; catalytic subunit of the dolichol-phospha",
+  "nutrient": "magnesium",
+  "item_class": "metal",
+  "tier": "C",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "magnesium appears in a reaction of an enzyme encoded by DPM1 (reaction adjacency). As an ion it acts as a catalytic or structural cofactor; it is not a substrate pool that a supplement refills.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "Mg2+"
+ },
+ {
+  "id": 807,
+  "round1_id": 807,
+  "fresh_record": false,
+  "gene": "FKRP",
+  "gene_function": "Catalyzes the transfer of a ribitol 5-phosphate from CDP-L-ribitol to the ribitol 5-phosphate previously attached by FKTN/fukutin to the phosphorylated O-mannosyl trisaccharide (N-acetylgalactosamine-beta-3-N-acetylglucosamine-beta-4-(phosphate-6-)mannose), a carbohydrate structure present in alpha-",
+  "nutrient": "magnesium",
+  "item_class": "metal",
+  "tier": "C",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "magnesium appears in a reaction of an enzyme encoded by FKRP (reaction adjacency). As an ion it acts as a catalytic or structural cofactor; it is not a substrate pool that a supplement refills.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "Mg2+"
+ },
+ {
+  "id": 125,
+  "round1_id": 125,
+  "fresh_record": false,
+  "gene": "ALG5",
+  "gene_function": "Dolichyl-phosphate beta-glucosyltransferase that operates in the biosynthetic pathway of dolichol-linked oligosaccharides, the glycan precursors employed in protein asparagine (N)-glycosylation. The assembly of dolichol-linked oligosaccharides begins on the cytosolic side of the endoplasmic reticulu",
+  "nutrient": "UDP-glucuronate",
+  "item_class": "nucleotide sugar",
+  "tier": "C",
+  "mechanism": "substrate",
+  "route": null,
+  "explanation": [
+   "UDP-glucuronate is itself a substrate of ALG5 (ALG5 dolichyl-phosphate beta-glucosyltransferase (UDP-glucuronate))."
+  ],
+  "caveats": [
+   "UDP-glucuronate is a substrate of ALG5: adding it does not bypass the block and can raise the substrate pool.",
+   "Only the extended Human-GEM, not UniProt, lists this species for the gene's reaction.",
+   "Nucleotide sugar: made inside cells, not given as such; reached through its sugar precursors."
+  ],
+  "evidence_records": [],
+  "model_species": "UDP-glucuronate"
+ },
+ {
+  "id": 1718,
+  "round1_id": 1715,
+  "fresh_record": false,
+  "gene": "POMGNT1",
+  "gene_function": "Participates in O-mannosyl glycosylation by catalyzing the addition of N-acetylglucosamine to O-linked mannose on glycoproteins. Catalyzes the synthesis of the GlcNAc(beta1-2)Man(alpha1-)O-Ser/Thr moiety on alpha-dystroglycan and other O-mannosylated proteins, providing the necessary basis for the a",
+  "nutrient": "UDP",
+  "item_class": "nucleotide",
+  "tier": "C",
+  "mechanism": "participant",
+  "route": null,
+  "explanation": [
+   "UDP cannot be given as such. Precursors that reach it in the model: uridine (uridine →[SLC28A1/SLC28A2] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP); uracil (uracil →[SLC29A2] uracil →[UPRT] UMP →[CMPK1] UDP); cytidine (cytidine →[SLC28A1] cytidine →[CDA] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP)."
+  ],
+  "caveats": [
+   "A participant of the gene's reaction (substrate, product or leaving group). It is listed because the ranker uses reaction adjacency; it is not a rescue.",
+   "A route shown here uses UPRT; human uracil phosphoribosyltransferase activity could not be shown in the earlier validation package.",
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "UDP"
+ },
+ {
+  "id": 2017,
+  "round1_id": 2014,
+  "fresh_record": false,
+  "gene": "STT3A",
+  "gene_function": "Catalytic subunit of the oligosaccharyl transferase (OST) complex that catalyzes the initial transfer of a defined glycan (Glc(3)Man(9)GlcNAc(2) in eukaryotes) from the lipid carrier dolichol-pyrophosphate to an asparagine residue within an Asn-Xaa-Ser/Thr consensus motif in nascent polypeptide chai",
+  "nutrient": "selenium",
+  "item_class": "metal",
+  "tier": "D",
+  "mechanism": "ctd_only",
+  "route": null,
+  "explanation": [
+   "The only evidence is a curated record of the Comparative Toxicogenomics Database (expression increased): selenium is reported to change STT3A activity or expression in some experiment.",
+   "Such records come mostly from toxicology studies, say nothing about the direction a patient would need, and carry no mechanism; treat the lead as the weakest class."
+  ],
+  "caveats": [
+   "Weakest evidence class: toxicology-derived record without a mechanism.",
+   "Excess selenium causes selenosis (hair and nail loss, nerve effects).",
+   "EFSA adult tolerable upper intake level: 255 µg/d."
+  ],
+  "evidence_records": [
+   "CTD expression record: selenium (selenite, selenomethionine) (non-experimental)"
+  ],
+  "model_species": null
+ },
+ {
+  "id": 304,
+  "round1_id": 304,
+  "fresh_record": false,
+  "gene": "B4GALT1",
+  "gene_function": "Galactosyltransferase acting in the Golgi stacks. Catalyzes the transfer of galactose (Gal) from UDP-alpha-D-galactose in beta(1->4) linkage to the non-reducing terminal N-acetylglucosamine (GlcNAc) moieties of glycolipids and complex-type N-linked glycans. Adds one Gal residue to both GlcNAc beta(1",
+  "nutrient": "cobalt",
+  "item_class": "metal",
+  "tier": "D",
+  "mechanism": "ctd_only",
+  "route": null,
+  "explanation": [
+   "The only evidence is a curated record of the Comparative Toxicogenomics Database (expression increased): cobalt is reported to change B4GALT1 activity or expression in some experiment.",
+   "Such records come mostly from toxicology studies, say nothing about the direction a patient would need, and carry no mechanism; treat the lead as the weakest class."
+  ],
+  "caveats": [
+   "Weakest evidence class: toxicology-derived record without a mechanism.",
+   "Inorganic cobalt is toxic (heart, thyroid and nerve effects) and has no nutrient role outside vitamin B12.",
+   "The EFSA overview has no entry for this element."
+  ],
+  "evidence_records": [
+   "CTD expression record: cobalt (Co2+) (non-experimental)"
+  ],
+  "model_species": null
+ },
+ {
+  "id": 282,
+  "round1_id": 282,
+  "fresh_record": false,
+  "gene": "B4GALNT1",
+  "gene_function": "Involved in the biosynthesis of gangliosides GM2, GD2, GT2 and GA2 from GM3, GD3, GT3 and GA3, respectively",
+  "nutrient": "copper",
+  "item_class": "metal",
+  "tier": "D",
+  "mechanism": "ctd_only",
+  "route": null,
+  "explanation": [
+   "The only evidence is a curated record of the Comparative Toxicogenomics Database (expression increased): copper is reported to change B4GALNT1 activity or expression in some experiment.",
+   "Such records come mostly from toxicology studies, say nothing about the direction a patient would need, and carry no mechanism; treat the lead as the weakest class."
+  ],
+  "caveats": [
+   "Weakest evidence class: toxicology-derived record without a mechanism.",
+   "Excess copper is hepatotoxic.",
+   "EFSA adult tolerable upper intake level: 5 mg/d."
+  ],
+  "evidence_records": [
+   "CTD expression record: copper (Cu+ or Cu2+) (non-experimental)"
+  ],
+  "model_species": "Cu2+"
+ },
+ {
+  "id": 1001,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "GFUS",
+  "gene_function": "Catalyzes the two-step NADP-dependent conversion of GDP-4-dehydro-6-deoxy-D-mannose to GDP-fucose, involving an epimerase and a reductase reaction",
+  "nutrient": "α-L-fucose",
+  "item_class": "sugar",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "α-L-fucose →[FCSK] L-fucose-1-P →[FPGT] GDP-L-fucose",
+  "explanation": [
+   "α-L-fucose reaches GDP-L-fucose without passing GFUS: α-L-fucose →[FCSK] L-fucose-1-P →[FPGT] GDP-L-fucose.",
+   "In the flux model this restores 3 objectives that are lost when GFUS is removed (GDP-Fuc, Notch-GlcNAc-Fuc, TSR-Glc-Fuc)."
+  ],
+  "caveats": [
+   "The model reaches this nutrient through a gap-filled uptake step (no known transporter)."
+  ],
+  "evidence_records": [],
+  "model_species": "6-deoxy-L-galactose"
+ },
+ {
+  "id": 1347,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "NPL",
+  "gene_function": "Catalyzes the cleavage of N-acetylneuraminic acid (sialic acid) to form pyruvate and N-acetylmannosamine via a Schiff base intermediate. It prevents sialic acids from being recycled and returning to the cell surface. Involved in the N-glycolylneuraminic acid (Neu5Gc) degradation pathway. Although hu",
+  "nutrient": "N-acetyl-D-mannosamine",
+  "item_class": "other",
+  "tier": "A",
+  "mechanism": "product",
+  "route": "N-acetyl-D-mannosamine →[GNE] ManNAc-6-P →[NANS] Neu5Ac-9-P →[NANP] Neu5Ac",
+  "explanation": [
+   "N-acetyl-D-mannosamine reaches Neu5Ac, the product NPL normally makes, without passing NPL: N-acetyl-D-mannosamine →[GNE] ManNAc-6-P →[NANS] Neu5Ac-9-P →[NANP] Neu5Ac.",
+   "The route is a path in the extended Human-GEM, checked for stoichiometric consistency; it shows that the chemistry exists, not that enough flux or uptake occurs in a patient cell."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "N-acetyl-D-mannosamine"
+ },
+ {
+  "id": 1450,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "PGM1",
+  "gene_function": "Catalyzes the reversible isomerization of alpha-D-glucose 1-phosphate to alpha-D-glucose 6-phosphate. The mechanism proceeds via the intermediate compound alpha-D-glucose 1,6-bisphosphate. This enzyme participates in both the breakdown and synthesis of glucose",
+  "nutrient": "galactose",
+  "item_class": "sugar",
+  "tier": "A",
+  "mechanism": "bypass",
+  "route": "galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose",
+  "explanation": [
+   "galactose reaches UDP-galactose without passing PGM1: galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose.",
+   "In the flux model this restores 11 objectives that are lost when PGM1 is removed (Dol-P-Glc, EGF-Xyl-Xyl-Glc, LLO, N-glycoprotein, TSR-Glc-Fuc, UDP-Gal and others)."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "galactose"
+ },
+ {
+  "id": 396,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "CAD",
+  "gene_function": "Multifunctional protein that encodes the first 3 enzymatic activities of the de novo pyrimidine pathway: carbamoylphosphate synthetase (CPSase; EC 6.3.5.5), aspartate transcarbamylase (ATCase; EC 2.1.3.2) and dihydroorotase (DHOase; EC 3.5.2.3). The CPSase-function is accomplished in 2 steps, by a g",
+  "nutrient": "dCMP",
+  "item_class": "nucleotide",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": null,
+  "explanation": [
+   "dCMP cannot be given as such, and no supplement in the library reaches it in the model within five steps."
+  ],
+  "caveats": [
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "dCMP"
+ },
+ {
+  "id": 1864,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "SLC35A1",
+  "gene_function": "Transports CMP-sialic acid from the cytosol into the Golgi apparatus, functioning as an antiporter that exchanges CMP-sialic acid for CMP. Binds both CMP-sialic acid and free CMP, but has higher affinity for free CMP. Also able to exchange CMP-sialic acid for AMP and UMP. Also mediates the transport",
+  "nutrient": "CMP",
+  "item_class": "nucleotide",
+  "tier": "B",
+  "mechanism": "transported",
+  "route": null,
+  "explanation": [
+   "SLC35A1 moves CMP from the cytosol into the Golgi lumen.",
+   "Loss of the transporter starves the lumen of this species. Raising the cytosolic supply (substrate amplification) can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate: shown for some SLC35C1 variants, variable for SLC35A2; it cannot help a null allele."
+  ],
+  "caveats": [
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "CMP"
+ },
+ {
+  "id": 938,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "GALT",
+  "gene_function": "Plays an important role in galactose metabolism",
+  "nutrient": "glucose-1-phosphate",
+  "item_class": "other",
+  "tier": "B",
+  "mechanism": "product",
+  "route": null,
+  "explanation": [
+   "glucose-1-phosphate is itself a product of GALT (UDP-glucose:alpha-D-galactose-1-phosphate uridylyltransferase)."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "glucose-1-phosphate"
+ },
+ {
+  "id": 1913,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "SLC35D1",
+  "gene_function": "Antiporter that transports nucleotide sugars across the endoplasmic reticulum (ER) membrane in exchange for either their cognate nucleoside monophosphate or another nucleotide sugar. Transports various UDP-sugars including UDP-N-acetyl-alpha-D-glucosamine (UDP-GlcNAc), UDP-N-acetyl-alpha-D-galactosa",
+  "nutrient": "UDP-glucuronate",
+  "item_class": "nucleotide sugar",
+  "tier": "B",
+  "mechanism": "transported",
+  "route": null,
+  "explanation": [
+   "SLC35D1 moves UDP-GlcA from the cytosol into the ER lumen, where UGT1A1, UGT1A10, UGT1A3, UGT1A4 use it.",
+   "Loss of the transporter starves the lumen of this species. Raising the cytosolic supply (substrate amplification) can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate: shown for some SLC35C1 variants, variable for SLC35A2; it cannot help a null allele."
+  ],
+  "caveats": [
+   "Nucleotide sugar: made inside cells, not given as such; reached through its sugar precursors."
+  ],
+  "evidence_records": [
+   "UMP(out) + UDP-alpha-D-glucuronate(in) = UMP(in) + UDP-alpha-D-glucuronate(out)"
+  ],
+  "model_species": "UDP-glucuronate"
+ },
+ {
+  "id": 2050,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "TGDS",
+  "gene_function": "UDP-glucose 4,6-dehydratase that converts UDP-glucose into UDP-4-keto-6-deoxyglucose, and which is required for glycosaminoglycan biosynthesis and skeletal development. UDP-4-keto-6-deoxyglucose is a mimic of the reaction intermediate of UXS1 and acts as an enzyme-rescue metabolite to promote the co",
+  "nutrient": "N-ribosylnicotinamide",
+  "item_class": "nucleoside or base",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for TGDS (NAD(+), non-experimental evidence).",
+   "6 of 10 disease missense variants lie within 6 angstrom of the NAD(+) site (p = 0.031): disease variants cluster at the site, which does not show that the cofactor rescues them.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: NAD(+) (non-experimental)",
+   "Km: 6/10 disease missense 3-D within 6 A of the NAD(+) site (p=0.031)"
+  ],
+  "model_species": null
+ },
+ {
+  "id": 180,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "ATP6AP1",
+  "gene_function": "Accessory subunit of the V0 complex of vacuolar(H+)-ATPase (V-ATPase), a multisubunit enzyme composed of a peripheral complex (V1) that hydrolyzes ATP and a membrane integral complex (V0) that translocates protons. V-ATPase is responsible for acidifying and maintaining the pH of intracellular compar",
+  "nutrient": "ATP",
+  "item_class": "nucleotide",
+  "tier": "B",
+  "mechanism": "transported",
+  "route": null,
+  "explanation": [
+   "ATP6AP1 moves ATP from the cytosol into the Golgi lumen, where PI4KA, PI4KB, PIK3C3, PIP5K1A use it.",
+   "Loss of the transporter starves the lumen of this species. Raising the cytosolic supply (substrate amplification) can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate: shown for some SLC35C1 variants, variable for SLC35A2; it cannot help a null allele."
+  ],
+  "caveats": [
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "ATP"
+ },
+ {
+  "id": 998,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "GFUS",
+  "gene_function": "Catalyzes the two-step NADP-dependent conversion of GDP-4-dehydro-6-deoxy-D-mannose to GDP-fucose, involving an epimerase and a reductase reaction",
+  "nutrient": "N-ribosylnicotinamide",
+  "item_class": "nucleoside or base",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt has it as a binding ligand for GFUS (NADP(3-), experimental evidence).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one."
+  ],
+  "evidence_records": [
+   "binding ligand in a structure or annotation: NADP(3-) (experimental)"
+  ],
+  "model_species": null
+ },
+ {
+  "id": 670,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "DPM1",
+  "gene_function": "Transfers mannose from GDP-mannose to dolichol monophosphate to form dolichol phosphate mannose (Dol-P-Man) which is the mannosyl donor in pathways leading to N-glycosylation, glycosyl phosphatidylinositol membrane anchoring, and O-mannosylation of proteins; catalytic subunit of the dolichol-phospha",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for DPM1 (Mn(2+), non-experimental evidence).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Mn(2+) (non-experimental)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 830,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "G6PC3",
+  "gene_function": "Hydrolyzes glucose-6-phosphate to glucose in the endoplasmic reticulum. May form with the glucose-6-phosphate transporter (SLC37A4/G6PT) a ubiquitously expressed complex responsible for glucose production through glycogenolysis and gluconeogenesis. Probably required for normal neutrophil function",
+  "nutrient": "glucose",
+  "item_class": "sugar",
+  "tier": "B",
+  "mechanism": "product",
+  "route": null,
+  "explanation": [
+   "glucose is itself a product of G6PC3 (D-Glucose-6-phosphate phosphohydrolase)."
+  ],
+  "caveats": [
+   "A base-rate item (12 other disorder clusters use it as a treatment): its rank may owe as much to the prior as to the mechanism."
+  ],
+  "evidence_records": [],
+  "model_species": "glucose"
+ },
+ {
+  "id": 1014,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "GLS",
+  "gene_function": "Catalyzes the first reaction in the primary pathway for the renal catabolism of glutamine. Plays a role in maintaining acid-base homeostasis. Regulates the levels of the neurotransmitter glutamate, the main excitatory neurotransmitter in the brain | Lacks catalytic activity",
+  "nutrient": "glutamate",
+  "item_class": "amino acid",
+  "tier": "B",
+  "mechanism": "product",
+  "route": null,
+  "explanation": [
+   "glutamate is listed because it is a product of a reaction of an enzyme encoded by GLS (Human-GEM or UniProt); that is the reaction-adjacency baseline, not a rescue claim."
+  ],
+  "caveats": [
+   "Only the extended Human-GEM, not UniProt, lists this species for the gene's reaction."
+  ],
+  "evidence_records": [],
+  "model_species": "glutamate"
+ },
+ {
+  "id": 2185,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "UGP2",
+  "gene_function": "UTP--glucose-1-phosphate uridylyltransferase catalyzing the conversion of glucose-1-phosphate into UDP-glucose, a crucial precursor for the production of glycogen",
+  "nutrient": "UDP-glucose",
+  "item_class": "nucleotide sugar",
+  "tier": "B",
+  "mechanism": "product",
+  "route": null,
+  "explanation": [
+   "UDP-glucose is itself a product of UGP2 (UTP:alpha-D-glucose-1-phosphate uridylyltransferase)."
+  ],
+  "caveats": [
+   "Nucleotide sugar: made inside cells, not given as such; reached through its sugar precursors."
+  ],
+  "evidence_records": [],
+  "model_species": "UDP-glucose"
+ },
+ {
+  "id": 641,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "DHRSX",
+  "gene_function": "Oxidoreductase that plays a key role in early steps of protein N-linked glycosylation by mediating two non-consecutive steps in dolichol biosynthesis. Acts both as a NAD(+)-dependent dehydrogenase and as a NADPH-dependent reductase during the conversion of polyprenol into dolichol. First catalyzes t",
+  "nutrient": "nicotinate",
+  "item_class": "vitamin",
+  "tier": "B",
+  "mechanism": "cofactor",
+  "route": "nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+",
+  "explanation": [
+   "UniProt has it as a binding ligand for DHRSX (NAD(1-), non-experimental evidence).",
+   "The annotated ligand is NAD+; nicotinate is listed because it belongs to the same vitamin family, which is how the ranker links them.",
+   "nicotinate is converted to the active cofactor: nicotinate →[SLC22A13] nicotinate →[NAPRT] nicotinate ribonucleotide →[NMNAT1/NMNAT2/NMNAT3] deamido-NAD →[NADSYN1] NAD+.",
+   "2 of 2 disease missense variants lie within 6 angstrom of the NAD(+) site (p = 0.032): no enrichment that supports cofactor responsiveness.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Cofactor pools are shared with many enzymes and are rarely limiting for a single one."
+  ],
+  "evidence_records": [
+   "binding ligand in a structure or annotation: NAD(1-) (non-experimental)",
+   "Km: 2/2 disease missense 3-D within 6 A of the NAD(+) site (p=0.032)"
+  ],
+  "model_species": "nicotinate"
+ },
+ {
+  "id": 1277,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "MGAT2",
+  "gene_function": "Plays an essential role in protein N-glycosylation. Catalyzes the transfer of N-acetylglucosamine (GlcNAc) onto the free terminal mannose moiety in the core structure of the nascent N-linked glycan chain, giving rise to the second branch in complex glycans",
+  "nutrient": "UDP",
+  "item_class": "nucleotide",
+  "tier": "C",
+  "mechanism": "participant",
+  "route": null,
+  "explanation": [
+   "UDP cannot be given as such. Precursors that reach it in the model: uridine (uridine →[SLC28A1/SLC28A2] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP); uracil (uracil →[SLC29A2] uracil →[UPRT] UMP →[CMPK1] UDP); cytidine (cytidine →[SLC28A1] cytidine →[CDA] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP)."
+  ],
+  "caveats": [
+   "A participant of the gene's reaction (substrate, product or leaving group). It is listed because the ranker uses reaction adjacency; it is not a rescue.",
+   "A route shown here uses UPRT; human uracil phosphoribosyltransferase activity could not be shown in the earlier validation package.",
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "UDP"
+ },
+ {
+  "id": 294,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "B4GALT1",
+  "gene_function": "Galactosyltransferase acting in the Golgi stacks. Catalyzes the transfer of galactose (Gal) from UDP-alpha-D-galactose in beta(1->4) linkage to the non-reducing terminal N-acetylglucosamine (GlcNAc) moieties of glycolipids and complex-type N-linked glycans. Adds one Gal residue to both GlcNAc beta(1",
+  "nutrient": "glucose",
+  "item_class": "sugar",
+  "tier": "C",
+  "mechanism": "substrate",
+  "route": null,
+  "explanation": [
+   "glucose is itself a substrate of B4GALT1 (UDP-alpha-D-galactose:D-glucose 4-beta-D-galactosyltransferase)."
+  ],
+  "caveats": [
+   "glucose is a substrate of B4GALT1: adding it does not bypass the block and can raise the substrate pool.",
+   "A base-rate item (12 other disorder clusters use it as a treatment): its rank may owe as much to the prior as to the mechanism.",
+   "Only the extended Human-GEM, not UniProt, lists this species for the gene's reaction."
+  ],
+  "evidence_records": [],
+  "model_species": "glucose"
+ },
+ {
+  "id": 102,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "ALG2",
+  "gene_function": "Mannosyltransferase that operates in the biosynthetic pathway of dolichol-linked oligosaccharides, the glycan precursors employed in protein asparagine (N)-glycosylation. The assembly of dolichol-linked oligosaccharides begins on the cytosolic side of the endoplasmic reticulum membrane and finishes ",
+  "nutrient": "GDP",
+  "item_class": "nucleotide",
+  "tier": "C",
+  "mechanism": "participant",
+  "route": null,
+  "explanation": [
+   "GDP cannot be given as such. Precursors that reach it in the model: guanine (guanine →[SLC29A2] guanine →[HPRT1] GMP →[GUK1] GDP); deoxyguanosine (deoxyguanosine →[SLC28A2] deoxyguanosine →[PNP] guanine →[HPRT1] GMP →[GUK1] GDP); xanthosine (xanthosine →[PNP] xanthine →[HPRT1] xanthosine-5-P →[GMPS] GMP →[GUK1] GDP)."
+  ],
+  "caveats": [
+   "A participant of the gene's reaction (substrate, product or leaving group). It is listed because the ranker uses reaction adjacency; it is not a rescue.",
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "GDP"
+ },
+ {
+  "id": 1040,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "GMPPB",
+  "gene_function": "Catalytic subunit of the GMPPA-GMPPB mannose-1-phosphate guanylyltransferase complex. Catalyzes the formation of GDP-mannose, an essential precursor of glycan moieties of glycoproteins and glycolipids. Can catalyze the reverse reaction in vitro. Together with GMPPA regulates GDP-alpha-D-mannose leve",
+  "nutrient": "GTP",
+  "item_class": "nucleotide",
+  "tier": "C",
+  "mechanism": "participant",
+  "route": null,
+  "explanation": [
+   "GTP cannot be given as such. Precursors that reach it in the model: guanine (guanine →[SLC29A2] guanine →[HPRT1] GMP →[GUK1] GDP →[NME1/NME2/NME3+1] GTP); deoxyguanosine (deoxyguanosine →[SLC28A2] deoxyguanosine →[PNP] guanine →[HPRT1] GMP →[GUK1] GDP →[NME1/NME2/NME3+1] GTP); xanthosine (xanthosine →[PNP] xanthine →[HPRT1] xanthosine-5-P →[GMPS] GMP →[GUK1] GDP →[NME1/NME2/NME3+1] GTP)."
+  ],
+  "caveats": [
+   "A participant of the gene's reaction (substrate, product or leaving group). It is listed because the ranker uses reaction adjacency; it is not a rescue.",
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "GTP"
+ },
+ {
+  "id": 353,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "BPNT2",
+  "gene_function": "Exhibits 3'-nucleotidase activity toward adenosine 3',5'-bisphosphate (PAP), namely hydrolyzes adenosine 3',5'-bisphosphate into adenosine 5'-monophosphate (AMP) and a phosphate. May play a role in the formation of skeletal elements derived through endochondral ossification, possibly by clearing ade",
+  "nutrient": "Pi",
+  "item_class": "bulk species",
+  "tier": "C",
+  "mechanism": "participant",
+  "route": null,
+  "explanation": [
+   "Pi is listed because it is a product of a reaction of an enzyme encoded by BPNT2 (Human-GEM or UniProt); that is the reaction-adjacency baseline, not a rescue claim."
+  ],
+  "caveats": [
+   "A participant of the gene's reaction (substrate, product or leaving group). It is listed because the ranker uses reaction adjacency; it is not a rescue.",
+   "Bulk or energy species: not a rescue."
+  ],
+  "evidence_records": [],
+  "model_species": "Pi"
+ },
+ {
+  "id": 746,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "EXT1",
+  "gene_function": "Glycosyltransferase forming with EXT2 the heterodimeric heparan sulfate polymerase which catalyzes the elongation of the heparan sulfate glycan backbone. Glycan backbone extension consists in the alternating transfer of (1->4)-beta-D-GlcA and (1->4)-alpha-D-GlcNAc residues from their respective UDP-",
+  "nutrient": "UDP",
+  "item_class": "nucleotide",
+  "tier": "C",
+  "mechanism": "participant",
+  "route": null,
+  "explanation": [
+   "UDP cannot be given as such. Precursors that reach it in the model: uridine (uridine →[SLC28A1/SLC28A2] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP); uracil (uracil →[SLC29A2] uracil →[UPRT] UMP →[CMPK1] UDP); cytidine (cytidine →[SLC28A1] cytidine →[CDA] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP)."
+  ],
+  "caveats": [
+   "A participant of the gene's reaction (substrate, product or leaving group). It is listed because the ranker uses reaction adjacency; it is not a rescue.",
+   "A route shown here uses UPRT; human uracil phosphoribosyltransferase activity could not be shown in the earlier validation package.",
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "UDP"
+ },
+ {
+  "id": 633,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "DHDDS",
+  "gene_function": "With NUS1, forms the dehydrodolichyl diphosphate synthase (DDS) complex, an essential component of the dolichol monophosphate (Dol-P) biosynthetic machinery. Both subunits contribute to enzymatic activity, i.e. condensation of multiple copies of isopentenyl pyrophosphate (IPP) to farnesyl pyrophosph",
+  "nutrient": "magnesium",
+  "item_class": "metal",
+  "tier": "C",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "magnesium appears in a reaction of an enzyme encoded by DHDDS (reaction adjacency). As an ion it acts as a catalytic or structural cofactor; it is not a substrate pool that a supplement refills.",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [],
+  "evidence_records": [],
+  "model_species": "Mg2+"
+ },
+ {
+  "id": 782,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "FAM20B",
+  "gene_function": "Responsible for the 2-O-phosphorylation of xylose in the glycosaminoglycan-protein linkage region of proteoglycans thereby regulating the amount of mature GAG chains. Sulfated glycosaminoglycans (GAGs), including heparan sulfate and chondroitin sulfate, are synthesized on the so-called common GAG-pr",
+  "nutrient": "ADP",
+  "item_class": "nucleotide",
+  "tier": "C",
+  "mechanism": "participant",
+  "route": null,
+  "explanation": [
+   "ADP cannot be given as such. Precursors that reach it in the model: cytidine (cytidine →[SLC28A1] cytidine →[UCK2/UCKL1] CMP →[CMPK1] CDP →[RRM1/RRM2/RRM2B+2] oxidized thioredoxin →[RRM1/RRM2/RRM2B+2] ADP →[SLC25A4/SLC25A5/SLC25A6] ADP); uridine (uridine →[SLC28A1/SLC28A2] uridine →[UCK1/UCK2/UCKL1] UMP →[CMPK1] UDP →[RRM1/RRM2/RRM2B+2] oxidized thioredoxin →[RRM1/RRM2/RRM2B+2] ADP →[SLC25A4/SLC25A5/SLC25A6] ADP); uracil (uracil →[SLC29A2] uracil →[UPRT] UMP →[CMPK1] UDP →[RRM1/RRM2/RRM2B+2] oxidized thioredoxin →[RRM1/RRM2/RRM2B+2] ADP →[SLC25A4/SLC25A5/SLC25A6] ADP)."
+  ],
+  "caveats": [
+   "A participant of the gene's reaction (substrate, product or leaving group). It is listed because the ranker uses reaction adjacency; it is not a rescue.",
+   "A route shown here uses UPRT; human uracil phosphoribosyltransferase activity could not be shown in the earlier validation package.",
+   "Nucleotide: a reaction participant, reached through a nucleoside or a base."
+  ],
+  "evidence_records": [],
+  "model_species": "ADP"
+ },
+ {
+  "id": 485,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "CHSY1",
+  "gene_function": "Catalytic component of CHSY1-CHPF2 and CHSY1-CHPF chondroitin sulfate synthase complexes. Has both beta-1,3-glucuronic acid and beta-1,4-N-acetylgalactosamine transferase activity. Transfers glucuronic acid (GlcUA) from UDP-GlcUA and N-acetylgalactosamine (GalNAc) from UDP-GalNAc to the non-reducing",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for CHSY1 (Mn(2+), experimental evidence).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Mn(2+) (experimental)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 318,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "B4GALT7",
+  "gene_function": "Required for the biosynthesis of the tetrasaccharide linkage region of proteoglycans, especially for small proteoglycans in skin fibroblasts",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for B4GALT7 (Mn(2+), experimental evidence).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Mn(2+) (experimental)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 1179,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "LARGE1",
+  "gene_function": "Bifunctional glycosyltransferase with both alpha-1,3-xylosyltransferase and beta-1,3-glucuronyltransferase activities involved in the maturation of alpha-dystroglycan (DAG1) by glycosylation leading to DAG1 binding to laminin G-like domain-containing extracellular proteins with high affinity. Elonga",
+  "nutrient": "manganese",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "cofactor",
+  "route": null,
+  "explanation": [
+   "UniProt lists it as a cofactor for LARGE1 (Mn(2+), experimental evidence).",
+   "A cofactor listed for an enzyme is not necessarily limiting in the cell; supplementation helps only if the enzyme is cofactor-starved or has a variant with weakened binding."
+  ],
+  "caveats": [
+   "Excess manganese is neurotoxic and is retained when bile flow is impaired.",
+   "EFSA adult safe level of intake: 8 mg/d."
+  ],
+  "evidence_records": [
+   "UniProt cofactor: Mn(2+) (experimental)"
+  ],
+  "model_species": "Mn2+"
+ },
+ {
+  "id": 1846,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "SLC26A2",
+  "gene_function": "Sulfate transporter which mediates sulfate uptake into chondrocytes in order to maintain adequate sulfation of proteoglycans which is needed for cartilage development. Mediates electroneutral anion exchange of sulfate ions for oxalate ions and of sulfate and oxalate ions for chloride ions. Mediates ",
+  "nutrient": "iodide",
+  "item_class": "metal",
+  "tier": "A",
+  "mechanism": "transported",
+  "route": null,
+  "explanation": [
+   "SLC26A2 moves iodide from the cytosol into the Golgi lumen.",
+   "Loss of the transporter starves the lumen of this species. Raising the cytosolic supply (substrate amplification) can help only a carrier with residual activity and a Km above the cytosolic concentration of its substrate: shown for some SLC35C1 variants, variable for SLC35A2; it cannot help a null allele."
+  ],
+  "caveats": [],
+  "evidence_records": [
+   "iodide(in) + chloride(out) = iodide(out) + chloride(in)"
+  ],
+  "model_species": "iodide"
+ },
+ {
+  "id": 854,
+  "round1_id": null,
+  "fresh_record": true,
+  "gene": "GALE",
+  "gene_function": "Catalyzes two distinct but analogous reactions: the reversible epimerization of UDP-glucose to UDP-galactose and the reversible epimerization of UDP-N-acetylglucosamine to UDP-N-acetylgalactosamine. The reaction with UDP-Gal plays a critical role in the Leloir pathway of galactose catabolism in whic",
+  "nutrient": "galactose",
+  "item_class": "sugar",
+  "tier": "B",
+  "mechanism": "bypass",
+  "route": "galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose",
+  "explanation": [
+   "galactose reaches UDP-galactose without passing GALE: galactose →[SLC5A1] galactose →[GALK1] galactose-1-P →[GALT] UDP-galactose.",
+   "In the flux model this restores 1 objectives that are lost when GALE is removed (UDP-Gal)."
+  ],
+  "caveats": [
+   "The earlier prior-art check found this pair contradicted (evidence level E3): it is restricted or harmful in patients."
+  ],
+  "evidence_records": [],
+  "model_species": "galactose"
+ }
+]
