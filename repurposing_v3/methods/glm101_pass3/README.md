@@ -47,7 +47,7 @@ Removing the log2 PSM dependence does not change rho (partial rho -0.49, -0.42, 
 - The plex has no healthy controls, there are at most three lines per disease, and there is no empty-liposome control, so carrier effects and mannose-1-phosphate effects cannot be separated (the authors themselves attribute the HMGCR, LDLR and BACE1 increases possibly to the liposomes).
 - Treatment coincides with the N-versus-C tag type in the reconstructed layout.
 - A reversal in fibroblasts would not, in any case, be evidence of clinical benefit.
-- The channel map from the authors (`email_to_authors.md`, a draft that the user decides whether to send) remains the only way to a per-disease answer.
+- The channel map from the authors remains the only way to a per-disease answer; the draft email that asked for it, the full text of the paper and its figure crops were removed from this repository (the numbers read from the figures are in `notes/`).
 
 ## Exact commands
 

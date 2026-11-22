@@ -223,9 +223,9 @@ def test_the_tables_next_to_the_page_hold_what_the_page_shows(C):
 
 
 @built
-@pytest.mark.skipif(not (DIST / "CDG_nutrient_atlas.html").exists(), reason="pages not built")
+@pytest.mark.skipif(not (DIST / "CDG_treatment_hypothesis_atlas.html").exists(), reason="pages not built")
 def test_the_atlas_page_has_the_confidence_tab_and_the_weighing_card():
-    s = (DIST / "CDG_nutrient_atlas.html").read_text(encoding="utf-8")
+    s = (DIST / "CDG_treatment_hypothesis_atlas.html").read_text(encoding="utf-8")
     assert 'id="p-confidence"' in s and '"conf":{"meta"' in s and "function weighCard" in s and "Which compound to weigh first" in s
     assert "['confidence', 'Confidence']" in s and 'id="conf-methods"' in s and 'id="conf-papers"' in s and 'id="conf-weigh"' in s
 

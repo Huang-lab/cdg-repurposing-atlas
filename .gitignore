@@ -218,9 +218,7 @@ dag*.dot
 /archive/
 # Local virtual environments of the atlas builder (atlas/requirements.lock.txt rebuilds them).
 /repurposing_v3/atlas/.venv/
-# Run records and structures of the package that are kept on purpose (the lab default above ignores *.out, *.stdout and *.pdb):
-# the logs and stdout of the MATRIX and target-matcher runs, one test output and the structures of the docking benchmark
-# are all listed in repurposing_v3/MANIFEST.sha256, which scripts/update_manifest.py --check compares with the files.
-!/repurposing_v3/**/*.out
-!/repurposing_v3/**/*.stdout
+# Files of the package that the lab default above would ignore but that are kept on purpose and listed in repurposing_v3/MANIFEST.sha256:
+# the structures of the docking benchmark (*.pdb) and the one stored output of an online check of the target matcher (*.out).
 !/repurposing_v3/**/*.pdb
+!/repurposing_v3/methods/targets_v2/tests/online_check_batched_equals_single.out

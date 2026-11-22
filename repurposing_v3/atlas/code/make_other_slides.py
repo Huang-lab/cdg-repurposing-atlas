@@ -167,7 +167,7 @@ slides["om-reading"] = section("om-reading", head("Other methods · Reading", "H
     '<div class="row" style="align-items:stretch">' + "".join(f'<div class="card f1" style="gap:12px"><p class="dn">{e(t)}</p><p class="sm">{e(d)}</p></div>' for t, d in cards) + '</div>'
     f'<div class="panel" style="gap:10px"><p class="chip keep">Where to find everything</p><p class="sm">The Other methods tab of the standalone atlas lists all {D["meta"]["rows"]:,} rows by method and by gene, and every gene page of the atlas shows the top results of these methods. '
     'The same rows are in cdg_other_methods_top_results.csv. TxGNN is not shown: it was discarded.</p></div>',
-    "Sources: CDG_nutrient_atlas.html (Other methods tab), cdg_other_methods_top_results.csv", gap=34)
+    "Sources: CDG_treatment_hypothesis_atlas.html (Other methods tab), cdg_other_methods_top_results.csv", gap=34)
 
 out.mkdir(parents=True, exist_ok=True)
 for sid, h in slides.items():

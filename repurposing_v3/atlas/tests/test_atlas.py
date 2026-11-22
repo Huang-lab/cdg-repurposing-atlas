@@ -304,7 +304,7 @@ def test_no_redox_or_rna_pool_in_a_displayed_route(A):
 
 
 DIST = ROOT / "dist"
-PAGES = ["CDG_nutrient_atlas.html", "CDG_results_review.html"]
+PAGES = ["CDG_treatment_hypothesis_atlas.html", "CDG_results_review.html"]
 
 
 @pytest.mark.skipif(not all((DIST / n).exists() for n in PAGES), reason="pages not built")
@@ -513,9 +513,9 @@ def test_other_methods_csv_has_every_row(OM):
     assert len(rows) - 1 == sum(m["n_rows"] for m in OM["methods"])
 
 
-@pytest.mark.skipif(not (ROOT / "dist" / "CDG_nutrient_atlas.html").exists(), reason="pages not built")
+@pytest.mark.skipif(not (ROOT / "dist" / "CDG_treatment_hypothesis_atlas.html").exists(), reason="pages not built")
 def test_atlas_page_has_the_other_methods_tab():
-    s = (ROOT / "dist" / "CDG_nutrient_atlas.html").read_text(encoding="utf-8")
+    s = (ROOT / "dist" / "CDG_treatment_hypothesis_atlas.html").read_text(encoding="utf-8")
     assert 'id="p-methods"' in s and "Other methods" in s and '"methods":{"meta"' in s
     assert 'id="p-sources"' in s and '"refs":{"meta"' in s
 

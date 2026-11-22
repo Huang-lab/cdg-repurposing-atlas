@@ -167,7 +167,7 @@ slides["how-atlas"] = section("how-atlas", head("How it works · Reading the atl
     '<p class="small">Read a map left to right: supplement, enzymes on the arrows, then the place where it acts. The deficient gene is orange; a dashed arrow with ✕ is the blocked step.</p></div>'
     '<div class="card f1" style="padding:20px; gap:8px">' + svg9 + '<p class="small">SLC35A2 and galactose: the carrier moves UDP-galactose into the Golgi; galactose is its salvage precursor.</p></div></div>'
     '<div class="panel" style="gap:10px"><p class="chip keep">Where to start</p><p class="sm">Findings lists tiers A and B by mechanism; open a lead for its map, caveats and papers. Genes, Nutrients and Routes give one gene, nutrient or precursor each; Other methods and Sources cover the rest.</p></div>',
-    "Source: CDG_nutrient_atlas.html (standalone page; data, fonts and script are inline)", gap=24)
+    "Source: CDG_treatment_hypothesis_atlas.html (standalone page; data, fonts and script are inline)", gap=24)
 
 out.mkdir(parents=True, exist_ok=True)
 for sid, html in slides.items():

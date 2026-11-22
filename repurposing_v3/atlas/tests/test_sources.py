@@ -220,7 +220,7 @@ def test_no_dirty_missing_value_in_a_lead_literature_record():
             assert l["lit"]["pmid"] is None or "." not in l["lit"]["pmid"]
 
 
-PAGES = ["CDG_nutrient_atlas.html", "CDG_results_review.html"]
+PAGES = ["CDG_treatment_hypothesis_atlas.html", "CDG_results_review.html"]
 
 
 @pytest.mark.skipif(not all((DIST / n).exists() for n in PAGES), reason="pages not built")

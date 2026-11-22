@@ -20,14 +20,13 @@ For CDG genes the ranker mostly repeats generic nutrients; 151 of 198 genes have
 
 | If you want to | Open |
 | --- | --- |
-| See the results | the atlas [`../standalone_reports/CDG_nutrient_atlas.html`](../standalone_reports/CDG_nutrient_atlas.html) and the deck [`../standalone_reports/CDG_results_review.html`](../standalone_reports/CDG_results_review.html) in a browser |
+| See the results | the atlas [`../standalone_reports/CDG_treatment_hypothesis_atlas.html`](../standalone_reports/CDG_treatment_hypothesis_atlas.html) and the deck [`../standalone_reports/CDG_results_review.html`](../standalone_reports/CDG_results_review.html) in a browser |
 | Know how much to trust a top hit, or which compound of a gene to weigh first | the atlas tab Confidence and the "Which compound to weigh first" card of every gene page (`METHODS.md` section 12) |
 | Know how each method works | [`METHODS.md`](METHODS.md) |
 | Find the source of a method, a database or a paper, with its version | [`REFERENCES.md`](REFERENCES.md), the atlas tab Sources, or [`../standalone_reports/cdg_sources.csv`](../standalone_reports/cdg_sources.csv) |
 | Check a number or a verdict | the scorer output of every method in [`benchmark/results/`](benchmark/results/) |
 | Rebuild the atlas and the deck | [Reproduce](#reproduce) |
 | See what is wrong or limited | [`KNOWN_DEFECTS.md`](KNOWN_DEFECTS.md) |
-| See what to do next | [`RUN_PLAN.md`](RUN_PLAN.md) |
 
 ## Folder layout
 The folders of this package, in the order that a reader needs them.
@@ -37,9 +36,10 @@ The folders of this package, in the order that a reader needs them.
 - [`truth_v2/`](truth_v2/): the builder of the external truth, its quality check and rules.
 - [`methods/`](methods/): one folder per method with protocol, frozen hashes, results and tests.
 - [`litcheck/`](litcheck/): briefs, retrieval, grades and results of the blinded literature check.
-- [`validation_package/`](validation_package/) and [`reviews/slc35a2_review/`](reviews/slc35a2_review/): bench validation plans and the SLC35A2 review draft.
+- [`validation_package/`](validation_package/) and [`reviews/slc35a2_review/`](reviews/slc35a2_review/): only the input tables that the atlas builder reads (the earlier shortlist with its prior-art grades, the source list of the bench-validation plan and the SLC35A2 review ledger).
+  The plans, drafts, paper texts and scripts of those two folders were removed on 22 Nov 2026 because nothing reproduces from them; they are in the git history.
 - [`atlas/`](atlas/): the builder of the atlas and the deck: code, pinned environment, inputs (compact copies of the first-program tables in `inputs/other_methods/`, the source tables in `inputs/sources/`, the published benchmarks in `inputs/benchmarks/`), route-quality checks, tests, deck sources, and the standalone HTML files and tables in `dist/`.
-- [`METHODS.md`](METHODS.md) (how every method works), [`REFERENCES.md`](REFERENCES.md) (sources), [`KNOWN_DEFECTS.md`](KNOWN_DEFECTS.md) (incidents and limits) and [`RUN_PLAN.md`](RUN_PLAN.md) (what to do next).
+- [`METHODS.md`](METHODS.md) (how every method works), [`REFERENCES.md`](REFERENCES.md) (sources) and [`KNOWN_DEFECTS.md`](KNOWN_DEFECTS.md) (incidents and limits).
 - Next to this folder: [`../standalone_reports/`](../standalone_reports/) holds the two HTML files and the tables for reading.
 - The earlier stages of the work are kept in an archive on the authors' disk and are not part of this repository.
   Where a document names a file of that archive (a provenance note, a default path of a refresh script), the file is not here, and nothing in this folder needs it.
@@ -84,11 +84,12 @@ The full scorer output of every row is in `benchmark/results/`.
   Adding the flux model to a ranker trained on dev only moves those four rows to the bottom, because its features are sparse and the weight learned on non-CDG genes is slightly negative; the block B ranker N3 had a positive weight only because the 33 CDG rows were in its training set.
 - `benchmark/coordinator_tools/shortlist_ranks.csv` places the 24 nutrient pairs of the earlier 45-pair shortlist in the new ranking.
   Sialic acid, glucosamine and nucleoside precursors are missing from the nutrient library, so some leads (for example GFPT1 and GNPNAT1 with sialic acid) cannot be ranked.
-- `validation_package/validation_package.md` turns the test-first hypotheses into assay plans with go or no-go rules, 57 sources and 110 traced claims; it demotes CAD with uracil to a mechanistic control (human uracil phosphoribosyltransferase activity could not be shown) and re-classifies PMM2 with mannose from a negative control to a discordant reference (mannose corrects glycosylation in fibroblasts but not in patients).
 
 ## Atlas, deck and pathway maps
 
-Two standalone HTML files open from disk and offline (data, styles, fonts and script are inline): `atlas/dist/CDG_nutrient_atlas.html` and `atlas/dist/CDG_results_review.html`.
+Two standalone HTML files open from disk and offline (data, styles, fonts and script are inline): `atlas/dist/CDG_treatment_hypothesis_atlas.html` and `atlas/dist/CDG_results_review.html`.
+- The atlas (CDG Treatment Hypothesis Atlas) opens on a tab Start here for first-time visitors: what the atlas is, a gene finder, how to read a lead, how the methods were tested, a glossary and a guide to the other tabs; a compact banner keeps the main limits in view, and on a phone the tabs scroll in one row.
+  The landing page `../standalone_reports/index.html` has the same gene finder; a test compares its gene list with the atlas.
 - The atlas explains every row of the CDG hit table: the role of the nutrient for the gene (cofactor, product, transported species, bypass, participant, curated record), a map of the route from a supplement to the place where it acts, caveats, safety limits where the EFSA overview has one, and the prior-art grade.
 - Tiers A to E say how much weight a lead can bear: of 463 gene-specific leads, 42 are route-backed or have a direct mechanism and can be supplemented (30 genes), 99 have a weaker mechanism, 215 are participants of the gene's own reaction or are lowered by a rule (toxic or waste items, products of degradative enzymes, antiport partners, elements without a nutrient role), 107 rest on a toxicology record only; the rest of the 2,269 rows is the generic base-rate list.
 - Routes are paths in the extended Human-GEM, found by shortest-path search and checked for stoichiometric consistency; they are not measured flux (`METHODS.md` section 7).
@@ -148,8 +149,9 @@ The ones that matter for reading the results:
 - Rebuild all five rankers: `bash benchmark/stack_v2/run_stacks.sh` (about 2 minutes; configs hold absolute paths, see below).
 - CI runs from `../.github/workflows/ci.yml` (file hygiene, scorer tests, every frozen hash, the file manifest, lint and tests of the atlas builder); the byte-identical rebuild of the atlas and the N1 rebuild are checked by hand with the two commands above, because floating-point results are only guaranteed on the machine that built them.
 - After any edit under this folder run `python3 ../scripts/update_manifest.py` (or `--check` to verify); the freeze records are separate and are never rewritten.
-- Score on a block: `benchmark/harness/score.py --scores <scores_long.csv.gz> --scope <scope.json> --truth <block truth csv> --pop-truth <training truth csvs> --library-dir shared/library_v2 --out <prefix>`; the sealed truth files are in `benchmark/sealed_truth_for_audit/`.
+- Score a ranker on a block, for example N1 on sealed block B, with the environment of `benchmark/harness/requirements.lock.txt`: `python -I benchmark/harness/score.py --scores benchmark/stack_v2/N1_nutr_primary/scores_long.csv.gz --scope benchmark/stack_v2/N1_nutr_primary/scope.json --truth benchmark/sealed_truth_for_audit/truth_v2_sealed_B.csv --pop-truth shared/truth_v2_dev.csv shared/library_v2/truth_cdg33_mapped.csv --library-dir shared/library_v2 --out <prefix>`; `<prefix>_pairs.csv` equals `benchmark/results/stack_v2_N1_nutr_primary_sealedB_pairs.csv` byte for byte (N2 adds `benchmark/sealed_truth_for_audit/truth_v2_sealed_A.csv` to `--pop-truth`).
 - Rebuild a method: each method folder has `run_all.sh`; the metabolic screen needs the extended model in `methods/metabolic_v2/model/` (gzip) and `methods/metabolic_v2/code/coordinator_finish_screen3.py` if a solver stall recurs.
+- The tests inside the method folders need the method's own pinned environment and the data that its `run_all.sh` downloads, which are not in this folder; CI runs the scorer tests and the atlas tests only.
 - Code, configs and results are copied byte for byte, so every frozen hash verifies inside this folder: `python -I benchmark/harness/verify_freeze.py methods/<method>` reports 0 mismatches for the five frozen methods; hashes of files in the excluded `data/` and `build/` folders are listed as "not located".
 - Scripts and configs keep the folder names of the build tree: `benchmark_v2` is `benchmark/`, `shared` is `shared/`, `cofactors_v2`, `metabolic_v2`, `accumulation_v2` and `glm101_pass3` are under `methods/`, `baselines_v2/targets` and `baselines_v2/matrix` are `methods/targets_v2` and `methods/matrix_v2`, `slc35a2_review` is `reviews/slc35a2_review`.
   Records in this folder name the build tree as `<build-tree>`, and the one-off scripts under `benchmark/` read it from the environment variable `BUILD_TREE`.
@@ -167,8 +169,7 @@ To refresh the check run `atlas/code/verify_references.py` and `atlas/code/fetch
 
 ## Open decisions for the owner
 
-- The draft email to the GLM101 authors (`methods/glm101_pass3/email_to_authors.md`) was never sent; sending it is the owner's decision.
-- CTD terms require citation and notification before any publication of CTD-derived rows.
+- CTD terms require citation and notification before any publication of CTD-derived rows; the notification has not been sent.
 - The earlier folders were organized on 20 Nov 2026 into an archive on the authors' disk (not part of this repository), and `repurposing_v2` (the raw results of the alternative-methods program) was deleted on the owner's request.
   The archive keeps its index, the hash of every deleted file and its scoreboard.
 

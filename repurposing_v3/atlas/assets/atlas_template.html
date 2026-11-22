@@ -3,7 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CDG Nutrient Atlas</title>
+<meta name="description" content="Nutrient, cofactor, mineral and drug-side hypotheses for 198 congenital disorders of glycosylation genes, with the reason each is listed and how far to trust it. For non-commercial research use only.">
+<title>CDG Treatment Hypothesis Atlas</title>
 <style>
 /*FONTS*/
 /*MAPCSS*/
@@ -49,6 +50,36 @@ nav.tabs a { text-decoration: none; color: var(--ink); padding: 7px 14px; border
 nav.tabs a:hover { background: var(--panel-2); }
 nav.tabs a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
 nav.tabs .sp { flex: 1; }
+.banner details { margin-top: 2px; }
+.banner summary { cursor: pointer; font-weight: 600; color: var(--accent); }
+.banner ul { margin: 6px 0 0; padding-left: 18px; display: grid; gap: 4px; }
+.card > h2 + p, .card > h3 + p { margin-top: 6px; }
+.hero h2 { margin-bottom: 8px; }
+.hero p { font-size: 16.5px; max-width: 78ch; }
+.starttop { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 14px; align-items: start; }
+.stack { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+ul.plain { margin: 8px 0 0; padding-left: 18px; display: grid; gap: 6px; }
+@media (max-width: 900px) { .starttop { grid-template-columns: minmax(0, 1fr); } .starttop .findcard { order: -1; } }
+.hero p + p { margin-top: 8px; }
+.findgene .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 4px; }
+.findgene input { flex: 1 1 240px; min-width: 0; font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 8px; padding: 10px 12px; }
+.findgene .msg { margin-top: 8px; min-height: 1.4em; }
+button.primary, a.go { display: inline-block; font: inherit; font-size: 14px; font-weight: 600; text-decoration: none; cursor: pointer; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); border-radius: 999px; padding: 9px 18px; }
+button.primary:hover, a.go:hover { filter: brightness(1.08); }
+.way { display: flex; flex-direction: column; gap: 8px; }
+.way a.go { align-self: flex-start; margin-top: auto; }
+.gloss { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 10px 22px; margin: 10px 0 0; }
+.gloss dt { font-weight: 700; }
+.gloss dd { margin: 2px 0 0; color: var(--muted); }
+.elevels { display: grid; gap: 4px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 13.5px; }
+.elevels li { display: grid; grid-template-columns: 28px minmax(0, 1fr); gap: 6px; }
+@media (max-width: 760px) {
+  nav.tabs .wrap { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; }
+  nav.tabs .wrap::-webkit-scrollbar { display: none; }
+  nav.tabs a, nav.tabs button { flex: none; white-space: nowrap; }
+  nav.tabs .sp { display: none; }
+  header.top { padding-top: 18px; }
+}
 button, .btn { font: inherit; cursor: pointer; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 6px 12px; font-size: 13px; }
 button:hover { background: var(--panel-2); }
 button:focus-visible, a:focus-visible, summary:focus-visible, input:focus-visible, select:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
@@ -246,13 +277,14 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
 <body>
 <div class="wrap">
   <header class="top">
-    <h1>CDG Nutrient Atlas</h1>
+    <h1>CDG Treatment Hypothesis Atlas</h1>
     <p class="lede" id="lede"></p>
     <div class="banner" role="note" id="banner"></div>
   </header>
 </div>
 <nav class="tabs" aria-label="Sections"><div class="wrap" id="tabs"></div></nav>
 <main class="wrap">
+  <section class="page" id="p-start" aria-label="Start here"></section>
   <section class="page" id="p-findings" aria-label="Findings"></section>
   <section class="page" id="p-genes" aria-label="Genes"></section>
   <section class="page" id="p-nutrients" aria-label="Nutrients"></section>
@@ -269,6 +301,7 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
   'use strict';
   var D = JSON.parse(document.getElementById('data').textContent);
   var L = D.leads, G = D.genes, S = D.svgs, M = D.meta;
+  var C0 = !!D.conf;
   var geneIdx = {}; G.forEach(function (g, i) { geneIdx[g.g] = i; });
   var nutIdx = {}; D.nutrients.forEach(function (n) { nutIdx[n.item] = n; });
   var libIdx = {}; D.library.forEach(function (x) { libIdx[x.target] = x; });
@@ -355,15 +388,16 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
   }
 
   /* ---------- header ---------- */
-  $('lede').textContent = 'Nutrient, cofactor and metal leads for ' + M.genes + ' congenital disorders of glycosylation genes: why each lead is listed, how it would reach the defect, and how strong the evidence is. Built ' + M.built + ' from the v3 validated-methods package.' + (D.methods ? ' The Other methods tab lists the top results of the drug-side and model-based methods that are not validated.' : '') + (R ? ' Every method, database and paper behind the pages is linked from the Sources tab.' : '');
+  $('lede').textContent = 'Nutrient, cofactor, mineral and drug-side ideas for ' + M.genes + ' congenital disorders of glycosylation (CDG) genes, with the reason each is listed, how it might reach the defect and how far to trust it.';
   $('banner').innerHTML =
-    '<span><b>Hypotheses, not recommendations.</b> On sealed block B the ranker puts the true treatment of other metabolic disorders in its top 10 for 36% of covered pairs (a popularity table: 19%). It does not rank contraindicated pairs lower than treatments, and it has not been tested on CDG.</span>' +
-    '<span>Pathway maps are routes in a model (Human-GEM v2.1.1 with the CDG extension), checked for stoichiometric consistency; they show that the chemistry exists, not that enough flux or uptake occurs in a patient.</span>' +
-    '<span>A blinded literature check of 72 gene-specific hits found mechanism-level prior art (the protein\'s own substrate, cofactor or product) for 18% and disease-level prior art for none.</span>' +
-    (D.conf ? '<span><a href="#/confidence">How much to trust a top hit</a>: the benchmark of every method, ours and the one in its own paper, and which compound of a gene to weigh first.</span>' : '');
-  var TABS = [['findings', 'Findings'], ['genes', 'Genes'], ['nutrients', 'Nutrients'], ['routes', 'Routes to precursors']].concat(D.methods ? [['methods', 'Other methods']] : []).concat(D.conf ? [['confidence', 'Confidence']] : []).concat([['how', 'How it works']]).concat(R ? [['sources', 'Sources']] : []);
+    '<span><b>Hypotheses for the lab, not advice.</b> Nothing here has been tested in patients, no dose is implied, and the results are for non-commercial research use only.' + (C0 ? ' <a href="#/confidence">How far to trust a hit</a>.' : '') + '</span>' +
+    '<details><summary>Three limits to know before you use a lead</summary><ul>' +
+    '<li>On sealed block B the ranker puts the true treatment of other metabolic disorders in its top 10 for 36% of covered pairs (a popularity table: 19%). It does not rank contraindicated pairs lower than treatments, and it has not been tested on CDG.</li>' +
+    '<li>Pathway maps are routes in a model (Human-GEM v2.1.1 with the CDG extension), checked for stoichiometric consistency; they show that the chemistry exists, not that enough flux or uptake occurs in a patient.</li>' +
+    '<li>A blinded literature check of 72 gene-specific hits found mechanism-level prior art (the protein\'s own substrate, cofactor or product) for 18% and disease-level prior art for none.</li></ul></details>';
+  var TABS = [['start', 'Start here'], ['findings', 'Findings'], ['genes', 'Genes'], ['nutrients', 'Nutrients'], ['routes', 'Routes to precursors']].concat(D.methods ? [['methods', 'Other methods']] : []).concat(D.conf ? [['confidence', 'Confidence']] : []).concat([['how', 'How it works']]).concat(R ? [['sources', 'Sources']] : []);
   $('tabs').innerHTML = TABS.map(function (t) { return '<a href="#/' + t[0] + '" data-tab="' + t[0] + '">' + t[1] + '</a>'; }).join('') + '<span class="sp"></span><button type="button" id="csv">Download table (CSV)</button><button type="button" id="theme" aria-label="Toggle dark mode">Dark / light</button>';
-  $('foot').innerHTML = '<span>Built from benchmark/release/cdg_nutrient_hits_v3.csv and the atlas builder in the package (atlas/). Nothing here is clinical advice.</span><span>CTD-derived rows need citation and notification of CTD before any publication.</span>' +
+  $('foot').innerHTML = '<span><b>For non-commercial research use only.</b> Nothing here is clinical advice. Built ' + esc(M.built) + ' from the validated-methods package (benchmark/release/cdg_nutrient_hits_v3.csv and the atlas builder in atlas/).</span><span>Rows derived from the Comparative Toxicogenomics Database (CTD) carry its terms: cite CTD when you reuse them.</span>' +
     (R ? '<span>Sources: <a href="#/sources">all methods, databases and papers with links</a> (links checked ' + esc(R.meta.checked) + '). External links open in a new tab and need a network connection; the page itself does not.</span>' : '');
 
   /* ---------- lead cards ---------- */
@@ -411,12 +445,8 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
     var spTotal = M.specific_rows;
     var rows = [['Rows in the CDG hit table', M.rows], ['Gene-specific leads', spTotal], ['With a mechanism (tiers A and B)', nA + nB], ['Route-backed and supplementable (tier A)', nA]];
     var funnel = rows.map(function (r) { return '<div class="row"><span>' + r[0] + '</span><span class="bar" style="width:' + Math.max(0.5, 100 * r[1] / M.rows) + '%"></span><span class="val">' + fmt(r[1]) + '</span></div>'; }).join('');
-    var legend = ['A', 'B', 'C', 'D', 'E'].map(function (t) {
-      var n = t === 'E' ? M.tiers.E : sp[t];
-      return '<div>' + tierChip(t) + '<span class="n">' + fmt(n) + '</span><span><b>' + TIERNAME[t] + '.</b> ' + esc(M.tier_text[t].replace(/^[^:]*: /, '')) + '</span></div>';
-    }).join('');
-    var guide = [['findings', 'Findings', 'this page: what the evidence supports, grouped by mechanism'], ['genes', 'Genes', 'one page per CDG gene: its defect, its leads with maps, the papers behind them and links to the gene records'], ['nutrients', 'Nutrients', 'one page per nutrient: the genes it is a lead for, and its safety limit'], ['routes', 'Routes to precursors', 'how the main glycosylation donors are reached from food-grade supplements'], ['methods', 'Other methods', 'top results of the drug-side and model-based methods, each with its sealed-test verdict'], ['confidence', 'Confidence', 'how much to trust a top hit of each method, and which compound of a gene to weigh first'], ['how', 'How it works', 'the ranker, the test, the maps and their limits'], ['sources', 'Sources', 'every method, database and paper, with versions and links']].filter(function (x) { return (x[0] !== 'methods' || OM) && (x[0] !== 'sources' || R) && (x[0] !== 'confidence' || C); });
-    var h = '<div class="card"><h3>Where to find what</h3><ul class="guide">' + guide.map(function (x) { return '<li><a href="#/' + x[0] + '"><b>' + x[1] + '</b></a>: ' + x[2] + '</li>'; }).join('') + '</ul></div>';
+    var legend = tierLegend();
+    var h = '';
     h += '<div><h2>What the evidence supports</h2><p class="lede">The nutrient and cofactor ranker is the one method of the programme that passed the sealed external test, so nutrients are the positive findings. Flux, target, graph, docking and proteomic methods did not pass it. This page groups the gene-specific nutrient leads by the kind of mechanism behind them and shows how each nutrient would reach the defect.</p></div>';
     h += '<div class="cols"><div class="card"><h3>From the hit table to leads with a mechanism</h3><div class="funnel">' + funnel + '</div><p class="small muted" style="margin-top:8px">The base-rate list (glucose, arginine, carnitine, folate, pyridoxine and similar) fills the top 10 of most genes and is not a gene-specific finding.</p></div>' +
       '<div class="card"><h3>Evidence tiers of the ' + spTotal + ' gene-specific leads</h3><div class="legend" style="margin-top:8px">' + legend + '</div></div></div>';
@@ -441,6 +471,79 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
     if (OM) h += '<div class="card"><h3>Beyond nutrients: the other methods</h3><p class="muted">The drug stacks, the target matcher, MATRIX, the accumulation module and the flux model were scored on the sealed test and none passed it as a gene-specific ranker; L1000 signatures, OREVID and expression reversal were not scored on it. Two of them (MATRIX and the stack that contains it) still rank the true treatments of other disorders far above chance, so the top results of all of them for the CDG genes are listed in the <a href="#/methods">Other methods</a> tab, each with its evidence.' + (C ? ' How much weight each of them deserves is in the <a href="#/confidence">Confidence</a> tab.' : '') + '</p><div class="chips">' +
       OM.methods.map(function (m) { return '<a class="chip" href="#/methods/' + m.key + '">' + esc(m.name) + ' (' + fmt(m.n_rows) + ')</a>'; }).join('') + '</div></div>';
     $('p-findings').innerHTML = h;
+  }
+
+  /* ---------- start here ---------- */
+  function tierLegend() {
+    var sp = M.specific_tiers;
+    return ['A', 'B', 'C', 'D', 'E'].map(function (t) {
+      var n = t === 'E' ? M.tiers.E : sp[t];
+      var d = M.tier_text[t].replace(/^[^:]*: /, '');
+      return '<div>' + tierChip(t) + '<span class="n">' + fmt(n) + '</span><span><b>' + TIERNAME[t] + '.</b> ' + esc(d.charAt(0).toUpperCase() + d.slice(1)) + '</span></div>';
+    }).join('');
+  }
+  function guideItems() {
+    return [['findings', 'Findings', 'what the evidence supports, grouped by mechanism'], ['genes', 'Genes', 'one page per CDG gene: its defect, its leads with maps, the papers behind them and links to the gene records'], ['nutrients', 'Nutrients', 'one page per nutrient: the genes it is a lead for, and its safety limit'],
+      ['routes', 'Routes to precursors', 'how the main glycosylation donors are reached from food-grade supplements'], ['methods', 'Other methods', 'top results of the drug-side and model-based methods, each with its sealed-test verdict'],
+      ['confidence', 'Confidence', 'how much to trust a top hit of each method, and which compound of a gene to weigh first'], ['how', 'How it works', 'the ranker, the test, the maps and their limits'], ['sources', 'Sources', 'every method, database and paper, with versions and links']]
+      .filter(function (x) { return (x[0] !== 'methods' || OM) && (x[0] !== 'sources' || R) && (x[0] !== 'confidence' || C); });
+  }
+  function renderStart() {
+    var nA = M.specific_tiers.A, nGA = M.genes_with_tier_A;
+    var n1 = C ? C.methods.filter(function (m) { return m.key === 'n1'; })[0] : null;
+    var sealed = n1 && n1.sealed ? n1.sealed : null, t10 = sealed && sealed.topk ? sealed.topk['10'] : null;
+    var examples = ['PMM2', 'SLC35A2', 'MPI', 'SLC39A8', 'PGM1', 'TMEM165'].filter(function (s) { return geneIdx[s] != null; });
+    var form = '<form class="findgene" id="stform" autocomplete="off"><label class="small muted" for="stg">Gene symbol or disorder name</label>' +
+      '<div class="row"><input id="stg" list="stg-list" type="search" placeholder="for example PMM2 or MPI" aria-describedby="stmsg"><button type="submit" class="primary">Open gene page</button></div>' +
+      '<datalist id="stg-list">' + G.map(function (g) { return '<option value="' + esc(g.g) + '">' + esc(g.defect) + '</option>'; }).join('') + '</datalist><p class="small msg" id="stmsg" role="status"></p></form>';
+    var ways = [
+      ['Browse all genes', 'Filter the ' + M.genes + ' genes by pathway group, or show only the genes with a route-backed lead. Each page has the defect, the leads, a map for each and the papers behind them.', 'genes', 'Open the gene list'],
+      ['See what the evidence supports', fmt(nA) + ' leads in ' + nGA + ' genes have a computed route or a direct mechanism; the others are weaker. They are grouped by the mechanism behind them.', 'findings', 'Open the findings']
+    ];
+    if (C) ways.push(['Check how far to trust it', 'Every method was tested on treatments it never saw, and only one passed in part. This tab sets each method\'s test results beside the ones its own authors report.', 'confidence', 'Open the confidence tab']);
+    var elev = ['E5', 'E4', 'E3', 'E2', 'E1', 'E0'].map(function (k) { return '<li><b>' + k + '</b> ' + esc(ELEVEL[k] || '') + '</li>'; }).join('');
+    var tested = '<p>The known treatments of other, non-CDG treatable inherited disorders were hidden from every method. Each method was frozen first and then scored once, and counts as useful only if it beats a simple table of what usually works.</p>' +
+      (t10 ? '<p style="margin-top:8px">Only the nutrient and cofactor ranker did, in part: its top 10 held the true treatment for ' + Math.round(100 * t10.r) + '% of the cases it could score, against ' + Math.round(100 * t10.pop) + '% for the simple table. It has not been tested on CDG itself, and it does not rank harmful pairs below true treatments. The drug-side methods did not pass.</p>' : '') +
+      '<p class="small muted" style="margin-top:8px">' + (C ? '<a href="#/confidence">The test results of every method</a> &middot; ' : '') + '<a href="#/how">How the ranker works</a></p>';
+    var onPage = '<ul class="plain"><li>The gene and its disorder: what the protein does, where it acts, how it is inherited, and links to its records (HGNC, UniProt, OMIM and others).</li>' +
+      '<li>A card, Which compound to weigh first, that orders the compounds of the gene by how much weight each can bear.</li>' + (OM ? '<li>The top results of the other methods for that gene, each with its sealed-test verdict.</li>' : '') +
+      '<li>The leads, strongest first and grouped by tier; each opens to a route map, the reason it is listed, the prior art and the papers behind it.</li></ul>';
+    var gloss = [
+      ['CDG', 'Congenital disorders of glycosylation: rare inherited disorders of how cells build and attach the sugar chains (glycans) of proteins and lipids. This atlas covers ' + M.genes + ' CDG genes.'],
+      ['Lead', 'A nutrient, cofactor, mineral or drug that a method proposes for a gene. A lead is a hypothesis to test in the laboratory, not a treatment.'],
+      ['Gene-specific lead', 'A lead backed by something about that gene: its cofactor, its reaction product or substrate, or a route around the block. The rest of each top-10 list is a base-rate list of items that treat many metabolic disorders.'],
+      ['Tier A to E', 'How much weight a lead can bear: A is a supplement with a computed route or a direct mechanism to the gene\'s step, and E is the generic base-rate list. The legend above has all five.'],
+      ['Route map', 'A diagram of the chemical path from a supplement to the step where it would act, found in a metabolic model (Human-GEM). It shows that the chemistry exists, not that enough of the compound reaches a patient\'s cells.'],
+      ['Prior art', 'How much published work already links a compound to the gene or disease, graded from E0 (none) to E5 (established treatment).'],
+      ['Sealed test', 'A test on treatments that the methods had never seen: they were kept from every method until it was frozen. Passing means beating a simple baseline.'],
+      ['Popularity table', 'The baseline: compounds ranked by how often they treat other disorders.'],
+      ['Nutrient ranker', 'The one method that passed the sealed test in part. It ranks ' + (sealed ? fmt(sealed.lib) : 'about 1,500') + ' nutrients, cofactors and minerals for a gene from public annotation.'],
+      ['Contraindicated pair', 'A compound known to harm people with that disorder. The ranker does not place these below true treatments, so read its output as a menu, not a verdict.']
+    ];
+    var h = '<div class="starttop"><div class="card hero"><h2>What this is</h2>' +
+      '<p>Congenital disorders of glycosylation (CDG) are rare inherited conditions in which cells build the sugar chains of their proteins and lipids incorrectly. For each of ' + M.genes + ' CDG genes this atlas lists nutrients, cofactors, minerals and drugs that computer methods propose might help, says why each is listed and how it could reach the defect, and shows how much weight it can bear.</p>' +
+      '<p class="muted">Every entry is a hypothesis for laboratory testing. None has been tested in patients, no dose is implied, and nothing here is medical advice. The atlas is written for researchers and clinicians; families should talk to their care team before acting on anything they read here.</p></div>';
+    h += '<div class="card findcard"><h2 style="font-size:26px">Look up your gene</h2>' + form + '<div class="chips"><span class="small muted" style="align-self:center">Examples:</span>' + examples.map(gl).join('') + '</div></div></div>';
+    h += '<div class="cols">' + ways.map(function (w) { return '<div class="card way"><h3>' + w[0] + '</h3><p class="muted">' + w[1] + '</p><a class="go" href="#/' + w[2] + '">' + w[3] + '</a></div>'; }).join('') + '</div>';
+    h += '<div class="cols"><div class="card"><h3>How to read a lead</h3><p class="small muted" style="margin:4px 0 8px">Each lead carries an evidence tier, and the leads of a gene are listed from the strongest down.</p><div class="legend">' + tierLegend() + '</div>' +
+      '<p class="small muted" style="margin-top:12px">Prior art grades the published work on the same compound and gene:</p><ul class="elevels">' + elev + '</ul></div>' +
+      '<div class="stack"><div class="card"><h3>How it was tested</h3>' + tested + '</div><div class="card"><h3>What a gene page shows</h3>' + onPage + '</div></div></div>';
+    h += '<div class="card"><h3>Glossary</h3><dl class="gloss">' + gloss.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>';
+    h += '<div class="card"><h3>All sections</h3><ul class="guide">' + guideItems().map(function (x) { return '<li><a href="#/' + x[0] + '"><b>' + x[1] + '</b></a>: ' + x[2] + '</li>'; }).join('') + '</ul></div>';
+    $('p-start').innerHTML = h;
+    $('stform').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = $('stg').value.trim(), ql = q.toLowerCase(), hit = null, msg = $('stmsg');
+      if (!q) { msg.textContent = 'Type a gene symbol such as PMM2, or pick one from the list.'; return; }
+      G.forEach(function (g) { if (!hit && g.g.toLowerCase() === ql) hit = g; });
+      if (!hit) {
+        var m = G.filter(function (g) { return g.g.toLowerCase().indexOf(ql) >= 0 || g.defect.toLowerCase().indexOf(ql) >= 0 || g.label.toLowerCase().indexOf(ql) >= 0; });
+        if (m.length === 1) hit = m[0];
+        else if (m.length > 1) { msg.innerHTML = m.length + ' genes match; choose one: <span class="chips" style="display:inline-flex;margin:0">' + m.slice(0, 8).map(function (g) { return gl(g.g); }).join('') + '</span>' + (m.length > 8 ? ' <a href="#/genes">and ' + (m.length - 8) + ' more</a>' : ''); return; }
+      }
+      if (hit) { msg.textContent = ''; location.hash = '#/gene/' + encodeURIComponent(hit.g); }
+      else msg.innerHTML = 'No CDG gene or disorder matches "' + esc(q) + '". Try a symbol such as PMM2, or <a href="#/genes">browse all genes</a>.';
+    });
   }
 
   /* ---------- genes ---------- */
@@ -858,7 +961,7 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
     if (C && /^#\/confidence(\/|$)/.test(location.hash)) { confCsv(); return; }
     var m0 = (location.hash.match(/^#\/methods?(?:\/([^/]+))?/) || null);
     if (m0 && OM) { if (m0[1] && omIdx[m0[1]]) omCsv(omIdx[m0[1]]); else omCsvAll(); return; }
-    // the same columns, in the same order and with the same values, as the file cdg_nutrient_atlas_leads.csv next to the page (code/export_leads_csv.py); tests compare the two headers
+    // the same columns, in the same order and with the same values, as the file cdg_nutrient_leads.csv next to the page (code/export_leads_csv.py); tests compare the two headers
     var cols = ['gene', 'disorder', 'nutrient', 'tier', 'mechanism', 'evidence_class', 'overall_rank', 'specific_rank', 'popularity_clusters', 'item_class', 'route', 'prior_art_grade', 'prior_art_note', 'prior_art_pmid',
       'earlier_prior_art_check', 'earlier_prior_art_pmids', 'earlier_prior_art_trials', 'truth_set_row', 'caveats', 'explanation'];
     var rows = [cols.join(',')];
@@ -869,7 +972,7 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
         tr ? tr.id + (tr.bench ? ' (' + tr.bench + ')' : '') : '', l.tier === 'E' ? D.etext[l.cv] : (l.caveats || []).join(' | '), l.tier === 'E' ? D.etext[l.ex] : (l.explain || []).join(' ')].map(csvCell).join(','));
     });
     var b = new Blob([rows.join('\n') + '\n'], { type: 'text/csv' });
-    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'cdg_nutrient_atlas_leads.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+    var a = document.createElement('a'); a.href = URL.createObjectURL(b); a.download = 'cdg_nutrient_leads.csv'; document.body.appendChild(a); a.click(); setTimeout(function () { URL.revokeObjectURL(a.href); a.remove(); }, 500);
   }
   $('csv').addEventListener('click', csv);
   $('theme').addEventListener('click', function () {
@@ -1137,15 +1240,16 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
   /* ---------- router ---------- */
   var built = {};
   function route() {
-    var h = decodeURIComponent((location.hash || '#/findings').slice(2));
+    var h = decodeURIComponent((location.hash || '#/start').slice(2));
     var parts = h.split('/');
-    var tab = parts[0] || 'findings';
+    var tab = parts[0] || 'start';
     tab = { gene: 'genes', nutrient: 'nutrients', route: 'routes', method: 'methods', source: 'sources' }[tab] || tab;
-    if (!document.getElementById('p-' + tab) || (tab === 'methods' && !OM) || (tab === 'sources' && !R) || (tab === 'confidence' && !C)) tab = 'findings';
+    if (!document.getElementById('p-' + tab) || (tab === 'methods' && !OM) || (tab === 'sources' && !R) || (tab === 'confidence' && !C)) tab = 'start';
     document.querySelectorAll('.page').forEach(function (p) { p.classList.toggle('on', p.id === 'p-' + tab); });
-    document.querySelectorAll('#tabs a').forEach(function (a) { if (a.getAttribute('data-tab') === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+    document.querySelectorAll('#tabs a').forEach(function (a) { if (a.getAttribute('data-tab') === tab) { a.setAttribute('aria-current', 'page'); if (a.scrollIntoView) a.scrollIntoView({ block: 'nearest', inline: 'nearest' }); } else a.removeAttribute('aria-current'); });
     var arg = parts.slice(1).join('/');
     $('csv').textContent = tab === 'methods' ? 'Download rows (CSV)' : tab === 'sources' ? 'Download sources (CSV)' : tab === 'confidence' ? 'Download methods (CSV)' : 'Download table (CSV)';
+    if (tab === 'start') { if (!built.start) { renderStart(); built.start = 1; } }
     if (tab === 'findings') { if (!built.findings) { renderFindings(); built.findings = 1; } }
     if (tab === 'genes') { if (!built.genes) { renderGenes(arg || null); built.genes = 1; } else if (arg) { renderGene(arg); } }
     if (tab === 'nutrients') { if (!built.nutrients) { renderNutrients(arg || null); built.nutrients = 1; } else if (arg) { renderNutrient(arg); } }
