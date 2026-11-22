@@ -503,7 +503,7 @@ The same content is in the atlas (tab Sources), in the deck (section Sources) an
 - **PRIDE PXD050018** ([link](https://www.ebi.ac.uk/pride/archive/projects/PXD050018))
   Pandey A (submitter and lab head). Liposome-encapsulated mannose-1-phosphate therapy improves global N-glycosylation in different congenital disorders of glycosylation. PRIDE project PXD050018 (2024).
   License or terms: Creative Commons Public Domain (CC0).
-  Used for: Proteome of cells treated with GLM101 (liposome-encapsulated mannose-1-phosphate): the treated against untreated split could be reconstructed, but the 16 TMT channels have no documented per-disease layout; the draft email to the authors (methods/glm101_pass3/email_to_authors.md) was never sent.
+  Used for: Proteome of cells treated with GLM101 (liposome-encapsulated mannose-1-phosphate): the treated against untreated split could be reconstructed, but the 16 TMT channels have no documented per-disease layout, so no per-disease contrast could be computed.
   Used in: omics datasets, bench validation plan, GLM101 proteome check.
   Note: Publication listed by PRIDE: omics_budhraja_2024.
 - **PRIDE PXD034214** ([link](https://www.ebi.ac.uk/pride/archive/projects/PXD034214))

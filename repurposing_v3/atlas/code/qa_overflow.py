@@ -1,6 +1,6 @@
 """Text-overflow check of every pathway map and every deck slide, run in headless Chrome with the fonts embedded in the pages.
 
-usage: python -I qa_overflow.py <atlas.json> <fonts_embed.css> <CDG_results_review.html> <result.json> [--atlas-page CDG_nutrient_atlas.html] [chrome]
+usage: python -I qa_overflow.py <atlas.json> <fonts_embed.css> <CDG_results_review.html> <result.json> [--atlas-page CDG_treatment_hypothesis_atlas.html] [chrome]
 
 Maps: each of the SVG maps is laid out in a 1200 px page; every text of a node must lie inside the node's box (0.5 px tolerance)
 and every edge label must be at most 78 px wide.
@@ -9,7 +9,7 @@ or right of its margin, the source footer and the line of links above it must no
 Atlas page (with --atlas-page): the standalone page is opened in a frame of 390 px (a phone) and of 1280 px width, every route is visited (all tabs, every gene page, every Other methods page)
 and the page must not scroll sideways and must raise no script error.
 A frame is used because headless Chrome never gives a viewport narrower than 500 px; the check records the width that the page itself saw and fails when it differs from the requested one.
-It also lets the page build its table of leads and its table of sources (the button at the top right) and compares the bytes with cdg_nutrient_atlas_leads.csv and cdg_sources.csv next to the page.
+It also lets the page build its table of leads and its table of sources (the button at the top right) and compares the bytes with cdg_nutrient_leads.csv and cdg_sources.csv next to the page.
 The result file lists the counts and the first offenders; the exit code is 1 when anything overflows or the browser run fails.
 Chrome is found on the usual macOS and Linux paths or given as the last argument; without a browser the check is skipped (exit code 0, nothing written).
 """
@@ -57,7 +57,7 @@ var o=document.createElement("pre");o.id="qares";o.textContent="QA "+JSON.string
 PAGE_HEAD = "<script>window.__errs=[];window.addEventListener('error',function(e){window.__errs.push(String(e.message))});</script>"
 PAGE_SCRIPT = """<script>window.addEventListener("load",function(){document.fonts.ready.then(function(){
 var D=JSON.parse(document.getElementById('data').textContent);
-var routes=['findings','nutrients','routes','methods','how','sources','sources/txgnn_paper','methods/matrix/ALDOB','methods/d2/G6PC3','methods/l1000/ALDOB'];
+var routes=['start','findings','nutrients','routes','methods','how','sources','sources/txgnn_paper','methods/matrix/ALDOB','methods/d2/G6PC3','methods/l1000/ALDOB'];
 D.genes.forEach(function(g){routes.push('genes/'+g.g)});
 (D.methods?D.methods.methods:[]).forEach(function(m){routes.push('methods/'+m.key)});
 if(D.conf){routes.push('confidence');D.conf.methods.forEach(function(m){routes.push('confidence/'+m.key)});['ladder','recall','gene','gates','weigh','cdg','pub-txgnn','pub-orevid','pub-matrix','pub-l1000','pub-flux'].forEach(function(a){routes.push('confidence/'+a)});}
@@ -106,7 +106,7 @@ def check_page(chrome: str, page: Path, tmp: Path, width: int) -> dict:
     r["width"] = width
     if "error" not in r and r.get("seen_width") != width:
         r["error"] = f"the page saw a viewport of {r.get('seen_width')} px, not {width} px"
-    for key, name, got in (("csv_matches_file", "cdg_nutrient_atlas_leads.csv", "csv_sha256"), ("sources_csv_matches_file", "cdg_sources.csv", "sources_csv_sha256"),
+    for key, name, got in (("csv_matches_file", "cdg_nutrient_leads.csv", "csv_sha256"), ("sources_csv_matches_file", "cdg_sources.csv", "sources_csv_sha256"),
                            ("confidence_csv_matches_file", "cdg_method_confidence.csv", "confidence_csv_sha256"), ("weights_csv_matches_file", "cdg_compound_weights.csv", "weights_csv_sha256")):
         table = page.parent / name                                  # the button of the tab must save the bytes of the file next to the page
         if "error" not in r and table.exists():

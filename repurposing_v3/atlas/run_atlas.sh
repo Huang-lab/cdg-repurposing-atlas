@@ -24,8 +24,8 @@ echo "5/9 sources: methods, databases, datasets and papers with checked links (r
 "$PY" -I "$HERE/code/build_references.py" "$HERE/inputs/sources" "$ROOT/validation_package/inputs/shortlist.csv" "$HERE/data/references.json" "$OUT/cdg_sources.csv" "$OUT/REFERENCES.md"
 echo "6/9 confidence: the benchmark ladder of every method and the weighing of the compounds of every gene (confidence.json, cdg_method_confidence.csv, cdg_compound_weights.csv), then the standalone atlas page"
 "$PY" -I "$HERE/code/build_confidence.py" "$ROOT" "$HERE/data/atlas.json" "$HERE/data/other_methods.json" "$HERE/data/references.json" "$HERE/data/confidence.json" "$OUT/cdg_method_confidence.csv" "$OUT/cdg_compound_weights.csv" | cut -c1-240
-"$PY" -I "$HERE/code/make_atlas_html.py" "$HERE/data/atlas.json" "$HERE/assets/atlas_template.html" "$HERE/assets/fonts_embed.css" "$OUT/CDG_nutrient_atlas.html" "$HERE/data/other_methods.json" "$HERE/data/references.json" "$HERE/data/confidence.json"
-"$PY" -I "$HERE/code/export_leads_csv.py" "$HERE/data/atlas.json" "$OUT/cdg_nutrient_atlas_leads.csv"
+"$PY" -I "$HERE/code/make_atlas_html.py" "$HERE/data/atlas.json" "$HERE/assets/atlas_template.html" "$HERE/assets/fonts_embed.css" "$OUT/CDG_treatment_hypothesis_atlas.html" "$HERE/data/other_methods.json" "$HERE/data/references.json" "$HERE/data/confidence.json"
+"$PY" -I "$HERE/code/export_leads_csv.py" "$HERE/data/atlas.json" "$OUT/cdg_nutrient_leads.csv"
 echo "7/9 slides of the deck that are written from data: how it works, other methods, confidence, sources, contents"
 "$PY" -I "$HERE/code/make_method_slides.py" "$HERE/data/atlas.json" "$HERE/data/leads.json" "$HERE/qa" "$HERE/deck/slides"
 "$PY" -I "$HERE/code/make_other_slides.py" "$HERE/data/other_methods.json" "$HERE/deck/slides"
@@ -36,6 +36,6 @@ echo "8/9 standalone deck"
 "$PY" -I "$HERE/code/make_deck_html.py" "$HERE/deck" "$HERE/assets/fonts_embed.css" "$OUT/CDG_results_review.html" "$HERE/data/references.json" "$HERE/deck/slide_sources.json"
 echo "9/9 text-overflow check of every map and slide, and a layout check of every page of the atlas at 390 and 1280 px (needs Chrome; skipped when none is found)"
 OVERFLOW_RC=0
-"$PY" -I "$HERE/code/qa_overflow.py" "$HERE/data/atlas.json" "$HERE/assets/fonts_embed.css" "$OUT/CDG_results_review.html" "$HERE/qa/overflow_result.json" --atlas-page "$OUT/CDG_nutrient_atlas.html" || OVERFLOW_RC=$?
-shasum -a 256 "$OUT"/CDG_nutrient_atlas.html "$OUT"/CDG_results_review.html "$OUT"/cdg_nutrient_atlas_leads.csv "$OUT"/cdg_other_methods_top_results.csv "$OUT"/cdg_sources.csv "$OUT"/cdg_method_confidence.csv "$OUT"/cdg_compound_weights.csv "$OUT"/REFERENCES.md "$HERE"/data/atlas.json "$HERE"/data/leads.json "$HERE"/data/other_methods.json "$HERE"/data/references.json "$HERE"/data/confidence.json
+"$PY" -I "$HERE/code/qa_overflow.py" "$HERE/data/atlas.json" "$HERE/assets/fonts_embed.css" "$OUT/CDG_results_review.html" "$HERE/qa/overflow_result.json" --atlas-page "$OUT/CDG_treatment_hypothesis_atlas.html" || OVERFLOW_RC=$?
+shasum -a 256 "$OUT"/CDG_treatment_hypothesis_atlas.html "$OUT"/CDG_results_review.html "$OUT"/cdg_nutrient_leads.csv "$OUT"/cdg_other_methods_top_results.csv "$OUT"/cdg_sources.csv "$OUT"/cdg_method_confidence.csv "$OUT"/cdg_compound_weights.csv "$OUT"/REFERENCES.md "$HERE"/data/atlas.json "$HERE"/data/leads.json "$HERE"/data/other_methods.json "$HERE"/data/references.json "$HERE"/data/confidence.json
 exit $OVERFLOW_RC

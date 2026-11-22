@@ -12,6 +12,8 @@ Add no agent as co-author unless the person who asked for the change says so.
 
 `repurposing_v3/` is the package: the methods, their frozen protocols, the sealed-test results and the builder of the atlas and the deck (`atlas/`).
 `standalone_reports/` holds the built pages and tables, and the page that Vercel serves (`vercel.json`, `index.html`).
+Everything in `standalone_reports/` is public once it is deployed, so a test lists the files that may be there; put nothing else in it.
+The work is for non-commercial research use only: keep that statement on the landing page, in the footer of the atlas and in the README.
 `repurposing_v3/README.md` is the index of the package, `METHODS.md` says how every method works and `KNOWN_DEFECTS.md` lists the limits.
 
 ## Frozen files: do not edit
