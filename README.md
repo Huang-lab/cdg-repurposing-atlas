@@ -79,3 +79,5 @@ Search engines are told not to index the page (a header in `vercel.json`, `stand
 
 [`AGENTS.md`](AGENTS.md) has the rules for anyone, human or agent, who edits this repository.
 `scripts/check_hygiene.sh` runs in CI; run `scripts/scan_history.sh --full` before the repository is made public.
+The scan reports hits that are expected here: its second section lists the run records of the package (logs and `.out` and `.stdout` files), and the patterns `MRN` and eight-digit numbers match PMIDs, InChIKeys and base64 data; the repository holds no participant-level data.
+A hit of any other pattern is real: the scan of 22 Nov 2026 found none, and no file was ever deleted from the history.

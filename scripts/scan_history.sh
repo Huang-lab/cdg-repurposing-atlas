@@ -105,7 +105,7 @@ fi
 
 hdr "3. Sensitive patterns in the current tree"
 for p in "${PATTERNS[@]}"; do
-    hits=$(git grep -nIE "$p" -- ':!scripts/scan_history.sh' ':!scripts/check_hygiene.sh' 2>/dev/null | head -5 || true)
+    hits=$(git grep -nIE "$p" -- "${EXCLUDES[@]}" 2>/dev/null | head -5 || true)
     if [ -n "$hits" ]; then
         red "pattern: $p"
         printf '%s\n' "$hits"
@@ -122,7 +122,7 @@ if [ "$FULL" -eq 1 ]; then
     else
         for p in "${PATTERNS[@]}"; do
             # shellcheck disable=SC2086
-            hits=$(git grep -nIE "$p" $REVS -- ':!scripts/scan_history.sh' ':!scripts/check_hygiene.sh' 2>/dev/null | head -5 || true)
+            hits=$(git grep -nIE "$p" $REVS -- "${EXCLUDES[@]}" 2>/dev/null | head -5 || true)
             if [ -n "$hits" ]; then
                 red "pattern: $p"
                 printf '%s\n' "$hits"
