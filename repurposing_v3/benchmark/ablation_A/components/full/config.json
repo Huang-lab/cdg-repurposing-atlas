@@ -1,0 +1,29 @@
+{
+ "library_dir": "<build-tree>/shared/library_v2",
+ "libraries": [
+  "L_nutr"
+ ],
+ "dev_truth": [
+  "<build-tree>/shared/truth_v2_dev.csv",
+  "<build-tree>/shared/library_v2/truth_cdg33_mapped.csv"
+ ],
+ "methods": [
+  {
+   "name": "cofactors_v2",
+   "scores": "<build-tree>/benchmark_v2/ablation_A/components/full/scores_long.csv.gz",
+   "scope": "<build-tree>/benchmark_v2/ablation_A/components/full/scope.json"
+  }
+ ],
+ "adjacency": "<build-tree>/shared/library_v2/baseline_adjacency.csv.gz",
+ "max_listed_per_gene": 0,
+ "C_grid": [
+  0.003,
+  0.01,
+  0.03,
+  0.1,
+  0.3,
+  1.0
+ ],
+ "folds": 8,
+ "seed": 20261119
+}

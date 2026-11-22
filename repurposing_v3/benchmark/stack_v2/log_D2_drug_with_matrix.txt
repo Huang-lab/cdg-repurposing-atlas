@@ -1,0 +1,43 @@
+42 dev genes with a covered positive, 32 clusters, 12 features, 11155 items
+{
+  "cv_by_C": {
+    "0.01": {
+      "n": 86,
+      "mpr": 0.04548799683112172,
+      "mpr_cluster_balanced": 0.06715068448378902,
+      "top10": 0.4883720930232558
+    },
+    "0.1": {
+      "n": 86,
+      "mpr": 0.04996299500693192,
+      "mpr_cluster_balanced": 0.07209428227252353,
+      "top10": 0.5
+    },
+    "1.0": {
+      "n": 86,
+      "mpr": 0.0525981674710475,
+      "mpr_cluster_balanced": 0.07624238943672493,
+      "top10": 0.4883720930232558
+    }
+  },
+  "popularity_only_cv": {
+    "n": 86,
+    "mpr": 0.22779856775040902,
+    "mpr_cluster_balanced": 0.26418389548782306,
+    "top10": 0.4186046511627907
+  },
+  "best_C": 0.01
+}
+                  feature  coef_standardised
+             targets:rank           0.003614
+           targets:listed           0.003167
+        targets:attempted           0.000000
+     accumulation_v2:rank           0.026438
+   accumulation_v2:listed           0.025125
+accumulation_v2:attempted           0.005912
+              matrix:rank           0.219768
+            matrix:listed           0.211366
+         matrix:attempted           0.000000
+         prior:popularity           0.193626
+    prior:contraindicated          -0.007977
+       baseline:adjacency          -0.000223

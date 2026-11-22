@@ -1,0 +1,40 @@
+{
+  "config": {
+    "library_dir": "<build-tree>/shared/library_v2",
+    "libraries": [
+      "L_nutr"
+    ],
+    "dev_truth": [
+      "<build-tree>/shared/truth_v2_dev.csv",
+      "<build-tree>/shared/library_v2/truth_cdg33_mapped.csv"
+    ],
+    "max_listed_per_gene": 0,
+    "C_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "folds": 8,
+    "seed": 20261119,
+    "methods": [
+      {
+        "name": "null",
+        "scores": "<build-tree>/benchmark_v2/ablation_A/null_method/results/scores_long.csv.gz",
+        "scope": "<build-tree>/benchmark_v2/ablation_A/null_method/results/scope.json"
+      }
+    ],
+    "adjacency": "<build-tree>/shared/library_v2/baseline_adjacency.csv.gz"
+  },
+  "files": {
+    "scores_long.csv.gz": "001d4248098614663e9e467a161a5c6921718554403f5511731879e981b3b725",
+    "scope.json": "85357635f664357d5f0c54168ecf013acdca2eb13aee691211753eeb378f17c1",
+    "universe_genes.txt": "75577cb2a107d48a50092c1dc103d66b6880c902bb6af63289d7e642e38a5c95",
+    "coefficients.csv": "14860ded0a3cd01ce1602d9c0f1be172c305dee3558156184e389ad59e1cb830"
+  },
+  "inputs": {
+    "null": "e344226e8a650926ac91a5ca786b62fc2a97e85f235f9e2758a5f1ac3579d1e3"
+  }
+}

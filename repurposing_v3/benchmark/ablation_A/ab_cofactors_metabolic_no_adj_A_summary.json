@@ -1,0 +1,284 @@
+{
+  "n_library": 1572,
+  "n_universe_genes": 3380,
+  "seed": 20261119,
+  "nboot": 4000,
+  "nperm": 5000,
+  "coverage": {
+    "positives_total": 162,
+    "positives_covered": 84,
+    "fraction": 0.5185185185185185,
+    "uncovered_reasons": {
+      "intervention_outside_method_library": 71,
+      "intervention_not_in_library": 6,
+      "gene_outside_method_universe": 1
+    },
+    "by_class": {
+      "chaperone_or_stabilizer": {
+        "total": 5,
+        "covered": 0
+      },
+      "cofactor_or_vitamin_responsive": {
+        "total": 24,
+        "covered": 24
+      },
+      "detox_or_scavenger": {
+        "total": 22,
+        "covered": 6
+      },
+      "other": {
+        "total": 24,
+        "covered": 14
+      },
+      "product_replacement_or_bypass": {
+        "total": 49,
+        "covered": 31
+      },
+      "substrate_reduction_or_blocking": {
+        "total": 30,
+        "covered": 1
+      },
+      "transport_or_uptake_support": {
+        "total": 8,
+        "covered": 8
+      }
+    },
+    "strict_only": {
+      "total": 23,
+      "covered": 8
+    }
+  },
+  "skill": {
+    "n_covered_positives": 84,
+    "n_genes": 59,
+    "n_clusters": 35,
+    "mpr": 0.11153141281958073,
+    "mpr_ci": [
+      0.0339192234085198,
+      0.1973155860841206
+    ],
+    "mpr_cluster_balanced": 0.0854392691701852,
+    "auc_equivalent": 0.8884685871804192,
+    "gene_shuffle": {
+      "p": 0.0001999600079984003,
+      "null_mean": 0.18218606945959046,
+      "null_ci": [
+        0.1701804457470011,
+        0.19021956031140191
+      ]
+    },
+    "topk": {
+      "1": {
+        "recall": 0.21428571428571427,
+        "ci": [
+          0.10810148383677796,
+          0.34942888436864356
+        ],
+        "expected_random": 0.0006361323155216285,
+        "fold": 336.85714285714283
+      },
+      "5": {
+        "recall": 0.32142857142857145,
+        "ci": [
+          0.18604651162790697,
+          0.5
+        ],
+        "expected_random": 0.0031806615776081423,
+        "fold": 101.05714285714286
+      },
+      "10": {
+        "recall": 0.40476190476190477,
+        "ci": [
+          0.2521195652173913,
+          0.6
+        ],
+        "expected_random": 0.006361323155216285,
+        "fold": 63.62857142857143
+      },
+      "25": {
+        "recall": 0.6428571428571429,
+        "ci": [
+          0.43924041579248524,
+          0.8409181096681098
+        ],
+        "expected_random": 0.015903307888040712,
+        "fold": 40.42285714285715
+      },
+      "100": {
+        "recall": 0.7976190476190477,
+        "ci": [
+          0.6333256880733945,
+          0.9516129032258065
+        ],
+        "expected_random": 0.06361323155216285,
+        "fold": 12.53857142857143
+      }
+    },
+    "gain_jackknife_min": 0.054642485222860075,
+    "gain_jackknife_cluster": "CL122",
+    "gain_drop_top2_clusters": 0.04670681454645943,
+    "top2_gain_clusters": [
+      "CL122",
+      "CL023"
+    ],
+    "gain_exact_expectation": 0.07065700532186817,
+    "mpr_strict_only": 0.009422709923664122,
+    "n_strict_covered": 8,
+    "mrr": 0.29536630209778697,
+    "gain_vs_gene_shuffle_null": 0.07065465664000972
+  },
+  "baselines": {
+    "popularity": {
+      "baseline_mpr": 0.17704546831455228,
+      "mean_diff": -0.06551405549497155,
+      "diff_ci": [
+        -0.11623829408401651,
+        -0.027576836062546184
+      ],
+      "p_better": 0.00024993751562109475
+    },
+    "adjacency": {
+      "baseline_mpr": 0.3895704592269478,
+      "mean_diff": -0.278039046407367,
+      "diff_ci": [
+        -0.37387463942004895,
+        -0.1869104251945274
+      ],
+      "p_better": 0.00024993751562109475
+    }
+  },
+  "secondary": {
+    "popularity": {
+      "baseline_mrr": 0.12892336797866752,
+      "mrr": {
+        "mean_diff": 0.1664429341191194,
+        "diff_ci": [
+          0.057411277475374244,
+          0.30073005142931714
+        ],
+        "p_better": 0.0012496875781054736
+      },
+      "top10": {
+        "mean_diff": -0.011904761904761904,
+        "diff_ci": [
+          -0.2473145992683738,
+          0.23080357142857158
+        ],
+        "p_better": 0.535616095976006
+      },
+      "top25": {
+        "mean_diff": 0.19047619047619047,
+        "diff_ci": [
+          0.08823529411764706,
+          0.3188405797101449
+        ],
+        "p_better": 0.00024993751562109475
+      },
+      "G3b_beats": false
+    },
+    "adjacency": {
+      "baseline_mrr": 0.05492208469735058,
+      "mrr": {
+        "mean_diff": 0.24044421740043628,
+        "diff_ci": [
+          0.14566176988973112,
+          0.36234201042137093
+        ],
+        "p_better": 0.00024993751562109475
+      },
+      "top10": {
+        "mean_diff": 0.25,
+        "diff_ci": [
+          0.1397786946736684,
+          0.3880597014925373
+        ],
+        "p_better": 0.00024993751562109475
+      },
+      "top25": {
+        "mean_diff": 0.44047619047619047,
+        "diff_ci": [
+          0.2619047619047619,
+          0.6371730039871633
+        ],
+        "p_better": 0.00024993751562109475
+      },
+      "G3b_beats": true
+    }
+  },
+  "by_class": {
+    "cofactor_or_vitamin_responsive": {
+      "n": 24,
+      "mpr": 0.047749681933842235,
+      "top10": 0.4583333333333333
+    },
+    "detox_or_scavenger": {
+      "n": 6,
+      "mpr": 0.01447201017811705,
+      "top10": 0.0
+    },
+    "other": {
+      "n": 14,
+      "mpr": 0.3383542348237005,
+      "top10": 0.07142857142857142
+    },
+    "product_replacement_or_bypass": {
+      "n": 31,
+      "mpr": 0.10929163588607074,
+      "top10": 0.41935483870967744
+    },
+    "substrate_reduction_or_blocking": {
+      "n": 1,
+      "mpr": 0.0009541984732824427,
+      "top10": 1.0
+    },
+    "transport_or_uptake_support": {
+      "n": 8,
+      "mpr": 0.0012325063613231552,
+      "top10": 1.0
+    }
+  },
+  "by_library": {
+    "N": {
+      "n": 84,
+      "mpr": 0.11153141281958073,
+      "top10": 0.40476190476190477
+    }
+  },
+  "contraindicated": {
+    "n_covered": 32,
+    "assessable": true,
+    "mean_pct": 0.10405733142493638,
+    "fraction_in_top10pct": 0.8125,
+    "mannwhitney_p": 0.3355045808002251
+  },
+  "gate": {
+    "G1_power": true,
+    "G2_skill": true,
+    "G3_beats_baselines": true,
+    "G3_adjacency": true,
+    "G3_popularity": true,
+    "G3b_mrr_vs_popularity": true,
+    "G4_enrichment": true,
+    "G5_safety": false,
+    "min_covered": 20,
+    "min_gain": 0.02,
+    "verdict": "partly validated"
+  },
+  "label": "ab_cofactors_metabolic_no_adj on sealed A (exploratory ablation)",
+  "inputs": {
+    "scores": "<build-tree>/benchmark_v2/ablation_A/ab_cofactors_metabolic_no_adj/scores_long.csv.gz",
+    "scope": {
+      "genes_file": "universe_genes.txt",
+      "libraries": [
+        "L_nutr"
+      ],
+      "mechanism_classes": [
+        "stacked"
+      ],
+      "notes": "combined ranker trained on dev only"
+    },
+    "truth": [
+      "<build-tree>/benchmark_v2/private/truth_v2_sealed_A.csv"
+    ]
+  }
+}

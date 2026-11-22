@@ -1,0 +1,41 @@
+{
+  "config": {
+    "library_dir": "<build-tree>/shared/library_v2",
+    "libraries": [
+      "L_nutr"
+    ],
+    "adjacency": "<build-tree>/shared/library_v2/baseline_adjacency.csv.gz",
+    "max_listed_per_gene": 0,
+    "C_grid": [
+      0.003,
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0
+    ],
+    "folds": 8,
+    "seed": 20261119,
+    "dev_truth": [
+      "<build-tree>/shared/truth_v2_dev.csv",
+      "<build-tree>/shared/library_v2/truth_cdg33_mapped.csv",
+      "<build-tree>/benchmark_v2/private/truth_v2_sealed_A.csv"
+    ],
+    "methods": [
+      {
+        "name": "cofactors_v2",
+        "scores": "<build-tree>/cofactors_v2/results/scores_long.csv.gz",
+        "scope": "<build-tree>/cofactors_v2/results/scope.json"
+      }
+    ]
+  },
+  "files": {
+    "scores_long.csv.gz": "098972a143af5aa72b23cfcfd3e705e5b25e78fd87615f32fc12160db893d20d",
+    "scope.json": "85357635f664357d5f0c54168ecf013acdca2eb13aee691211753eeb378f17c1",
+    "universe_genes.txt": "fd061f0259e9505531f588781429550ef710e01dddf3424d8724743bcc79472f",
+    "coefficients.csv": "bda0fff7cf5b684155b9f6c146980d958a3304230d657e31a871c14569b840e9"
+  },
+  "inputs": {
+    "cofactors_v2": "ccd0d1e16b54154f3bc52ce462925da85d9cbb3d9852ab5d037bc074a77a6eb9"
+  }
+}

@@ -1,0 +1,66 @@
+{
+  "seed": 20261119,
+  "fractions": [
+    0.4,
+    0.3,
+    0.3
+  ],
+  "tries": 30000,
+  "best_loss": 0.2212961350158911,
+  "n_clusters": 136,
+  "n_genes": 218,
+  "excluded_mtdna_rows": 181,
+  "blocks": {
+    "dev": {
+      "clusters": 43,
+      "genes": 75,
+      "rows": 441,
+      "positives": 224,
+      "strict": 30,
+      "contraindicated": 74,
+      "positive_by_class": {
+        "chaperone_or_stabilizer": 4,
+        "cofactor_or_vitamin_responsive": 42,
+        "detox_or_scavenger": 38,
+        "other": 21,
+        "product_replacement_or_bypass": 68,
+        "substrate_reduction_or_blocking": 44,
+        "transport_or_uptake_support": 7
+      }
+    },
+    "A": {
+      "clusters": 42,
+      "genes": 78,
+      "rows": 340,
+      "positives": 162,
+      "strict": 23,
+      "contraindicated": 62,
+      "positive_by_class": {
+        "chaperone_or_stabilizer": 5,
+        "cofactor_or_vitamin_responsive": 24,
+        "detox_or_scavenger": 22,
+        "other": 24,
+        "product_replacement_or_bypass": 49,
+        "substrate_reduction_or_blocking": 30,
+        "transport_or_uptake_support": 8
+      }
+    },
+    "B": {
+      "clusters": 51,
+      "genes": 65,
+      "rows": 314,
+      "positives": 157,
+      "strict": 19,
+      "contraindicated": 67,
+      "positive_by_class": {
+        "chaperone_or_stabilizer": 5,
+        "cofactor_or_vitamin_responsive": 21,
+        "detox_or_scavenger": 20,
+        "other": 30,
+        "product_replacement_or_bypass": 56,
+        "substrate_reduction_or_blocking": 21,
+        "transport_or_uptake_support": 4
+      }
+    }
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "config": {
+    "library_dir": "<build-tree>/shared/library_v2",
+    "libraries": [
+      "L_drug"
+    ],
+    "adjacency": "<build-tree>/shared/library_v2/baseline_adjacency.csv.gz",
+    "max_listed_per_gene": 1500,
+    "C_grid": [
+      0.01,
+      0.1,
+      1.0
+    ],
+    "folds": 8,
+    "seed": 20261119,
+    "dev_truth": [
+      "<build-tree>/shared/truth_v2_dev.csv",
+      "<build-tree>/shared/library_v2/truth_cdg33_mapped.csv"
+    ],
+    "methods": [
+      {
+        "name": "targets",
+        "scores": "<build-tree>/baselines_v2/targets/results/scores_long.csv.gz",
+        "scope": "<build-tree>/baselines_v2/targets/results/scope.json"
+      },
+      {
+        "name": "accumulation_v2",
+        "scores": "<build-tree>/accumulation_v2/results/scores_long.csv.gz",
+        "scope": "<build-tree>/accumulation_v2/results/scope.json"
+      },
+      {
+        "name": "matrix",
+        "scores": "<build-tree>/baselines_v2/matrix/results/scores_long.csv.gz",
+        "scope": "<build-tree>/baselines_v2/matrix/results/scope.json"
+      }
+    ]
+  },
+  "files": {
+    "scores_long.csv.gz": "ef68ca3a385ed6047f2e498d8000c84526eb6f96c3918911c78861e60a180b72",
+    "scope.json": "e4eca9bc77adda3140cb422e4efe947e8b29a6b516673a4883c6465d2538eef3",
+    "universe_genes.txt": "75577cb2a107d48a50092c1dc103d66b6880c902bb6af63289d7e642e38a5c95",
+    "coefficients.csv": "4c04c22f1bb5c01e749443ff195b099454773221ae87a824bab36670e4c5f2a3"
+  },
+  "inputs": {
+    "targets": "c79e2ed36bd8720fbf1424fb63cc8caaedb9a07558e56a748728e1159b2962b8",
+    "accumulation_v2": "b040e8d4b80641a45b1b18431b9c4235ac1a333ae9a99c040af33d7de2386a0b",
+    "matrix": "d206b0921770cf92cf989a1405a5a49f6833e916245b923aa7ffa4039332b107"
+  }
+}

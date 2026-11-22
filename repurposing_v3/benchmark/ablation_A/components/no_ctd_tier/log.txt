@@ -1,0 +1,55 @@
+65 dev genes with a covered positive, 39 clusters, 6 features, 1572 items
+{
+  "cv_by_C": {
+    "0.003": {
+      "n": 133,
+      "mpr": 0.17795442805486997,
+      "mpr_cluster_balanced": 0.1289904808089629,
+      "top10": 0.3007518796992481
+    },
+    "0.01": {
+      "n": 133,
+      "mpr": 0.1777631100652394,
+      "mpr_cluster_balanced": 0.12854301337676263,
+      "top10": 0.2857142857142857
+    },
+    "0.03": {
+      "n": 133,
+      "mpr": 0.17798312575331457,
+      "mpr_cluster_balanced": 0.1286457732123469,
+      "top10": 0.2781954887218045
+    },
+    "0.1": {
+      "n": 133,
+      "mpr": 0.17805486999942602,
+      "mpr_cluster_balanced": 0.12863680211558956,
+      "top10": 0.23308270676691728
+    },
+    "0.3": {
+      "n": 133,
+      "mpr": 0.17805008704968525,
+      "mpr_cluster_balanced": 0.12862049103057618,
+      "top10": 0.23308270676691728
+    },
+    "1.0": {
+      "n": 133,
+      "mpr": 0.17805008704968525,
+      "mpr_cluster_balanced": 0.12862049103057618,
+      "top10": 0.23308270676691728
+    }
+  },
+  "popularity_only_cv": {
+    "n": 133,
+    "mpr": 0.24049388739023136,
+    "mpr_cluster_balanced": 0.198131905025989,
+    "top10": 0.08270676691729323
+  },
+  "best_C": 0.01
+}
+               feature  coef_standardised
+     cofactors_v2:rank           0.091904
+   cofactors_v2:listed           0.086975
+cofactors_v2:attempted           0.000000
+      prior:popularity           0.362239
+ prior:contraindicated           0.133099
+    baseline:adjacency           0.110401
