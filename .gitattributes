@@ -1,0 +1,12 @@
+# Keep every byte as committed. Files of this repository are hash-checked (repurposing_v3/MANIFEST.sha256, the freeze records, the sealed truth),
+# and 71 of them have CRLF line endings, so a line-ending conversion (text=auto, eol=lf) would break the hashes in every fresh clone.
+* -text
+
+# Binary: never try to merge or diff these.
+*.gz binary
+*.zip binary
+*.png binary
+*.woff2 binary
+*.pdf binary
+*.xlsx binary
+*.pkl binary

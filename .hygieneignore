@@ -1,0 +1,18 @@
+# Exact paths exempt from scripts/check_hygiene.sh, one per line.
+# Keep this list short and justify each entry in a comment.
+
+# The secret-detection test's fixtures are, necessarily, the strings the
+# detectors look for - a PEM header, a quoted credential, a /Users path. They
+# are synthetic and they are the point of the file.
+tests/test_secret_patterns.sh
+
+# Frozen scorer outputs over 5 MB: the full ranked list (score of every library item for every gene) of each ranker of the sealed test.
+# They are results, not raw data: B_FREEZE.json records the sha256 of each one, the atlas builder reads the lists of the two drug stacks and the release table,
+# and regenerating them needs the sealed truth files and the pinned training run (benchmark/reproduce_N1.sh rebuilds N1 and compares its hash).
+# Splitting or recompressing them would change the frozen hashes.
+repurposing_v3/benchmark/stack_v2/D2_drug_with_matrix/scores_long.csv.gz
+repurposing_v3/benchmark/stack_v2/D1_drug_without_matrix/scores_long.csv.gz
+repurposing_v3/benchmark/stack_v2/N1_nutr_primary/scores_long.csv.gz
+repurposing_v3/benchmark/stack_v2/N2_nutr_dev_plus_A/scores_long.csv.gz
+repurposing_v3/benchmark/stack_v2/N3_nutr_with_metabolic/scores_long.csv.gz
+repurposing_v3/benchmark/release/nutr_release/scores_long.csv.gz
