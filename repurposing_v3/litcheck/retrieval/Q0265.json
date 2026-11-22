@@ -1,0 +1,434 @@
+{
+ "pair_id": "Q0265",
+ "gene": "GALNT3",
+ "intervention_id": "N:1217",
+ "intervention_name": "manganese atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q14435",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 3",
+    "Protein-UDP acetylgalactosaminyltransferase 3",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3"
+   ],
+   "alternative_short": [
+    "GalNAc-T3",
+    "pp-GaNTase 3"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Tumoral calcinosis, hyperphosphatemic, familial, 1"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18291",
+  "chebi_label": "manganese atom",
+  "equivalence_group": "manganese"
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT3",
+   "Polypeptide N-acetylgalactosaminyltransferase 3",
+   "Polypeptide GalNAc transferase 3",
+   "Protein-UDP acetylgalactosaminyltransferase 3",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3",
+   "GalNAc-T3",
+   "pp-GaNTase 3"
+  ],
+  "intervention_terms": [
+   "manganese atom",
+   "manganese",
+   "Mangan",
+   "manganum",
+   "manganeso"
+  ],
+  "condition_terms": [
+   "GALNT3",
+   "Tumoral calcinosis, hyperphosphatemic, familial, 1"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT3\" OR \"Polypeptide N-acetylgalactosaminyltransferase 3\" OR \"Polypeptide GalNAc transferase 3\" OR \"Protein-UDP acetylgalactosaminyltransferase 3\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3\" OR \"GalNAc-T3\" OR \"pp-GaNTase 3\") AND TITLE_ABS:(\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "7a2a7154c0012f5b36ad5aea45e6fb684cbfb8cee896712330a72e6ed90f3750",
+   "fetched_at_utc": "2026-11-20T18:05:05Z"
+  },
+  "q2": {
+   "query": "(\"GALNT3\" OR \"Polypeptide N-acetylgalactosaminyltransferase 3\" OR \"Polypeptide GalNAc transferase 3\" OR \"Protein-UDP acetylgalactosaminyltransferase 3\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3\" OR \"GalNAc-T3\" OR \"pp-GaNTase 3\") AND (\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 29,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "5f4727accf72ed9d128381b99cc95958772b6a39a8173299e0e05da3d32bcf4a",
+   "fetched_at_utc": "2026-11-20T18:05:15Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "36824040",
+    "pmid": "36824040",
+    "pmcid": "PMC10729283",
+    "doi": "10.1002/jbmr.4795",
+    "year": "2023",
+    "first_publication_date": "2023-03-13",
+    "journal": "Journal of bone and mineral research : the official journal of the American Society for Bone and Mineral Research",
+    "title": "Rare and Common Variants in GALNT3 May Affect Bone Mass Independently of Phosphate Metabolism.",
+    "abstract": "Anabolic treatment options for osteoporosis remain limited. One approach to discovering novel anabolic drug targets is to identify genetic causes of extreme high bone mass (HBM). We investigated a pedigree with unexplained HBM within the UK HBM study, a national cohort of probands with HBM and their relatives. Whole exome sequencing (WES) in a family with HBM identified a rare heterozygous missense variant (NM_004482.4:c.1657C > T, p.Arg553Trp) in GALNT3, segregating appropriately. Interrogation of data from the UK HBM study and the Anglo-Australasian Osteoporosis Genetics Consortium (AOGC) revealed an unrelated individual with HBM with another rare heterozygous variant (NM_004482.4:c.831 T > A, p.Asp277Glu) within the same gene. In silico protein modeling predicted that p.Arg553Trp would disrupt salt-bridge interactions, causing instability of GALNT3, and that p.Asp277Glu would disrupt manganese binding and consequently GALNT3 catalytic function. Bi-allelic loss-of-function GALNT3 mutations alter FGF23 metabolism, resulting in hyperphosphatemia and causing familial tumoral calcinosis (FTC). However, bone mineral density (BMD) in FTC cases, when reported, has been either normal or low. Common variants in the GALNT3 locus show genome-wide significant associations with lumbar, femoral neck, and total body BMD. However, no significant associations with BMD are observed at loci coding for FGF23, its receptor FGFR1, or coreceptor klotho. Mendelian randomization analysis, using expression quantitative trait loci (eQTL) data from primary human osteoblasts and genome-wide association studies data from UK Biobank, suggested increased expression of GALNT3 reduces total body, lumbar spine, and femoral neck BMD but has no effect on phosphate concentrations. In conclusion, rare heterozygous loss-of-function variants in GALNT3 may cause HBM without altering phosphate concentration. These findings suggest that GALNT3 may affect BMD through pathways other than FGF23 regulation, the identification of which may yield novel anabolic drug targets for osteoporosis. © 2023 The Authors. Journal of Bone and Mineral Research published by Wiley Periodicals LLC on behalf of American Society for Bone and Mineral Research (ASBMR).",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41227294",
+    "pmid": "41227294",
+    "pmcid": "PMC12609975",
+    "doi": "10.3390/cells14211649",
+    "year": "2025",
+    "first_publication_date": "2025-10-22",
+    "journal": "Cells",
+    "title": "Modelling Osteoporosis in Pre-Clinical Research-Challenges, Trends and New Approaches.",
+    "abstract": "Osteoporosis is a bone disease characterized by low bone mass and changes in bone architecture, often leading to fractures and thereby decreased functional status in affected patients. About 200 million people worldwide suffer from osteoporosis, with women being affected earlier in life and more often than men. Various factors, such as genetic background, comorbidities, alcohol abuse, and medications such as glucocorticoids, are known to contribute to the development of osteoporosis. Due to the changing demographics, osteoporosis is becoming increasingly prevalent, and with this, the rate of fractures is expected to increase in the coming years. To investigate therapeutic options for treatment and to elucidate disease-causing mechanisms, various in vivo and in vitro osteoporosis models have been developed. In vivo models, in particular small animal models, remain the gold standard for osteoporosis research and the most used model to illustrate osteoporosis is the ovariectomized mouse. While in vivo models largely reflect the systemic and biological conditions, the transferability of findings to human patients is low and ethical concerns for laboratory animals must be considered. Thanks to tremendous technological improvements, such as on-a-chip platforms and high-end bioreactor systems, sophisticated in vitro models are of growing interest. These models offer the possibility of using complex cell systems, human cells from single donors, and 3D models, thus bridging the transferability gap, providing a platform for the introduction of personalized precision medicine, and ultimately replacing animal testing. Here, we summarize and discuss recent in vivo, in vitro, and in silico osteoporosis research approaches.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38502587",
+    "pmid": "38502587",
+    "pmcid": "PMC11745429",
+    "doi": "10.14336/ad.2024.0308",
+    "year": "2024",
+    "first_publication_date": "2024-03-08",
+    "journal": "Aging and disease",
+    "title": "Emerging Roles of UDP-GalNAc Polypeptide N-Acetylgalactosaminyltransferases in Cardiovascular Disease.",
+    "abstract": "UDP-GalNAc polypeptide N-acetylgalactosaminyltransferases (GalNAc-Ts) catalyze mucin-type O-glycosylation by transferring α-N-acetylgalactosamine (GalNAc) from UDP-GalNAc to Ser or Thr residues of target proteins. This post-translational modification is common in eukaryotes, yet its biological functions remain unclear. Recent studies have identified specific receptors in the heart and vascular wall cells that can be mucin-type O-glycosylated, and there is now substantial evidence confirming that patients with various cardiovascular diseases (CVDs), such as heart failure, coronary artery disease, myocardial hypertrophy, and vascular calcification, exhibit abnormal changes in GalNAc-Ts. This review aims to highlight recent advances in GalNAc-Ts and their roles in the cardiovascular system, intending to provide evidence for clinical treatment and prevention of CVDs.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31932717",
+    "pmid": "31932717",
+    "pmcid": "PMC7923394",
+    "doi": "10.1038/s41589-019-0444-x",
+    "year": "2020",
+    "first_publication_date": "2020-01-13",
+    "journal": "Nature chemical biology",
+    "title": "Molecular basis for fibroblast growth factor 23 O-glycosylation by GalNAc-T3.",
+    "abstract": "Polypeptide GalNAc-transferase T3 (GalNAc-T3) regulates fibroblast growth factor 23 (FGF23) by O-glycosylating Thr178 in a furin proprotein processing motif RHT178R↓S. FGF23 regulates phosphate homeostasis and deficiency in GALNT3 or FGF23 results in hyperphosphatemia and familial tumoral calcinosis. We explored the molecular mechanism for GalNAc-T3 glycosylation of FGF23 using engineered cell models and biophysical studies including kinetics, molecular dynamics and X-ray crystallography of GalNAc-T3 complexed to glycopeptide substrates. GalNAc-T3 uses a lectin domain mediated mechanism to glycosylate Thr178 requiring previous glycosylation at Thr171. Notably, Thr178 is a poor substrate site with limiting glycosylation due to substrate clashes leading to destabilization of the catalytic domain flexible loop. We suggest GalNAc-T3 specificity for FGF23 and its ability to control circulating levels of intact FGF23 is achieved by FGF23 being a poor substrate. GalNAc-T3's structure further reveals the molecular bases for reported disease-causing mutations. Our findings provide an insight into how GalNAc-T isoenzymes achieve isoenzyme-specific nonredundant functions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38042488",
+    "pmid": "38042488",
+    "pmcid": "PMC10784704",
+    "doi": "10.1016/j.jbc.2023.105519",
+    "year": "2024",
+    "first_publication_date": "2023-11-30",
+    "journal": "The Journal of biological chemistry",
+    "title": "Position-specific N- and O-glycosylation of the reactive center loop impacts neutrophil elastase-mediated proteolysis of corticosteroid-binding globulin.",
+    "abstract": "Corticosteroid-binding globulin (CBG) delivers anti-inflammatory cortisol to inflamed tissues through proteolysis of an exposed reactive center loop (RCL) by neutrophil elastase (NE). We previously demonstrated that RCL-localized Asn347-linked N-glycans impact NE proteolysis, but a comprehensive structure-function characterization of the RCL glycosylation is still required to better understand CBG glycobiology. Herein, we first performed RCL-centric glycoprofiling of serum-derived CBG to elucidate the Asn347-glycans and then used molecular dynamics simulations to study their impact on NE proteolysis. Importantly, we also identified O-glycosylation (di/sialyl T) across four RCL sites (Thr338/Thr342/Thr345/Ser350) of serum CBG close to the NE-targeted Val344-Thr345 cleavage site. A restricted N- and O-glycan co-occurrence pattern on the RCL involving exclusively Asn347 and Thr338 glycosylation was experimentally observed and supported in silico by modeling of a CBG-GalNAc-transferase (GalNAc-T) complex with various RCL glycans. GalNAc-T2 and GalNAc-T3 abundantly expressed by liver and gall bladder, respectively, showed in vitro a capacity to transfer GalNAc (Tn) to multiple RCL sites suggesting their involvement in RCL O-glycosylation. Recombinant CBG was then used to determine roles of RCL O-glycosylation through longitudinal NE-centric proteolysis experiments, which demonstrated that both sialoglycans (disialyl T) and asialoglycans (T) decorating Thr345 inhibit NE proteolysis. Synthetic RCL O-glycopeptides expanded on these findings by showing that Thr345-Tn and Thr342-Tn confer strong and moderate protection against NE cleavage, respectively. Molecular dynamics substantiated that short Thr345-linked O-glycans abrogate NE interactions. In conclusion, we report on biologically relevant CBG RCL glycosylation events, which improve our understanding of mechanisms governing cortisol delivery to inflamed tissues.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41969166",
+    "pmid": "41969166",
+    "pmcid": "PMC13071866",
+    "doi": "10.1002/cbic.202500955",
+    "year": "2026",
+    "first_publication_date": "2026-04-01",
+    "journal": "Chembiochem : a European journal of chemical biology",
+    "title": "Synthesis of Polyhydroxylated Pyrrolidinyl Analogs of Sugar Nucleotides. Experimental and Computational Studies on Their Interactions With GalNAC-T's.",
+    "abstract": "Direct coupling between polyhydroxylated pyrrolidinyl β-amino phosphonates and uridine monophosphate (UMP) yields polyhydroxylated pyrrolidinyl analogs of sugar nucleotides suitable inhibitors of N-acetyl-galactosyltransferases. β-Amino phosphonates have been synthesized in an enantiomerically pure form through the nucleophilic addition of a phosphonate to polyhydroxylated cyclic nitrones. The reaction has been studied in detail and excellent diastereoselectivities are obtained in agreement with a stereochemical model well supported by density functional theory calculations. Binding of the nucleotide analogs with N-acetylgalactosyltransferases GalNAc-T2, GalNAc-T14, and GalNAc-T16 has been studied both experimentally and computationally through molecular dynamics simulations. Saturation transfer difference nuclear magnetic resonance experiments and measurement of Kd values have been used to validate the binding model at the active site. These studies provide important information of the role of the pyrophosphate and pyrrolidinyl moieties on the observed affinity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33554500",
+    "pmid": "33554500",
+    "pmcid": "PMC8518092",
+    "doi": "10.34763/jmotherandchild.20202402si.2005.000004",
+    "year": "2020",
+    "first_publication_date": "2020-11-10",
+    "journal": "Journal of mother and child",
+    "title": "Congenital disorders of glycosylation: A multi-genetic disease family with multiple subcellular locations.",
+    "abstract": "This review discusses a selection of congenital disorders of glycosylation that show peculiar features, such as an unusual presentation, different phenotypes, a novel biochemical/genetic mechanism, a relatively high frequency or a relatively efficient treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36815693",
+    "pmid": "36815693",
+    "pmcid": "PMC9996832",
+    "doi": "10.1021/acs.accounts.2c00723",
+    "year": "2023",
+    "first_publication_date": "2023-02-23",
+    "journal": "Accounts of chemical research",
+    "title": "Molecular Recognition of GalNAc in Mucin-Type O-Glycosylation.",
+    "abstract": "Acetylgalactosamine (GalNAc)-type O-glycosylation is an essential posttranslational modification (PTM) that plays fundamental roles in biology. Malfunction of this PTM is exemplified by the presence of truncated O-glycans in cancer. For instance, the glycoprotein MUC1 is overexpressed in many tumor tissues and tends to carry simple oligosaccharides that allow for the presentation of different tumor-associated antigens, such as the Tn or sTn antigens (GalNAc-α-1-O-Thr/Ser and Neu5Acα2-6GalNAcα1-O-Ser/Thr, respectively). In other cases, such as tumoral calcinosis associated with O-glycosylation of the fibroblast growth factor 23, O-glycans are absent or less abundant. Significant progress has been made in determining the three-dimensional structures of biomolecules that recognize GalNAc, such as antibodies, lectins, mucinases, GalNAc-transferases, and other glycosyltransferases. Analysis of the complexes between these entities and GalNAc-containing glycopeptides, in most cases derived from crystallographic or NMR analysis, provides an understanding of the key structural elements that control molecular recognition of these glycopeptides. Here, we describe and compare the binding sites of these proteins in detail, focusing on how the GalNAc moieties interact selectively with them. We also summarize the differences and similarities in GalNAc recognition. In general, the recognition of GalNAc-containing glycopeptides is determined by hydrogen bonds between hydroxyl groups and the N-acetyl group of GalNAc with proteins, as well as CH-π contacts in which the hydrophobic α-face of the sugar and the methyl group of NHAc can be involved. The latter interaction usually provides the basis for selectivity. It is worth noting that binding of these glycopeptides depends primarily on recognition of the sugar moiety, with some exceptions such as a few anti-MUC1 antibodies that primarily recognize the peptide backbone and use the sugar to facilitate shape complementarity or to establish a limited number of interactions with the protein. Focusing specifically on the GalNAc moiety, we can observe that there is some degeneracy of interactions within the same protein families, likely due to substrate flexibility. However, when all studied proteins are considered together, despite the commonalities within each protein family, no pattern can be discerned between the different families, apart from the presence of common residues such as Tyr, His, or Asp, which are responsible for hydrogen bonds. The lack of a pattern can be anticipated, given the diverse functions of mucinases, glycosyltransferases, antibodies, and lectins. Finally, it is important to point out that the conformational differences observed in solution in glycopeptides bearing GalNAc-α-1-O-Ser or GalNAc-α-1-O-Thr also can be found in the bound state. This unique characteristic is exploited, for instance, by the enzyme C1GalT1 to broadly glycosylate both acceptor substrates. The findings summarized in this review may contribute to the rational structure-guided development of therapeutic vaccines, novel diagnostic tools for early cancer detection, and new cancer treatments for cancer with tailored anti-Tn or anti-STn antibodies or new drugs to inhibit GalNAc-T isoenzymes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40934922",
+    "pmid": "40934922",
+    "pmcid": "PMC12696500",
+    "doi": "10.1016/j.ajhg.2025.08.005",
+    "year": "2025",
+    "first_publication_date": "2025-09-10",
+    "journal": "American journal of human genetics",
+    "title": "Global impact of micronutrients in modern human evolution.",
+    "abstract": "Micronutrients are essential components of the human diet, but dietary levels above or below their narrow, recommended range are harmful. Deficiencies increase the risk of stunted growth and metabolic, infectious, and respiratory disorders, and have likely been pervasive in human history, as local soils poor in micronutrients are widespread. Deficiencies are also common today, affecting approximately 2 billion people. Limited evidence exists for selenium, zinc, iodine, and iron deficiencies driving local adaptation in a few human populations, but the broader potential role of micronutrients in shaping modern human evolution remains unclear. Here, we investigate signatures of positive selection in 276 genes associated with 13 micronutrients and evaluate whether human adaptation across global populations has been driven by micronutrients. We identify known and previously undescribed instances of rapid local adaptation in micronutrient-associated genes in particular populations, including previously undescribed individual signatures of adaptation across most of the world. Further, we identify signatures of oligogenic-positive selection in multiple populations at different geographic and temporal scales, with some recapitulating known associations of geology and micronutrient deficiencies. We conclude that micronutrient deficiencies have likely shaped worldwide human evolution more directly than previously appreciated and, given the ongoing depletion of soil quality from over-farming and climate change, caution that some populations may be at higher risk of suffering from micronutrient-driven disorders going forward.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41290834",
+    "pmid": "41290834",
+    "pmcid": "PMC12647157",
+    "doi": "10.1038/s41598-025-25782-y",
+    "year": "2025",
+    "first_publication_date": "2025-11-25",
+    "journal": "Scientific reports",
+    "title": "Differential gene expression analysis of Dohne Merino sheep naturally infected with Haemonchus contortus.",
+    "abstract": "Gastrointestinal nematode (GIN) infections, particularly caused by Haemonchus contortus, are a major concern in sheep farming, resulting in significant economic losses Genetic resistance, used alongside chemical control, nutrition, and pasture management, provides a sustainable strategy to mitigate these infections in industrial livestock systems The South African Dohne Merino sheep, known for their resilience and suitability for both wool and meat production, offer a potential genetic resource for breeding GIN resistance, providing an alternative to chemical control. This study utilised RNA-Seq and differential gene expression (DEG) analysis to investigate the molecular mechanisms underlying H. contortus infection in Dohne Merino sheep. Six adult ewes from Wauldby farm (Eastern Cape Province), naturally exposed to H. contortus, were selected. The animals were categorised into resistant (n = 3) and susceptible (n = 3) groups based on Estimated Breeding Values (EBVs) from faecal egg count (FEC) phenotypes. DEG analysis revealed 34 significantly differentially expressed genes (DEGs) related to immune responses and external stimuli, with involvement in key pathways such as Rap1 and PI3K-Akt signaling, linked to H. contortus resistance. Additionally, segment-specific analysis of the gastrointestinal tract identified DEGs in different regions: 146 in the abomasum, 302 in the ileum, 584 in the jejunum, and 332 in the duodenum. The findings highlight genes and pathways contributing to GIN resistance and tissue-specific response mechanisms. These insights can support the selection and breeding of sheep with enhanced resistance to H. contortus, offering a genetic approach to combating GIN infections.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27095597",
+    "pmid": "27095597",
+    "pmcid": "PMC5436706",
+    "doi": "10.1016/j.jprot.2016.04.009",
+    "year": "2016",
+    "first_publication_date": "2016-04-17",
+    "journal": "Journal of proteomics",
+    "title": "A metabolic labeling approach for glycoproteomic analysis reveals altered glycoprotein expression upon GALNT3 knockdown in ovarian cancer cells.",
+    "abstract": "Unlabelled Epithelial ovarian cancer (EOC) is a disease responsible for more deaths among women in the Western world than all other gynecologic malignancies. There is urgent need for new therapeutic targets and a better understanding of EOC initiation and progression. We have previously identified the polypeptide N-acetylgalactosaminyltransferase 3 (GALNT3) gene, a member of the GalNAc-transferases (GalNAc-Ts) gene family, as hypomethylated and overexpressed in high-grade serous EOC tumors, compared to low malignant potential EOC tumors and normal ovarian tissues. This data also suggested for a role of GALNT3 in aberrant EOC glycosylation, possibly implicated in disease progression. To evaluate differential glycosylation in EOC caused by modulations in GALNT3 expression, we used a metabolic labeling strategy for enrichment and mass spectrometry-based characterization of glycoproteins following GALNT3 gene knockdown (KD) in A2780s EOC cells. A total of 589 differentially expressed glycoproteins were identified upon GALNT3 KD. Most identified proteins were involved in mechanisms of cellular metabolic functions, post-translational modifications, and some have been reported to be implicated in EOC etiology. The GALNT3-dependent glycoproteins identified by this metabolic labeling approach support the oncogenic role of GALNT3 in EOC dissemination and may be pursued as novel EOC biomarkers and/or therapeutic targets. Biological significance Knowledge of the O-glycoproteome has been relatively elusive, and the functions of the individual polypeptide GalNAc-Ts have been poorly characterized. Alterations in GalNAc-Ts expression were shown to provide huge variability in the O-glycoproteome in various pathologies, including cancer. The application of a chemical biology approach for the metabolic labeling and subsequent characterization of O-glycoproteins in EOC using the Ac4GalNAz metabolite has provided a strategy allowing for proteomic discovery of GalNAc-Ts specific functions. Our study supports an essential role of one of the GalNAc-Ts - GALNT3, in EOC dissemination, including its implication in modulating PTMs and EOC metabolism. Our approach validates the use of the applied metabolic strategy to identify important functions of GalNAc-Ts in normal and pathological conditions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36362413",
+    "pmid": "36362413",
+    "pmcid": "PMC9654668",
+    "doi": "10.3390/ijms232113628",
+    "year": "2022",
+    "first_publication_date": "2022-11-07",
+    "journal": "International journal of molecular sciences",
+    "title": "Variant Enrichment Analysis to Explore Pathways Disruption in a Necropsy Series of Asbestos-Exposed Shipyard Workers.",
+    "abstract": "The variant enrichment analysis (VEA), a recently developed bioinformatic workflow, has been shown to be a valuable tool for whole-exome sequencing data analysis, allowing finding differences between the number of genetic variants in a given pathway compared to a reference dataset. In a previous study, using VEA, we identified different pathway signatures associated with the development of pulmonary toxicities in mesothelioma patients treated with radical hemithoracic radiation therapy. Here, we used VEA to discover novel pathways altered in individuals exposed to asbestos who developed or not asbestos-related diseases (lung cancer or mesothelioma). A population-based autopsy study was designed in which asbestos exposure was evaluated and quantitated by investigating objective signs of exposure. We selected patients with similar exposure to asbestos. Formalin-fixed paraffin-embedded (FFPE) tissues were used as a source of DNA and whole-exome sequencing analysis was performed, running VEA to identify potentially disrupted pathways in individuals who developed thoracic cancers induced by asbestos exposure. By using VEA analysis, we confirmed the involvement of pathways considered as the main culprits for asbestos-induced carcinogenesis: oxidative stress and chromosome instability. Furthermore, we identified protective genetic assets preserving genome stability and susceptibility assets predisposing to a worst outcome.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40860924",
+    "pmid": "40860924",
+    "pmcid": "PMC12370494",
+    "doi": "10.3389/fvets.2025.1635245",
+    "year": "2025",
+    "first_publication_date": "2025-08-08",
+    "journal": "Frontiers in veterinary science",
+    "title": "Zeolite for preventing periparturient hypocalcemia in dairy cows: mechanisms and application strategies.",
+    "abstract": "Preventing milk fever and subclinical hypocalcemia remains a critical challenge in high-producing dairy cows. This review focuses on the mechanisms of zeolite and the strategies for zeolite application as a novel approach for regulating calcium metabolism during the transition period. Zeolite is reported to reduce calcium absorption through ion exchange capacity in the digestive tract, pre-activating calcium homeostasis regulatory systems and consequently allowing cows to rapidly adapt to lactation calcium demands postpartum. In addition to directly affecting calcium and phosphorus utilization, zeolite may also optimize the periparturient mineral metabolism network by modulating the phosphate-FGF23-Klotho and serotonin-PTHrP-calcium axes. Additionally, the supplementation of zeolite stabilizes ruminal pH, improves volatile fatty acid composition, enhances fiber digestibility, and promotes dry matter intake, facilitating recovery from postpartum negative energy balance. Furthermore, zeolite exerts immunomodulatory effects, alleviating excessive inflammatory responses, oxidative stress, and periparturient systemic inflammation. However, type selection, dosage control, timing, and safety must be considered for zeolite application. Natural and synthetic zeolites exhibit differential efficacies owing to their unique structural characteristics and exchange capacity. The particle size and dosage of zeolite directly influence the degree of calcium-phosphorus metabolism regulation. Long-term usage of zeolites may present safety concerns, such as aluminum accumulation. Zeolite application strategies must be optimized based on the breed, physiological stage characteristics, and synergistic effects with other preventive measures to effectively manage periparturient hypocalcemia and promote overall dairy cow health and performance.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41583011",
+    "pmid": "41583011",
+    "pmcid": "PMC12827658",
+    "doi": "10.3389/fnmol.2025.1692968",
+    "year": "2025",
+    "first_publication_date": "2026-01-09",
+    "journal": "Frontiers in molecular neuroscience",
+    "title": "Putative role of TMEM165 in congenital cardiomyopathies.",
+    "abstract": "Within the significant worldwide causes of mortality and morbidity are congenital heart diseases. Congenital cardiomyopathies include conditions in which early diagnosis and care can improve survival and health. In general, the first diagnostic tool is clinician suspicion followed by appropriate imaging, classically an echocardiogram. Cardiomyopathies have high rates of clinically detectable genetic causes. In view of this, prompt genetic testing is highly recommended for patients with cardiomyopathy. Genetic diagnosis, that is relevant to both the patient and family members, can help guide the selection of appropriate therapies and provide valuable information about the presence of comorbidities in other organ systems. Congenital Disorders of Glycosylation (CDG) are a growing group of inherited multisystem disorders characterized by defects in the glycosylation of proteins and lipids. Hypertrophic / dilated cardiomyopathy and neuromuscular abnormalities are recurrent manifestations of glycosylation defects. Mutations within the gene encoding the human transmembrane protein 165 (HsTMEM165), that belong to uncharacterized protein family 0016 (UPF0016), have been associated with cases of CDG. Recent progress in basic and clinical research related to TMEM165, focusing on the pathogenicity of HsTMEM165 variants, are reviewed. Highlights include the critical role of amino acid replacement for maintaining the structural and functional integrity of TMEM165 and their known associations with phenotypes of CDG patients. Future directions in this rapidly evolving area of research are proposed, to recognize the potential involvement of HsTMEM165 in congenital cardiomyopathies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT3\" OR \"Tumoral calcinosis, hyperphosphatemic, familial, 1\"",
+    "query.intr": "\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "8cf385ce5b676dc69deb9e0c376a6d9da6c093be0dae02224c5f4cd66924925f",
+   "fetched_at_utc": "2026-11-20T18:05:15Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "pair_id": "Q0254",
+ "gene": "PIGM",
+ "intervention_id": "N:44",
+ "intervention_name": "(19Z,22Z,25Z,28Z,31Z)-tetratriacontapentaenoate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9H3S5",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GPI mannosyltransferase I",
+    "Phosphatidylinositol-glycan biosynthesis class M protein"
+   ],
+   "alternative_short": [
+    "GPI-MT-I",
+    "PIG-M"
+   ],
+   "recommended": "GPI alpha-1,4-mannosyltransferase I, catalytic subunit",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Glycosylphosphatidylinositol biosynthesis defect 1"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:77214",
+  "chebi_label": "(19Z,22Z,25Z,28Z,31Z)-tetratriacontapentaenoate",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGM",
+   "GPI alpha-1,4-mannosyltransferase I, catalytic subunit",
+   "GPI mannosyltransferase I",
+   "Phosphatidylinositol-glycan biosynthesis class M protein",
+   "GPI-MT-I",
+   "PIG-M"
+  ],
+  "intervention_terms": [
+   "(19Z,22Z,25Z,28Z,31Z)-tetratriacontapentaenoate",
+   "(19Z,22Z,25Z,28Z,31Z)-tetratriaconta-19,22,25,28,31-pentaenoate",
+   "all-cis-tetratriaconta-19,22,25,28,31-pentaenoate",
+   "C34:5(omega-3)",
+   "C34:5(omega-3)(1-)"
+  ],
+  "condition_terms": [
+   "PIGM",
+   "Glycosylphosphatidylinositol biosynthesis defect 1"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGM\" OR \"GPI alpha-1,4-mannosyltransferase I, catalytic subunit\" OR \"GPI mannosyltransferase I\" OR \"Phosphatidylinositol-glycan biosynthesis class M protein\" OR \"GPI-MT-I\" OR \"PIG-M\") AND TITLE_ABS:(\"(19Z,22Z,25Z,28Z,31Z)-tetratriacontapentaenoate\" OR \"(19Z,22Z,25Z,28Z,31Z)-tetratriaconta-19,22,25,28,31-pentaenoate\" OR \"all-cis-tetratriaconta-19,22,25,28,31-pentaenoate\" OR \"C34:5(omega-3)\" OR \"C34:5(omega-3)(1-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "152fe2385ed232abf02ce57fb82fae4ca3aa85f62c0902a0576a096b1fcae8ef",
+   "fetched_at_utc": "2026-11-20T18:04:19Z"
+  },
+  "q2": {
+   "query": "(\"PIGM\" OR \"GPI alpha-1,4-mannosyltransferase I, catalytic subunit\" OR \"GPI mannosyltransferase I\" OR \"Phosphatidylinositol-glycan biosynthesis class M protein\" OR \"GPI-MT-I\" OR \"PIG-M\") AND (\"(19Z,22Z,25Z,28Z,31Z)-tetratriacontapentaenoate\" OR \"(19Z,22Z,25Z,28Z,31Z)-tetratriaconta-19,22,25,28,31-pentaenoate\" OR \"all-cis-tetratriaconta-19,22,25,28,31-pentaenoate\" OR \"C34:5(omega-3)\" OR \"C34:5(omega-3)(1-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e65c208c0363b87215f4195784d96b2665f5115906821862c9bd762ee137b463",
+   "fetched_at_utc": "2026-11-20T18:04:30Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGM\" OR \"Glycosylphosphatidylinositol biosynthesis defect 1\"",
+    "query.intr": "\"(19Z,22Z,25Z,28Z,31Z)-tetratriacontapentaenoate\" OR \"(19Z,22Z,25Z,28Z,31Z)-tetratriaconta-19,22,25,28,31-pentaenoate\" OR \"all-cis-tetratriaconta-19,22,25,28,31-pentaenoate\" OR \"C34:5(omega-3)\" OR \"C34:5(omega-3)(1-)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "71eaa135279212afaef5b091f11ee5c0f4dc4ffc5ba10f7e180c60df6920bc72",
+   "fetched_at_utc": "2026-11-20T18:04:30Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

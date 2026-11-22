@@ -1,0 +1,358 @@
+{
+ "pair_id": "Q0190",
+ "gene": "ARV1",
+ "intervention_id": "N:1158",
+ "intervention_name": "L-carnitine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9H2C2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Protein ARV1",
+   "recommended_short": [
+    "hARV1"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 38"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16347",
+  "chebi_label": "(R)-carnitine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "ARV1",
+   "Protein ARV1",
+   "hARV1"
+  ],
+  "intervention_terms": [
+   "L-carnitine",
+   "(R)-carnitine",
+   "levocarnitine",
+   "Carnicor",
+   "Carnitor",
+   "Karnitin",
+   "Carnitene",
+   "Carnitine",
+   "Vitamin BT"
+  ],
+  "condition_terms": [
+   "ARV1",
+   "Developmental and epileptic encephalopathy 38"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ARV1\" OR \"Protein ARV1\" OR \"hARV1\") AND TITLE_ABS:(\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c2dd706c995145c5b77ade9ed71b9e33b79e2fa3e376cb1c65bdf8a936e72f7c",
+   "fetched_at_utc": "2026-11-20T17:59:21Z"
+  },
+  "q2": {
+   "query": "(\"ARV1\" OR \"Protein ARV1\" OR \"hARV1\") AND (\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 12,
+   "n_returned": 12,
+   "message": "",
+   "cache_key": "5081095d0cb1b3e80021a70d1bf28490f9b344d306e8dd64a4e7635b775f7e0d",
+   "fetched_at_utc": "2026-11-20T17:59:21Z"
+  },
+  "n_records": 12,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41026912",
+    "pmid": "41026912",
+    "pmcid": "PMC7619124",
+    "doi": "10.1152/physrev.00001.2024",
+    "year": "2026",
+    "first_publication_date": "2025-09-30",
+    "journal": "Physiological reviews",
+    "title": "The SLC-ome of membrane transport: from molecular discovery to physiology and clinical applications.",
+    "abstract": "Membrane transporters are essential for human health, mediating the movement of nutrients, electrolytes, metabolites, and other molecules across cellular and organellar membranes. Genes encoding these proteins account for approximately 5.2% of the human protein-coding genome. Nearly half of these belong to the solute carriers (SLC) supergroup, the largest class of membrane transport proteins, collectively termed the \"SLC-ome.\" The current SLC-ome comprises 464 SLCs organized into 76 SLC families, of which 24% (111 SLCs) remain orphan transporters with unknown or incompletely characterized function. An additional 52 SLC-like proteins bring the total to 516 membrane transport proteins. SLCs function as molecular gatekeepers, and their dysfunction contributes to a wide spectrum of human diseases, including cancer, diabetes, and immunological, cardiovascular, and neurodegenerative disorders. Pathological consequences of SLC defects include hypertension, hyperglycemia, hypercholesterolemia, nutritional deficiencies, metal ion imbalance, oxidative stress, and dysfunction of mitochondria, lysosomes, endoplasmic reticulum, and Golgi apparatus. In addition, genetic defects in SLCs are the cause of many rare diseases. Several SLCs require additional subunits to form functional heteromeric complexes, while others exhibit additional or alternative roles, such as acting as transceptors. In this review, we provide updated physiological, structural, mechanistic, and pharmacological insights for each of the 516 human SLC and SLC-like proteins. We also summarize their classification, structural architecture, transport mechanisms, and pharmaceutical relevance and present the most recent SLC gene nomenclature assignments approved by the HUGO Gene Nomenclature Committee (HGNC).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37732012",
+    "pmid": "37732012",
+    "pmcid": "PMC10507246",
+    "doi": "10.3389/fped.2023.1230056",
+    "year": "2023",
+    "first_publication_date": "2023-09-04",
+    "journal": "Frontiers in pediatrics",
+    "title": "Case report: Diagnosis of a patient with Sifrim-Hitz-Weiss syndrome, development and epileptic encephalopathy-14, and medium chain acyl-CoA dehydrogenase deficiency.",
+    "abstract": "Background It is generally recognized that genetic metabolic disorders can result in neurological symptoms such as seizures, developmental delay, and intellectual disability. Heterogeneous clinical presentations make the diagnosis challenging. Case presentation In this case report, we present a unique and complex genetic disorder observed in a female patient who exhibited three pathogenic gene variants in the KCNT1, ACADM, and CHD4 genes. The convergence of these variants resulted in a multifaceted clinical presentation characterized by severe seizures of combined focal and generalized onset, metabolic dysfunction, and neurodevelopmental abnormalities. The identification and functional characterization of these gene variants shed light on the intricate interplay between these genes and the patient's phenotype. EEG revealed an epileptiform abnormality which presented in the inter-ictal period from the left frontal-central area and in the ictal period from the left mid-temporal area. The brain MRI revealed volume loss in the posterior periventricular area and parietal parenchyma, myelin destruction with no sign of hypoxic involvement, and left dominant enlargement of the lateral ventricles secondary to loss of central parenchyma. The patient was diagnosed through exome sequencing with Sifrim-Hitz-Weiss syndrome, development and epileptic encephalopathy-14, and medium-chain acyl-CoA dehydrogenase deficiency. An antiseizure medication regimen with valproic acid, levetiracetam, phenobarbital, and clonazepam was initiated. However, this led to only partial control of the seizures. Conclusion Clinical follow-up of the patient will further define the clinical spectrum of KCNT1, ACADM, and CHD4 gene variants. It will also determine the long-term efficacy of the treatment of seizures and the development of precision medicine for epilepsy syndromes due to gain-of-function variants. Special emphasis should be put on the role and importance of large-scale genomic testing in understanding and diagnosing complex phenotypes and atypical epileptic syndromes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42597650",
+    "pmid": "42597650",
+    "pmcid": "PMC13468921",
+    "doi": "10.3389/fonc.2026.1869639",
+    "year": "2026",
+    "first_publication_date": "2026-07-30",
+    "journal": "Frontiers in oncology",
+    "title": "Plocamium cartilagineum extract induces transcriptional changes associated with cell-cycle disruption in C2 canine mastocytoma cells.",
+    "abstract": "Introduction Within an integrative medicine approach that links veterinary and human health, red algae extracts are gaining attention as promising sources of natural bioactive compounds with potential anticancer properties. This study investigates the selectivity of Plocamium cartilagineum extract (PCE) against canine cancer cell lines and its transcriptional effects in C2 canine mastocytoma cells. Methods Initial cytotoxicity was assessed in C2 canine mastocytoma cells using three assays: Alamar Blue (AB), Neutral Red Uptake (NRU), and Sulforhodamine B (SRB). Selectivity was then investigated using the AB assay in two canine cancer cell lines, C2 and CLBL-1, and two non-cancer canine cell lines, Cf2Th and MDCK. Following the selectivity assessment, the transcriptional responses induced by PCE in C2 cells were investigated by RNA sequencing (RNA-seq) and validated by quantitative PCR (qPCR). Results PCE exhibited cytotoxic activity in C2 cells, with IC50 values ranging from 42.15 to 77.75 µg/mL across the three assays. In the selectivity assessment, IC50 values ranged from 10.69 µg/mL in CLBL-1 cancer cells to 41.46 µg/mL in Cf2Th non-cancer cells. PCE showed preferential cytotoxicity toward cancer cells, with a selectivity index (SI) reaching 3.9 when comparing CLBL-1 cancer cells with Cf2Th non-cancer cells. RNA-seq and qPCR analyses revealed that PCE induced broad transcriptional changes in C2 cells, including the upregulation of CDKN1A and the downregulation of genes involved in cell-cycle regulation, such as CCNB2, CDC25, and PLK1. Functional enrichment analyses further identified biological processes associated with cell-cycle regulation, DNA repair-related pathways, cellular stress responses, and metabolism. Conclusion PCE exhibited selective cytotoxic activity toward canine cancer cell lines and induced broad transcriptional alterations in C2 mastocytoma cells. These findings support further investigation of red algae as potential anticancer candidates.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40382612",
+    "pmid": "40382612",
+    "pmcid": "PMC12084907",
+    "doi": "10.1186/s12905-025-03750-y",
+    "year": "2025",
+    "first_publication_date": "2025-05-17",
+    "journal": "BMC women's health",
+    "title": "Metabolism-associated marker gene-based predictive model for prognosis, targeted therapy, and immune landscape in ovarian cancer: an integrative analysis of single-cell and bulk RNA sequencing with spatial transcriptomics.",
+    "abstract": "Background Ovarian cancer (OC) is a formidable gynecological tumor marked with the highest mortality rate. The lack of effective biomarkers and treatment drugs places a substantial proportion of patients with OC at significant risk of mortality, primarily due to metastasis. Glycolysis metabolism, lipid metabolism, choline metabolism, and sphingolipid metabolism are closely intertwined with the occurrence and progression of OC. Thus, it is of utmost significance to identify potent prognostic biomarkers and delve into the exploration of novel therapeutic drugs and targets, in pursuit of advancing the treatment of OC. Methods Single-cell RNA sequencing (scRNA-seq) data related to OC were analyzed using AUCell scores to identify subpopulations at the single-cell level. The \"AddModuleScore\" function of the \"Seurat\" package was adopted to score and select marker genes from four gene sets: glycolysis metabolism, lipid metabolism, choline metabolism, and sphingolipid metabolism. A prognostic model for metabolism-related genes (MRGs) was constructed and validated using OC-related marker genes selected from bulk RNAseq data. The MRG-based prognostic model was further utilized for functional analysis of the model gene set, pan-cancer analysis of genomic variations, spatial transcriptomics analysis, as well as GO and KEGG enrichment analysis. CIBERSORT and ESTIMATE algorithms were utilized for assessing the immune microenvironment of TCGA-ovarian serous cystadenocarcinoma (OV) samples. Furthermore, the Tracking Tumor Immunophenotype (TIP) database was employed to examine the anti-cancer immune response in patients with OC. To gain a more in-depth understanding of the process, the frequency of somatic mutations and different types of mutated genes were visualized through the somatic mutation profile of the TCGA database. Moreover, the benefits of immune checkpoint inhibitor (ICI) therapy in individuals with OC were predicted in the TIDE database. In addition, the CMap database was used to predict small-molecule drugs for the treatment of OC. Furthermore, immunohistochemistry, RT-qPCR, CCK-8, Transwell assay, and in vivo tumor xenograft experiments were conducted to validate the prognostic ability of the MRG Triggering Receptor Expressed on Myeloid Cells-1 (TREM1) in OC. Results Monocytes were selected using AUCell scoring, and two subpopulations of monocytes, marked by the expression of C1QC+ tumor-associated macrophages (TAMs) and FCN1+ resident tissue macrophages (RTMs), were identified as marker genes for OC. Subsequently, a prognostic model consisting of 12 MRGs was constructed and validated. Genomic exploration of the prognostic model unveiled an array of biological functions linked with metabolism. Furthermore, copy number variation (CNV), mRNA expression, single nucleotide variation (SNV), and methylation were significantly different across diverse tumors. Analysis of the TIP database demonstrated that the low-risk group, as determined by the MRG-based prognostic model, exhibited significantly higher anti-cancer immune activity relative to the high-risk group. Furthermore, predictions from the TIDE database revealed that individuals in the high-risk group were more prone to immune evasion when treated with ICIs. The resulting data identified candesartan and PD-123319 as potential therapeutic drugs for OC, possibly acting on the target ATGR2. In vitro and in vivo experiments elucidated that the targeted downregulation of TREM1 effectively inhibited the proliferation and migration of OC cells. Conclusion The MRG-based prognostic model constructed through the combined analysis of glycolysis metabolism, lipid metabolism, choline metabolism, and sphingolipid metabolism is potentially effective as a prognostic biomarker. Furthermore, candesartan and PD-123319 may be potential therapeutic drugs for OC, possibly acting on the target ATGR2.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29363766",
+    "pmid": "29363766",
+    "pmcid": "PMC5934334",
+    "doi": "10.1111/nyas.13549",
+    "year": "2018",
+    "first_publication_date": "2018-01-24",
+    "journal": "Annals of the New York Academy of Sciences",
+    "title": "The role of autophagy in the regulation of yeast life span.",
+    "abstract": "The goal of the aging field is to develop novel therapeutic interventions that extend human health span and reduce the burden of age-related disease. While organismal aging is a complex, multifactorial process, a popular theory is that cellular aging is a significant contributor to the progressive decline inherent to all multicellular organisms. To explore the molecular determinants that drive cellular aging, as well as how to retard them, researchers have utilized the highly genetically tractable budding yeast Saccharomyces cerevisiae. Indeed, every intervention known to extend both cellular and organismal health span was identified in yeast, underlining the power of this approach. Importantly, a growing body of work has implicated the process of autophagy as playing a critical role in the delay of aging. This review summarizes recent reports that have identified a role for autophagy, or autophagy factors in the extension of yeast life span. These studies demonstrate (1) that yeast remains an invaluable tool for the identification and characterization of conserved mechanisms that promote cellular longevity and are likely to be relevant to humans, and (2) that the process of autophagy has been implicated in nearly all known longevity-promoting manipulations and thus represents an ideal target for interventions aimed at improving human health span.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36089979",
+    "pmid": "36089979",
+    "pmcid": "PMC9447420",
+    "doi": "10.1096/fba.2022-00017",
+    "year": "2022",
+    "first_publication_date": "2022-06-13",
+    "journal": "FASEB bioAdvances",
+    "title": "A novel fatty acid metabolism-related gene signature predicts the prognosis, tumor immune properties, and immunotherapy response of colon adenocarcinoma patients.",
+    "abstract": "Colon adenocarcinoma (COAD) has a high incidence and death rate. Despite the fact that change in fatty acid metabolism promotes tumor growth and metastasis to the greatest degree among metabolite profiles, a thorough investigation on the involvement of fatty acid metabolism-related genes (FAMRGs) in COAD has yet not been conducted. Here, the clinical data as well as the gene expression profiles were extracted from The Cancer Genome Atlas (TCGA) database. Based on the FAMRG expression data and clinical information, a FAMRG risk signature was developed using LASSO as well as multivariate and univariate Cox regression analyses. Then, the nomogram was used to create a customized prognostic prediction model, and the calibration and receiver operating characteristic curves were used to evaluate the nomogram's prediction performance and discriminative capability. Lastly, a number of studies were conducted to assess the influence of independent FAMRGs on COAD, including unsupervised cluster analysis, functional analysis, and drug sensitivity analysis. Three hundred and sixty-seven patients were included in this study, and a 12-FAMRG risk signature was discovered in the training cohort based on a detailed examination of the FAMRGs expression data and clinical information. After that, risk scores were computed to classify patients into low or high-risk groups, and the Kaplan-Meier curve analysis revealed that patients in the low-risk group exhibited an elevated overall survival (OS) rate. The FAMRG was shown to be substantially correlated with prognosis in multivariate Cox regression analysis and was validated using the validation dataset. Then, using the clinical variables and risk signature, we developed and validated a prediction nomogram for OS. Functional characterization showed a strong correlation between this signature and immune cell infiltration and immune modulation. Additionally, by evaluating the GDSC database, it was determined that the high-risk group exhibited medication resistance to many chemotherapeutic and targeted medicines, including VX.680, gemcitabine, doxorubicin, and paclitaxel. Overall, we have revealed the significance of a FAMRG risk signature for predicting the prognosis and response to immunotherapy in COAD, and our findings might contribute to an enhanced comprehension of metabolic pathways and the future development of innovative COAD therapeutic methods.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "18287539",
+    "pmid": "18287539",
+    "pmcid": "PMC2366835",
+    "doi": "10.1091/mbc.e07-08-0740",
+    "year": "2008",
+    "first_publication_date": "2008-02-20",
+    "journal": "Molecular biology of the cell",
+    "title": "Yeast ARV1 is required for efficient delivery of an early GPI intermediate to the first mannosyltransferase during GPI assembly and controls lipid flow from the endoplasmic reticulum.",
+    "abstract": "Glycosylphosphatidylinositol (GPI), covalently attached to many eukaryotic proteins, not only acts as a membrane anchor but is also thought to be a sorting signal for GPI-anchored proteins that are associated with sphingolipid and sterol-enriched domains. GPI anchors contain a core structure conserved among all species. The core structure is synthesized in two topologically distinct stages on the leaflets of the endoplasmic reticulum (ER). Early GPI intermediates are assembled on the cytoplasmic side of the ER and then are flipped into the ER lumen where a complete GPI precursor is synthesized and transferred to protein. The flipping process is predicted to be mediated by a protein referred as flippase; however, its existence has not been proven. Here we show that yeast Arv1p is an important protein required for the delivery of an early GPI intermediate, GlcN-acylPI, to the first mannosyltransferase of GPI synthesis in the ER lumen. We also provide evidence that ARV1 deletion and mutations in other proteins involved in GPI anchor synthesis affect inositol phosphorylceramide synthesis as well as the intracellular distribution and amounts of sterols, suggesting a role of GPI anchor synthesis in lipid flow from the ER.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27401861",
+    "pmid": "27401861",
+    "pmcid": "PMC4940881",
+    "doi": "10.1186/s12864-016-2771-6",
+    "year": "2016",
+    "first_publication_date": "2016-07-11",
+    "journal": "BMC genomics",
+    "title": "Transcriptomic response of yeast cells to ATX1 deletion under different copper levels.",
+    "abstract": "Background Iron and copper homeostatic pathways are tightly linked since copper is required as a cofactor for high affinity iron transport. Atx1p plays an important role in the intracellular copper transport as a copper chaperone transferring copper from the transporters to Ccc2p for its subsequent insertion into Fet3p, which is required for high affinity iron transport. Results In this study, genome-wide transcriptional landscape of ATX1 deletants grown in media either lacking copper or having excess copper was investigated. ATX1 deletants were allowed to recover full respiratory capacity in the presence of excess copper in growth environment. The present study revealed that iron ion homeostasis was not significantly affected by the absence of ATX1 either at the transcriptional or metabolic levels, suggesting other possible roles for Atx1p in addition to its function as a chaperone in copper-dependent iron absorption. The analysis of the transcriptomic response of atx1∆/atx1∆ and its integration with the genetic interaction network highlighted for the first time, the possible role of ATX1 in cell cycle regulation, likewise its mammalian counterpart ATOX1, which was reported to play an important role in the copper-stimulated proliferation of non-small lung cancer cells. Conclusions The present finding revealed the dispensability of Atx1p for the transfer of copper ions to Ccc2p and highlighted its possible role in the cell cycle regulation. The results also showed the potential of Saccharomyces cerevisiae as a model organism in studying the capacity of ATOX1 as a therapeutic target for lung cancer therapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38439105",
+    "pmid": "38439105",
+    "pmcid": "PMC10913327",
+    "doi": "10.1186/s12987-024-00513-z",
+    "year": "2024",
+    "first_publication_date": "2024-03-04",
+    "journal": "Fluids and barriers of the CNS",
+    "title": "The genetic basis of hydrocephalus: genes, pathways, mechanisms, and global impact.",
+    "abstract": "Hydrocephalus (HC) is a heterogenous disease characterized by alterations in cerebrospinal fluid (CSF) dynamics that may cause increased intracranial pressure. HC is a component of a wide array of genetic syndromes as well as a secondary consequence of brain injury (intraventricular hemorrhage (IVH), infection, etc.) that can present across the age spectrum, highlighting the phenotypic heterogeneity of the disease. Surgical treatments include ventricular shunting and endoscopic third ventriculostomy with or without choroid plexus cauterization, both of which are prone to failure, and no effective pharmacologic treatments for HC have been developed. Thus, there is an urgent need to understand the genetic architecture and molecular pathogenesis of HC. Without this knowledge, the development of preventive, diagnostic, and therapeutic measures is impeded. However, the genetics of HC is extraordinarily complex, based on studies of varying size, scope, and rigor. This review serves to provide a comprehensive overview of genes, pathways, mechanisms, and global impact of genetics contributing to all etiologies of HC in humans.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "15161972",
+    "pmid": "15161972",
+    "pmcid": "PMC423251",
+    "doi": "10.1073/pnas.0401263101",
+    "year": "2004",
+    "first_publication_date": "2004-05-25",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "title": "A genome-wide screen for Saccharomyces cerevisiae deletion mutants that affect telomere length.",
+    "abstract": "Telomeres are nucleoprotein structures present at the ends of eukaryotic chromosomes that play a central role in guarding the integrity of the genome by protecting chromosome ends from degradation and fusion. Length regulation is central to telomere function. To broaden our knowledge about the mechanisms that control telomere length, we have carried out a systematic examination of approximately 4,800 haploid deletion mutants of Saccharomyces cerevisiae for telomere-length alterations. By using this screen, we have identified >150 candidate genes not previously known to affect telomere length. In two-thirds of the identified mutants, short telomeres were observed; whereas in one-third, telomeres were lengthened. The genes identified are very diverse in their functions, but certain categories, including DNA and RNA metabolism, chromatin modification, and vacuolar traffic, are overrepresented. Our results greatly enlarge the number of known genes that affect telomere metabolism and will provide insights into how telomere function is linked to many other cellular processes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "21367863",
+    "pmid": "21367863",
+    "pmcid": "PMC3077662",
+    "doi": "10.1074/jbc.m110.193490",
+    "year": "2011",
+    "first_publication_date": "2011-03-02",
+    "journal": "The Journal of biological chemistry",
+    "title": "Analysis of membrane topology and identification of essential residues for the yeast endoplasmic reticulum inositol acyltransferase Gwt1p.",
+    "abstract": "Glycosylphosphatidylinositol (GPI) is a post-translational modification that anchors cell surface proteins to the plasma membrane, and GPI modifications occur in all eukaryotes. Biosynthesis of GPI starts on the cytoplasmic face of the endoplasmic reticulum (ER) membrane, and GPI precursors flip from the cytoplasmic side to the luminal side of the ER, where biosynthesis of GPI precursors is completed. Gwt1p and PIG-W are inositol acyltransferases that transfer fatty acyl chains to the inositol moiety of GPI precursors in yeast and mammalian cells, respectively. To ascertain whether flipping across the ER membrane occurs before or after inositol acylation of GPI precursors, we identified essential residues of PIG-W and Gwt1p and determined the membrane topology of Gwt1p. Guided by algorithm-based predictions of membrane topology, we experimentally identified 13 transmembrane domains in Gwt1p. We found that Gwt1p, PIG-W, and their orthologs shared four conserved regions and that these four regions in Gwt1p faced the luminal side of the ER membrane. Moreover, essential residues of Gwt1p and PIG-W faced the ER lumen or were near the luminal edge of transmembrane domains. The membrane topology of Gwt1p suggested that inositol acylation occurred on the luminal side of the ER membrane. Rather than stimulate flipping of the GPI precursor across the ER membrane, inositol acylation of GPI precursors may anchor the precursors to the luminal side of the ER membrane, preventing flip-flops.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC11627199",
+    "pmid": "",
+    "pmcid": "PMC11627199",
+    "doi": "",
+    "year": "2024",
+    "first_publication_date": "2024-11-01",
+    "journal": "European journal of human genetics : EJHG",
+    "title": "Abstracts from the 57th European Society of Human Genetics (ESHG) Conference: e-Posters",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 12
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ARV1\" OR \"Developmental and epileptic encephalopathy 38\"",
+    "query.intr": "\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "5ba9f991f6137945b4f443ecb9e1a882f7ef93ba0286e7acb55b908fd6a5b005",
+   "fetched_at_utc": "2026-11-20T17:59:21Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

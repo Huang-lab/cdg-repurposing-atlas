@@ -1,0 +1,422 @@
+{
+ "pair_id": "Q0040",
+ "gene": "TRAPPC11",
+ "intervention_id": "N:1158",
+ "intervention_name": "L-carnitine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q7Z392",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Trafficking protein particle complex subunit 11",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "C4orf41"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy, limb-girdle, autosomal recessive 18"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16347",
+  "chebi_label": "(R)-carnitine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TRAPPC11",
+   "Trafficking protein particle complex subunit 11",
+   "C4orf41"
+  ],
+  "intervention_terms": [
+   "L-carnitine",
+   "(R)-carnitine",
+   "levocarnitine",
+   "Carnicor",
+   "Carnitor",
+   "Karnitin",
+   "Carnitene",
+   "Carnitine",
+   "Vitamin BT"
+  ],
+  "condition_terms": [
+   "TRAPPC11",
+   "Muscular dystrophy, limb-girdle, autosomal recessive 18"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TRAPPC11\" OR \"Trafficking protein particle complex subunit 11\" OR \"C4orf41\") AND TITLE_ABS:(\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d26ccc0ec2a84939f5b3dcec96f7c69c172a3a72e958011101c8abdabb1cd721",
+   "fetched_at_utc": "2026-11-20T17:49:25Z"
+  },
+  "q2": {
+   "query": "(\"TRAPPC11\" OR \"Trafficking protein particle complex subunit 11\" OR \"C4orf41\") AND (\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 28,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "43dec943872c4097a54d2453e862a50334eb6c4d5a67c48ff8268a44023ba579",
+   "fetched_at_utc": "2026-11-20T17:49:37Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42315748",
+    "pmid": "42315748",
+    "pmcid": "PMC13279486",
+    "doi": "10.1007/s11306-026-02482-w",
+    "year": "2026",
+    "first_publication_date": "2026-06-18",
+    "journal": "Metabolomics : Official journal of the Metabolomic Society",
+    "title": "Untargeted metabolomics and proteomics reveals cocoa-mediated mitigation of valproic acid-induced dysregulation in a zebrafish model of autism: pilot study.",
+    "abstract": "Introduction Autism spectrum disorder (ASD) is a neurodevelopmental condition characterized by behavioral impairments and limited therapeutic options. Emerging evidence suggests that plant-derived polyphenols may offer neuroprotective benefits. Objectives This pilot study aimed to investigate the therapeutic potential of polyphenol-rich cocoa extract in a valproic acid (VPA)-induced zebrafish model of ASD. Methods Zebrafish were exposed to 3 μM VPA, cocoa powder providing 2.5 μM (-)-epicatechin, a combination of both, or left untreated. Behavioral phenotyping was conducted using DanioVision and gut morphology was assessed. Untargeted metabolomic and proteomic profiling was performed followed by univariate and multivariate analyses. Results VPA exposure induced ASD-like behavioral hyperactivity, and severe gastrointestinal abnormalities. Cocoa co-treatment ameliorated both behavioral performance and gut architecture. Metabolomic profiling revealed VPA-associated disruptions in neurotransmission, methylation, mitochondrial function and redox homeostasis. Proteomic profiling showed elevated levels of trafficking protein particle complex subunit 11, proteasomal ubiquitin receptor, betaine-homocysteine S-methyltransferase 1 (BHMT-1), and desmoplakin-A, consistent with genotoxic stress and impaired protein trafficking. Cocoa co-treatment normalized BHMT-1 and desmoplakin-A expression and mitigated broader metabolic dysregulation. Conclusion Collectively, these results suggest that polyphenol-rich cocoa may represent a promising multi-targeted nutraceutical approach for mitigating ASD-related neurodevelopmental and metabolic disturbances.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41961319",
+    "pmid": "41961319",
+    "pmcid": "PMC13068721",
+    "doi": "10.1007/s00431-026-06914-6",
+    "year": "2026",
+    "first_publication_date": "2026-04-10",
+    "journal": "European journal of pediatrics",
+    "title": "Pediatric HyperCKemia: a 13-year retrospective study and predictors of neuromuscular disease and metabolic myopathy.",
+    "abstract": "HyperCKemia is a frequent laboratory finding in pediatric practice and may reflect a wide spectrum of conditions, ranging from benign transient states to rare primary neuromuscular disorders. The lack of pediatric-specific diagnostic algorithms complicates risk stratification and clinical decision-making. A retrospective cohort study was conducted, including patients under 18 years of age with hyperCKemia referred to a tertiary reference center between January 2017 and December 2024. Clinical, laboratory, genetic, and histological data were collected. Statistical analyses included univariate testing and logistic regression to identify predictors of primary disease. A total of 119 patients were included (median age 10 years; 76.5% male). Most were symptomatic at presentation (87.4%), and 80.3% met criteria for rhabdomyolysis. A primary disorder was identified in 25.2% of patients, while 52.1% had secondary causes, predominantly viral myositis, and 22.7% remained undiagnosed. Metabolic myopathies accounted for the majority of primary diagnoses (60.0%), followed by muscular dystrophies (23.3%) and inflammatory myopathies (13.3%). Persistent hyperCKemia and male sex emerged as strong independent predictors of primary disease (OR 8.5 and 5.1, respectively). Muscle weakness and exercise intolerance were exclusive to primary disorders. Genetic testing yielded a diagnosis in 26.8% of tested patients, with targeted next-generation sequencing proving particularly valuable. Conclusions In pediatric hyperCKemia, persistent CK elevation and male sex are key predictors of underlying primary neuromuscular disease. A phenotype-driven, stepwise diagnostic approach incorporating early genetic testing may improve diagnostic yield and optimize resource utilization. What is known • HyperCKemia in children is most frequently secondary to benign conditions such as viral myositis, while primary neuromuscular disorders are less common but clinically significant. • Creatine kinase levels lack specificity, and the diagnostic approach increasingly relies on genetic testing. What is new • Persistent hyperCKemia and male sex were identified as independent predictors of primary disease. • Most primary disorders occurred in patients with CK over 1000 UI/L, and higher inter-crisis CK levels were associated with an increased likelihood of underlying disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40601697",
+    "pmid": "40601697",
+    "pmcid": "PMC12221091",
+    "doi": "10.1371/journal.pone.0326651",
+    "year": "2025",
+    "first_publication_date": "2025-07-02",
+    "journal": "PloS one",
+    "title": "Proteome remodeling in the zoospore-to-vegetative cell transition of the stramenopile Aurantiochytrium limacinum reveals candidate ectoplasmic network proteins.",
+    "abstract": "Thraustochytrids are marine protists of ecological and biotechnological importance. Like many other eukaryotes, their life cycle includes a critical transition from a flagellated, swimming zoospore dispersal stage to a settled, surface-attached, growing vegetative cell. Unlike other eukaryotes, the settling vegetative cells of thraustochytrids (and their labyrinthulomycete relatives) attach to surfaces by producing a unique structure known as the ectoplasmic network, and its associated connection to the cytoplasm, the bothrosome. We conducted time-course proteomics and microscopy to study this transition in the model thraustochytrid Aurantiochytrium limacinum ATCC MYA-1381. We identified 623 proteins significantly differentially expressed between zoospores and samples collected 2, 4, 6, and 8 hours after settlement. Analysis of the differentially expressed proteins revealed broad cellular changes during the transition from zoospore to vegetative cell, including shifts in motility, signaling, and metabolism. A relative enrichment of proteasomal and ribosomal components in the zoospores suggests these proteins are stockpiled, priming the zoospore for rapid protein turnover upon settlement. Flagellar proteins were strongly downregulated upon settlement, coinciding with loss of motility. Environmental sensing systems, such as channelrhodopsins, declined post-settlement. The proteomic changes also suggest that zoospores rely on catabolism of stored lipids by beta-oxidation, whereas settled vegetative cells shift towards anabolic metabolism, including gluconeogenesis (growth media contained glycerol), and the biosynthesis of membrane lipids, amino acids, and nucleic acids. A search for proteins which were upregulated during vegetative cell settlement, and which were phylogenetically divergent in thraustochytrids, yielded a list of potential ectoplasmic network or bothrosome candidates, including potential homologs of micronemal adhesins and membrane-trafficking proteins. Our findings illuminate a critical life-history transition in A. limacinum, and identify targets for understanding the evolutionary origins and functions of unique labyrinthulomycete structures.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37524744",
+    "pmid": "37524744",
+    "pmcid": "PMC10390468",
+    "doi": "10.1038/s41598-023-38904-1",
+    "year": "2023",
+    "first_publication_date": "2023-07-31",
+    "journal": "Scientific reports",
+    "title": "Multi-omic analyses of triptan-treated migraine attacks gives insight into molecular mechanisms.",
+    "abstract": "Migraine is a common, polygenic disorder that is characterized by moderate to severe headache attacks. Migraine attacks are commonly treated with triptans, i.e. serotonin receptor agonists. However, triptans are effective in ~ 60% of the population, and the mechanisms of triptans are debated. Here, we aim to expose the mechanisms of triptan using metabolomics and transcriptomics in spontaneous migraine attacks. We collected temporal multi-omics profiles on 24 migraine patients, using samples collected at a migraine attack, 2 h after treatment with a triptan, when headache-free, and after a cold-pressor test. Differential metabolomic analysis was performed to find metabolites associated with treatment. Their effect was further investigated using correlation analysis and a machine learning approach. We found three differential metabolites: cortisol, sumatriptan and glutamine. The change in sumatriptan levels correlated with a change in GNAI1 and VIPR2 gene expression, both known to regulate cAMP levels. Furthermore, we found fatty acid oxidation to be affected, a mechanism known to be involved in migraine but not previously found in relation to triptans. In conclusion, using an integrative approach we find evidence for a role of glutamine, cAMP regulation, and fatty acid oxidation in the molecular mechanisms of migraine and/or the effect of triptans.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39457068",
+    "pmid": "39457068",
+    "pmcid": "PMC11508848",
+    "doi": "10.3390/ijms252011283",
+    "year": "2024",
+    "first_publication_date": "2024-10-20",
+    "journal": "International journal of molecular sciences",
+    "title": "Autism Spectrum Disorder Pathogenesis-A Cross-Sectional Literature Review Emphasizing Molecular Aspects.",
+    "abstract": "The etiology of autism spectrum disorder (ASD) has not yet been completely elucidated. Through time, multiple attempts have been made to uncover the causes of ASD. Different theories have been proposed, such as being caused by alterations in the gut-brain axis with an emphasis on gut dysbiosis, post-vaccine complications, and genetic or even autoimmune causes. In this review, we present data covering the main streams that focus on ASD etiology. Data collection occurred in many countries covering ethnically diverse subjects. Moreover, we aimed to show how the progress in genetic techniques influences the explanation of medical White Papers in the ASD area. There is no single evidence-based pathway that results in symptoms of ASD. Patient management has constantly only been symptomatic, and there is no ASD screening apart from symptom-based diagnosis and parent-mediated interventions. Multigene sequencing or epigenetic alterations hold promise in solving the disjointed molecular puzzle. Further research is needed, especially in the field of biogenetics and metabolomic aspects, because young children constitute the patient group most affected by ASD. In summary, to date, molecular research has confirmed multigene dysfunction as the causative factor of ASD, the multigene model with metabolomic influence would explain the heterogeneity in ASD, and it is proposed that ion channel dysfunction could play a core role in ASD pathogenesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40626683",
+    "pmid": "40626683",
+    "pmcid": "PMC12250588",
+    "doi": "10.36185/2532-1900-787",
+    "year": "2025",
+    "first_publication_date": "2025-06-01",
+    "journal": "Acta myologica : myopathies and cardiomyopathies : official journal of the Mediterranean Society of Myology",
+    "title": "ZASP/LDB3-related atypical distal myopathy with subtle cardiac impairment unveiled after COVID-19 infection: a short report.",
+    "abstract": "Case presentation A 34-year-old male with congenital clubfoot, post-exertional rhabdomyolysis, and a family history of sudden cardiac death in mid-life was evaluated for a severe rhabdomyolysis requiring multiple hemodialyses. Clinical evaluation showed mild distal myopathy signs, with CK levels around 3000 IU/L and muscle biopsy revealing desmin- and dystrophin-positive cytosolic protein aggregates/fibre splitting. After a minor SARS-CoV-2 infection at 55, modest signs of cardiomyopathy were observed via cardiac MRI, without patterns indicative of myocarditis. Subsequently, NGS analysis identified a variant in the LDB3 gene, potentially correlated with the clinical-histological-radiological picture, thus broadening the phenotypic spectrum of LDB3-related distal myopathies. Additionally, a possible link was suggested between the viral infection and the exacerbation of the otherwise subtle cardiomyopathy. In the context of hyperCKemia and positive family history for unexplained cardiac abnormalities, broad-spectrum NGS testing, and cardiac MRI in selected cases, should be considered for timely diagnosis and interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37895210",
+    "pmid": "37895210",
+    "pmcid": "PMC10606070",
+    "doi": "10.3390/genes14101860",
+    "year": "2023",
+    "first_publication_date": "2023-09-25",
+    "journal": "Genes",
+    "title": "Novel Genetic and Phenotypic Expansion in GOSR2-Related Progressive Myoclonus Epilepsy.",
+    "abstract": "Biallelic variants in the Golgi SNAP receptor complex member 2 gene (GOSR2) have been reported in progressive myoclonus epilepsy with neurodegeneration. Typical clinical features include ataxia and areflexia during early childhood, followed by seizures, scoliosis, dysarthria, and myoclonus. Here, we report two novel patients from unrelated families with a GOSR2-related disorder and novel genetic and clinical findings. The first patient, a male compound heterozygous for the GOSR2 splice site variant c.336+1G>A and the novel c.364G>A,p.Glu122Lys missense variant showed global developmental delay and seizures at the age of 2 years, followed by myoclonus at the age of 8 years with partial response to clonazepam. The second patient, a female homozygous for the GOSR2 founder variant p.Gly144Trp, showed only mild fine motor developmental delay and generalized tonic-clonic seizures triggered by infections during adolescence, with seizure remission on levetiracetam. The associated movement disorder progressed atypically slowly during adolescence compared to its usual speed, from initial intention tremor and myoclonus to ataxia, hyporeflexia, dysmetria, and dystonia. These findings expand the genotype-phenotype spectrum of GOSR2-related disorders and suggest that GOSR2 should be included in the consideration of monogenetic causes of dystonia, global developmental delay, and seizures.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31687267",
+    "pmid": "31687267",
+    "pmcid": "PMC6824894",
+    "doi": "10.1055/s-0039-1693664",
+    "year": "2019",
+    "first_publication_date": "2019-07-30",
+    "journal": "Journal of pediatric genetics",
+    "title": "Further Delineation of the TRAPPC6B Disorder: Report on a New Family and Review.",
+    "abstract": "Pathogenic variants in the TRAPPC6B gene were recently found to be associated in three consanguineous families, with microcephaly, epilepsy, and brain malformations. Here, we report on a 3.5-year-old boy, born to consanguineous Lebanese parents, who presented with developmental delay, lactic acidosis, postnatal microcephaly, and abnormal brain magnetic resonance imaging. By whole exome sequencing, a novel homozygous likely pathogenic variant in exon 1 of the TRAPPC6B gene (c.23T > A; [p.Leu8*]) was identified. A review of the clinical description and literature is discussed, pointing out the phenotypic heterogeneity associated with mutations in this gene.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31793236",
+    "pmid": "31793236",
+    "pmcid": "PMC6978399",
+    "doi": "10.1002/mgg3.1063",
+    "year": "2020",
+    "first_publication_date": "2019-12-02",
+    "journal": "Molecular genetics & genomic medicine",
+    "title": "Segmental uniparental disomy of chromosome 4 in a patient with methylmalonic acidemia.",
+    "abstract": "Background Methylmalonic acidemia (MMA) is an autosomal recessive genetic disorder involving the metabolism of organic acids. Methods Here, we report the case of a patient who developed acute metabolic crisis after vaccination and was diagnosed with cblA type MMA after hospitalization. Results Further examination revealed a homozygous pathogenic variant in the MMAA gene that caused the disease in the patient but did not conform to Mendelian inheritance. Using chromosomal microarray analysis, maternal uniparental disomy (UPD) was found on chromosome 4q26-q35.2 of the patient. The MMAA gene of the patient was inherited only from the mother and carried the same pathogenic variant on both alleles of chromosome 4. MMAA gene expression levels in whole blood were detected by real-time PCR. Conclusion The nonsense pathogenic variant, NM_172250.2:c.742C>T (p.Gln248*), carried by the patient leads to a premature termination of transcription of the gene, thereby resulting in partial loss of protein function while retaining some others. Segmental UPD 4 is rare, and to our knowledge, has not been reported previously.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39933924",
+    "pmid": "39933924",
+    "pmcid": "PMC11814487",
+    "doi": "10.26508/lsa.202403065",
+    "year": "2025",
+    "first_publication_date": "2025-02-11",
+    "journal": "Life science alliance",
+    "title": "A biallelic variant in GORASP1 causes a novel Golgipathy with glycosylation and mitotic defects.",
+    "abstract": "GRASP65 is a Golgi-associated peripheral protein encoded by the GORASP1 gene and required for Golgi cisternal stacking in vitro. A key role of GRASP65 in the regulation of cell division has also been suggested. However, depletion of GRASP65 in mice has little effect on the Golgi structure and the gene has not been associated with any human phenotype to date. Here, we report the identification of the first human pathogenic variant of GORASP1 (c.1170_1171del; p.Asp390Glufs*18) in a patient combining a neurodevelopmental disorder with neurosensory, neuromuscular, and skeletal abnormalities. Functional analysis revealed that the variant leads to a total absence of GRASP65. The structure of the Golgi apparatus did not show fragmentation, but glycosylation anomalies such as hyposialylation were detected. Mitosis analyses revealed an excess of prometaphases and metaphases with polar chromosomes, suggesting a delay in the cell cycle. These phenotypes were recapitulated in RPE cells in which a similar mutation was introduced by CRISPR/Cas9. These results indicate that loss of GRASP65 in humans causes a novel Golgipathy associated with defects in glycosylation and mitotic progression.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39722856",
+    "pmid": "39722856",
+    "pmcid": "PMC7617261",
+    "doi": "10.1080/27694127.2024.2306766",
+    "year": "2024",
+    "first_publication_date": "2024-02-01",
+    "journal": "Autophagy reports",
+    "title": "TANGO2-related rhabdomyolysis symptoms are associated with abnormal autophagy functioning.",
+    "abstract": "Patients with pathogenic variants in the TANGO2 gene suffer from severe and recurrent rhabdomyolysis episodes precipitated by fasting. Autophagy functioning was analyzed in vitro, in primary skeletal myoblasts from TANGO2 patients, in basal and fasting conditions, and TANGO2 mutations were associated with reduced LC3-II levels upon starvation. In zebrafish larvae, tango2 inhibition induced locomotor defects which were exacerbated by exposure to atorvastatin, a compound known to cause rhabdomyolysis. Importantly, rhabdomyolysis features of tango2 knockdown were associated with autophagy and mitophagy defects in zebrafish. Calpeptin treatment was sufficient to rescue the locomotor properties thanks to its beneficial effect on autophagy functioning in zebrafish and to improve LC3-II levels in starved primary muscle cells of TANGO2 patients. Overall, we demonstrated that TANGO2 plays an important role in autophagy thus giving rise to new therapeutic perspectives in the prevention of RM life-threatening episodes.",
+    "has_abstract": true,
+    "pub_types": [
+     "brief-report",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39164771",
+    "pmid": "39164771",
+    "pmcid": "PMC11337639",
+    "doi": "10.1186/s13148-024-01705-y",
+    "year": "2024",
+    "first_publication_date": "2024-08-20",
+    "journal": "Clinical epigenetics",
+    "title": "Exposure-associated DNA methylation among people exposed to multiple industrial pollutants.",
+    "abstract": "Background Current research on the epigenetic repercussions of exposure to a combination of pollutants is limited. This study aims to discern DNA methylation probes associated with exposure to multiple pollutants, serving as early effect markers, and single-nucleotide polymorphisms (SNPs) as surrogate indicators for population susceptibility. The investigation involved the analysis of urine exposure biomarkers for 11 heavy metals (vanadium, arsenic, mercury, cadmium, chromium, nickel, lead, manganese, copper, strontium, thallium), polycyclic aromatic hydrocarbon (PAHs) (1-hydroxypyrene), genome-wide DNA methylation sequencing, and SNPs array on all study participants. The data were integrated with metabolomics information and analyzed both at a community level based on proximity to home addresses relative to the complex and at an individual level based on exposure biomarker concentrations. Results On a community level, 67 exposure-related CpG probes were identified, while 70 CpG probes were associated with urine arsenic concentration, 2 with mercury, and 46 with vanadium on an individual level. These probes were annotated to genes implicated in cancers and chronic kidney disease. Weighted quantile sum regression analysis revealed that vanadium, mercury, and 1-hydroxypyrene contributed the most to cg08238319 hypomethylation. cg08238319 is annotated to the aryl hydrocarbon receptor repressor (AHRR) gene, and AHRR hypomethylation was correlated with an elevated risk of lung cancer. AHRR was further linked to deregulations in phenylalanine metabolism, alanine, aspartate, and glutamate metabolism, along with heightened oxidative stress. Additionally, three SNPs (rs11085020, rs199442, and rs10947050) corresponding to exposure-related CpG probes exhibited significant interaction effects with multiple heavy metals and PAHs exposure, and have been implicated in cancer progression and respiratory diseases. Conclusion Our findings underscore the pivotal role of AHRR methylation in gene-environment interactions and highlight SNPs that could potentially serve as indicators of population susceptibility in regions exposed to multiple heavy metals and PAHs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36211171",
+    "pmid": "36211171",
+    "pmcid": "PMC9540913",
+    "doi": "10.4103/aian.aian_1108_21",
+    "year": "2022",
+    "first_publication_date": "2022-07-14",
+    "journal": "Annals of Indian Academy of Neurology",
+    "title": "Severe Microcephaly and Rapid Deterioration Due to Cortical Atrophy in Early Infancy: Consider TRAPPC4 Trappopathy.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "letter",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "23720231",
+    "pmid": "23720231",
+    "pmcid": "PMC3701210",
+    "doi": "10.1242/dmm.011981",
+    "year": "2013",
+    "first_publication_date": "2013-05-29",
+    "journal": "Disease models & mechanisms",
+    "title": "The expanding role of fish models in understanding non-alcoholic fatty liver disease.",
+    "abstract": "Non-alcoholic fatty liver disease (NAFLD) is a condition in which excessive fat accumulates in the liver of an individual who has not consumed excessive alcohol. Non-alcoholic steatohepatitis (NASH), a severe form of NAFLD, can progress to hepatic cirrhosis and/or hepatocellular carcinoma (HCC). NAFLD is considered to be a hepatic manifestation of metabolic syndrome, and its incidence has risen worldwide in lockstep with the increased global prevalence of obesity. Over the last decade, rodent studies have yielded an impressive list of molecules associated with NAFLD and NASH pathogenesis. However, the identification of currently unknown metabolic factors using mammalian model organisms is inefficient and expensive compared with studies using fish models such as zebrafish (Danio rerio) and medaka (Oryzias latipes). Substantial advances in unraveling the molecular pathogenesis of NAFLD have recently been achieved through unbiased forward genetic screens using small fish models. Furthermore, these easily manipulated organisms have been used to great advantage to evaluate the therapeutic effectiveness of various chemical compounds for the treatment of NAFLD. In this Review, we summarize aspects of NAFLD (specifically focusing on NASH) pathogenesis that have been previously revealed by rodent models, and discuss how small fish are increasingly being used to uncover factors that contribute to normal hepatic lipid metabolism. We describe the various types of fish models in use for this purpose, including those generated by mutation, transgenesis, or dietary or chemical treatment, and contrast them with rodent models. The use of small fish in identifying novel potential therapeutic agents for the treatment of NAFLD and NASH is also addressed.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TRAPPC11\" OR \"Muscular dystrophy, limb-girdle, autosomal recessive 18\"",
+    "query.intr": "\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "bfee88a758204dc4ea71bb91a7abf38897902a011bf3dfb1932e4c97eb8e3313",
+   "fetched_at_utc": "2026-11-20T17:49:37Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

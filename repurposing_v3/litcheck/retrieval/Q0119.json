@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0119",
+ "gene": "GALNT3",
+ "intervention_id": "N:1201",
+ "intervention_name": "lysine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q14435",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 3",
+    "Protein-UDP acetylgalactosaminyltransferase 3",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3"
+   ],
+   "alternative_short": [
+    "GalNAc-T3",
+    "pp-GaNTase 3"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Tumoral calcinosis, hyperphosphatemic, familial, 1"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18019",
+  "chebi_label": "L-lysine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT3",
+   "Polypeptide N-acetylgalactosaminyltransferase 3",
+   "Polypeptide GalNAc transferase 3",
+   "Protein-UDP acetylgalactosaminyltransferase 3",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3",
+   "GalNAc-T3",
+   "pp-GaNTase 3"
+  ],
+  "intervention_terms": [
+   "lysine",
+   "L-lysine",
+   "lysina",
+   "L-Lysin",
+   "lysinum",
+   "Lysine acid",
+   "(2S)-2,6-diaminohexanoic acid",
+   "(S)-lysine",
+   "6-ammonio-L-norleucine"
+  ],
+  "condition_terms": [
+   "GALNT3",
+   "Tumoral calcinosis, hyperphosphatemic, familial, 1"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT3\" OR \"Polypeptide N-acetylgalactosaminyltransferase 3\" OR \"Polypeptide GalNAc transferase 3\" OR \"Protein-UDP acetylgalactosaminyltransferase 3\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3\" OR \"GalNAc-T3\" OR \"pp-GaNTase 3\") AND TITLE_ABS:(\"lysine\" OR \"L-lysine\" OR \"lysina\" OR \"L-Lysin\" OR \"lysinum\" OR \"Lysine acid\" OR \"(2S)-2,6-diaminohexanoic acid\" OR \"(S)-lysine\" OR \"6-ammonio-L-norleucine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "77218491208f5ba4d1d45a5ba8a77e21b6e306e7e353c133ea969191eefe31ed",
+   "fetched_at_utc": "2026-11-20T17:55:41Z"
+  },
+  "q2": {
+   "query": "(\"GALNT3\" OR \"Polypeptide N-acetylgalactosaminyltransferase 3\" OR \"Polypeptide GalNAc transferase 3\" OR \"Protein-UDP acetylgalactosaminyltransferase 3\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3\" OR \"GalNAc-T3\" OR \"pp-GaNTase 3\") AND (\"lysine\" OR \"L-lysine\" OR \"lysina\" OR \"L-Lysin\" OR \"lysinum\" OR \"Lysine acid\" OR \"(2S)-2,6-diaminohexanoic acid\" OR \"(S)-lysine\" OR \"6-ammonio-L-norleucine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 194,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "19d1f12caa1ea00175f95312220413d62af407f0a658dda2856768557f95e843",
+   "fetched_at_utc": "2026-11-20T17:55:46Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41993969",
+    "pmid": "41993969",
+    "pmcid": "PMC13082825",
+    "doi": "10.3892/br.2026.2137",
+    "year": "2026",
+    "first_publication_date": "2026-03-26",
+    "journal": "Biomedical reports",
+    "title": "Research progress in the role and mechanism of GALNT3 in human diseases (Review).",
+    "abstract": "Protein glycosylation is a crucial post-translational modification. Polypeptide N-acetylgalactosaminyltransferase 3 (GALNT3) is a glycosyltransferase that plays an essential role in various human diseases by modifying proteins, including fibroblast growth factor 23 and mucins. In non-tumor conditions, mutations in GALNT3 result in hyperphosphatemia in familial tumoral calcinosis, and its dysregulation has been linked to coronary artery disease. Notably, GALNT3 plays a seemingly opposing role in influenza A virus infection by potentially aiding early viral replication, and later exerting antiviral effects. In cancer, the functions of GALNT3 vary by context: it acts as a tumor suppressor in lung cancer but promotes tumor progression in colorectal and ovarian cancer. GALNT3 plays a context-dependent, dual role by exerting both tumor-suppressive and tumor-promoting functions in specific subtypes of pancreatic and breast cancers. This duality is influenced by the tissue environment, substrate specificity, and regulatory networks. Therefore, GALNT3 is emerging as a promising biomarker and therapeutic target across different pathological conditions owing to its pivotal role in disease processes.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39098533",
+    "pmid": "39098533",
+    "pmcid": "PMC11402288",
+    "doi": "10.1016/j.jbc.2024.107628",
+    "year": "2024",
+    "first_publication_date": "2024-08-02",
+    "journal": "The Journal of biological chemistry",
+    "title": "In vivo mapping of the mouse Galnt3-specific O-glycoproteome.",
+    "abstract": "The UDP-N-acetylgalactosamine polypeptide:N-acetylgalactosaminyltransferase (GalNAc-T) family of enzymes initiates O-linked glycosylation by catalyzing the addition of the first GalNAc sugar to serine or threonine on proteins destined to be membrane-bound or secreted. Defects in individual isoforms of the GalNAc-T family can lead to certain congenital disorders of glycosylation (CDG). The polypeptide N-acetylgalactosaminyltransferase 3 (GALNT)3-CDG, is caused by mutations in GALNT3, resulting in hyperphosphatemic familial tumoral calcinosis due to impaired glycosylation of the phosphate-regulating hormone fibroblast growth factor 23 (FGF23) within osteocytes of the bone. Patients with hyperphosphatemia present altered bone density, abnormal tooth structure, and calcified masses throughout the body. It is therefore important to identify all potential substrates of GalNAc-T3 throughout the body to understand the complex disease phenotypes. Here, we compared the Galnt3-/- mouse model, which partially phenocopies GALNT3-CDG, with WT mice and used a multicomponent approach using chemoenzymatic conditions, a product-dependent method constructed using EThcD triggered scans in a mass spectrometry workflow, quantitative O-glycoproteomics, and global proteomics to identify 663 Galnt3-specific O-glycosites from 269 glycoproteins across multiple tissues. Consistent with the mouse and human phenotypes, functional networks of glycoproteins that contain GalNAc-T3-specific O-glycosites involved in skeletal morphology, mineral level maintenance, and hemostasis were identified. This library of in vivo GalNAc-T3-specific substrate proteins and O-glycosites will serve as a valuable resource to understand the functional implications of O-glycosylation and to unravel the underlying causes of complex human GALNT3-CDG phenotypes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42741773",
+    "pmid": "42741773",
+    "pmcid": "PMC13574284",
+    "doi": "10.1093/jbmrpl/ziag129",
+    "year": "2026",
+    "first_publication_date": "2026-08-08",
+    "journal": "JBMR plus",
+    "title": "Bone FGF23 expression and renal regulatory responses to excess phosphate consumption by juvenile swine.",
+    "abstract": "Fibroblast growth factor 23 (FGF23), a bone-derived hormone, regulates phosphorus (P) homeostasis by modulation of renal P excretion and vitamin D metabolism. Physiological roles of FGF23 have been mainly characterized in human disorders of P metabolism and murine models. This study aimed to validate roles of FGF23 in P homeostasis in a large animal, healthy swine model. Juvenile pigs fed a low-P diet (LP) for 4 d were fasted overnight then fed a high-P diet (HP) for 5 d. Blood was collected to determine plasma concentrations of P, calcium (Ca), PTH, and vitamin D metabolites, and urine was collected to assess P and Ca concentrations. Femur and kidney tissues were collected to assess gene and protein expression related to FGF23 synthesis, signaling, and vitamin D metabolism. The rapid increase in plasma P (5 to 18 mg/dL) within 12 h of HP intake was lagged by increased urinary P. At maximal urinary P concentration (108 h), plasma P had returned to physiological ranges. The initial increase in plasma PTH with HP intake returned to baseline levels by 108 h. At 108 h, HP consumption upregulated bone FGF23 mRNA expression (250-fold increase relative to LP). Sodium-phosphate co-transporters (NaPi2a and NaPi2c) mRNA and NaPi2a protein expression decreased with HP intake, consistent with FGF23-mediated phosphaturia, independent of circulating PTH. Bone mRNA expression of post-translational FGF23 regulators (GALNT3 and FURIN) was unaffected by HP consumption, whereas kidney FGF23 receptors (FGFR1 and αKLOTHO) slightly increased. High P intake downregulated renal 1α-hydroxylase (CYP27B1) mRNA expression at 108 h, consistent with decreased circulating 1,25(OH)2D3 concentrations. In conclusion, HP consumption stimulated bone FGF23 expression and renal adaptive responses in healthy pigs, consistent with roles of FGF23-mediated phosphaturia and regulation of vitamin D metabolism for maintenance of P homeostasis, as previously described in humans and rodents.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41278200",
+    "pmid": "41278200",
+    "pmcid": "PMC12634604",
+    "doi": "10.3389/fcell.2025.1661846",
+    "year": "2025",
+    "first_publication_date": "2025-11-07",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "ER-resident proteins are key players in cartilage and bone homeostasis.",
+    "abstract": "Hyaline cartilage is essential for bone formation and joint function. It contains a dense extracellular matrix that is produced in the ER of chondrocytes. Therefore, the ER contains a complex machinery of enzymes including chaperones, glycosyltransferases and hydroxylases that control folding, modification and secretion of newly synthesized matrix proteins. Loss or malfunction of ER-resident chaperones and proteins leads to misfolding and accumulation of matrix proteins in the ER. This causes ER stress and disrupts crucial cellular processes including chondrocyte differentiation, signaling and matrix production. During skeletal development, deficiency of ER chaperones disrupts cartilage and bone formation by impairing the folding and maturation of collagens and other matrix proteins, causing chondrodysplasia, pseudoachondroplasia and other skeletal diseases. Loss of ER-resident chaperones also impairs the integrity and stability of the cartilage matrix, promoting its degeneration during osteoarthritis. Due to the complexity of the ER protein processing machinery, the specific roles of ER-resident proteins in cartilage and bone homeostasis largely remain elusive. This review provides an overview of the most common ER-resident proteins and our current understanding of their function in cartilage homeostasis and disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38757972",
+    "pmid": "38757972",
+    "pmcid": "PMC11237518",
+    "doi": "10.1128/jvi.00524-24",
+    "year": "2024",
+    "first_publication_date": "2024-05-17",
+    "journal": "Journal of virology",
+    "title": "Targeting host O-linked glycan biosynthesis affects Ebola virus replication efficiency and reveals differential GalNAc-T acceptor site preferences on the Ebola virus glycoprotein.",
+    "abstract": "Ebola virus glycoprotein (EBOV GP) is one of the most heavily O-glycosylated viral glycoproteins, yet we still lack a fundamental understanding of the structure of its large O-glycosylated mucin-like domain and to what degree the host O-glycosylation capacity influences EBOV replication. Using tandem mass spectrometry, we identified 47 O-glycosites on EBOV GP and found similar glycosylation signatures on virus-like particle- and cell lysate-derived GP. Furthermore, we performed quantitative differential O-glycoproteomics on proteins produced in wild-type HEK293 cells and cell lines ablated for the three key initiators of O-linked glycosylation, GalNAc-T1, -T2, and -T3. The data show that 12 out of the 47 O-glycosylated sites were regulated, predominantly by GalNAc-T1. Using the glycoengineered cell lines for authentic EBOV propagation, we demonstrate the importance of O-linked glycan initiation and elongation for the production of viral particles and the titers of progeny virus. The mapped O-glycan positions and structures allowed to generate molecular dynamics simulations probing the largely unknown spatial arrangements of the mucin-like domain. The data highlight targeting GALNT1 or C1GALT1C1 as a possible way to modulate O-glycan density on EBOV GP for novel vaccine designs and tailored intervention approaches.IMPORTANCEEbola virus glycoprotein acquires its extensive glycan shield in the host cell, where it is decorated with N-linked glycans and mucin-type O-linked glycans. The latter is initiated by a family of polypeptide GalNAc-transferases that have different preferences for optimal peptide substrates resulting in a spectrum of both very selective and redundant substrates for each isoform. In this work, we map the exact locations of O-glycans on Ebola virus glycoprotein and identify subsets of sites preferentially initiated by one of the three key isoforms of GalNAc-Ts, demonstrating that each enzyme contributes to the glycan shield integrity. We further show that altering host O-glycosylation capacity has detrimental effects on Ebola virus replication, with both isoform-specific initiation and elongation playing a role. The combined structural and functional data highlight glycoengineered cell lines as useful tools for investigating molecular mechanisms imposed by specific glycans and for steering the immune responses in future vaccine designs.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41171827",
+    "pmid": "41171827",
+    "pmcid": "PMC12578209",
+    "doi": "10.1371/journal.pone.0334281",
+    "year": "2025",
+    "first_publication_date": "2025-10-31",
+    "journal": "PloS one",
+    "title": "Construction of a prognostic prediction model for concurrent radiotherapy in cervical cancer using GEO and TCGA databases with preliminary validation analysis.",
+    "abstract": "Introduction Radiotherapy is a primary treatment for intermediate and advanced cervical cancer (CC). Resistance to radiotherapy is a principal reason for treatment failure in synchronous applications, yet the molecular mechanisms remain poorly understood. Identifying reliable prognostic markers to predict and evaluate patient outcomes is essential for advancing therapeutic strategies. This study aims to address this need by developing a prognostic prediction model for concurrent radiotherapy in CC, utilizing both single-cell RNA sequencing (scRNA-seq) and bulk RNA sequencing data. Methods The research began by screening for co-expressed genes using samples from two GEO datasets (GSE236738 and GSE56363). To pinpoint target genes that exhibit significant co-expression, both univariate and multivariate Cox regression analyses were conducted, facilitating the development of prognostic prediction models. The clinical significance of these models was confirmed through the analysis of 144 CC samples sourced from the TCGA database, utilizing Kaplan-Meier survival curves, ROC curve analyses, and Spearman's correlation tests to investigate the relationships between gene expression and the levels of immune cell infiltration. IHC assays were conducted to further validate the prognostic potential of the identified target genes in CC patients. Results Prognostic models for four target genes-MPP5, SNX7, LSM12, and GALNT3-showed significant predictive value for the outcomes of CC patients undergoing radiotherapy, as demonstrated using the GSE236738 and GSE56363 datasets. The prognostic efficacy of the model was illustrated through scatter plots and calibration curves. Additionally, the model exhibited significant associations with tumor immune infiltration, immune checkpoints, and chemotherapeutic drug sensitivity. Immunohistochemistry (IHC) on clinical tumor samples confirmed that the protein expression levels of MPP5, SNX7, LSM12, and GALNT3 were distinctively predictive for CC patients. Conclusion The results indicate that MPP5, SNX7, LSM12, and GALNT3 are significantly associated with radiotherapy sensitivity in CC cells. A prognostic risk model based on these genes demonstrated strong predictive capabilities for patient outcomes in radiotherapy, suggesting these genes as effective predictors and potential therapeutic targets for treating CC.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39276275",
+    "pmid": "39276275",
+    "pmcid": "PMC11401779",
+    "doi": "10.1007/s11033-024-09906-7",
+    "year": "2024",
+    "first_publication_date": "2024-09-14",
+    "journal": "Molecular biology reports",
+    "title": "Whole genome sequencing in adults with clinical hallmarks of hypophosphatasia negative for ALPL variants.",
+    "abstract": "Background Hypophosphatasia (HPP) is a rare disease caused by deficient activity of tissue-nonspecific alkaline phosphatase (ALP), encoded by the ALPL gene. The primary objective was to explore novel ALPL variants by whole genome sequencing (WGS) in patients with HPP who previously tested negative by standard methods for ALPL variants. The secondary objective was to search for genes beyond ALPL that may reduce ALP activity or contribute to HPP symptoms. Methods and results WGS was performed in 16 patients clinically diagnosed with HPP who had ALP activity below the normal range and tested negative for ALPL variants. Genetic variants in ALPL and genes possibly associated with low ALP activity or phenotypic overlap with HPP were assessed. All 16 patients had ALP activity below the normal range. WGS did not identify any novel disease-causing ALPL variants. Positive findings for other gene variants were identified in 4 patients: 1 patient presented with variants in COL1A1, NLRP12, and SCN9A, coding for collagen, type, I alpha-1 chain, nod-like receptor pyrin domain containing 12, and sodium voltage-gated channel alpha subunit 9, respectively; 1 presented with a heterozygous, likely pathogenic variant in P3H1 coding for prolyl 3 hydroxylase 1; 1 presented with a heterozygous pathogenic variant in SGCE, coding for sarcoglycan epsilon; and 1 presented with a heterozygous variant of uncertain significance in VDR, encoding vitamin D receptor. Conclusion Genomic analysis did not identify novel ALPL variants or a pattern of disease-causing variants in genes other than ALPL to explain the HPP phenotype in these patients. Registration Clinicaltrials.gov identifier: NCT04925804.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Observational Study"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40083861",
+    "pmid": "40083861",
+    "pmcid": "PMC11904754",
+    "doi": "10.3892/mco.2025.2832",
+    "year": "2025",
+    "first_publication_date": "2025-03-05",
+    "journal": "Molecular and clinical oncology",
+    "title": "Mechanism of the GALNT family proteins in regulating tumorigenesis and development of lung cancer (Review).",
+    "abstract": "Lung cancer is one of the most common and lethal malignant tumors. Currently, surgical resection is the most effective treatment for early-stage lung cancer, and often results in favorable recovery outcomes. Therefore, early detection and control of lung cancer occurrence, invasion and metastasis are crucial for improving patient survival rates. Identifying tumor markers for lung cancer plays a vital role in facilitating early detection and control of its progression. The GALNT family proteins are enzymes that regulate the initial step in mucin O-glycan synthesis. It has been revealed that the expression of polypeptide N-acetyl-galactosamine-transferase (GALNT) family members is dysregulated in various tumors, and is closely associated with tumorigenesis, tumor cell growth, metastasis, adhesion, and serves as an important early indicator of tumor development. The present review compiles and analyzes findings concerning the role of GALNT family proteins in regulating lung cancer, with the goals of elucidating their mechanisms in lung cancer occurrence and progression and providing insights for improving the prognosis and therapeutic treatment of patients with lung cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42397032",
+    "pmid": "42397032",
+    "pmcid": "PMC13488855",
+    "doi": "10.1158/2326-6066.cir-26-0009",
+    "year": "2026",
+    "first_publication_date": "2026-09-01",
+    "journal": "Cancer immunology research",
+    "title": "CAR T Cells Targeting O-Glycosylated Fibronectin Exhibit Potent Cytolytic Activity and Combine with Tumoral Toll-Like Receptor Agonism to Overcome Tumor Resistance.",
+    "abstract": "Tumors remodel the extracellular matrix (ECM) and glycosylation, yielding epitopes with restricted or limited detectability in normal adult tissues. In this study, we evaluated the O-glycosylated type III connecting segment domain of fibronectin (Tn-FN) as a chimeric antigen receptor (CAR) T-cell target. FDC6-BBζ CAR T cells recognizing Tn-FN were benchmarked against extra domain B-FN-targeted L19-BBζ and Tn-MUC1-targeted 5E5-BBζ. FDC6-BBζ mediated robust, antigen-dependent activation and cytotoxicity, outperforming L19-BBζ and matching 5E5-BBζ in vitro and in NOD/SCID gamma xenografts of prostate cancer. FDC6-BBζ and 5E5-BBζ CAR T cells achieved durable tumor control with increased intratumoral CD3+ infiltration and reduced tumor-collagen overlap. Cytotoxicity required an intact tumor IFNγ receptor 1 (IFNγR1); L19-BBζ further depended on Fas, whereas FDC6-BBζ and 5E5-BBζ were less Fas-dependent. Tumoral Toll-like receptor (TLR) 2/6 or TLR4 agonism restored FDC6-BBζ killing of IFNγR1-deficient targets and induced broad inflammatory and stress-response programs. Pharmacologic perturbation implicated caspase-dependent mechanisms and a contribution from inflammasome-linked signaling, whereas ferroptosis blockade did not abrogate restored killing. These findings establish Tn-FN as a glycoform-restricted, ECM-derived CAR target and show that innate agonists can reprogram tumor state to overcome resistance from impaired IFNγ signaling.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41407774",
+    "pmid": "41407774",
+    "pmcid": "PMC12715231",
+    "doi": "10.1038/s41598-025-27197-1",
+    "year": "2025",
+    "first_publication_date": "2025-12-17",
+    "journal": "Scientific reports",
+    "title": "Bioinformatic analysis of glycosylation-related genes in intervertebral disc degeneration and their roles in immune infiltration and diagnostic models.",
+    "abstract": "Intervertebral disc degeneration (IDD) severely impacts patients' quality of life. Elucidating IDD's molecular mechanisms is crucial for developing effective diagnostics and therapeutics. Integrating multiple IDD gene expression datasets using bioinformatics identified 25 glycosylation-related differentially expressed genes (GRDEGs). We analyzed their biological functions and regulatory networks in IDD using GO, KEGG, GSEA, and WGCNA. An IDD diagnostic LASSO regression model was constructed and validated. Immune cell infiltration analysis using CIBERSORT/ssGSEA divided IDD samples into subtypes based on glycosylation scores, exploring the immune microenvironment's influence on heterogeneity. We explored regulatory networks involving transcription factors, miRNAs, RNA-binding proteins, and drugs affecting key genes. 25 GRDEGs were identified from 625 glycosylation-related genes (GRGs), and 9 hub genes were further screened by WGCNA to clarify their biological functions and regulatory networks. The diagnostic model based on 7 key genes performed well in the training and validation sets. In addition, Spearman correlation analysis showed that 6 key genes (MAN2B2, MAN1A1, CHI3L1, PLOD2, RAPGEF5, GLA) were significantly associated with immune cell infiltration, including Eosinophils, Dendritic cells, Macrophages M0, and T regulatory cells. Three key genes (MAN2B2, GLA, CHI3L1) significantly affected the differences between high and low glycosylation score subtypes in the immune microenvironment. In addition, regulatory networks, including 49 transcription factors, 32 miRNAs, 116 RNA-binding proteins, and 20 potential drugs, were identified. This study explored the characteristics of glycosylation-related genes in IDD and their potential association with immune infiltration, providing preliminary insights that may inform future research on diagnostic biomarkers and therapeutic targets.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38480743",
+    "pmid": "38480743",
+    "pmcid": "PMC10937957",
+    "doi": "10.1038/s41522-024-00495-8",
+    "year": "2024",
+    "first_publication_date": "2024-03-13",
+    "journal": "NPJ biofilms and microbiomes",
+    "title": "Intestinal dual-specificity phosphatase 6 regulates the cold-induced gut microbiota remodeling to promote white adipose browning.",
+    "abstract": "Gut microbiota rearrangement induced by cold temperature is crucial for browning in murine white adipose tissue. This study provides evidence that DUSP6, a host factor, plays a critical role in regulating cold-induced gut microbiota rearrangement. When exposed to cold, the downregulation of intestinal DUSP6 increased the capacity of gut microbiota to produce ursodeoxycholic acid (UDCA). The DUSP6-UDCA axis is essential for driving Lachnospiraceae expansion in the cold microbiota. In mice experiencing cold-room temperature (CR) transitions, prolonged DUSP6 inhibition via the DUSP6 inhibitor (E/Z)-BCI maintained increased cecal UDCA levels and cold-like microbiota networks. By analyzing DUSP6-regulated microbiota dynamics in cold-exposed mice, we identified Marvinbryantia as a genus whose abundance increased in response to cold exposure. When inoculated with human-origin Marvinbryantia formatexigens, germ-free recipient mice exhibited significantly enhanced browning phenotypes in white adipose tissue. Moreover, M. formatexigens secreted the methylated amino acid Nε-methyl-L-lysine, an enriched cecal metabolite in Dusp6 knockout mice that reduces adiposity and ameliorates nonalcoholic steatohepatitis in mice. Our work revealed that host-microbiota coadaptation to cold environments is essential for regulating the browning-promoting gut microbiome.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39825074",
+    "pmid": "39825074",
+    "pmcid": "PMC11748638",
+    "doi": "10.1038/s42003-024-07383-z",
+    "year": "2025",
+    "first_publication_date": "2025-01-17",
+    "journal": "Communications biology",
+    "title": "Mechanisms and therapeutic implications of gene expression regulation by circRNA-protein interactions in cancer.",
+    "abstract": "Circular RNAs (circRNAs) have garnered substantial attention due to their distinctive circular structure and gene regulatory functions, establishing them as a significant class of functional non-coding RNAs in eukaryotes. Studies have demonstrated that circRNAs can interact with RNA-binding proteins (RBPs), which play crucial roles in tumorigenesis, metastasis, and drug response in cancer by influencing gene expression and altering the processes of tumor initiation and progression. This review aims to summarize the recent advances in research on circRNA-protein interactions (CPIs) and discuss the functions and mode of action of CPIs at various stages of gene expression, including transcription, splicing, translation, and post-translational modifications in the context of cancer. Additionally, we explore the role of CPIs in tumor drug resistance to gain a deeper understanding of their potential applications in the development of new anti-cancer therapeutic approaches.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40959491",
+    "pmid": "40959491",
+    "pmcid": "PMC12433869",
+    "doi": "10.3389/fcvm.2025.1619018",
+    "year": "2025",
+    "first_publication_date": "2025-09-01",
+    "journal": "Frontiers in cardiovascular medicine",
+    "title": "Interleukin family in vascular calcification: molecular mechanisms and therapeutic perspectives.",
+    "abstract": "Vascular calcification (VC), characterized by pathological calcium deposition in arterial walls, is a major contributor to cardiovascular morbidity in chronic inflammatory diseases such as atherosclerosis, chronic kidney disease (CKD), and diabetes. Emerging evidence underscores the pivotal role of interleukin (IL) family cytokines in modulating VC through dual pro- and anti-calcific mechanisms. Pro-inflammatory IL members, including IL-1β, IL-6, IL-17A, and IL-29, drive osteogenic transdifferentiation of vascular smooth muscle cells (VSMCs) by activating pathways such as NF-κB, STAT3, NLRP3 inflammasomes, and Wnt/β-catenin. These pathways upregulate osteogenic markers (e.g., Runx2, BMP-2) and promote oxidative stress, matrix remodeling, and pyroptosis. Conversely, anti-inflammatory cytokines like IL-10 counteract calcification by suppressing inflammatory signaling, enhancing autophagy, and restoring mineral homeostasis. This review highlights the dynamic interplay between IL cytokines, metabolic dysregulation, and epigenetic modifications in VC pathogenesis. It advocates for multi-target approaches, such as combining TYK2/STAT3 inhibition with metabolic reprogramming, to disrupt pathological crosstalk. Future research must address spatiotemporal heterogeneity in IL signaling and optimize therapeutic specificity to translate mechanistic insights into clinical applications. Harnessing the IL family's dual roles offers transformative potential for mitigating VC while preserving immune integrity.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39859496",
+    "pmid": "39859496",
+    "pmcid": "PMC11766332",
+    "doi": "10.3390/ijms26020783",
+    "year": "2025",
+    "first_publication_date": "2025-01-17",
+    "journal": "International journal of molecular sciences",
+    "title": "Glycosylation Pathways Targeted by Deregulated miRNAs in Autism Spectrum Disorder.",
+    "abstract": "Autism Spectrum Disorder (ASD) is a complex condition with a multifactorial aetiology including both genetic and epigenetic factors. MicroRNAs (miRNAs) play a role in ASD and may influence metabolic pathways. Glycosylation (the glycoconjugate synthesis pathway) is a necessary process for the optimal development of the central nervous system (CNS). Congenital Disorders of Glycosylation (CDGs) (CDGs) are linked to over 180 genes and are predominantly associated with neurodevelopmental disorders (NDDs) including ASD. From a literature search, we considered 64 miRNAs consistently deregulated in ASD patients (ASD-miRNAs). Computational tools, including DIANA-miRPath v3.0 and TarBase v8, were employed to investigate the potential involvement of ASD-miRNAs in glycosylation pathways. A regulatory network constructed through miRNet 2.0 revealed the involvement of these miRNAs in targeting genes linked to glycosylation. Protein functions were further validated through the Human Protein Atlas. A total of twenty-five ASD-miRNAs were identified, including nine miRNAs that were differentially expressed in cells or brain tissue in ASD patients and associated with glycosylation pathways, specifically protein N- and O-glycosylation and glycosaminoglycan biosynthesis (heparan sulfate). A number of CDG genes and/or ASD-risk genes, including DOLK, GALNT2, and EXT1, were identified as targets, along with validated interactions involving four key miRNAs (hsa-miR-423-5p, hsa-miR-30c-5p, hsa-miR-195-5p, and hsa-miR-132-5p). B4GALT1, an ASD susceptibility gene, emerged as a central regulatory hub, reinforcing the link between glycosylation and ASD. In sum, the evidence presented here supports the hypothesis that ASD-miRNAs mediate the epigenetic regulation of glycosylation, thus unveiling possible novel patho-mechanisms underlying ASD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42195405",
+    "pmid": "42195405",
+    "pmcid": "PMC13208496",
+    "doi": "10.3390/life16050850",
+    "year": "2026",
+    "first_publication_date": "2026-05-20",
+    "journal": "Life (Basel, Switzerland)",
+    "title": "Machine Learning-Based Identification of Candidate Serum miRNA Features for Pan-Cancer and Cancer Type Classification.",
+    "abstract": "MicroRNA (miRNA) regulation plays a pivotal role in intracellular gene expression. Analysis of miRNA profiles can provide critical insights into disease states. As cancer-associated molecules reported in previous studies, miRNAs may serve as candidate classificatory features for exploratory cancer classification. This research analyzed serum miRNA data from patients with 13 solid cancer types and individuals without cancer. The study comprised two distinct analyses: first, stratifying the dataset into cancer and non-cancer groups to identify miRNAs differentially represented in cancer patients; and second, subdividing the cancer patient data into 13 predefined solid-cancer types to identify candidate miRNA features that discriminate among these cancer types. We employed seven feature-ranking algorithms to evaluate miRNA contributions in both analyses and generate feature lists. Each list was examined using an incremental feature selection method to extract essential miRNAs and build good-performing classification models. Several candidate miRNAs were identified for distinguishing pan-cancer samples from non-cancer ones: miR-4783-3p has been linked to associated with the regulation of endocrine cell differentiation, and miR-663a has been reported in hepatocellular carcinoma and thyroid carcinoma. The analysis also highlighted miRNAs that differentiate solid cancer types, including miR-629-3p, reported to be upregulated in lung and breast cancer, and miR-6087, reported to be downregulated in osteosarcoma and bladder cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT3\" OR \"Tumoral calcinosis, hyperphosphatemic, familial, 1\"",
+    "query.intr": "\"lysine\" OR \"L-lysine\" OR \"lysina\" OR \"L-Lysin\" OR \"lysinum\" OR \"Lysine acid\" OR \"(2S)-2,6-diaminohexanoic acid\" OR \"(S)-lysine\" OR \"6-ammonio-L-norleucine\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "996d5633ef7477f44b794cacbf4fbbb67c39f5b4655fbbbb426d73e02e93746b",
+   "fetched_at_utc": "2026-11-20T17:55:46Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,440 @@
+{
+ "pair_id": "Q0193",
+ "gene": "MPI",
+ "intervention_id": "N:1227",
+ "intervention_name": "mannose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "P34949",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": true,
+  "protein_names": {
+   "alternative": [
+    "Phosphohexomutase",
+    "Phosphomannose isomerase"
+   ],
+   "alternative_short": [
+    "PMI"
+   ],
+   "recommended": "Mannose-6-phosphate isomerase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "PMI1"
+  ],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1B"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4208",
+  "chebi_label": "D-mannopyranose",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "MPI gene",
+   "MPI deficiency",
+   "Mannose-6-phosphate isomerase",
+   "PMI1",
+   "Phosphohexomutase",
+   "Phosphomannose isomerase"
+  ],
+  "intervention_terms": [
+   "mannose",
+   "D-mannopyranose",
+   "D-Mannose",
+   "Seminose",
+   "Carubinose",
+   "mannopyranose",
+   "(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol"
+  ],
+  "condition_terms": [
+   "MPI gene",
+   "MPI deficiency",
+   "Congenital disorder of glycosylation 1B"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"MPI gene\" OR \"MPI deficiency\" OR \"Mannose-6-phosphate isomerase\" OR \"PMI1\" OR \"Phosphohexomutase\" OR \"Phosphomannose isomerase\") AND TITLE_ABS:(\"mannose\" OR \"D-mannopyranose\" OR \"D-Mannose\" OR \"Seminose\" OR \"Carubinose\" OR \"mannopyranose\" OR \"(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 326,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "1c355ad7c4d563dde8d5fd5d287abe994bbe0002175bee6c26db072f5a317cc9",
+   "fetched_at_utc": "2026-11-20T17:43:59Z"
+  },
+  "q2": {
+   "status": "not_run",
+   "message": "Q1 returned 15 records, the full page of 15"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42376639",
+    "pmid": "42376639",
+    "pmcid": "PMC13311135",
+    "doi": "10.1016/j.ymgmr.2026.101329",
+    "year": "2026",
+    "first_publication_date": "2026-06-17",
+    "journal": "Molecular genetics and metabolism reports",
+    "title": "Management of pregnancy and outcomes in a woman with mannose-6-phosphate isomerase deficiency (MPI-CDG).",
+    "abstract": "Congenital Disorder of Glycosylation type Ib (MPI-CDG) is a rare autosomal recessive metabolic disorder caused by deficiency of mannose-6-phosphate isomerase, resulting in impaired N-glycosylation. Unlike other CDG subtypes, MPI-CDG is not associated with neurodevelopmental impairment and is effectively treated with oral D-mannose supplementation. However, evidence guiding management during pregnancy is scarce, and D-mannose is generally avoided due to limited safety data. We describe the long-term course and pregnancy outcomes of a woman diagnosed with MPI-CDG in infancy. She was treated with oral D-mannose throughout childhood with good clinical response but demonstrated intermittent non-compliance in adulthood, complicated by hepatic fibrosis, protein-losing enteropathy, osteoporosis, anaemia, and musculoskeletal manifestations. She had two pregnancies without D-mannose supplementation. The first pregnancy was complicated by microcytic anaemia, hypoalbuminemia, pregnancy-induced cholestasis, and emergency caesarean section. A male infant was delivered and later diagnosed with Hirschsprung disease, requiring surgical correction with good outcome. Postpartum assessment of the mother demonstrated progression of liver disease to cirrhosis (F4). The second pregnancy proceeded with fewer complications and resulted in emergency caesarean delivery of a healthy female infant with normal postnatal glucose control and growth. This case contributes to the limited literature on pregnancy in MPI-CDG and illustrates that successful pregnancies are possible despite advanced multisystem disease and cessation of D-mannose therapy. It highlights the importance of multidisciplinary care, close hepatic and nutritional monitoring, and the need for further studies to clarify the safety and role of D-mannose supplementation during pregnancy.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41172867",
+    "pmid": "41172867",
+    "pmcid": "",
+    "doi": "10.1016/j.ymgme.2025.109269",
+    "year": "2025",
+    "first_publication_date": "2025-10-28",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Oral D-mannose therapy during pregnancy in a woman with MPI-CDG: A case report and management review.",
+    "abstract": "Mannose 6-phosphate isomerase deficiency is a rare disorder of N-glycosylation leading to impaired coagulation, enteropathy, hypoglycemia and liver disease. D-mannose is the only available treatment. We report the case of a pregnant woman with MPI-CDG and the management of D-mannose therapy during pregnancy. D-mannose was discontinued at 6 weeks' gestation, due to the potential fetal toxicity observed particularly in animal models, but severe digestive symptoms and hypoglycemia relapsed. We decided to readminister D-mannose therapy at 10 weeks' gestation although data on teratogenecity in humans are lacking. Symptoms resolved rapidly when D-mannose was resumed. Monitoring of transferrin glycoforms profile and coagulation parameters allowed to gradually increase D-mannose dosage throughout pregnancy. The patient delivered at 38 weeks' gestation after an intrauterine growth retardation was noted. The infant was 2.390 kg at birth with a low Apgar score but rapidly recovered. Low dose D-mannose treatment administered from 10 weeks' gestation could be a safe option for women with MPI-CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "PPR",
+    "id": "PPR1342556",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.64898/2026.10.12.758442",
+    "year": "2026",
+    "first_publication_date": "2026-10-13",
+    "journal": "bioRxiv",
+    "title": "Zm PMI3 phosphomannose isomerase kinetics is associated with natural variation of water-soluble carbohydrate content in mature maize stem",
+    "abstract": "Mature maize stems accumulate substantial amounts of water-soluble carbohydrates (WSC) providing an accessible carbon pool for industrial bioconversion. However, the genetic factors controlling WSC reserves under field conditions remain poorly resolved. In this study, we quantified total WSC including glucose, fructose, sucrose contents in the internode below the first ear of a genetically diverse maize panel at physiological maturity and associated trait variation with genome-wide SNP data. The panel displayed extensive variation in stem WSCs content, with values ranging up to 50.4 % of dry weight. Genome-wide association mapping identified 20 quantitative trait loci associated with individual sugars or total WSC content. One fructose associated region contained two adjacent gene annotations predicted to encode fragments of a phosphomannose isomerase. Sequence comparison, cDNA amplification and protein structure prediction supported a unified gene model, here designated as ZmPMI3 . Biochemical characterization showed Zm PMI3 catalyzes the reversible conversion between mannose-6-phosphate and fructose-6-phosphate, a central reaction in carbohydrate metabolism. Natural protein haplotypes with distinct kinetic properties were identified correlating with significant differences in stem WSC content. Together, these findings identify Zm PMI3 as a candidate contributor to natural variation in maize stem carbohydrate reserves, potentially through altered hexose-phosphate partitioning.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42671756",
+    "pmid": "42671756",
+    "pmcid": "PMC13687167",
+    "doi": "10.1007/s11010-026-05713-9",
+    "year": "2026",
+    "first_publication_date": "2026-08-31",
+    "journal": "Molecular and cellular biochemistry",
+    "title": "Distinct molecular adaptations underlie convergent phenotypic responses to mannose in normal and metastatic melanocytes.",
+    "abstract": "Mannose has emerged as a promising metabolic modulator capable of impairing tumor growth in phosphomannose isomerase (PMI)-deficient cancers. However, the molecular adaptations underlying the response of melanoma cells to mannose remain poorly understood. Here, we compared the phenotypic, proteomic, and phosphoproteomic responses of normal melanocytes (Melan-A) and metastatic melanoma cells (B16F10) cultured in glucose- or mannose-containing media. Both cell types exhibited similar phenotypic responses to mannose, including reduced growth, altered lactate production, and increased accumulation of acidic vesicles. Despite these shared phenotypes, proteomic and phosphoproteomic analyses revealed markedly distinct molecular adaptations. Mannose induced modest proteomic changes in normal melanocytes but extensive remodeling in metastatic melanoma cells, accompanied by profound phosphoregulatory remodeling. Substrate enrichment analysis based on curated signaling interactions identified phosphosubstrate signatures associated with predominantly homeostatic regulatory programs in normal melanocytes, whereas metastatic cells exhibited phosphosubstrate signatures associated with stress-responsive, survival, cell-cycle, and ubiquitin-mediated regulatory programs. Collectively, our findings demonstrate that similar phenotypic responses to mannose arise from fundamentally distinct molecular programs, highlighting cellular context as a key determinant of the adaptive response to mannose-induced metabolic stress in melanoma.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "39587456",
+    "pmid": "39587456",
+    "pmcid": "PMC11629371",
+    "doi": "10.1021/acs.jproteome.4c00998",
+    "year": "2024",
+    "first_publication_date": "2024-11-26",
+    "journal": "Journal of proteome research",
+    "title": "Correction to \"Mannose-6-Phosphate Isomerase Functional Status Shapes a Rearrangement in the Proteome and Degradome of Mannose-Treated Melanoma Cells\".",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Published Erratum",
+     "correction"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42182074",
+    "pmid": "42182074",
+    "pmcid": "PMC13196432",
+    "doi": "10.1016/j.jot.2026.101103",
+    "year": "2026",
+    "first_publication_date": "2026-05-13",
+    "journal": "Journal of orthopaedic translation",
+    "title": "Osteocytic Pink1/Prkn modulates M6P metabolism and contributes to GC-induced bone loss.",
+    "abstract": "Background Glucocorticoid-induced osteoporosis (GIOP) is largely driven by osteocyte dysfunction, which disrupts the balance between bone formation and bone resorption. The Pink1/Prkn-mediated mitophagy pathway plays a crucial role in maintaining mitochondrial and metabolic homeostasis in osteocytes; however, its involvement in GIOP remains unclear. Methods Osteocyte-specific Pink1 and Prkn conditional knockout mice (Dmp1 cre Pink1 fl/fl and Dmp1 cre Prkn fl/fl ) were generated to investigate the role of osteocytic Pink1/Prkn in bone homeostasis under glucocorticoid (GC) exposure. Micro-computed tomography, histological analyses, transcriptomic and metabolomic profiling, and osteocyte-osteoblast/osteoclast co-culture assays were performed to evaluate skeletal phenotypes and metabolic alterations. Results Deletion of Pink1 or Prkn in osteocytes did not affect bone mass under basal conditions but significantly aggravated GC-induced bone loss. Osteocytic Pink1/Prkn deficiency was associated with enhanced osteoclast activation and impaired osteoblast function. Integrated transcriptomic and metabolomic analyses indicated marked alterations in glycolytic and mannose-related metabolism, including a consistent reduction in mannose-6-phosphate (M6P) accompanied by reduced expression of its key biosynthetic enzyme, phosphomannose isomerase (MPI). Functionally, supplementation with exogenous M6P restored the osteoclast-osteoblast balance in Pink1/Prkn-deficient osteocytes in vitro. In vivo, D-mannose supplementation alleviated GC-induced bone loss in both osteocytic Pink1/Prkn knockout and wild-type mice. Conclusion These findings identify a previously unrecognized potential Pink1/Prkn-MPI-M6P metabolic axis that can contribute to osteocyte function under GC stress and highlight mannose/M6P metabolism as a potential therapeutic target for glucocorticoid-induced osteoporosis. The translational potential of this article This study identifies a previously unrecognized Pink1/Prkn-MPI-M6P metabolic axis in osteocytes that protects against glucocorticoid-induced bone loss. By linking mitochondrial quality control to mannose metabolism and osteocyte-mediated regulation of bone remodeling, our findings provide mechanistic insight into the pathogenesis of glucocorticoid-induced osteoporosis. Importantly, the observation that D-mannose supplementation alleviates bone loss suggests that targeting mannose/M6P metabolism may represent a novel therapeutic strategy for preventing or treating GIOP.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "40962549",
+    "pmid": "40962549",
+    "pmcid": "",
+    "doi": "10.3760/cma.j.cn112140-20250513-00403",
+    "year": "2025",
+    "first_publication_date": "2025-10-01",
+    "journal": "Zhonghua er ke za zhi = Chinese journal of pediatrics",
+    "title": "[Clinical characteristics and D-mannose treatment outcomes in 5 children with mannose phosphate isomerase-congenital disorders of glycosylation].",
+    "abstract": "Objective: To analyze the clinical characteristics of mannose phosphate isomerase-congenital disorders of glycosylation (MPI-CDG) and evaluated the outcomes following D-mannose treatment. Methods: This case-series study analyzed clinical manifestations, laboratory findings, imaging results, genetic data, and outcomes after D-mannose therapy in 5 children with MPI-CDG diagnosed at the Children's Hospital of Fudan University between December 2014 and December 2024. Results: The age of onset ranged from 0.3 to 0.4 years in all 5 children, who initially presented with diarrhea and hypoglycemia. Associated manifestations included short stature (3 cases), anemia (3 cases), splenomegaly (3 cases), hepatomegaly (4 cases), elevated transaminases (4 cases), and hypoalbuminemia (4 cases). Liver pathology revealed hepatic fibrosis in 3 cases. Genetic testing identified 8 variants in the MPI gene, including 2 novel variants. Following D-mannose treatment, diarrhea and hypoglycemia resolved within 1-2 weeks in all children, with concurrent improvement in anemia. Notably except for Patient 1, who developed progressive splenomegaly, worsening hepatic fibrosis, and portal hypertension despite persistently normal transaminase and albumin levels, the other 4 children showed improvement in transaminase levels, resolution of hypoalbuminemia and amelioration of imaging abnormalities. Conclusions: MPI-CDG typically manifests in infancy with diarrhea and hypoglycemia, often accompanied by multi-system involvement. D-mannose treatment significantly improves metabolic abnormalities and most organ damages. However, close surveillance of liver status is warranted due to the risk of hepatic fibrosis progression in some cases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "English Abstract",
+     "Case Reports"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "39932273",
+    "pmid": "39932273",
+    "pmcid": "PMC11898738",
+    "doi": "10.1128/mbio.03609-24",
+    "year": "2025",
+    "first_publication_date": "2025-02-11",
+    "journal": "mBio",
+    "title": "Borrelial phosphomannose isomerase as a cell surface localized protein that retains enzymatic activity and promotes host-pathogen interaction.",
+    "abstract": "All organisms produce an intracellular Zn2+-dependent enzyme, phosphomannose isomerase (PMI) or mannose-6 phosphate isomerase, that catalyzes the reversible conversion of mannose-6-phosphate and fructose-6-phosphate during sugar metabolism and polysaccharide biosynthesis. Unexpectedly, we discovered an additional PMI function in Borrelia burgdorferi, the pathogen of Lyme disease, where the enzyme is localized on the cell surface and binds to collagen IV-a host extracellular matrix component predominantly found in the skin. The AlphaFold 3-based structural model of B. burgdorferi PMI (BbPMI) retains the active site with tetrahedrally-coordinated Zn2+ seen in other PMIs of known structure, residing in an elongated crevice. Ligand docking shows that the crevice can accommodate the tip trisaccharide moiety of a glycosylated asparagine residue on the collagen IV 7S domain. Low doses of a well-known PMI benzoisothiazolone inhibitor impair the growth of diverse strains of B. burgdorferi in culture, but not other tested Gram-negative or Gram-positive pathogens. Borrelia cells are even more susceptible to several other structurally related benzoisothiazolone analogs. The passive transfer of anti-BbPMI antibodies in ticks can impact spirochete transmission to mice, while the treatment of collagen IV-containing murine skin with PMI inhibitors impairs spirochete infectivity. Taken together, these results highlight a newly discovered role for BbPMI in mediating host-pathogen interactions during the spirochete infectivity process. In turn, this discovery offers an opportunity for the development of a novel therapeutic strategy to combat Lyme disease by preventing the BbPMI interaction with its host receptor, collagen IV. Importance All organisms produce an intracellular enzyme, phosphomannose isomerase (PMI), that converts specific sugars during metabolism. Unexpectedly, we discovered an additional PMI function in Borrelia burgdorferi, the Lyme disease pathogen, where the enzyme is localized on the cell surface and binds to collagen IV-a host extracellular molecule mainly found in the skin. Low doses of PMI chemical inhibitors impair the growth of diverse strains of B. burgdorferi in culture, but not other tested bacterial pathogens. The passive transfer of anti-BbPMI antibodies in ticks can impact B. burgdorferi transmission to mice, while the treatment of collagen IV-containing murine skin with PMI inhibitors impairs infectivity. Taken together, these results highlight a newly discovered role for BbPMI in mediating host-pathogen interactions during infection. In turn, this discovery offers an opportunity for the development of a novel therapeutic strategy to combat Lyme disease by preventing BbPMI function and interaction with host collagen IV.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "38459021",
+    "pmid": "38459021",
+    "pmcid": "PMC10923791",
+    "doi": "10.1038/s41467-024-46415-4",
+    "year": "2024",
+    "first_publication_date": "2024-03-08",
+    "journal": "Nature communications",
+    "title": "PMI-controlled mannose metabolism and glycosylation determines tissue tolerance and virus fitness.",
+    "abstract": "Host survival depends on the elimination of virus and mitigation of tissue damage. Herein, we report the modulation of D-mannose flux rewires the virus-triggered immunometabolic response cascade and reduces tissue damage. Safe and inexpensive D-mannose can compete with glucose for the same transporter and hexokinase. Such competitions suppress glycolysis, reduce mitochondrial reactive-oxygen-species and succinate-mediated hypoxia-inducible factor-1α, and thus reduce virus-induced proinflammatory cytokine production. The combinatorial treatment by D-mannose and antiviral monotherapy exhibits in vivo synergy despite delayed antiviral treatment in mouse model of virus infections. Phosphomannose isomerase (PMI) knockout cells are viable, whereas addition of D-mannose to the PMI knockout cells blocks cell proliferation, indicating that PMI activity determines the beneficial effect of D-mannose. PMI inhibition suppress a panel of virus replication via affecting host and viral surface protein glycosylation. However, D-mannose does not suppress PMI activity or virus fitness. Taken together, PMI-centered therapeutic strategy clears virus infection while D-mannose treatment reprograms glycolysis for control of collateral damage.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "38518553",
+    "pmid": "38518553",
+    "pmcid": "",
+    "doi": "10.1016/j.enzmictec.2024.110427",
+    "year": "2024",
+    "first_publication_date": "2024-03-18",
+    "journal": "Enzyme and microbial technology",
+    "title": "Biosynthesis of mannose from glucose via constructing phosphorylation-dephosphorylation reactions in Escherichia coli.",
+    "abstract": "d-mannose has been widely used in food, medicine, cosmetic, and food-additive industries. To date, chemical synthesis or enzymatic conversion approaches based on iso/epimerization reactions for d-mannose production suffered from low conversion rate due to the reaction equilibrium, necessitating intricate separation processes for obtaining pure products on an industrial scale. To circumvent this challenge, this study showcased a new approach for d-mannose synthesis from glucose through constructing a phosphorylation-dephosphorylation pathway in an engineered strain. Specifically, the gene encoding phosphofructokinase (PfkA) in glycolytic pathway was deleted in Escherichia coli to accumulate fructose-6-phosphate (F6P). Additionally, one endogenous phosphatase, YniC, with high specificity to mannose-6-phosphate, was identified. In ΔpfkA strain, a recombinant synthetic pathway based on mannose-6-phosphate isomerase and YniC was developed to direct F6P to mannose. The resulting strain successfully produced 25.2 g/L mannose from glucose with a high conversion rate of 63% after transformation for 48 h. This performance surpassed the 15% conversion rate observed with 2-epimerases. In conclusion, this study presents an efficient method for achieving high-yield mannose synthesis from cost-effective glucose.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "39420811",
+    "pmid": "39420811",
+    "pmcid": "PMC11536439",
+    "doi": "10.1021/acs.jproteome.4c00705",
+    "year": "2024",
+    "first_publication_date": "2024-10-18",
+    "journal": "Journal of proteome research",
+    "title": "Mannose-6-Phosphate Isomerase Functional Status Shapes a Rearrangement in the Proteome and Degradome of Mannose-Treated Melanoma Cells.",
+    "abstract": "Metabolic reprogramming is a ubiquitous feature of transformed cells, comprising one of the hallmarks of cancer and enabling neoplastic cells to adapt to new environments. Accumulated evidence reports on the failure of some neoplastic cells to convert mannose-6-phosphate into fructose-6-phosphate, thereby impairing tumor growth in cells displaying low levels of mannose-6-phosphate isomerase (MPI). Thus, we performed functional analyses and profiled the proteome landscape and the repertoire of substrates of proteases (degradome) of melanoma cell lines with distinct mutational backgrounds submitted to treatment with mannose. Our results suggest a significant rearrangement in the proteome and degradome of melanoma cell lines upon mannose treatment including the activation of catabolic pathways (such as protein turnover) and differences in protein N-terminal acetylation. Even though MPI protein abundance and gene expression status are not prognostic markers, perturbation in the network caused by an exogenous monosaccharide source (i.e., mannose) significantly affected the downstream interconnected biological circuitry. Therefore, as reported in this study, the proteomic/degradomic mapping of mannose downstream effects due to the metabolic rewiring caused by the functional status of the MPI enzyme could lead to the identification of specific molecular players from affected signaling circuits in melanoma.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41366679",
+    "pmid": "41366679",
+    "pmcid": "PMC12801476",
+    "doi": "10.1186/s12934-025-02886-8",
+    "year": "2025",
+    "first_publication_date": "2025-12-09",
+    "journal": "Microbial cell factories",
+    "title": "Rewiring central metabolism in Komagataella phaffii for efficient mannose synthesis.",
+    "abstract": "Background Mannose has wide-ranging applications but microbial fermentation remains underdeveloped compared to biotransformation for its production. The yeast Komagataella phaffii stands out as a premier synthetic biology platform, renowned for its safety profile and exceptional suitability for high-density fermentation. This established chassis organism is ideally positioned for large-scale mannose production through targeted rewiring of its mannose biosynthetic pathway via metabolic engineering. Results K. phaffii was metabolically engineered for efficient mannose production using a dual carbon source system: glycerol for biomass generation and glucose for mannose synthesis. To redirect carbon flux toward fructose-6-phosphate (F6P) accumulation at the glycolytic node, glycolytic flux was attenuated by knocking out the phosphofructokinase II (pfk2) gene and downregulating phosphofructokinase I (pfk1). Simultaneously, pentose phosphate pathway flux was reduced by downregulating glucose-6-phosphate dehydrogenase (zwf1). To enhance mannose biosynthesis, conversion of F6P into mannose was promoted by suppressing phosphomannose isomerase (PAS_chr3_1115) and overexpressing the Escherichia coli-derived phosphatase gene yniC. Additionally, three genes involved in arabinitol and ribitol production (PAS_chr2-2_0019, PAS_chr4_0754, and PAS_chr4_0988) were deleted to suppress byproduct accumulation. The engineered strain achieved ~ 121.1 g/L mannose in high-cell-density, fed-batch fermentation, representing the highest reported titer via microbial fermentation to date. Conclusions This study achieved efficient mannose production in K. phaffii by remodeling central metabolism. It not only offers a new route for mannose biosynthesis but also establishes a model framework for engineering K. phaffii to produce other high-value bioactive compounds.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "39315328",
+    "pmid": "39315328",
+    "pmcid": "PMC11417208",
+    "doi": "10.1016/j.aninu.2024.05.003",
+    "year": "2024",
+    "first_publication_date": "2024-06-29",
+    "journal": "Animal nutrition (Zhongguo xu mu shou yi xue hui)",
+    "title": "Establishing the link between D-mannose and juvenile grass carp (Ctenopharyngodon idella): Improved growth and intestinal structure associated with endoplasmic reticulum stress, mitophagy, and apical junctional complexes.",
+    "abstract": "D-mannose, essential for protein glycosylation, has been reported to have immunomodulatory effects and to maintain intestinal flora homeostasis. In addition to evaluating growth performance, we examined the impact of D-mannose on the structure of epithelial cells and apical junction complexes in the animal intestine. All 1800 grass carp (16.20 ± 0.01 g) were randomly divided into six treatments with six replicates of 50 fish each and fed with six different levels of D-mannose (0.52, 1.75, 3.02, 4.28, 5.50 and 6.78 g/kg diet) for 70 d. The study revealed that D-mannose increased feed intake (P < 0.001) but did not affect the percent weight gain (PWG), special growth rate, and feed conversion ratio (P > 0.05). D-mannose supplementation at 1.75 g/kg increased crude protein content in fish and lipid production value (P < 0.05). D-mannose supplementation at 4.28 g/kg increased intestinal length, intestinal weight and fold height of grass carp compared to the control group (P < 0.05). This improvement may be attributed to the phosphomannose isomerase (PMI)-mediated enhancement of glycolysis. This study found that D-mannose supplementation at 4.28 or 3.02 g/kg reduced serum diamine oxidase activity or D-lactate content (P < 0.05) and improved cellular and intercellular structures for the first time. The improvement of cellular redox homeostasis involves alleviating endoplasmic reticulum (ER) stress through the inositol-requiring enzyme 1 (IRE1), RNA-dependent protein kinase-like ER kinase (PERK), and activating transcription factor 6 (ATF6) signaling pathways. The alleviation of ER stress may be linked to the phosphomannomutase (PMM)-mediated enhancement of protein glycosylation. In addition, ubiquitin-dependent [PTEN-induced putative kinase 1 (PINK1)/Parkin] and ubiquitin-independent [BCL2-interacting protein 3-like (BNIP3L), BCL2-interacting protein 3 (BNIP3), and FUN14 domain containing 1 (FUNDC1)] mitophagy may play a role in maintaining cellular redox homeostasis. The enhancement of intercellular structures includes enhancing tight junction and adherent junction structures, which may be closely associated with the small Rho GTPase protein (RhoA)/the Rho-associated protein kinase (ROCK) signaling pathway. In conclusion, D-mannose improved intestinal cellular redox homeostasis associated with ER stress and mitophagy pathways, and enhanced intercellular structures related to tight junctions and adherent junctions. Furthermore, quadratic regression analysis of the PWG and intestinal reactive oxygen species content indicated that the optimal addition level of D-mannose for juvenile grass carp was 4.61 and 4.59 g/kg, respectively.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41570311",
+    "pmid": "41570311",
+    "pmcid": "",
+    "doi": "10.1139/gen-2025-0086",
+    "year": "2026",
+    "first_publication_date": "2026-01-01",
+    "journal": "Genome",
+    "title": "Identification and functional validation of key enzymes related to polysaccharide biosynthesis in Platycodon grandiflorus.",
+    "abstract": "Platycodon grandiflorus (Jacq.) A. DC., a herbaceous plant belonging to the Campanulaceae family, is recognized for its substantial medicinal properties, attributed to its rich composition of bioactive compounds, including polysaccharides, saponins, and flavonoids. The polysaccharide components have been shown to exhibit significant anti-obesity effects. However, there is a notable lack of research on the biosynthesis of polysaccharides in P. grandiflorus. This study aimed to identify and functionally validate key enzymes involved in the polysaccharide biosynthetic pathway of P. grandiflorus. Based on transcriptomic data, the researchers identified four genes associated with the polysaccharide biosynthetic pathway in P. grandiflorus, specifically including one phosphomannose isomerase gene (PgPMI), one phosphoglucose isomerase gene (PgGPI1), and two phosphomannose mutase genes (PgPMM1 and PgPMM2). The enzymatic activity of genes was verified in Escherichia coli, demonstrating that the recombinant PgPMI protein catalyzes the interconversion of mannose-6-phosphate and fructose-6-phosphate. Additionally, the recombinant PgPMM1 and PgPMM2 proteins were shown to catalyze the interconversion of mannose-1-phosphate and mannose-6-phosphate, while the recombinant PgGPI1 protein is capable of catalyzing the conversion of glucose-6-phosphate to fructose-6-phosphate. This study enhances knowledge of the polysaccharide biosynthetic pathway and underpins subsequent molecular research on polysaccharide metabolism and related physiology.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42084529",
+    "pmid": "42084529",
+    "pmcid": "PMC13274416",
+    "doi": "10.1128/aem.02439-25",
+    "year": "2026",
+    "first_publication_date": "2026-05-05",
+    "journal": "Applied and environmental microbiology",
+    "title": "Enhanced bacterial cellulose production from spent coffee grounds: a dual-strategy synergy via mannose metabolism and pellicle inoculation.",
+    "abstract": "Mannose constitutes a principal component in numerous biomass hemicelluloses; however, its utilization by the cellulose-producing bacterium Komagataeibacter xylinus is inefficient. Consequently, during biorefinery and the transformation of biomass rich in mannose for the production of the high-value biological product, bacterial cellulose (BC), the biomass components cannot be fully utilized, leading to resource wastage. Moreover, inappropriate discharge of the fermentation effluent may also result in environmental pollution. This study addressed the underutilization of mannose in spent coffee grounds (SCGs) by introducing a fusion vector expressing mannokinase and phosphomannose isomerase into K. xylinus ATCC 23770, thereby enhancing mannose utilization in this strain model. SCG was pretreated with concentrated sulfuric acid to disrupt crystalline structures, followed by enzymatic hydrolysis to extract saccharides. When culturing in SCG hydrolysate, BC pellicle-derived inoculum achieved 1.2-fold higher BC yield than broth inoculum, attributed to BC matrix protection. The engineered strain K. xylinus CGMCC 31806 demonstrated superior mannose assimilation, yielding 1.5-fold more BC than wild type in simulated SCG medium. In authentic SCG medium without extra nitrogen addition, BC production reached 3.80 g/L, a 1.2- to 2.5-fold increase. The obtained BC exhibited enhanced mechanical properties with 40-84% higher tensile strength and 20-75% increased Young's modulus. This study validates a dual strategy combining agro-waste valorization and targeted strain modification, establishing a collaborative optimization framework linking biomass feedstocks, microbial engineering, and bioprocessing for cost-effective BC production. Future research would utilize existing commercial high-yield strains to replicate the expression strategy of this fusion protein, in order to achieve truly efficient industrial production.IMPORTANCEThe inefficient utilization of mannose, a major hemicellulose component prevalent in biomass by Komagataeibacter xylinus represents a significant bottleneck in the sustainable, cost-effective bioproduction of bacterial cellulose (BC). This underutilization would lead to wasted resources and potential environmental pollution from fermentation effluents. The study directly addresses this critical challenge by pioneering a synergistic \"Feedstock-Strain-Process\" integration strategy in advancing BC industrialization. We demonstrate the significant impact of engineering K. xylinus for enhanced mannose assimilation coupled with optimized biorefinery of agro-industrial waste, taking mannose-rich spent coffee grounds, as the representative raw material. This integrated approach not only valorizes abundant agricultural waste streams significantly boosting BC yields under nutrient-limited conditions but also generates BC with superior mechanical properties. The study establishes an actionable blueprint for advancing BC industrialization through collaborative optimization of biomass feedstocks, targeted microbial engineering, and process innovation, aligning with the goals of the circular bioeconomy and sustainable material production.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"MPI gene\" OR \"MPI deficiency\" OR \"Congenital disorder of glycosylation 1B\"",
+    "query.intr": "\"mannose\" OR \"D-mannopyranose\" OR \"D-Mannose\" OR \"Seminose\" OR \"Carubinose\" OR \"mannopyranose\" OR \"(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "b3f837c4d98867fee72c7c0bb71a3e18f6750f23a5570fbe39aadf09bf882068",
+   "fetched_at_utc": "2026-11-20T17:44:00Z",
+   "terms_dropped": []
+  },
+  "n_studies": 1,
+  "studies": [
+   {
+    "nct_id": "NCT03404869",
+    "title": "Study of ORL-1M (D-mannose) in Patients With CDG-Ib",
+    "official_title": "Study of ORL-1M (D-mannose) in Patients With CDG-Ib",
+    "overall_status": "UNKNOWN",
+    "why_stopped": "",
+    "start_date": "2015-03-31",
+    "conditions": [
+     "CDG Ib"
+    ],
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "ORL-1M - D-mannose"
+     }
+    ],
+    "has_results": false,
+    "phases": [
+     "PHASE1",
+     "PHASE2"
+    ],
+    "study_type": "INTERVENTIONAL",
+    "brief_summary": "Study of ORL-1M in Patients With CDG-Ib"
+   }
+  ]
+ }
+}

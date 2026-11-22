@@ -1,0 +1,158 @@
+{
+ "pair_id": "Q0272",
+ "gene": "DHRSX",
+ "intervention_id": "N:1444",
+ "intervention_name": "selenium atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q8N5I4",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "DHRSXY",
+    "Dehydrogenase/reductase SDR family member on chromosome X",
+    "Dolichal reductase"
+   ],
+   "alternative_short": [],
+   "recommended": "Polyprenol dehydrogenase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "CXorf11",
+   "DHRS5X",
+   "SDR46C1",
+   "SDR7C6"
+  ],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1DD"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27568",
+  "chebi_label": "selenium atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "DHRSX",
+   "Polyprenol dehydrogenase",
+   "CXorf11",
+   "DHRS5X",
+   "SDR46C1",
+   "SDR7C6",
+   "DHRSXY",
+   "Dehydrogenase/reductase SDR family member on chromosome X",
+   "Dolichal reductase"
+  ],
+  "intervention_terms": [
+   "selenium atom",
+   "selenium",
+   "Selen",
+   "selenio",
+   "B-traxim se",
+   "Selsaf 2000"
+  ],
+  "condition_terms": [
+   "DHRSX",
+   "Congenital disorder of glycosylation 1DD"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"DHRSX\" OR \"Polyprenol dehydrogenase\" OR \"CXorf11\" OR \"DHRS5X\" OR \"SDR46C1\" OR \"SDR7C6\" OR \"DHRSXY\" OR \"Dehydrogenase/reductase SDR family member on chromosome X\" OR \"Dolichal reductase\") AND TITLE_ABS:(\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "1a8c9ac0d2b6696918c3af8224d2875ca7464b7b6dd88139460067a8f424249e",
+   "fetched_at_utc": "2026-11-20T18:05:25Z"
+  },
+  "q2": {
+   "query": "(\"DHRSX\" OR \"Polyprenol dehydrogenase\" OR \"CXorf11\" OR \"DHRS5X\" OR \"SDR46C1\" OR \"SDR7C6\" OR \"DHRSXY\" OR \"Dehydrogenase/reductase SDR family member on chromosome X\" OR \"Dolichal reductase\") AND (\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "854fcea4fa11ba6dd4c707718bbbc55de7babde73e025743a144543861f96566",
+   "fetched_at_utc": "2026-11-20T18:05:33Z"
+  },
+  "n_records": 2,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42145970",
+    "pmid": "42145970",
+    "pmcid": "PMC13179440",
+    "doi": "10.30498/ijb.2025.558422.4286",
+    "year": "2026",
+    "first_publication_date": "2026-04-01",
+    "journal": "Iranian journal of biotechnology",
+    "title": "Integrative Bioinformatics Analyses Reveal X Chromosome Inactivation Escape Genes Dosage Dysregulation Is the Primary Contributor to Turner Syndrome.",
+    "abstract": "Background Turner syndrome is a rare disorder resulting from abnormalities in the number or structure of a single X chromosome. It stands as the sole survivable monosomy observed in humans. Individuals affected by Turner syndrome commonly face significant complications, including impaired gonadal development, short stature, and intellectual disabilities. Despite extensive research, the complete understanding of the pathogenesis behind Turner syndrome remains elusive. Objectives This study aimed to elucidate the molecular mechanisms of Turner syndrome by identifying key X chromosome inactivation escape genes and exploring their potential contributions to genotype-phenotype correlations and therapeutic targets through integrative bioinformatics analyses. Materials and methods The study included three RNA-seq datasets, consisting of 72 patients with Turner syndrome and 58 individuals with normal cytogenetics. Differentially expressed gene analysis, protein-protein interaction network analysis, and functional enrichment analysis were conducted to ascertain hub genes. Furthermore, pivotal lncRNAs and transcription factors were identified through competitive endogenous RNA network analysis and transcription factor enrichment analyses. Results This study made a significant contribution by exploring the relationship between Turner syndrome genotypes and various phenotypes at the transcriptomic level. We found hub genes associated with hormone regulation, including growth hormone. Moreover, we highlighted 10 crucial X chromosome inactivation escape genes (ASMTL, CD99, DHRSX, EIF1AX, JPX, KDM5C, KDM6A, SLC25A6, XIST, and ZFX), which may serve as core pathogenic factors in Turner Syndrome. Additionally, based on our findings, we proposed certain drugs as potential new therapeutic strategies for Turner Syndrome. Conclusions Our study provides substantial evidence supporting the correlation between genotype and various phenotypes in Turner Syndrome. Furthermore, we shed light on the potential pathogenic significance of X chromosome inactivation escape genes. These findings open up new possibilities for therapeutic interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7163937",
+    "pmid": "",
+    "pmcid": "PMC7163937",
+    "doi": "",
+    "year": "2014",
+    "first_publication_date": "2014-08-27",
+    "journal": "The FEBS journal",
+    "title": "Poster Sessions",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 2
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"DHRSX\" OR \"Congenital disorder of glycosylation 1DD\"",
+    "query.intr": "\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "2d585a98db83015554eef6c874e0dd340d77ba467f63ac3bc8761d591700d182",
+   "fetched_at_utc": "2026-11-20T18:05:33Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

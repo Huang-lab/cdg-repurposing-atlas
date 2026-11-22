@@ -1,0 +1,423 @@
+{
+ "pair_id": "Q0277",
+ "gene": "TRAPPC11",
+ "intervention_id": "N:757",
+ "intervention_name": "arginine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q7Z392",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Trafficking protein particle complex subunit 11",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "C4orf41"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy, limb-girdle, autosomal recessive 18"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16467",
+  "chebi_label": "L-arginine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TRAPPC11",
+   "Trafficking protein particle complex subunit 11",
+   "C4orf41"
+  ],
+  "intervention_terms": [
+   "arginine",
+   "L-arginine",
+   "L-Arginin",
+   "L-(+)-arginine",
+   "(S)-2-Amino-5-guanidinovaleric acid",
+   "(S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-(carbamimidamido)pentanoic acid"
+  ],
+  "condition_terms": [
+   "TRAPPC11",
+   "Muscular dystrophy, limb-girdle, autosomal recessive 18"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TRAPPC11\" OR \"Trafficking protein particle complex subunit 11\" OR \"C4orf41\") AND TITLE_ABS:(\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "2c993b9faae9914728d69b1d9fafd6aa026ce452dd955240ef99169d52718ee5",
+   "fetched_at_utc": "2026-11-20T18:05:32Z"
+  },
+  "q2": {
+   "query": "(\"TRAPPC11\" OR \"Trafficking protein particle complex subunit 11\" OR \"C4orf41\") AND (\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 43,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "a501fc612020b4a5ed06244b16a62ece3a3c0ccfb10c66f0468aa9f45392a0ab",
+   "fetched_at_utc": "2026-11-20T18:05:33Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42315748",
+    "pmid": "42315748",
+    "pmcid": "PMC13279486",
+    "doi": "10.1007/s11306-026-02482-w",
+    "year": "2026",
+    "first_publication_date": "2026-06-18",
+    "journal": "Metabolomics : Official journal of the Metabolomic Society",
+    "title": "Untargeted metabolomics and proteomics reveals cocoa-mediated mitigation of valproic acid-induced dysregulation in a zebrafish model of autism: pilot study.",
+    "abstract": "Introduction Autism spectrum disorder (ASD) is a neurodevelopmental condition characterized by behavioral impairments and limited therapeutic options. Emerging evidence suggests that plant-derived polyphenols may offer neuroprotective benefits. Objectives This pilot study aimed to investigate the therapeutic potential of polyphenol-rich cocoa extract in a valproic acid (VPA)-induced zebrafish model of ASD. Methods Zebrafish were exposed to 3 μM VPA, cocoa powder providing 2.5 μM (-)-epicatechin, a combination of both, or left untreated. Behavioral phenotyping was conducted using DanioVision and gut morphology was assessed. Untargeted metabolomic and proteomic profiling was performed followed by univariate and multivariate analyses. Results VPA exposure induced ASD-like behavioral hyperactivity, and severe gastrointestinal abnormalities. Cocoa co-treatment ameliorated both behavioral performance and gut architecture. Metabolomic profiling revealed VPA-associated disruptions in neurotransmission, methylation, mitochondrial function and redox homeostasis. Proteomic profiling showed elevated levels of trafficking protein particle complex subunit 11, proteasomal ubiquitin receptor, betaine-homocysteine S-methyltransferase 1 (BHMT-1), and desmoplakin-A, consistent with genotoxic stress and impaired protein trafficking. Cocoa co-treatment normalized BHMT-1 and desmoplakin-A expression and mitigated broader metabolic dysregulation. Conclusion Collectively, these results suggest that polyphenol-rich cocoa may represent a promising multi-targeted nutraceutical approach for mitigating ASD-related neurodevelopmental and metabolic disturbances.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39580621",
+    "pmid": "39580621",
+    "pmcid": "PMC11667697",
+    "doi": "10.1016/j.xhgg.2024.100386",
+    "year": "2025",
+    "first_publication_date": "2024-11-22",
+    "journal": "HGG advances",
+    "title": "An ADPRS variant disrupts ARH3 stability and subcellular localization in children with neurodegeneration and respiratory failure.",
+    "abstract": "ADP-ribosylation is a post-translational modification involving the transfer of one or more ADP-ribose units from NAD+ to target proteins. Dysregulation of ADP-ribosylation is implicated in neurodegenerative diseases. In this study, genetic testing via exome sequencing was used to identify the underlying disease in two siblings with developmental delay, seizures, progressive muscle weakness, and respiratory failure following an episodic course. This identified a novel homozygous variant in the ADPRS gene (c.545A>G, p.His182Arg) encoding the mono(ADP-ribosyl) hydrolase ARH3, confirming the diagnosis of childhood-onset neurodegeneration with stress-induced ataxia and seizures (CONDSIAS) in these two children. Mechanistically, the ARH3H182R variant affects a highly conserved residue in the active site of ARH3, leading to protein instability, degradation, and, subsequently, reduced protein expression. The ARH3H182R mutant additionally fails to localize to the nucleus, which further resulted in accumulated mono-ADP ribosylated species in cells. The children's clinical course combined with the biochemical characterization of their genetic variant develops our understanding of the pathogenic mechanisms driving CONDSIAS and highlights a critical role for ARH3-regulated ADP-ribosylation in nervous system integrity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34831036",
+    "pmid": "34831036",
+    "pmcid": "PMC8616111",
+    "doi": "10.3390/cells10112814",
+    "year": "2021",
+    "first_publication_date": "2021-10-20",
+    "journal": "Cells",
+    "title": "Key Regulators of Autophagosome Closure.",
+    "abstract": "Autophagy is an evolutionarily conserved pathway, in which cytoplasmic components are sequestered within double-membrane vesicles called autophagosomes and then transported into lysosomes or vacuoles for degradation. Over 40 conserved autophagy-related (ATG) genes define the core machinery for the five processes of autophagy: initiation, nucleation, elongation, closure, and fusion. In this review, we focus on one of the least well-characterized events in autophagy, namely the closure of the isolation membrane/phagophore to form the sealed autophagosome. This process is tightly regulated by ESCRT machinery, ATG proteins, Rab GTPase and Rab-related proteins, SNAREs, sphingomyelin, and calcium. We summarize recent progress in the regulation of autophagosome closure and discuss the key questions remaining to be addressed.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42170216",
+    "pmid": "42170216",
+    "pmcid": "PMC13187749",
+    "doi": "10.1093/gastro/goag037",
+    "year": "2026",
+    "first_publication_date": "2026-02-01",
+    "journal": "Gastroenterology report",
+    "title": "Idiopathic achalasia: unraveling the etiology and pathogenesis of an inflammatory disease.",
+    "abstract": "Idiopathic achalasia is a rare esophageal motility disorder caused by the loss of enteric neurons leading to impaired relaxation of the lower esophageal sphincter and absent peristalsis of the esophageal body. Despite being described over three centuries ago, the precise etiology and molecular pathogenesis of idiopathic achalasia remain unclear. Recent studies indicate that an initial injury to the esophagus, potentially caused by viral infection, may trigger inflammation in genetically predisposed individuals. Ultimately, chronic inflammation causes the destruction of inhibitory myenteric neurons, resulting in clinical symptoms of achalasia-like dysphagia, regurgitation, chest pain, and weight loss. Although extensive research has been conducted on the etiology of achalasia, the majority of these studies have been limited to exploration of the infection and immune factors within the context of genetic susceptibility. In this review, we aim to provide a detailed understanding of the etiology of achalasia. In addition to the genetic factors, viral infection, and autoimmunity, we additionally propose that psychological factors, gut microbiota, and the gut-brain axis play a role in the pathogenesis of achalasia.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36699057",
+    "pmid": "36699057",
+    "pmcid": "PMC9868422",
+    "doi": "10.3389/fphar.2022.1043714",
+    "year": "2022",
+    "first_publication_date": "2023-01-09",
+    "journal": "Frontiers in pharmacology",
+    "title": "Beta-blockers in cardiac arrhythmias-Clinical pharmacologist's point of view.",
+    "abstract": "β-blockers is a vast group of antiarrhythmic drugs which differ in their pharmacokinetic and chemical properties. Some of them block β-adrenergic receptors selectively while the others work non-selectively. Consequently, they reduce the influence of the sympathetic nervous system on the heart, acting negatively inotropic, chronotropic, bathmotropic and dromotropic. Although they have been present in medicine since the beginning of the 1960s, they still play a crucial role in the treatment of cardiac arrhythmias. They are also first-line group of drugs used to control the ventricular rate in patients with the most common arrhythmia-atrial fibrillation. Previous reports indicate that infection with SARS-CoV-2 virus may constitute an additional risk factor for arrhythmia. Due to the aging of the population in developed countries and the increase in the number of patients with cardiac burden, the number of people suffering from cardiac arrhythmias will increase in the upcoming years. As a result the role of above-mentioned beta-blockers will remain significant. Particularly noteworthy is propranolol-the oldest beta adrenergic antagonist, which in recent years has found additional applications due to its unique properties. In this article, we reviewed the accessible literature and summarized the current guidelines on the use of beta-blockers in the treatment of cardiac arrhythmias.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37627769",
+    "pmid": "37627769",
+    "pmcid": "PMC10451959",
+    "doi": "10.3390/bioengineering10080884",
+    "year": "2023",
+    "first_publication_date": "2023-07-25",
+    "journal": "Bioengineering (Basel, Switzerland)",
+    "title": "Gaining New Insights into Fundamental Biological Pathways by Bacterial Toxin-Based Genetic Screens.",
+    "abstract": "Genetic screen technology has been applied to study the mechanism of action of bacterial toxins-a special class of virulence factors that contribute to the pathogenesis caused by bacterial infections. These screens aim to identify host factors that directly or indirectly facilitate toxin intoxication. Additionally, specific properties of certain toxins, such as membrane interaction, retrograde trafficking, and carbohydrate binding, provide robust probes to comprehensively investigate the lipid biosynthesis, membrane vesicle transport, and glycosylation pathways, respectively. This review specifically focuses on recent representative toxin-based genetic screens that have identified new players involved in and provided new insights into fundamental biological pathways, such as glycosphingolipid biosynthesis, protein glycosylation, and membrane vesicle trafficking pathways. Functionally characterizing these newly identified factors not only expands our current understanding of toxin biology but also enables a deeper comprehension of fundamental biological questions. Consequently, it stimulates the development of new therapeutic approaches targeting both bacterial infectious diseases and genetic disorders with defects in these factors and pathways.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29970176",
+    "pmid": "29970176",
+    "pmcid": "PMC6029161",
+    "doi": "10.1186/s40246-018-0167-1",
+    "year": "2018",
+    "first_publication_date": "2018-07-03",
+    "journal": "Human genomics",
+    "title": "Whole-exome sequencing identifies novel pathogenic mutations and putative phenotype-influencing variants in Polish limb-girdle muscular dystrophy patients.",
+    "abstract": "Background Limb girdle muscular dystrophies (LGMD) are a group of heterogeneous hereditary myopathies with similar clinical symptoms. Disease onset and progression are highly variable, with an elusive genetic background, and around 50% cases lacking molecular diagnosis. Methods Whole exome sequencing (WES) was performed in 73 patients with clinically diagnosed LGMD. A filtering strategy aimed at identification of variants related to the disease included integrative analysis of WES data and human phenotype ontology (HPO) terms, analysis of genes expressed in muscle, analysis of the disease-associated interactome and copy number variants analysis. Results Genetic diagnosis was possible in 68.5% of cases. On average, 36.3 rare variants in genes associated with various muscle diseases per patient were found that could relate to the clinical phenotype. The putative causative mutations were mostly in LGMD-associated genes, but also in genes not included in the current LGMD classification (DMD, COL6A2, and COL6A3). In three patients, mutations in two genes were suggested as the joint cause of the disease (CAPN3+MYH7, COL6A3+CACNA1S, DYSF+MYH7). Moreover, a variety of phenotype-influencing variants were postulated, including in patients with an identified already known primary pathogenic mutation. Conclusions We hypothesize that LGMD could be better described as oligogenic disorders in which dominant clinical presentation can result from the combined effect of mutations in a set of genes. In this view, the inter- and intrafamilial variability could reflect a specific genetic background and the presence of sets of phenotype-influencing or co-causative mutations in genes that either interact with the known LGMD-associated genes or are a part of the same pathways or structures.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32987775",
+    "pmid": "32987775",
+    "pmcid": "PMC7598670",
+    "doi": "10.3390/diagnostics10100741",
+    "year": "2020",
+    "first_publication_date": "2020-09-24",
+    "journal": "Diagnostics (Basel, Switzerland)",
+    "title": "Whole Exome Sequencing as a Diagnostic Tool for Unidentified Muscular Dystrophy in a Vietnamese Family.",
+    "abstract": "Muscular dystrophies are a group of heterogeneous clinical and genetic disorders. Two siblings presented with characteristics like muscular dystrophy, abnormal white matter, and elevated serum creatine kinase level. The high throughput of whole exome sequencing (WES) makes it an efficient tool for obtaining a precise diagnosis without the need for immunohistochemistry. WES was performed in the two siblings and their parents, followed by prioritization of variants and validation by Sanger sequencing. Very rare variants with moderate to high predicted impact in genes associated with neuromuscular disorders were selected. We identified two pathogenic missense variants, c.778C>T (p.H260Y) and c.2987G>A (p.C996Y), in the LAMA2 gene (NM_000426.3), in the homozygous state in two siblings, and in the heterozygous state in their unaffected parents, which were confirmed by Sanger sequencing. Variant c.2987G>A has not been reported previously. These variants may lead to a change in the structure and function of laminin-α2, a member of the family of laminin-211, which is an extracellular matrix protein that functions to stabilize the basement membrane of muscle fibers during contractions. Overall, WES enabled an accurate diagnosis of both patients with LAMA2-related muscular dystrophy and expanded the spectrum of missense variants in LAMA2.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26912795",
+    "pmid": "26912795",
+    "pmcid": "PMC4831877",
+    "doi": "10.1091/mbc.e15-08-0557",
+    "year": "2016",
+    "first_publication_date": "2016-02-24",
+    "journal": "Molecular biology of the cell",
+    "title": "trappc11 is required for protein glycosylation in zebrafish and humans.",
+    "abstract": "Activation of the unfolded protein response (UPR) can be either adaptive or pathological. We term the pathological UPR that causes fatty liver disease a \"stressed UPR.\" Here we investigate the mechanism of stressed UPR activation in zebrafish bearing a mutation in thetrappc11gene, which encodes a component of the transport protein particle (TRAPP) complex.trappc11mutants are characterized by secretory pathway defects, reflecting disruption of the TRAPP complex. In addition, we uncover a defect in protein glycosylation intrappc11mutants that is associated with reduced levels of lipid-linked oligosaccharides (LLOs) and compensatory up-regulation of genes in the terpenoid biosynthetic pathway that produces the LLO anchor dolichol. Treating wild-type larvae with terpenoid or LLO synthesis inhibitors phenocopies the stressed UPR seen intrappc11mutants and is synthetically lethal withtrappc11mutation. We propose that reduced LLO level causing hypoglycosylation is a mechanism of stressed UPR induction intrappc11mutants. Of importance, in human cells, depletion of TRAPPC11, but not other TRAPP components, causes protein hypoglycosylation, and lipid droplets accumulate in fibroblasts from patients with theTRAPPC11mutation. These data point to a previously unanticipated and conserved role for TRAPPC11 in LLO biosynthesis and protein glycosylation in addition to its established function in vesicle trafficking.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41020039",
+    "pmid": "41020039",
+    "pmcid": "PMC12475976",
+    "doi": "10.1002/mco2.70362",
+    "year": "2025",
+    "first_publication_date": "2025-09-27",
+    "journal": "MedComm",
+    "title": "Guanine Nucleotide Exchange Factors and Small GTPases: Their Regulation and Functions, Diseases, and Therapeutic Targets.",
+    "abstract": "Guanine nucleotide exchange factors (GEFs) and their small GTPase substrates constitute a fundamental regulatory system that governs diverse cellular processes, including cytoskeletal dynamics, membrane trafficking, and transcriptional regulation. Since their discovery, GEFs have been recognized as molecular switches that activate small GTPases by catalyzing GDP-to-GTP exchange, thereby playing pivotal roles in cellular signaling and homeostasis. Despite extensive research, key gaps remain in understanding the spatiotemporal regulation of GEF isoforms, their functional redundancy in disease, and the development of isoform-specific drugs. This review examines the regulatory mechanisms and physiological roles of GEFs, highlighting their growing potential as therapeutic targets. We explore the phylogenetic classification of GEFs into major families (Ras, Rho, Rab, and ArfGEFs) and their regulatory networks, which encompass subcellular localization, posttranslational modifications, and scaffolding interactions. Special emphasis is placed on GEF-H1, a microtubule-regulated RhoGEF, and its roles in cytoskeletal remodeling, cancer metastasis, and immune responses. We also examine GEF dysregulation in diseases like cancer, neurodegeneration, and cardiovascular disorders, and assess current therapies, such as small-molecule inhibitors and emerging PROTAC technology. This review connects GEF biology with clinical applications by combining basic research with translational insights, providing guidance for precision medicine and novel therapeutic strategies targeting GEF-related diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36242761",
+    "pmid": "36242761",
+    "pmcid": "PMC10359949",
+    "doi": "10.1007/s12311-022-01483-4",
+    "year": "2023",
+    "first_publication_date": "2022-10-15",
+    "journal": "Cerebellum (London, England)",
+    "title": "Gene Expression Analysis of Laser-Captured Purkinje Cells in the Essential Tremor Cerebellum.",
+    "abstract": "Essential tremor (ET) is a common, progressive neurological disease characterized by an 8-12-Hz kinetic tremor. Despite its high prevalence, the patho-mechanisms of tremor in ET are not fully known. Through comprehensive studies in postmortem brains, we identified major morphological changes in the ET cerebellum that reflect cellular damage in Purkinje cells (PCs), suggesting that PC damage is central to ET pathogenesis. We previously performed a transcriptome analysis in ET cerebellar cortex, identifying candidate genes and several dysregulated pathways. To directly target PCs, we purified RNA from PCs isolated by laser capture microdissection and performed the first ever PC-specific RNA-sequencing analysis in ET versus controls. Frozen postmortem cerebellar cortex from 24 ETs and 16 controls underwent laser capture microdissection, obtaining ≥2000 PCs per sample. RNA transcriptome was analyzed via differential gene expression, principal component analysis (PCA), and gene set enrichment analyses (GSEA). We identified 36 differentially expressed genes, encompassing multiple cellular processes. Some ET (13/24) had greater dysregulation of these genes and segregated from most controls and remaining ETs in PCA. Characterization of genes/pathways enriched in this PCA and GSEA identified multiple pathway dysregulations in ET, including RNA processing/splicing, synapse organization/ion transport, and oxidative stress/inflammation. Furthermore, a different set of pathways characterized marked heterogeneity among ET patients. Our data indicate a range of possible mechanisms for the pathogenesis of ET. Significant heterogeneity among ET combined with dysregulation of multiple cellular processes supports the notion that ET is a family of disorders rather than one disease entity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41668206",
+    "pmid": "41668206",
+    "pmcid": "PMC12892700",
+    "doi": "10.1186/s13020-025-01320-w",
+    "year": "2026",
+    "first_publication_date": "2026-02-11",
+    "journal": "Chinese medicine",
+    "title": "Optimization of potential targets for antidepressant Chinese medicines: AI and multi-omics methods.",
+    "abstract": "The complexity of traditional Chinese medicine (TCM), with its numerous components, targets, and varying efficacy, presents challenges for current evaluation methods. Most existing methods rely on single, qualitative indicators, which provide limited insight into the overall quality. These methods fail to fully capture the intrinsic quality, efficacy, and safety of Chinese medicine, highlighting the need for more advanced biological evaluation techniques. Target-based drug discovery has become the primary approach in pharmaceutical research and development, where drug targets play a crucial role in guiding the entire process. As our understanding deepens, integrating artificial intelligence (AI) with multi-omics technologies has opened new possibilities for enhancing treatment precision. AI's efficiency in identifying drug targets marks a significant leap forward in drug discovery, facilitating the modernization of the drug development process. Meanwhile, omics technologies offer distinct advantages, such as comprehensive controllability, strong correlations with clinical efficacy and safety, and a holistic view of the overall quality of Chinese medicine. These technologies provide an effective and rational approach for evaluating the quality of Chinese medicine and are instrumental in developing quality control systems for TCM. Consequently, combining AI with multi-omics methods is poised to become a key direction for future research into the discovery of targets for antidepressant Chinese medicine.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27904835",
+    "pmid": "27904835",
+    "pmcid": "PMC5124346",
+    "doi": "10.1016/j.bbacli.2016.11.004",
+    "year": "2017",
+    "first_publication_date": "2016-11-11",
+    "journal": "BBA clinical",
+    "title": "A novel dominant D109A CRYAB mutation in a family with myofibrillar myopathy affects αB-crystallin structure.",
+    "abstract": "Myofibrillar myopathy (MFM) is a group of inherited muscular disorders characterized by myofibrils dissolution and abnormal accumulation of degradation products. So far causative mutations have been identified in nine genes encoding Z-disk proteins, including αB-crystallin (CRYAB), a small heat shock protein (also called HSPB5). Here, we report a case study of a 63-year-old Polish female with a progressive lower limb weakness and muscle biopsy suggesting a myofibrillar myopathy, and extra-muscular multisystemic involvement, including cataract and cardiomiopathy. Five members of the proband's family presented similar symptoms. Whole exome sequencing followed by bioinformatic analysis revealed a novel D109A mutation in CRYAB associated with the disease. Molecular modeling in accordance with muscle biopsy microscopic analyses predicted that D109A mutation influence both structure and function of CRYAB due to decreased stability of oligomers leading to aggregate formation. In consequence disrupted sarcomere cytoskeleton organization might lead to muscle pathology. We also suggest that mutated RQDE sequence of CRYAB could impair CRYAB chaperone-like activity and promote aggregation of lens crystallins.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33458576",
+    "pmid": "33458576",
+    "pmcid": "PMC7783424",
+    "doi": "10.36185/2532-1900-024",
+    "year": "2020",
+    "first_publication_date": "2020-12-01",
+    "journal": "Acta myologica : myopathies and cardiomyopathies : official journal of the Mediterranean Society of Myology",
+    "title": "LGMD. Identification, description and classification.",
+    "abstract": "The term 'limb girdle muscular dystrophy' (LGMD) was first used in the seminal paper by Walton and Nattrass in 1954, were they identified LGMD as a separate clinical entity In LGMD description it is pointed out that the category of LGMD most likely comprises a heterogeneous group of disorders. After that the clinical entity was discussed but the LMGD nosography reached a permanent classification during two ENMC workshops held in 1995 and 2017, in the last one an operating definition of LGMD was agreed. This last classification included dystrophies with proximal or distal-proximal presentation with evidence at biopsy of fibre degeneration and splitting, high CK, MRI imaging consistent with degenerative changes, fibro-fatty infiltration present in individuals that reached independent walking ability. To be considered in this group at least two unrelated families should be identified. A review is done of the first genetic characterisation of a number of LGMDs during the late twentieth century and a historical summary is given regarding how these conditions were clinically described and identified, the progresses done from identification of genetic loci, to protein and gene discoveries are reported. The LGMD described on which such historical progresses were done are the recessive calpainopathy (LGMD 2A/R1), dysferlinopathy (LGMD 2B/R2), sarcoglycanopathy (LGMD 2C-2F/R3-R6) types and the dominant type due to TPNO3 variants named transportinopathy (LGMD 1F/D2). Because of new diagnostic techniques such as exome and genome sequencing, it is likely that many other subtypes of LGMD might be identified in the future, however the lesson from the past discoveries can be useful for scientists and clinicians.",
+    "has_abstract": true,
+    "pub_types": [
+     "Historical Article",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38369936",
+    "pmid": "38369936",
+    "pmcid": "PMC11213670",
+    "doi": "10.1002/art.42829",
+    "year": "2024",
+    "first_publication_date": "2024-03-26",
+    "journal": "Arthritis & rheumatology (Hoboken, N.J.)",
+    "title": "A Multilayered Post-Genome-Wide Association Study Analysis Pipeline Defines Functional Variants and Target Genes for Systemic Lupus Erythematosus.",
+    "abstract": "Objective Systemic lupus erythematosus (SLE), an autoimmune disease with incompletely understood etiology, has a strong genetic component. Although genome-wide association studies (GWASs) have revealed multiple SLE susceptibility loci and associated single-nucleotide polymorphisms (SNPs), the precise causal variants, target genes, cell types, tissues, and mechanisms of action remain largely unknown. Methods Here, we report a comprehensive post-GWAS analysis using extensive bioinformatics, molecular modeling, and integrative functional genomic and epigenomic analyses to optimize fine-mapping. We compile and cross-reference immune cell-specific expression quantitative trait loci (cis- and trans-expression quantitative trait loci) with promoter capture high-throughput capture chromatin conformation (PCHi-C), allele-specific chromatin accessibility, and massively parallel reporter assay data to define predisposing variants and target genes. We experimentally validate a predicted locus using CRISPR/Cas9 genome editing, quantitative polymerase chain reaction, and Western blot. Results Anchoring on 452 index SNPs, we selected 9,931 high linkage disequilibrium (r2 > 0.8) SNPs and defined 182 independent non-human leukocyte antigen (HLA) SLE loci. The 3,746 SNPs from 143 loci were identified as regulating 564 unique genes. Target genes are enriched in lupus-related tissues and associated with other autoimmune diseases. Of these, 329 SNPs (106 loci) showed significant allele-specific chromatin accessibility and/or enhancer activity, indicating regulatory potential. Using CRISPR/Cas9, we validated reference SNP identifier 57668933 (rs57668933) as a functional variant regulating multiple targets, including SLE-risk gene ELF1 in B cells. Conclusion We demonstrate and validate post-GWAS strategies for using multidimensional data to prioritize likely causal variants with cognate gene targets underlying SLE pathogenesis. Our results provide a catalog of significantly SLE-associated SNPs and loci, target genes, and likely biochemical mechanisms to guide experimental characterization.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TRAPPC11\" OR \"Muscular dystrophy, limb-girdle, autosomal recessive 18\"",
+    "query.intr": "\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "46935701d365e0dc50f86d410bc297cf10cc38cac67f1bfebef481323f035d40",
+   "fetched_at_utc": "2026-11-20T18:05:33Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

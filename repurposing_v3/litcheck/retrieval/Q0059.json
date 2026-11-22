@@ -1,0 +1,425 @@
+{
+ "pair_id": "Q0059",
+ "gene": "PIGY",
+ "intervention_id": "N:1023",
+ "intervention_name": "glucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q3MUY2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Phosphatidylinositol-glycan biosynthesis class Y protein"
+   ],
+   "alternative_short": [
+    "PIG-Y"
+   ],
+   "recommended": "Phosphatidylinositol N-acetylglucosaminyltransferase subunit Y",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Hyperphosphatasia with impaired intellectual development syndrome 6"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4167",
+  "chebi_label": "D-glucopyranose",
+  "equivalence_group": "D-glucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGY",
+   "Phosphatidylinositol N-acetylglucosaminyltransferase subunit Y",
+   "Phosphatidylinositol-glycan biosynthesis class Y protein",
+   "PIG-Y"
+  ],
+  "intervention_terms": [
+   "glucose",
+   "D-glucose",
+   "D-glucopyranose",
+   "dextrose",
+   "Capd",
+   "D-Glcp",
+   "Clintec",
+   "Rapilose",
+   "Dextrogel",
+   "Gambrosol"
+  ],
+  "condition_terms": [
+   "PIGY",
+   "Hyperphosphatasia with impaired intellectual development syndrome 6"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGY\" OR \"Phosphatidylinositol N-acetylglucosaminyltransferase subunit Y\" OR \"Phosphatidylinositol-glycan biosynthesis class Y protein\" OR \"PIG-Y\") AND TITLE_ABS:(\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "29acadcb5630147046fdcf400644437eff9d136221a9ecd06bb07b0c1f96bd71",
+   "fetched_at_utc": "2026-11-20T17:51:08Z"
+  },
+  "q2": {
+   "query": "(\"PIGY\" OR \"Phosphatidylinositol N-acetylglucosaminyltransferase subunit Y\" OR \"Phosphatidylinositol-glycan biosynthesis class Y protein\" OR \"PIG-Y\") AND (\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 100,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "d75574b7aeb3f871b72bc1eeba01104db65a236fbd7e0dd39af4f26cb3cce82a",
+   "fetched_at_utc": "2026-11-20T17:51:08Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41084320",
+    "pmid": "41084320",
+    "pmcid": "PMC12518780",
+    "doi": "10.1002/ctm2.70498",
+    "year": "2025",
+    "first_publication_date": "2025-10-01",
+    "journal": "Clinical and translational medicine",
+    "title": "Immune cell subset profiling and metabolic dysregulation define the divergent immune microenvironments in HIV immunological non-responders.",
+    "abstract": "Background A subset of people living with HIV (PLWH) exhibit poor immune recovery despite effective antiretroviral therapy (ART), remaining at risk of disease progression. The immunometabolic mechanisms underlying this immunological non-response remain unclear. Methods We integrated transcriptomic and immunophenotypic approaches to characterise immune differences between immunological responders (IRs) and non-responders (INRs). Public datasets were analysed to identify differentially expressed genes (DEGs), followed by enrichment analysis, predictive modelling, immune infiltration assessment, and regulatory network construction. In parallel, flow cytometry was performed to assess T and B cell subsets in an independent cohort including IRs, INRs, treatment-naïve patients (TNPs), and healthy controls (HCs). Results DEGs between IRs and INRs were enriched in mitochondrial and ribosomal pathways. INRs showed reduced Th1, Th17, and Tfh cells, alongside increased markers of immune activation and exhaustion. Predictive modelling identified five hub genes (ATP5O, PIGY, UQCRQ, COX7C, and BLVRB) associated with immune recovery, and clustering based on their expression defined two transcriptionally distinct subtypes. Flow cytometry further confirmed that INRs exhibited diminished CD4⁺ T cell counts, increased PD-1⁺ and HLA-DR⁺ expression, and reduced resting memory B cells, reflecting persistent immune dysfunction. Conclusions This study underscores the pivotal role of immunometabolic dysregulation in shaping heterogeneous immune responses to ART. By integrating computational and experimental data, we identified key biomarkers and regulatory pathways associated with immune recovery. Our findings highlight the central influence of metabolic processes on immune restoration outcomes and propose personalised metabolic interventions as a promising strategy to enhance therapeutic efficacy in HIV-infected individuals.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40378954",
+    "pmid": "40378954",
+    "pmcid": "PMC12182360",
+    "doi": "10.1016/j.jbc.2025.110236",
+    "year": "2025",
+    "first_publication_date": "2025-05-14",
+    "journal": "The Journal of biological chemistry",
+    "title": "ARV1 is a component of the enzyme initiating glycosylphosphatidylinositol biosynthesis.",
+    "abstract": "Glycosylphosphatidylinositol (GPI) serves as a membrane anchor of numerous cell surface proteins. It is synthesized in the endoplasmic reticulum from phosphatidylinositol (PI) by stepwise reactions and transferred to the C terminus of the protein. Defects in genes involved in GPI biosynthesis affect the expression of GPI-anchored proteins or their structure, causing the neurological disorder, inherited GPI deficiency. Individuals with ARV1 deficiency have symptoms resembling inherited GPI deficiency, but how ARV1 regulates GPI biosynthesis is poorly understood. Here, we show that ARV1 acts as a component of the enzyme initiating GPI biosynthesis, GPI N-acetylglucosaminyltransferase (GPI-GnT) complex, which forms a ring structure as predicted by AlphaFold3. ARV1 associates with PIGQ, a GPI-GnT component, and ARV1 mutants defective in this association lose their ability to enhance GPI-GnT activity, showing that association with PIGQ is critical for ARV1's function. ARV1-containing GPI-GnT used PI more efficiently than ARV1-less GPI-GnT in an in vitro enzyme assay. Collectively, our results suggest that ARV1 facilitates efficient recruitment of PI to GPI-GnT, thereby playing a critical role in the regulation of GPI-anchored protein expression.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41226098",
+    "pmid": "41226098",
+    "pmcid": "PMC12610540",
+    "doi": "10.3390/diagnostics15212806",
+    "year": "2025",
+    "first_publication_date": "2025-11-05",
+    "journal": "Diagnostics (Basel, Switzerland)",
+    "title": "The Usefulness of Basic Laboratory Analyses in Diagnostics of Inherited Metabolic Diseases in Children.",
+    "abstract": "Pediatricians play a crucial role in the early diagnosis and management of inherited metabolic diseases (IMDs). The diagnosis of IMD is based on the principle of selective screening, often requiring highly specialized testing, including biochemical and molecular analyses. The aim of this comprehensive review was to provide pediatricians with the usefulness of basic laboratory analyses in diagnostic process of IMD. The abnormal results of basic laboratory analyses were thoroughly discussed in the context of clinical manifestations of IMDs. Easy-to-use algorithms were implemented to ensure an appropriate differential diagnosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13659332",
+    "pmid": "",
+    "pmcid": "PMC13659332",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-01-03",
+    "journal": "Genes & diseases",
+    "title": "Disulfidptosis-based cancer therapy: Opportunity and challenge",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39062624",
+    "pmid": "39062624",
+    "pmcid": "PMC11276604",
+    "doi": "10.3390/genes15070846",
+    "year": "2024",
+    "first_publication_date": "2024-06-27",
+    "journal": "Genes",
+    "title": "Genomic Regions Associated with Resistance to Gastrointestinal Parasites in Australian Merino Sheep.",
+    "abstract": "The objective of this study was to identify genomic regions and genes associated with resistance to gastrointestinal nematodes in Australian Merino sheep in Uruguay, using the single-step GWAS methodology (ssGWAS), which is based on genomic estimated breeding values (GEBVs) obtained from a combination of pedigree, genomic, and phenotypic data. This methodology converts GEBVs into SNP effects. The analysis included 26,638 animals with fecal egg count (FEC) records obtained in two independent parasitic cycles (FEC1 and FEC2) and 1700 50K SNP genotypes. The comparison of genomic regions was based on genetic variances (gVar(%)) explained by non-overlapping regions of 20 SNPs. For FEC1 and FEC2, 18 and 22 genomic windows exceeded the significance threshold (gVar(%) ≥ 0.22%), respectively. The genomic regions with strong associations with FEC1 were located on chromosomes OAR 2, 6, 11, 21, and 25, and for FEC2 on OAR 5, 6, and 11. The proportion of genetic variance attributed to the top windows was 0.83% and 1.9% for FEC1 and FEC2, respectively. The 33 candidate genes shared between the two traits were subjected to enrichment analysis, revealing a marked enrichment in biological processes related to immune system functions. These results contribute to the understanding of the genetics underlying gastrointestinal parasite resistance and its implications for other productive and welfare traits in animal breeding programs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36833286",
+    "pmid": "36833286",
+    "pmcid": "PMC9957281",
+    "doi": "10.3390/genes14020359",
+    "year": "2023",
+    "first_publication_date": "2023-01-30",
+    "journal": "Genes",
+    "title": "Excluding Digenic Inheritance of PGAP2 and PGAP3 Variants in Mabry Syndrome (OMIM 239300) Patient: Phenotypic Spectrum Associated with PGAP2 Gene Variants in Hyperphosphatasia with Mental Retardation Syndrome-3 (HPMRS3).",
+    "abstract": "We present a case report of a child with features of hyperphosphatasia with neurologic deficit (HPMRS) or Mabry syndrome (MIM 239300) with variants of unknown significance in two post-GPI attachments to proteins genes, PGAP2 and PGAP3, that underlie HPMRS 3 and 4. Background In addition to HPMRS 3 and 4, disruption of four phosphatidylinositol glycan (PIG) biosynthesis genes, PIGV, PIGO, PIGW and PIGY, result in HPMRS 1, 2, 5 and 6, respectively. Methods Targeted exome panel sequencing identified homozygous variants of unknown significance (VUS) in PGAP2 c:284A>G and PGAP3 c:259G>A. To assay the pathogenicity of these variants, we conducted a rescue assay in PGAP2 and PGAP3 deficient CHO cell lines. Results Using a strong (pME) promoter, the PGAP2 variant did not rescue activity in CHO cells and the protein was not detected. Flow cytometric analysis showed that CD59 and CD55 expression on the PGAP2 deficient cell line was not restored by variant PGAP2. By contrast, activity of the PGAP3 variant was similar to wild-type. Conclusions For this patient with Mabry syndrome, the phenotype is likely to be predominantly HPMRS3: resulting from autosomal recessive inheritance of NM_001256240.2 PGAP2 c:284A>G, p.Tyr95Cys. We discuss strategies for establishing evidence for putative digenic inheritance in GPI deficiency disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34899840",
+    "pmid": "34899840",
+    "pmcid": "PMC8662546",
+    "doi": "10.3389/fgene.2021.752424",
+    "year": "2021",
+    "first_publication_date": "2021-11-26",
+    "journal": "Frontiers in genetics",
+    "title": "Genome-wide Association Study for Carcass Primal Cut Yields Using Single-step Bayesian Approach in Hanwoo Cattle.",
+    "abstract": "The importance of meat and carcass quality is growing in beef cattle production to meet both producer and consumer demands. Primal cut yields, which reflect the body compositions of carcass, could determine the carcass grade and, consequently, command premium prices. Despite its importance, there have been few genome-wide association studies on these traits. This study aimed to identify genomic regions and putative candidate genes related to 10 primal cut traits, including tenderloin, sirloin, striploin, chuck, brisket, top round, bottom round, shank, flank, and rib in Hanwoo cattle using a single-step Bayesian regression (ssBR) approach. After genomic data quality control, 43,987 SNPs from 3,745 genotyped animals were available, of which 3,467 had phenotypic records for the analyzed traits. A total of 16 significant genomic regions (1-Mb window) were identified, of which five large-effect quantitative trait loci (QTLs) located on chromosomes 6 at 38-39 Mb, 11 at 21-22 Mb, 14 at 6-7 Mb and 26-27 Mb, and 19 at 26-27 Mb were associated with more than one trait, while the remaining 11 QTLs were trait-specific. These significant regions were harbored by 154 genes, among which TOX, FAM184B, SPP1, IBSP, PKD2, SDCBP, PIGY, LCORL, NCAPG, and ABCG2 were noteworthy. Enrichment analysis revealed biological processes and functional terms involved in growth and lipid metabolism, such as growth (GO:0040007), muscle structure development (GO:0061061), skeletal system development (GO:0001501), animal organ development (GO:0048513), lipid metabolic process (GO:0006629), response to lipid (GO:0033993), metabolic pathways (bta01100), focal adhesion (bta04510), ECM-receptor interaction (bta04512), fat digestion and absorption (bta04975), and Rap1 signaling pathway (bta04015) being the most significant for the carcass primal cut traits. Thus, identification of quantitative trait loci regions and plausible candidate genes will aid in a better understanding of the genetic and biological mechanisms regulating carcass primal cut yields.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39425582",
+    "pmid": "39425582",
+    "pmcid": "PMC11725556",
+    "doi": "10.1111/cge.14629",
+    "year": "2025",
+    "first_publication_date": "2024-10-19",
+    "journal": "Clinical genetics",
+    "title": "Biallelic PIGM Coding Variant Causes Intractable Epilepsy and Intellectual Disability Without Thrombotic Events.",
+    "abstract": "During the past two decades, an emerging group of genes coding for proteins involved in glycosylphosphatidylinositol (GPI) anchor biosynthesis are being implicated in early-infantile epileptic encephalopathy. Amongst these, a hypomorphic promoter mutation in the mannosyltransferase-encoding PIGM gene was described in seven patients to date, exhibiting intractable absence epilepsy, portal and cerebral vein thrombosis and intellectual disability (ID). We describe here three siblings exhibiting intractable epilepsy and ID, found to harbor a homozygous c.224G>A p.(Arg75His) missense variant in PIGM, which segregated with the disease in the family. The variant is evolutionary conserved, extremely rare in general population databases and predicted to be deleterious. Structural modeling of the PIGM protein and the p.(Arg75His) variant indicates that it is located in a short luminal region of the protein, predicted to be hydrophilic. Functional prediction suggests that the entire local region is sensitive to mutations, with the p.(Arg75His) variant in particular. This is the first report of a PIGM coding variant, and the second variant altogether to be described affecting this gene. This phenotype differs from that of patients with the shared PIGM promoter mutation by lack of thrombotic events and no decrease in PIGM cDNA levels or CD59 expression on red blood cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41565761",
+    "pmid": "41565761",
+    "pmcid": "PMC12894898",
+    "doi": "10.1038/s41598-026-37137-2",
+    "year": "2026",
+    "first_publication_date": "2026-01-21",
+    "journal": "Scientific reports",
+    "title": "Genome-wide screens identify core regulators of cell surface prion protein expression.",
+    "abstract": "Expression of the cellular prion protein, PrPC, on the surface of neurons plays an important role in the pathogenesis of prion disease. We performed genome-wide CRISPR/Cas9 knockout screens in prion-infectible cells of neuronal origin (CAD5) to identify regulators of cell surface PrPC expression. We identified and validated 46 positive and 21 negative regulators of cell surface PrPC expression in undifferentiated CAD5 cells. Pathway analysis of the screening dataset showed that genes involved in the glycophosphatidylinositol (GPI) anchor and N-glycosylation biosynthetic pathways were overrepresented as positive regulators of cell surface PrPC. We also sought to determine whether the same or different genes regulate cell surface PrPC in CAD5 cells that have been differentiated to a more neuronal state and validated 41 positive and 13 negative regulators of CAD5 cell surface PrPC expression in the differentiated state. We identified 23 core genes as shared between the undifferentiated and differentiated cell states, including many positive regulators involved in GPI anchor biosynthesis. Intriguingly, unique regulators were also identified in the undifferentiated and differentiated cell states, suggesting that some mechanisms regulating cell surface PrPC expression in CAD5 cells are dependent on cell state. This list of core genes involved in regulating cell surface PrPC expression in a prion-susceptible, neuron-like cell type offers a valuable guide for future research and may help identify potential therapeutic targets for prion disease and other neurodegenerative diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37932811",
+    "pmid": "37932811",
+    "pmcid": "PMC10626677",
+    "doi": "10.1186/s40104-023-00936-y",
+    "year": "2023",
+    "first_publication_date": "2023-11-06",
+    "journal": "Journal of animal science and biotechnology",
+    "title": "Genomic signatures of selection, local adaptation and production type characterisation of East Adriatic sheep breeds.",
+    "abstract": "Background The importance of sheep breeding in the Mediterranean part of the eastern Adriatic has a long tradition since its arrival during the Neolithic migrations. Sheep production system is extensive and generally carried out in traditional systems without intensive systematic breeding programmes for high uniform trait production (carcass, wool and milk yield). Therefore, eight indigenous Croatian sheep breeds from eastern Adriatic treated here as metapopulation (EAS), are generally considered as multipurpose breeds (milk, meat and wool), not specialised for a particular type of production, but known for their robustness and resistance to certain environmental conditions. Our objective was to identify genomic regions and genes that exhibit patterns of positive selection signatures, decipher their biological and productive functionality, and provide a \"genomic\" characterization of EAS adaptation and determine its production type. Results We identified positive selection signatures in EAS using several methods based on reduced local variation, linkage disequilibrium and site frequency spectrum (eROHi, iHS, nSL and CLR). Our analyses identified numerous genomic regions and genes (e.g., desmosomal cadherin and desmoglein gene families) associated with environmental adaptation and economically important traits. Most candidate genes were related to meat/production and health/immune response traits, while some of the candidate genes discovered were important for domestication and evolutionary processes (e.g., HOXa gene family and FSIP2). These results were also confirmed by GO and QTL enrichment analysis. Conclusions Our results contribute to a better understanding of the unique adaptive genetic architecture of EAS and define its productive type, ultimately providing a new opportunity for future breeding programmes. At the same time, the numerous genes identified will improve our understanding of ruminant (sheep) robustness and resistance in the harsh and specific Mediterranean environment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38112204",
+    "pmid": "38112204",
+    "pmcid": "PMC10952161",
+    "doi": "10.1111/age.13383",
+    "year": "2024",
+    "first_publication_date": "2023-12-19",
+    "journal": "Animal genetics",
+    "title": "Insights into the influence of diet and genetics on feed efficiency and meat production in sheep.",
+    "abstract": "Feed costs and carcass yields affect the profitability and sustainability of sheep production. Therefore, it is crucial to select animals with a higher feed efficiency and high-quality meat production. This study focuses on the impact of dietary and genetic factors on production traits such as feed efficiency, carcass quality, and meat quality. Diets promote optimal sheep growth and development and provide sufficient protein can lead to higher-quality meat. However, establishing an optimized production system requires careful consideration and balance of dietary parameters. This includes ensuring adequate protein intake and feeding diets with higher intestinal absorption rates to enhance nutrient absorption in the gut. The study identifies specific genes, such as Callipyge, Calpastatin, and Myostatin, and the presence of causal mutations in these genes, as factors influencing animal growth rates, feed efficiency, and meat fatty acid profiles. Additionally, variants of other reported genes, including PIGY, UCP1, MEF2B, TNNC2, FABP4, SCD, FASN, ADCY8, ME1, CA1, GLIS1, IL1RAPL1, SOX5, SOX6, and IGF1, show potential as markers for sheep selection. A meta-analysis of reported heritability estimates reveals that residual feed intake (0.27 ± 0.07), hot carcass weight (0.26 ± 0.05), dressing percentage (0.23 ± 0.05), and intramuscular fat content (0.45 ± 0.04) are moderately to highly heritable traits. This suggests that these traits are less influenced by environmental factors and could be improved through genetic selection. Additionally, positive genetic correlations exist between body weight and hot carcass weight (0.91 ± 0.06), dressing percentage (0.35 ± 0.15), and shear force (0.27 ± 0.24), indicating that selecting for higher body weight could lead to favorable changes in carcass quality, and meat quality.",
+    "has_abstract": true,
+    "pub_types": [
+     "Meta-Analysis",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39259723",
+    "pmid": "39259723",
+    "pmcid": "PMC11419382",
+    "doi": "10.1371/journal.pgen.1011406",
+    "year": "2024",
+    "first_publication_date": "2024-09-11",
+    "journal": "PLoS genetics",
+    "title": "Evolutionary rate covariation is pervasive between glycosylation pathways and points to potential disease modifiers.",
+    "abstract": "Mutations in glycosylation pathways, such as N-linked glycosylation, O-linked glycosylation, and GPI anchor synthesis, lead to Congenital Disorders of Glycosylation (CDG). CDG typically present with seizures, hypotonia, and developmental delay but display large clinical variability with symptoms affecting every system in the body. This variability suggests modifier genes might influence the phenotypes. Because of the similar physiology and clinical symptoms, there are likely common genetic modifiers between CDG. Here, we use evolution as a tool to identify common modifiers between CDG and glycosylation genes. Protein glycosylation is evolutionarily conserved from yeast to mammals. Evolutionary rate covariation (ERC) identifies proteins with similar evolutionary rates that indicate shared biological functions and pathways. Using ERC, we identified strong evolutionary rate signatures between proteins in the same and different glycosylation pathways. Genome-wide analysis of proteins showing significant ERC with GPI anchor synthesis proteins revealed strong signatures with ncRNA modification proteins and DNA repair proteins. We also identified strong patterns of ERC based on cellular sub-localization of the GPI anchor synthesis enzymes. Functional testing of the highest scoring candidates validated genetic interactions and identified novel genetic modifiers of CDG genes. ERC analysis of disease genes and biological pathways allows for rapid prioritization of potential genetic modifiers, which can provide a better understanding of disease pathophysiology and novel therapeutic targets.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40632306",
+    "pmid": "40632306",
+    "pmcid": "PMC12241209",
+    "doi": "10.1007/s10142-025-01658-2",
+    "year": "2025",
+    "first_publication_date": "2025-07-09",
+    "journal": "Functional & integrative genomics",
+    "title": "Integrated Nanopore and short-read RNA sequencing identifies dysregulation of METTL3- m6A modifications in endocrine therapy- sensitive and resistant breast cancer cells.",
+    "abstract": "The role of epitranscriptomic changes in the development of acquired endocrine therapy (ET)- resistance in estrogen receptor α (ER) expressing breast cancer (BC) is unknown. We tested the hypothesis that inhibition of METTL3, the methyltransferase responsible for the mRNA modification N-6 methyladenosine (m6A), alters m6A modifications and differentially regulates the abundance of mRNA transcripts in ET-sensitive MCF-7 versus resistant LCC9 ER + human BC cells. Differential m6A modifications were identified using direct mRNA sequencing (DRS) performed on five replicates for each cell line ± 1 µM STM2457, a selective METTL3 inhibitor, using Nanopore MinION long read RNA-seq. Parallel short read Illumina RNA-seq quantified differential transcript abundance in the same samples. Selected results were validated by RT-qPCR, m6A-RIP-qPCR, reporter assays, and western blot analysis. Statistical analysis combined m6Anet, a machine-learning algorithm designed to call m6A modified bases, with a generalized linear model following a binomial distribution analysis to identify significant differential m6A modification ratios (DMR). Distinct METTL3 dependent m6A modification patterns in LCC9 and MCF-7 cells were observed in differentially expressed genes (DEG) associated with ET-resistance, including EEF1A2, ACTB, FLNA, PDIA6, AMIGO2, TPT1, XBP1, and CITED4. Select results were validated in additional ET-resistant BC cell lines. m6A-RIP-RT-qPCR validated specific m6A sites. We examined the proximity of m6A sites to estrogen receptor α (ER α)-mRNA binding sites reported in MCF-7 cells. ACTB, PDIA6, and XBP1 demonstrated a short-range proximity, with m6A sites located within 100 bp of ERα binding sites, suggesting a role for m6A in influencing ERα-mRNA binding. Our work provides a framework for integrating DRS and DEG omics data. Our results suggest a role for dysregulation of m6A modifications in pathways implicated in ET resistance in BC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGY\" OR \"Hyperphosphatasia with impaired intellectual development syndrome 6\"",
+    "query.intr": "\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "465fc9cce4eaf86e3909df6753dec3d06af818960b32d8ef4224d526ac87b3b9",
+   "fetched_at_utc": "2026-11-20T17:51:09Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

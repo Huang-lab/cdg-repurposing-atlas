@@ -1,0 +1,429 @@
+{
+ "pair_id": "Q0191",
+ "gene": "GALNT2",
+ "intervention_id": "N:1158",
+ "intervention_name": "L-carnitine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q10471",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 2",
+    "Protein-UDP acetylgalactosaminyltransferase 2",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2"
+   ],
+   "alternative_short": [
+    "GalNAc-T2",
+    "pp-GaNTase 2"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16347",
+  "chebi_label": "(R)-carnitine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT2",
+   "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "Polypeptide GalNAc transferase 2",
+   "Protein-UDP acetylgalactosaminyltransferase 2",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2",
+   "GalNAc-T2",
+   "pp-GaNTase 2"
+  ],
+  "intervention_terms": [
+   "L-carnitine",
+   "(R)-carnitine",
+   "levocarnitine",
+   "Carnicor",
+   "Carnitor",
+   "Karnitin",
+   "Carnitene",
+   "Carnitine",
+   "Vitamin BT"
+  ],
+  "condition_terms": [
+   "GALNT2",
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND TITLE_ABS:(\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "227e634a476ea30201d742b546f2e1a96130b2881ec357c44be5a73fc0325673",
+   "fetched_at_utc": "2026-11-20T17:59:34Z"
+  },
+  "q2": {
+   "query": "(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND (\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 33,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "4c11c1b009db09c731d802cacceebee53180d15c50fac2fdf3960c5e7f83474e",
+   "fetched_at_utc": "2026-11-20T17:59:35Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41975264",
+    "pmid": "41975264",
+    "pmcid": "PMC13508552",
+    "doi": "10.1186/s12864-026-12801-z",
+    "year": "2026",
+    "first_publication_date": "2026-04-13",
+    "journal": "BMC genomics",
+    "title": "Age-associated changes in the shell gland transcriptomics and eggshell quality of broiler breeder hens.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42553782",
+    "pmid": "42553782",
+    "pmcid": "PMC13436088",
+    "doi": "10.2147/dmso.s604906",
+    "year": "2026",
+    "first_publication_date": "2026-07-31",
+    "journal": "Diabetes, metabolic syndrome and obesity : targets and therapy",
+    "title": "Recent Updates on the Role of Genetic and Epigenetic Factors in the Pathogenesis of the Metabolic Syndrome.",
+    "abstract": "Background Metabolic syndrome (MetS) is a multifactorial disorder characterized by obesity, hypertension, dyslipidemia, and diabetes, all of which contribute to the global burden of cardiovascular diseases. Growing evidence highlights the interplay between genetic predisposition and epigenetic modifications in shaping susceptibility to MetS and its complications. Scope of review This systematic review analyzed 55 relevant studies published in the last decade, exploring genetic polymorphisms, DNA methylation, and non-coding RNAs (ncRNAs) associated with MetS. Result and conclusion Our findings reveal that MetS arises from the convergence of inherited genomic risk and environmentally driven epigenetic reprogramming in the forms of DNA methylation changes and ncRNAs involvement, which affect important genes related to crucial biological functions such as neuroendocrine, adipogenesis and insulin signaling, glucose and lipid metabolism, and immune response and inflammatory signaling. Understanding these interactions may facilitate the development of predictive biomarkers and targeted interventions to mitigate cardiometabolic risks.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38627282",
+    "pmid": "38627282",
+    "pmcid": "PMC11329529",
+    "doi": "10.1007/s00592-024-02280-7",
+    "year": "2024",
+    "first_publication_date": "2024-04-17",
+    "journal": "Acta diabetologica",
+    "title": "GALNT2 expression is associated with glucose control and serum metabolites in patients with type 2 diabetes.",
+    "abstract": "Aims Aim of this study was to investigate in type 2 diabetes whether expression level of GALNT2, a positive modulator of insulin sensitivity, is associated with a metabolic signature. Methods Five different metabolite families, including acylcarnitines, aminoacids, biogenic amines, phospholipids and sphingolipids were investigated in fasting serum of 70 patients with type 2 diabetes, by targeted metabolomics. GALNT2 expression levels were measured in peripheral white blood cells by RT-PCR. The association between GALNT2 expression and serum metabolites was assessed using false discovery rate followed by stepwise selection and, finally, multivariate model including several clinical parameters as confounders. The association between GALNT2 expression and the same clinical parameters was also investigated. Results GALNT2 expression was independently correlated with HbA1c levels (P value = 0.0052), a finding that is the likely consequence of the role of GALNT2 on insulin sensitivity. GALNT2 expression was also independently associated with serum levels of the aminoacid glycine (P value = 0.014) and two biogenic amines phenylethylamine (P value = 0.0065) and taurine (P value = 0.0011). The association of GALNT2 expression with HbA1c was not mediated by these three metabolites. Conclusions Our data indicate that in type 2 diabetes the expression of GALNT2 is associated with several serum metabolites. This association needs to be further investigated to understand in depth its role in mediating the effect of GALNT2 on insulin sensitivity, glucose control and other clinical features in people with diabetes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37889707",
+    "pmid": "37889707",
+    "pmcid": "PMC10251886",
+    "doi": "10.3390/ani13111831",
+    "year": "2023",
+    "first_publication_date": "2023-05-31",
+    "journal": "Animals : an open access journal from MDPI",
+    "title": "The Interaction between Feed Bioactive Compounds and Chicken Genome.",
+    "abstract": "Consumer demand for high quality and safe foods that will have a positive impact on their health has increased in recent years. Today, it is possible to meet those demands by combining the genetic potential of domestic animals and applying different feeding strategies. Nutrigenomics is one of the \"omics\" sciences that studies the interaction between nutrients and the genome together with their influence on metabolic and physiological processes in the body. While nutrition of domestic animals is solely based on studying the influence of nutrients on animal health and production traits, nutrigenomics integrates the fields of nutrition, genomics, molecular genetics and bioinformatics. By understanding the molecular relationships between different forms and/or concentrations of nutrients in feed and genes, it is possible to answer the question of how small changes in the diet of farm animals can produce a quality product with positive effects on human health. The aim of this article is to describe how the manipulation of adding different nutrients in the feed affects the expression of different genes in chicken and consequently alters their phenotype.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41858764",
+    "pmid": "41858764",
+    "pmcid": "PMC12997092",
+    "doi": "10.3892/etm.2026.13113",
+    "year": "2026",
+    "first_publication_date": "2026-02-26",
+    "journal": "Experimental and therapeutic medicine",
+    "title": "Organelle homeostasis disruption: A driving force in the progression of cardiomyopathy (Review).",
+    "abstract": "Cardiomyopathy is a complex heart disease with structural and functional defects of the myocardium, often leading to poor clinical outcomes. While traditional research has focused on myofibrillar pathology and ion channel dysfunction, emerging evidence indicates that organelle homeostasis serves a central role in the pathogenesis of the disease. Mitochondrial dysfunction disrupts energy metabolism, calcium handling, dynamics and mitophagy. Golgi fragmentation, impaired glycosylation and abnormal vesicular trafficking jeopardize protein maturation and secretion. Endoplasmic reticulum stress causes myocardial injury via unfolded protein response, calcium dyshomeostasis and disruptions of lipid metabolism. Lysosomal degradation is disrupted by autophagic dysfunction, enzyme dysregulation and calcium signaling abnormalities. Ribosomes regulate proteostasis by defective biogenesis, quality control and translational dysregulation. Nuclear envelope instability and intercalated disc dysfunction disrupt normal mechanical and gene regulation in the development of cardiomyopathy. In combination, these findings support the concept of cardiomyopathy as a multi-organelle network disease driven by coordinated dysfunction of interconnected organelles. This review systematically summarizes current evidence on organelle-specific and inter-organelle mechanisms underlying cardiomyopathy, highlighting how disrupted organelle homeostasis collectively contributes to disease initiation and progression.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35762681",
+    "pmid": "35762681",
+    "pmcid": "PMC9796519",
+    "doi": "10.1111/epi.17351",
+    "year": "2022",
+    "first_publication_date": "2022-07-10",
+    "journal": "Epilepsia",
+    "title": "Genome-wide decrease in DNA methylation in adults with epilepsy treated with modified ketogenic diet: A prospective study.",
+    "abstract": "Objective The aim of this study was to investigate the impact of the modified ketogenic diet on DNA methylation in adults with epilepsy. Methods In this prospective study, we investigated the genome-wide DNA methylation in whole blood in 58 adults with epilepsy treated with the modified ketogenic for 12 weeks. Patients were recruited from the National Center for Epilepsy, Norway, from March 1, 2011 to February 28, 2017. DNA methylation was analyzed using the Illumina Infinium MethylationEPIC BeadChip array. Analysis of variance and paired t-test were used to identify differentially methylated loci after 4 and 12 weeks of dietary treatment. A false discovery rate approach with a significance threshold of <5% was used to adjust for multiple comparisons. Results We observed a genome-wide decrease in DNA methylation, both globally and at specific sites, after 4 and 12 weeks of dietary treatment. A substantial share of the differentially methylated positions (CpGs) were annotated to genes associated with epilepsy (n = 7), lipid metabolism (n = 8), and transcriptional regulation (n = 10). Furthermore, five of the identified genes were related to inositol phosphate metabolism, which may represent a possible mechanism by which the ketogenic diet attenuates seizures. Significance A better understanding of the modified ketogenic diet's influence at the molecular level may be the key to unraveling the mechanisms by which the diet can ameliorate seizures and possibly to identifying novel therapeutic targets for epilepsy.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37901858",
+    "pmid": "37901858",
+    "pmcid": "PMC10601802",
+    "doi": "10.1159/000530118",
+    "year": "2023",
+    "first_publication_date": "2023-04-21",
+    "journal": "Molecular syndromology",
+    "title": "Autism Spectrum Disorder in Two Unrelated Patients with Homozygous Variants in Either ALG8 or ALG11.",
+    "abstract": "Background Autism spectrum disorder (ASD) is used to describe individuals with a specific combination of disorders in social communication and repetitive behaviors, highly restricted interests, and/or sensory behavior that begin early in life. The prevalence of ASD has been increasing rapidly in recent years. Pathophysiology of ASDs remains still unclear; however, genetic defects and multifactorial causes have been reported to play an important role in genetic disorders. The prevalence of inborn errors of metabolism (IEM) reported among patients with ASD is 2-5%. The clinical presentation of congenital disorders of glycosylation (CDG) may be in the form of psychiatric disorder only. Case study Case 1: a 5-year-old female patient was admitted for investigation of ASD. She had a dysmorphic facial appearance, inverted nipples, abnormal fat distribution, ataxic gait, and autistic features. Her transferrin isoelectric focusing test was compatible with a type 1 CDG pattern. A homozygous variant in ALG8 gene revealed the diagnosis of ALG8-CDG (CDG Type 1H). Case 2: a 2-year-old male patient was admitted with complaints of ASD for investigation of an underlying IEM due to speech delay. Physical examination revealed hypertelorism, small hands, and autistic behavior. Transferrin isoelectric focusing test was also found normal. As a result of the WES, a homozygous variant was detected in ALG11 confirming the diagnosis of CDG type 1p. Conclusion CDG should also be considered in the differential diagnosis of autistic patients with dysmorphic findings. The aim of our study was to emphasize that autism should be listed among the neurological findings of CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40524476",
+    "pmid": "40524476",
+    "pmcid": "PMC12171680",
+    "doi": "10.1002/mrd.70035",
+    "year": "2025",
+    "first_publication_date": "2025-06-01",
+    "journal": "Molecular reproduction and development",
+    "title": "Transcriptional Changes in Cumulus Cells During In Vitro Maturation of Human Oocytes.",
+    "abstract": "This study assessed transcriptional changes in human cumulus cells (CCs) during oocyte maturation In Vitro. CCs were collected from 25 cumulus-oocyte complexes derived from surplus ovarian medulla tissue of eight women (mean age 29 years, range 19-36) undergoing ovarian tissue cryopreservation without ovarian stimulation. Samples included CCs from fresh germinal vesicle (GV) oocytes (n = 5), and from GV (n = 8) and metaphase II (MII) oocytes (n = 12) after 48 h of In Vitro maturation (IVM). Microarray analysis revealed active signaling pathways during IVM, emphasizing LHCGR upregulation as central to oocyte maturation. Enhanced pathways included the insulin-like growth factor (IGF) system, particularly IGF2, and activin/inhibin signaling, while others appeared less active In Vitro compared to In Vivo. Differential expression analysis identified 1763 significantly expressed genes (DEGs) between fresh GV and MII-IVM, 50 DEGs between GV-IVM and MII-IVM, and 339 novel or unknown transcripts. Clustering highlighted additional pathways, such as MAPK, PPAR, Wnt, cholesterol metabolism, PI3K-AKT, TGF-β, focal adhesion, actin cytoskeleton regulation, and RANK/RANKL, with differential regulation during IVM. These findings underscore the complexity of signaling in CCs and the distinct regulatory mechanisms of human oocyte maturation In Vitro compared to In Vivo.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40755759",
+    "pmid": "40755759",
+    "pmcid": "PMC12313500",
+    "doi": "10.3389/fimmu.2025.1585624",
+    "year": "2025",
+    "first_publication_date": "2025-07-18",
+    "journal": "Frontiers in immunology",
+    "title": "Hes1 in malignant tumors: from molecular mechanism to therapeutic potential.",
+    "abstract": "The occurrence and development of malignant tumors involve abnormalities in complex molecular regulatory networks, among which the abnormal activation of the transcriptional regulator hairy and enhancer of split 1 (Hes1) has attracted significant attention in recent years and is closely associated with prognosis in various malignancies. Hes1 exhibits high expression in various solid tumors and hematological malignancies, where it participates in alterations involving diverse immune cells, inflammatory factors, and the immune microenvironment, thereby promoting tumor cell proliferation, invasion, metastasis, and resistance to treatment. Recent studies have widely investigated the potential of targeting Hes1 and inhibiting its expression as a cancer therapeutic strategy, although its precise mechanisms of action are not yet fully elucidated. Hes1 interacts with critical pathways including Notch, JAK/STAT, PI3K/AKT/mTOR, and Wnt/β-catenin. These interactions form complex crosstalk networks that drive malignant transformation and progression. Furthermore, Hes1 plays a central role in the formation of an immunosuppressive tumor microenvironment (TME) and immune escape by regulating the expression of immune checkpoint-associated proteins, extracellular matrix (ECM) remodeling, and other processes, making it a highly promising therapeutic target. Notably, the expression level of Hes1 is significantly correlated with tumor clinical stage, prognosis, and drug resistance. This review comprehensively introduces the mechanisms of Hes1 in the progression of malignant tumors, with a particular focus on discussing its application and underlying mechanisms in tumor immunotherapy. It integrates the latest clinical evidence and preclinical research perspectives. The goal is to highlight the translational potential of Hes1 as a novel biomarker and molecular target.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38592405",
+    "pmid": "38592405",
+    "pmcid": "PMC7616057",
+    "doi": "10.1158/2159-8290.cd-24-0174",
+    "year": "2024",
+    "first_publication_date": "2024-06-01",
+    "journal": "Cancer discovery",
+    "title": "Metabolic Signaling in Cancer Metastasis.",
+    "abstract": "Metastases, which are the leading cause of death in patients with cancer, have metabolic vulnerabilities. Alterations in metabolism fuel the energy and biosynthetic needs of metastases but are also needed to activate cell state switches in cells leading to invasion, migration, colonization, and outgrowth in distant organs. Specifically, metabolites can activate protein kinases as well as receptors and they are crucial substrates for posttranslational modifications on histone and nonhistone proteins. Moreover, metabolic enzymes can have moonlighting functions by acting catalytically, mainly as protein kinases, or noncatalytically through protein-protein interactions. Here, we summarize the current knowledge on metabolic signaling in cancer metastasis. Significance Effective drugs for the prevention and treatment of metastases will have an immediate impact on patient survival. To overcome the current lack of such drugs, a better understanding of the molecular processes that are an Achilles heel in metastasizing cancer cells is needed. One emerging opportunity is the metabolic changes cancer cells need to undergo to successfully metastasize and grow in distant organs. Mechanistically, these metabolic changes not only fulfill energy and biomass demands, which are often in common between cancer and normal but fast proliferating cells, but also metabolic signaling which enables the cell state changes that are particularly important for the metastasizing cancer cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37244925",
+    "pmid": "37244925",
+    "pmcid": "PMC10224996",
+    "doi": "10.1038/s41392-023-01439-y",
+    "year": "2023",
+    "first_publication_date": "2023-05-27",
+    "journal": "Signal transduction and targeted therapy",
+    "title": "Targeting protein modifications in metabolic diseases: molecular mechanisms and targeted therapies.",
+    "abstract": "The ever-increasing prevalence of noncommunicable diseases (NCDs) represents a major public health burden worldwide. The most common form of NCD is metabolic diseases, which affect people of all ages and usually manifest their pathobiology through life-threatening cardiovascular complications. A comprehensive understanding of the pathobiology of metabolic diseases will generate novel targets for improved therapies across the common metabolic spectrum. Protein posttranslational modification (PTM) is an important term that refers to biochemical modification of specific amino acid residues in target proteins, which immensely increases the functional diversity of the proteome. The range of PTMs includes phosphorylation, acetylation, methylation, ubiquitination, SUMOylation, neddylation, glycosylation, palmitoylation, myristoylation, prenylation, cholesterylation, glutathionylation, S-nitrosylation, sulfhydration, citrullination, ADP ribosylation, and several novel PTMs. Here, we offer a comprehensive review of PTMs and their roles in common metabolic diseases and pathological consequences, including diabetes, obesity, fatty liver diseases, hyperlipidemia, and atherosclerosis. Building upon this framework, we afford a through description of proteins and pathways involved in metabolic diseases by focusing on PTM-based protein modifications, showcase the pharmaceutical intervention of PTMs in preclinical studies and clinical trials, and offer future perspectives. Fundamental research defining the mechanisms whereby PTMs of proteins regulate metabolic diseases will open new avenues for therapeutic intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34247602",
+    "pmid": "34247602",
+    "pmcid": "PMC8274036",
+    "doi": "10.1186/s12935-021-02077-6",
+    "year": "2021",
+    "first_publication_date": "2021-07-12",
+    "journal": "Cancer cell international",
+    "title": "Identification of differential proteomics in Epstein-Barr virus-associated gastric cancer and related functional analysis.",
+    "abstract": "Background Epstein-Barr virus-associated gastric cancer (EBVaGC) is the most common EBV-related malignancy. A comprehensive research for the protein expression patterns in EBVaGC established by high-throughput assay remains lacking. In the present study, the protein profile in EBVaGC tissue was explored and related functional analysis was performed. Methods Epstein-Barr virus-encoded RNA (EBER) in situ hybridization (ISH) was applied to EBV detection in GC cases. Data-independent acquisition (DIA) mass spectrometry (MS) was performed for proteomics assay of EBVaGC. Functional analysis of identified proteins was conducted with bioinformatics methods. Immunohistochemistry (IHC) staining was employed to detect protein expression in tissue. Results The proteomics study for EBVaGC was conducted with 7 pairs of GC cases. A total of 137 differentially expressed proteins in EBV-positive GC group were identified compared with EBV-negative GC group. A PPI network was constructed for all of them, and several proteins with relatively high interaction degrees could be the hub genes in EBVaGC. Gene enrichment analysis showed they might be involved in the biological pathways related to energy and biochemical metabolism. Combined with GEO datasets, a highly associated protein (GBP5) with EBVaGC was screened out and validated with IHC staining. Further analyses demonstrated that GBP5 protein might be associated with clinicopathological parameters and EBV infection in GC. Conclusions The newly identified proteins with significant differences and potential central roles could be applied as diagnostic markers of EBVaGC. Our study would provide research clues for EBVaGC pathogenesis as well as novel targets for the molecular-targeted therapy of EBVaGC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28496562",
+    "pmid": "28496562",
+    "pmcid": "PMC5421987",
+    "doi": "10.1007/s12170-016-0513-6",
+    "year": "2016",
+    "first_publication_date": "2016-08-31",
+    "journal": "Current cardiovascular risk reports",
+    "title": "Epigenetics of Lipid Phenotypes.",
+    "abstract": "Dyslipidemia is a well-established risk factor for cardiovascular disease, the main cause of death worldwide. Blood lipid profiles are patterned by both genetic and environmental factors. In recent years, epigenetics has emerged as a paradigm that unifies these influences. In this review, we have summarized the latest evidence implicating epigenetic mechanisms-DNA methylation, histone modification, and regulation by RNAs-in lipid homeostasis. Key findings have emerged in a number of novel epigenetic loci located in biologically plausible genes (e.g. CPT1A, ABCG1, SREBF1, and others), as well as microRNA-33a/b. Evidence from animal and cell culture models suggests a complex interplay between different classes of epigenetic processes in the lipid-related genomic regions. While epigenetic findings hold the potential to explain the interindividual variability in lipid profiles as well as the underlying mechanisms, they have yet to be translated into effective therapies for dyslipidemia.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38374498",
+    "pmid": "38374498",
+    "pmcid": "PMC7615923",
+    "doi": "10.1111/cge.14495",
+    "year": "2024",
+    "first_publication_date": "2024-02-19",
+    "journal": "Clinical genetics",
+    "title": "Genetic and phenotypic landscape of pediatric-onset epilepsy in 142 Indian families: Counseling and therapeutic implications.",
+    "abstract": "The application of genomic technologies has led to unraveling of the complex genetic landscape of disorders of epilepsy, gaining insights into their underlying disease mechanisms, aiding precision medicine, and providing informed genetic counseling. We herein present the phenotypic and genotypic insights from 142 Indian families with epilepsy with or without comorbidities. Based on the electroclinical findings, epilepsy syndrome diagnosis could be made in 44% (63/142) of the families adopting the latest proposal for the classification by the ILAE task force (2022). Of these, 95% (60/63) of the families exhibited syndromes with developmental epileptic encephalopathy or progressive neurological deterioration. A definitive molecular diagnosis was achieved in 74 of 142 (52%) families. Infantile-onset epilepsy was noted in 81% of these families (61/74). Fifty-five monogenic, four chromosomal, and one imprinting disorder were identified in 74 families. The genetic variants included 65 (96%) single-nucleotide variants/small insertion-deletions, 1 (2%) copy-number variant, and 1 (2%) triplet-repeat expansion in 53 epilepsy-associated genes causing monogenic disorders. Of these, 35 (52%) variants were novel. Therapeutic implications were noted in 51% of families (38/74) with definitive diagnosis. Forty-one out of 66 families with monogenic disorders exhibited autosomal recessive and inherited autosomal dominant disorders with high risk of recurrence.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35154256",
+    "pmid": "35154256",
+    "pmcid": "PMC8830653",
+    "doi": "10.3389/fgene.2021.812456",
+    "year": "2021",
+    "first_publication_date": "2022-01-27",
+    "journal": "Frontiers in genetics",
+    "title": "Assessment of Heterozygosity and Genome-Wide Analysis of Heterozygosity Regions in Two Duroc Pig Populations.",
+    "abstract": "Heterozygosity can effectively reflect the diverse models of population structure and demographic history. However, the genomic distribution of heterozygotes and the correlation between regions of heterozygosity (runs of heterozygosity, ROHet) and phenotypes are largely understudied in livestock. The objective of this study was to identify ROHet in the Duroc pig genome, and investigate the relationships between ROHet and eight important economic traits. Here, we genotyped 3,770 American Duroc (S21) and 2,096 Canadian Duroc (S22) pigs using 50 K single nucleotide polymorphism array to analyze heterozygosity. A total of 145,010 and 84,396 ROHets were characterized for S21 and S22 populations, respectively. ROHet segments were mostly enriched in 1-2 Mb length classification (75.48% in S21 and 72.25% in S22). The average genome length covered by ROHet was 66.53 ± 12.20 Mb in S21 and 73.32 ± 13.77 Mb in S22 pigs. Additionally, we detected 20 and 13 ROHet islands in S21 and S22 pigs. Genes in these genomic regions were mainly involved in the biological processes of immunity and reproduction. Finally, the genome-wide ROHet-phenotypes association analysis revealed that 130 ROHets of S21 and 84 ROHets of S22 were significantly associated with eight economic traits. Among the candidate genes in the significant ROHet regions, 16 genes related to growth, metabolism, and meat quality were considered as candidate genes for important economic traits of pigs. This work preliminarily explores the effect of heterozygosity-rich regions in the pig genome on production performance and provides new insights for subsequent research on pig genetic improvement.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT2\" OR \"Congenital disorder of glycosylation 2T\"",
+    "query.intr": "\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "608916ae33f23638cc12c7f23a5a74eda15edba056992d8a79ad93f922688c8d",
+   "fetched_at_utc": "2026-11-20T17:59:35Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

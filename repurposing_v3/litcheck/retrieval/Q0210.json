@@ -1,0 +1,424 @@
+{
+ "pair_id": "Q0210",
+ "gene": "PIGM",
+ "intervention_id": "N:1286",
+ "intervention_name": "nickel atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9H3S5",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GPI mannosyltransferase I",
+    "Phosphatidylinositol-glycan biosynthesis class M protein"
+   ],
+   "alternative_short": [
+    "GPI-MT-I",
+    "PIG-M"
+   ],
+   "recommended": "GPI alpha-1,4-mannosyltransferase I, catalytic subunit",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Glycosylphosphatidylinositol biosynthesis defect 1"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28112",
+  "chebi_label": "nickel atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGM",
+   "GPI alpha-1,4-mannosyltransferase I, catalytic subunit",
+   "GPI mannosyltransferase I",
+   "Phosphatidylinositol-glycan biosynthesis class M protein",
+   "GPI-MT-I",
+   "PIG-M"
+  ],
+  "intervention_terms": [
+   "nickel atom",
+   "nickel",
+   "niquel",
+   "niccolum",
+   "Raney alloy"
+  ],
+  "condition_terms": [
+   "PIGM",
+   "Glycosylphosphatidylinositol biosynthesis defect 1"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGM\" OR \"GPI alpha-1,4-mannosyltransferase I, catalytic subunit\" OR \"GPI mannosyltransferase I\" OR \"Phosphatidylinositol-glycan biosynthesis class M protein\" OR \"GPI-MT-I\" OR \"PIG-M\") AND TITLE_ABS:(\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ce97e0cd8bdbce088291dc00e2e34271d84baecbe0a3a4722c744473b8896a98",
+   "fetched_at_utc": "2026-11-20T18:00:43Z"
+  },
+  "q2": {
+   "query": "(\"PIGM\" OR \"GPI alpha-1,4-mannosyltransferase I, catalytic subunit\" OR \"GPI mannosyltransferase I\" OR \"Phosphatidylinositol-glycan biosynthesis class M protein\" OR \"GPI-MT-I\" OR \"PIG-M\") AND (\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 29,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "880d294bbd49d5e43ae540b0893a2a5dea44182a86eede0f250075d87dae2f78",
+   "fetched_at_utc": "2026-11-20T18:00:46Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41306573",
+    "pmid": "41306573",
+    "pmcid": "PMC12645207",
+    "doi": "10.21769/bioprotoc.5510",
+    "year": "2025",
+    "first_publication_date": "2025-11-20",
+    "journal": "Bio-protocol",
+    "title": "Improved Immunohistochemistry of Mouse Eye Sections Using Davidson's Fixative and Melanin Bleaching.",
+    "abstract": "Immunohistochemistry (IHC) and immunofluorescence (IF) are fundamental molecular biology techniques to assess protein expression. However, the melanin present normally in the eye in the uveal tract (choroid, iris, and ciliary body) and the retinal pigment epithelium (RPE) poses a significant challenge for IHC and IF. This is because melanin interferes with both chromogenic and fluorescent detection methods. Additionally, formalin fixation, which is commonly used for IHC, can result in shrinkage and loss of cellular detail in the eye. This protocol provides an optimized approach using Davidson's fixative with a hydrogen peroxide bleaching step to eliminate melanin interference in the mouse eye, improving the quality and interpretability of IHC analyses of the uveal tract and RPE. It is particularly useful for the analysis of uveal melanoma. Key features • Davidson's fixative minimizes shrinkage of ocular tissues and preserves cell structure better than formalin. • Hydrogen peroxide bleaching step removes all melanin, even in highly pigmented samples. • The protocol is compatible with other tissues that require melanin removal.",
+    "has_abstract": true,
+    "pub_types": [
+     "methods-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41064763",
+    "pmid": "41064763",
+    "pmcid": "PMC12501799",
+    "doi": "10.3389/fpls.2025.1551018",
+    "year": "2025",
+    "first_publication_date": "2025-09-23",
+    "journal": "Frontiers in plant science",
+    "title": "Molecular breeding approaches for sustainable rice blast management: recent advances and challenges.",
+    "abstract": "Rice (Oryza sativa. L) is a staple crop globally, but blast disease caused by fungal pathogens Magnaporthe oryzae is one of the most devastating and results in severe economic losses in rice production worldwide. Recent technological advancements have opened new possibilities for developing blast resistance. The dynamic and highly adaptable nature of M. oryzae allows it to overcome plant defense mechanisms rapidly, posing a major threat to global food security and agricultural sustainability. While foundational to early resistance development, traditional breeding approaches have been limited by their time-consuming nature and reliance on phenotypic selection. These methods often require several generations to establish stable resistance traits. However, with the emergence of molecular breeding technologies, resistance breeding has experienced significant acceleration and precision. Tools such as marker-assisted selection (MAS), marker-assisted backcross breeding (MABB), and quantitative trait locus (QTL) mapping allow for the identification and introgression of resistance genes (R genes) more efficiently and accurately. Recent advances in genome engineering techniques, particularly CRISPR-Cas 9, have transformed the capability to manipulate resistance genes directly, enabling targeted editing and stacking of multiple genes (gene pyramiding) for durable resistance. Moreover, omics technologies-including genomics, transcriptomics, proteomics, and metabolomics-offer a comprehensive understanding of the molecular interactions between host and pathogen, facilitating the discovery of novel resistance mechanisms and regulatory pathways. The integration of allele mining with advanced biotechnological tools has further promoted the development of cisgenic and intragenic plants, where resistance genes from related cultivars or wild species are introduced without foreign DNA, thus addressing public concerns over transgenic crops. These strategies enhance resistance and help retain the desirable agronomic traits of elite rice varieties. Despite these advancements, the high mutation rate and genetic plasticity of M. oryzae enable it to evolve and overcome resistance provided by single R genes. Therefore, understanding host-pathogen interactions at the molecular and cellular levels remains essential. Emerging technologies such as nanotechnology show promise in developing targeted fungicide delivery systems and innovative diagnostic tools. Synthetic biology opens avenues for constructing synthetic resistance pathways or deploying plant biosensors. Additionally, machine learning and artificial intelligence (AI) algorithms are increasingly used to predict disease outbreaks, model gene interactions, and optimize breeding strategies based on large datasets. Thus, managing rice blast disease necessitates a holistic approach combining conventional breeding wisdom with modern molecular tools and emerging technologies. The synergy among these approaches holds promise to enhance resistance durability and protect global rice production against evolving fungal threats. This review emphasizes recent advancements in managing rice blast disease, offering valuable insights to sustain resilient breeding programs against this pathogen.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33251353",
+    "pmid": "33251353",
+    "pmcid": "PMC7677689",
+    "doi": "10.1016/j.heliyon.2020.e05452",
+    "year": "2020",
+    "first_publication_date": "2020-11-13",
+    "journal": "Heliyon",
+    "title": "Identification of potential biomarkers for lung adenocarcinoma.",
+    "abstract": "Lung adenocarcinoma (LUAD) is the most predominant subtype of lung cancers and is one of the leading causes of cancer related mortality worldwide. Despite the advancements in the field of cancer diagnostics and therapeutics, detection at an early stage using reliable biomarkers is an unmet clinical need for a plethora of cancers, including LUAD, thus attributing to poor prognosis. In view of this, to identify potential biomarkers and therapeutic candidate genes, the expression of all known human genes was screened in the publicly available 'The Cancer Genome Atlas' (TCGA) samples of LUAD patients which resulted in the identification of overexpressed genes. Further analysis of these genes across various patient sample datasets revealed that ZNF687, ODR4, PBXIP1, PYGO2, METTL3, PIGM and RAD1 are consistently more highly expressed in LUAD. Higher expression of these genes either alone or in combination is correlated with poor survival of LUAD patients. Hence, in this study we propose that these identified genes could serve as potential candidates as gene signatures or biomarkers for LUAD that require further investigation in large cohorts of LUAD samples.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38809110",
+    "pmid": "38809110",
+    "pmcid": "PMC11233122",
+    "doi": "10.4049/jimmunol.2300717",
+    "year": "2024",
+    "first_publication_date": "2024-07-01",
+    "journal": "Journal of immunology (Baltimore, Md. : 1950)",
+    "title": "Structural and Biochemical Requirements for Secretory Component Interactions with Dimeric IgA.",
+    "abstract": "Secretory (S) IgA is the predominant mucosal Ab that protects host epithelial barriers and promotes microbial homeostasis. SIgA production occurs when plasma cells assemble two copies of monomeric IgA and one joining chain (JC) to form dimeric (d) IgA, which is bound by the polymeric Ig receptor (pIgR) on the basolateral surface of epithelial cells and transcytosed to the apical surface. There, pIgR is proteolytically cleaved, releasing SIgA, a complex of the dIgA and the pIgR ectodomain, called the secretory component (SC). The pIgR's five Ig-like domains (D1-D5) undergo a conformational change upon binding dIgA, ultimately contacting four IgA H chains and the JC in SIgA. In this study, we report structure-based mutational analysis combined with surface plasmon resonance binding assays that identify key residues in mouse SC D1 and D3 that mediate SC binding to dIgA. Residues in D1 CDR3 are likely to initiate binding, whereas residues that stabilize the D1-D3 interface are likely to promote the conformational change and stabilize the final SIgA structure. Additionally, we find that the JC's three C-terminal residues play a limited role in dIgA assembly but a significant role in pIgR/SC binding to dIgA. Together, these results inform models for the intricate mechanisms underlying IgA transport across epithelia and functions in the mucosa.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33746312",
+    "pmid": "33746312",
+    "pmcid": "PMC7968855",
+    "doi": "10.1016/j.dyepig.2021.109238",
+    "year": "2021",
+    "first_publication_date": "2021-02-21",
+    "journal": "Dyes and pigments : an international journal",
+    "title": "FRET processes of bi-fluorophoric sensor material containing tetraphenylethylene donor and optical-switchable merocyanine acceptor for lead ion (Pb2+) detection in semi-aqueous media.",
+    "abstract": "A novel aggregation-induced emission (AIE) structure containing a tetraphenylethene (TPE) unit covalently linked with a merocyanine (MC) unit was synthesized and investigated in semi-aqueous solutions with 90% water fraction. The open-form structure of red-emissive MC unit combined with TPE unit was utilized as a bi-fluorophoric sensor to detect lead(II) ion, which could be transformed from the close-form structure of non-emissive SP unit upon UV exposure. Moreover, the TPE unit as an energy donor with the blue-green photoluminescence (PL) emission at 480 nm was combined with the MC unit as an energy acceptor with the red PL emission at 635 nm. Due to the Förster resonance energy transfer (FRET) processes, the bi-fluorophoric sensor produced more efficient ratiometric PL behavior to induce a stronger red PL emission than that of the mono-fluorophoric MC unit. Hence, the PL sensor responses of the AIE bi-fluorophoric structure toward lead(II) ion could be further amplified via the FRET-OFF processes to turn off red PL emission of the coordinated MC acceptor and to recover blue-green PL emission of the TPE donor. Accordingly, the best LOD value for the AIE sensor detection toward Pb2+ was 0.27 μM. The highest red MC emission with the optimum FRET process of AIE sensor could be utilized in cell viability tests to prove the non-toxic and remarkable bio-marker of AIE sensor to detect lead(II) ion in live cells. The developed FRET-OFF processes with ratiometric PL behavior of the bi-fluorophoric AIE sensor can be utilized for future chemo- and bio-sensor applications.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31569500",
+    "pmid": "31569500",
+    "pmcid": "PMC6801728",
+    "doi": "10.3390/ijms20194842",
+    "year": "2019",
+    "first_publication_date": "2019-09-29",
+    "journal": "International journal of molecular sciences",
+    "title": "Membrane Topological Model of Glycosyltransferases of the GT-C Superfamily.",
+    "abstract": "Glycosyltransferases that use polyisoprenol-linked donor substrates are categorized in the GT-C superfamily. In eukaryotes, they act in the endoplasmic reticulum (ER) lumen and are involved in N-glycosylation, glypiation, O-mannosylation, and C-mannosylation of proteins. We generated a membrane topology model of C-mannosyltransferases (DPY19 family) that concurred perfectly with the 13 transmembrane domains (TMDs) observed in oligosaccharyltransferases (STT3 family) structures. A multiple alignment of family members from diverse organisms highlighted the presence of only a few conserved amino acids between DPY19s and STT3s. Most of these residues were shown to be essential for DPY19 function and are positioned in luminal loops that showed high conservation within the DPY19 family. Multiple alignments of other eukaryotic GT-C families underlined the presence of similar conserved motifs in luminal loops, in all enzymes of the superfamily. Most GT-C enzymes are proposed to have an uneven number of TDMs with 11 (POMT, TMTC, ALG9, ALG12, PIGB, PIGV, and PIGZ) or 13 (DPY19, STT3, and ALG10) membrane-spanning helices. In contrast, PIGM, ALG3, ALG6, and ALG8 have 12 or 14 TMDs and display a C-terminal dilysine ER-retrieval motif oriented towards the cytoplasm. We propose that all members of the GT-C superfamily are evolutionary related enzymes with preserved membrane topology.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36674763",
+    "pmid": "36674763",
+    "pmcid": "PMC9862080",
+    "doi": "10.3390/ijms24021247",
+    "year": "2023",
+    "first_publication_date": "2023-01-08",
+    "journal": "International journal of molecular sciences",
+    "title": "Genetic Regulation Mechanism of Cadmium Accumulation and Its Utilization in Rice Breeding.",
+    "abstract": "Cadmium (Cd) is a heavy metal whose pollution in rice fields leads to varying degrees of Cd accumulation in rice. Furthermore, the long-term consumption of Cd-contaminated rice is harmful to human health. Therefore, it is of great theoretical significance and application value to clarify the genetic regulation mechanism of Cd accumulation in rice and cultivate rice varieties with low Cd accumulation for the safe use of Cd-contaminated soils. This review summarizes the effects of Cd on rice growth, yield, and quality; the physiological and molecular mechanisms of Cd absorption in the roots, loading, and transport of Cd in the xylem, the distribution of Cd in nodes, redistribution of Cd in leaves, and accumulation of Cd in the grains; the regulation mechanism of the Cd stress response; and the breeding of rice with low Cd accumulation. Future directions on the genetic regulation of Cd in rice and application are also discussed. This review provides a theoretical basis for studies exploring the genetic regulation of Cd stress in rice. It also offers a basis for formulating effective strategies to reduce the Cd content in rice.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26752798",
+    "pmid": "26752798",
+    "pmcid": "PMC4702047",
+    "doi": "10.1016/j.dyepig.2015.11.015",
+    "year": "2016",
+    "first_publication_date": "2016-03-01",
+    "journal": "Dyes and pigments : an international journal",
+    "title": "Rhodamine analogues for molecular ruler applications.",
+    "abstract": "A series of geometrically well-defined cationic fluorophores were designed based on molecular mechanics. They contain biaryl linkers to impart rigidity preventing intramolecular folding between a conjugated biomolecule and fluorophore. All probes have absorption and emission maxima within 20 nm from Texas Red, as predicted by TDDFT calculations and validated experimentally.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30283304",
+    "pmid": "30283304",
+    "pmcid": "PMC6156379",
+    "doi": "10.3389/fncel.2018.00311",
+    "year": "2018",
+    "first_publication_date": "2018-09-19",
+    "journal": "Frontiers in cellular neuroscience",
+    "title": "SK2 Channels Associate With mGlu1α Receptors and CaV2.1 Channels in Purkinje Cells.",
+    "abstract": "The small-conductance, Ca2+-activated K+ (SK) channel subtype SK2 regulates the spike rate and firing frequency, as well as Ca2+ transients in Purkinje cells (PCs). To understand the molecular basis by which SK2 channels mediate these functions, we analyzed the exact location and densities of SK2 channels along the neuronal surface of the mouse cerebellar PCs using SDS-digested freeze-fracture replica labeling (SDS-FRL) of high sensitivity combined with quantitative analyses. Immunogold particles for SK2 were observed on post- and pre-synaptic compartments showing both scattered and clustered distribution patterns. We found an axo-somato-dendritic gradient of the SK2 particle density increasing 12-fold from soma to dendritic spines. Using two different immunogold approaches, we also found that SK2 immunoparticles were frequently adjacent to, but never overlap with, the postsynaptic density of excitatory synapses in PC spines. Co-immunoprecipitation analysis demonstrated that SK2 channels form macromolecular complexes with two types of proteins that mobilize Ca2+: CaV2.1 channels and mGlu1α receptors in the cerebellum. Freeze-fracture replica double-labeling showed significant co-clustering of particles for SK2 with those for CaV2.1 channels and mGlu1α receptors. SK2 channels were also detected at presynaptic sites, mostly at the presynaptic active zone (AZ), where they are close to CaV2.1 channels, though they are not significantly co-clustered. These data demonstrate that SK2 channels located in different neuronal compartments can associate with distinct proteins mobilizing Ca2+, and suggest that the ultrastructural association of SK2 with CaV2.1 and mGlu1α provides the mechanism that ensures voltage (excitability) regulation by distinct intracellular Ca2+ transients in PCs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36997857",
+    "pmid": "36997857",
+    "pmcid": "PMC10061711",
+    "doi": "10.1186/s12866-023-02834-9",
+    "year": "2023",
+    "first_publication_date": "2023-03-30",
+    "journal": "BMC microbiology",
+    "title": "Assessment of antibiotic resistance and biofilm formation of Enterococcus species isolated from different pig farm environments in Poland.",
+    "abstract": "Background Enteroccocus spp. are human opportunistic pathogens causing a variety of serious and life-threating infections in humans, including urinary tract infection, endocarditis, skin infection and bacteraemia. Farm animals and direct contact with them are important sources of Enterococcus faecalis (EFA) and Enterococcus faecium (EFM) infections among farmers, veterinarians and individuals working in breeding farms and abattoirs. The spread of antibiotic-resistant strains is one of the most serious public health concerns, as clinicians will be left without therapeutic options for the management of enterococcal infections. The aim of the study was to evaluate the occurrence and antimicrobial susceptibility of EFA and EFM strains isolated from a pig farm environment and to determine the biofilm formation ability of identified Enterococcus spp. strains. Results A total numer of 160 enterococcal isolates were obtained from 475 samples collected in total (33.7%). Among them, 110 of genetically different strains were identified and classified into EFA (82; 74.5%) and EFM (28; 25.5%). Genetic similarity analysis revealed the presence of 7 and 1 clusters among the EFA and EFM strains, respectively. The highest percentage of EFA strains (16; 19.5%) was resistant to high concentrations of gentamicin. Among the EFM strains, the most frequent strains were resistant to ampicillin and high concentrations of gentamicin (5 each; 17.9%). Six (7.3%) EFA and 4 (14.3%) EFM strains showed vancomycin resistance (VRE - Vancomycin-Resistant Enterococcus). Linezolid resistance was found in 2 strains of each species. The multiplex PCR analysis was performed to identify the vancomycin resistant enterococci. vanB, vanA and vanD genotypes were detected in 4, 1 and 1 EFA strains, respectively. Four EFA VRE-strains in total, 2 with the vanA and 2 with the vanB genotypes, were identified. The biofilm analysis revealed that all vancomycin-resistant E. faecalis and E. faecium strains demonstrated a higher biofilm-forming capacity, as compared to the susceptible strains. The lowest cell count (5.31 log CFU / cm2) was reisolated from the biofilm produced by the vancomycin-sensitive strain EFM 2. The highest level of re-isolated cells was observed for VRE EFA 25 and VRE EFM 7 strains, for which the number was 7 log CFU / cm2 and 6.75 log CFU / cm2, respectively. Conclusions The irrational use of antibiotics in agriculture and veterinary practice is considered to be one of the key reasons for the rapid spread of antibiotic resistance among microorganisms. Owing to the fact that piggery environment can be a reservoir of antimicrobial resistance and transmission route of antimicrobial resistance genes from commensal zoonotic bacteria to clinical strains, it is of a great importance to public health to monitor trends in this biological phenomenon.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34651397",
+    "pmid": "34651397",
+    "pmcid": "PMC8882775",
+    "doi": "10.1111/pbi.13728",
+    "year": "2022",
+    "first_publication_date": "2021-10-21",
+    "journal": "Plant biotechnology journal",
+    "title": "Thinopyrum intermedium TiAP1 interacts with a chitin deacetylase from Blumeria graminis f. sp. tritici and increases the resistance to Bgt in wheat.",
+    "abstract": "The biotrophic fungal pathogen Blumeria graminis f. sp. tritici (Bgt) is a crucial factor causing reduction in global wheat production. Wild wheat relatives, for example Thinopyrum intermedium, is one of the wild-used parents in wheat disease-resistant breeding. From T. intermedium line, we identified the aspartic protease gene, TiAP1, which is involved in resistance against Bgt. TiAP1 is a secreted protein that accumulates in large amounts at the infection sites of Bgt and extends to the intercellular space. Yeast two-hybrid, luciferase complementation imaging and bimolecular florescent complimentary analysis showed that TiAP1 interacted with the chitin deacetylase (BgtCDA1) of Bgt. The yeast expression, purification and in vitro test confirmed the chitin deacetylase activity of BgtCDA1. The bombardment and VIGS-mediated host-induced gene silencing showed that BgtCDA1 promotes the invasion of Bgt. Transcriptome analysis showed the cell wall xylan metabolism, lignin biosynthesis-related and defence genes involved in the signal transduction were up-regulated in the transgenic TiAP1 wheat induced by Bgt. The TiAP1 in wheat may inactivate the deacetylation function of BgtCDA1, cause chitin oligomers expose to wheat chitin receptor, then trigger the wheat immune response to inhibit the growth and penetration of Bgt, and thereby enhance the resistance of wheat to pathogens.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "2390517",
+    "pmid": "2390517",
+    "pmcid": "PMC1042171",
+    "doi": "10.1136/bjo.74.8.450",
+    "year": "1990",
+    "first_publication_date": "1990-08-01",
+    "journal": "The British journal of ophthalmology",
+    "title": "Immunogold localisation of laminin in normal and exfoliative iris.",
+    "abstract": "Immunoelectron microscopic studies of exfoliative iris tissue (seven specimens) revealed the presence of laminin in the fibrillar component of exfoliation material. The immunogold label was uniformly distributed on the exfoliation fibres. Deposition of laminin labelled exfoliation material in the dilator muscle was a noteworthy feature, as was an apparent depletion of laminin in the basement membranes of ostensibly unaffected vessels. In control iris tissue (five enucleated eyes) laminin was identified in the basement membrane round vascular contractile cells, but not beneath the endothelium.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34547640",
+    "pmid": "34547640",
+    "pmcid": "PMC8694118",
+    "doi": "10.1016/j.envint.2021.106877",
+    "year": "2022",
+    "first_publication_date": "2021-09-20",
+    "journal": "Environment international",
+    "title": "Current understanding of hexavalent chromium [Cr(VI)] neurotoxicity and new perspectives.",
+    "abstract": "Hexavalent chromium [Cr(VI)] is a global environmental pollutant that increases risk for several types of cancers and is increasingly being recognized as a neurotoxicant. Traditionally, the brain has been viewed as a largely post-mitotic organ due to its specialized composition of neurons, and consequently, clastogenic effects were not considered in neurotoxicology. Today, we understand the brain is composed of at least eight distinct cell types - most of which continue mitotic activity throughout lifespan. We have learned these dividing cells play essential roles in brain and body health. This review focuses on Cr(VI), a potent clastogen and known human carcinogen, as a potentially neurotoxic agent targeting mitotic cells of the brain. Despite its well-established role as a human carcinogen, Cr(VI) neurotoxicity studies have failed to find a significant link to brain cancers. In the few studies that did find a link, Cr(VI) was identified as a risk for gliomas. Instead, in the human brain, Cr(VI) appears to have more subtle deleterious effects that can impair childhood learning and attention development, olfactory function, social memory, and may contribute to motor neuron diseases. Studies of Cr(VI) neurotoxicity with animal and cell culture models have demonstrated elevated markers of oxidative damage and redox stress, with widespread neurodegeneration. One study showed mice exposed to Cr(VI)-laden tannery effluent exhibited longer periods of aggressive behavior toward an \"intruder\" mouse and took longer to recognize mice previously encountered, recapitulating the social memory deficits observed in humans. Here we conducted a critical review of the available literature on Cr(VI) neurotoxicity and synthesize the collective observations to thoroughly evaluate Cr(VI) neurotoxicity - much remains to be understood and recognized.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26515403",
+    "pmid": "26515403",
+    "pmcid": "PMC4736538",
+    "doi": "10.1093/glycob/cwv095",
+    "year": "2016",
+    "first_publication_date": "2015-10-29",
+    "journal": "Glycobiology",
+    "title": "ArnT proteins that catalyze the glycosylation of lipopolysaccharide share common features with bacterial N-oligosaccharyltransferases.",
+    "abstract": "ArnT is a glycosyltransferase that catalyzes the addition of 4-amino-4-deoxy-l-arabinose (l-Ara4N) to the lipid A moiety of the lipopolysaccharide. This is a critical modification enabling bacteria to resist killing by antimicrobial peptides. ArnT is an integral inner membrane protein consisting of 13 predicted transmembrane helices and a large periplasmic C-terminal domain. We report here the identification of a functional motif with a canonical consensus sequence DEXRYAX(5)MX(3)GXWX(9)YFEKPX(4)W spanning the first periplasmic loop, which is highly conserved in all ArnT proteins examined. Site-directed mutagenesis demonstrated the contribution of this motif in ArnT function, suggesting that these proteins have a common mechanism. We also demonstrate that the Burkholderia cenocepacia and Salmonella enterica serovar Typhimurium ArnT C-terminal domain is required for polymyxin B resistance in vivo. Deletion of the C-terminal domain in B. cenocepacia ArnT resulted in a protein with significantly reduced in vitro binding to a lipid A fluorescent substrate and unable to catalyze lipid A modification with l-Ara4N. An in silico predicted structural model of ArnT strongly resembled the tertiary structure of Campylobacter lari PglB, a bacterial oligosaccharyltransferase involved in protein N-glycosylation. Therefore, distantly related oligosaccharyltransferases from ArnT and PglB families operating on lipid and polypeptide substrates, respectively, share unexpected structural similarity that could not be predicted from direct amino acid sequence comparisons. We propose that lipid A and protein glycosylation enzymes share a conserved catalytic mechanism despite their evolutionary divergence.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "23843461",
+    "pmid": "23843461",
+    "pmcid": "PMC3757183",
+    "doi": "10.1074/jbc.m113.484733",
+    "year": "2013",
+    "first_publication_date": "2013-07-10",
+    "journal": "The Journal of biological chemistry",
+    "title": "Lacto-N-biosidase encoded by a novel gene of Bifidobacterium longum subspecies longum shows unique substrate specificity and requires a designated chaperone for its active expression.",
+    "abstract": "Infant gut-associated bifidobacteria possess species-specific enzymatic sets to assimilate human milk oligosaccharides, and lacto-N-biosidase (LNBase) is a key enzyme that degrades lacto-N-tetraose (Galβ1-3GlcNAcβ1-3Galβ1-4Glc), the main component of human milk oligosaccharides, to lacto-N-biose I (Galβ1-3GlcNAc) and lactose. We have previously identified LNBase activity in Bifidobacterium bifidum and some strains of Bifidobacterium longum subsp. longum (B. longum). Subsequently, we isolated a glycoside hydrolase family 20 (GH20) LNBase from B. bifidum; however, the genome of the LNBase(+) strain of B. longum contains no GH20 LNBase homolog. Here, we reveal that locus tags BLLJ_1505 and BLLJ_1506 constitute LNBase from B. longum JCM1217. The gene products, designated LnbX and LnbY, respectively, showed no sequence similarity to previously characterized proteins. The purified enzyme, which consisted of LnbX only, hydrolyzed via a retaining mechanism the GlcNAcβ1-3Gal linkage in lacto-N-tetraose, lacto-N-fucopentaose I (Fucα1-2Galβ1-3GlcNAcβ1-3Galβ1-4Glc), and sialyllacto-N-tetraose a (Neu5Acα2-3Galβ1-3GlcNAcβ1-3Galβ1-4Gal); the latter two are not hydrolyzed by GH20 LNBase. Among the chromogenic substrates examined, the enzyme acted on p-nitrophenyl (pNP)-β-lacto-N-bioside I (Galβ1-3GlcNAcβ-pNP) and GalNAcβ1-3GlcNAcβ-pNP. GalNAcβ1-3GlcNAcβ linkage has been found in O-mannosyl glycans of α-dystroglycan. Therefore, the enzyme may serve as a new tool for examining glycan structures. In vitro refolding experiments revealed that LnbY and metal ions (Ca(2+) and Mg(2+)) are required for proper folding of LnbX. The LnbX and LnbY homologs have been found only in B. bifidum, B. longum, and a few gut microbes, suggesting that the proteins have evolved in specialized niches.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGM\" OR \"Glycosylphosphatidylinositol biosynthesis defect 1\"",
+    "query.intr": "\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "cacaadb213df53d7b2ab26db906af890ddc3289a2acb85b13664cc442801c991",
+   "fetched_at_utc": "2026-11-20T18:00:47Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

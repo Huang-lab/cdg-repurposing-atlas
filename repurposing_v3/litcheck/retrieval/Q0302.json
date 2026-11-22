@@ -1,0 +1,425 @@
+{
+ "pair_id": "Q0302",
+ "gene": "SEC23B",
+ "intervention_id": "N:1023",
+ "intervention_name": "glucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q15437",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "SEC23-related protein B"
+   ],
+   "alternative_short": [],
+   "recommended": "Protein transport protein Sec23B",
+   "recommended_short": [
+    "hSec23B"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Cowden syndrome 7",
+   "Anemia, congenital dyserythropoietic, 2"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4167",
+  "chebi_label": "D-glucopyranose",
+  "equivalence_group": "D-glucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "SEC23B",
+   "Protein transport protein Sec23B",
+   "hSec23B",
+   "SEC23-related protein B"
+  ],
+  "intervention_terms": [
+   "glucose",
+   "D-glucose",
+   "D-glucopyranose",
+   "dextrose",
+   "Capd",
+   "D-Glcp",
+   "Clintec",
+   "Rapilose",
+   "Dextrogel",
+   "Gambrosol"
+  ],
+  "condition_terms": [
+   "SEC23B",
+   "Cowden syndrome 7",
+   "Anemia, congenital dyserythropoietic, 2"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"SEC23B\" OR \"Protein transport protein Sec23B\" OR \"hSec23B\" OR \"SEC23-related protein B\") AND TITLE_ABS:(\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "435303a413ffc8ca9cb533714dc45ff6aa2f9d699e962a6c58b0c06cbeed9abb",
+   "fetched_at_utc": "2026-11-20T18:06:37Z"
+  },
+  "q2": {
+   "query": "(\"SEC23B\" OR \"Protein transport protein Sec23B\" OR \"hSec23B\" OR \"SEC23-related protein B\") AND (\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 319,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "ef912b06a49b0569d24b79f43a214321c0b6cadcdb5afb7ce8a4f63458e98ffa",
+   "fetched_at_utc": "2026-11-20T18:06:38Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "27354378",
+    "pmid": "27354378",
+    "pmcid": "PMC4932369",
+    "doi": "10.1083/jcb.201509052",
+    "year": "2016",
+    "first_publication_date": "2016-06-27",
+    "journal": "The Journal of cell biology",
+    "title": "SEC16A is a RAB10 effector required for insulin-stimulated GLUT4 trafficking in adipocytes.",
+    "abstract": "RAB10 is a regulator of insulin-stimulated translocation of the GLUT4 glucose transporter to the plasma membrane (PM) of adipocytes, which is essential for whole-body glucose homeostasis. We establish SEC16A as a novel RAB10 effector in this process. Colocalization of SEC16A with RAB10 is augmented by insulin stimulation, and SEC16A knockdown attenuates insulin-induced GLUT4 translocation, phenocopying RAB10 knockdown. We show that SEC16A and RAB10 promote insulin-stimulated mobilization of GLUT4 from a perinuclear recycling endosome/TGN compartment. We propose RAB10-SEC16A functions to accelerate formation of the vesicles that ferry GLUT4 to the PM during insulin stimulation. Because GLUT4 continually cycles between the PM and intracellular compartments, the maintenance of elevated cell-surface GLUT4 in the presence of insulin requires accelerated biogenesis of the specialized GLUT4 transport vesicles. The function of SEC16A in GLUT4 trafficking is independent of its previously characterized activity in ER exit site formation and therefore independent of canonical COPII-coated vesicle function. However, our data support a role for SEC23A, but not the other COPII components SEC13, SEC23B, and SEC31, in the insulin stimulation of GLUT4 trafficking, suggesting that vesicles derived from subcomplexes of COPII coat proteins have a role in the specialized trafficking of GLUT4.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42018644",
+    "pmid": "42018644",
+    "pmcid": "PMC13382312",
+    "doi": "10.1182/bloodadvances.2025019161",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Blood advances",
+    "title": "Clinical variability of ATP11C-related hemolytic anemia: expanding the phenotypic and diagnostic spectrum.",
+    "abstract": "Abstract The ATP11C gene, localized on the X chromosome, encodes the major phosphatidylserine flippase in human red blood cells (RBCs). Flippases actively transport phospholipids from the outer to the inner leaflet of the lipid bilayer, establishing and maintaining phospholipid asymmetry crucial for cell survival. Variants in ATP11C have been recently associated with a novel form of X-linked congenital hemolytic anemia. In this study, we identified 10 individuals from 7 unrelated families harboring 6 rare, novel variants in the ATP11C gene. Three of the variants were further characterized and functionally validated. Of note, the first variant, p.R467C, was identified in a male neonate presenting with mild hemolytic anemia. The second variant, c.2226-1G>C, was found in a male aged 53 years who was originally suspected of hereditary hemochromatosis. The third variant, p.D609V, was detected in a female aged 68 years with mild anemia. Functional studies revealed reduced ATP11C protein expression, as well as decreased flippase activity both in vitro and in ex vivo RBCs supporting a loss-of-function mechanism. Additionally, in the female patient, we identified skewed X-chromosome inactivation, because of which the pathogenic effect of the heterozygous ATP11C variant became clinically evident. Our study expands the clinical spectrum of ATP11C-related hemolytic anemia, highlighting its association with adult-onset disease and hepatic iron overload. We emphasize the importance of including ATP11C in genetic testing for the diagnosis of hereditary hemolytic anemia and iron metabolism alterations. These findings enhance our understanding of RBCs membrane homeostasis and elucidate the critical role of ATP11C in erythropoiesis and systemic iron regulation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38765414",
+    "pmid": "38765414",
+    "pmcid": "PMC11101602",
+    "doi": "10.7759/cureus.58515",
+    "year": "2024",
+    "first_publication_date": "2024-04-18",
+    "journal": "Cureus",
+    "title": "Congenital Dyserythropoietic Anemia Type II With Myelofibrosis in an Adult Patient: A Report of a Rare Case With a Brief Review.",
+    "abstract": "Congenital dyserythropoietic anemias (CDAs) are rare hereditary disorders, of which type II CDA is the most common. Mutations in the SEC23B gene located on chromosome 20 result in this autosomal recessive disorder. In this case report, we present a case of CDA II with unique biopsy findings being detected via genetic testing. A female aged 30 years presented with major complaints of pallor weakness and easy fatiguability since childhood. The patient gave a history of 25 units of blood transfusion, the majority of which were transfused during pregnancy, followed by regular transfusions thereafter. On examination, all her vitals were in the normal range. Pallor, frontal bossing, and malocclusion of teeth were noted. Her laboratory workup showed the following: hemoglobin (Hb): 3.7 g/dl; mean corpuscular volume: 83 fl; mean corpuscular Hb: 29 g/dl; mean corpuscular Hb concentration: 34.9 g/dl; red cell distribution width: 30.4%; reticulocyte count (RC): 6.2%; corrected RC: 1.3%; lactate dehydrogenase: 441 IU/L; direct Coombs test/indirect Coombs test: negative; serum iron: 242 microgram/dl; transferrin saturation: 96.08%; ferritin: 1,880 ng/ml; and normal high-performance liquid chromatography and eosin-5'-maleimide binding test. The peripheral blood film showed normocytic normochromic anemia with anisopoikilocytosis in the form of a few spherocytes. No immature cells were seen. After obtaining the patient's consent, we performed a hereditary hemolytic anemia gene analysis test, which showed homozygous missense variation in exon 12 of the SEC23B gene. The bone marrow examination showed hyperplasia in the erythroid series with dyserythropoiesis, and surprisingly, myelofibrosis grade I-II (WHO 2017) was also observed on biopsy. Patients with CDA type II generally present with variable degrees of anemia along with pallor, icterus, splenomegaly, gallstones, and iron overload. In our case, the diagnosis of CDA type II was made at an adult age. Also, evidence of myelofibrosis was noted in our case, making it worth reporting. The use of a hereditary hemolytic anemia gene analysis panel test came as a rescue for its exact diagnosis. This case report emphasizes the role of molecular genetic testing for early and accurate diagnosis, which, in turn, could help in appropriate treatment planning and proper genetic counseling. The prevalence of CDA type II is still vaguely known; hence, extensive workup of persistent anemias and proper follow-up would be beneficial.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39703998",
+    "pmid": "39703998",
+    "pmcid": "PMC11891419",
+    "doi": "10.1002/1873-3468.15081",
+    "year": "2025",
+    "first_publication_date": "2024-12-20",
+    "journal": "FEBS letters",
+    "title": "The proximity interactome of PML isoforms I and II under fatty acid stress.",
+    "abstract": "Promyelocytic leukemia (PML) protein forms the scaffold for PML nuclear bodies (PML NB) that reorganize into Lipid-Associated PML Structures (LAPS) under fatty acid stress. We determined how the fatty acid oleate alters the interactome of PMLI or PMLII by expressing fusions with the ascorbate peroxidase APEX2 in U2OS cells. The resultant interactome included ESCRT and COPII transport protein nodes. Proximity ligation assay (PLA) revealed that COPII proteins SEC23B, SEC24A and USO1 preferentially associated with PML NBs. Nuclear localization of USO1, but not SEC23B and SEC24A, was reduced in PML knockout cells and restored by PMLII expression. Thus, proximity-labelling methods identified COPII transport protein interactions with PML NBs that are disrupted by fatty acid stress.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41721223",
+    "pmid": "41721223",
+    "pmcid": "PMC13032501",
+    "doi": "10.1186/s12864-026-12634-w",
+    "year": "2026",
+    "first_publication_date": "2026-02-21",
+    "journal": "BMC genomics",
+    "title": "Integrated DIA proteomics and transcriptomics unravel molecular mechanisms of uterine prolificacy in Yunshang Black goats during the estrous cycle.",
+    "abstract": "BACKGROUND: The uterus is a pivotal organ for mammalian reproduction, directly determining reproductive success by orchestrating embryo implantation, placental development, fetal nourishment, and parturition. However, the molecular mechanisms regulating high fecundity in the uterus across different stages of the estrous cycle remain unclear. This study aimed to elucidate the genetic regulation of goat fecundity through integrated proteomic and transcriptomic analyses of uterine tissues. RESULTS: Twenty healthy female Yunshang black goats (2–3 years old, body weight 52.22 ± 0.43 kg) were stratified into high- and low-fecundity groups during the follicular (FH and FL, n = 5 per group) and luteal (LH and LL, n = 5 per group) phases. Using data-independent acquisition (DIA) mass spectrometry, we quantified 4,455 proteins. Weighted gene co-expression network analysis (WGCNA) identified the lightcyan module as highly correlated with high fecundity in the luteal phase, with hub proteins including IDH2, PSAT1, MDH1, UBQLN1, RPLP1, SEC23B, RAD23B, PSPH, and MTHFD2. Additionally, 125 and 183 differentially abundant proteins (DAPs) were detected in the FH vs. FL and LH vs. LL comparisons, respectively. Biological adhesion processes, closely linked to transport activity, were implicated in uterine function, with key proteins such as PKP4, COL4A1, LPCAT4, ARRB1, SERPINA5, CDK9, and HDAC7 identified as potentially critical for embryo–uterine communication. Integrated transcriptomic and proteomic analyses revealed significant upregulation of the relaxin signaling pathway during the follicular phase, which may promote uterine tissue remodeling, extracellular matrix degradation, and angiogenesis, thereby facilitating preparation for embryo implantation. During the luteal phase, enhanced activity of the terpenoid backbone biosynthesis pathway was observed, which may indicate an increase in the production of cholesterol and steroid hormone precursors, potentially supporting metabolic demands and pre-receptive steroid signaling in the uterus. CONCLUSION: Our findings demonstrate that specific protein co-expression modules and hub proteins are closely associated with high fecundity in goats. The stage-specific activation of key pathways, including relaxin signaling and terpenoid backbone biosynthesis, may reflect dynamic molecular reprogramming of the uterus during the estrous cycle. This study provides insights into the molecular mechanisms underlying uterine prolificacy in Yunshang Black goats. However, these findings are based on proteomic and transcriptomic data, and further experimental validation is needed to confirm the causal relationships.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR1265899",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.64898/2026.04.17.26351108",
+    "year": "2026",
+    "first_publication_date": "2026-04-20",
+    "journal": "medRxiv",
+    "title": "A loss of function variant in SLC30A8/ZnT8 drives proteomic changes associated with lowered apoptosis in human stem cell-derived islets",
+    "abstract": "(1) Aims and hypothesis Loss-of-function mutations in SLC30A8 , encoding the zinc ion (Zn 2+ ) transporter ZnT8 in pancreatic beta cells, lower type 2 diabetes risk dose-dependently, but the underlying mechanisms remain unclear. Here, we combine proteomic, transcriptomic and functional approaches in human stem cell-derived islet-like clusters bearing common alleles or the inactivating variant R138X. We hypothesized that this variant protects against the deleterious effect of Zn 2+ depletion on cell survival and function. (2) Methods Human embryonic stem cells INS(GFP/w) (MEL1), and CRISPR/Cas9-derived heterozygous or homozygous R138X lines were differentiated into stem cell-derived islet-like clusters. Intracellular Zn 2+ levels were reduced using the chelator N,N,N′,N′-tetrakis(2-pyridylmethyl)-1,2-ethanediamine (TPEN). Apoptosis was assessed by TUNEL staining and protein expression by immunofluorescence. Glucose-stimulated calcium (Ca 2+ ) dynamics were measured using the intracellular probe (Cal590) and insulin secretion by homogenous time-resolved fluorescence. Transcriptomic profiling was performed by bulk mRNA sequencing and proteomics by liquid chromatography-tandem mass spectrometry. (3) Results Intracellular Zn 2+ depletion increased apoptosis in wild-type islet-like clusters, whereas R138X clusters were protected. R138X heterozygous clusters showed a mild increase in GCG + cells and R138X homozygous clusters exhibited increased NKX6.1 + cells, without affecting polyhormonal populations. These changes were reversed under Zn 2+ depletion. Transcriptomic and proteomic analyses, assessing genotype effects while accounting for Zn 2+ depletion, showed that R138X clusters (versus wild-type) exhibited upregulation of genes and proteins involved in vesicle trafficking, secretion, Ca²⁺ signaling and mitochondrial metabolism, consistent with enhanced glucose-stimulated insulin secretion in homozygous clusters. Conversely, genes and proteins associated with extracellular matrix remodeling, metal-ion handling, apoptosis and cellular stress were downregulated. R138X clusters displayed altered Ca 2+ signaling, with decreased area under the curve and oscillation amplitude, but increased frequency. These differences were reversed by TPEN, while Zn 2+ depletion impaired Ca 2+ response in wild-type clusters. Despite lowered overall activity, R138X homozygous clusters showed enhanced overall cell-cell connectivity, reversed by TPEN treatment. The opposite effects were observed in R138X heterozygous clusters, showing improved connectivity and activity under Zn 2+ depletion. (4) Conclusion and interpretation Intracellular Zn 2+ depletion compromises islet-like cluster identity and function, while the R138X variant confers protection against these effects. Under Zn 2+ -depleted conditions, ZnT8 deficiency promotes a more mature and metabolically active state of the R138X clusters, with enhanced Ca 2+ signaling and insulin secretion, supported by a structural remodeling and the downregulation of apoptosis and cellular stress. These findings highlight the therapeutic potential of targeting ZnT8 in type 2 diabetes and support its relevance for further improving cell-based therapies. Research in Context What is already know about this subject? Rare inactivating mutations in the insulin granule-associated zinc transporter gene, SLC30A8/ZnT8 , drive lowered type 2 diabetes risk. Previous studies have indicated that apoptosis is lowered, and glucose-stimulated insulin secretion enhanced, after ZnT8 inactivation. The molecular mechanisms underlying these changes are unclear. What is the key question? How do inactivating mutations in SL30A8/ZnT8 lead to lowered apoptosis and enhanced insulin secretion from stem cell-derived islet-like clusters, and is altered susceptibility to intracellular zinc depletion involved? What are the new findings? The rare inactivating R138X mutation in SLC30A8 leads to gene dose-dependent changes in the transcriptome and proteome of islet-like clusters. Changes include upregulation of maturity and downregulation of immaturity genes. Depletion of intracellular Zn 2+ exaggerates the protective effects of the inactivating mutation on apoptosis and insulin secretion How might this impact on clinical practice in the foreseeable future? Our findings suggest that careful monitoring of both dietary zinc intake and of circulating levels of zinc ions, whose effects are mitigated in SLC30A8 mutation carriers, may be helpful in some populations to lower diabetes risk.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41939322",
+    "pmid": "41939322",
+    "pmcid": "PMC13044611",
+    "doi": "10.1021/acsomega.5c12757",
+    "year": "2026",
+    "first_publication_date": "2026-03-19",
+    "journal": "ACS omega",
+    "title": "Beyond the Very Important Pharmacogenes (VIPs): Uncovering Shadow Pharmacogenes in the Human Drug Response Network.",
+    "abstract": "Understanding the molecular determinants of interindividual drug response variability remains a major challenge in pharmacogenomics. Very Important Pharmacogenes (VIPs), as defined by PharmGKB, represent genes with well-established roles in drug metabolism and efficacy. However, their activity occurs within complex molecular networks that extend beyond direct pharmacogenetic associations. We constructed a VIP-centered subnetwork and applied network topology analyses, including shortest path, signal propagation, and degree centrality, to identify key nodes mediating VIP interactions. Functional enrichment, transcription factor (TF) association, and drug-gene interaction analyses were subsequently performed to characterize the biological and pharmacological context of these networks. Our results revealed a dense VIP interactome enriched in metabolic, endocrine, and signaling pathways. Notably, we identified a subset of highly connected non-VIP genes that frequently bridge canonical VIPs, termed shadow VIPs. These genes, often encoding transcriptional regulators, such as NR1I2, NR1H4, and ESR2, and more frequent in the shortest paths connecting VIPs, such as POR, APP, and GIPC1, exhibited strong associations with approved drugs, particularly hormone-related and antineoplastic agents. This suggests that shadow VIPs may act as indirect regulators of pharmacogenomic phenotypes by influencing the expression or activity of canonical VIPs. Additionally, the analysis revealed that shadow VIPs, on average, exhibit lower RVIS values than VIPs, indicating a higher intolerance to functional mutations. This suggests that shadow VIPs are under stronger selective selection, underscoring their essential biological roles. Together, these findings expand the current pharmacogenomic framework, demonstrating that drug response mechanisms emerge from a wider network of regulatory and functional interactions. Introducing the concept of shadow VIPs highlights new molecular candidates for pharmacogenetic exploration and emphasizes the value of network-based approaches in advancing precision medicine.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39288330",
+    "pmid": "39288330",
+    "pmcid": "PMC11444741",
+    "doi": "10.1093/molehr/gaae033",
+    "year": "2024",
+    "first_publication_date": "2024-09-01",
+    "journal": "Molecular human reproduction",
+    "title": "Maturational competence of equine oocytes is associated with alterations in their 'cumulome'.",
+    "abstract": "Assisted reproductive technologies are an emerging field in equine reproduction, with species-dependent peculiarities, such as the low success rate of conventional IVF. Here, the 'cumulome' was related to the developmental capacity of its corresponding oocyte. Cumulus-oocyte complexes collected from slaughterhouse ovaries were individually matured, fertilized by ICSI, and cultured. After maturation, the cumulus was collected for proteomics analysis using label-free mass spectrometry (MS)-based protein profiling by nano-HPLC MS/MS and metabolomics analysis by UPLC-nanoESI MS. Overall, a total of 1671 proteins and 612 metabolites were included in the quantifiable 'cumulome'. According to the development of the corresponding oocytes, three groups were compared with each other: not matured (NM; n = 18), cleaved (CV; n = 15), and blastocyst (BL; n = 19). CV and BL were also analyzed together as the matured group (M; n = 34). The dataset revealed a closer connection within the two M groups and a more distinct separation from the NM group. Overrepresentation analysis detected enrichments related to energy metabolism as well as vesicular transport in the M group. Functional enrichment analysis found only the KEGG pathway 'oxidative phosphorylation' as significantly enriched in the NM group. A compound attributed to ATP was observed with significantly higher concentrations in the BL group compared with the NM group. Finally, in the NM group, proteins related to degradation of glycosaminoglycans were lower and components of cumulus extracellular matrix were higher compared to the other groups. In summary, the study revealed novel pathways associated with the maturational and developmental competence of oocytes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41347995",
+    "pmid": "41347995",
+    "pmcid": "PMC12891333",
+    "doi": "10.1182/hematology.2025000726",
+    "year": "2025",
+    "first_publication_date": "2025-12-01",
+    "journal": "Hematology. American Society of Hematology. Education Program",
+    "title": "Molecular surprises in evaluations of red cell disorders.",
+    "abstract": "Red cell disorders may present with overlapping clinical presentation and laboratory findings; in addition, complete phenotypic characterization of the patients' red cells is more challenging in the most severe cases, which are typically transfusion-dependent. The increasing availability of next-generation sequencing over the past 2 decades, initially with focused gene panels for certain disease groups, optimized to include the known coding and noncoding pathogenic variants for those diseases, has improved the accuracy and timeliness of diagnosis. The ongoing expansion to whole-exome and genome sequencing has been revealing unexpected, rare, overlooked, or previously unknown genetic disorders and expands our knowledge on the pathophysiology of known and novel human diseases. The vast information gained by genetic sequencing should still be checked against the phenotype to confirm agreement. A positive result does not always guarantee that the cause of the patient's symptoms has been identified; phenotype-genotype correlation is critical. In our era of targeted treatments and progress in gene therapy, utilization of genetic workup to improve the timing and precision of diagnosis is crucial to ensure that patients receive effective management, improving their outcome.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38984100",
+    "pmid": "38984100",
+    "pmcid": "PMC11232676",
+    "doi": "10.4084/mjhid.2024.059",
+    "year": "2024",
+    "first_publication_date": "2024-07-01",
+    "journal": "Mediterranean journal of hematology and infectious diseases",
+    "title": "A Case of Congenital Dyserythropoietic Anemia Masked by Hemoglobin H Disease.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "letter",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41610859",
+    "pmid": "41610859",
+    "pmcid": "PMC12866967",
+    "doi": "10.1016/j.molcel.2026.01.007",
+    "year": "2026",
+    "first_publication_date": "2026-01-28",
+    "journal": "Molecular cell",
+    "title": "Signaling to make human ribosomes: Connections between the cytoplasm and the nucleolus.",
+    "abstract": "Ribosome biogenesis is a complex, multi-step cellular process that begins in the nucleolus and produces ribosomes that translate mRNA into proteins in the cytoplasm. This process is essential for cellular growth yet is resource intensive. It is therefore tightly coordinated with cytoplasmic requirements, energy availability, and the cell cycle through several kinase signaling pathways. Increasing evidence indicates that proteins shared between the cytoplasm and nucleolus may enhance this coordination. Here, we evaluate the interplay between the cytoplasm and nucleolus in human cells, presenting an intricate bidirectional regulatory network with emerging clinical relevance. We describe the phosphorylation events that promote ribosome biogenesis during interphase, focusing on mammalian target of rapamycin complex 1 (mTORC1), extracellular signal-regulated kinase (ERK), and casein kinase II (CK2). By contrast, protein phosphorylation inactivates ribosome biogenesis during mitosis. We further summarize several factors shared among the mitotic machinery, cytoplasmic organelles, and the nucleolus. Moreover, we highlight the mounting evidence that dysregulated cytoplasmic-nucleolar feedback contributes to the progression of several diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41463496",
+    "pmid": "41463496",
+    "pmcid": "PMC12730717",
+    "doi": "10.3390/biology14121723",
+    "year": "2025",
+    "first_publication_date": "2025-12-01",
+    "journal": "Biology",
+    "title": "AI-Powered Structural and Co-Expression Analysis of Potato (Solanum tuberosum) StABCG25 Transporters Under Drought: A Combined AlphaFold, WGCNA, and MD Approach.",
+    "abstract": "Drought stress significantly impacts potato (Solanum tuberosum) yield and quality, necessitating the identification of molecular regulators involved in stress response. This study presents a systems-level, integrative in silico strategy to characterize StABCG25 transporter homologs, key players in abscisic acid (ABA) export in Arabidopsis, to evaluate their potential role in drought adaptation. We performed a genome-wide scan of the potato genome and identified four StABCG25 isoforms. A comprehensive computational framework was applied, including transcriptomic profiling, Weighted Gene Co-expression Network Analysis (WGCNA), AlphaFold2-based 3D modeling, docking, and long-timescale Molecular Dynamics (MD) simulations. Expression analyses revealed the coordinated upregulation of StABCG25-2 and -4 in the drought-tolerant FB clone, contrasted by suppression or instability in sensitive cultivars. WGCNA placed StABCG25-2 as a hub gene in ABA-enriched stress response modules, while StABCG25-4 was associated with plastid-related pathways, suggesting functional divergence. Structurally, StABCG25-2 and -6 exhibited high conformational stability in MD simulations, supported by consistent RMSD/RMSF profiles and MM/PBSA-based binding energy estimates. In contrast, StABCG25-5B, despite favorable docking scores, demonstrated poor dynamic stability and unreliable binding affinity. Overall, this study highlights the critical role of transcriptional coordination and structural robustness in the functional specialization of StABCG25 isoforms under drought stress. Our findings underscore the value of combining WGCNA and molecular dynamics simulations to identify structurally and functionally relevant ABA transporters for future crop improvement strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37373084",
+    "pmid": "37373084",
+    "pmcid": "PMC10298408",
+    "doi": "10.3390/ijms24129935",
+    "year": "2023",
+    "first_publication_date": "2023-06-09",
+    "journal": "International journal of molecular sciences",
+    "title": "New Cases and Mutations in SEC23B Gene Causing Congenital Dyserythropoietic Anemia Type II.",
+    "abstract": "Congenital dyserythropoietic anemia type II (CDA II) is an inherited autosomal recessive blood disorder which belongs to the wide group of ineffective erythropoiesis conditions. It is characterized by mild to severe normocytic anemia, jaundice, and splenomegaly owing to the hemolytic component. This often leads to liver iron overload and gallstones. CDA II is caused by biallelic mutations in the SEC23B gene. In this study, we report 9 new CDA II cases and identify 16 pathogenic variants, 6 of which are novel. The newly reported variants in SEC23B include three missenses (p.Thr445Arg, p.Tyr579Cys, and p.Arg701His), one frameshift (p.Asp693GlyfsTer2), and two splicing variants (c.1512-2A>G, and the complex intronic variant c.1512-3delinsTT linked to c.1512-16_1512-7delACTCTGGAAT in the same allele). Computational analyses of the missense variants indicated a loss of key residue interactions within the beta sheet and the helical and gelsolin domains, respectively. Analysis of SEC23B protein levels done in patient-derived lymphoblastoid cell lines (LCLs) showed a significant decrease in SEC23B protein expression, in the absence of SEC23A compensation. Reduced SEC23B mRNA expression was only detected in two probands carrying nonsense and frameshift variants; the remaining patients showed either higher gene expression levels or no expression changes at all. The skipping of exons 13 and 14 in the newly reported complex variant c.1512-3delinsTT/c.1512-16_1512-7delACTCTGGAAT results in a shorter protein isoform, as assessed by RT-PCR followed by Sanger sequencing. In this work, we summarize a comprehensive spectrum of SEC23B variants, describe nine new CDA II cases accounting for six previously unreported variants, and discuss innovative therapeutic approaches for CDA II.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42481526",
+    "pmid": "42481526",
+    "pmcid": "PMC13503815",
+    "doi": "10.1038/s41467-026-75852-6",
+    "year": "2026",
+    "first_publication_date": "2026-07-21",
+    "journal": "Nature communications",
+    "title": "Dual compartment lipid carriers hijack exocytosis to empower natural killer cells against solid tumours.",
+    "abstract": "Solid tumours resist adoptive cell therapies through lactate driven immunosuppression, which depletes intracellular nicotinamide adenine dinucleotide, suppresses interferon gamma production in T cells, and reprogrammes macrophages. Here we show that a dual compartment lipid carrier system hijacks exocytosis for spatiotemporal metabolic reprogramming. Lipid nanoparticles deliver nicotinamide mononucleotide to restore intracellular nicotinamide adenine dinucleotide, while endoplasmic reticulum targeted carriers exploit the endoplasmic reticulum to Golgi pathway to achieve trafficking directed exocytic dichloroacetate export, enabling precise lactate depletion without systemic toxicity. This integrated approach rewires the metabolic landscape, extends natural killer cell persistence and reactivates cytolytic function. Endoplasmic reticulum engineered natural killer cells achieve potent tumour suppression through spatiotemporal metabolic reprogramming, a platform strategy that also extends to conventional T cell and macrophage therapies for enhanced therapeutic efficacy across adoptive cell systems. Our work establishes exocytosis co option as a strategy to empower cellular therapies and improve antitumour efficacy against lactate rich solid cancers.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13641987",
+    "pmid": "",
+    "pmcid": "PMC13641987",
+    "doi": "",
+    "year": "",
+    "first_publication_date": "2026-10-08",
+    "journal": "Frontiers in physiology",
+    "title": "Renal proteomic landscape of a patient with Fanconi renotubular syndrome carrying a novel GATM variant",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"SEC23B\" OR \"Cowden syndrome 7\" OR \"Anemia, congenital dyserythropoietic, 2\"",
+    "query.intr": "\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ea66a2fc91f9251a5079f84f07a8d911d9a8f28ef3cde100b2bb5736fa673f2f",
+   "fetched_at_utc": "2026-11-20T18:06:38Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

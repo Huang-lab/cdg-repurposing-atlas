@@ -1,0 +1,426 @@
+{
+ "pair_id": "Q0256",
+ "gene": "B4GAT1",
+ "intervention_id": "N:1243",
+ "intervention_name": "methionine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "O43505",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "I-beta-1,3-N-acetylglucosaminyltransferase",
+    "N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase",
+    "Poly-N-acetyllactosamine extension enzyme",
+    "UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1"
+   ],
+   "alternative_short": [
+    "iGnT"
+   ],
+   "recommended": "Beta-1,4-glucuronyltransferase 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "B3GNT1",
+   "B3GNT6"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16643",
+  "chebi_label": "L-methionine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "B4GAT1",
+   "Beta-1,4-glucuronyltransferase 1",
+   "B3GNT1",
+   "B3GNT6",
+   "I-beta-1,3-N-acetylglucosaminyltransferase",
+   "N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase",
+   "Poly-N-acetyllactosamine extension enzyme",
+   "UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1",
+   "iGnT"
+  ],
+  "intervention_terms": [
+   "methionine",
+   "L-methionine",
+   "L-Methionin",
+   "L-alpha-amino-gamma-methylmercaptobutyric acid",
+   "(S)-methionine",
+   "L-(-)-methionine",
+   "(S)-2-amino-4-(methylthio)butyric acid",
+   "(S)-2-amino-4-(methylthio)butanoic acid",
+   "(2S)-2-amino-4-(methylsulfanyl)butanoic acid"
+  ],
+  "condition_terms": [
+   "B4GAT1",
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"B4GAT1\" OR \"Beta-1,4-glucuronyltransferase 1\" OR \"B3GNT1\" OR \"B3GNT6\" OR \"I-beta-1,3-N-acetylglucosaminyltransferase\" OR \"N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase\" OR \"Poly-N-acetyllactosamine extension enzyme\" OR \"UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1\" OR \"iGnT\") AND TITLE_ABS:(\"methionine\" OR \"L-methionine\" OR \"L-Methionin\" OR \"L-alpha-amino-gamma-methylmercaptobutyric acid\" OR \"(S)-methionine\" OR \"L-(-)-methionine\" OR \"(S)-2-amino-4-(methylthio)butyric acid\" OR \"(S)-2-amino-4-(methylthio)butanoic acid\" OR \"(2S)-2-amino-4-(methylsulfanyl)butanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "79ee33054e2960bee67e4f08e82966875582d8af3b462c6b384552c07fd8cfdb",
+   "fetched_at_utc": "2026-11-20T18:04:25Z"
+  },
+  "q2": {
+   "query": "(\"B4GAT1\" OR \"Beta-1,4-glucuronyltransferase 1\" OR \"B3GNT1\" OR \"B3GNT6\" OR \"I-beta-1,3-N-acetylglucosaminyltransferase\" OR \"N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase\" OR \"Poly-N-acetyllactosamine extension enzyme\" OR \"UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1\" OR \"iGnT\") AND (\"methionine\" OR \"L-methionine\" OR \"L-Methionin\" OR \"L-alpha-amino-gamma-methylmercaptobutyric acid\" OR \"(S)-methionine\" OR \"L-(-)-methionine\" OR \"(S)-2-amino-4-(methylthio)butyric acid\" OR \"(S)-2-amino-4-(methylthio)butanoic acid\" OR \"(2S)-2-amino-4-(methylsulfanyl)butanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 109,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "60395ca8ebb862d219905dd571e8b21afa08f8723bdbe4d27e7349636d19a50b",
+   "fetched_at_utc": "2026-11-20T18:04:26Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40085221",
+    "pmid": "40085221",
+    "pmcid": "PMC11909034",
+    "doi": "10.1007/s00415-025-12984-7",
+    "year": "2025",
+    "first_publication_date": "2025-03-14",
+    "journal": "Journal of neurology",
+    "title": "Long-term CSF responses in adult patients with spinal muscular atrophy type 2 or 3 on treatment with nusinersen.",
+    "abstract": "Background 5q-associated spinal muscular atrophy (SMA) is a monogenic disease causing progressive alpha motor neuron degeneration, muscle atrophy, and weakness. Intrathecal therapy with the antisense oligonucleotide nusinersen modifies the disease course. However, biomarkers for understanding underlying molecular pathomechanisms and monitoring therapy are not yet known. Methods A total of 130 cerebrospinal fluid (CSF) samples from 24 adult patients with SMA type 2 or 3 were collected over 3.5 years, and CSF proteome was analyzed using mass spectrometry (MS). By applying two complementary MS protein quantification methods, label-free quantification (LFQ) and tandem mass tag (TMT) isotopic labeling, specific protein patterns reflecting changes in the CSF in response to nusinersen therapy were identified. These results were combined with cellular and metabolic profiles. Results Nusinersen therapy led to a median motor function improvement of 2.2 Hammersmith Functional Motor Scale-Expanded points after 10 months and 2.6 points after 34 months. CSF macrophages increased in number and showed an altered morphology. Albumin quotient (qAlb), glucose, and lactate concentrations were inversely correlated with clinical improvement. MS analysis of CSF identified 1,674 (TMT) and 441 (LFQ) proteins. Protein profiles reflected reduced inhibition of \"nervous system development\" and \"axogenesis\" pathways under therapy. In addition, clinical improvement was associated with upregulation of the interacting proteins α-dystroglycan and beta-1,4-glucuronyltransferase 1, reduction of complement factors, negative correlation in immunoglobulin- and B cell-related pathways, and reduction of cellular mediators such as lymphocytes. Conclusion The present multi-proteomic analysis contributes to the understanding of the molecular mechanisms underlying nusinersen's therapeutic effects and offers potential biomarkers for monitoring treatment response in SMA.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41559728",
+    "pmid": "41559728",
+    "pmcid": "PMC12903257",
+    "doi": "10.1186/s12964-026-02672-y",
+    "year": "2026",
+    "first_publication_date": "2026-01-20",
+    "journal": "Cell communication and signaling : CCS",
+    "title": "CD276 immature glycosylation drives colorectal cancer aggressiveness and T cell mediated immune escape.",
+    "abstract": "Background Colorectal cancer (CRC) progression is fuelled by immune evasion, yet the underlying molecular mechanisms remain to be fully characterized. CD276 (B7-H3), an immune checkpoint glycoprotein frequently overexpressed in aggressive tumors, is extensively modified by glycosylation, a process known to regulate protein stability, localization, and immune interactions. However, its glycosylation-dependent functions in CRC remain unclear. Methods TCGA Transcriptomic data were analysed to identify glycogene alterations linked to patient prognosis. The O-glycome of advanced CRC and normal mucosa was profiled by mass spectrometry. CD276 expression and glycosylation were examined in primary tumors, lymph nodes, and metastases by immunohistochemistry, proximity ligation assays, and dual immunofluorescence. CRC proteomic datasets from PRIDE (≥ 90 cases) were reanalyzed to map CD276 immature glycosylation across differentiation states. C1GALT1 knockout CRC cell lines were generated with CRISPR-Cas9 to mimic immature glycosylation in tumors, and CD276 was silenced with siRNAs. Immunoprecipitation, lectin blotting, protein stability assays, proliferation, invasion, phosphoproteomics, and T cell co-culture experiments were used to assess functional consequences. Results Downregulation of B3GNT6 and C1GALT1 or C1GALT1C1 defined an immature O-glycosylation phenotype associated with poor prognosis. Glycomic profiling revealed Tn- and sialyl-Tn(sTn)-enriched glycophenotypes in both epithelial- and mesenchymal-like tumors, with subtype-specific patterns. CD276 colocalized with Tn and sTn, carried immature O-glycans absent from healthy tissues, and was enriched in right-sided and metastatic CRC, correlating with worse survival. PRIDE reanalysis suggested widespread CD276 expression and revealed differentiation-linked glycosylation, which was denser in the IgV and IgC domains of epithelial-like tumors and sparser, membrane-proximal in mesenchymal-like tumors. C1GALT1 knockout in CRC cells enhanced invasion while increasing CD276 stability and transcription, driving its overexpression. Aberrantly glycosylated CD276 promoted proliferation, invasion, kinase-driven signalling, and T cell suppression while driving cytokines toward immunosuppression. TCGA confirmed that high CD276 and low C1GALT1 expression correlated with transcriptional signatures of heightened immune checkpoint activity and T cell exhaustion. Conclusions Immature CD276 glycosylation promotes CRC aggressiveness and immune escape, representing a candidate prognostic biomarker and therapeutic target.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42294494",
+    "pmid": "42294494",
+    "pmcid": "PMC13256011",
+    "doi": "10.1093/pcmedi/pbag016",
+    "year": "2026",
+    "first_publication_date": "2026-05-27",
+    "journal": "Precision clinical medicine",
+    "title": "GALNT7 promotes the malignant progression of gastrointestinal stromal tumors by regulating KIT O-GalNAc glycosylation.",
+    "abstract": "Background Gastrointestinal stromal tumor (GIST) is the most common mesenchymal tumor of the gastrointestinal tract and is mainly driven by activating KIT or PDGFRA mutations. Although tyrosine kinase inhibitors (TKIs) improve outcomes, primary and acquired resistance remain major challenges, especially in high-risk and wild-type GIST. Protein O-linked N-acetylgalactosamine (O-GalNAc) glycosylation regulates protein stability and signaling, but its role in GIST remains unclear. Methods Bulk RNA-seq, proteomic, and single-cell RNA-seq data were integrated to identify O-glycosylation-related programs and key glycosyltransferases in GIST. Functional assays in GIST-T1 and GIST-882 cells, together with xenograft models, were performed to assess the effects of GalNAc-transferase 7 (GALNT7). GALNT7-KIT interaction, KIT O-GalNAcylation, and protein stability were examined by co-immunoprecipitation, VVA lectin blotting, confocal microscopy, and cycloheximide chase assays. Benzyl-α-GalNAc was evaluated as an O-glycosylation-targeting strategy in vitro and in vivo. Results O-glycosylation signatures were enriched in high-risk GIST and correlated with pathological risk. High O-glycosylation scores co-segregated with elevated copy-number variation in a fibroblast-like malignant cell population. GALNT7 was identified as a hub gene, upregulated in GIST, and associated with poor progression-free survival. GALNT7 promoted GIST cell growth, migration, and xenograft formation. Mechanistically, GALNT7 interacted with KIT, catalyzed its Tn-antigen O-GalNAcylation, increased KIT protein stability, and sustained PI3K/AKT and MAPK/ERK1/2 signaling. Benzyl-α-GalNAc reduced KIT O-GalNAcylation and stability, attenuated GALNT7-driven phenotypes, and inhibited xenograft growth. Conclusions GALNT7-mediated O-GalNAc glycosylation stabilizes KIT and drives GIST progression. GALNT7 may serve as a prognostic biomarker and therapeutic target in GIST.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39819313",
+    "pmid": "39819313",
+    "pmcid": "PMC11740365",
+    "doi": "10.1186/s12014-024-09520-6",
+    "year": "2025",
+    "first_publication_date": "2025-01-17",
+    "journal": "Clinical proteomics",
+    "title": "Medwakh smoking induces alterations in salivary proteins and cytokine expression: a clinical exploratory proteomics investigation.",
+    "abstract": "Background Medwakh smoking has radically expanded among youth in the Middle East and around the world. The rising popularity of medwakh/dokha usage is linked to the onset of several chronic illnesses including cardiovascular diseases and cancers. Medwakh smoking is reported to increase the risk of inflammation in the lower respiratory tract owing to oxidative burden. To date, there are no reported studies investigating the impact of medwakh smoking on salivary protein profile. The current study aims to elucidate alterations in the salivary proteome profile of medwakh smokers. Methods Saliva samples collected from 33 medwakh smokers and 30 non-smokers were subjected to proteomic analysis using UHPLC-ESI-QTOF-MS. Saliva samples were further subjected to validatory experiments involving analysis of inflammatory cytokine profile using LEGENDplex™ Human Essential Immune Response Panel. Results Statistical analysis revealed alterations in the abundance of 74 key proteins including immune mediators and inflammatory markers in medwakh smokers (Accession: PXD045901). Proteins involved in building oxidative stress, alterations in cell anchorage, and cell metabolic processes were enhanced in medwakh smokers. Salivary immune response evaluation further validated the proteome findings, revealing significantly higher levels of IL-1β, IL-12p70, IL-23, IFN-γ (Th1 cytokines), IL-6 (Th2 cytokine), and MCP-1 (chemokine) in medwakh smokers. In addition, a substantial increase in abundance of involucrin suggesting a plausible stratified squamous cell differentiation and increased cell lysis in the oral cavity of medwakh smokers akin to chronic obstructive pulmonary diseases (COPD). The protein-metabolite joint pathway analysis further showed significantly enriched differentially expressed proteins and metabolites of glycolysis/gluconeogenesis, pentose phosphate, fructose and mannose, nicotinate and nicotinamide, and glutathione metabolism pathways among medwakh smokers. Conclusions The findings of the study provide valuable insights on potential perturbations in various key immune molecules, cytokines, and signaling pathways among medwakh smokers. Medwakh smokers displayed elevated inflammation, increased oxidative stress and defective antioxidant responses, dysregulated energy metabolism, and alterations in proteins related to cell adhesion, migration, differentiation, and proliferation. The findings of study underscore the urgent need for comprehensive public health interventions among youth by raising awareness, implementing effective smoking cessation programs, and promoting healthy lifestyle to safeguard the well-being of individuals and communities worldwide.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39906564",
+    "pmid": "39906564",
+    "pmcid": "PMC11791300",
+    "doi": "10.1016/j.isci.2025.111758",
+    "year": "2025",
+    "first_publication_date": "2025-01-04",
+    "journal": "iScience",
+    "title": "Multilevel plasticity and altered glycosylation drive aggressiveness in hypoxic and glucose-deprived bladder cancer cells.",
+    "abstract": "Bladder tumors with aggressive characteristics often present microenvironmental niches marked by low oxygen levels (hypoxia) and limited glucose supply due to inadequate vascularization. The molecular mechanisms facilitating cellular adaptation to these stimuli remain largely elusive. Employing a multi-omics approach, we discovered that hypoxic and glucose-deprived cancer cells enter a quiescent state supported by mitophagy, fatty acid β-oxidation, and amino acid catabolism, concurrently enhancing their invasive capabilities. Reoxygenation and glucose restoration efficiently reversed cell quiescence without affecting cellular viability, highlighting significant molecular plasticity in adapting to microenvironmental challenges. Furthermore, cancer cells exhibited substantial perturbation of protein O-glycosylation, leading to simplified glycophenotypes with shorter glycosidic chains. Exploiting glycoengineered cell models, we established that immature glycosylation contributes to reduced cell proliferation and increased invasion. Our findings collectively indicate that hypoxia and glucose deprivation trigger cancer aggressiveness, reflecting an adaptive escape mechanism underpinned by altered metabolism and protein glycosylation, providing grounds for clinical intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37895034",
+    "pmid": "37895034",
+    "pmcid": "PMC10607268",
+    "doi": "10.3390/ijms242015354",
+    "year": "2023",
+    "first_publication_date": "2023-10-19",
+    "journal": "International journal of molecular sciences",
+    "title": "Integrated Analysis of Transcriptome and Proteome of the Human Cornea and Aqueous Humor Reveal Novel Biomarkers for Corneal Endothelial Cell Dysfunction.",
+    "abstract": "Earlier studies have reported that elevated protein levels in the aqueous humor (AH) are associated with corneal endothelial cell dysfunction (CECD), but the details of the underlying mechanism as well as specific biomarkers for CECD remain elusive. In the present study, we aimed to identify protein markers in AH directly associated with changes to corneal endothelial cells (CECs), as AH can be easily obtained for analysis. We carried out an in-depth proteomic analysis of patient-derived AH as well as transcriptomic analysis of CECs from the same patients with bullous keratopathy (BK) resulting from CECD. We first determined differentially expressed genes (DEGs) and differentially expressed proteins (DEPs) from CECs and AH in CECD, respectively. By combining transcriptomic and proteomic analyses, 13 shared upregulated markers and 22 shared downregulated markers were observed between DEGs and DEPs. Among these 35 candidates from biomarker profiling, three upregulated markers were finally verified via data-independent acquisition (DIA) proteomic analysis using additional individual AH samples, namely metallopeptidase inhibitor 1 (TIMP1), Fc fragment of IgG binding protein (FCGBP), and angiopoietin-related protein 7 (ANGPTL7). Furthermore, we confirmed these AH biomarkers for CECD using individual immunoassay validation. Conclusively, our findings may provide valuable insights into the disease process and identify biofluid markers for the assessment of CEC function during BK development.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39791162",
+    "pmid": "39791162",
+    "pmcid": "PMC12645105",
+    "doi": "10.2174/0109298673350007241031025153",
+    "year": "2025",
+    "first_publication_date": "2025-01-01",
+    "journal": "Current medicinal chemistry",
+    "title": "RNA Modification and Digestive Tract Tumors: A Review.",
+    "abstract": "Gastrointestinal tumors, including colorectal and liver cancer, are among the most prevalent and lethal solid tumors. These malignancies are characterized by worsening prognoses and increasing incidence rates. Traditional therapeutic approaches often prove ineffective. Recent advancements in high-throughput sequencing and sophisticated RNA modification detection technologies have uncovered numerous RNA chemical alterations significantly associated with the pathogenesis of various diseases, notably cancer. These discoveries have opened new avenues for therapeutic intervention. This article delves into epigenetic modifications, with a particular emphasis on RNA alterations such as N6-methyladenosine (m6A), 5-methylcytosine (m5C), 1-methyladenosine (m1A), 7-methylguanosine (m7G), and N4-acetylcysteine (ac4C). It examines the functions and mechanisms of action of regulatory entities known as \"Writers,\" \"Readers,\" and \"Erasers\" to these modifications. Additionally, it outlines various methodologies for detecting these RNA modifications. Conventional techniques include radioactive isotope incorporation, two-dimensional thin-layer chromatography (2D-TLC), mass spectrometry, and immunological detection methods. Specialized methods such as bisulfite sequencing and reverse transcription stops are also discussed. Furthermore, the article underscores the significance of these modifications in the development, progression, and therapeutic targeting of gastrointestinal tumors, including esophageal, gastric, colorectal, liver, and pancreatic cancers. This exploration provides foundational insights for enhancing diagnostic accuracy, treatment efficacy, and prognostic assessment in gastrointestinal oncology.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41073435",
+    "pmid": "41073435",
+    "pmcid": "PMC12514197",
+    "doi": "10.1038/s41467-025-64080-z",
+    "year": "2025",
+    "first_publication_date": "2025-10-10",
+    "journal": "Nature communications",
+    "title": "LARGE1 processively polymerizes length-controlled matriglycan on prodystroglycan.",
+    "abstract": "Matriglycan is a linear glycan (xylose-β1,3-glucuronate)n, which binds proteins in the extracellular matrix that contain laminin-globular domains and Lassa Fever Virus. It is indispensable for neuromuscular function. Matriglycan of insufficient length can cause muscular dystrophy with abnormal brain and eye development. LARGE1 (Like-acetylglucosaminyltransferase-1) uniquely synthesizes matriglycan on dystroglycan. The mechanism of matriglycan synthesis is not obvious from cryo-EM reconstructions of LARGE1. However, by reconstituting activity in vitro on recombinant prodystroglycan we show that the presence of the dystroglycan N-terminal domain (DGN), phosphorylated core M3, and a xylose-glucuronate primer are necessary for matriglycan polymerization by LARGE1. By introducing active site mutations, we demonstrate that LARGE1 processively polymerizes matriglycan on prodystroglycan, with its length regulated by the dystroglycan prodomain, DGN. Our enzymatic analysis of LARGE1 uncovers the mechanism of matriglycan synthesis on dystroglycan, which can form the basis for therapeutic strategies to treat matriglycan-deficient neuromuscular disorders and arenaviral infections.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40757824",
+    "pmid": "40757824",
+    "pmcid": "PMC12403849",
+    "doi": "10.1128/spectrum.01267-25",
+    "year": "2025",
+    "first_publication_date": "2025-08-04",
+    "journal": "Microbiology spectrum",
+    "title": "Limited response of primary nasal epithelial cells to Bordetella pertussis infection.",
+    "abstract": "Bordetella pertussis is a Gram-negative coccobacillus that causes whooping cough or pertussis, a respiratory disease that has recently experienced a resurgence. Upon entering the respiratory tract, B. pertussis colonizes the airway epithelium and attaches to ciliated cells. Here, we used primary human nasal epithelial cells (hNECs) cultured at the air-liquid interface and investigated their interaction with B. pertussis B1917, focusing on the role of the type III secretion system effector protein BteA. In this model, which resembles the epithelial cells of nasal epithelium in vivo, B. pertussis B1917 localized predominantly in the overlying mucus and scarcely colonized the cell cilia. The colonization led to a gradual decline in epithelial barrier function, as shown by measurements of transepithelial electrical resistance (TEER) and staining of the tight junction protein zonula occludens 1. The decrease in TEER occurred independently of the cytotoxic effector protein BteA. Transcriptomic and proteomic analyses of hNECs showed only moderate changes following infection, primarily characterized by increased mucus production, including upregulation of mucin MUC5AC. No profound response to BteA was detected. Furthermore, the infection did not induce production of inflammatory cytokines, suggesting that B. pertussis B1917 evades recognition by hNECs in this model system. These results suggest that the mucus may serve as a niche that allows B. pertussis B1917 to minimize epithelial recognition and damage. The lack of a robust immune response further indicates that additional components of the nasal mucosa, such as innate immune cells, are likely required to initiate an effective host defense.IMPORTANCEThe nasal epithelium is the initial site where Bordetella pertussis comes into contact with the host during respiratory tract infection. In this study, human nasal epithelial cells cultured at the air-liquid interface were established as an in vitro model to investigate the early stages of B. pertussis infection. We showed that the clinical isolate B. pertussis B1917 resides in the mucus during the early stages of colonization without disrupting the epithelial barrier function. Infection results in moderate transcriptomic and proteomic changes, characterized by increased mucus production and minimal inflammatory signaling. These results suggest that B. pertussis B1917 may evade early host recognition by residing in mucus and avoiding direct interaction with epithelial cells. They also highlight the importance of other components of the mucosal immune system, such as resident immune cells, for the initiation of an effective defense.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41923394",
+    "pmid": "41923394",
+    "pmcid": "PMC13327711",
+    "doi": "10.1002/pmic.70128",
+    "year": "2026",
+    "first_publication_date": "2026-04-01",
+    "journal": "Proteomics",
+    "title": "SPROUTS_DB: An Implemented Database of Contaminants for Extracellular Vesicle Proteomics Studies.",
+    "abstract": "Current proteomics techniques allow rapid identification and quantification of proteins within any given biological source. However, LC-MS/MS proteomics is vulnerable to laboratory and sample-associated contaminants. Therefore, accurate identification and annotation of such contaminants is crucial for development of reliable databases, especially for secretome and extracellular vesicle studies. When working in ex vivo/in vitro settings, proteins from fetal bovine serum (FBS) interfere with the proteome analysis. To address this issue, we designed SPROUTS_DB, Serum Protein Repository Of Unwanted Target(ed) Sequences DataBase, a dedicated resource to catalog serum-derived contaminants. Starting from media with EV-depleted FBS, we simulated cell growth conditions-without cells-followed by ultracentrifugation. LC-MS/MS analysis resulted in the identification of a novel set of 1288 contaminant proteins. SPROUTS_DB contains primarily soluble proteins linked to the Extracellular Region and Space, in line with the nature of the starting sample. In contrast, few membrane-associated proteins were found, confirming minimal vesicle contamination from the use of EV-depleted FBS. Finally, we demonstrated that SPROUTS_DB outperforms existing contaminants' databases, ensuring that only peptide spectra relevant to the examined sample are retained as true positive data. It is, to our knowledge, the most up-to-date resource for proteomic analysis of secretomes and EV-containing samples.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36792093",
+    "pmid": "36792093",
+    "pmcid": "PMC10307661",
+    "doi": "10.5534/wjmh.220231",
+    "year": "2023",
+    "first_publication_date": "2023-02-09",
+    "journal": "The world journal of men's health",
+    "title": "OGT and FLAD1 Genes Had Significant Prognostic Roles in Progressive Pathogenesis in Prostate Cancer.",
+    "abstract": "Purpose This study aimed to identify metabolic genes associated with non-metastatic prostate cancer progression using The Cancer Genome Atlas (TCGA) datasets and validate their prognostic role by assessing patients' immunohistochemical prostatectomy specimens. Materials and methods Several metabolic candidate genes analyzed were highly correlated with cancer progression to biochemical recurrence (BCR) and deaths in 335 patients' genetic information from TCGA datasets. Those candidate genes and their expressions in tissue specimens were validated retrospectively by immunohistochemical analysis of radical prostatectomy specimens collected from 514 consecutive patients with non-metastatic prostate cancer between 2000 and 2015. The Cox proportional-hazards model was used to predict the prognostic role of each candidate gene expression in BCR and survival prognoses with a statistical significance of p-value <0.05. Twenty metabolic genes were identified by own developed software (Targa; https://github.com/cgab-ncc/TarGA), whose median expression levels consistently increased with cancer progression to the BCR and deaths. Results Five metabolic genes (MAT2A, FLAD1, UGDH, OGT, and RRM2) were found to be significantly involved in the overall survival in the TCGA dataset. The immunohistochemical validation and clinicopathological data showed that OGT (hazard ratio [HR], 1.002; 95% confidence interval [CI], 1.001-1.003) and FLAD1 (HR, 1.010; 95% CI, 1.003-1.017) remained significant factors for BCR and cancer-specific survival, respectively, in the multivariate analysis even after adjusting for confounding clinicopathological parameters (p<0.05). Conclusions OGT and FLAD1 showed significant prognostic factors of disease progression, even after adjustment for confounding clinicopathological parameters in non-metastatic prostate cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36211816",
+    "pmid": "36211816",
+    "pmcid": "PMC9537621",
+    "doi": "10.1155/2022/5945828",
+    "year": "2022",
+    "first_publication_date": "2022-09-29",
+    "journal": "Oxidative medicine and cellular longevity",
+    "title": "Pursuing Diabetic Nephropathy through Aqueous Humor Proteomics Analysis.",
+    "abstract": "In order to determine the possible aqueous humor (AH) proteins involved in diabetic nephropathy (DN) progression, we performed gel electrophoresis-liquid chromatography-tandem mass spectrometry protein profiling of AH samples from 5 patients with proliferative diabetic retinopathy (PDR) combined DN and 5 patients with PDR. Function enrichment analyses were carried out after the identification of differentially expressed proteins (DEPs). Protein-protein interaction networks were then built and the Search Tool for the Retrieval of Interacting Genes database and CytoNCA plugin in Cytoscape were utilized for module analysis. Ingenuity Pathway Analysis (IPA) was used to analyze disease and biological function, Tox function enrichment and upstream regulatory molecules/networks. Fifty-four DEPs were finally confirmed, whose enriched functions and pathways covered cell adhesion, extracellular exosome, complement activation, complement and coagulation cascades, etc. Nine hub genes were identified, including NCAM1, PLG, APOH, C3, PSAP, RBP4, CDH2, NUCB1, and GNS. IPA showed that C3 and PLG are involved in renal and urological system abnormalities. Conclusively, DEPs and hub proteins confirmed in this exploratory AH proteomic analysis may help us gain a deeper understanding of the molecular mechanisms involved in DN progression, providing novel candidate biomarkers for the early detection for diagnosis of DN.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30220890",
+    "pmid": "30220890",
+    "pmcid": "PMC6136184",
+    "doi": "10.1186/s12014-018-9205-1",
+    "year": "2018",
+    "first_publication_date": "2018-09-12",
+    "journal": "Clinical proteomics",
+    "title": "Phosphotyrosine profiling of human cerebrospinal fluid.",
+    "abstract": "Background Cerebrospinal fluid (CSF) is an important source of potential biomarkers that affect the brain. Biomarkers for neurodegenerative disorders are needed to assist in diagnosis, monitoring disease progression and evaluating efficacy of therapies. Recent studies have demonstrated the involvement of tyrosine kinases in neuronal cell death. Thus, neurodegeneration in the brain is related to altered tyrosine phosphorylation of proteins in the brain and identification of abnormally phosphorylated tyrosine peptides in CSF has the potential to ascertain candidate biomarkers for neurodegenerative disorders. Methods In this study, we used an antibody-based tyrosine phosphopeptide enrichment method coupled with high resolution Orbitrap Fusion Tribrid Lumos Fourier transform mass spectrometer to catalog tyrosine phosphorylated peptides from cerebrospinal fluid. The subset of identified tyrosine phosphorylated peptides was also validated using parallel reaction monitoring (PRM)-based targeted approach. Results To date, there are no published studies on global profiling of phosphotyrosine modifications of CSF proteins. We carried out phosphotyrosine profiling of CSF using an anti-phosphotyrosine antibody-based enrichment and analysis using high resolution Orbitrap Fusion Lumos mass spectrometer. We identified 111 phosphotyrosine peptides mapping to 66 proteins, which included 24 proteins which have not been identified in CSF previously. We then validated a set of 5 tyrosine phosphorylated peptides in an independent set of CSF samples from cognitively normal subjects, using a PRM-based targeted approach. Conclusions The findings from this deep phosphotyrosine profiling of CSF samples have the potential to identify novel disease-related phosphotyrosine-containing peptides in CSF.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39779805",
+    "pmid": "39779805",
+    "pmcid": "PMC11711661",
+    "doi": "10.1038/s41598-024-83661-4",
+    "year": "2025",
+    "first_publication_date": "2025-01-08",
+    "journal": "Scientific reports",
+    "title": "Ribitol and ribose treatments differentially affect metabolism of muscle tissue in FKRP mutant mice.",
+    "abstract": "Dystroglycanopathy is characterized by reduced or lack of matriglycan, a cellular receptor for laminin as well as other extracellular matrix proteins. Recent studies have delineated the glycan chain structure of the matriglycan and the pathway with key components identified. FKRP functions as ribitol-5-phosphate transferase with CDP-ribitol as the substrate for the extension of the glycan chain. Supplement of ribitol and ribose have been reported to increase the levels of CDP-ribitol in both cells and in muscles in vivo. Clinical trials with both ribitol and ribose have been reported for treating LGMD2I caused by mutations in the FKRP gene. Here we compared the comprehensive metabolite profiles of the skeletal muscle between ribitol-treated and ribose-treated FKRP mutant mice. The closely related pentose and pentitol show clearly differential impacts on metabolisms despite their similarity in enhancing the levels of CDP-ribitol and matriglycan synthesis. Supplement of ribitol changes lysophospholipid sub-pathway metabolite profiling with a trend towards normalization as reported in the muscle after AAV9-FKRP gene therapy. Ribose treatment significantly increases level of ribonate and elevates levels of advanced glycation end products. Further analysis is required to determine which metabolite is prudent to use for long-term daily treatment of dystroglycanopathies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26665153",
+    "pmid": "26665153",
+    "pmcid": "PMC4657408",
+    "doi": "10.1155/2016/6571976",
+    "year": "2016",
+    "first_publication_date": "2015-11-09",
+    "journal": "Journal of diabetes research",
+    "title": "Development of Diagnostic Biomarkers for Detecting Diabetic Retinopathy at Early Stages Using Quantitative Proteomics.",
+    "abstract": "Diabetic retinopathy (DR) is a common microvascular complication caused by diabetes mellitus (DM) and is a leading cause of vision impairment and loss among adults. Here, we performed a comprehensive proteomic analysis to discover biomarkers for DR. First, to identify biomarker candidates that are specifically expressed in human vitreous, we performed data-mining on both previously published DR-related studies and our experimental data; 96 proteins were then selected. To confirm and validate the selected biomarker candidates, candidates were selected, confirmed, and validated using plasma from diabetic patients without DR (No DR) and diabetics with mild or moderate nonproliferative diabetic retinopathy (Mi or Mo NPDR) using semiquantitative multiple reaction monitoring (SQ-MRM) and stable-isotope dilution multiple reaction monitoring (SID-MRM). Additionally, we performed a multiplex assay using 15 biomarker candidates identified in the SID-MRM analysis, which resulted in merged AUC values of 0.99 (No DR versus Mo NPDR) and 0.93 (No DR versus Mi and Mo NPDR). Although further validation with a larger sample size is needed, the 4-protein marker panel (APO4, C7, CLU, and ITIH2) could represent a useful multibiomarker model for detecting the early stages of DR.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"B4GAT1\" OR \"Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13\"",
+    "query.intr": "\"methionine\" OR \"L-methionine\" OR \"L-Methionin\" OR \"L-alpha-amino-gamma-methylmercaptobutyric acid\" OR \"(S)-methionine\" OR \"L-(-)-methionine\" OR \"(S)-2-amino-4-(methylthio)butyric acid\" OR \"(S)-2-amino-4-(methylthio)butanoic acid\" OR \"(2S)-2-amino-4-(methylsulfanyl)butanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "2390991db6f9bf8271034958b98bbd2a08530fea38dbef0445aefb3b4c187809",
+   "fetched_at_utc": "2026-11-20T18:04:26Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

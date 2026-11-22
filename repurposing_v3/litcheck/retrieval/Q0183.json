@@ -1,0 +1,424 @@
+{
+ "pair_id": "Q0183",
+ "gene": "GMPPA",
+ "intervention_id": "N:1217",
+ "intervention_name": "manganese atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q96IJ6",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GDP-mannose pyrophosphorylase A",
+    "GTP-mannose-1-phosphate guanylyltransferase alpha"
+   ],
+   "alternative_short": [
+    "GMPP-alpha"
+   ],
+   "recommended": "Mannose-1-phosphate guanylyltransferase regulatory subunit alpha",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Alacrima, achalasia, and impaired intellectual development syndrome"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18291",
+  "chebi_label": "manganese atom",
+  "equivalence_group": "manganese"
+ },
+ "terms": {
+  "gene_terms": [
+   "GMPPA",
+   "Mannose-1-phosphate guanylyltransferase regulatory subunit alpha",
+   "GDP-mannose pyrophosphorylase A",
+   "GTP-mannose-1-phosphate guanylyltransferase alpha",
+   "GMPP-alpha"
+  ],
+  "intervention_terms": [
+   "manganese atom",
+   "manganese",
+   "Mangan",
+   "manganum",
+   "manganeso"
+  ],
+  "condition_terms": [
+   "GMPPA",
+   "Alacrima, achalasia, and impaired intellectual development syndrome"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GMPPA\" OR \"Mannose-1-phosphate guanylyltransferase regulatory subunit alpha\" OR \"GDP-mannose pyrophosphorylase A\" OR \"GTP-mannose-1-phosphate guanylyltransferase alpha\" OR \"GMPP-alpha\") AND TITLE_ABS:(\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "9fc30bfe34965e56602080c810713567bced38d85dd2ac34f969858abe1a7ab2",
+   "fetched_at_utc": "2026-11-20T17:58:53Z"
+  },
+  "q2": {
+   "query": "(\"GMPPA\" OR \"Mannose-1-phosphate guanylyltransferase regulatory subunit alpha\" OR \"GDP-mannose pyrophosphorylase A\" OR \"GTP-mannose-1-phosphate guanylyltransferase alpha\" OR \"GMPP-alpha\") AND (\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 45,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "707c0753e7b4387185408c0888ef304b91abce13de559f80e3b4e701a083af4b",
+   "fetched_at_utc": "2026-11-20T17:58:57Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40993721",
+    "pmid": "40993721",
+    "pmcid": "PMC12462111",
+    "doi": "10.1186/s13023-025-04016-4",
+    "year": "2025",
+    "first_publication_date": "2025-09-24",
+    "journal": "Orphanet journal of rare diseases",
+    "title": "Zebrafish models for congenital disorders of glycosylation (CDG): a systematic review.",
+    "abstract": "Glycosylation is a post-translational modification of proteins that involves the addition of glycan groups and is essential for their proper functionality. This highly complex process affects 70% of all human proteins. Mutations in genes involved in glycosylation pathways can lead to a group of rare genetic syndromes known as Congenital Disorders of Glycosylation (CDG). One of the workflows applied to study human diseases includes animal models, such as the zebrafish. This systematic review aims to explore the utility of the zebrafish model in studying congenital disorders of glycosylation. For this purpose, searches were conducted in PubMed, Web of Science, and Scopus using terms related to congenital disorders of glycosylation and zebrafish, covering studies published up to November 2024. A total of 36 articles were identified based on the inclusion criteria. The results provide a comprehensive overview of these studies. The analysis reveals that CDGs related to N-glycosylation are the most frequently studied, morpholinos are the predominant technique used, zebrafish glycosylation genes exhibit a high degree of homology with human genes, and zebrafish models successfully replicate many of the clinical features observed in human CDG patients. This review highlights that zebrafish is a valuable strategy for studying CDG, offering important insights into the pathophysiology of these disorders and contributing to the development of potential therapeutic approaches.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Systematic Review",
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41353329",
+    "pmid": "41353329",
+    "pmcid": "PMC12797805",
+    "doi": "10.1186/s12870-025-07706-0",
+    "year": "2025",
+    "first_publication_date": "2025-12-07",
+    "journal": "BMC plant biology",
+    "title": "Multi-omics dissection of CO2-induced metabolic reprogramming in broccoli: key regulators of growth and nutritional quality.",
+    "abstract": "The rising global CO2 level influences plant growth, productivity, and nutritional quality, and elevated CO2 (ECO2) is commonly utilized in greenhouses to enhance vegetable crop yields. However, the molecular mechanism underlying plant responses to ECO2 remains unclear. This study examined the impacts of ECO2 on the nutritional quality and growth characteristics of two widely cultivated broccoli varieties, 'Yanxiu' and 'Qiuli'. A pot experiment was carried out in environmentally auto-controlled growth chambers over a period of 100 days, under both ambient CO2 (ACO2, 420/470 ppm, daytime/nighttime) and ECO2 (700/750 ppm) conditions. Our results demonstrated that ECO2 significantly enhanced photosynthetic efficiency, increased head biomass accumulation, and elevated carbohydrate content. However, it also reduced free amino acids, soluble proteins, nitrate content, and mineral nutrients including nitrogen, potassium, calcium, iron, zinc, and copper, while increasing sulphur content in both varieties. Notably, ECO2 substantially increased health-promoting phytochemicals such as ascorbate, carotenoids, and total flavonoids. Through integrated transcriptomic and metabolomic analyses revealed: (1) ECO2 enhanced carbon metabolism via upregulation of hexokinase (HK), pyruvate kinase (PK), and Rubisco in glycolysis/pentose phosphate pathway; (2) activated biosynthesis of glucosinolates (via upregulating UDP-glucosyl transferase 83A, UGT83A, and cytochrome P450 81 F, CYP81F), flavonoids (via chalcone synthas, CHS, and flavonol synthase, FLS), ascorbate (via phospholipase C, PLC, and myo-inositol oxygenase, MIOX), and carotenoids (via phytotene synthase, PSY, and lycopene ε-cyclase, LCYE); and (3) suppressed nitrogen assimilation (via downregulating nitrate transporter 2, NRT2, and nitrate reductase, NR, and upregulating glutamine synthetase and glutamate synthase, GS/GOGAT). These findings systematically reveal that ECO2 reprograms broccoli metabolism to favor carbon assimilation while compromising nutrient acquisition. Our study provides valuable molecular insights for optimizing CO2 supplementation strategies in protected cultivation systems, offering potential solutions to balance yield improvement with nutritional quality maintenance in future vegetable production.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38339111",
+    "pmid": "38339111",
+    "pmcid": "PMC10855474",
+    "doi": "10.3390/ijms25031832",
+    "year": "2024",
+    "first_publication_date": "2024-02-02",
+    "journal": "International journal of molecular sciences",
+    "title": "Multiple Physiological and Biochemical Functions of Ascorbic Acid in Plant Growth, Development, and Abiotic Stress Response.",
+    "abstract": "Ascorbic acid (AsA) is an important nutrient for human health and disease cures, and it is also a crucial indicator for the quality of fruit and vegetables. As a reductant, AsA plays a pivotal role in maintaining the intracellular redox balance throughout all the stages of plant growth and development, fruit ripening, and abiotic stress responses. In recent years, the de novo synthesis and regulation at the transcriptional level and post-transcriptional level of AsA in plants have been studied relatively thoroughly. However, a comprehensive and systematic summary about AsA-involved biochemical pathways, as well as AsA's physiological functions in plants, is still lacking. In this review, we summarize and discuss the multiple physiological and biochemical functions of AsA in plants, including its involvement as a cofactor, substrate, antioxidant, and pro-oxidant. This review will help to facilitate a better understanding of the multiple functions of AsA in plant cells, as well as provide information on how to utilize AsA more efficiently by using modern molecular biology methods.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33554500",
+    "pmid": "33554500",
+    "pmcid": "PMC8518092",
+    "doi": "10.34763/jmotherandchild.20202402si.2005.000004",
+    "year": "2020",
+    "first_publication_date": "2020-11-10",
+    "journal": "Journal of mother and child",
+    "title": "Congenital disorders of glycosylation: A multi-genetic disease family with multiple subcellular locations.",
+    "abstract": "This review discusses a selection of congenital disorders of glycosylation that show peculiar features, such as an unusual presentation, different phenotypes, a novel biochemical/genetic mechanism, a relatively high frequency or a relatively efficient treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39077479",
+    "pmid": "39077479",
+    "pmcid": "PMC11264006",
+    "doi": "10.31083/j.rcm2403082",
+    "year": "2023",
+    "first_publication_date": "2023-03-06",
+    "journal": "Reviews in cardiovascular medicine",
+    "title": "Metabolic Changes in Cardiac Aging.",
+    "abstract": "Cardiac aging is a natural process accompanied by cardiomyocyte hypertrophy and dysfunction. These changes can lead to adverse organ remodeling and ultimately lead to the development of heart failure. The study of cardiac aging is helpful to explore the mechanism of senescence and is of great significance for preventing cardiac aging. Cardiac aging is accompanied by changes in various metabolic functions. In this process, due to the change of metabolic substrates and enzyme activities, oxidative stress response increases, and reactive oxygen species (ROS) increases, accompanied by mitochondrial dysfunction and gene expression changes, so related protein metabolism also changes. Hormone metabolism and autophagy are also involved in the process of cardiac aging. Based on these findings, changes in diet, caloric restriction, improvement of mitochondrial function and promotion of autophagy have been proven to have positive effects in delaying cardiac aging. This article reviews the metabolic changes involved in the process of cardiac aging from different aspects, and briefly reviews the measures to improve cardiac aging.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38786142",
+    "pmid": "38786142",
+    "pmcid": "PMC11117299",
+    "doi": "10.3390/antibiotics13050414",
+    "year": "2024",
+    "first_publication_date": "2024-05-01",
+    "journal": "Antibiotics (Basel, Switzerland)",
+    "title": "Bacitracin Methylene Disalicylate (BMD) Treatment Affects Spleen Proteome in Broiler Chicks Infected with Salmonella enteritidis.",
+    "abstract": "Bacitracin Methylene Disalicylate (BMD), as a feed additive to poultry diets, enhances digestion, prevents Salmonella enteritidis (SE) colonization, and treats current infections. The objective of this study was to utilize a quantitative proteomic approach to determine the effect of BMD feed additive on broiler chickens challenged with SE in the spleen proteome. At 1 d of age, chicks were randomly allocated into four groups: control with and without SE challenge (CON, n = 60; CON-SE, n = 60), BMD with and without SE challenge (BMD, n = 60; BMD-SE, n = 60). Birds in the CON-SE and BMD-SE treatment were administered SE inoculum by oral gavage. On day three and day seven post-gavage, the spleen was collected aseptically from birds in each treatment group (CON, n = 4/day; CON-SE, n = 4/day; BMD, n = 4/day; BMD-SE, n = 4/day). Proteomic analysis by liquid chromatography-tandem mass spectrometry (LC-MS/MS) showed an increased abundance of 115 proteins and decreased of 77 due to the BMD. Proteins that decreased in abundance were enriched for fibrinogen complex and extracellular space, whereas proteins that increased in abundance were enriched for proteasome-mediated ubiquitin-dependent protein catabolic process and mitochondrion. Analysis of the interaction between BMD and the Salmonella challenge found 230 differentially abundant proteins including proteins associated with RNA binding, spliceosome, protein transport, and cell adhesion among the upregulated proteins, and those associated with protein folding, carbon metabolism, biosynthesis of nucleotide sugars, response to oxidative stress, positive regulation of NIK/NF-kappaB signaling, and inflammatory response among the downregulated proteins. The impact of BMD treatment on spleen proteome indicates an anti-apoptotic effect. BMD also modified the response of the spleen to the SE challenge with a marked decrease in proteins that prompt cytokine synthesis and an increase in proteins involved in the selective removal of unfolded proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36501719",
+    "pmid": "36501719",
+    "pmcid": "PMC9737242",
+    "doi": "10.3390/polym14235326",
+    "year": "2022",
+    "first_publication_date": "2022-12-06",
+    "journal": "Polymers",
+    "title": "Prospects of Biogenic Xanthan and Gellan in Removal of Heavy Metals from Contaminated Waters.",
+    "abstract": "Biosorption is considered an effective technique for the treatment of heavy-metal-bearing wastewaters. In recent years, various biogenic products, including native and functionalized biopolymers, have been successfully employed in technologies aiming for the environmentally sustainable immobilization and removal of heavy metals at contaminated sites, including two commercially available heteropolysaccharides-xanthan and gellan. As biodegradable and non-toxic fermentation products, xanthan and gellan have been successfully tested in various remediation techniques. Here, to highlight their prospects as green adsorbents for water decontamination, we have reviewed their biosynthesis machinery and chemical properties that are linked to their sorptive interactions, as well as their actual performance in the remediation of heavy metal contaminated waters. Their sorptive performance in native and modified forms is promising; thus, both xanthan and gellan are emerging as new green-based materials for the cost-effective and efficient remediation of heavy metal-contaminated waters.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR1079599",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2025.09.01.673453",
+    "year": "2025",
+    "first_publication_date": "2025-09-04",
+    "journal": "bioRxiv",
+    "title": "Impact of Vitamin D on Gene Expression in Atlantic Salmon Skin and Potential Immunomodulation Against Salmon Louse Infection",
+    "abstract": "Vitamin D is a key micronutrient in vertebrate health that influences musculoskeletal function and likely modulates immune responses in tissues such as the skin. In aquaculture, Atlantic salmon ( Salmo salar ) are particularly vulnerable to skin pathogens, notably the ectoparasitic salmon louse ( Lepeophtheirus salmonis ). As the skin represents the first line of immunological defence, its capacity to mediate host-pathogen interactions may be influenced by dietary vitamin D. This study investigated the transcriptomic response of salmon skin following six months of dietary vitamin D supplementation, with a focus on immune-related gene expression. A total of 113 differentially expressed genes (DEGs) were identified, 46 of which are implicated in inflammation, immune signalling, and both innate and adaptive immunity. These DEGs were further compared to published RNA-seq data of salmon skin challenged with L. salmonis . Notably, while pro-inflammatory genes were regulated in opposing directions, heat shock proteins, lysozyme and antimicrobial peptides were consistently upregulated under both conditions. These findings suggest that vitamin D may modulate cutaneous immune responses by dampening inflammation and enhancing innate defences, potentially improving resistance to skin-associated pathogens such as salmon lice.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40370521",
+    "pmid": "40370521",
+    "pmcid": "PMC12074965",
+    "doi": "10.3389/fmolb.2025.1587602",
+    "year": "2025",
+    "first_publication_date": "2025-04-30",
+    "journal": "Frontiers in molecular biosciences",
+    "title": "Glycosyltransferases: glycoengineers in human milk oligosaccharide synthesis and manufacturing.",
+    "abstract": "Human milk oligosaccharides (HMOs) are a diverse group of complex carbohydrates that play crucial roles in infant health, promoting a beneficial gut microbiota, modulating immune responses, and protecting against pathogens. Central to the synthesis of HMOs are glycosyltransferases, a specialized class of enzymes that catalyse the transfer of sugar moieties to form the complex glycan structures characteristic of HMOs. This review provides an in-depth analysis of glycosyltransferases, beginning with their classification based on structural and functional characteristics. The catalytic activity of these enzymes is explored, highlighting the mechanisms by which they facilitate the precise addition of monosaccharides in HMO biosynthesis. Structural insights into glycosyltransferases are also discussed, shedding light on how their conformational features enable specific glycosidic bond formations. This review maps out the key biosynthetic pathways involved in HMO production, including the synthesis of lactose, and subsequent fucosylation and sialylation processes, all of which are intricately regulated by glycosyltransferases. Industrial methods for HMO synthesis, including chemical, enzymatic, and microbial approaches, are examined, emphasizing the role of glycosyltransferases in these processes. Finally, the review discusses future directions in glycosyltransferase research, particularly in enhancing the efficiency of HMO synthesis and developing advanced analytical techniques to better understand the structural complexity and biological functions of HMOs.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41583011",
+    "pmid": "41583011",
+    "pmcid": "PMC12827658",
+    "doi": "10.3389/fnmol.2025.1692968",
+    "year": "2025",
+    "first_publication_date": "2026-01-09",
+    "journal": "Frontiers in molecular neuroscience",
+    "title": "Putative role of TMEM165 in congenital cardiomyopathies.",
+    "abstract": "Within the significant worldwide causes of mortality and morbidity are congenital heart diseases. Congenital cardiomyopathies include conditions in which early diagnosis and care can improve survival and health. In general, the first diagnostic tool is clinician suspicion followed by appropriate imaging, classically an echocardiogram. Cardiomyopathies have high rates of clinically detectable genetic causes. In view of this, prompt genetic testing is highly recommended for patients with cardiomyopathy. Genetic diagnosis, that is relevant to both the patient and family members, can help guide the selection of appropriate therapies and provide valuable information about the presence of comorbidities in other organ systems. Congenital Disorders of Glycosylation (CDG) are a growing group of inherited multisystem disorders characterized by defects in the glycosylation of proteins and lipids. Hypertrophic / dilated cardiomyopathy and neuromuscular abnormalities are recurrent manifestations of glycosylation defects. Mutations within the gene encoding the human transmembrane protein 165 (HsTMEM165), that belong to uncharacterized protein family 0016 (UPF0016), have been associated with cases of CDG. Recent progress in basic and clinical research related to TMEM165, focusing on the pathogenicity of HsTMEM165 variants, are reviewed. Highlights include the critical role of amino acid replacement for maintaining the structural and functional integrity of TMEM165 and their known associations with phenotypes of CDG patients. Future directions in this rapidly evolving area of research are proposed, to recognize the potential involvement of HsTMEM165 in congenital cardiomyopathies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34567084",
+    "pmid": "34567084",
+    "pmcid": "PMC8461064",
+    "doi": "10.3389/fgene.2021.735348",
+    "year": "2021",
+    "first_publication_date": "2021-09-10",
+    "journal": "Frontiers in genetics",
+    "title": "Treatment Options in Congenital Disorders of Glycosylation.",
+    "abstract": "Despite advances in the identification and diagnosis of congenital disorders of glycosylation (CDG), treatment options remain limited and are often constrained to symptomatic management of disease manifestations. However, recent years have seen significant advances in treatment and novel therapies aimed both at the causative defect and secondary disease manifestations have been transferred from bench to bedside. In this review, we aim to give a detailed overview of the available therapies and rising concepts to treat these ultra-rare diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35227579",
+    "pmid": "35227579",
+    "pmcid": "PMC10518078",
+    "doi": "10.1016/j.ymgme.2022.02.002",
+    "year": "2022",
+    "first_publication_date": "2022-02-15",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of inherited metabolic disorders. VII. Ocular phenotypes.",
+    "abstract": "Ocular manifestations are observed in approximately one third of all inherited metabolic disorders (IMDs). Although ocular involvement is not life-threatening, it can result in severe vision loss, thereby leading to an additional burden for the patient. Retinal degeneration with or without optic atrophy is the most frequent phenotype, followed by oculomotor problems, involvement of the cornea and lens, and refractive errors. These phenotypes can provide valuable clues that contribute to its diagnosis. In this issue we found 577 relevant IMDs leading to ophthalmologic manifestations. This article is the seventh of a series attempting to create and maintain a comprehensive list of clinical and metabolic differential diagnoses according to system involvement.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37847725",
+    "pmid": "37847725",
+    "pmcid": "PMC10894671",
+    "doi": "10.1152/ajpgi.00240.2022",
+    "year": "2023",
+    "first_publication_date": "2023-10-17",
+    "journal": "American journal of physiology. Gastrointestinal and liver physiology",
+    "title": "Functional and molecular profiling of fasted piglets reveals decreased energy metabolic function and cell proliferation in the small intestine.",
+    "abstract": "The small intestine requires energy to exert its important role in nutrient uptake and barrier function. Pigs are an important source of food and a model for humans. Young piglets and infants can suffer from periods of insufficient food intake. Whether this functionally affects the small intestinal epithelial cell (IEC) metabolic capacity and how this may be associated with an increased vulnerability to intestinal disease is unknown. We therefore performed a 48-h fasting intervention in young piglets. After feeding a standard weaning diet for 2 wk, 6-wk-old piglets (n = 16/group) were fasted for 48 h, and midjejunal IECs were collected upon euthanasia. Functional metabolism of isolated IECs was analyzed with the Seahorse XF analyzer and gene expression was assessed using RNA-sequencing. Fasting decreased the mitochondrial and glycolytic function of the IECs by 50% and 45%, respectively (P < 0.0001), signifying that overall metabolic function was decreased. The RNA-sequencing results corroborated our functional metabolic measurements, showing that particularly pathways related to mitochondrial energy production were decreased. Besides oxidative metabolic pathways, decreased cell-cycle progression pathways were most regulated in the fasted piglets, which were confirmed by 43% reduction of Ki67-stained cells (P < 0.05). Finally, the expression of barrier function genes was reduced upon fasting. In conclusion, we found that the decreased IEC energy metabolic function in response to fasting is supported by a decreased gene expression of mitochondrial pathways and is likely linked to the observed decreased intestinal cell proliferation and barrier function, providing insight into the vulnerability of piglets, and infants, to decreased food intake.NEW & NOTEWORTHY Fasting is identified as one of the underlying causes potentiating diarrhea development, both in piglets and humans. With this study, we demonstrate that fasting decreases the metabolism of intestinal epithelial cells, on a functional and transcriptional level. Transcriptional and histological data also show decreased intestinal cell proliferation. As such, fasting-induced intestinal energy shortage could contribute to intestinal dysfunction upon fasting.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32229614",
+    "pmid": "32229614",
+    "pmcid": "PMC7240088",
+    "doi": "10.1128/iai.00058-20",
+    "year": "2020",
+    "first_publication_date": "2020-05-20",
+    "journal": "Infection and immunity",
+    "title": "Enterococcus faecalis Manganese Exporter MntE Alleviates Manganese Toxicity and Is Required for Mouse Gastrointestinal Colonization.",
+    "abstract": "Bacterial pathogens encounter a variety of nutritional environments in the human host, including nutrient metal restriction and overload. Uptake of manganese (Mn) is essential for Enterococcus faecalis growth and virulence; however, it is not known how this organism prevents Mn toxicity. In this study, we examine the role of the highly conserved MntE transporter in E. faecalis Mn homeostasis and virulence. We show that inactivation of mntE results in growth restriction in the presence of excess Mn, but not other metals, demonstrating its specific role in Mn detoxification. Upon growth in the presence of excess Mn, an mntE mutant accumulates intracellular Mn, iron (Fe), and magnesium (Mg), supporting a role for MntE in Mn and Fe export and a role for Mg in offsetting Mn toxicity. Growth of the mntE mutant in excess Fe also results in increased levels of intracellular Fe, but not Mn or Mg, providing further support for MntE in Fe efflux. Inactivation of mntE in the presence of excess iron also results in the upregulation of glycerol catabolic genes and enhanced biofilm growth, and addition of glycerol is sufficient to augment biofilm growth for both the mntE mutant and its wild-type parental strain, demonstrating that glycerol availability significantly enhances biofilm formation. Finally, we show that mntE contributes to colonization of the antibiotic-treated mouse gastrointestinal (GI) tract, suggesting that E. faecalis encounters excess Mn in this niche. Collectively, these findings demonstrate that the manganese exporter MntE plays a crucial role in E. faecalis metal homeostasis and virulence.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GMPPA\" OR \"Alacrima, achalasia, and impaired intellectual development syndrome\"",
+    "query.intr": "\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "2a191d452c8e69d8ab2cefbda06973235f490e44349d23d58078778d2bfadf87",
+   "fetched_at_utc": "2026-11-20T17:58:58Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

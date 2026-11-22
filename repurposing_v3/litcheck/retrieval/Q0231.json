@@ -1,0 +1,419 @@
+{
+ "pair_id": "Q0231",
+ "gene": "NANS",
+ "intervention_id": "N:1331",
+ "intervention_name": "PEP",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NR45",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase",
+    "N-acetylneuraminic acid phosphate synthase",
+    "Sialic acid phosphate synthase",
+    "Sialic acid synthase"
+   ],
+   "alternative_short": [
+    "NANS"
+   ],
+   "recommended": "N-acetylneuraminate-9-phosphate synthase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "SAS"
+  ],
+  "uniprot_disorders": [
+   "Spondyloepimetaphyseal dysplasia, Genevieve type"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:44897",
+  "chebi_label": "phosphoenolpyruvic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "NANS",
+   "N-acetylneuraminate-9-phosphate synthase",
+   "3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase",
+   "N-acetylneuraminic acid phosphate synthase",
+   "Sialic acid phosphate synthase",
+   "Sialic acid synthase"
+  ],
+  "intervention_terms": [
+   "phosphoenolpyruvic acid",
+   "PHOSPHOENOLPYRUVATE",
+   "2-(phosphonooxy)prop-2-enoic acid",
+   "2-PHOSPHOENOLPYRUVIC ACID",
+   "2-(phosphonooxy)-2-propenoic acid"
+  ],
+  "condition_terms": [
+   "NANS",
+   "Spondyloepimetaphyseal dysplasia, Genevieve type"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"NANS\" OR \"N-acetylneuraminate-9-phosphate synthase\" OR \"3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase\" OR \"N-acetylneuraminic acid phosphate synthase\" OR \"Sialic acid phosphate synthase\" OR \"Sialic acid synthase\") AND TITLE_ABS:(\"phosphoenolpyruvic acid\" OR \"PHOSPHOENOLPYRUVATE\" OR \"2-(phosphonooxy)prop-2-enoic acid\" OR \"2-PHOSPHOENOLPYRUVIC ACID\" OR \"2-(phosphonooxy)-2-propenoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 8,
+   "n_returned": 8,
+   "message": "",
+   "cache_key": "fc09d9937e1c8b8a0af31cbb56df3d7edcd0d19adfc74838b43a268226f7d42e",
+   "fetched_at_utc": "2026-11-20T18:02:06Z"
+  },
+  "q2": {
+   "query": "(\"NANS\" OR \"N-acetylneuraminate-9-phosphate synthase\" OR \"3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase\" OR \"N-acetylneuraminic acid phosphate synthase\" OR \"Sialic acid phosphate synthase\" OR \"Sialic acid synthase\") AND (\"phosphoenolpyruvic acid\" OR \"PHOSPHOENOLPYRUVATE\" OR \"2-(phosphonooxy)prop-2-enoic acid\" OR \"2-PHOSPHOENOLPYRUVIC ACID\" OR \"2-(phosphonooxy)-2-propenoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 120,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "d562a9f6c177846f444ad17895f257a03c1432ca20d5f8d6b69ee38877a5a4b4",
+   "fetched_at_utc": "2026-11-20T18:02:20Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41112199",
+    "pmid": "41112199",
+    "pmcid": "PMC12531865",
+    "doi": "10.1021/acsbiomedchemau.5c00126",
+    "year": "2025",
+    "first_publication_date": "2025-08-11",
+    "journal": "ACS bio & med chem Au",
+    "title": "Transition State Analysis of the Aldol-Like Reaction Catalyzed by NeuB, a Sialic Acid Synthase, Reveals a Stepwise Cationic Mechanism.",
+    "abstract": "The sialic acid synthase NeuB, and other α-carboxyketose synthases, are long-standing targets for inhibition by potential antimicrobial compounds. NeuB catalyzes an aldol-like reaction of phosphoenolpyruvate (PEP) and N-acetylmannosamine (ManNAc) that passes through a tetrahedral intermediate (THI) to form N-acetylneuraminic acid. We measured multiple kinetic isotope effects (KIEs) in order to determine the transition state (TS) structure of the NeuB-catalyzed reaction. As part of this study, the use of incomplete T 1 relaxation during KIE measurement by NMR was investigated, and then used to accelerate KIE measurements 9-fold. KIEs measured at the 3-13C, 2-13C and 2-18O positions in PEP reveal a stepwise mechanism of THI formation in which the PEP C3 to ManNAc C1'(aldehyde) bond (C3···C1') is formed first, leading to a cationic intermediate. However, the transition state is so early in C3···C1' bond formation, with a C3···C1' bond order of 0.17 to 0.35, that there is little cationic character in the transition state. The lack of change in geometry or charge in forming the transition state implies that NeuB may function primarily by \"catalysis-by-approximation\"; i.e., its main contribution to TS stabilization is bringing the reactants together in the correct orientation. It also implies that inhibitors designed to mimic a positive charge are unlikely to be effective. Instead, neutral inhibitors that maximize the number of active site interactions are more likely to be effective.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "19719325",
+    "pmid": "19719325",
+    "pmcid": "",
+    "doi": "10.1021/bi9012758",
+    "year": "2009",
+    "first_publication_date": "2009-10-01",
+    "journal": "Biochemistry",
+    "title": "Inhibition of Neisseria meningitidis sialic acid synthase by a tetrahedral intermediate analogue.",
+    "abstract": "The Neisseria meningitidis sialic acid synthase (NeuB) catalyzes the metal-dependent condensation of N-acetylmannosamine (ManNAc) and phosphoenolpyruvate (PEP) to generate N-acetylneuraminic acid (NeuAc or sialic acid). N. meningitidis is a causative agent of meningitis and produces a capsular polysaccharide comprised of polysialic acid. This allows it to evade the immune system of the host by an act of molecular mimicry. This work describes the synthesis and characterization of the first potent inhibitor of sialic acid synthase. The inhibitor is a stable deoxy analogue of the tetrahedral intermediate presumed to form in the NeuB reaction and was synthesized as a mixture of stereoisomers at the key tetrahedral center. Inhibition studies demonstrate that one stereoisomer binds more tightly than the other and that the more potent isomer binds with micromolar affinity. An X-ray crystallographic analysis of the NeuB.inhibitor.Mn(2+) complex solved to a resolution of 1.75 A shows that the more tightly bound stereoisomer bears a (2R)-configuration. This suggests that the tetrahedral intermediate formed in the NeuB reaction also bears a (2R)-configuration. This analysis is consistent with a mechanism whereby the active site metal plays at least two roles during catalysis. First, it serves as an electrostatic catalyst and activates the aldehyde of ManNAc for attack by the alkene of PEP. Second, it serves as a source of nucleophilic water and delivers it to the si face of the oxocarbenium intermediate to generate a tetrahedral intermediate with a (2R)-configuration.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "12083785",
+    "pmid": "12083785",
+    "pmcid": "",
+    "doi": "10.1016/s0006-291x(02)00620-4",
+    "year": "2002",
+    "first_publication_date": "2002-07-01",
+    "journal": "Biochemical and biophysical research communications",
+    "title": "Structural characterization of Escherichia coli sialic acid synthase.",
+    "abstract": "Sialic acid synthase encoded by the neuB gene of Escherichia coli catalyzes the condensation of N-acetylmannosamine and phosphoenolpyruvate to form N-acetylneuraminic acid. This report demonstrates the first structural information on sialic acid synthase by CD, MALDI-TOF, and chemical cross-linking studies. Also, a specific cleavage by endogenous protease(s) has been identified at Lys(280) of the enzyme (40 kDa) by LC-MS and N-terminal sequencing analyses. The cleavage results in the formation of two inactive fragments of 33 and 7 kDa. The structural analysis indicates that the fragmentation is associated with a significant change of the enzyme from a tetrameric to trimeric form, and alterations in both secondary and native quaternary structures.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "25242570",
+    "pmid": "25242570",
+    "pmcid": "",
+    "doi": "10.1016/j.bbapap.2014.09.014",
+    "year": "2014",
+    "first_publication_date": "2014-09-19",
+    "journal": "Biochimica et biophysica acta",
+    "title": "Probing the determinants of phosphorylated sugar-substrate binding for human sialic acid synthase.",
+    "abstract": "N-acetylneuraminic acid (NeuNAc), the most naturally abundant sialic acid, is incorporated as the terminal residue of mammalian cell surface glycoconjugates and acts as a key facilitator of cellular recognition, adhesion and signalling. Several pathogenic bacteria similarly express NeuNAc on their cell surfaces, allowing evasion of their host's immune system. Prokaryotic NeuNAc biosynthesis proceeds via condensation of phosphoenolpyruvate (PEP) with N-acetylmannosamine (ManNAc), a reaction catalysed by the domain-swapped homodimeric enzyme, N-acetylneuraminic acid synthase (NeuNAcS). Conversely, the mammalian orthologue, N-acetylneuraminic acid 9-phosphate synthase (NeuNAc 9-PS) utilises the phosphorylated substrate N-acetylmannosamine 6-phosphate (ManNAc 6-P) in catalysis. Here we report an investigation into the determinants of substrate specificity of human NeuNAc 9-PS, using model-guided mutagenesis to delineate binding interactions with ManNAc 6-P. Modelling predicts the formation of a domain-swapped homodimer as observed for bacterial variants, which was supported by experimental small angle X-ray scattering. A number of conserved residues which may play key roles in the selection of ManNAc 6-P were identified and substituted for alanine to assess their function. Lys290 and Thr80 were identified as a putative phosphate binding pair, with the cationic lysine residue extending into the active site from the adjacent chain of the dimeric enzyme. Substitution of these residues results in a significant loss of activity and reduced affinity for ManNAc 6-P. These residues, along with the electropositive β2α2 loop, are likely to facilitate the PEP dependent binding and stabilisation of ManNAc 6-P. By utilising a phosphorylated sugar-substrate, the mammalian enzyme gains considerable catalytic affinity advantage over its bacterial counterpart.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "15516336",
+    "pmid": "15516336",
+    "pmcid": "",
+    "doi": "10.1074/jbc.m411942200",
+    "year": "2005",
+    "first_publication_date": "2004-10-29",
+    "journal": "The Journal of biological chemistry",
+    "title": "Structural and mechanistic analysis of sialic acid synthase NeuB from Neisseria meningitidis in complex with Mn2+, phosphoenolpyruvate, and N-acetylmannosaminitol.",
+    "abstract": "In Neisseria meningitidis and related bacterial pathogens, sialic acids play critical roles in mammalian cell immunity evasion and are synthesized by a conserved enzymatic pathway that includes sialic acid synthase (NeuB, SiaC, or SynC). NeuB catalyzes the condensation of phosphoenolpyruvate (PEP) and N-acetylmannosamine, directly forming N-acetylneuraminic acid (or sialic acid). In this paper we report the development of a coupled assay to monitor NeuB reaction kinetics and an 18O-labeling study that demonstrates the synthase operates via a C-O bond cleavage mechanism. We also report the first structure of a sialic acid synthase, that of NeuB, revealing a unique domain-swapped homodimer architecture consisting of a (beta/alpha)8 barrel (TIM barrel)-type fold at the N-terminal end and a domain with high sequence identity and structural similarity to the ice binding type III antifreeze proteins at the C-terminal end of the enzyme. We have determined the structures of NeuB in the malate-bound form and with bound PEP and the substrate analog N-acetylmannosaminitol to 1.9 and 2.2 A resolution, respectively. Typical of other TIM barrel proteins, the active site of NeuB is located in a cavity at the C-terminal end of the barrel; however, the positioning of the swapped antifreeze-like domain from the adjacent monomer provides key residues for hydrogen bonding with substrates in the active site of NeuB, a structural feature that leads to distinct modes of substrate binding from other PEP-utilizing enzymes that lack an analogous antifreeze-like domain. Our observation of a direct interaction between a highly ordered manganese and the N-acetylmannosaminitol in the NeuB active site also suggests an essential role for the ion as an electrophilic catalyst that activates the N-acetylmannosamine carbonyl to the addition of PEP.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "23481098",
+    "pmid": "23481098",
+    "pmcid": "",
+    "doi": "10.1093/glycob/cwt018",
+    "year": "2013",
+    "first_publication_date": "2013-03-11",
+    "journal": "Glycobiology",
+    "title": "Characterization of the sialic acid synthase from Aliivibrio salmonicida suggests a novel pathway for bacterial synthesis of 7-O-acetylated sialic acids.",
+    "abstract": "Resolving the enzymatic pathways leading to sialic acids (Sias) in bacteria are vitally important for understanding their roles in pathogenesis and for subsequent development of tools to combat infections. A detailed characterization of the involved enzymes is also essential due to the highly applicable properties of Sias, i.e., as used in a wide range of medical applications and human nutrition. Bacterial strains that produce Sias display them mainly on their cell surface to mimic animal cells thereby evading the host's immune system. Despite several studies, little is known about the virulence mechanisms of the fish pathogen Aliivibrio salmonicida. The genome of A. salmonicida LFI1238 contains a gene cluster homologous to the Escherichia coli neuraminic acid (Neu) gene cluster involved in biosynthesis of Sias found in the E. coli capsule. This cluster is probably responsible for the biosynthesis of Neu found in A. salmonicida. In this work, we have produced and characterized the sialic acid (Sia) synthase NeuB1, the key enzyme in the pathway. The Sia synthase is an enzyme producing N-acetylneuraminic acid by the condensation of N-acetylmannosamine and phosphoenolpyruvate. Genome content, kinetic data obtained, together with structural considerations, have led us to the prediction that the substrate for NeuB1 from A. salmonicida, E. coli and Streptococcus agalactiae among others, is 4-O-acetyl-N-acetylmannosamine. This means that the product of its enzymatic reaction is 7-O-acetyl-N-acetylneuraminic acid. We propose a pathway for production of this Sia in A. salmonicida, and present evidence for the presence of diacetylated Neu in the bacterium.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "15888312",
+    "pmid": "15888312",
+    "pmcid": "",
+    "doi": "10.1016/j.bioorg.2005.01.005",
+    "year": "2005",
+    "first_publication_date": "2005-02-25",
+    "journal": "Bioorganic chemistry",
+    "title": "The enzymes of sialic acid biosynthesis.",
+    "abstract": "The sialic acids are a family of nine carbon alpha-keto acids that play a wide variety of biological roles in nature. In mammals, they are found at the distal ends of cell surface glycoconjugates, and thus are major determinants of cellular recognition and adhesion events. In certain strains of pathogenic bacteria, they are found in capsular polysaccharides that mask the organism from the immune system by mimicking the exterior of a mammalian cell. This review outlines recent developments in the understanding of the two main enzymes responsible for the biosynthesis of the sialic acid, N-acetylneuraminic acid. The first, a hydrolyzing UDP-N-acetylglucosamine 2-epimerase, generates N-acetylmannosamine and UDP from UDP-N-acetylglucosamine. The second, sialic acid synthase, generates either N-acetylneuraminic acid (bacteria) or N-acetylneuraminic acid 9-phosphate (mammals) in a condensation reaction with phosphoenolpyruvate. An emphasis is placed on an understanding of the mechanistic and structural features of these enzymes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "16120604",
+    "pmid": "16120604",
+    "pmcid": "",
+    "doi": "10.1074/jbc.m507483200",
+    "year": "2005",
+    "first_publication_date": "2005-08-24",
+    "journal": "The Journal of biological chemistry",
+    "title": "Identification and characterization of NeuB3 from Campylobacter jejuni as a pseudaminic acid synthase.",
+    "abstract": "Campylobacter jejuni and Campylobacter coli are the main causes of bacterial diarrhea worldwide, and Helicobacter pylori is known to cause duodenal ulcers. In all of these pathogenic organisms, the flagellin proteins are heavily glycosylated with a 2-keto-3-deoxy acid, pseudaminic acid (5,7-diacetamido-3,5,7,9-tetradeoxy-L-glycero-L-manno-nonulosonic acid). The presence of pseudaminic acid is required for the proper development of the flagella and is thereby necessary for motility in, and invasion of, the host. In this study we report the first characterization of NeuB3 from C. jejuni as a pseudaminic acid synthase; the enzyme directly responsible for the biosynthesis of pseudaminic acid. Pseudaminic acid synthase catalyzes the condensation of phosphoenolpyruvate (PEP) with the hexose, 2,4-diacetamido-2,4,6-trideoxy-L-altrose (6-deoxy-AltdiNAc), to form pseudaminic acid and phosphate. The enzymatic activity was monitored using 1H and 31P NMR spectroscopy, and the product was isolated and characterized. Kinetic analysis reveals that pseudaminic acid synthase requires the presence of a divalent metal ion for catalysis and that optimal catalysis occurs at pH 7.0. A coupled enzymatic assay gave the values for k(cat) of 0.65 +/- 0.01 s(-1), K(m)PEP of 6.5 +/- 0.4 microM, and K(m)6-deoxy-AltdiNAc of 9.5 +/- 0.7 microM. A mechanistic study on pseudaminic acid synthase, using [2-18O]PEP, shows that catalysis proceeds through a C-O bond cleavage mechanism similar to other PEP condensing synthases such as sialic acid synthase.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42642385",
+    "pmid": "42642385",
+    "pmcid": "PMC13507113",
+    "doi": "10.1038/s41467-026-75386-x",
+    "year": "2026",
+    "first_publication_date": "2026-07-24",
+    "journal": "Nature communications",
+    "title": "Enzymatic activity-independent NANS stabilizes LATS2 to drive growth and therapeutic resistance in HR+/HER2- breast cancer.",
+    "abstract": "Hormone receptor-positive, human epidermal growth factor receptor 2-negative (HR+ /HER2-) breast cancer is the most common subtype in females, frequently challenged by resistance to endocrine therapy and CDK4/6 inhibitors. Here we show that N-acetylneuraminate synthase (NANS) is significantly upregulated in female HR+ /HER2- breast cancer patients, inversely correlating with patient prognosis. Functionally, NANS promotes tumor growth and confers resistance to tamoxifen and CDK4/6 inhibitors independently of its canonical enzymatic activity. Mechanistically, NANS recruits ubiquitin-specific protease 7 (USP7) to deubiquitinate and stabilize large tumor suppressor kinase 2 (LATS2), leading to canonical Hippo pathway activation and upregulation of estrogen receptor α and CDK4. Reintroducing LATS2 into NANS-depleted cells partially rescues the impaired growth-promoting and drug-resistant phenotypes in vitro and in vivo. Furthermore, the clinical relevance of the NANS-USP7/LATS2 axis is confirmed in patient-derived female HR+ /HER2- breast cancer samples. Together, our findings unveil an enzymatic activity-independent role for NANS in driving therapy resistance, nominating it as a promising therapeutic target.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41708000",
+    "pmid": "41708000",
+    "pmcid": "PMC13010963",
+    "doi": "10.1016/j.jbc.2026.111288",
+    "year": "2026",
+    "first_publication_date": "2026-02-16",
+    "journal": "The Journal of biological chemistry",
+    "title": "Sialylation in the nervous system: Functions and mechanisms.",
+    "abstract": "Glycoprotein sialylation represents a critical posttranslational modification with diverse biological roles in animals. This review explores its multifaceted functions in the nervous system, with particular emphasis on neurophysiology, homeostasis, and associated neurological disorders. The sialylation pathway modulates key neural processes through effects on glycoprotein stability, localization, activity, and molecular interactions. Examples include its crucial role in the regulation of neuronal excitability by modulating the functions of voltage-gated ion channels. Recent studies have uncovered remarkably rapid, activity-dependent changes in synaptic sialylation, suggesting dynamic sialylation-mediated regulation of neural transmission and highlighting the importance of neuraminidases in these processes. Beyond synaptic function, sialylation mediates neuron-glia interactions through multiple mechanisms. It modulates immune functions regulated by siglecs and complement pathways while controlling microglial activation and neuroinflammation. The critical importance of proper sialylation is underscored by severe neurological manifestations associated with genetic defects in the sialylation pathway, including cognitive impairment, ataxia, and epilepsy. Furthermore, aberrant sialylation of glycoproteins and gangliosides has been implicated in neurodegenerative diseases (Alzheimer's and Parkinson's), brain cancers, and psychiatric disorders including schizophrenia and autism. Preclinical research has identified promising therapeutic strategies targeting sialylation. Studies demonstrate that polysialic acid administration reduces neurodegeneration, while siglec modulation alleviates age-related cognitive decline. Recent discoveries, including sialylated glycoRNA and insights from Drosophila models revealing unique sialylation-mediated glia-neuron crosstalk, have significantly expanded our understanding of this important regulatory system. These advances position sialylation as a promising therapeutic target for neurological disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41655697",
+    "pmid": "41655697",
+    "pmcid": "PMC13214540",
+    "doi": "10.1016/j.jbc.2026.111262",
+    "year": "2026",
+    "first_publication_date": "2026-02-06",
+    "journal": "The Journal of biological chemistry",
+    "title": "Biosynthetic and genetic pathways related to sialic acid metabolism.",
+    "abstract": "Sialic acid (Sia) is essential for human physiology and health, as emphasized by the range of human diseases that is linked to abnormalities in the Sia pathway. Sias are typically found at the outermost part of glycoconjugates that are involved in several biological processes, including cell adhesion and signaling. Sia metabolism is key to the production of cytidine 5'-monophosphate-Sia, the building block for sialylation, and is targeted as a therapeutic strategy to ameliorate the effects of abnormal sialylation in disease. Interestingly, patients with different genetic defects in Sia metabolism show contrasting clinical symptoms affecting different tissues. For example, neurological symptoms are dominant in some congenital disorders of glycosylation, like patients with a deficiency in N-acetylneuraminate synthase, causing NANS-CDG, while the brain is unaffected in patients with a deficiency in UDP-N-acetylglucosamine 2-epimerase/N-acetylmannosamine kinase which results in isolated muscle symptoms. This suggests that more complex tissue-specific regulatory mechanisms may exist. In this review, we discuss the biosynthetic and genetic pathways in Sia metabolism with a specific focus on its role in brain, muscle, and platelets in health and genetic disease. Moreover, this review presents an overview of the clinical symptoms and genetic spectrum for each genetic disease. Overall, the molecular and biochemical profiles are not fully understood in these patients, and effective therapies are limited. Therefore, additional research should focus on unravelling metabolic mechanisms that could be targeted to develop novel therapeutic strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41596540",
+    "pmid": "41596540",
+    "pmcid": "PMC12841319",
+    "doi": "10.3390/ijms27020894",
+    "year": "2026",
+    "first_publication_date": "2026-01-15",
+    "journal": "International journal of molecular sciences",
+    "title": "Simultaneous ManNAc and Neu5Ac Quantification in Human Sera by LC-MS/MS.",
+    "abstract": "N-Acetyl-D-mannosamine (ManNAc) and N-acetylneuraminic acid (Neu5Ac) are important components of glycosylation, affecting numerous physiologic processes. The effects of age, body mass index (BMI), race, or sex on serum levels of ManNAc and Neu5Ac are poorly understood. However, these associations are of substantial interest. Simultaneous quantification of ManNAc and Neu5Ac, using liquid chromatography tandem mass spectrometry (LC-MS/MS), was developed and validated for human serum samples. This method has high sensitivity, specificity, and reproducibility, with limits of detection as low as 1.02 ng/mL for ManNAc or 1.14 ng/mL for Neu5Ac. A set of 155 serum samples from the Adventist Health Study 2 (AHS-2) cohort was analyzed. Concentrations of conjugated Neu5Ac were 35.1 ± 9.4 µg/mL and 33.0 ± 9.5 µg/mL in black and white participants, respectively. Conjugated and total Neu5Ac levels were significantly higher in women, with p-values of 0.029 and 0.026, respectively. The free forms of Neu5Ac were 594 ± 421 ng/mL and 439 ± 168 ng/mL in black and white participants, respectively. Similarly, conjugated and total ManNAc levels were higher in black participants, at 1.81 ± 0.81 µg/mL and 1.90 ± 0.83 µg/mL, compared to 1.32 ± 0.52 µg/mL and 1.41 ± 0.53 µg/mL in white participants (both cases, p < 0.001). Free ManNAc was 93.1 ± 36.2 ng/mL in black and 89 ± 20.2 ng/mL in white participants. Subjects with higher BMI tend to have higher free ManNAc (p = 0.041). Furthermore, older subjects tend to have higher free (p ≤ 0.001) and total (p = 0.045) ManNAc. The improved LC-MS/MS quantification method should facilitate further investigations.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41870836",
+    "pmid": "41870836",
+    "pmcid": "PMC13009457",
+    "doi": "10.1007/s13402-026-01194-6",
+    "year": "2026",
+    "first_publication_date": "2026-03-23",
+    "journal": "Cellular oncology (Dordrecht, Netherlands)",
+    "title": "Targeting sialic acid metabolism: a therapeutic strategy against gastric cancer driven by WZ35.",
+    "abstract": "Glycolytic reprogramming is closely associated with the occurrence and progression of gastric cancer. Specifically, the energy derived from glucose metabolism and the cellular proteins by its intermediate products influence gastric cancer development. However, as an important branch of glucose metabolism, sialic acid metabolism and its mediated sialylation modifications remain insufficiently studied in gastric cancer, and their specific relationship with malignant tumor progression requires further exploration. This study employed a multi‑omics approach, integrating metabolomics, single‑cell RNA sequencing, and bulk RNA sequencing analyses, to investigate the metabolic landscape of gastric cancer and its associated alterations. The results indicated that sialic acid is a characteristic metabolite in malignant gastric cancer tissues. It modulates biological functions such as immune response, proliferative activity, and metabolic remodeling within gastric cancer tissues by influencing sialylation modifications. Furthermore, we identified the drug WZ35, which can inhibit the malignant proliferation of gastric cancer by targeting both sialic acid metabolism and sialylated protein modifications. We put forward a conjecture that the metabolism and modification of sialic acid promote the malignant development of gastric cancer, and we discovered that the drug WZ35 has an inhibitory effect on the sialic acid metabolism of gastric cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41424565",
+    "pmid": "41424565",
+    "pmcid": "PMC12711721",
+    "doi": "10.3389/fpls.2025.1734060",
+    "year": "2025",
+    "first_publication_date": "2025-12-04",
+    "journal": "Frontiers in plant science",
+    "title": "Advances and challenges in plant N-glycoengineering: when fucosylation matters.",
+    "abstract": "Plant-based expression systems have emerged as promising platforms to produce recombinant glycoproteins. Transient recombinant protein production is a promising alternative to stable transgenic systems, particularly for emergency situations in which rapid production of novel therapeutics is needed. A potential barrier for plant-based production of therapeutic proteins is that different glycosylation patterns are found on plants. Nevertheless, advances in glycoengineering, particularly in the generation of glycoproteins bearing human- and helminth-like N-glycans, further support the use of plants as valuable systems for biopharmaceutical manufacturing. Glyco-design, including methods to control glycan structures and distributions in plants, is a powerful tool for optimizing the efficacy of therapeutic glycoproteins. However, glycoengineering is not merely a matter of gene knock-in or knock-out and it often requires precise fine-tuning to prevent the formation of aberrant glycan structures. Strategies to address these challenges include: (i) identifying and modulating the activity of proteins/enzymes involved in aberrant glycosylation, (ii) optimizing the subcellular localization and expression levels of glyco-modifying enzymes, (iii) inhibiting glycosidases that trim terminal sugar residues, and (iv) enhancing the accessibility of glycosylation sites to processing enzymes. This review summarizes key developments and challenges in plant N-glycoengineering. Within this broad framework, we highlight core α1,3-fucosylation as a representative case illustrating how a single glycan modification can alter structural accessibility, enzyme activity, and overall glycan maturation.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38201173",
+    "pmid": "38201173",
+    "pmcid": "PMC10779236",
+    "doi": "10.3390/foods13010145",
+    "year": "2023",
+    "first_publication_date": "2023-12-31",
+    "journal": "Foods (Basel, Switzerland)",
+    "title": "Insights into the Structure, Metabolism, Biological Functions and Molecular Mechanisms of Sialic Acid: A Review.",
+    "abstract": "Sialic acid (SA) is a kind of functional monosaccharide which exists widely in edible bird's nest (EBN), milk, meat, mucous membrane surface, etc. SA is an important functional component in promoting brain development, anti-oxidation, anti-inflammation, anti-virus, anti-tumor and immune regulation. The intestinal mucosa covers the microbial community that has a significant impact on health. In the gut, SA can also regulate gut microbiota and metabolites, participating in different biological functions. The structure, source and physiological functions of SA were reviewed in this paper. The biological functions of SA through regulating key signaling pathways and target genes were discussed. In summary, SA can modulate gut microbiota and metabolites, which affect gene expressions and exert its biological activities. It is helpful to provide scientific reference for the further investigation of SA in the functional foods.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"NANS\" OR \"Spondyloepimetaphyseal dysplasia, Genevieve type\"",
+    "query.intr": "\"phosphoenolpyruvic acid\" OR \"PHOSPHOENOLPYRUVATE\" OR \"2-(phosphonooxy)prop-2-enoic acid\" OR \"2-PHOSPHOENOLPYRUVIC ACID\" OR \"2-(phosphonooxy)-2-propenoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "398189d3c16cb35fceb9fbab62e3f60443638fcf547d9278de13e1299b1a0a58",
+   "fetched_at_utc": "2026-11-20T18:02:20Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

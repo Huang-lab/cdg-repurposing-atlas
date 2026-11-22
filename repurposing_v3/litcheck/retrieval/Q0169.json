@@ -1,0 +1,214 @@
+{
+ "pair_id": "Q0169",
+ "gene": "ALG5",
+ "intervention_id": "N:1324",
+ "intervention_name": "palmitolate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9Y673",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Asparagine-linked glycosylation protein 5 homolog"
+   ],
+   "alternative_short": [],
+   "recommended": "Dolichyl-phosphate beta-glucosyltransferase",
+   "recommended_short": [
+    "DolP-glucosyltransferase"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Polycystic kidney disease 7"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28716",
+  "chebi_label": "palmitoleic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "ALG5",
+   "Dolichyl-phosphate beta-glucosyltransferase",
+   "DolP-glucosyltransferase",
+   "Asparagine-linked glycosylation protein 5 homolog"
+  ],
+  "intervention_terms": [
+   "palmitolate",
+   "palmitoleic acid",
+   "zoomaric acid",
+   "Zoomeric acid",
+   "Oleopalmitic acid",
+   "cis-Palmitoleic acid",
+   "palmitolinoleic acid",
+   "(9Z)-hexadec-9-enoic acid",
+   "16:1Delta9"
+  ],
+  "condition_terms": [
+   "ALG5",
+   "Polycystic kidney disease 7"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ALG5\" OR \"Dolichyl-phosphate beta-glucosyltransferase\" OR \"DolP-glucosyltransferase\" OR \"Asparagine-linked glycosylation protein 5 homolog\") AND TITLE_ABS:(\"palmitolate\" OR \"palmitoleic acid\" OR \"zoomaric acid\" OR \"Zoomeric acid\" OR \"Oleopalmitic acid\" OR \"cis-Palmitoleic acid\" OR \"palmitolinoleic acid\" OR \"(9Z)-hexadec-9-enoic acid\" OR \"16:1Delta9\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "fc42a8b882345c578eaba09aab78f5284cdefe6ed238d57e4f9dff325a9abc11",
+   "fetched_at_utc": "2026-11-20T17:58:13Z"
+  },
+  "q2": {
+   "query": "(\"ALG5\" OR \"Dolichyl-phosphate beta-glucosyltransferase\" OR \"DolP-glucosyltransferase\" OR \"Asparagine-linked glycosylation protein 5 homolog\") AND (\"palmitolate\" OR \"palmitoleic acid\" OR \"zoomaric acid\" OR \"Zoomeric acid\" OR \"Oleopalmitic acid\" OR \"cis-Palmitoleic acid\" OR \"palmitolinoleic acid\" OR \"(9Z)-hexadec-9-enoic acid\" OR \"16:1Delta9\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 5,
+   "n_returned": 5,
+   "message": "",
+   "cache_key": "6f6e40f9c9e9da32c93b247a77356bb29a824c1dc697086d701b81b1c64e4c23",
+   "fetched_at_utc": "2026-11-20T17:58:21Z"
+  },
+  "n_records": 5,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37269945",
+    "pmid": "37269945",
+    "pmcid": "PMC10302205",
+    "doi": "10.1016/j.jbc.2023.104882",
+    "year": "2023",
+    "first_publication_date": "2023-06-01",
+    "journal": "The Journal of biological chemistry",
+    "title": "Saccharomyces cerevisiae Δ9-desaturase Ole1 forms a supercomplex with Slc1 and Dga1.",
+    "abstract": "Biosynthesis of the various lipid species that compose cellular membranes and lipid droplets depends on the activity of multiple enzymes functioning in coordinated pathways. The flux of intermediates through lipid biosynthetic pathways is regulated to respond to nutritional and environmental demands placed on the cell necessitating that there be flexibility in pathway activity and organization. This flexibility can in part be achieved through the organization of enzymes into metabolon supercomplexes. However, the composition and organization of such supercomplexes remain unclear. Here, we identified protein-protein interactions between acyltransferases Sct1, Gpt2, Slc1, Dga1, and the Δ9 acyl-CoA desaturase Ole1 in Saccharomyces cerevisiae. We further determined that a subset of these acyltransferases interact with each other independent of Ole1. We show that truncated versions of Dga1 lacking the carboxyl-terminal 20 amino acid residues are nonfunctional and unable to bind Ole1. Furthermore, charged-to-alanine scanning mutagenesis revealed that a cluster of charged residues near the carboxyl terminus was required for the interaction with Ole1. Mutation of these charged residues disrupted the interaction between Dga1 and Ole1 but allowed Dga1 to retain catalytic activity and to induce lipid droplet formation. These data support the formation of a complex of acyltransferases involved in lipid biosynthesis that interacts with Ole1, the sole acyl-CoA desaturase in S. cerevisiae, that can channel unsaturated acyl chains toward phospholipid or triacylglycerol synthesis. This desaturasome complex may provide the architecture that allows for the necessary flux of de novo-synthesized unsaturated acyl-CoA to phospholipid or triacylglycerol synthesis as demanded by cellular requirements.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39011570",
+    "pmid": "39011570",
+    "pmcid": "PMC11668514",
+    "doi": "10.1039/d4fo01598c",
+    "year": "2024",
+    "first_publication_date": "2024-08-12",
+    "journal": "Food & function",
+    "title": "N-Glycan profile of the cell membrane as a probe for lipopolysaccharide-induced microglial neuroinflammation uncovers the effects of common fatty acid supplementation.",
+    "abstract": "Altered N-glycosylation of proteins on the cell membrane is associated with several neurodegenerative diseases. Microglia are an ideal model for studying glycosylation and neuroinflammation, but whether aberrant N-glycosylation in microglia can be restored by diet remains unknown. Herein, we profiled the N-glycome, proteome, and glycoproteome of the human microglia following lipopolysaccharide (LPS) induction to probe the impact of dietary and gut microbe-derived fatty acids-oleic acid, lauric acid, palmitic acid, valeric acid, butyric acid, isobutyric acid, and propionic acid-on neuroinflammation using liquid chromatography-tandem mass spectrometry. LPS changed N-glycosylation in the microglial glycocalyx altering high mannose and sialofucosylated N-glycans, suggesting the dysregulation of mannosidases, fucosyltransferases, and sialyltransferases. The results were consistent as we observed the restoration effect of the fatty acids, especially oleic acid, on the LPS-treated microglia, specifically on the high mannose and sialofucosylated glycoforms of translocon-associated proteins, SSRA and SSRB along with the cell surface proteins, CD63 and CD166. In addition, proteomic analysis and in silico modeling substantiated the potential of fatty acids in reverting the effects of LPS on microglial N-glycosylation. Our results showed that N-glycosylation is likely affected by diet by restoring alterations following LPS challenge, which may then influence the disease state.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37989747",
+    "pmid": "37989747",
+    "pmcid": "PMC10663509",
+    "doi": "10.1038/s41467-023-43378-w",
+    "year": "2023",
+    "first_publication_date": "2023-11-21",
+    "journal": "Nature communications",
+    "title": "SETD2 deficiency accelerates sphingomyelin accumulation and promotes the development of renal cancer.",
+    "abstract": "Patients with polycystic kidney disease (PKD) encounter a high risk of clear cell renal cell carcinoma (ccRCC), a malignant tumor with dysregulated lipid metabolism. SET domain-containing 2 (SETD2) has been identified as an important tumor suppressor and an immunosuppressor in ccRCC. However, the role of SETD2 in ccRCC generation in PKD remains largely unexplored. Herein, we perform metabolomics, lipidomics, transcriptomics and proteomics within SETD2 loss induced PKD-ccRCC transition mouse model. Our analyses show that SETD2 loss causes extensive metabolic reprogramming events that eventually results in enhanced sphingomyelin biosynthesis and tumorigenesis. Clinical ccRCC patient specimens further confirm the abnormal metabolic reprogramming and sphingomyelin accumulation. Tumor symptom caused by Setd2 knockout is relieved by myriocin, a selective inhibitor of serine-palmitoyl-transferase and sphingomyelin biosynthesis. Our results reveal that SETD2 deficiency promotes large-scale metabolic reprogramming and sphingomyelin biosynthesis during PKD-ccRCC transition. This study introduces high-quality multi-omics resources and uncovers a regulatory mechanism of SETD2 on lipid metabolism during tumorigenesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34353886",
+    "pmid": "34353886",
+    "pmcid": "PMC8343166",
+    "doi": "10.26508/lsa.202000954",
+    "year": "2021",
+    "first_publication_date": "2021-08-05",
+    "journal": "Life science alliance",
+    "title": "Integrated human/SARS-CoV-2 metabolic models present novel treatment strategies against COVID-19.",
+    "abstract": "The coronavirus disease 2019 (COVID-19) pandemic caused by the new coronavirus (SARS-CoV-2) is currently responsible for more than 3 million deaths in 219 countries across the world and with more than 140 million cases. The absence of FDA-approved drugs against SARS-CoV-2 has highlighted an urgent need to design new drugs. We developed an integrated model of the human cell and SARS-CoV-2 to provide insight into the virus' pathogenic mechanism and support current therapeutic strategies. We show the biochemical reactions required for the growth and general maintenance of the human cell, first, in its healthy state. We then demonstrate how the entry of SARS-CoV-2 into the human cell causes biochemical and structural changes, leading to a change of cell functions or cell death. A new computational method that predicts 20 unique reactions as drug targets from our models and provides a platform for future studies on viral entry inhibition, immune regulation, and drug optimisation strategies. The model is available in BioModels (https://www.ebi.ac.uk/biomodels/MODEL2007210001) and the software tool, findCPcli, that implements the computational method is available at https://github.com/findCP/findCPcli.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC11627200",
+    "pmid": "",
+    "pmcid": "PMC11627200",
+    "doi": "",
+    "year": "2024",
+    "first_publication_date": "2024-11-01",
+    "journal": "European journal of human genetics : EJHG",
+    "title": "Abstracts from the 57th European Society of Human Genetics (ESHG) Conference: Hybrid Posters",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 5
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ALG5\" OR \"Polycystic kidney disease 7\"",
+    "query.intr": "\"palmitolate\" OR \"palmitoleic acid\" OR \"zoomaric acid\" OR \"Zoomeric acid\" OR \"Oleopalmitic acid\" OR \"cis-Palmitoleic acid\" OR \"palmitolinoleic acid\" OR \"(9Z)-hexadec-9-enoic acid\" OR \"16:1Delta9\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d68c5057d95cc2d0817a9351059943a429cd89a6bc2ef4d6085e90f84e21f2e7",
+   "fetched_at_utc": "2026-11-20T17:58:21Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

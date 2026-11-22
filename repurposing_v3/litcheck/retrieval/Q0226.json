@@ -1,0 +1,420 @@
+{
+ "pair_id": "Q0226",
+ "gene": "UGP2",
+ "intervention_id": "N:863",
+ "intervention_name": "copper atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q16851",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "UDP-glucose pyrophosphorylase"
+   ],
+   "alternative_short": [
+    "UDPGP",
+    "UGPase"
+   ],
+   "recommended": "UTP--glucose-1-phosphate uridylyltransferase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "UGP1"
+  ],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 83"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28694",
+  "chebi_label": "copper atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "UGP2",
+   "UTP--glucose-1-phosphate uridylyltransferase",
+   "UGP1",
+   "UDP-glucose pyrophosphorylase",
+   "UDPGP",
+   "UGPase"
+  ],
+  "intervention_terms": [
+   "copper atom",
+   "copper",
+   "cobre",
+   "cuivre",
+   "cuprum",
+   "Kupfer"
+  ],
+  "condition_terms": [
+   "UGP2",
+   "Developmental and epileptic encephalopathy 83"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"UGP2\" OR \"UTP--glucose-1-phosphate uridylyltransferase\" OR \"UGP1\" OR \"UDP-glucose pyrophosphorylase\" OR \"UDPGP\" OR \"UGPase\") AND TITLE_ABS:(\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "a7d6fad0cf66444621c6f461c088fc6ae6f56982dd878d660ceba05a42133ad1",
+   "fetched_at_utc": "2026-11-20T18:01:48Z"
+  },
+  "q2": {
+   "query": "(\"UGP2\" OR \"UTP--glucose-1-phosphate uridylyltransferase\" OR \"UGP1\" OR \"UDP-glucose pyrophosphorylase\" OR \"UDPGP\" OR \"UGPase\") AND (\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 417,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "a006024eba3e4fa7360a81aab6e377c13e4817bce2c71e213359b66e270b4af6",
+   "fetched_at_utc": "2026-11-20T18:01:52Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "25033927",
+    "pmid": "25033927",
+    "pmcid": "",
+    "doi": "10.1007/s00203-014-1012-0",
+    "year": "2014",
+    "first_publication_date": "2014-07-18",
+    "journal": "Archives of microbiology",
+    "title": "The galU gene of Xanthomonas campestris pv. campestris is involved in bacterial attachment, cell motility, polysaccharide synthesis, virulence, and tolerance to various stresses.",
+    "abstract": "Uridine triphosphate (UTP)-glucose-1-phosphate uridylyltransferase (GalU; EC 2.7.7.9) is an enzyme that catalyzes the formation of uridine diphosphate (UDP)-glucose from UTP and glucose-1-phosphate. GalU is involved in virulence in a number of animal-pathogenic bacteria since its product, UDP-glucose, is indispensable for the biosynthesis of virulence factors such as lipopolysaccharide and exopolysaccharide. However, its function in Xanthomonas campestris pv. campestris, the phytopathogen that causes black rot in cruciferous plants, is unclear. Here, we characterized a galU mutant of X. campestris pv. campestris and showed that the X. campestris pv. campestris galU mutant resulted in a reduction in virulence on the host cabbage. We also demonstrated that galU is involved in bacterial attachment, cell motility, and polysaccharide synthesis. Furthermore, the galU mutant showed increased sensitivity to various stress conditions including copper sulfate, hydrogen peroxide, and sodium dodecyl sulfate. In addition, mutation of galU impairs the expression of the flagellin gene fliC as well as the attachment-related genes xadA, fhaC, and yapH. In conclusion, our results indicate involvement of galU in the virulence factor production and pathogenicity in X. campestris pv. campestris, and a role for galU in stress tolerance of this crucifer pathogen.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42256333",
+    "pmid": "42256333",
+    "pmcid": "PMC13242014",
+    "doi": "10.1016/j.bioflm.2026.100368",
+    "year": "2026",
+    "first_publication_date": "2026-05-19",
+    "journal": "Biofilm",
+    "title": "Adaptive laboratory evolution increased biofilm formation by Sporomusa ovata through a mutation in galU.",
+    "abstract": "Acetogenic bacteria are attractive biocatalysts for the conversion of CO2 with H2 into acetate, as in gas fermentation. Gas fermentation reactors may benefit from biofilm formation, but attachment by acetogens is often limited. This study indeed found that the acetogen Sporomusa ovata 2663 was mainly planktonic and aimed to increase its biofilm formation through adaptive laboratory evolution. The adaptation strategy consisted of growing S. ovata on plastic (HDPE) carriers in bottles with a H2:CO2 headspace and transferring two carriers to a bottle with fresh carriers over eight serial transfers. This procedure resulted in the evolved S. ovata 2663-BF, which had a consistent increased propensity to attach. In heterotrophic growth conditions, four times more cells attached to the bottom of well plates in comparison to the wild type, while the adapted S. ovata produced 1.8 times more extracellular polysaccharides. Moreover, twice as many cells adhered to carriers when grown on H2:CO2. This improved attachment, however, did not lead to higher acetate production rates in simple trickle bed reactors, as the experimental setup rather stimulated planktonic growth. Only medium replacement sometimes favored the rate of the adapted strain. Interestingly, the evolved S. ovata had a point mutation in the gene galU, which likely increased the activity of the encoding UDP-glucose pyrophosphorylase, i.e. an enzyme involved in the synthesis of extracellular polysaccharides. Overall, this study demonstrates that cell attachment by S. ovata was increased through adaptive laboratory evolution, offering the prospect of investigating the importance of biofilm formation in biofilm-based gas fermentation reactors.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42717314",
+    "pmid": "42717314",
+    "pmcid": "PMC13560127",
+    "doi": "10.1186/s12870-026-09745-7",
+    "year": "2026",
+    "first_publication_date": "2026-08-13",
+    "journal": "BMC plant biology",
+    "title": "Region-specific carbon metabolism underlies floridean starch accumulation in rhizoid-like filament cells of Pyropia yezoensis.",
+    "abstract": "Background Pyropia yezoensis thalli exhibit pronounced cellular differentiation throughout their growth and development. In particular, basal rhizoid-like filament cells (R-region cells) differ significantly from other thallus cells in cell morphology, photosynthetic physiology and carbon metabolism. Previous studies have shown that abundant floridean starch granules accumulate in R-region cells, whereas only few floridean starch granules are present in neighbouring vegetative cells (V-region cells). However, the specific mechanism underlying floridean starch accumulation in R-region cells remains unclear. Results In this study, basal cells of the P. yezoensis thallus were first divided, according to cell morphology, structural features and functional differences, into lower R-region cells and upper V-region cells. Anthrone colorimetric quantification, iodine staining and transmission electron microscopy collectively confirmed that floridean starch content was significantly higher in basal R-region cells than in upper V-region cells. By combining physiological measurements with integrated transcriptomic and metabolomic analyses, we further provided mechanistic insights into floridean starch accumulation in R-region cells. First, compared with V-region cells, R-region cells showed a significantly lower growth rate and globally reduced energy metabolic activity, features that are consistent with reduced carbon consumption and may contribute to the net accumulation of floridean starch. Second, on this basis, R-region cells promoted the directed allocation of carbon skeletons towards starch biosynthesis through enhanced expression of UGP (UDP-glucose pyrophosphorylase) genes and increased UGPase activity, thereby increasing UDP-glucose availability for floridean starch synthesis, while downregulating the expression of genes encoding starch-degradation-related enzymes. These coordinated changes promoted starch synthesis and suppressed starch degradation, jointly contributing to the efficient accumulation of floridean starch in R-region cells. Conclusions Based on the cellular differentiation characteristics of the P. yezoensis thallus, this study compares cells from distinct thallus regions and provides integrated physiological, biochemical, transcriptomic and metabolomic evidence that region-specific carbon metabolism is associated with floridean starch accumulation in R-region cells. These findings not only provide a theoretical basis for understanding thallus cell differentiation and carbon metabolism in P. yezoensis, but also advance our understanding of how differentiated cells in red algal thalli coordinate regional function with carbon storage.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41605429",
+    "pmid": "41605429",
+    "pmcid": "PMC12890561",
+    "doi": "10.3347/phd.25080",
+    "year": "2026",
+    "first_publication_date": "2026-01-29",
+    "journal": "Parasites, hosts and diseases",
+    "title": "The effect of Legionella pneumophila infection on the encystation of Acanthamoeba castellanii.",
+    "abstract": "Acanthamoeba is a genus of free-living amoebae commonly found in soil, water, and other habitats. This organism undergoes 2 distinct stages in its life cycle, the trophozoite and the cyst. Under adverse conditions, trophozoites transform into cysts, which are notably resistant to harsh physical and chemical conditions. Infected by Legionella pneumophila has been shown to decrease the number of cysts in its host Acanthamoeba species, although the mechanisms responsible for this effect remain poorly understood. In this study, A. castellanii was co-cultured with either L. pneumophila or Escherichia coli to assess the impact on encystation and to explore the genes involved in this process. Following a 72-h encystation induction period, it was observed that Acanthamoeba infected with Legionella exhibited a 45.8% reduction in cyst formation compared to the control group. In contrast, Acanthamoeba that phagocytosed E. coli showed a 21.7% decrease. To identify the genes involved in this phenomenon, real-time PCR analysis was conducted on 20 genes known to be upregulated during encystation. This analysis was performed to verify their expression patterns at 24, 48, and 72 h. Notably, ten genes, including cyst-specific protein 21, glycosyltransferase, RSNARE, and cellulose synthase, did not exhibit increased expression in Legionella-infected Acanthamoeba. However, these genes showed elevated expression levels in both the control group and the bacteria-phagocytosed Acanthamoeba. This suggests that several cellular processes, including cell wall formation, are inhibited in Acanthamoeba infected with Legionella, resulting in reduced encystation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42288157",
+    "pmid": "42288157",
+    "pmcid": "PMC13333300",
+    "doi": "10.1016/j.molmet.2026.102400",
+    "year": "2026",
+    "first_publication_date": "2026-06-13",
+    "journal": "Molecular metabolism",
+    "title": "Cross-talk between glycosylation pathways: Mechanistic insights and implications for human diseases.",
+    "abstract": "Glycosylation encompasses a broad spectrum of post-translational modifications (PTMs) that shape protein stability, spatial organization, and function. Traditionally, it is classified into two major categories: complex glycosylation within the secretory pathway - including N-glycosylation, mucin-type O-glycosylation, glycosaminoglycans (GAGs), and glycolipids - which generate structurally stable and long-lived modifications; and O-GlcNAcylation, a highly dynamic modification of nucleocytoplasmic and mitochondrial proteins that rapidly responds to metabolic and environmental cues. While this dichotomous framework has guided our understanding of glycan biology, emerging evidence now reveals that glycosylations are functionally interconnected through shared metabolic substrates, and regulatory circuits. Here, we revisit this classical classification and integrate it into a modern, systems-level view of glycosylation. We highlight the nucleotide sugar UDP-N-acetylglucosamine (UDP-GlcNAc) as a metabolic node reflecting cellular nutrient status and fuelling both complex glycan synthesis and O-GlcNAcylation. UDP-GlcNAc pool fluctuations drive coordinated remodeling across glycosylation pathways, and dysregulation of this hub is associated with diverse human diseases. We discuss how O-GlcNAcylation functions as a supplementary regulatory PTM, modulating glycosylation-related enzymes and proteins through both direct effects on their interactions, stability, localisation and activity, and via broader transcriptional and epigenetic programs, thereby dynamically controlling otherwise stable glycosylation processes. Examples from metabolic, cardiovascular, neurological diseases, cancer and congenital disorders of glycosylation (CDGs) illustrate how perturbations in one glycosylation pathway propagate through the glycosylation network, reshaping cellular identity and disease trajectories. We support a paradigm in which glycosylation operates as an integrated regulatory framework linking metabolism, signaling, and extracellular architecture, providing new perspectives for disease stratification and therapeutic intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41629272",
+    "pmid": "41629272",
+    "pmcid": "PMC12864900",
+    "doi": "10.1038/s41368-025-00408-1",
+    "year": "2026",
+    "first_publication_date": "2026-02-03",
+    "journal": "International journal of oral science",
+    "title": "Cuproptosis promotes inflammatory osteolysis via GYS1-mediated glycogen metabolism.",
+    "abstract": "Copper, predominantly present in bones, plays a crucial role in bone formation. However, when copper homeostasis is disrupted, excessive copper can trigger harmful inflammation and a novel form of cell death known as cuproptosis. The impact of cuproptosis on bone metabolism remains unclear. In this study, we demonstrated that excessive copper acts as an aggravator in osteoclastogenesis and bone resorption. We observed that the expression levels of the copper importer SLC31A1 and dihydrolipoamide S-acetyltransferase (DLAT) were positively correlated with bone loss in both human chronic apical periodontitis (CAP) tissues and mouse CAP models. Untargeted metabolomics analysis and screening of glucose metabolism enzymes revealed that glycogen synthesis was inhibited during cuproptosis. Mechanistically, excessive copper hindered glycogen synthesis via glycogen synthase 1 (GYS1), which limited the availability of glycogenolysis-derived glucose-6-phosphate (G6P) flux into pentose phosphate pathway (PPP), and was unable to yield abundant NADPH to ensure high demand of glutathione (GSH) for macrophage survival. The inhibition of glycogen synthesis intensified cuproptosis and bone-resorption activity. Moreover, excessive copper bound to H3K27me3, which further epigenetically inhibited the gene transcription of GYS1, thereby affecting glycogen synthesis and exacerbating cuproptosis and bone resorption. Furthermore, the disruption of glycogen metabolism intensified cuproptosis and promoted inflammatory bone loss in vivo. Our finding highlighted the complex interplay among copper homeostasis, glycogen metabolism, and the osteo-immune system, suggesting new therapeutic strategies for managing inflammatory bone diseases and other copper accumulation-related conditions through the metabolic reprogramming of cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39063616",
+    "pmid": "39063616",
+    "pmcid": "PMC11278118",
+    "doi": "10.3390/life14070862",
+    "year": "2024",
+    "first_publication_date": "2024-07-10",
+    "journal": "Life (Basel, Switzerland)",
+    "title": "Composition of Proteins Associated with Red Clover (Trifolium pratense) and the Microbiota Identified in Honey.",
+    "abstract": "The nutritional composition of honey is determined by environmental conditions, and botanical and geographical origin. In addition to carbohydrates, honey also contain pollen grains, proteins, free amino acids, and minerals. Although the content of proteins in honey is low, they are an important component that confirms the authenticity and quality of honey; therefore, they became a popular study object. The aim of the study was to evaluate protein content and composition of monofloral red clover and rapeseed honey collected from five different districts of Lithuania. Forty-eight proteins were identified in five different origin honey samples by liquid chromatography. The number of red clover proteins identified in individual honey samples in monofloral red clover honey C3 was 39 in polyfloral honey S22-36, while in monofloral rapeseed honey S5, S15, and S23 there was 33, 32, and 40 respectively. Aphids' proteins and lactic acid bacteria were identified in all honey samples tested. The linear relationship and the strongest correlation coefficient (r = 0.97) were determined between the content of Apilactobacillus kunkeei and Apilactobacillus apinorum, as well as between the number of faba bean (Vicia faba) pollen and lactic acid bacteria (r = 0.943). The data show a strong correlation coefficient between the amount of lactic acid and aphid protein number (r = 0.693). More studies are needed to evaluate the relationship between the pollination efficiency of red clover by bees and the multiplicity of red clover proteins in honey protein, as well as microbiota diversity and the influence of nature or plant diversity on the occurrence of microbiota in honey.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39765489",
+    "pmid": "39765489",
+    "pmcid": "PMC11672698",
+    "doi": "10.3390/ani14243585",
+    "year": "2024",
+    "first_publication_date": "2024-12-12",
+    "journal": "Animals : an open access journal from MDPI",
+    "title": "Genomic Analysis of Sarda Sheep Raised at Diverse Temperatures Highlights Several Genes Involved in Adaptations to the Environment and Heat Stress Response.",
+    "abstract": "Livestock expresses complex traits influenced by several factors. The response of animals to variations in climatic factors, such as increases in temperature, may induce heat stress conditions. In this study, animals living at different temperatures were compared using the genome-wide Wright fixation index (FST). A total of 825 genotypes of Sarda breed ewes were divided into two groups based on the flocks' average temperature over a 20-year period to compute the FST: 395 and 430 sheep were represented in colder and hotter groups, respectively. After LOWESS regression and CONTROL CHART application, 623 significant markers and 97 selection signatures were found. A total of 280 positional candidate genes were retrieved from a public database. Among these genomic regions, we found 51 annotated genes previously associated with heat stress/tolerance in ruminants (FCGR1A, MDH1, UGP2, MYO1G, and HSPB3), as well as immune response and cellular mechanisms related to how animals cope with thermal stress (RIPK1, SERPINB1, SERPINB9, and PELI1). Moreover, other genes were associated with milk fat (SCD, HERC3, SCFD2, and CHUK), body weight, body fat, and intramuscular fat composition (AGPAT2, ABCD2, MFAP32, YTHDC1, SIRT3, SCD, and RNF121), which might suggest the influence of environmental conditions on the genome of Sarda sheep.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42671202",
+    "pmid": "42671202",
+    "pmcid": "PMC13688834",
+    "doi": "10.1128/spectrum.03506-25",
+    "year": "2026",
+    "first_publication_date": "2026-08-31",
+    "journal": "Microbiology spectrum",
+    "title": "Study on the construction of algal-bacterial consortium comprising Pantoea vagans ZHS-1 and Nostoc sp. GD2 and its growth-promoting effect on rice.",
+    "abstract": "Excessive use of chemical fertilizers has led to severe agricultural pollution and soil degradation. Algal-bacterial consortia, as eco-friendly microbial inoculants, offer a promising strategy to reduce fertilizer dependency and promote sustainable agriculture. In this study, we constructed a consortium (ZD-1) comprising the potassium-solubilizing bacterium Pantoea vagans ZHS-1 and the nitrogen-fixing cyanobacterium Desmonostoc muscorum GD2. Co-cultivation at various ratios showed that a 1:1 ratio maximized mutual growth promotion, chemotaxis, and biofilm formation. Under this optimal ratio, the consortium exhibited significantly increased total nitrogen content in BG11 supernatant, as well as enhanced soluble phosphorus and soluble potassium accumulation in specific media containing insoluble P/K sources; these changes were concomitant with upregulation of key functional genes revealed by transcriptomic analysis. Pot experiments demonstrated that ZD-1 inoculation markedly improved rice growth, increased nitrogen, phosphorus, and potassium accumulation in plants, and elevated soil available nutrient contents. Notably, the growth-promoting effect of ZD-1 was comparable to that of full chemical fertilization, and its combination with half-dose fertilizers achieved synergistic yield improvement. Our findings elucidate the molecular interplay between ZHS-1 and GD2 and highlight the potential of the ZD-1 consortium as a viable biofertilizer to partially substitute chemical fertilizers in rice cultivation.IMPORTANCEThis work establishes an optimal algal-bacterial consortium (ZD-1, 1:1 ratio) composed of Pantoea vagans ZHS-1 and Desmonostoc muscorum GD2 with clearly defined synergistic mechanisms. By integrating physiological, biochemical, and transcriptomic analyses, we demonstrate that ZD-1 enhances nutrient transformation, biofilm formation, and plant growth. The consortium effectively increases soil available N, P, and K and substitutes a substantial portion of chemical fertilizers while maintaining rice yield. This study provides a robust theoretical and practical basis for developing green microbial fertilizers and advancing sustainable agriculture.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41868503",
+    "pmid": "41868503",
+    "pmcid": "PMC13002610",
+    "doi": "10.3389/fpls.2026.1774981",
+    "year": "2026",
+    "first_publication_date": "2026-03-06",
+    "journal": "Frontiers in plant science",
+    "title": "Integrated metabolomic, proteomic, and transcriptomic analyses reveal the production of bioactive metabolites and antidiabetic effects in mature Solanum lasiocarpum fruit.",
+    "abstract": "Diabetes mellitus is a chronic metabolic disorder that affects millions of people globally. Among three types of diabetes, Type 2 diabetes mellitus (T2DM) is a rapidly growing global health challenge. Despite available modern antidiabetic drugs, patients still struggle with side effects and treatment failure, as an alternative to this, there is a crucial requirement to develop a potential and traditional plant-based medicine which could be a safer sources and multi-target therapies to treat chronic disease like diabetes. Solanum lasiocarpum (S. lasiocarpum) is a sour fruit-vegetable being widely used in Southeast Asia as both food and traditional medicine, including for the management of diabetes. However, its active components and antidiabetic mechanisms have not been systematically explored. In this study, we combined metabolomics, proteomics, and transcriptomics to investigate the bioactive pathways and potential molecular targets of S. lasiocarpum. Untargeted UHPLC-QTOF-MS profiling identified 45 candidate bioactive compounds with good predicted gastrointestinal absorption, and the network pharmacology analysis linked these compounds to 43 diabetes-related human targets. Protein-protein interaction analysis highlighted several core nodes, including TNF, PPARG, IL6, AKT1, and STAT3, and functional enrichment suggested roles in hormone regulation, inflammation, glucose and lipid metabolism, and vascular function. De novo transcriptome assembly and data-independent acquisition-based proteomics of mature S. lasiocarpum fruit showed that central carbon metabolism is highly active and that the shikimate, phenylpropanoid, and flavonoid pathways are strongly expressed at both gene and protein levels. Key enzymes such as EPSPS, PAL, C4H, 4CL, CHS, CHI, F3H, and FLS formed a coherent biosynthetic network supporting sustained production of phenolic and flavonoid metabolites. Integrating these omics layers with target prediction suggests that S. lasiocarpum may exert antidiabetic effects by modulating a TNF-PPARG axis, reducing pro-inflammatory signaling while supporting insulin-sensitizing pathways. Overall, these results support the traditional use of S. lasiocarpum and provide a multi-omics resource to prioritise candidate metabolites, enzymes and targets for follow-up studies. As the pathway links were inferred computationally, the proposed TNF-PPARG-centred mechanism should be regarded as hypothesis-generating and will require validation in experimental models and, ultimately, well-designed human intervention trials.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42685652",
+    "pmid": "42685652",
+    "pmcid": "PMC13561155",
+    "doi": "10.1016/j.cbpa.2026.102753",
+    "year": "2026",
+    "first_publication_date": "2026-09-02",
+    "journal": "Current opinion in chemical biology",
+    "title": "Advances in chemoenzymatic synthesis of glycosaminoglycans and proteoglycans.",
+    "abstract": "Proteoglycans (PGs) are intricate macromolecules decorated with linear polysulfated glycosaminoglycans (GAGs) that play critical roles in orchestrating a wide range of physiological and pathological events. Advances in the utilization of recombinant enzymes and biosynthetic pathways have expedited the production of defined and homogeneous GAGs, helping overcome traditional barriers of chemical synthesis. Furthermore, the synthesis of GAG chains has been increasingly integrated with other critical structural elements, most notably the core proteins. Robust synthetic methodologies toward well-defined GAGs and entire PG structures are critical because there is a lack of comprehensive structure-function data that addresses the PG architecture as a unified glycoconjugate. The construction of homogeneous PG is a formidable and rapidly evolving frontier in chemical biology, and the latest developments in this arena are summarized in this review.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34044588",
+    "pmid": "34044588",
+    "pmcid": "PMC8262884",
+    "doi": "10.1128/mbio.00375-21",
+    "year": "2021",
+    "first_publication_date": "2021-05-28",
+    "journal": "mBio",
+    "title": "The Trypanosome UDP-Glucose Pyrophosphorylase Is Imported by Piggybacking into Glycosomes, Where Unconventional Sugar Nucleotide Synthesis Takes Place.",
+    "abstract": "Glycosomes are peroxisome-related organelles of trypanosomatid parasites containing metabolic pathways, such as glycolysis and biosynthesis of sugar nucleotides, usually present in the cytosol of other eukaryotes. UDP-glucose pyrophosphorylase (UGP), the enzyme responsible for the synthesis of the sugar nucleotide UDP-glucose, is localized in the cytosol and glycosomes of the bloodstream and procyclic trypanosomes, despite the absence of any known peroxisome-targeting signal (PTS1 and PTS2). The questions that we address here are (i) is the unusual glycosomal biosynthetic pathway of sugar nucleotides functional and (ii) how is the PTS-free UGP imported into glycosomes? We showed that UGP is imported into glycosomes by piggybacking on the glycosomal PTS1-containing phosphoenolpyruvate carboxykinase (PEPCK) and identified the domains involved in the UGP/PEPCK interaction. Proximity ligation assays revealed that this interaction occurs in 3 to 10% of glycosomes, suggesting that these correspond to organelles competent for protein import. We also showed that UGP is essential for the growth of trypanosomes and that both the glycosomal and cytosolic metabolic pathways involving UGP are functional, since the lethality of the knockdown UGP mutant cell line (RNAiUGP, where RNAi indicates RNA interference) was rescued by expressing a recoded UGP (rUGP) in the organelle (RNAiUGP/EXPrUGP-GPDH, where GPDH is glycerol-3-phosphate dehydrogenase). Our conclusion was supported by targeted metabolomic analyses (ion chromatography-high-resolution mass spectrometry [IC-HRMS]) showing that UDP-glucose is no longer detectable in the RNAiUGP mutant, while it is still produced in cells expressing UGP exclusively in the cytosol (PEPCK null mutant) or glycosomes (RNAiUGP/EXPrUGP-GPDH). Trypanosomatids are the only known organisms to have selected functional peroxisomal (glycosomal) sugar nucleotide biosynthetic pathways in addition to the canonical cytosolic ones. IMPORTANCE Unusual compartmentalization of metabolic pathways within organelles is one of the most enigmatic features of trypanosomatids. These unicellular eukaryotes are the only organisms that sequestered glycolysis inside peroxisomes (glycosomes), although the selective advantage of this compartmentalization is still not clear. Trypanosomatids are also unique for the glycosomal localization of enzymes of the sugar nucleotide biosynthetic pathways, which are also present in the cytosol. Here, we showed that the cytosolic and glycosomal pathways are functional. As in all other eukaryotes, the cytosolic pathways feed glycosylation reactions; however, the role of the duplicated glycosomal pathways is currently unknown. We also showed that one of these enzymes (UGP) is imported into glycosomes by piggybacking on another glycosomal enzyme (PEPCK); they are not functionally related. The UGP/PEPCK association is unique since all piggybacking examples reported to date involve functionally related interacting partners, which broadens the possible combinations of carrier-cargo proteins being imported as hetero-oligomers.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41649029",
+    "pmid": "41649029",
+    "pmcid": "PMC12879276",
+    "doi": "10.1111/jnc.70373",
+    "year": "2026",
+    "first_publication_date": "2026-02-01",
+    "journal": "Journal of neurochemistry",
+    "title": "Bidirectional Communication Between Astrocytes and Neurons via Extracellular Vesicles: A Multi-Omics Approach.",
+    "abstract": "Cells modulate their physiology through multiple mechanisms-cell-cell contacts and autocrine/paracrine signaling, including via extracellular vesicles (EVs). In this study, we exposed mouse hippocampal astrocyte and neuron monocultures to EVs from the opposing cell type and subsequently performed RNA sequencing to examine transcriptomic changes. Mass spectrometry was used to analyze the proteomes of EVs from astrocyte and neuron monocultures, as well as from astrocyte-neuron co-cultures, to investigate the molecular basis of EVs-induced transcriptomic alterations and to determine the extent to which cells adjust EV cargo in response to feedback signals. EVs secreted by both cell types induced cell-specific transcriptomic changes in target cells, related to migration, proliferation, differentiation, and energy production. Unique changes in the proteome of EVs from astrocytic-neuronal co-cultures highlighted the dynamic regulation of signaling molecule secretion via cell interactions.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39013913",
+    "pmid": "39013913",
+    "pmcid": "PMC11252128",
+    "doi": "10.1038/s41467-024-50290-4",
+    "year": "2024",
+    "first_publication_date": "2024-07-16",
+    "journal": "Nature communications",
+    "title": "Membrane protein MHZ3 regulates the on-off switch of ethylene signaling in rice.",
+    "abstract": "Ethylene regulates plant growth, development, and stress adaptation. However, the early signaling events following ethylene perception, particularly in the regulation of ethylene receptor/CTRs (CONSTITUTIVE TRIPLE RESPONSE) complex, remains less understood. Here, utilizing the rapid phospho-shift of rice OsCTR2 in response to ethylene as a sensitive readout for signal activation, we revealed that MHZ3, previously identified as a stabilizer of ETHYLENE INSENSITIVE 2 (OsEIN2), is crucial for maintaining OsCTR2 phosphorylation. Genetically, both functional MHZ3 and ethylene receptors prove essential for OsCTR2 phosphorylation. MHZ3 physically interacts with both subfamily I and II ethylene receptors, e.g., OsERS2 and OsETR2 respectively, stabilizing their association with OsCTR2 and thereby maintaining OsCTR2 activity. Ethylene treatment disrupts the interactions within the protein complex MHZ3/receptors/OsCTR2, reducing OsCTR2 phosphorylation and initiating downstream signaling. Our study unveils the dual role of MHZ3 in fine-tuning ethylene signaling activation, providing insights into the initial stages of the ethylene signaling cascade.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37631523",
+    "pmid": "37631523",
+    "pmcid": "PMC10459212",
+    "doi": "10.3390/polym15163466",
+    "year": "2023",
+    "first_publication_date": "2023-08-18",
+    "journal": "Polymers",
+    "title": "From Nature to Lab: Sustainable Bacterial Cellulose Production and Modification with Synthetic Biology.",
+    "abstract": "Bacterial cellulose (BC) is a macromolecule with versatile applications in medicine, pharmacy, biotechnology, cosmetology, food and food packaging, ecology, and electronics. Although many bacteria synthesize BC, the most efficient BC producers are certain species of the genera Komagataeibacter and Novacetimonas. These are also food-grade bacteria, simplifying their utilization at industrial facilities. The basic principles of BC synthesis are known from studies of Komagataeibacter xylinus, which became a model species for studying BC at genetic and molecular levels. Cellulose can also be of plant origin, but BC surpasses its purity. Moreover, the laboratory production of BC enables in situ modification into functionalized material with incorporated molecules during its synthesis. The possibility of growing Komagataeibacter and Novacetimonas species on various organic substrates and agricultural and food waste compounds also follows the green and sustainable economy principles. Further intervention into BC synthesis was enabled by genetic engineering tools, subsequently directing it into the field of synthetic biology. This review paper presents the development of the fascinating field of BC synthesis at the molecular level, seeking sustainable ways for its production and its applications towards genetic modifications of bacterial strains for producing novel types of living biomaterials using the flexible metabolic machinery of bacteria.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"UGP2\" OR \"Developmental and epileptic encephalopathy 83\"",
+    "query.intr": "\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a6a66312cc5b9414e571a341e8dbaeffb41f7a9af0d09b0905b2b5149105ce00",
+   "fetched_at_utc": "2026-11-20T18:01:52Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0287",
+ "gene": "CHST3",
+ "intervention_id": "N:762",
+ "intervention_name": "ascorbate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q7LGC8",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Chondroitin 6-O-sulfotransferase 1",
+    "Chondroitin 6-sulfotransferase",
+    "Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0"
+   ],
+   "alternative_short": [
+    "C6ST-1",
+    "C6ST",
+    "GST-0"
+   ],
+   "recommended": "Carbohydrate sulfotransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Spondyloepiphyseal dysplasia with congenital joint dislocations"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:38290",
+  "chebi_label": "L-ascorbate",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "CHST3",
+   "Carbohydrate sulfotransferase 3",
+   "Chondroitin 6-O-sulfotransferase 1",
+   "Chondroitin 6-sulfotransferase",
+   "Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0",
+   "C6ST-1",
+   "C6ST",
+   "GST-0"
+  ],
+  "intervention_terms": [
+   "ascorbate",
+   "L-ascorbate",
+   "Vitamin C",
+   "(2R)-2-[(1S)-1,2-dihydroxyethyl]-4-hydroxy-5-oxo-2,5-dihydrofuran-3-olate",
+   "L-ascorbate(1-)",
+   "L-ascorbic acid, ion",
+   "L-ascorbic acid, ion(1-)"
+  ],
+  "condition_terms": [
+   "CHST3",
+   "Spondyloepiphyseal dysplasia with congenital joint dislocations"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"CHST3\" OR \"Carbohydrate sulfotransferase 3\" OR \"Chondroitin 6-O-sulfotransferase 1\" OR \"Chondroitin 6-sulfotransferase\" OR \"Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0\" OR \"C6ST-1\" OR \"C6ST\" OR \"GST-0\") AND TITLE_ABS:(\"ascorbate\" OR \"L-ascorbate\" OR \"Vitamin C\" OR \"(2R)-2-[(1S)-1,2-dihydroxyethyl]-4-hydroxy-5-oxo-2,5-dihydrofuran-3-olate\" OR \"L-ascorbate(1-)\" OR \"L-ascorbic acid, ion\" OR \"L-ascorbic acid, ion(1-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "a17bf31a5b43468812127c9941043227f32969d3fe8bd14bb66ff398f2dd05f7",
+   "fetched_at_utc": "2026-11-20T18:06:10Z"
+  },
+  "q2": {
+   "query": "(\"CHST3\" OR \"Carbohydrate sulfotransferase 3\" OR \"Chondroitin 6-O-sulfotransferase 1\" OR \"Chondroitin 6-sulfotransferase\" OR \"Galactose/N-acetylglucosamine/N-acetylglucosamine 6-O-sulfotransferase 0\" OR \"C6ST-1\" OR \"C6ST\" OR \"GST-0\") AND (\"ascorbate\" OR \"L-ascorbate\" OR \"Vitamin C\" OR \"(2R)-2-[(1S)-1,2-dihydroxyethyl]-4-hydroxy-5-oxo-2,5-dihydrofuran-3-olate\" OR \"L-ascorbate(1-)\" OR \"L-ascorbic acid, ion\" OR \"L-ascorbic acid, ion(1-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 22,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "6b387c734a4e9d724810f33dbd47956282eb5a8a4b80db80c75416d5996eaae9",
+   "fetched_at_utc": "2026-11-20T18:06:17Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "1751554",
+    "pmid": "1751554",
+    "pmcid": "",
+    "doi": "10.1016/0167-4889(91)90235-p",
+    "year": "1991",
+    "first_publication_date": "1991-12-01",
+    "journal": "Biochimica et biophysica acta",
+    "title": "Secretion of chondroitin 6-sulfotransferase and chondroitin 4-sulfotransferase from cultured chick embryo chondrocytes.",
+    "abstract": "We found that chondroitin 6-sulfotransferase and chondroitin 4-sulfotransferase were released into the culture medium from the cultured chick embryo chondrocytes. Since the release of the sulfotransferases was observed not only in serum-supplemented medium but also in serum-free medium, the released sulfotransferases were unlikely to be derived from serum. Addition of ascorbate to the serum-free medium supported the continuous release of the sulfotransferases. Monensin, which is known to cause dilatation of the Golgi apparatus and to inhibit sulfation of proteoglycan, was found to affect the release of the sulfotransferases. In the presence of 10(-6) M monensin, chondroitin 6-sulfotransferase activity in the cell layer was decreased to less than one tenth of the control, and the rate of the release of the activity became much smaller than the control after the initial rapid release. The activity of chondroitin 4-sulfotransferase was also affected by monensin, but the reduction of the chondroitin 4-sulfotransferase activity in the cell layer was not so great as the reduction of chondroitin 6-sulfotransferase activity. Unlike to the microsomal sulfotransferases, both chondroitin 6-sulfotransferase and chondroitin 4-sulfotransferase released into the culture medium were retained in the soluble fraction after centrifugation at 100,000 x g for 60 min, and were not activated by detergent. pH optimum and requirements for sulfhydryl compounds of the released sulfotransferases were similar to those observed previously in the chondroitin sulfotransferases from chick embryo cartilage and from cultured chick embryo chondrocytes. These results suggest that chondroitin sulfotransferases, which are localized in the Golgi apparatus, may be secreted to the extracellular space in a soluble form under the culture conditions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33993645",
+    "pmid": "33993645",
+    "pmcid": "PMC8256370",
+    "doi": "10.1111/jcmm.16440",
+    "year": "2021",
+    "first_publication_date": "2021-05-16",
+    "journal": "Journal of cellular and molecular medicine",
+    "title": "Carbohydrate sulfotransferase 3 (CHST3) overexpression promotes cartilage endplate-derived stem cells (CESCs) to regulate molecular mechanisms related to repair of intervertebral disc degeneration by rat nucleus pulposus.",
+    "abstract": "To investigate the regulatory effect of carbohydrate sulfotransferase 3 (CHST3) in cartilage endplate-derived stem cells (CESCs) on the molecular mechanism of intervertebral disc degeneration after nucleus pulposus repair in rats. We performed GO and KEGG analysis of GSE15227 database to select the differential genes CHST3 and CSPG4 in grade Ⅱ, Ⅲ and Ⅳ intervertebral disc degeneration, IHC and WB to detect the protein profile of CHST3 and CSPG4, Co-IP for the interaction between CHST3 and CSPG4. Then, immunofluorescence was applied to measure the level of CD90 and CD105, and flow cytometry indicated the level of CD73, CD90 and CD105 in CESCs. Next, Alizarin red staining, Alcian blue staining and TEM were performed to evaluate the effects of CESCs into osteoblasts and chondroblasts, respectively, CCK8 for the cell proliferation of osteoblasts and chondroblasts after induction for different times; cell cycle of osteoblasts or chondroblasts was measured by flow cytometry after induction, and WB for the measurement of specific biomarkers of OC and RUNX in osteoblasts and aggrecan, collagen II in chondroblasts. Finally, colony formation was applied to measure the cell proliferation of CESCs transfected with ov-CHST3 or sh-CHST3 when cocultured with bone marrow cells, WB for the protein expression of CHST3, CSPG4 and ELAVL1 in CSECs, transwell assay for the migration of CESCs to bone marrow cells, TEM image for the cellular characteristics of bone marrow cells, and WB for the protein profile of VCAN, VASP, NCAN and OFD1 in bone marrow cells. CHST3 and CSPG4 were differentially expressed and interacted in grade Ⅱ, Ⅲ and Ⅳ intervertebral disc degeneration; CD73, CD90 and CD105 were lowly expressed in CESCs, osteogenic or chondroblastic induction changed the characteristics, proliferation, cell cycle and specific biomarkers of osteoblasts and chondroblasts after 14 or 21 days,; CHST3 affected the cell proliferation, protein profile, migration and cellular features of cocultured CESCs or bone marrow cells. CHST3 overexpression promoted CESCs to regulate bone marrow cells through interaction with CSPG4 to repair the grade Ⅱ, Ⅲ and Ⅳ intervertebral disc degeneration.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40732992",
+    "pmid": "40732992",
+    "pmcid": "PMC12298862",
+    "doi": "10.3390/nu17142367",
+    "year": "2025",
+    "first_publication_date": "2025-07-19",
+    "journal": "Nutrients",
+    "title": "Orchestrating Nutrient Homeostasis: RNA-Binding Proteins as Molecular Conductors in Metabolic Disease Pathogenesis.",
+    "abstract": "RNA-binding proteins (RBPs) are critical regulators of post-transcriptional processes, playing essential roles in nutrient metabolism and metabolic homeostasis. This literature review explores how RBPs influence the metabolism of glucose, lipid, and amino acid metabolism by controlling processes like mRNA stability and translation regulation. The dysregulation of RBPs, including HuR, PTB, and YTHDF1, is linked to metabolic diseases such as obesity, diabetes, and non-alcoholic fatty liver disease. Advances in techniques like TREX technology and transcriptome analysis have deepened our understanding of RBP functions. Additionally, RBPs show promise as potential biomarkers and targets for new therapies. Future research directions in RBPs could focus on tissue-specific regulation and nutrient-RBP interactions. This could pave the way for more personalized treatments and improved metabolic health.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41154849",
+    "pmid": "41154849",
+    "pmcid": "PMC12561659",
+    "doi": "10.3390/biology14101446",
+    "year": "2025",
+    "first_publication_date": "2025-10-20",
+    "journal": "Biology",
+    "title": "Genome-Wide Association Study Revealed Candidate Genes Associated with Litter Size, Weight, and Body Size Traits in Tianmu Polytocous Sheep (Ovis aries).",
+    "abstract": "Reproductive and growth traits are key economic traits in sheep. This study aims to identify key single nucleotide polymorphisms (SNPs) and candidate genes associated with reproductive and growth traits in Tianmu polytocous sheep through a genome-wide association study (GWAS). The findings are expected to provide both a theoretical foundation for molecular breeding in this breed and novel insights into the genetic basis of ovine reproductive and growth performance. This study took 483 adult Tianmu polytocous ewes as the research subjects, collected their lambing records, measured their phenotypic values of growth traits (3 weight and 11 body size traits), and collected their blood samples for whole-genome resequencing to identify SNPs in the Tianmu polytocous sheep genome. The results identified a total of 9,499,019 (3× coverage) and 27,413,216 (30× coverage) high-quality SNPs in the Tianmu polytocous sheep genome. Subsequently, the association analysis between SNPs and reproductive and growth traits was conducted using a mixed linear model. A total of 92, 66, 18, 28, 6, 42, 3, 3, 6, 1, 12, 3, 22, 8, 6, and 3 SNPs were found associated with litter size at first parity, litter size at second parity, litter size at third parity, litter size at fourth parity, birth weight, weaning weight, body height, withers height, body length, head length, head width, cannon bone circumference, forelimb height, chest girth, chest depth, and withers width, respectively. Further, based on SNP annotation, Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) enrichment analysis, candidate genes associated with the reproductive and growth traits were identified. Among these genes, 11 LOC, DEPTOR, GNG12, GRM7, PTH, PTH2R, WWOX, INHA, and NRG3 are candidate genes associated with litter size at first parity or litter size at third parity. These genes are involved in the G protein-coupled receptor signaling pathway, G protein-coupled receptor activity, ovarian tissue development, and hormone secretion. Additionally, TFRC and NTN1 are candidate genes associated with birth weight, while five UGT1A and CASR are candidate genes associated with weaning weight. These candidate genes are primarily involved in lipid metabolism. Finally, the following genes were identified as candidates associated with specific traits: DLG2, TMEM126A, and TMEM126B with body height; DSCAM and SCN8A with body length; BARX1 with cannon bone circumference; four LOC genes with forelimb height; EPHA4 with chest depth; and MRS2 with withers width.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39057434",
+    "pmid": "39057434",
+    "pmcid": "PMC11277713",
+    "doi": "10.3390/md22070325",
+    "year": "2024",
+    "first_publication_date": "2024-07-21",
+    "journal": "Marine drugs",
+    "title": "Proteomics Analysis of the Protective Effect of Polydeoxyribonucleotide Extracted from Sea Cucumber (Apostichopus japonicus) Sperm in a Hydrogen Peroxide-Induced RAW264.7 Cell Injury Model.",
+    "abstract": "Sea cucumber viscera contain various naturally occurring active substances, but they are often underutilized during sea cucumber processing. Polydeoxyribonucleotide (PDRN) is an adenosine A2A receptor agonist that activates the A2A receptor to produce various biological effects. Currently, most studies on the activity of PDRN have focused on its anti-inflammatory, anti-apoptotic, and tissue repair properties, yet relatively few studies have investigated its antioxidant activity. In this study, we reported for the first time that PDRN was extracted from the sperm of Apostichopus japonicus (AJS-PDRN), and we evaluated its antioxidant activity using 2,2-diphenyl-1-picrylhydrazyl (DPPH), 2,2'-azino-bis-3-ethylbenzothiazoline-6-sulphonic acid (ABTS), and hydroxyl radical scavenging assays. An in vitro injury model was established using H2O2-induced oxidative damage in RAW264.7 cells, and we investigated the protective effect of AJS-PDRN on these cells. Additionally, we explored the potential mechanism by which AJS-PDRN protects RAW264.7 cells from damage using iTRAQ proteomics analysis. The results showed that AJS-PDRN possessed excellent antioxidant activity and could significantly scavenge DPPH, ABTS, and hydroxyl radicals. In vitro antioxidant assays demonstrated that AJS-PDRN was cytoprotective and significantly enhanced the antioxidant capacity of RAW264.7 cells. The results of GO enrichment and KEGG pathway analysis indicate that the protective effects of AJS-PDRN pretreatment on RAW264.7 cells are primarily achieved through the regulation of immune and inflammatory responses, modulation of the extracellular matrix and signal transduction pathways, promotion of membrane repair, and enhancement of cellular antioxidant capacity. The results of a protein-protein interaction (PPI) network analysis indicate that AJS-PDRN reduces cellular oxidative damage by upregulating the expression of intracellular selenoprotein family members. In summary, our findings reveal that AJS-PDRN mitigates H2O2-induced oxidative damage through multiple pathways, underscoring its significant potential in the prevention and treatment of diseases caused by oxidative stress.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40753391",
+    "pmid": "40753391",
+    "pmcid": "PMC12317489",
+    "doi": "10.1186/s12870-025-06989-7",
+    "year": "2025",
+    "first_publication_date": "2025-08-02",
+    "journal": "BMC plant biology",
+    "title": "Arbuscular mycorrhizal Fungi and germanium: a dual approach to enhancing oat growth and mitigating oxidative damage due to bismuth contamination.",
+    "abstract": "This study investigated the adverse effects of Bismuth (Bi) on oat (Avena sativa) growth and its impact on detoxification mechanisms, oxidative stress markers, antioxidant capacity, and osmoregulation. Additionally, it examined the potential of germanium (Ge) and arbuscular mycorrhizal fungi (AMF), individually or in combination, to mitigate these effects. Bi exposure significantly reduced fresh weight and dry weight by ‎65% and 68.9% of control ‎, respectively. However, the combined application (AMF + Ge + Bi) increased fresh and dry weights by 92.8% and 123.9%, respectively, and improved photosynthesis by 67%, mitigating Bi-induced reductions. Bi exposure significantly increased oxidative stress markers, including H₂O₂ and MDA, while treatments with Ge and AMF mitigated these effects. Antioxidant metabolites (e.g., polyphenols, ASC and GSH) and enzymes activities (e.g., SOD, APX and CAT) increased, particularly under the combined Ge + Bi treatment, which enhanced the plant defense system, with total antioxidant capacity showing the highest rise (129.2%) compared to untreated plants. Detoxification responses such as increased phytochelatins and glutathione-related compounds were observed under Bi stress, while Ge and AMF improved detoxification efficiency by reducing metallothionein levels. At the same time, the accumulation of proline and soluble sugars supported osmotic adjustment. Overall, the synergistic action of Ge and AMF alleviated Bi-induced stress by enhancing growth, boosting photosynthesis, reducing oxidative damage, and strengthening detoxification capacity, highlighting their potential for improving crop resilience.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34450027",
+    "pmid": "34450027",
+    "pmcid": "PMC8459317",
+    "doi": "10.1016/j.cell.2021.07.038",
+    "year": "2021",
+    "first_publication_date": "2021-08-26",
+    "journal": "Cell",
+    "title": "Deciphering osteoarthritis genetics across 826,690 individuals from 9 populations.",
+    "abstract": "Osteoarthritis affects over 300 million people worldwide. Here, we conduct a genome-wide association study meta-analysis across 826,690 individuals (177,517 with osteoarthritis) and identify 100 independently associated risk variants across 11 osteoarthritis phenotypes, 52 of which have not been associated with the disease before. We report thumb and spine osteoarthritis risk variants and identify differences in genetic effects between weight-bearing and non-weight-bearing joints. We identify sex-specific and early age-at-onset osteoarthritis risk loci. We integrate functional genomics data from primary patient tissues (including articular cartilage, subchondral bone, and osteophytic cartilage) and identify high-confidence effector genes. We provide evidence for genetic correlation with phenotypes related to pain, the main disease symptom, and identify likely causal genes linked to neuronal processes. Our results provide insights into key molecular players in disease processes and highlight attractive drug targets to accelerate translation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "19156209",
+    "pmid": "19156209",
+    "pmcid": "PMC2626248",
+    "doi": "10.1371/journal.pone.0004221",
+    "year": "2009",
+    "first_publication_date": "2009-01-19",
+    "journal": "PloS one",
+    "title": "Proteomic-based detection of a protein cluster dysregulated during cardiovascular development identifies biomarkers of congenital heart defects.",
+    "abstract": "Background Cardiovascular development is vital for embryonic survival and growth. Early gestation embryo loss or malformation has been linked to yolk sac vasculopathy and congenital heart defects (CHDs). However, the molecular pathways that underlie these structural defects in humans remain largely unknown hindering the development of molecular-based diagnostic tools and novel therapies. Methodology/principal findings Murine embryos were exposed to high glucose, a condition known to induce cardiovascular defects in both animal models and humans. We further employed a mass spectrometry-based proteomics approach to identify proteins differentially expressed in embryos with defects from those with normal cardiovascular development. The proteins detected by mass spectrometry (WNT16, ST14, Pcsk1, Jumonji, Morca2a, TRPC5, and others) were validated by Western blotting and immunoflorescent staining of the yolk sac and heart. The proteins within the proteomic dataset clustered to adhesion/migration, differentiation, transport, and insulin signaling pathways. A functional role for several proteins (WNT16, ADAM15 and NOGO-A/B) was demonstrated in an ex vivo model of heart development. Additionally, a successful application of a cluster of protein biomarkers (WNT16, ST14 and Pcsk1) as a prenatal screen for CHDs was confirmed in a study of human amniotic fluid (AF) samples from women carrying normal fetuses and those with CHDs. Conclusions/significance The novel finding that WNT16, ST14 and Pcsk1 protein levels increase in fetuses with CHDs suggests that these proteins may play a role in the etiology of human CHDs. The information gained through this bed-side to bench translational approach contributes to a more complete understanding of the protein pathways dysregulated during cardiovascular development and provides novel avenues for diagnostic and therapeutic interventions, beneficial to fetuses at risk for CHDs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35313552",
+    "pmid": "35313552",
+    "pmcid": "PMC8934167",
+    "doi": "10.2147/ijgm.s351638",
+    "year": "2022",
+    "first_publication_date": "2022-03-15",
+    "journal": "International journal of general medicine",
+    "title": "MYBL2 is a Novel Independent Prognostic Biomarker and Correlated with Immune Infiltrates in Prostate Cancer.",
+    "abstract": "Purpose MYB proto-oncogene like 2 (MYBL2) is a member of the MYB family of transcription factor genes and overexpressed in many cancers. We investigated the role of MYBL2 in the malignant progression of prostate cancer (PCa) and its relationship with immune infiltrates in PCa. Methods Gene expression level, clinicopathological parameters, Gene Ontology (GO) and Kyoto encyclopedia of genes and genomes (KEGG) pathway, tumor immune infiltration analysis were based on The Cancer Genome Atlas (TCGA) dataset. Gene set enrichment analysis (GSEA) and single-sample gene set enrichment analysis (ssGSEA) were conducted to analyze the correlation between MYBL2 and immune infiltrates. The data processing analysis based on R language. The relationship between MYBL2 expression and immune response in PCa was analyzed on TIMER 2.0. Results MYBL2 was overexpressed in PCa patients, and correlated with T-stage, Gleason score, primary therapy outcome and progress free interval (PFI) event. The multivariate Cox regression analysis revealed MYBL2 was an independent risk factor for PFI (HR=1.250, 95% CI=1.016-1.537, p=0.035). The receiver operating characteristic (ROC) curve for MYBL2 (AUC=0.887) and nomogram also confirmed the diagnostic value of MYBL2 in the treatment of PCa patients. Based on mRNA expression of MYBL2, PCa patients were divided into MYBL2-high group and MYBL2-low group, and analysis of MYBL2 associated KEGG and GO pathways using R language revealed that 6 immune-related signaling pathways were enriched in MYBL2-high expression phenotype. GSEA analysis showed that 3 hallmark gene sets related to immune response were significantly enriched in MYBL2-high group, ssGSEA analysis found that MYBL2 expression correlated with the expression of many tumor immune lymphocytes (CD8+T cells, neutrophil cells, macrophage cells and so on) and immune check point inhibitors (CD276, BTLA, TNFRSF18, HAVCR2 and CD70). Conclusion MYBL2 is a novel independent prognostic biomarker and MYBL2 may play a crucial role in tumor immune microenvironment of PCa.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28835647",
+    "pmid": "28835647",
+    "pmcid": "PMC5569009",
+    "doi": "10.1038/s41598-017-09838-2",
+    "year": "2017",
+    "first_publication_date": "2017-08-23",
+    "journal": "Scientific reports",
+    "title": "Comparative transcriptomic analysis reveals the roles of ROS scavenging genes in response to cadmium in two pak choi cultivars.",
+    "abstract": "To identify key regulatory genes involved in ROS scavenging in response to cadmium (Cd) exposure in pak choi, eight cDNA libraries from Cd-treated and Cd-free roots of two cultivars, Baiyewuyueman (high Cd accumulator) and Kuishan'aijiaoheiye (low Cd accumulator), were firstly performed by RNA-sequencing. Totally 0.443 billion clean reads and 244,190 unigenes were obtained from eight transcriptome. About 797 and 1167 unigenes encoding ROS related proteins and transcription factors were identified. Of them, 11 and 16 ROS scavenging system related DEGs, and 29 and 15 transcription factors related DEGs were found in Baiyewuyueman and Kuishan'aijiaoheiye, respectively. Ten ROS-scavenging genes (Cu/Zn-SOD, GST1, PODs, TrxR2, PrxR, FER3 and NDPK) showed higher expression levels in Cd-exposed seedings of Baiyewuyueman than those of Kuishan'aijiaoheiye. Four genes (GPX, APX, GRX and GST3) specifically expressed in Cd-free roots of Kuishan'aijiaoheiye. For transcription factors, ERF12/13/22 and WRKY31 was up-regulated by Cd in Baiyewuyueman, while in Kuishan'aijiaoheiye, Cd induced down-regulations of bZIP, NAC and ZFP families. The results indicate that the two cultivars differed in the mechanism of ROS scavenging in response to Cd stress. Fe SOD1, POD A2/44/54/62 and GST1 may be responsible for the difference of Cd tolerance between Baiyewuyueman and Kuishan'aijiaoheiye.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35787947",
+    "pmid": "35787947",
+    "pmcid": "PMC11082410",
+    "doi": "10.1016/j.gpb.2022.06.003",
+    "year": "2023",
+    "first_publication_date": "2022-07-01",
+    "journal": "Genomics, proteomics & bioinformatics",
+    "title": "Acid-base Homeostasis and Implications to the Phenotypic Behaviors of Cancer.",
+    "abstract": "Acid-base homeostasis is a fundamental property of living cells, and its persistent disruption in human cells can lead to a wide range of diseases. In this study, we conducted a computational modeling analysis of transcriptomic data of 4750 human tissue samples of 9 cancer types in The Cancer Genome Atlas (TCGA) database. Built on our previous study, we quantitatively estimated the average production rate of OH- by cytosolic Fenton reactions, which continuously disrupt the intracellular pH (pHi) homeostasis. Our predictions indicate that all or at least a subset of 43 reprogrammed metabolisms (RMs) are induced to produce net protons (H+) at comparable rates of Fenton reactions to keep the pHi stable. We then discovered that a number of well-known phenotypes of cancers, including increased growth rate, metastasis rate, and local immune cell composition, can be naturally explained in terms of the Fenton reaction level and the induced RMs. This study strongly suggests the possibility to have a unified framework for studies of cancer-inducing stressors, adaptive metabolic reprogramming, and cancerous behaviors. In addition, strong evidence is provided to demonstrate that a popular view that Na+/H+ exchangers along with lactic acid exporters and carbonic anhydrases are responsible for the intracellular alkalization and extracellular acidification in cancer may not be justified.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30865683",
+    "pmid": "30865683",
+    "pmcid": "PMC6415811",
+    "doi": "10.1371/journal.pone.0213016",
+    "year": "2019",
+    "first_publication_date": "2019-03-13",
+    "journal": "PloS one",
+    "title": "Combined use of Enterobacter sp. MN17 and zeolite reverts the adverse effects of cadmium on growth, physiology and antioxidant activity of Brassica napus.",
+    "abstract": "The objective of the study was to evaluate role of zeolite and Enterobacter sp. MN17 on Cd uptake, growth, physiological and biochemical responses of Brassica napus on Cd-contaminated soil. A sandy clay loam soil in plastic pots was spiked with Cd (0 and 80 mg kg-1) and amended with zeolite (0 and 10 g kg-1). Seeds of B. napus were inoculated with Enterobacter sp. MN17. Both inoculated and non-inoculated seeds of B. napus were sown and plants were harvested after 60 days of growth and data were collected. Although sole application of zeolite and seed inoculation reverted adverse effects of Cd in B. napus plants, the combined use resulted in even higher growth and physiological responses compared to control plants. The combined use under Cd stress increased plant height, root length, dry biomass of shoot and root up to 32%, 57%, 42% and 64%, respectively compared to control. The different physiological attributes (photosynthetic rate, chlorophyll content, transpiration rate, stomatal conductance) of B. napus were improved from 6% to 137%. Moreover, combined use of zeolite and seed inoculation on Cd-contaminated soil reduced the stress to plants as antioxidant activities decreased up to 25-64%, however enzyme activities were still higher than plants grown on normal soil. Root and shoot analysis of B. napus for Cd content depicted that zeolite and bacterium decreased Cd uptake from soil. It is concluded that combined use of zeolite and strain MN17 reduces Cd uptake from soil and improves physiological and biochemical responses of B. napus which is helpful to alleviate Cd toxicity to plants.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31937331",
+    "pmid": "31937331",
+    "pmcid": "PMC6961290",
+    "doi": "10.1186/s12974-019-1667-1",
+    "year": "2020",
+    "first_publication_date": "2020-01-14",
+    "journal": "Journal of neuroinflammation",
+    "title": "Aberrant DNA methylation profile exacerbates inflammation and neurodegeneration in multiple sclerosis patients.",
+    "abstract": "Multiple sclerosis (MS) is an autoimmune and demyelinating disease of the central nervous system characterised by incoordination, sensory loss, weakness, changes in bladder capacity and bowel function, fatigue and cognitive impairment, creating a significant socioeconomic burden. The pathogenesis of MS involves both genetic susceptibility and exposure to distinct environmental risk factors. The gene x environment interaction is regulated by epigenetic mechanisms. Epigenetics refers to a complex system that modifies gene expression without altering the DNA sequence. The most studied epigenetic mechanism is DNA methylation. This epigenetic mark participates in distinct MS pathophysiological processes, including blood-brain barrier breakdown, inflammatory response, demyelination, remyelination failure and neurodegeneration. In this study, we also accurately summarised a list of environmental factors involved in the MS pathogenesis and its clinical course. A literature search was conducted using MEDLINE through PubMED and Scopus. In conclusion, an exhaustive study of DNA methylation might contribute towards new pharmacological interventions in MS by use of epigenetic drugs.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29194731",
+    "pmid": "29194731",
+    "pmcid": "PMC5976510",
+    "doi": "10.1002/jor.23820",
+    "year": "2018",
+    "first_publication_date": "2017-12-22",
+    "journal": "Journal of orthopaedic research : official publication of the Orthopaedic Research Society",
+    "title": "Human mesenchymal stem cells induced to differentiate as chondrocytes follow a biphasic pattern of extracellular matrix production.",
+    "abstract": "Regenerative medicine and tissue engineering studies are actively developing novel means to repair adult articular cartilage defects using biological approaches. One such approach is the harnessing of adult human therapeutic cells such as those referred to as mesenchymal stem cells. Upon exposure to chondrogenic signals, these cells differentiate and initiate the production of a complex and voluminous cartilaginous matrix that is crucial to both the structure and function of cartilage. Furthermore, this complexity requires the time-sensitive activation of a large number of genes to produce the components of this matrix. The current study analyzed the kinetics of matrix production in an aggregate culture model where adult human mesenchymal stem cells were induced to differentiate as chondrocytes. The results indicate the existence of a biphasic mode of differentiation and maturation during which matrix genes and molecules are differentially activated and secreted. These results have important implications for developing novel approaches for the creation of tissue engineered articular cartilage. © 2017 Orthopaedic Research Society. Published by Wiley Periodicals, Inc. J Orthop Res 36:1757-1766, 2018.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27108081",
+    "pmid": "27108081",
+    "pmcid": "PMC4842285",
+    "doi": "10.1186/s12864-016-2623-4",
+    "year": "2016",
+    "first_publication_date": "2016-04-23",
+    "journal": "BMC genomics",
+    "title": "Cyclic AMP signaling restricts activation and promotes maturation and antioxidant defenses in astrocytes.",
+    "abstract": "Background cAMP signaling produces dramatic changes in astrocyte morphology and physiology. However, its involvement in phenotype acquisition and the transcriptionally mediated mechanisms of action are largely unknown. Results Here we analyzed the global transcriptome of cultured astroglial cells incubated with activators of cAMP pathways. A bulk of astroglial transcripts, 6221 annotated genes, were differentially regulated by cAMP signaling. cAMP analogs strongly upregulated genes involved in typical functions of mature astrocytes, such as homeostatic control, metabolic and structural support to neurons, antioxidant defense and communication, whereas they downregulated a considerable number of proliferating and immaturity-related transcripts. Moreover, numerous genes typically activated in reactive cells, such as scar components and immunological mediators, were repressed by cAMP. GSEA analysis contrasting gene expression profiles with transcriptome signatures of acutely isolated astrocytes and in situ evaluation of protein levels in these cells showed that cAMP signaling conferred mature and in vivo-like transcriptional features to cultured astrocytes. Conclusions These results indicate that cAMP signaling is a key pathway promoting astrocyte maturation and restricting their developmental and activation features. Therefore, a positive modulation of cAMP signaling may promote the normal state of differentiated astrocytes and favor the protection and function of neuronal networks.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"CHST3\" OR \"Spondyloepiphyseal dysplasia with congenital joint dislocations\"",
+    "query.intr": "\"ascorbate\" OR \"L-ascorbate\" OR \"Vitamin C\" OR \"(2R)-2-[(1S)-1,2-dihydroxyethyl]-4-hydroxy-5-oxo-2,5-dihydrofuran-3-olate\" OR \"L-ascorbate(1-)\" OR \"L-ascorbic acid, ion\" OR \"L-ascorbic acid, ion(1-)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "8447c3b72578a126e97a8aa29ab7504dd1c02a91c42fc3fae942b34943cfb2ed",
+   "fetched_at_utc": "2026-11-20T18:06:18Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

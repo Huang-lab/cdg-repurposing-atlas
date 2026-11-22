@@ -1,0 +1,425 @@
+{
+ "pair_id": "Q0154",
+ "gene": "DHDDS",
+ "intervention_id": "N:1062",
+ "intervention_name": "H+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q86SQ9",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Cis-isoprenyltransferase",
+    "Cis-prenyltransferase subunit hCIT",
+    "Epididymis tissue protein Li 189m"
+   ],
+   "alternative_short": [
+    "CIT",
+    "Cis-IPTase"
+   ],
+   "recommended": "Dehydrodolichyl diphosphate synthase complex subunit DHDDS",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "HDS"
+  ],
+  "uniprot_disorders": [
+   "Retinitis pigmentosa 59",
+   "Developmental delay and seizures with or without movement abnormalities",
+   "Congenital disorder of glycosylation 1BB"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:24636",
+  "chebi_label": "proton",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "DHDDS",
+   "Dehydrodolichyl diphosphate synthase complex subunit DHDDS",
+   "Cis-isoprenyltransferase",
+   "Cis-prenyltransferase subunit hCIT",
+   "Epididymis tissue protein Li 189m",
+   "Cis-IPTase"
+  ],
+  "intervention_terms": [
+   "proton",
+   "protium",
+   "protium(1+)"
+  ],
+  "condition_terms": [
+   "DHDDS",
+   "Retinitis pigmentosa 59",
+   "Developmental delay and seizures with or without movement abnormalities",
+   "Congenital disorder of glycosylation 1BB"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"DHDDS\" OR \"Dehydrodolichyl diphosphate synthase complex subunit DHDDS\" OR \"Cis-isoprenyltransferase\" OR \"Cis-prenyltransferase subunit hCIT\" OR \"Epididymis tissue protein Li 189m\" OR \"Cis-IPTase\") AND TITLE_ABS:(\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e36fb237da13dca85975f64b69be467b5890448ecab64fbcef6f07cd71ca79b6",
+   "fetched_at_utc": "2026-11-20T17:57:34Z"
+  },
+  "q2": {
+   "query": "(\"DHDDS\" OR \"Dehydrodolichyl diphosphate synthase complex subunit DHDDS\" OR \"Cis-isoprenyltransferase\" OR \"Cis-prenyltransferase subunit hCIT\" OR \"Epididymis tissue protein Li 189m\" OR \"Cis-IPTase\") AND (\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 77,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "1fc3e566f93ac52796747826acb2a026bc79e9d9d9645a5f24ad02a177002efa",
+   "fetched_at_utc": "2026-11-20T17:57:35Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42360632",
+    "pmid": "42360632",
+    "pmcid": "PMC13586052",
+    "doi": "10.1007/s12013-026-02112-1",
+    "year": "2026",
+    "first_publication_date": "2026-06-26",
+    "journal": "Cell biochemistry and biophysics",
+    "title": "From Isoprene Units to Polyprenols and Dolichols: 70 Years of Polyisoprenoid Biosynthesis Research.",
+    "abstract": "Polyisoprenoids (polyprenols and dolichols) are a class of linear hydrophobic polymers present across all domains of life, serving essential functions for cellular viability and survival. Research on polyisoprenoids has progressed steadily since their discovery in the 1950s; however, these advances continue to highlight gaps in our understanding. This review provides a comprehensive overview of their biosynthesis, which occurs in three sequential stages: the formation of five-carbon precursors via the mevalonate (MVA) and methylerythritol phosphate (MEP) pathways, the elongation of the prenyl chain by prenyltransferases (PTs), and the final conversion into specific alcohol forms. Recent discoveries have substantially revised the classical understanding of dolichol biosynthesis, indicating a paradigm shift in the field. Furthermore, we discuss the essential biological roles of polyisoprenoids as lipid carriers for protein glycosylation, modulators of membrane fluidity, and key mediators in physiological defense systems against environmental stress, as well as their relevance to human disease and diagnostic applications. Finally, this article addresses critical knowledge gaps, focusing on the largely unexplored molecular mechanisms that regulate prenyltransferase activity and the yet-to-be-defined roles of these compounds in long-term stress adaptation.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "20301507",
+    "pmid": "20301507",
+    "pmcid": "",
+    "doi": "",
+    "year": "1993",
+    "first_publication_date": "2017-01-12",
+    "journal": "University of Washington, Seattle, Seattle (WA)",
+    "title": "Congenital Disorders of N-Linked Glycosylation and Multiple Pathway Overview – RETIRED CHAPTER, FOR HISTORICAL REFERENCE ONLY",
+    "abstract": "NOTE: THIS PUBLICATION HAS BEEN RETIRED. THIS ARCHIVAL VERSION IS FOR HISTORICAL REFERENCE ONLY, AND THE INFORMATION MAY BE OUT OF DATE. Many human disorders of glycosylation pathways have now been identified; they include defects in synthetic pathways for N-linked oligosaccharides, O-linked oligosaccharides, shared substrates, glycophosphatidylinositol (GPI) anchors, and dolichols. This overview will focus on disorders of the N-linked glycan synthetic pathway and some disorders that overlap this metabolic network (multiple-pathway disorders). The purpose of this overview is to: 1.. Describe the clinical characteristics of congenital disorders of N-linked glycosylation; 2.. Review the causes of congenital disorders of N-linked glycosylation; 3.. Provide an evaluation strategy to identify the genetic cause of congenital disorders of glycosylation in a proband; 4.. Inform (when possible) management; 5.. Inform genetic counseling of family members of a proband with congenital disorders of N-linked glycosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Book",
+     "Review"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42991616",
+    "pmid": "42991616",
+    "pmcid": "PMC13737982",
+    "doi": "10.1021/acsomega.6c05022",
+    "year": "2026",
+    "first_publication_date": "2026-10-21",
+    "journal": "ACS omega",
+    "title": "Probing Catalytic Residues Responsible for Primer Substrate Reactivity in a Versatile cis-Geranylgeranyl Diphosphate Synthase.",
+    "abstract": "Cis-isoprenyl diphosphate synthases (cis-IDSs) catalyze the synthesis of polyisoprenyl diphosphates with varying chain lengths and stereochemistry, yet the molecular mechanism underlying their substrate selectivity remains elusive. Here, we investigated VoDN3985, a cis-IDS from Viburnum odoratissimum, by combining mutagenesis, conditioned molecular dynamics (MD) simulations, and quantum mechanics/molecular mechanics (QM/MM) calculations. Conditioned MD simulations revealed substrate-dependent differences in geometric preorganization, with geranyl diphosphate (GPP) showing the highest prereactive fraction and farnesyl diphosphate (FPP) sampling more idealized allylic torsional geometries than dimethylallyl diphosphate (DMAPP). Active-site substitutions at Asn64 and His79 expanded primer tolerance to enable DMAPP utilization while preserving concerted substitution pathways in QM/MM profiles. Crucially, selectivity shift from altered configuration-dependent reaction energetics rather than barrier reductions. By decoupling dynamic conformational preorganization from intrinsic reaction-path energetics, this study provides actionable mechanistic principles for rationally engineering cis-IDS substrate selectivity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "20685834",
+    "pmid": "20685834",
+    "pmcid": "PMC3003547",
+    "doi": "10.1093/glycob/cwq107",
+    "year": "2010",
+    "first_publication_date": "2010-08-04",
+    "journal": "Glycobiology",
+    "title": "Expression of functional bacterial undecaprenyl pyrophosphate synthase in the yeast rer2{Delta} mutant and CHO cells.",
+    "abstract": "During evolution the average chain length of polyisoprenoid glycosyl carrier lipids increased from C55 (prokaryotes) to C75 (yeast) to C95 (mammalian cells). In this study, the ability of the E. coli enzyme, undecaprenyl pyrophosphate synthase (UPPS), to complement the loss of the yeast cis-isoprenyltransferase in the rer2Δ mutant was tested to determine if (55)dolichyl phosphate (Dol-P) could functionally substitute in the protein N-glycosylation pathway for (75)Dol-P, the normal isoprenologue synthesized in S. cerevisiae. First, expression of UPPS in the yeast mutant was found to complement the growth and the hypoglycosylation of carboxypeptidase Y defects suggesting that the (55)polyprenyl-P-P intermediate was converted to (55)Dol-P and that (55)Dol-P could effectively substitute for (75)Dol-P in the biosynthesis and function of Man-P-Dol, Glc-P-Dol and Glc(3)Man(9)GlcNAc(2)-P-P-Dol (mature DLO) in the protein N-glycosylation pathway and glycosylphosphatidylinositol anchor assembly. In support of this conclusion, mutant cells expressing UPPS (1) synthesized (55)Dol-P based on MS analysis, (2) utilized (55)Dol-P to form Man-P-(55)Dol in vitro and in vivo, and (3) synthesized N-linked glycoproteins at virtually normal rates as assessed by metabolic labeling with [(3)H]mannose. In addition, an N-terminal GFP-tagged construct of UPPS was shown to localize to the endoplasmic reticulum of Chinese hamster ovary cells. Consistent with the synthesis of (55)Dol-P by the transfected cells, microsomes from the transfected cells synthesized the [(14)C](55)polyprenyl-P-P intermediate when incubated with [(14)C]isopentenyl pyrophosphate and [(3)H]Man-P-(55)Dol when incubated with GDP-[(3)H]Man. These results indicate that (C55)polyisoprenoid chains, significantly shorter than the natural glycosyl carrier lipid, can function in the transbilayer movement of DLOs in the endoplasmic reticulum of yeast and mammalian cells, and that conserved sequences in the cis-isoprenyltransferases are recognized by, yet to be identified, binding partners in the endoplasmic reticulum of mammalian cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41365180",
+    "pmid": "41365180",
+    "pmcid": "PMC12743439",
+    "doi": "10.1016/j.psj.2025.106057",
+    "year": "2026",
+    "first_publication_date": "2025-11-05",
+    "journal": "Poultry science",
+    "title": "Age-related changes in the transcriptomic profile associated with ovarian small white follicle recruitment in commercial laying hens.",
+    "abstract": "Egg production efficiency in poultry relies on the number of ovarian follicles selected for ovulation or atresia. Hens experience a gradual decline in reproductive efficiency as they age. However, the molecular mechanisms responsible for the decrease in small white follicles with age remain poorly understood. This study aimed to identify genes and biological pathways regulating the recruitment of small white follicles across different production cycles. Hy-line W-36 laying hens were obtained from a commercial poultry farm in three different age groups (n=15/group): 37 weeks (peak laying phase) as a control, 67 weeks (intermediate laying phase), and 87 weeks (late laying phase). Small white follicles from the ovaries (n =15/group) were collected for transcriptomic analysis. Total RNA was isolated from small white follicles (n =5/group) and analyzed using RNA sequencing and qPCR. RNA-seq data were analyzed to identify differentially expressed genes (DEGs), with a log2 fold change ≥ 2 for upregulated genes and ≤ -2 for downregulated genes (p-value < 0.05). This analysis revealed 118 DEGs in the 67-week group and 180 DEGs in the 87-week group. Key downregulated genes in the 67-week group include ATP6V1C1 and ATP6V0E1 (involved in receptor-mediated endocytosis), COX7C (regulates mitochondrial function and oxidative stress), and CIT (involved in cell division and proliferation). Key downregulated genes in the 87-week group are BCL9 (a co-activator in the Wnt/β-catenin signaling pathway), CLEC16A (involved in autophagy and mitophagy), and mTOR (involved in energy homeostasis, cell growth, proliferation, and mitochondrial function). Inhibitory pathways related to ovarian follicular recruitment include estrogen receptor signaling, adrenergic receptor signaling pathway, and serotonin receptor signaling in the 87-week group. Mitochondrial dysfunction was observed in both groups, and the CLEAR signaling pathway was activated in the 67-week group. This study reveals that mitochondrial dysfunction, hormone signaling pathways, and apoptosis contribute to reduced ovarian follicular recruitment in aging hens.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41469780",
+    "pmid": "41469780",
+    "pmcid": "PMC12852727",
+    "doi": "10.1038/s41598-025-33901-y",
+    "year": "2025",
+    "first_publication_date": "2025-12-30",
+    "journal": "Scientific reports",
+    "title": "Unraveling the cellular characteristics of cardiomyopathy with rare variant-driven gene signatures using multi-omics analysis.",
+    "abstract": "Whole-genome sequencing technologies have advanced, leading to an increase in uncharacterized variants with unknown functions. This study focuses on characterizing cardiomyopathy-associated genes harboring theses rare variants and uncovering their cellular contexts using single-cell transcriptomics. We investigated whole genome sequencing on 245 unrelated Korean patients with either dilated (48.2%) and hypertrophic (47.8%) cardiomyopathy. Rare variants were identified and subjected to burden analysis to detect potentially causative candidates. To understand their biological impact, we profiled single-cell transcriptomes from an independent dataset, highlighting cell populations and interactions relevant to disease pathogenesis. A total of 3584 rare variants were discovered, including 50 pathogenic or likely pathogenic variants in 41 patients. Among the remaining 3534 variants of uncertain significance (VUS), burden analysis revealed 144 gene signatures significantly enriched in pathways related to cardiac muscle tissue development, heart morphogenesis, and endocrine system development (FDR < 0.003). These gene signatures were strongly correlated with cardiomyopathy - associated phenotypes, including HCM (HP:0001639) and DCM (HP:0001644) from the Human Phenotype Ontology (HPO) database. Single-cell transcriptomic analysis of 11,664 heart tissue cells demonstrated that the expression of these gene is influenced by cellular heterogeneity, which may contribute to disease manifestation. Further analysis identified five major cell types in heart tissue, revealing dynamic interactions between cardiomyocytes and endothelial cells. Rare genetic variants, including VUS, are closely linked to cardiac developmental processes and the sarcolemma integrity in cardiomyopathy. Our findings underscore the critical involvement of both cardiomyocytes and non-cardiomyocytes in disease etiology, highlighting the utility of integrating genomic and single-cell data for mechanistic insights.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32817466",
+    "pmid": "32817466",
+    "pmcid": "PMC7456142",
+    "doi": "10.1073/pnas.2008381117",
+    "year": "2020",
+    "first_publication_date": "2020-08-12",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "title": "Structural elucidation of the cis-prenyltransferase NgBR/DHDDS complex reveals insights in regulation of protein glycosylation.",
+    "abstract": "Cis-prenyltransferase (cis-PTase) catalyzes the rate-limiting step in the synthesis of glycosyl carrier lipids required for protein glycosylation in the lumen of endoplasmic reticulum. Here, we report the crystal structure of the human NgBR/DHDDS complex, which represents an atomic resolution structure for any heterodimeric cis-PTase. The crystal structure sheds light on how NgBR stabilizes DHDDS through dimerization, participates in the enzyme's active site through its C-terminal -RXG- motif, and how phospholipids markedly stimulate cis-PTase activity. Comparison of NgBR/DHDDS with homodimeric cis-PTase structures leads to a model where the elongating isoprene chain extends beyond the enzyme's active site tunnel, and an insert within the α3 helix helps to stabilize this energetically unfavorable state to enable long-chain synthesis to occur. These data provide unique insights into how heterodimeric cis-PTases have evolved from their ancestral, homodimeric forms to fulfill their function in long-chain polyprenol synthesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33109681",
+    "pmid": "33109681",
+    "pmcid": "PMC7707164",
+    "doi": "10.1194/jlr.ra120001006",
+    "year": "2020",
+    "first_publication_date": "2020-10-27",
+    "journal": "Journal of lipid research",
+    "title": "Depletion of essential isoprenoids and ER stress induction following acute liver-specific deletion of HMG-CoA reductase.",
+    "abstract": "HMG-CoA reductase (Hmgcr) is the rate-limiting enzyme in the mevalonate pathway and is inhibited by statins. In addition to cholesterol, Hmgcr activity is also required for synthesizing nonsterol isoprenoids, such as dolichol, ubiquinone, and farnesylated and geranylgeranylated proteins. Here, we investigated the effects of Hmgcr inhibition on nonsterol isoprenoids in the liver. We have generated new genetic models to acutely delete genes in the mevalonate pathway in the liver using AAV-mediated delivery of Cre-recombinase (AAV-Cre) or CRISPR/Cas9 (AAV-CRISPR). The genetic deletion of Hmgcr by AAV-Cre resulted in extensive hepatocyte apoptosis and compensatory liver regeneration. At the biochemical level, we observed decreased levels of sterols and depletion of the nonsterol isoprenoids, dolichol and ubiquinone. At the cellular level, Hmgcr-null hepatocytes showed ER stress and impaired N-glycosylation. We further hypothesized that the depletion of dolichol, essential for N-glycosylation, could be responsible for ER stress. Using AAV-CRISPR, we somatically disrupted dehydrodolichyl diphosphate synthase subunit (Dhdds), encoding a branch point enzyme required for dolichol biosynthesis. Dhdds-null livers showed ER stress and impaired N-glycosylation, along with apoptosis and regeneration. Finally, the combined deletion of Hmgcr and Dhdds synergistically exacerbated hepatocyte ER stress. Our data show a critical role for mevalonate-derived dolichol in the liver and suggest that dolichol depletion is at least partially responsible for ER stress and apoptosis upon potent Hmgcr inhibition.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35937363",
+    "pmid": "35937363",
+    "pmcid": "PMC9355645",
+    "doi": "10.3389/fpls.2022.862746",
+    "year": "2022",
+    "first_publication_date": "2022-07-22",
+    "journal": "Frontiers in plant science",
+    "title": "Transcriptome and Metabolome Analyses Reveal Differences in Terpenoid and Flavonoid Biosynthesis in Cryptomeria fortunei Needles Across Different Seasons.",
+    "abstract": "Cryptomeria fortunei (Chinese cedar) has outstanding medicinal value due to its abundant flavonoid and terpenoid contents. The metabolite contents of C. fortunei needles differ across different seasons. However, the biosynthetic mechanism of these differentially synthesized metabolites (DSMs) is poorly understood. To improve our understanding of this process, we performed integrated non-targeted metabolomic liquid chromatography and gas chromatography mass spectrometry (LC-MS and GC-MS), and transcriptomic analyses of summer and winter needles. In winter, the C. fortunei needle ultrastructure was damaged, and the chlorophyll content and F v/F m were significantly (p < 0.05) reduced. Based on GC-MS and LC-MS, we obtained 106 and 413 DSMs, respectively; based on transcriptome analysis, we obtained a total of 41.17 Gb of clean data and assembled 33,063 unigenes, including 14,057 differentially expressed unigenes (DEGs). Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) analyses showed that these DSMs/DEGs were significantly (p < 0.05) enriched in many biosynthesis pathways, such as terpenoids, photosynthates, and flavonoids. Integrated transcriptomic and metabonomic analyses showed that seasonal changes have the greatest impact on photosynthesis pathways, followed by terpenoid and flavonoid biosynthesis pathways. In summer Chinese cedar (SCC) needles, DXS, DXR, and ispH in the 2-methyl-pentaerythritol 4-phosphate (MEP) pathway and GGPS were highly expressed and promoted the accumulation of terpenoids, especially diterpenoids. In winter Chinese cedar (WCC) needles, 9 genes (HCT, CHS, CHI, F3H, F3'H, F3'5'H, FLS, DFR, and LAR) involved in flavonoid biosynthesis were highly expressed and promoted flavonoid accumulation. This study broadens our understanding of the metabolic and transcriptomic changes in C. fortunei needles caused by seasonal changes and provides a reference regarding the adaptive mechanisms of C. fortunei and the extraction of its metabolites.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41300519",
+    "pmid": "41300519",
+    "pmcid": "PMC12649274",
+    "doi": "10.3390/antiox14111361",
+    "year": "2025",
+    "first_publication_date": "2025-11-14",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Exploring the Cytotoxic and Redox-Modulatory Effects of Nanoceria in MCF7 Breast Cancer Cells Using Integrated Molecular and Proteomic Analyses.",
+    "abstract": "Background Cerium oxide nanoparticles (nanoceria) have attracted growing attention as promising anticancer agents due to their unique redox properties. Their selective cytotoxicity in cancer cells is thought to be mediated primarily through disruption of redox homeostasis. However, the precise molecular mechanisms underlying their action in breast cancer remain unclear. To address this gap, the present study investigates the dose-dependent cytotoxic, oxidative, and mitochondrial effects of nanoceria in MCF7 breast cancer cells, with mechanistic insights gained through gene expression and proteomic analyses. Methods MCF7 breast cancer cells were treated with nanoceria (200 µg/mL and 400 µg/mL). Cytotoxicity, ROS levels, and mitochondrial membrane potential were assessed via MTT, DCFDA staining, and MitoTracker, respectively. Gene expression and label-free LC-MS/MS proteomics were used to evaluate molecular and pathway-level changes. Results Nanoceria exhibited dose-dependent cytotoxicity, significantly reducing MCF7 cell viability to 61 ± 1.5% (p < 0.01) and 57 ± 1.8% (p < 0.01) at 200 µg/mL and 400 µg/mL, respectively, compared with the control. ROS levels increased 1.4-fold (p < 0.01) and 1.5-fold (p < 0.0001), accompanied by a decreased mitochondrial membrane potential by 11% (p < 0.01) and 25% (p < 0.05), indicating oxidative stress and mitochondrial dysfunction. Gene expression analysis supported activation of apoptotic pathways demonstrated by upregulation of BNIP3, the BAX/BCL-2 ratio (p < 0.05), and disruption of mitochondrial homeostasis. Proteomic profiling revealed dose-specific alterations in >150 proteins (fold change ≥ 1.5, p < 0.05) related to redox balance, mitochondrial function, apoptosis, and cell cycle regulation. Conclusions Nanoceria induces dose-dependent oxidative stress and mitochondrial dysfunction in MCF7 breast cancer cells, triggering apoptotic pathways and widespread alterations in protein expression. These results offer valuable mechanistic insights into nanoceria's selective anticancer activity and highlight its potential as a promising therapeutic agent for breast cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41484701",
+    "pmid": "41484701",
+    "pmcid": "PMC12871022",
+    "doi": "10.1186/s12876-025-04559-7",
+    "year": "2026",
+    "first_publication_date": "2026-01-03",
+    "journal": "BMC gastroenterology",
+    "title": "I-FABP, citrulline and non-invasive liver dysfunction indices in patients with depression - cross-sectional study results.",
+    "abstract": "INTRODUCTION: Dysfunction of the intestinal epithelial barrier, often observed in individuals with depression and Metabolic Syndrome (MetS), may contribute to liver dysfunction and increased cardiovascular risk (CVR). However, hepatic alterations influenced by enteric dysfunction in individuals with depression remain insufficiently investigated. The aim of the study is to investigate the associations between the non-invasive indices of hepatic steatosis and fibrosis and intestinal dysfunction biomarkers in patients with depressive disorders, taking into account the presence of MetS or its components, as well as dietary, behavioral and psychosocial factors, and antidepressant intake status. MATERIALS AND METHODS: In this cross-sectional study, data from 116 subjects were analyzed. The intestinal function blood biomarker citrulline (CIT) and gut permeability indicator Intestinal Fatty-Acid Binding Protein (I-FABP) were assessed alongside non-invasive liver-related parameters. Metabolic, dietary, and psychometric parameters were also evaluated. RESULTS: Median I-FABP and I-FABP/CIT ratio values were higher in individuals with Fibrosis-4 (FIB-4) Index > 1.3 than in those with FIB-4 < 1.3 (p = 0.027 and rrb=0.447; p = 0.018 and rrb=0.479, respectively). In a logistic regression model with FIB-4 > 1.3 as the dependent variable, vegetable and seed consumption, CIT levels, waist circumference (WC) and quality of life were significant predictors, with WC being the most crucial (p = 0.019, OR = 1.1; 95% CI: 1.017-1.205). Additionally, subjects with Hepatic Steatosis Index (HSI) > 36.0 who did not have concomitant MetS had higher CIT levels compared to those meeting both criteria (p = 0.016, rrb=0.529). CONCLUSIONS: The association between FIB-4 and I-FABP seems to reflect an increased risk of hepatic abnormalities and related CVR in individuals with depression, particularly those with suspected intestinal permeability disturbances, with CIT serving as a significant predictor.. Reduced CIT levels in participants with MetS and liver dysfunction suggest greater impairment of gut integrity than in liver dysfunction alone. Conversely, individuals with liver dysfunction, in the absence of MetS, may have preserved intestinal function, as indicated by higher CIT concentrations. TRIAL REGISTRATION: Trial was registered with the ClinicalTrials.gov registry (ClinicalTrials.gov ID: NCT04756544, https://clinicaltrials.gov/study/NCT04756544 , registration date: 11/02/2021).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29900402",
+    "pmid": "29900402",
+    "pmcid": "PMC5988730",
+    "doi": "10.1038/s41531-018-0050-8",
+    "year": "2018",
+    "first_publication_date": "2018-06-05",
+    "journal": "NPJ Parkinson's disease",
+    "title": "Neuromelanin organelles are specialized autolysosomes that accumulate undegraded proteins and lipids in aging human brain and are likely involved in Parkinson's disease.",
+    "abstract": "During aging, neuronal organelles filled with neuromelanin (a dark-brown pigment) and lipid bodies accumulate in the brain, particularly in the substantia nigra, a region targeted in Parkinson's disease. We have investigated protein and lipid systems involved in the formation of these organelles and in the synthesis of the neuromelanin of human substantia nigra. Membrane and matrix proteins characteristic of lysosomes were found in neuromelanin-containing organelles at a lower number than in typical lysosomes, indicating a reduced enzymatic activity and likely impaired capacity for lysosomal and autophagosomal fusion. The presence of proteins involved in lipid transport may explain the accumulation of lipid bodies in the organelle and the lipid component in neuromelanin structure. The major lipids observed in lipid bodies of the organelle are dolichols with lower amounts of other lipids. Proteins of aggregation and degradation pathways were present, suggesting a role for accumulation by this organelle when the ubiquitin-proteasome system is inadequate. The presence of proteins associated with aging and storage diseases may reflect impaired autophagic degradation or impaired function of lysosomal enzymes. The identification of typical autophagy proteins and double membranes demonstrates the organelle's autophagic nature and indicates that it has engulfed neuromelanin precursors from the cytosol. Based on these data, it appears that the neuromelanin-containing organelle has a very slow turnover during the life of a neuron and represents an intracellular compartment of final destination for numerous molecules not degraded by other systems.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "25893156",
+    "pmid": "25893156",
+    "pmcid": "PMC4399553",
+    "doi": "10.1007/s40588-014-0006-7",
+    "year": "2014",
+    "first_publication_date": "2014-12-01",
+    "journal": "Current clinical microbiology reports",
+    "title": "Isoprenoid metabolism in apicomplexan parasites.",
+    "abstract": "Apicomplexan parasites include some of the most prevalent and deadly human pathogens. Novel antiparasitic drugs are urgently needed. Synthesis and metabolism of isoprenoids may present multiple targets for therapeutic intervention. The apicoplast-localized methylerythritol phosphate (MEP) pathway for isoprenoid precursor biosynthesis is distinct from the mevalonate (MVA) pathway used by the mammalian host, and this pathway is apparently essential in most Apicomplexa. In this review, we discuss the current field of research on production and metabolic fates of isoprenoids in apicomplexan parasites, including the acquisition of host isoprenoid precursors and downstream products. We describe recent work identifying the first MEP pathway regulator in apicomplexan parasites, and introduce several promising areas for ongoing research into this well-validated antiparasitic target.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "23329837",
+    "pmid": "23329837",
+    "pmcid": "PMC3591604",
+    "doi": "10.1074/jbc.r112.429274",
+    "year": "2013",
+    "first_publication_date": "2013-01-17",
+    "journal": "The Journal of biological chemistry",
+    "title": "Understanding human glycosylation disorders: biochemistry leads the charge.",
+    "abstract": "Nearly 70 inherited human glycosylation disorders span a breathtaking clinical spectrum, impacting nearly every organ system and launching a family-driven diagnostic odyssey. Advances in genetics, especially next generation sequencing, propelled discovery of many glycosylation disorders in single and multiple pathways. Interpretation of whole exome sequencing results, insights into pathological mechanisms, and possible therapies will hinge on biochemical analysis of patient-derived materials and animal models. Biochemical diagnostic markers and readouts offer a physiological context to confirm candidate genes. Recent discoveries suggest novel perspectives for textbook biochemistry and novel research opportunities. Basic science and patients are the immediate beneficiaries of this bidirectional collaboration.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36582676",
+    "pmid": "36582676",
+    "pmcid": "PMC9793173",
+    "doi": "10.1016/j.heliyon.2022.e12245",
+    "year": "2022",
+    "first_publication_date": "2022-12-12",
+    "journal": "Heliyon",
+    "title": "Detection of AmpC β-lactamases in gram-negative bacteria.",
+    "abstract": "AmpC β-lactamase genes are clinically important because they often confer resistance to most β-lactams other than 4th-generation cephalosporins and carbapenems. However, traditional and existing detection methods are expensive, labor-intensive and range-limited. We established an efficient multiplex PCR method to simultaneously identify six families of ampC β-lactamase genes, ACC, EBC, CIT, DHA, MOX and FOX, and evaluated the sensitivity and specificity of this assay. The multiplex method could accurately identify ACC, EBC, CIT, DHA, MOX and FOX variants among a total of 175 ampC β-lactamase genes. The minimum concentration of genomic DNA that could be detected was 1.0×103 copies/μL. We subsequently used this method to analyze 2 Salmonella spp. with carrying CMY-2 and DHA-1, and 167 Enterobacteriaceae isolates in blinded PCR testing. Positive isolates produced bright bands that corresponded with their genotype. Results were in concordance with those of the traditional method but showed increased sensitivity and accuracy. This indicates that the newly developed multiplex PCR system could be used as a diagnostic tool to accurately distinguish the six families of ampC β-lactamase genes with high efficiency, wide range, easy operation and good discrimination.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"DHDDS\" OR \"Retinitis pigmentosa 59\" OR \"Developmental delay and seizures with or without movement abnormalities\" OR \"Congenital disorder of glycosylation 1BB\"",
+    "query.intr": "\"proton\" OR \"protium\" OR \"protium(1+)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "280b11b868c07dda7b97df534660a592dcb62a02bce3c476619d3786ec5f7934",
+   "fetched_at_utc": "2026-11-20T17:57:36Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

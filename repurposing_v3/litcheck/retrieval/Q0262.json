@@ -1,0 +1,423 @@
+{
+ "pair_id": "Q0262",
+ "gene": "GANAB",
+ "intervention_id": "N:1158",
+ "intervention_name": "L-carnitine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q14697",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Alpha-glucosidase 2",
+    "Glucosidase II subunit alpha"
+   ],
+   "alternative_short": [],
+   "recommended": "Neutral alpha-glucosidase AB",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "G2AN",
+   "KIAA0088"
+  ],
+  "uniprot_disorders": [
+   "Polycystic kidney disease 3 with or without polycystic liver disease"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16347",
+  "chebi_label": "(R)-carnitine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GANAB",
+   "Neutral alpha-glucosidase AB",
+   "G2AN",
+   "KIAA0088",
+   "Alpha-glucosidase 2",
+   "Glucosidase II subunit alpha"
+  ],
+  "intervention_terms": [
+   "L-carnitine",
+   "(R)-carnitine",
+   "levocarnitine",
+   "Carnicor",
+   "Carnitor",
+   "Karnitin",
+   "Carnitene",
+   "Carnitine",
+   "Vitamin BT"
+  ],
+  "condition_terms": [
+   "GANAB",
+   "Polycystic kidney disease 3 with or without polycystic liver disease"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GANAB\" OR \"Neutral alpha-glucosidase AB\" OR \"G2AN\" OR \"KIAA0088\" OR \"Alpha-glucosidase 2\" OR \"Glucosidase II subunit alpha\") AND TITLE_ABS:(\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "b7a34a28f82347793b5c61995f3220caf9719450563dfb40b415f9b506986976",
+   "fetched_at_utc": "2026-11-20T18:04:49Z"
+  },
+  "q2": {
+   "query": "(\"GANAB\" OR \"Neutral alpha-glucosidase AB\" OR \"G2AN\" OR \"KIAA0088\" OR \"Alpha-glucosidase 2\" OR \"Glucosidase II subunit alpha\") AND (\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 63,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "0615673ace899a6e81609cf23592964e7f7e10484adab2838897f35dcac50aed",
+   "fetched_at_utc": "2026-11-20T18:04:53Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42545671",
+    "pmid": "42545671",
+    "pmcid": "PMC13627175",
+    "doi": "10.1007/s40618-026-02949-6",
+    "year": "2026",
+    "first_publication_date": "2026-08-03",
+    "journal": "Journal of endocrinological investigation",
+    "title": "Multiomics profiling of bone in the Dpp3-deficient mice unveils altered protein and lipid composition.",
+    "abstract": "Purpose Bone is a unique specialized connective tissue comprising inorganic and organic components which continuously undergoes remodeling through the activity of anabolic and catabolic pathways. Peptidases are enzymes cleaving peptide bonds in a broad range of substrates and hence involved in many pathophysiological mechanisms. We previously reported that lack of Dpp3 in the mouse model results in bone loss and here we aimed to establish whether it also affected bone matrix composition. Methods We performed proteomic and lipidomics analysis of the flushed bone of 6-month-old wild type (WT) and Dpp3 knock-out (ko) male mice (4 mice/genotype); Western blot analysis of selected upregulated proteins and gene expression analysis of genes potentially involved in the identified pathways. Results We found that Dpp3 deficiency was associated with a proteomic signature in the bone matrix consistent with sustained oxidative stress and altered matrix turnover and pointing to a metabolic adaptation within the skeletal tissue. Accordingly, lack of Dpp3 resulted in a shift in lipid composition in the bone matrix, with enrichment of specific structural lipids and lack of others for energy production. Conclusion Our work confirms the importance of DPP3 in the context of bone homeostasis and sheds some light on the matrix composition of DPP3-depleted bone. Owing to the foreseen translational implications of this evidence, further investigation is deserved to complete a comprehensive characterization.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31583028",
+    "pmid": "31583028",
+    "pmcid": "PMC6754907",
+    "doi": "10.1155/2019/4106293",
+    "year": "2019",
+    "first_publication_date": "2019-09-08",
+    "journal": "Disease markers",
+    "title": "Metabolomic Markers in Tongue-Coating Samples from Damp Phlegm Pattern Patients of Coronary Heart Disease and Chronic Renal Failure.",
+    "abstract": "In this paper, we used tongue coating to obtain metabolites in patients with coronary heart disease (CHD) and chronic renal failure (CRF). The metabolites were analyzed to discover the substance that serves as the underlying basis of the damp phlegm pattern. This analysis is based on the Traditional Chinese Medicine (TCM) theory of \"different diseases have the same pattern.\" The metabolic spectrum was obtained through the Gas Chromatography Mass Spectrometry coupling techniques and analyzed by searching the METLIN and HMDB databases. Some metabolites related to amino acids and glucose metabolism were identified in the tongue-coating samples from damp phlegm pattern patients by comparing them to nondamp phlegm pattern patients and healthy subjects. In addition, there were five common metabolites in the tongue-coating samples from CHD damp phlegm pattern patients compared to CRF damp phlegm pattern patients, which allowed us to understand the theory of \"different diseases have the same pattern.\" In the future, the metabolites identified in this study may be used as noninvasive and convenient biomarkers to distinguish the damp phlegm pattern of CHD and CRF patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36984845",
+    "pmid": "36984845",
+    "pmcid": "PMC10054742",
+    "doi": "10.3390/metabo13030406",
+    "year": "2023",
+    "first_publication_date": "2023-03-09",
+    "journal": "Metabolites",
+    "title": "Multi-Omics Analysis of Lung Tissue Demonstrates Changes to Lipid Metabolism during Allergic Sensitization in Mice.",
+    "abstract": "Allergy and asthma pathogenesis are associated with the dysregulation of metabolic pathways. To understand the effects of allergen sensitization on metabolic pathways, we conducted a multi-omics study using BALB/cJ mice sensitized to house dust mite (HDM) extract or saline. Lung tissue was used to perform untargeted metabolomics and transcriptomics while both lung tissue and plasma were used for targeted lipidomics. Following statistical comparisons, an integrated pathway analysis was conducted. Histopathological changes demonstrated an allergic response in HDM-sensitized mice. Untargeted metabolomics showed 391 lung tissue compounds were significantly different between HDM and control mice (adjusted p < 0.05); with most compounds mapping to glycerophospholipid and sphingolipid pathways. Several lung oxylipins, including 14-HDHA, 8-HETE, 15-HETE, 6-keto-PGF1α, and PGE2 were significantly elevated in HDM-sensitized mice (p < 0.05). Global gene expression analysis showed upregulated calcium channel, G protein-signaling, and mTORC1 signaling pathways. Genes related to oxylipin metabolism such as Cox, Cyp450s, and cPla2 trended upwards. Joint analysis of metabolomics and transcriptomics supported a role for glycerophospholipid and sphingolipid metabolism following HDM sensitization. Collectively, our multi-omics results linked decreased glycerophospholipid and sphingolipid compounds and increased oxylipins with allergic sensitization; concurrent upregulation of associated gene pathways supports a role for bioactive lipids in the pathogenesis of allergy and asthma.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29565997",
+    "pmid": "29565997",
+    "pmcid": "PMC5863941",
+    "doi": "10.1371/journal.pone.0192972",
+    "year": "2018",
+    "first_publication_date": "2018-03-22",
+    "journal": "PloS one",
+    "title": "Proteomic characterization of fresh spermatozoa and supernatant after cryopreservation in relation to freezability of carp (Cyprinus carpio L) semen.",
+    "abstract": "Our recent studies suggested that the freezability of carp semen is related to seminal plasma protein profiles. Here, we aimed to compare the spermatozoa proteomes of good (GF) and poor (PF) freezability semen of carp. To achieve this, we used two-dimensional difference in gel electrophoresis followed by MALDI-TOF/TOF mass spectrometry. The semen was classified as GF or PF based on sperm motility after freeze/thawing. We identified proteins enriched in spermatozoa of GF (22 proteins) and PF (18 proteins) semen. We also identified 12 proteins enriched in the supernatant after cryopreservation of PF semen. Good freezability is related to high concentrations of proteins involved in the maintenance of flagella structure, membrane fluidity, efficient control of Ca2+ and sperm motility, energy production, and antioxidative protection, which likely reflects the full maturation status of spermatozoa of GF semen. On the other hand poor freezability seems to be related to the presence of proteins identified as released in high quantities from cryopreserved sperm of PF. Thus, the identified proteins might be useful bioindicators of freezing resilience and could be used to screen carp males before cryopreservation, thus improve long-term sperm preservation in carp. Data are available via ProteomeXchange with identifier PXD008187.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41257907",
+    "pmid": "41257907",
+    "pmcid": "PMC12630839",
+    "doi": "10.1038/s41598-025-24461-2",
+    "year": "2025",
+    "first_publication_date": "2025-11-19",
+    "journal": "Scientific reports",
+    "title": "PBMC proteome is altered in children with high body fat percentage.",
+    "abstract": "Obesity in children is an increasing public health issue. Excess adipose tissue, especially in the form of visceral obesity, is associated with poorer cardiometabolic health, persistent low-grade inflammation and oxidative stress. Mass-spectrometry based analysis of peripheral blood mononuclear cells (PBMC) can reveal changes associated with dietary patterns, inflammatory diseases and obesity in adults. We aimed to identify proteomic dysregulations in PBMC of children with obesity, focusing on pathways linked to inflammation and metabolic dysfunction. We isolated cell lysate proteins from blood samples obtained from 71 children and adolescents (aged 5-18) with normal weight, overweight or obesity, measured body composition using bioelectrical impedance analysis, while protein abundances in PBMC lysates were determined using nano-electrospray liquid chromatography coupled with tandem mass spectrometry. Controlling for participant sex, age and leukocyte count, we identified 148 proteins with abundance that was significantly associated with body fat percentage, including protein CutA, several proteins with GTPase activity, and multiple mitochondrial proteins. These obesity-associated changes are better explained by body fat percentage than by height- and weight-based metrics alone, highlighting the utility of body composition analysis for interpreting proteomic results in childhood obesity.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41654503",
+    "pmid": "41654503",
+    "pmcid": "PMC12992542",
+    "doi": "10.1038/s41597-026-06792-5",
+    "year": "2026",
+    "first_publication_date": "2026-02-07",
+    "journal": "Scientific data",
+    "title": "Comprehensive Human Red Blood Cell Membrane and Cytoplasmic Proteome Analyses.",
+    "abstract": "Red blood cells (RBCs) are essential to human and involved in many clinical disorders. Many proteomics studies have been done on human RBCs, but the coverages are insufficient, limiting full understanding of protein profiles in RBCs and the mechanisms of their involved diseases. With major advances now available in the mass spectrometry-based proteomics filed, here we have isolated human RBCs into the membrane and cytoplasmic fractions and performed extensive offline basic pH RPLC fractionation followed by proteomic analyses. This in-depth proteomics approach has identified 4777 proteins in the RBC membrane fraction and 2350 proteins in the cytoplasmic fraction, yielding 5264 proteins in total which is probably the largest human RBC proteomics scale in the field. Such comprehensive RBC proteome datasets provide valuable data resource for elucidation of human RBCs and their involved diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Dataset",
+     "data-paper",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39334777",
+    "pmid": "39334777",
+    "pmcid": "PMC11428501",
+    "doi": "10.3390/antiox13091118",
+    "year": "2024",
+    "first_publication_date": "2024-09-16",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "The Liver-Protective Effects of the Essential Oil from Amomum villosum in Tilapia (Oreochromis niloticus): Antioxidant, Transcriptomic, and Metabolomic Modulations.",
+    "abstract": "This study investigates the effects of the essential oil from Amomum villosum (EOA) on liver-protective effects in Nile tilapia (Oreochromis niloticus), utilizing a multidisciplinary approach that integrates physiological assessments and transcriptomic and metabolomic analyses. Fish were fed diets containing 2 g/kg of EOA over a 56-day trial, with a no-EOA diet serving as the control. The results demonstrate that EOA supplementation improves liver histology, enhances antioxidant capacities, and reduces inflammation in tilapia. The transcriptomic analysis revealed significant alterations in gene expression profiles related to RNA splicing, metabolism, and disease pathways. The identification of differential genes and disease databases identified key target genes associated with the primary component of EOA for its anti-hepatobiliary disease effects. Furthermore, a molecular docking analysis of EOA major components with core differentially expressed genes in the hepatobiliary syndrome indicated that α-pinene is a potential Hsp90 inhibitor, which may prevent inflammation. A metabolomic analysis further demonstrated that EOA supplementation leads to notable changes in liver phospholipids, fatty acids, and carbohydrate metabolism. These findings underscore the potential of EOA as a natural additive for improving liver health in tilapia, offering valuable insights to the aquaculture industry for enhancing fish health and welfare in intensive farming systems.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35908790",
+    "pmid": "35908790",
+    "pmcid": "PMC9339292",
+    "doi": "10.1093/jas/skac061",
+    "year": "2022",
+    "first_publication_date": "2022-08-01",
+    "journal": "Journal of animal science",
+    "title": "Poor maternal diet during gestation alters offspring muscle proteome in sheep.",
+    "abstract": "Poor maternal nutrition during gestation can result in reduced offspring muscle growth and altered muscle metabolism. We hypothesized that over- or restricted-nutrition during gestation would alter the longissimus dorsi muscle (LM) proteome of offspring. Pregnant ewes were fed 60% (restricted), 100% (control), or 140% (over) of National Research Council requirements for total digestible nutrients from day 30 of gestation until parturition. Fetal (RES, CON, OVER) LM were collected at days 90 and 135 of gestation, or from offspring within 24 h of birth. Sarcoplasmic proteins were isolated, trypsin digested, and subjected to multiplexed, label-based quantitative mass spectrometry analysis integrating tandem mass tag technology. Differential expression of proteins was identified by ANOVA followed by Tukey's HSD post hoc tests, and regularized regression via the elastic net. Significance was set at P < 0.05. Over-represented pathways containing differentially expressed proteins were identified by Reactome and included metabolism of proteins, immune system, cellular response to stress/external stimuli, developmental biology, and infectious disease. As a result of maternal diet, a total of 312 proteins were differentially expressed (day 90 = 89 proteins; day 135 = 115 proteins; birth = 131 proteins). Expression of eukaryotic initiation factor (EIF) 2S3, EIF3L, and EIF4G2 was lower in OVER fetuses at day 90 of gestation (P < 0.05). Calcineurin A and mitogen-activated protein kinase 1 were greater in RES fetuses at day 90 (P < 0.04). At day 135 of gestation, pyruvate kinase and lactate dehydrogenase A expression were greater in OVER fetuses than CON (P < 0.04). Thioredoxin expression was greater in RES fetuses relative to CON at day 135 (P = 0.05). At birth, proteins of the COP9 signalosome complex were greater in RES offspring relative to OVER (P < 0.05). Together, these data indicate that protein degradation and synthesis, metabolism, and oxidative stress are altered in a time and diet-specific manner, which may contribute to the phenotypic and metabolic changes observed during fetal development and postnatal growth.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34207917",
+    "pmid": "34207917",
+    "pmcid": "PMC8230108",
+    "doi": "10.3390/ijms22126241",
+    "year": "2021",
+    "first_publication_date": "2021-06-09",
+    "journal": "International journal of molecular sciences",
+    "title": "Decellularized Porcine Cartilage Scaffold; Validation of Decellularization and Evaluation of Biomarkers of Chondrogenesis.",
+    "abstract": "Osteoarthritis is a major concern in the United States and worldwide. Current non-surgical and surgical approaches alleviate pain but show little evidence of cartilage restoration. Cell-based treatments may hold promise for the regeneration of hyaline cartilage-like tissue at the site of injury or wear. Cell-cell and cell-matrix interactions have been shown to drive cell differentiation pathways. Biomaterials for clinically relevant applications can be generated from decellularized porcine auricular cartilage. This material may represent a suitable scaffold on which to seed and grow chondrocytes to create new cartilage. In this study, we used decellularization techniques to create an extracellular matrix scaffold that supports chondrocyte cell attachment and growth in tissue culture conditions. Results presented here evaluate the decellularization process histologically and molecularly. We identified new and novel biomarker profiles that may aid future cartilage decellularization efforts. Additionally, the resulting scaffold was characterized using scanning electron microscopy, fluorescence microscopy, and proteomics. Cellular response to the decellularized scaffold was evaluated by quantitative real-time PCR for gene expression analysis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Validation Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40001892",
+    "pmid": "40001892",
+    "pmcid": "PMC11851833",
+    "doi": "10.3390/biology14020124",
+    "year": "2025",
+    "first_publication_date": "2025-01-24",
+    "journal": "Biology",
+    "title": "Characterization and Proteomic Profiling of Hepatocyte-like Cells Derived from Human Wharton's Jelly Mesenchymal Stromal Cells: De Novo Expression of Liver-Specific Enzymes.",
+    "abstract": "End-stage liver disease (ESLD), affecting millions worldwide, represents a challenging issue for clinical research and global public health. Liver transplantation is the gold standard therapeutic approach but shows some drawbacks. Hepatocyte transplantation could be a reliable alternative for patient treatment. Mesenchymal stromal cells derived from Wharton's jelly of the umbilical cord (WJ-MSCs) can differentiate into hepatocyte-like cells (HLCs) and show immunomodulatory functions. Due to the increasing demand for fully characterized cell therapy vehicles warranting both the safety and efficacy of treatments, in this work, we extensively characterized WJ-MSCs before and after the application of a hepatocyte-directed differentiation protocol. HLCs exhibited a morphology resembling that of hepatocytes, expressed early and late hepatic markers (α-fetoprotein, albumin, CK18, HNF4-α), and acquired hepatic functions (glycogen synthesis, xenobiotics detoxification), as also revealed by the shotgun proteomics approach. HLCs maintained the same pattern of immunomodulatory molecule expression and mesenchymal markers, other than displaying specific enzymes, suggesting these cells as promising candidates for cellular therapy of ESLD. Our work shed new light on the basic biology of HLCs, suggesting new therapeutic approaches to treat ESLD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41286670",
+    "pmid": "41286670",
+    "pmcid": "PMC12641947",
+    "doi": "10.1186/s12014-025-09562-4",
+    "year": "2025",
+    "first_publication_date": "2025-11-24",
+    "journal": "Clinical proteomics",
+    "title": "Advances in mucopolysaccharidosis research: the impact of mass spectrometry-based approaches.",
+    "abstract": "Glycosaminoglycans (GAGs) are linear polysaccharide chains that are usually linked to proteins to create proteoglycans and play an essential role in the extracellular matrix (ECM). Mucopolysaccharidoses (MPS) are a group of rare disorders that arise due to impairment in the breakdown of glycosaminoglycans (GAGs). Key technological advances in mass spectrometry (MS) have had a significant impact on the study and diagnosis of MPS, as well as its clinical management. This review summarizes the current applications of mass spectrometry-based approaches in MPS, emphasizing its role in the understanding of pathophysiological disease mechanisms, and towards improved patient care. Mass spectrometry-based proteomics and metabolomics have identified novel biomarkers and metabolic perturbations related to the pathophysiology of MPS. In addition, mass spectrometry-based glycomics analyses have been employed for the structural characterization of GAGs to reveal their heterogeneity. The sensitivity and specificity of liquid chromatography tandem mass spectrometry (LC-MS/MS) as compared to conventional methods for the quantitation of GAGs have revolutionized diagnostics. High-resolution mass spectrometers such as Orbitrap and Fourier transform ion cyclotron resonance, permit more accurate GAG characterization. Mass spectrometry has also proven valuable in monitoring patients undergoing treatment, thereby allowing the sensitive monitoring of the therapeutic efficacy of both enzyme replacement and gene therapies. Mass spectrometry has enabled improved newborn screening and multiplex assays for screening multiple MPS types. Despite the important contributions of mass spectrometry to enhance MPS research and clinical management, there still remain challenges related to long and complex sample preparation processes, lack of standardization and lack of accessibility in routine clinical settings. We envision that future initiatives will incorporate multiple omics technologies to obtain a more holistic view of the pathophysiology of MPS. Fortunately, mass spectrometry technologies and methods continue to evolve rapidly, promising further advancements in MPS diagnosis, monitoring of patients on therapy and research that should ultimately lead to improved patient outcomes and quality of life.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34036248",
+    "pmid": "34036248",
+    "pmcid": "PMC8138728",
+    "doi": "10.1016/j.isci.2021.102485",
+    "year": "2021",
+    "first_publication_date": "2021-04-28",
+    "journal": "iScience",
+    "title": "CLICK-enabled analogues reveal pregnenolone interactomes in cancer and immune cells.",
+    "abstract": "Pregnenolone (P5) promotes prostate cancer cell growth, and de novo synthesis of intratumoural P5 is a potential cause of development of castration resistance. Immune cells can also synthesize P5 de novo. Despite its biological importance, little is known about P5's mode of actions, which appears to be context dependent and pleiotropic. A comprehensive proteome-wide spectrum of P5-binding proteins that are involved in its trafficking and functionality remains unknown. Here, we describe an approach that integrates chemical biology for probe synthesis with chemoproteomics to map P5-protein interactions in live prostate cancer cells and murine CD8+ T cells. We subsequently identified P5-binding proteins potentially involved in P5-trafficking and in P5's non-genomic action that may drive the promotion of castrate-resistance prostate cancer and regulate CD8+ T cell function. We envisage that this methodology could be employed for other steroids to map their interactomes directly in a broad range of living cells, tissues, and organisms.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37055858",
+    "pmid": "37055858",
+    "pmcid": "PMC10228356",
+    "doi": "10.1192/j.eurpsy.2023.20",
+    "year": "2023",
+    "first_publication_date": "2023-04-14",
+    "journal": "European psychiatry : the journal of the Association of European Psychiatrists",
+    "title": "Identification of novel functional brain proteins for treatment-resistant schizophrenia: Based on a proteome-wide association study.",
+    "abstract": "Objective Genetic approaches are increasingly advantageous in characterizing treatment-resistant schizophrenia (TRS). We aimed to identify TRS-associated functional brain proteins, providing a potential pathway for improving psychiatric classification and developing better-tailored therapeutic targets. Methods TRS-related proteome-wide association studies (PWAS) were conducted on genome-wide association studies (GWAS) from CLOZUK and the Psychiatric Genomics Consortium (PGC), which provided TRS individuals (n = 10,501) and non-TRS individuals (n = 20,325), respectively. The reference datasets for the human brain proteome were obtained from ROS/MAP and Banner, with 8,356 and 11,518 proteins collected, respectively. We then performed colocalization analysis and functional enrichment analysis to further explore the biological functions of the proteins identified by PWAS. Results In PWAS, two statistically significant proteins were identified using the ROS/MAP and then replicated using the Banner reference dataset, including CPT2 (PPWAS-ROS/MAP = 4.15 × 10-2 and PPWAS-Banner = 3.38 × 10-3) and APOL2 (PPWAS-ROS/MAP = 4.49 × 10-3 and PPWAS-Banner = 8.26 × 10-3). Colocalization analysis identified three variants that were causally related to protein expression in the human brain, including CCDC91 (PP4 = 0.981), PRDX1 (PP4 = 0.894), and WARS2 (PP4 = 0.757). We extended PWAS results from gene-based analysis to pathway-based analysis, identifying 14 gene ontology (GO) terms and the only candidate pathway for TRS, metabolic pathways (all P < 0.05). Conclusions Our results identified two protein biomarkers, and cautiously support that the pathological mechanism of TRS is linked to lipid oxidation and inflammation, where mitochondria-related functions may play a role.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37597335",
+    "pmid": "37597335",
+    "pmcid": "PMC11747985",
+    "doi": "10.1016/j.ymgme.2023.107683",
+    "year": "2023",
+    "first_publication_date": "2023-08-12",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of inherited metabolic diseases. XIV. Metabolic kidney diseases.",
+    "abstract": "Kidney disease is a global health burden with high morbidity and mortality. Causes of kidney disease are numerous, extending from common disease groups like diabetes and arterial hypertension to rare conditions including inherited metabolic diseases (IMDs). Given its unique anatomy and function, the kidney is a target organ in about 10% of known IMDs, emphasizing the relevant contribution of IMDs to kidney disease. The pattern of injury affects all segments of the nephron including glomerular disease, proximal and distal tubular damage, kidney cyst formation, built-up of nephrocalcinosis and stones as well as severe malformations. We revised and updated the list of known metabolic etiologies associated with kidney involvement and found 190 relevant IMDs. This represents the 14th of a series of educational articles providing a comprehensive and revised list of metabolic differential diagnoses according to system involvement.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GANAB\" OR \"Polycystic kidney disease 3 with or without polycystic liver disease\"",
+    "query.intr": "\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "761a21ca6519815f84335bb6781644dc0c2bba5be2dc4b0983b86337f907f014",
+   "fetched_at_utc": "2026-11-20T18:04:53Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

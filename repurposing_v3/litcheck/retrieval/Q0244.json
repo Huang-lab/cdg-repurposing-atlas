@@ -1,0 +1,435 @@
+{
+ "pair_id": "Q0244",
+ "gene": "MAGT1",
+ "intervention_id": "N:929",
+ "intervention_name": "desferrioxamine B",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9H0U3",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Implantation-associated protein",
+    "Magnesium transporter protein 1"
+   ],
+   "alternative_short": [
+    "IAP",
+    "MagT1"
+   ],
+   "recommended": "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1",
+   "recommended_short": [
+    "Oligosaccharyl transferase subunit MAGT1"
+   ]
+  },
+  "gene_synonyms": [
+   "IAG2"
+  ],
+  "uniprot_disorders": [
+   "Immunodeficiency, X-linked, with magnesium defect, Epstein-Barr virus infection and neoplasia",
+   "Congenital disorder of glycosylation 1CC"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4356",
+  "chebi_label": "desferrioxamine B",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "MAGT1",
+   "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1",
+   "IAG2",
+   "Oligosaccharyl transferase subunit MAGT1",
+   "Implantation-associated protein",
+   "Magnesium transporter protein 1"
+  ],
+  "intervention_terms": [
+   "desferrioxamine B",
+   "DFOB",
+   "Deferoxamin",
+   "deferoxamina",
+   "deferoxamine",
+   "deferoxaminum",
+   "Deferrioxamine",
+   "Desferoxamine b",
+   "Desferrioxamine"
+  ],
+  "condition_terms": [
+   "MAGT1",
+   "Immunodeficiency, X-linked, with magnesium defect, Epstein-Barr virus infection and neoplasia",
+   "Congenital disorder of glycosylation 1CC"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"MAGT1\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1\" OR \"IAG2\" OR \"Oligosaccharyl transferase subunit MAGT1\" OR \"Implantation-associated protein\" OR \"Magnesium transporter protein 1\") AND TITLE_ABS:(\"desferrioxamine B\" OR \"DFOB\" OR \"Deferoxamin\" OR \"deferoxamina\" OR \"deferoxamine\" OR \"deferoxaminum\" OR \"Deferrioxamine\" OR \"Desferoxamine b\" OR \"Desferrioxamine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d020fe2eb2d8fa135d8ebaa011f56d8c40fbacc95b91aa4ca6f11789a1528f9c",
+   "fetched_at_utc": "2026-11-20T18:03:16Z"
+  },
+  "q2": {
+   "query": "(\"MAGT1\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1\" OR \"IAG2\" OR \"Oligosaccharyl transferase subunit MAGT1\" OR \"Implantation-associated protein\" OR \"Magnesium transporter protein 1\") AND (\"desferrioxamine B\" OR \"DFOB\" OR \"Deferoxamin\" OR \"deferoxamina\" OR \"deferoxamine\" OR \"deferoxaminum\" OR \"Deferrioxamine\" OR \"Desferoxamine b\" OR \"Desferrioxamine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 19,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "dc711c082232fdbec835ccc953e8b52609201c95a59b3652ef41f383f0a75fee",
+   "fetched_at_utc": "2026-11-20T18:03:32Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42374758",
+    "pmid": "42374758",
+    "pmcid": "PMC13315832",
+    "doi": "10.1155/jimr/1138548",
+    "year": "2026",
+    "first_publication_date": "2026-01-01",
+    "journal": "Journal of immunology research",
+    "title": "Metal Ions Within the Neuro-Immune-Tumor Axis.",
+    "abstract": "Metal ions are key regulators of the neuro-immune-tumor axis. Recent studies provide concrete evidence that neuronal Ca2+ pulses drive tumor-neuron integration and shape immune signaling. Synaptic Zn2+ and ZIP transporters modulate synaptic transmission and tumor growth. Tumor iron accumulation fuels proliferation while creating a clear ferroptosis vulnerability. Copper promotes angiogenesis, lysyl oxidase (LOX)-mediated extracellular matrix (ECM) remodeling and metastasis, and implicates cuproptosis as a therapeutic target. Mn potentiates cyclic GMP-AMP synthase (cGAS)-STING signaling and serves as both an immune adjuvant and manganese-enhanced magnetic resonance imaging (MEMRI) contrast. Besides, Mg and K+ regulate kinase/T-cell receptor (TCR) function and tumor-neuron excitability, respectively. Despite these advances, major gaps persist, notably limited spatial and temporal mapping of labile metal pools, a paucity of cell-type-specific causal perturbations, and underdeveloped tumor-targeted metal-modulating therapies with proven safety. We therefore propose a focused research agenda: integrate spatial metallomics with single-cell multiomics, deploy metal-sensitive longitudinal imaging, apply conditional genetic and chemogenetic perturbations and organotypic models to dissect neuro-immune cross-talk, and implement preclinical pipelines emphasizing tumor-selective delivery and comprehensive safety testing.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35138637",
+    "pmid": "35138637",
+    "pmcid": "",
+    "doi": "10.1111/jre.12976",
+    "year": "2022",
+    "first_publication_date": "2022-02-09",
+    "journal": "Journal of periodontal research",
+    "title": "Reciprocal role of PLAP-1 in HIF-1α-mediated responses to hypoxia.",
+    "abstract": "Objective To investigate the mutual regulation of hypoxia-inducible factor (HIF)-1α activity and periodontal ligament-associated protein-1 (PLAP-1) expression in human periodontal ligament cells (HPDLs). Background Cellular responses to hypoxia regulate various biological events (e.g., inflammation and tissue regeneration) through activation of HIF-1α. PLAP-1, an extracellular matrix protein preferentially expressed in the periodontal ligament, plays important roles in the functions of HPDLs. Although PLAP-1 expression has been demonstrated in hypoxic regions, the involvement of PLAP-1 in responses to hypoxia has not been revealed. Methods HPDLs were cultured under normoxic (20% O2 ) or hypoxic (1% O2 ) conditions with or without deferoxamine mesylate (chemical hypoxia inducer) or chetomin (HIF signaling inhibitor). Expression levels of PLAP-1 and HIF-1α were examined by real-time reverse transcription-polymerase chain reaction and western blot analysis. Luciferase reporter assays of HIF-1α activity were performed using 293T cells stably transfected with a hypoxia response element (HRE)-containing luciferase vector in the presence or absence of recombinant PLAP-1 or PLAP-1 gene transfection. Results Cultivation under hypoxic conditions elevated the gene and protein expression levels of PLAP-1 in HPDLs. Deferoxamine mesylate treatment also enhanced PLAP-1 expression in HPDLs. Hypoxia-induced PLAP-1 expression was significantly suppressed in the presence of chetomin. PLAP-1-suppressed HPDLs showed increased HIF-1α accumulation in the nucleus during culture under hypoxic conditions, but not in the presence of recombinant PLAP-1. In the presence of recombinant PLAP-1, hypoxia-induced HRE activity of 293T cells was significantly suppressed in a dose-dependent manner. Transfection of the PLAP-1 gene resulted in a significant reduction of HRE activity during culture under hypoxic conditions. Conclusion PLAP-1 expression is upregulated under hypoxic conditions through HIF-1α activation. Moreover, hypoxia-induced PLAP-1 expression regulates HIF-1α signaling.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41082318",
+    "pmid": "41082318",
+    "pmcid": "PMC12935371",
+    "doi": "10.1681/asn.0000000917",
+    "year": "2026",
+    "first_publication_date": "2025-10-13",
+    "journal": "Journal of the American Society of Nephrology : JASN",
+    "title": "Podocyte Metabolic Reprogramming and Targeted Therapy.",
+    "abstract": "Podocytes, highly specialized glomerular epithelial cells, are essential for maintaining the filtration barrier integrity, yet they are particularly susceptible to metabolic stress. Recent advances have identified metabolic reprogramming as a central driver of podocyte injury in diverse glomerular diseases, including diabetic kidney disease and FSGS. Pathologic stimuli, such as hyperglycemia, lipotoxicity, oxidative stress, and inflammatory cytokines, lead to profound alterations in podocyte metabolism, encompassing dysregulation of lipid, glucose, amino acid, and ion handling and activation of immunometabolic pathways. These maladaptive changes result in mitochondrial dysfunction, cytoskeletal disorganization, and inflammatory forms of cell death including pyroptosis and ferroptosis. Mechanistic studies have elucidated the roles of nutrient-sensing pathways (AMP-activated protein kinase, mechanistic target of rapamycin, and sirtuin-1), innate immune sensors (nucleotide-binding oligomerization domain-like receptor family pyrin domain-containing 3 and cyclic GMP-AMP synthase-stimulator of IFN genes), and metabolic enzymes (ceramide synthase 6, glutaminase-2, and ornithine decarboxylase-1) in orchestrating this reprogramming. Emerging evidence supports the therapeutic potential of modulating podocyte metabolism, as exemplified by the renoprotective effects of sodium-glucose cotransporter 2 inhibitors, glucagon-like peptide-1 receptor agonists, peroxisome proliferator-activated receptor agonists, and targeted inhibitors of inflammasome or lipid pathways. This review synthesizes recent insights into the structural-metabolic coupling in podocytes, dissects the mechanisms of metabolic derangement in disease contexts, and discusses promising therapeutic strategies aimed at restoring metabolic homeostasis. Understanding the intersection between podocyte metabolism and injury response offers novel avenues for the prevention and treatment of chronic glomerular diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41355954",
+    "pmid": "41355954",
+    "pmcid": "PMC12679368",
+    "doi": "10.7150/thno.121988",
+    "year": "2026",
+    "first_publication_date": "2026-01-01",
+    "journal": "Theranostics",
+    "title": "Metal homeostasis as a therapeutic lever: advancing metalloimmunology to remodel the tumor microenvironment and enhance cancer immunotherapy.",
+    "abstract": "Targeting the dysregulation of essential metal homeostasis represents a rapidly evolving frontier in cancer immunotherapy. The tumor microenvironment (TME) is a complex immunosuppressive ecosystem comprising tumor cells, immune cells, stromal components, extracellular matrix, and diverse cytokines/chemokines, characterized by hypoxia, acidosis, elevated redox stress, and metabolic dysregulation that drive tumor progression and immunotherapy resistance. Crucially, dysregulated homeostasis of essential metals (e.g., Cu, Fe, Zn, Mg, Mn, Ca, Cr, Na, K) pervades the TME, directly promoting tumorigenesis through oncogenic pathway activation and aberrant energy metabolism while facilitating immune evasion, amplifying immunosuppression, and undermining cancer immunotherapies. In response, recent strategies have focused on leveraging metalloimmunology to reprogram the TME via: (1) activation of innate/adaptive immunity, (2) disruption of tumor metabolism, (3) induction of programmed cell death, and (4) triggering of immunogenic cell death (ICD). These approaches synergize with existing immunotherapies to enhance efficacy, aided by nanotechnology-enabled precision delivery of metal-based agents. In conclusion, by mastering the intricate interplay between metal ions and the immunosuppressive TME, these strategies hold immense potential to remodel the TME, reinvigorate anti-tumor immunity, and ultimately enhance the efficacy of next-generation cancer immunotherapies. This review presents metalloimmunology as an integrative paradigm connecting metal biology, tumor immunology, and nanotechnology, providing a transformative outlook for immunotherapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33036384",
+    "pmid": "33036384",
+    "pmcid": "PMC7600656",
+    "doi": "10.3390/biom10101417",
+    "year": "2020",
+    "first_publication_date": "2020-10-07",
+    "journal": "Biomolecules",
+    "title": "General Aspects of Metal Ions as Signaling Agents in Health and Disease.",
+    "abstract": "This review focuses on the current knowledge on the involvement of metal ions in signaling processes within the cell, in both physiological and pathological conditions. The first section is devoted to the recent discoveries on magnesium and calcium-dependent signal transduction-the most recognized signaling agents among metals. The following sections then describe signaling pathways where zinc, copper, and iron play a key role. There are many systems in which changes in intra- and extra-cellular zinc and copper concentrations have been linked to important downstream events, especially in nervous signal transduction. Iron signaling is mostly related with its homeostasis. However, it is also involved in a recently discovered type of programmed cell death, ferroptosis. The important differences in metal ion signaling, and its disease-leading alterations, are also discussed.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36428981",
+    "pmid": "36428981",
+    "pmcid": "PMC9688488",
+    "doi": "10.3390/cells11223552",
+    "year": "2022",
+    "first_publication_date": "2022-11-10",
+    "journal": "Cells",
+    "title": "HIF-1α Regulates Bone Homeostasis and Angiogenesis, Participating in the Occurrence of Bone Metabolic Diseases.",
+    "abstract": "In the physiological condition, the skeletal system's bone resorption and formation are in dynamic balance, called bone homeostasis. However, bone homeostasis is destroyed under pathological conditions, leading to the occurrence of bone metabolism diseases. The expression of hypoxia-inducible factor-1α (HIF-1α) is regulated by oxygen concentration. It affects energy metabolism, which plays a vital role in preventing bone metabolic diseases. This review focuses on the HIF-1α pathway and describes in detail the possible mechanism of its involvement in the regulation of bone homeostasis and angiogenesis, as well as the current experimental studies on the use of HIF-1α in the prevention of bone metabolic diseases. HIF-1α/RANKL/Notch1 pathway bidirectionally regulates the differentiation of macrophages into osteoclasts under different conditions. In addition, HIF-1α is also regulated by many factors, including hypoxia, cofactor activity, non-coding RNA, trace elements, etc. As a pivotal pathway for coupling angiogenesis and osteogenesis, HIF-1α has been widely studied in bone metabolic diseases such as bone defect, osteoporosis, osteonecrosis of the femoral head, fracture, and nonunion. The wide application of biomaterials in bone metabolism also provides a reasonable basis for the experimental study of HIF-1α in preventing bone metabolic diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39055200",
+    "pmid": "39055200",
+    "pmcid": "PMC11266904",
+    "doi": "10.1002/fsn3.4138",
+    "year": "2024",
+    "first_publication_date": "2024-05-03",
+    "journal": "Food science & nutrition",
+    "title": "A comprehensive review on nutritional interventions and nutritive elements: Strengthening immunity for effective defense mechanism during pandemic.",
+    "abstract": "The pandemic has brought attention to the importance of a healthy immune system in preventing infectious diseases. In this in-depth review, the process by which nutritional interventions and fundamental nutrients affect immune function has been discussed with the goal of enhancing the body's natural defenses against viral infections. We explored the complex interplay between diet and immunology, highlighting the essential nutrients, vitamins, minerals, and bioactive substances that are crucial for enhancing immune response. We also investigated the effect of dietary patterns and supplementation methods on immune function. We assessed the effectiveness and potential mechanisms of action of various nutritional therapies in modifying immune responses through a thorough examination of scientific literature. Additionally, we go through the significance of individualized nutrition and highlight possible factors to consider for vulnerable groups, such as the elderly and people with chronic conditions. This review attempts to provide a thorough understanding of the role of diet in boosting immunity by synthesizing available research. It also offers insights into practical methods for enhancing the immune function during the current epidemic and in the future.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40491688",
+    "pmid": "40491688",
+    "pmcid": "PMC12146007",
+    "doi": "10.1016/j.bioactmat.2025.05.004",
+    "year": "2025",
+    "first_publication_date": "2025-05-19",
+    "journal": "Bioactive materials",
+    "title": "Advancement in smart bone implants: the latest multifunctional strategies and synergistic mechanisms for tissue repair and regeneration.",
+    "abstract": "Artificial implants have consistently been recognized as the most effective clinical strategy for repairing bone fractures and defects, particularly in orthopedics and stomatology. Nowadays, the focus of bone repair has shifted from basic fixation and structural restoration to the reconstruction of multifunctional \"live\" tissue to mimic the natural bone microenvironment. However, developing the smart implants with ideal osteogenesis-related multi-functions remains challenging, as the effects of physicochemical properties of implant materials on intracellular signaling, stem cell niches, and tissue regeneration are not yet fully understood. Herein, we systematically explore recent advancements in innovative strategies for bone repair and regeneration, revealing the significance of the smart implants that closely mimic the natural structure and function of bone tissue. Adaptation to patient-oriented osteogenic microenvironments, dynamic osteoblastogenesis-osteoclastogenesis balance, antibacterial/bactericidal capacity, vascularization, and osteoimmunomodulatory capacity and their regulatory mechanisms achieved by biomaterials design and functional modifications are thoroughly summarized and analyzed. Notably, the popular research on multifunctional platforms with synergetic interactions between different functions and treatment of complex clinical issues, including the emerging neurogenic bone repair, is also significantly discussed for developing more intelligent implants. By summarizing recent research efforts, this review proposes the latest multifunctional strategies and synergistic mechanisms of smart bone implants, aiming to provide better bone defect repair applications that more closely mimic the natural bone tissue.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37273994",
+    "pmid": "37273994",
+    "pmcid": "PMC10236343",
+    "doi": "10.18063/ijb.706",
+    "year": "2023",
+    "first_publication_date": "2023-03-10",
+    "journal": "International journal of bioprinting",
+    "title": "3D printing of biomaterials for vascularized and innervated tissue regeneration.",
+    "abstract": "Neurovascular networks play significant roles in the metabolism and regeneration of many tissues and organs in the human body. Blood vessels can transport sufficient oxygen, nutrients, and biological factors, while nerve fibers transmit excitation signals to targeted cells. However, traditional scaffolds cannot satisfy the requirement of stimulating angiogenesis and innervation in a timely manner due to the complexity of host neurovascular networks. Three-dimensional (3D) printing, as a versatile and favorable technique, provides an effective approach to fabricating biological scaffolds with biomimetic architectures and multimaterial compositions, which are capable of regulating multiple cell behaviors. This review paper presents a summary of the current progress in 3D-printed biomaterials for vascularized and innervated tissue regeneration by presenting skin, bone, and skeletal muscle tissues as an example. In addition, we highlight the crucial roles of blood vessels and nerve fibers in the process of tissue regeneration and discuss the future perspectives for engineering novel biomaterials. It is expected that 3D-printed biomaterials with angiogenesis and innervation properties can not only recapitulate the physiological microenvironment of damaged tissues but also rapidly integrate with host neurovascular networks, resulting in accelerated functional tissue regeneration.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37854626",
+    "pmid": "37854626",
+    "pmcid": "PMC10580390",
+    "doi": "10.1021/acsptsci.3c00115",
+    "year": "2023",
+    "first_publication_date": "2023-09-11",
+    "journal": "ACS pharmacology & translational science",
+    "title": "Nitric Oxide-Scavenging, Anti-Migration Effects, and Glycosylation Changes after Hemin Treatment of Human Triple-Negative Breast Cancer Cells: A Mechanistic Study.",
+    "abstract": "The enhanced expression of nitric oxide (•NO) synthase predicts triple-negative breast cancer outcome and its resistance to different therapeutics. Our earlier work demonstrated the efficiency of hemin to scavenge the intra- and extracellular •NO, proposing its potency as a therapeutic agent for inhibiting cancer cell migration. In continuation, the present work evaluates the effects of •NO on the migration of MDA-MB-231 cells and how hemin modulates the accompanied cellular behavior, focusing on the corresponding expression of cellular glycoproteins, migration-associated markers, and mitochondrial functions. We demonstrated for the first time that while •NO induced cell migration, hemin contradicted that by •NO-scavenging. This was in combination with modulation of the •NO-enhanced glycosylation patterns of cellular proteins with inhibition of the expression of specific proteins involved in the epithelial-mesenchymal transition. These effects were in conjunction with changes in the mitochondrial functions related to both •NO, hemin, and its nitrosylated product. Together, these results suggest that hemin can be employed as a potential anti-migrating agent targeting •NO-scavenging and regulating the expression of migration-associated proteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39746035",
+    "pmid": "39746035",
+    "pmcid": "PMC11758815",
+    "doi": "10.1021/acs.chemrev.4c00577",
+    "year": "2025",
+    "first_publication_date": "2025-01-02",
+    "journal": "Chemical reviews",
+    "title": "Metal Ion Signaling in Biomedicine.",
+    "abstract": "Complex multicellular organisms are composed of distinct tissues involving specialized cells that can perform specific functions, making such life forms possible. Species are defined by their genomes, and differences between individuals within a given species directly result from variations in their genetic codes. While genetic alterations can give rise to disease-causing acquisitions of distinct cell identities, it is now well-established that biochemical imbalances within a cell can also lead to cellular dysfunction and diseases. Specifically, nongenetic chemical events orchestrate cell metabolism and transcriptional programs that govern functional cell identity. Thus, imbalances in cell signaling, which broadly defines the conversion of extracellular signals into intracellular biochemical changes, can also contribute to the acquisition of diseased cell states. Metal ions exhibit unique chemical properties that can be exploited by the cell. For instance, metal ions maintain the ionic balance within the cell, coordinate amino acid residues or nucleobases altering folding and function of biomolecules, or directly catalyze specific chemical reactions. Thus, metals are essential cell signaling effectors in normal physiology and disease. Deciphering metal ion signaling is a challenging endeavor that can illuminate pathways to be targeted for therapeutic intervention. Here, we review key cellular processes where metal ions play essential roles and describe how targeting metal ion signaling pathways has been instrumental to dissecting the biochemistry of the cell and how this has led to the development of effective therapeutic strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29114205",
+    "pmid": "29114205",
+    "pmcid": "PMC5660707",
+    "doi": "10.3389/fnmol.2017.00339",
+    "year": "2017",
+    "first_publication_date": "2017-10-24",
+    "journal": "Frontiers in molecular neuroscience",
+    "title": "Biometal Dyshomeostasis and Toxic Metal Accumulations in the Development of Alzheimer's Disease.",
+    "abstract": "Biometal dyshomeostasis and toxic metal accumulation are common features in many neurodegenerative disorders, including Alzheimer's disease (AD), Parkinson's disease, and Huntington's disease. The neurotoxic effects of metal imbalance are generally associated with reduced enzymatic activities, elevated protein aggregation and oxidative stress in the central nervous system, in which a cascade of events lead to cell death and neurodegeneration. Although the links between biometal imbalance and neurodegenerative disorders remain elusive, a major class of endogenous proteins involved in metal transport has been receiving increasing attention over recent decades. The abnormal expression of these proteins has been linked to biometal imbalance and to the pathogenesis of AD. Here, we present a brief overview of the physiological roles of biometals including iron, zinc, copper, manganese, magnesium and calcium, and provide a detailed description of their transporters and their synergistic involvement in the development of AD. In addition, we also review the published data relating to neurotoxic metals in AD, including aluminum, lead, cadmium, and mercury.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40585765",
+    "pmid": "40585765",
+    "pmcid": "PMC12199452",
+    "doi": "10.1002/exp.70005",
+    "year": "2025",
+    "first_publication_date": "2025-02-27",
+    "journal": "Exploration (Beijing, China)",
+    "title": "Structurally and Functionally Adaptive Biomimetic Periosteum: Materials, Fabrication, and Construction Strategies.",
+    "abstract": "The periosteum is crucial in the processes of bone formation, regeneration, and remodelling. Specifically, periosteal progenitor cells contribute a major force to the initiation of bone healing. Biomimetic periosteum (BP), employed for treating bone defects, exhibits superior outcomes in terms of bone integrity, proper vascularization, and minimal heterotopic ossification when compared to conventional direct graft bone void fillers. Therefore, BP has emerged as a contemporary and effective approach for addressing bone defects. As an in vivo graft, BP necessitates excellent biocompatibility and appropriate mechanical properties. Furthermore, it should closely mirror the architecture and functionality of the natural periosteum. This review provides a detailed summary of recent research progress on BP, incorporating inspiring studies that contribute to the future development of this field. Initially, the review examines the structure and function of the periosteum in the context of bone defect repair. Subsequently, it analyzes the current research and design concept for BP construction and provides a comprehensive overview of the materials and techniques employed in constructing BP. Finally, it summarizes the construction strategies of BP used for treating bone defects from various perspectives including structural and functional biomimicry, and discusses the latest advances in current research.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "25666066",
+    "pmid": "25666066",
+    "pmcid": "PMC4342972",
+    "doi": "10.1098/rsta.2014.0182",
+    "year": "2015",
+    "first_publication_date": "2015-03-01",
+    "journal": "Philosophical transactions. Series A, Mathematical, physical, and engineering sciences",
+    "title": "The elements of life and medicines.",
+    "abstract": "Which elements are essential for human life? Here we make an element-by-element journey through the periodic table and attempt to assess whether elements are essential or not, and if they are, whether there is a relevant code for them in the human genome. There are many difficulties such as the human biochemistry of several so-called essential elements is not well understood, and it is not clear how we should classify elements that are involved in the destruction of invading microorganisms, or elements which are essential for microorganisms with which we live in symbiosis. In general, genes do not code for the elements themselves, but for specific chemical species, i.e. for the element, its oxidation state, type and number of coordinated ligands, and the coordination geometry. Today, the biological periodic table is in a position somewhat similar to Mendeleev's chemical periodic table of 1869: there are gaps and we need to do more research to fill them. The periodic table also offers potential for novel therapeutic and diagnostic agents, based on not only essential elements, but also non-essential elements, and on radionuclides. Although the potential for inorganic chemistry in medicine was realized more than 2000 years ago, this area of research is still in its infancy. Future advances in the design of inorganic drugs require more knowledge of their mechanism of action, including target sites and metabolism. Temporal speciation of elements in their biological environments at the atomic level is a major challenge, for which new methods are urgently needed.",
+    "has_abstract": true,
+    "pub_types": [
+     "discussion",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "20667978",
+    "pmid": "20667978",
+    "pmcid": "PMC2992372",
+    "doi": "10.1096/fj.10-162230",
+    "year": "2010",
+    "first_publication_date": "2010-07-28",
+    "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+    "title": "Hypoxia-inducible factor regulates osteoclast-mediated bone resorption: role of angiopoietin-like 4.",
+    "abstract": "Hypoxia and the hypoxia-inducible factor (HIF) transcription factor regulate angiogenic-osteogenic coupling and osteoclast-mediated bone resorption. To determine how HIF might coordinate osteoclast and osteoblast function, we studied angiopoietin-like 4 (ANGPTL4), the top HIF target gene in an Illumina HumanWG-6 v3.0 48k array of normoxic vs. hypoxic osteoclasts differentiated from human CD14(+) monocytes (14.3-fold induction, P<0.0004). ANGPTL4 mRNA and protein were induced by 24 h at 2% O(2) in human primary osteoclasts, monocytes, and osteoblasts. ANGPTL4 protein was observed by immunofluorescence in osteoclasts and osteoblasts in vivo. Normoxic inducers of HIF (CoCl(2), desferrioxamine, and l-mimosine) and 100 ng/ml ANGPTL4 stimulated osteoclastic resorption 2- to 3-fold in assays of lacunar dentine resorption, without affecting osteoclast viability. Isoform-specific HIF-1α small interfering RNA ablated hypoxic induction of ANGPTL4 and of resorption, which was rescued by addition of exogenous ANGPTL4 (P<0.001). In the osteoblastic Saos2 cell line, ANGPTL4 caused a dose-dependent increase in proliferation (P<0.01, 100 ng/ml) and, at lower doses (1-25 ng/ml), mineralization. These results demonstrate that HIF is sufficient to enhance osteoclast-mediated bone resorption and that ANGPTL4 can compensate for HIF-1α deficiency with respect to stimulation of osteoclast activity and also augments osteoblast proliferation and differentiation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"MAGT1\" OR \"Immunodeficiency, X-linked, with magnesium defect, Epstein-Barr virus infection and neoplasia\" OR \"Congenital disorder of glycosylation 1CC\"",
+    "query.intr": "\"desferrioxamine B\" OR \"DFOB\" OR \"Deferoxamin\" OR \"deferoxamina\" OR \"deferoxamine\" OR \"deferoxaminum\" OR \"Deferrioxamine\" OR \"Desferoxamine b\" OR \"Desferrioxamine\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "aa28bab9c130499a3af2caa16ebe3df4668edb0040dafdd488e7ffcd6402fd40",
+   "fetched_at_utc": "2026-11-20T18:03:32Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

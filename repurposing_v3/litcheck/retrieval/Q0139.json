@@ -1,0 +1,435 @@
+{
+ "pair_id": "Q0139",
+ "gene": "MAGT1",
+ "intervention_id": "N:1161",
+ "intervention_name": "L-dopa",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9H0U3",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Implantation-associated protein",
+    "Magnesium transporter protein 1"
+   ],
+   "alternative_short": [
+    "IAP",
+    "MagT1"
+   ],
+   "recommended": "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1",
+   "recommended_short": [
+    "Oligosaccharyl transferase subunit MAGT1"
+   ]
+  },
+  "gene_synonyms": [
+   "IAG2"
+  ],
+  "uniprot_disorders": [
+   "Immunodeficiency, X-linked, with magnesium defect, Epstein-Barr virus infection and neoplasia",
+   "Congenital disorder of glycosylation 1CC"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:15765",
+  "chebi_label": "L-dopa",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "MAGT1",
+   "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1",
+   "IAG2",
+   "Oligosaccharyl transferase subunit MAGT1",
+   "Implantation-associated protein",
+   "Magnesium transporter protein 1"
+  ],
+  "intervention_terms": [
+   "L-dopa",
+   "Dopar",
+   "Inbrija",
+   "levodopa",
+   "Brocadopa",
+   "levodopum",
+   "Dihydroxy-L-phenylalanine",
+   "(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid",
+   "(-)-dopa"
+  ],
+  "condition_terms": [
+   "MAGT1",
+   "Immunodeficiency, X-linked, with magnesium defect, Epstein-Barr virus infection and neoplasia",
+   "Congenital disorder of glycosylation 1CC"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"MAGT1\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1\" OR \"IAG2\" OR \"Oligosaccharyl transferase subunit MAGT1\" OR \"Implantation-associated protein\" OR \"Magnesium transporter protein 1\") AND TITLE_ABS:(\"L-dopa\" OR \"Dopar\" OR \"Inbrija\" OR \"levodopa\" OR \"Brocadopa\" OR \"levodopum\" OR \"Dihydroxy-L-phenylalanine\" OR \"(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid\" OR \"(-)-dopa\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "64c784f46403123e957a46292fcf933389e2073d0642f395461b2bfebe680733",
+   "fetched_at_utc": "2026-11-20T17:56:45Z"
+  },
+  "q2": {
+   "query": "(\"MAGT1\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1\" OR \"IAG2\" OR \"Oligosaccharyl transferase subunit MAGT1\" OR \"Implantation-associated protein\" OR \"Magnesium transporter protein 1\") AND (\"L-dopa\" OR \"Dopar\" OR \"Inbrija\" OR \"levodopa\" OR \"Brocadopa\" OR \"levodopum\" OR \"Dihydroxy-L-phenylalanine\" OR \"(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid\" OR \"(-)-dopa\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 19,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "4a06c59d687ef06dd4a90b9b646ba7b51c541a6620192399881428714e61c5ef",
+   "fetched_at_utc": "2026-11-20T17:56:48Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39335357",
+    "pmid": "39335357",
+    "pmcid": "PMC11430011",
+    "doi": "10.3390/brainsci14090861",
+    "year": "2024",
+    "first_publication_date": "2024-08-26",
+    "journal": "Brain sciences",
+    "title": "The Neuroprotective and Anxiolytic Effects of Magnesium Sulfate on Retinal Dopaminergic Neurons in 6-OHDA-Induced Parkinsonian Rats: A Pilot Study.",
+    "abstract": "This study investigates the protective effects of magnesium sulfate on dopamine neurons in the retinas of rats with 6-hydroxydopamine (6-OHDA)-induced Parkinson's disease (PD). Rapidly progressing cognitive decline often precedes or coincides with the motor symptoms associated with PD. PD patients also frequently exhibit visual function abnormalities. However, the specific mechanisms underlying visual dysfunction in PD patients are not yet fully understood. Therefore, this study aims to investigate whether magnesium homeostasis affects dopaminergic neurons in the retina of PD rats. Thirty-six rats were divided into four groups: (1) control, (2) control with magnesium sulfate (control/MgSO4), (3) Parkinson's disease (PD), and (4) Parkinson's disease with magnesium sulfate (PD/MgSO4). The apomorphine-induced (APO) rotation test assessed the success of the PD models. The open-field experiment measured the rats' anxiety levels. Tyrosine hydroxylase (TH) and glutamate levels, indicators of dopamine neuron survival, were detected using immunofluorescence staining. Protein levels of solute carrier family 41 A1 (SCL41A1), magnesium transporter 1 (MagT1), and cyclin M2 (CNNM2) in the retina were analyzed using Western blot. Results showed that, compared to the PD group, rats in the PD/MgSO4 group had improved psychological states and motor performance at two and four weeks post-surgery. The PD/MgSO4 group also exhibited significantly higher TH fluorescence intensity in the left retinas and lower glutamate fluorescence intensity than the PD group. Additional experiments indicated that the protein levels of SLC41A1, MagT1, and CNNM2 were generally higher in the retinas of the PD/MgSO4 group, along with an increase in retinal magnesium ion content. This suggests that magnesium sulfate may reduce glutamate levels and protect dopamine neurons in the retina. Thus, magnesium sulfate might have therapeutic potential for visual functional impairments in PD patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41928441",
+    "pmid": "41928441",
+    "pmcid": "PMC13489513",
+    "doi": "10.1111/febs.70491",
+    "year": "2026",
+    "first_publication_date": "2026-04-02",
+    "journal": "The FEBS journal",
+    "title": "Ectopic Wnt6 expression induces twin-spot markings in the epidermis of the silkworm Bombyx mori - Potential molecular target to discover evolutionary mechanisms of adaptive body coloration in insects.",
+    "abstract": "Animal body color patterning, as a naturally selected adaptive trait, plays critical ecological roles (e.g., warning coloration and mimicry). These patterns develop through spatiotemporally precise effector gene expression (e.g., pigment synthetases), regulated by pattern genes. However, the key pattern genes and the underlying mechanisms that govern the formation of marking patterns remain poorly defined. This study investigated the silkworm mutant, multilunar (L), which exhibited twin-spot markings on sequential segments. We found that Wnt6 mRNA expression was significantly upregulated in the twin-spot epidermal region. The cuticular protein RR-1 motif 4 (CPR4) and cuticular protein RR-1 motif 38 (CPR38) promoters were identified as core cis-acting elements for epidermal specificity throughout larval development. CPR4-driven Wnt6 overexpression induced twin-spot markings on the epidermis of silkworm larvae, resembling the mutant L pattern, while exhibiting growth advantages compared with the CPR38-driven system. Ultrastructural analysis indicated that there was a positive correlation between epidermal bulge structures and the formation of twin spots. Mechanistically, quantitative real-time PCR (qRT-PCR) analysis confirmed that epidermis-specific overexpression of Wnt6 did not induce co-activation of coclustered Wnt members. Furthermore, the analysis results of RNA-seq and qRT-PCR suggest that Wnt6 may promote the formation of the twin-spot patterns by participating in hormone regulation, pigment production, and cell proliferation signaling pathways. This study, for the first time, establishes a heritable Wnt6 ectopic-expression system that induces a twin-spot phenotype resembling that of the mutant L, thereby providing a potential molecular target for elucidating the evolutionary mechanisms of adaptive body coloration in insects.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39125993",
+    "pmid": "39125993",
+    "pmcid": "PMC11312984",
+    "doi": "10.3390/ijms25158425",
+    "year": "2024",
+    "first_publication_date": "2024-08-01",
+    "journal": "International journal of molecular sciences",
+    "title": "The Role of Magnesium in Parkinson's Disease: Status Quo and Implications for Future Research.",
+    "abstract": "Neurodegenerative diseases represent an increasing economic, social, and, above all, medical burden worldwide. The second most prevalent disease in this category is Parkinson's disease, surpassed only by Alzheimer's. It is a treatable but still incurable systemic disease with a pathogenesis that has not yet been elucidated. Several theories are currently being developed to explain the causes and progression of Parkinson's disease. Magnesium is one of the essential macronutrients and is absolutely necessary for life as we know it. The magnesium cation performs several important functions in the cell in the context of energetic metabolism, substrate metabolism, cell signalling, and the regulation of the homeostasis of other ions. Several of these cellular processes have been simultaneously described as being disrupted in the development and progression of Parkinson's disease. The relationship between magnesium homeostasis and the pathogenesis of Parkinson's disease has received little scientific attention to date. The aim of this review is to summarise and critically evaluate the current state of knowledge on the possible role of magnesium in the pathogenesis of Parkinson's disease and to outline possible future directions for research in this area.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42450133",
+    "pmid": "42450133",
+    "pmcid": "PMC13362327",
+    "doi": "10.3390/ijms27135862",
+    "year": "2026",
+    "first_publication_date": "2026-06-29",
+    "journal": "International journal of molecular sciences",
+    "title": "Comparative Interactome Analysis Reveals Architectural Principles Governing K+ Channel Function in Cancer.",
+    "abstract": "Potassium (K+) channels have been frequently linked to cancer progression; however, their contribution varies across tumour types and experimental models. This heterogeneity indicates that gene-level characteristics such as expression, co-expression, or mutational status are inadequate for explaining channel involvement in oncogenic signalling. Here, we performed a cross-study comparison of experimentally validated K+ channel interactomes, we show that K+ channel regulation is highly context-dependent and does not exhibit conserved pan-cancer signatures. By directly comparing proximity-labeling and affinity-purification datasets across different K+ channel families, we identify a limited number of recurrent organizational architectures rather than universal signalling modules. KCa3.1 (encoded by KCNN4), Kir2.1 (KCNJ2), and TASK-1 (KCNK3) assemble signalling-permissive interactomes integrating adhesion complexes, junctional scaffolds, vesicular trafficking pathways, and receptor-associated signalling nodes. In contrast, Kv11.1 (encoded by KCNH2) displays an interactome predominantly enriched for proteostasis and endoplasmic reticulum-associated components, indicating a proteostasis-centered organizational profile with comparatively limited signalling integration. Kv1.3 (encoded by KCNA3), instead, consistently associates with mitochondrial and metabolism-linked proteins and functionally connects metabolic state to downstream transcriptional regulators, rather than regulating its own transcription. Higher-order intersection and pathway-specific analyses indicate that functional convergence across the above channels emerges from shared architectural principles rather than extensive molecular overlap. In conclusion, this study identifies interactome architecture as a central organizational level for understanding K+ channel function in cancer. The integration of pan-cancer gene-level analyses with systematic comparison of interaction architectures offers a coherent framework for interpreting the functional heterogeneity observed across channels, families, and tumor contexts. This perspective suggests that therapeutic strategies may benefit from targeting channel-centered network architectures rather than isolated channels alone, highlighting ion channels as structural components of broader signalling systems rather than solely bioelectrical regulators.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41026912",
+    "pmid": "41026912",
+    "pmcid": "PMC7619124",
+    "doi": "10.1152/physrev.00001.2024",
+    "year": "2026",
+    "first_publication_date": "2025-09-30",
+    "journal": "Physiological reviews",
+    "title": "The SLC-ome of membrane transport: from molecular discovery to physiology and clinical applications.",
+    "abstract": "Membrane transporters are essential for human health, mediating the movement of nutrients, electrolytes, metabolites, and other molecules across cellular and organellar membranes. Genes encoding these proteins account for approximately 5.2% of the human protein-coding genome. Nearly half of these belong to the solute carriers (SLC) supergroup, the largest class of membrane transport proteins, collectively termed the \"SLC-ome.\" The current SLC-ome comprises 464 SLCs organized into 76 SLC families, of which 24% (111 SLCs) remain orphan transporters with unknown or incompletely characterized function. An additional 52 SLC-like proteins bring the total to 516 membrane transport proteins. SLCs function as molecular gatekeepers, and their dysfunction contributes to a wide spectrum of human diseases, including cancer, diabetes, and immunological, cardiovascular, and neurodegenerative disorders. Pathological consequences of SLC defects include hypertension, hyperglycemia, hypercholesterolemia, nutritional deficiencies, metal ion imbalance, oxidative stress, and dysfunction of mitochondria, lysosomes, endoplasmic reticulum, and Golgi apparatus. In addition, genetic defects in SLCs are the cause of many rare diseases. Several SLCs require additional subunits to form functional heteromeric complexes, while others exhibit additional or alternative roles, such as acting as transceptors. In this review, we provide updated physiological, structural, mechanistic, and pharmacological insights for each of the 516 human SLC and SLC-like proteins. We also summarize their classification, structural architecture, transport mechanisms, and pharmaceutical relevance and present the most recent SLC gene nomenclature assignments approved by the HUGO Gene Nomenclature Committee (HGNC).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31187092",
+    "pmid": "31187092",
+    "pmcid": "PMC6557452",
+    "doi": "10.29245/2572.942x/2016/9.1102",
+    "year": "2016",
+    "first_publication_date": "2016-12-30",
+    "journal": "Journal of neurology & neuromedicine",
+    "title": "SLC41A1 and TRPM7 in magnesium homeostasis and genetic risk for Parkinson's disease.",
+    "abstract": "Parkinson's disease (PD) is a neurodegenerative disorder of the central nervous system with a clinically heterogeneous presentation that includes progressive loss of dopaminergic (DA) neurons in the substantia nigra. A minority of PD cases are familial and are caused by mutations in single genes. Most cases, however, are idiopathic PD, a complex multifactorial disorder with environmental and genetic contributors to etiology. Here, we first briefly summarize published evidence that among environmental contributors is dietary deficiency of magnesium. We then review genetic data suggesting that mutations in genes encoding two proteins contributing to cellular magnesium homeostasis confer risk for PD or other Parkinsonian conditions. First, the gene encoding magnesium transporter SLC41A1 is, among others, a candidate for the causative gene in the PARK16 locus where variation is associated with risk for idiopathic Parkinsonian disease. Studies of the function of SLC41A1 in animal models are needed to test whether this protein has a role in maintenance of dopaminergic neurons. Second, in a small study, a hypomorphic variant of TRPM7, a magnesium-permeable channel, was over-represented in cases of amyotrophic lateral sclerosis/ Parkinson dementia complex versus controls from the same ethnic group. Although this association was not detected in a second study, in zebrafish Trpm7 is necessary for terminal differentiation and reduction of toxin-sensitivity in dopaminergic neurons. Overall, epidemiological results support the possibility that mutations in genes relevant to magnesium homeostasis would alter PD risk, but deeper genetic analyses of PD patients are necessary to confirm whether SLC41A1 and TRPM7 are among such genes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26679946",
+    "pmid": "26679946",
+    "pmcid": "PMC4685952",
+    "doi": "10.1387/ijdb.150196lr",
+    "year": "2015",
+    "first_publication_date": "2015-01-01",
+    "journal": "The International journal of developmental biology",
+    "title": "TRPM channels and magnesium in early embryonic development.",
+    "abstract": "Magnesium (Mg(2+)) is the second most abundant cellular cation and is essential for all stages of life, from the early embryo to adult. Mg(2+) deficiency causes or contributes to many human diseases, including migraine headaches, Parkinson's disease, Alzheimer's disease, hypotension, type 2 diabetes mellitus and cardiac arrhythmias. Although the concentration of Mg(2+) in the extracellular environment can vary significantly, the total intracellular Mg(2+) concentration is actively maintained within a relatively narrow range (14 - 20 mM) via tight, yet poorly understood, regulation of intracellular Mg(2+)by Mg(2+) transporters and Mg(2+)-permeant ion channels. Recent studies have continued to add to the growing number of Mg(2+) transporters and ion channels involved in Mg(2+) homeostasis, including TRPM6 and TRPM7, members of the transient receptor potential (TRP) ion channel family. Mutations in TRPM6, including amino acid substitutions that prevent its heterooligomerization with TRPM7, occur in the rare autosomal-recessive disease hypomagnesemia with secondary hypocalcemia (HSH). Genetic ablation of either gene in mice results in early embryonic lethality, raising the question of whether these channels' capacity to mediate Mg(2+) influx plays an important role in embryonic development. Here we review what is known of the function of Mg(2+) in early development and summarize recent findings regarding the function of the TRPM6 and TRPM7 ion channels during embryogenesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37015912",
+    "pmid": "37015912",
+    "pmcid": "PMC10073301",
+    "doi": "10.1038/s41419-023-05737-9",
+    "year": "2023",
+    "first_publication_date": "2023-04-04",
+    "journal": "Cell death & disease",
+    "title": "Astrocytes express aberrant immunoglobulins as putative gatekeeper of astrocytes to neuronal progenitor conversion.",
+    "abstract": "Using multi-omics analyses including RNAseq, RT-PCR, RACE-PCR, and shotgun proteomic with enrichment strategies, we demonstrated that newborn rat astrocytes produce neural immunoglobulin constant and variable heavy chains as well as light chains. However, their edification is different from the ones found in B cells and they resemble aberrant immunoglobulins observed in several cancers. Moreover, the complete enzymatic V(D)J recombination complex has also been identified in astrocytes. In addition, the constant heavy chain is also present in adult rat astrocytes, whereas in primary astrocytes from human fetus we identified constant and variable kappa chains as well as the substitution lambda chains known to be involved in pre-B cells. To gather insights into the function of these neural IgGs, CRISPR-Cas9 of IgG2B constant heavy chain encoding gene (Igh6), IgG2B overexpression, proximal labeling of rat astrocytes IgG2B and targets identification through 2D gels were performed. In Igh6 KO astrocytes, overrepresentation of factors involved in hematopoietic cells, neural stem cells, and the regulation of neuritogenesis have been identified. Moreover, overexpression of IgG2B in astrocytes induces the CRTC1-CREB-BDNF signaling pathway known to be involved in gliogenesis, whereas Igh6 KO triggers the BMP/YAP1/TEAD3 pathway activated in astrocytes dedifferentiation into neural progenitors. Proximal labeling experiments revealed that IgG2B is N-glycosylated by the OST complex, addressed to vesicle membranes containing the ATPase complex, and behaves partially like CD98hc through its association with LAT1. These experiments also suggest that proximal IgG2B-LAT1 interaction occurs concomitantly with MACO-1 and C2CD2L, at the heart of a potentially novel cell signaling platform. Finally, we demonstrated that these chains are synthesized individually and associated to recognize specific targets. Indeed, intermediate filaments Eif4a2 and Pdia6 involved in astrocyte fate constitute targets for these neural IgGs. Taken together, we hypothese that neural aberrant IgG chains may act as gatekeepers of astrocytes' fate.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR260984",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.21203/rs.3.rs-122015/v2",
+    "year": "2021",
+    "first_publication_date": "2021-01-04",
+    "journal": "Research Square",
+    "title": "Bioinformatics analysis of expression profiling by high throughput sequencing for identification of potential key genes among SARS-CoV-2/COVID 19",
+    "abstract": "Abstract Severe acute respiratory syndrome corona virus 2 (SARS-CoV-2) is pandemic recently emerged and is rapidly spreading in humans. However, the precise molecular mechanisms of the advancement and progression of SARS-CoV-2 infection remain unclear. The current investigation attempted to identify and functionally analyze the differentially expressed genes (DEGs) between SARS-CoV-2 infection and mock by using comprehensive bioinformatics analyses. The GSE148729 expression profiling by high throughput sequencing was downloaded from the Gene Expression Omnibus (GEO) and analyzed using the limma package in R software to identify DEGs. Pathway and gene ontology (GO) enrichment analysis of the up and down regulated genes were performed in ToppGene. The HIPPIE database was used to evaluate the interactions of up and down regulated genes and to construct a protein-protein interaction (PPI) network using Cytoscape software. Hub genes were selected using the Network Analyzer plugin. Subsequently, extensive target prediction and network analyses methods were used to assess, target gene - miRNA regulatory network and target gene - TF regulatory network. Receiver operating characteristic (ROC) analysis was utilized for validation. A total of 928 DEGs (461 up regulated genes and 467 down regulated genes) were identified between SARS-CoV-2 infection and mock samples. The Pathway enrichment analysis results showed that these up and down regulated genes were significantly enriched in cytokine-cytokine receptor interaction, and ascorbate and aldarate metabolism. Several significant GO terms, including the response to biotic stimulus and oxoacid metabolic process, were identified as being closely associated with these up and down regulated genes. The top hub genes and target genes were screened and included JUN, FBXO6, PCLAF, CFTR, TXNIP, PMAIP1, BRI3BP, FAHD1, PROX1, CXCL11, SERHL2 and CFI. ROC curve analysis showed that messenger RNA levels of these ten genes (DDX58, IFITM2, IRF1, PML, SAMHD1, ACSS1, CYP2U1, DDC, PNMT and UGT2A3) exhibited better diagnostic efficiency for SARS-CoV-2 infection and mock. The current investigation identified a series of key genes and pathways that may be involved in the progression of SARS-CoV-2 infection, providing a new understanding of the underlying molecular mechanisms of SARS-CoV-2 infection.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28376414",
+    "pmid": "28376414",
+    "pmcid": "PMC5693237",
+    "doi": "10.1016/j.drugalcdep.2017.01.030",
+    "year": "2017",
+    "first_publication_date": "2017-03-18",
+    "journal": "Drug and alcohol dependence",
+    "title": "Transcriptomic profiling of the ventral tegmental area and nucleus accumbens in rhesus macaques following long-term cocaine self-administration.",
+    "abstract": "Background The behavioral consequences associated with addiction are thought to arise from drug-induced neuroadaptation. The mesolimbic system plays an important initial role in this process, and while the dopaminergic system specifically has been strongly interrogated, a complete understanding of the broad transcriptomic effects associated with cocaine use remains elusive. Methods Using next generation sequencing approaches, we performed a comprehensive evaluation of gene expression differences in the ventral tegmental area and nucleus accumbens of rhesus macaques that had self-administered cocaine for roughly 100days and saline-yoked controls. During self-administration, the monkeys increased daily consumption of cocaine until almost the maximum number of injections were taken within the first 15min of the one hour session for a total intake of 3mg/kg/day. Results We confirm the centrality of dopaminergic differences in the ventral tegmental area, but in the nucleus accumbens we see the strongest evidence for an inflammatory response and large scale chromatin remodeling. Conclusions These findings suggest an expanded understanding of the pathology of cocaine addiction with the potential to lead to the development of alternative treatment strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37596638",
+    "pmid": "37596638",
+    "pmcid": "PMC10439657",
+    "doi": "10.1186/s12951-023-02017-8",
+    "year": "2023",
+    "first_publication_date": "2023-08-19",
+    "journal": "Journal of nanobiotechnology",
+    "title": "The current status of stimuli-responsive nanotechnologies on orthopedic titanium implant surfaces.",
+    "abstract": "With the continuous innovation and breakthrough of nanomedical technology, stimuli-responsive nanotechnology has been gradually applied to the surface modification of titanium implants to achieve brilliant antibacterial activity and promoted osteogenesis. Regarding to the different physiological and pathological microenvironment around implants before and after surgery, these surface nanomodifications are designed to respond to different stimuli and environmental changes in a timely, efficient, and specific way/manner. Here, we focus on the materials related to stimuli-responsive nanotechnology on titanium implant surface modification, including metals and their compounds, polymer materials and other materials. In addition, the mechanism of different response types is introduced according to different activation stimuli, including magnetic, electrical, photic, radio frequency and ultrasonic stimuli, pH and enzymatic stimuli (the internal stimuli). Meanwhile, the associated functions, potential applications and developing prospect were discussion.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38020233",
+    "pmid": "38020233",
+    "pmcid": "PMC10664085",
+    "doi": "10.1093/rb/rbad095",
+    "year": "2023",
+    "first_publication_date": "2023-11-01",
+    "journal": "Regenerative biomaterials",
+    "title": "Magnesium-based alloys with adapted interfaces for bone implants and tissue engineering.",
+    "abstract": "Magnesium and its alloys are one of the most used materials for bone implants and tissue engineering. They are characterized by numerous advantages such as biodegradability, high biocompatibility and mechanical properties with values close to the human bone. Unfortunately, the implant surface must be adequately tuned, or Mg-based alloys must be alloyed with other chemical elements due to their increased corrosion effect in physiological media. This article reviews the clinical challenges related to bone repair and regeneration, classifying bone defects and presenting some of the most used and modern therapies for bone injuries, such as Ilizarov or Masquelet techniques or stem cell treatments. The implant interface challenges are related to new bone formation and fracture healing, implant degradation and hydrogen release. A detailed analysis of mechanical properties during implant degradation is extensively described based on different literature studies that included in vitro and in vivo tests correlated with material properties' characterization. Mg-based trauma implants such as plates and screws, intramedullary nails, Herbert screws, spine cages, rings for joint treatment and regenerative scaffolds are presented, taking into consideration their manufacturing technology, the implant geometrical dimensions and shape, the type of in vivo or in vitro studies and fracture localization. Modern technologies that modify or adapt the Mg-based implant interfaces are described by presenting the main surface microstructural modifications, physical deposition and chemical conversion coatings. The last part of the article provides some recommendations from a translational perspective, identifies the challenges associated with Mg-based implants and presents some future opportunities. This review outlines the available literature on trauma and regenerative bone implants and describes the main techniques used to control the alloy corrosion rate and the cellular environment of the implant.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "22342633",
+    "pmid": "22342633",
+    "pmcid": "PMC3590070",
+    "doi": "10.1016/j.ejmg.2011.12.010",
+    "year": "2012",
+    "first_publication_date": "2012-01-25",
+    "journal": "European journal of medical genetics",
+    "title": "Clinical review of genetic epileptic encephalopathies.",
+    "abstract": "Seizures are a frequently encountered finding in patients seen for clinical genetics evaluations. The differential diagnosis for the cause of seizures is quite diverse and complex, and more than half of all epilepsies have been attributed to a genetic cause. Given the complexity of such evaluations, we highlight the more common causes of genetic epileptic encephalopathies and emphasize the usefulness of recent technological advances. The purpose of this review is to serve as a practical guide for clinical geneticists in the evaluation and counseling of patients with genetic epileptic encephalopathies. Common syndromes will be discussed, in addition to specific seizure phenotypes, many of which are refractory to anti-epileptic agents. Divided by etiology, we overview the more common causes of infantile epileptic encephalopathies, channelopathies, syndromic, metabolic, and chromosomal entities. For each condition, we will outline the diagnostic evaluation and discuss effective treatment strategies that should be considered.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29759730",
+    "pmid": "29759730",
+    "pmcid": "PMC6366999",
+    "doi": "10.1016/j.biomaterials.2018.05.003",
+    "year": "2018",
+    "first_publication_date": "2018-05-04",
+    "journal": "Biomaterials",
+    "title": "Citrate chemistry and biology for biomaterials design.",
+    "abstract": "Leveraging the multifunctional nature of citrate in chemistry and inspired by its important role in biological tissues, a class of highly versatile and functional citrate-based materials (CBBs) has been developed via facile and cost-effective polycondensation. CBBs exhibiting tunable mechanical properties and degradation rates, together with excellent biocompatibility and processability, have been successfully applied in vitro and in vivo for applications ranging from soft to hard tissue regeneration, as well as for nanomedicine designs. We summarize in the review, chemistry considerations for CBBs design to tune polymer properties and to introduce functionality with a focus on the most recent advances, biological functions of citrate in native tissues with the new notion of degradation products as cell modulator highlighted, and the applications of CBBs in wound healing, nanomedicine, orthopedic, cardiovascular, nerve and bladder tissue engineering. Given the expansive evidence for citrate's potential in biology and biomaterial science outlined in this review, it is expected that citrate based materials will continue to play an important role in regenerative engineering.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"MAGT1\" OR \"Immunodeficiency, X-linked, with magnesium defect, Epstein-Barr virus infection and neoplasia\" OR \"Congenital disorder of glycosylation 1CC\"",
+    "query.intr": "\"L-dopa\" OR \"Dopar\" OR \"Inbrija\" OR \"levodopa\" OR \"Brocadopa\" OR \"levodopum\" OR \"Dihydroxy-L-phenylalanine\" OR \"(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid\" OR \"(-)-dopa\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ebc3665640db283682b6a5c82b8b018e288005731ade035255798bf520608d27",
+   "fetched_at_utc": "2026-11-20T17:56:48Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

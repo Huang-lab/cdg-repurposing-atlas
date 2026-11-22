@@ -1,0 +1,440 @@
+{
+ "pair_id": "Q0073",
+ "gene": "CHSY1",
+ "intervention_id": "N:1571",
+ "intervention_name": "vitamin D3",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q86X52",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Chondroitin glucuronyltransferase 1",
+    "Chondroitin synthase 1",
+    "Glucuronosyl-N-acetylgalactosaminyl-proteoglycan 4-beta-N-acetylgalactosaminyltransferase 1",
+    "N-acetylgalactosaminyl-proteoglycan 3-beta-glucuronosyltransferase 1",
+    "N-acetylgalactosaminyltransferase 1"
+   ],
+   "alternative_short": [
+    "ChSy-1"
+   ],
+   "recommended": "Chondroitin sulfate synthase 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "CHSY",
+   "CSS1",
+   "KIAA0990"
+  ],
+  "uniprot_disorders": [
+   "Temtamy preaxial brachydactyly syndrome"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28940",
+  "chebi_label": "calciol",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "CHSY1",
+   "Chondroitin sulfate synthase 1",
+   "CHSY",
+   "CSS1",
+   "KIAA0990",
+   "Chondroitin glucuronyltransferase 1",
+   "Chondroitin synthase 1",
+   "Glucuronosyl-N-acetylgalactosaminyl-proteoglycan 4-beta-N-acetylgalactosaminyltransferase 1",
+   "N-acetylgalactosaminyl-proteoglycan 3-beta-glucuronosyltransferase 1",
+   "N-acetylgalactosaminyltransferase 1",
+   "ChSy-1"
+  ],
+  "intervention_terms": [
+   "vitamin D3",
+   "calciol",
+   "cholecalciferol",
+   "Zymad",
+   "Calceos",
+   "Calci-d",
+   "Delta-D",
+   "Desunin",
+   "Thorens"
+  ],
+  "condition_terms": [
+   "CHSY1",
+   "Temtamy preaxial brachydactyly syndrome"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"CHSY1\" OR \"Chondroitin sulfate synthase 1\" OR \"CHSY\" OR \"CSS1\" OR \"KIAA0990\" OR \"Chondroitin glucuronyltransferase 1\" OR \"Chondroitin synthase 1\" OR \"Glucuronosyl-N-acetylgalactosaminyl-proteoglycan 4-beta-N-acetylgalactosaminyltransferase 1\" OR \"N-acetylgalactosaminyl-proteoglycan 3-beta-glucuronosyltransferase 1\" OR \"N-acetylgalactosaminyltransferase 1\" OR \"ChSy-1\") AND TITLE_ABS:(\"vitamin D3\" OR \"calciol\" OR \"cholecalciferol\" OR \"Zymad\" OR \"Calceos\" OR \"Calci-d\" OR \"Delta-D\" OR \"Desunin\" OR \"Thorens\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7ab62b6e3b7fdc7ad043b9979a4f1bfdb5421a44804a3c5b126ea3691478abdb",
+   "fetched_at_utc": "2026-11-20T17:52:39Z"
+  },
+  "q2": {
+   "query": "(\"CHSY1\" OR \"Chondroitin sulfate synthase 1\" OR \"CHSY\" OR \"CSS1\" OR \"KIAA0990\" OR \"Chondroitin glucuronyltransferase 1\" OR \"Chondroitin synthase 1\" OR \"Glucuronosyl-N-acetylgalactosaminyl-proteoglycan 4-beta-N-acetylgalactosaminyltransferase 1\" OR \"N-acetylgalactosaminyl-proteoglycan 3-beta-glucuronosyltransferase 1\" OR \"N-acetylgalactosaminyltransferase 1\" OR \"ChSy-1\") AND (\"vitamin D3\" OR \"calciol\" OR \"cholecalciferol\" OR \"Zymad\" OR \"Calceos\" OR \"Calci-d\" OR \"Delta-D\" OR \"Desunin\" OR \"Thorens\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 16,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "07f414af64fc34fe78609e209dc2f4193aadc96b855d156f65ce9af6fc035f86",
+   "fetched_at_utc": "2026-11-20T17:52:47Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42254897",
+    "pmid": "42254897",
+    "pmcid": "PMC13233366",
+    "doi": "10.3389/fvets.2026.1836155",
+    "year": "2026",
+    "first_publication_date": "2026-05-21",
+    "journal": "Frontiers in veterinary science",
+    "title": "Effects of dietary Chaihu-Shugan-San on egg production performance, egg quality, and hepatic lipid metabolism of late-laying hens.",
+    "abstract": "This study aimed to evaluate the effects of Chaihu-Shugan-San (CSS) on egg production, egg quality, ovarian development, serum lipid levels, liver function, and hepatic lipid metabolism in laying hens. A total of 480 67-week-old laying hens (Jinghong No. 1) were randomly assigned to four groups. Each group comprised eight replicates of 15 hens. A basal diet was fed to the control group (CON), and a basal diet supplemented with 0.5% (CSS1), 1.5% (CSS2), or 2.5% CSS (CSS3) was fed to the other groups, respectively. The trial lasted 8 weeks. The results showed a significant increase in the egg-laying rate of the CSS2 group by 6.80% than the CON group (p < 0.05). Haugh unit was 9.34%, 10.45%, and 7.97% higher in the CSS1, CSS2, and CSS3 groups than in the CON group (p < 0.05). Eggshell thickness of the CSS2 group was found to be 38.68% greater than the CON group (p < 0.05). The oviduct index was enhanced by 31.53%, 19.70%, and 26.89% in the CSS1, CSS2, and CSS3, respectively (p < 0.05). The hens in the CSS2 and CSS3 groups displayed a greater number of SYF, at 71.73% and 52.43% (p < 0.05). The serum triglyceride (TG) levels demonstrated a significant increase in the CSS2 group, with 40.15% (p < 0.05). The identification of 1,826 and 1,828 lipid compounds in the CON and CSS groups, respectively, was indicated by lipidomics analysis. 175 differential lipids (SDLs) were upregulated and 60 SDLs were downregulated significantly. Kyoto Encyclopedia of Genes and Genomes (KEGG) topological analysis indicated that SDLs in the liver were primarily enriched in the metabolism of glycerophospholipid, glycerolipid, and glycine, serine, and threonine. In conclusion, dietary CSS supplementation improves egg-laying rate and egg quality during the late-laying period, while reducing liver fat accumulation. Dietary level of 1.5% is recommend. The reason may be due to its effects on hepatic lipid profile and metabolism, especially through glycerophospholipid and glyceride metabolism pathways.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41278200",
+    "pmid": "41278200",
+    "pmcid": "PMC12634604",
+    "doi": "10.3389/fcell.2025.1661846",
+    "year": "2025",
+    "first_publication_date": "2025-11-07",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "ER-resident proteins are key players in cartilage and bone homeostasis.",
+    "abstract": "Hyaline cartilage is essential for bone formation and joint function. It contains a dense extracellular matrix that is produced in the ER of chondrocytes. Therefore, the ER contains a complex machinery of enzymes including chaperones, glycosyltransferases and hydroxylases that control folding, modification and secretion of newly synthesized matrix proteins. Loss or malfunction of ER-resident chaperones and proteins leads to misfolding and accumulation of matrix proteins in the ER. This causes ER stress and disrupts crucial cellular processes including chondrocyte differentiation, signaling and matrix production. During skeletal development, deficiency of ER chaperones disrupts cartilage and bone formation by impairing the folding and maturation of collagens and other matrix proteins, causing chondrodysplasia, pseudoachondroplasia and other skeletal diseases. Loss of ER-resident chaperones also impairs the integrity and stability of the cartilage matrix, promoting its degeneration during osteoarthritis. Due to the complexity of the ER protein processing machinery, the specific roles of ER-resident proteins in cartilage and bone homeostasis largely remain elusive. This review provides an overview of the most common ER-resident proteins and our current understanding of their function in cartilage homeostasis and disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41450614",
+    "pmid": "41450614",
+    "pmcid": "PMC12731290",
+    "doi": "10.1016/j.aninu.2025.06.011",
+    "year": "2025",
+    "first_publication_date": "2025-10-28",
+    "journal": "Animal nutrition (Zhongguo xu mu shou yi xue hui)",
+    "title": "Multi-omics analysis revealed coordinated responses of rumen microbiota and epithelium of goats to dietary supplementation of glucosamine selenium.",
+    "abstract": "Selenium (Se) is one of the essential trace elements for ruminants. The impact of varying dietary Se levels on rumen epithelium and microbiota remains inadequately studied. This study used multi-omics techniques to investigate the coordinated response of rumen microbiota and epithelium to dietary glucosamine selenium (GASe) supplementation. Sixty female Wanlin White goats (19.90 ± 2.00 kg) at 4 months of age were randomly divided into 4 groups with 15 replications of 1 goat each. Goats in the control (CON), and the low (L), medium (M) and high does (H) groups were supplemented GASe at 0, 0.6, 1.2 and 2.4 mg Se/kg, respectively. After a 60-d feeding trial, 5 goats per group were randomly selected for slaughter and sampling. The results showed that average daily gain, rumen papilla length, and glutathione peroxidase (GPx) activity in the L group were significantly higher than those in the CON and H groups (quadratic; P < 0.05). Microbial analysis revealed that unclassified_Christensenellaceae (quadratic) had higher (P < 0.05) abundances in the L group and showed significant positive correlations with rumen papilla length and GPx activity (P < 0.05). In contrast, the abundances of pathogenic Campylobacter were highest in the H group (linear or quadratic; P < 0.05). Weighted gene co-expression network analysis (WGCNA) identified the gene module MEturquoise and the compound module ME6 as significantly associated with papilla length and GPx activity (P < 0.05). Genes in the MEturquoise module were enriched in ribosome, oxidative phosphorylation, RNA polymerase, and nucleotide sugar biosynthesis pathways, while the ME6 module was mainly associated with amino acid and nucleotide metabolism. Multi-omics analysis revealed that metabolic responses bridged transcriptional regulation and microbial dynamics. Additionally, 2 microbiota-derived substances, actinorhodin and dimethylpropiothetin, were significantly associated with papilla length and GPx activity (P < 0.05). In conclusion, an appropriate amount of GASe can improve goat growth performance, promote rumen epithelial growth and health by enhancing cellular metabolism and increasing beneficial bacteria abundance. However, excessive GASe supplementation may reduce rumen epithelial antioxidative and metabolic capacities, and promote pathogenic bacteria proliferation. Furthermore, this study demonstrates that metabolites mediate the coordinated response of the rumen microbiota and host to dietary GASe supplementation. Supplementation of 0.598 to 0.832 mg Se/kg GASe in the diet is recommended for goats.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34634711",
+    "pmid": "34634711",
+    "pmcid": "PMC8517201",
+    "doi": "10.1016/j.psj.2021.101465",
+    "year": "2021",
+    "first_publication_date": "2021-09-03",
+    "journal": "Poultry science",
+    "title": "Effect of dietary serine supplementation on performance, egg quality, serum indices, and ileal mucosal immunity in laying hens fed a low crude protein diet.",
+    "abstract": "This study was designed to evaluate the effect of dietary Ser on performance, egg quality, serum indices, and ileal mucosal immunity in laying hens fed low crude protein (LCP), essential amino acids (EAA) balanced diets. A total of 480 Hy-Line Brown layers at 24 wk of age were randomly assigned into 5 dietary treatments with 8 replicates of 12 birds each. Treatments included a control diet (16.49% CP), and 4 LCP, EAA balanced diets (14.05% CP) supplemented with 0, 0.114%, 0.306%, 0.498% L-Ser, respectively. Dietary Ser supplementation linearly increased hen-day egg production (HDEP; P < 0.05) and decreased feed-to-egg ratio (P < 0.05) among LCP groups from wk 6 to 10, and the optimal HDEP of layers occurred at Ser level of 0.498%. At the end of wk 10, birds in the control had higher albumen height and thick white proportion than those fed the LCP diet without Ser addition (P < 0.05), and presented a lower yolk color score than all LCP groups (P < 0.05). Among LCP groups, serum total protein and globulin contents were significantly increased by dietary Ser addition at the levels of 0.306% and 0.498% (P < 0.05), and had a linear response to the supplemental Ser levels (P < 0.05). Furthermore, dietary 0.498% Ser supplementation significantly increased serum immunoglobulin G and immunoglobulin M contents (P < 0.05) and up-regulated the expression of mucin 2, secretory immunoglobulin A, and relevant glycosyltransferases of O-glycosylation in ileal mucosa (P < 0.05). The increased expression of proinflammatory cytokines IFN-γ and IL-1β induced by LCP diets (P < 0.05) was reversed following 0.498% Ser addition (P < 0.05). Collectively, dietary CP reduction by 2.44% could maintain the productive performance of layers when it was fortified with certain EAA, though poor albumen quality, and ileal inflammation were occurred. The addition of Ser to LCP diets improved performance probably through enhancing humoral and ileal mucosal immunity and attenuating the ileal inflammation of layers.",
+    "has_abstract": true,
+    "pub_types": [
+     "Randomized Controlled Trial, Veterinary",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35069912",
+    "pmid": "35069912",
+    "pmcid": "PMC8771523",
+    "doi": "10.7150/jca.62683",
+    "year": "2022",
+    "first_publication_date": "2022-01-01",
+    "journal": "Journal of Cancer",
+    "title": "Role of Metabolic Reprogramming of Long non-coding RNA in Clear Cell Renal Cell Carcinoma.",
+    "abstract": "Renal cell carcinoma (RCC), one of the most frequent cancers, is a \"classical\" malignancy characterized by metabolic reprogramming. Clear cell renal cell carcinoma (ccRCC) is its most common histopathological subtype. Long-stranded non-coding ribonucleic acids (LncRNAs) are regulatory RNA molecules with limited protein-coding capacity and evolutionary conservation. Recent studies have revealed that lncRNAs can broadly regulate the metabolic reprogramming of ccRCC and its malignant transformation. However, there are few studies on lncRNAs regulating the metabolism of ccRCC, and the specific mechanisms are unknown. Therefore, this paper summarizes the regulatory mechanisms of lncRNAs in the metabolism of ccRCC, especially in the pathways of glycolysis, mitochondrial function, glutamine and lipid metabolism, cellular mechanisms, interactions with other molecules, specific scientific and clinic implications and applications to provide a basis for early clinical diagnosis, prediction and treatment. We also discuss the clinical application and challenges of targeting lncRNAs in ccRCC metabolism.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32650369",
+    "pmid": "32650369",
+    "pmcid": "PMC7404182",
+    "doi": "10.3390/ijms21144816",
+    "year": "2020",
+    "first_publication_date": "2020-07-08",
+    "journal": "International journal of molecular sciences",
+    "title": "Comparative Analysis, Structural Insights, and Substrate/Drug Interaction of CYP128A1 in Mycobacterium tuberculosis.",
+    "abstract": "Cytochrome P450 monooxygenases (CYPs/P450s) are well known for their role in organisms' primary and secondary metabolism. Among 20 P450s of the tuberculosis-causing Mycobacterium tuberculosis H37Rv, CYP128A1 is particularly important owing to its involvement in synthesizing electron transport molecules such as menaquinone-9 (MK9). This study employs different in silico approaches to understand CYP128 P450 family's distribution and structural aspects. Genome data-mining of 4250 mycobacterial species has revealed the presence of 2674 CYP128 P450s in 2646 mycobacterial species belonging to six different categories. Contrast features were observed in the CYP128 gene distribution, subfamily patterns, and characteristics of the secondary metabolite biosynthetic gene cluster (BGCs) between M. tuberculosis complex (MTBC) and other mycobacterial category species. In all MTBC species (except one) CYP128 P450s belong to subfamily A, whereas subfamily B is predominant in another four mycobacterial category species. Of CYP128 P450s, 78% was a part of BGCs with CYP124A1, or together with CYP124A1 and CYP121A1. The CYP128 family ranked fifth in the conservation ranking. Unique amino acid patterns are present at the EXXR and CXG motifs. Molecular dynamic simulation studies indicate that the CYP128A1 bind to MK9 with the highest affinity compared to the azole drugs analyzed. This study provides comprehensive comparative analysis and structural insights of CYP128A1 in M. tuberculosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36182918",
+    "pmid": "36182918",
+    "pmcid": "PMC9526277",
+    "doi": "10.1186/s11556-022-00304-1",
+    "year": "2022",
+    "first_publication_date": "2022-10-01",
+    "journal": "European review of aging and physical activity : official journal of the European Group for Research into Elderly and Physical Activity",
+    "title": "Heavy-load exercise in older adults activates vasculogenesis and has a stronger impact on muscle gene expression than in young adults.",
+    "abstract": "Background A striking effect of old age is the involuntary loss of muscle mass and strength leading to sarcopenia and reduced physiological functions. However, effects of heavy-load exercise in older adults on diseases and functions as predicted by changes in muscle gene expression have been inadequately studied. Methods Thigh muscle global transcriptional activity (transcriptome) was analyzed in cohorts of older and younger adults before and after 12-13 weeks heavy-load strength exercise using Affymetrix microarrays. Three age groups, similarly trained, were compared: younger adults (age 24 ± 4 years), older adults of average age 70 years (Oslo cohort) and above 80 years (old BSU cohort). To increase statistical strength, one of the older cohorts was used for validation. Ingenuity Pathway analysis (IPA) was used to identify predicted biological effects of a gene set that changed expression after exercise, and Principal Component Analysis (PCA) was used to visualize differences in muscle gene expressen between cohorts and individual participants as well as overall changes upon exercise. Results Younger adults, showed few transcriptome changes, but a marked, significant impact was observed in persons of average age 70 years and even more so in persons above 80 years. The 249 transcripts positively or negatively altered in both cohorts of older adults (q-value < 0.1) were submitted to gene set enrichment analysis using IPA. The transcripts predicted increase in several aspects of \"vascularization and muscle contractions\", whereas functions associated with negative health effects were reduced, e.g., \"Glucose metabolism disorder\" and \"Disorder of blood pressure\". Several genes that changed expression after intervention were confirmed at the genome level by containing single nucleotide variants associated with handgrip strength and muscle expression levels, e.g., CYP4B1 (p = 9.2E-20), NOTCH4 (p = 9.7E-8), and FZD4 (p = 5.3E-7). PCA of the 249 genes indicated a differential pattern of muscle gene expression in young and elderly. However, after exercise the expression patterns in both young and old BSU cohorts were changed in the same direction for the vast majority of participants. Conclusions The positive impact of heavy-load strength training on the transcriptome increased markedly with age. The identified molecular changes translate to improved vascularization and muscular strength, suggesting highly beneficial health effects for older adults.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32015399",
+    "pmid": "32015399",
+    "pmcid": "PMC6997457",
+    "doi": "10.1038/s41598-020-58568-5",
+    "year": "2020",
+    "first_publication_date": "2020-02-03",
+    "journal": "Scientific reports",
+    "title": "Arterial Medial Calcification through Enhanced small Extracellular Vesicle Release in Smooth Muscle-Specific Asah1 Gene Knockout Mice.",
+    "abstract": "Arterial medial calcification (AMC) involves an increased small extracellular vesicle (sEV) secretion and apatite calcium precipitation in the arterial wall. The mechanisms mediating AMC remain poorly understood. In the present study, smooth muscle-specific acid ceramidase (Ac) gene knockout mice (Asah1fl/fl/SMCre) were used to demonstrate the role of lysosomal ceramide signaling pathway in AMC. Asah1fl/fl/SMCre mice were found to have more severe AMC in both aorta and coronary arteries compared to their littermates (Asah1fl/fl/SMwt and WT/WT mice) after receiving a high dose vitamin D. These mice also had pronounced upregulation of osteopontin and RUNX2 (osteogenic markers), CD63, AnX2 (sEV markers) and ALP expression (mineralization marker) in the arterial media. In cultured coronary arterial smooth muscle cells (CASMCs) from Asah1fl/fl/SMCre mice, high dose of Pi led to a significantly increased calcium deposition, phenotypic change and sEV secretion compared to WT CASMCs, which was associated with reduced lysosome-multivesicular body (MVB) interaction. Also, GW4869, sEV release inhibitor decreased sEV secretion and calcification in these cells. Lysosomal transient receptor potential mucolipin 1 (TRPML1) channels regulating lysosome interaction with MVBs were found remarkably inhibited in Asah1fl/fl/SMCre CASMCs as shown by GCaMP3 Ca2+ imaging and Port-a-Patch patch clamping of lysosomes. Lysosomal Ac in SMCs controls sEV release by regulating lysosomal TRPML1 channel activity and lysosome-MVB interaction, which importantly contributes to phenotypic transition and AMC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29566008",
+    "pmid": "29566008",
+    "pmcid": "PMC5863960",
+    "doi": "10.1371/journal.pone.0193499",
+    "year": "2018",
+    "first_publication_date": "2018-03-22",
+    "journal": "PloS one",
+    "title": "Genomic and transcriptomic comparison of allergen and silver nanoparticle-induced mast cell degranulation reveals novel non-immunoglobulin E mediated mechanisms.",
+    "abstract": "Mast cells represent a crucial cell type in host defense; however, maladaptive responses are contributing factors in the pathogenesis of allergic diseases. Previous work in our laboratory has shown that exposure to silver nanoparticles (AgNPs) results in mast cell degranulation via a non-immunoglobulin E (IgE) mechanism. In this study, we utilized a systems biology approach to identify novel genetic factors playing a role in AgNP-induced mast cell degranulation compared to the classical activation by antigen-mediated FcεRI crosslinking. Mast cell degranulation was assessed in bone marrow-derived mast cells isolated from 23 strains of mice following exposure to AgNPs or FcεRI crosslinking with dinitrophenyl (DNP). Utilizing strain-dependent mast cell degranulation, an association mapping study identified 3 chromosomal regions that were significantly associated with mast cell degranulation by AgNP and one non-overlapping region associated with DNP-mediated degranulation. Two of the AgNP-associated regions correspond to genes previously reported to be associated with allergic disorders (Trac2 on chromosome 1 and Traf6 on chromosome 2) and an uncharacterized gene identified on chromosome 1 (Fam126b). In conjunction, RNA-sequencing performed on mast cells from the high and low responder strains revealed 3754 and 34 differentially expressed genes that were unique to DNP and AgNP exposures, respectively. Select candidate genes include Ptger4, a gene encoding a G-protein coupled receptor in addition to a multifunctional adaptor protein, Txnip, that may be driving mast cell degranulation by AgNP. Taken together, we identified novel genes that have not been previously shown to play a role in nanoparticle-mediated mast cell activation. With further functional evaluation in the future, these genes may be potential therapeutic targets in the treatment of non-IgE mediated mast cell-linked disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37627623",
+    "pmid": "37627623",
+    "pmcid": "PMC10451948",
+    "doi": "10.3390/antiox12081628",
+    "year": "2023",
+    "first_publication_date": "2023-08-17",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Roles of Oxidative Stress in Synaptic Dysfunction and Neuronal Cell Death in Alzheimer's Disease.",
+    "abstract": "Alzheimer's disease (AD) is a brain disorder that progressively undermines memory and thinking skills by affecting the hippocampus and entorhinal cortex. The main histopathological hallmarks of AD are the presence of abnormal protein aggregates (Aβ and tau), synaptic dysfunction, aberrant proteostasis, cytoskeletal abnormalities, altered energy homeostasis, DNA and RNA defects, inflammation, and neuronal cell death. However, oxidative stress or oxidative damage is also evident and commonly overlooked or considered a consequence of the advancement of dementia symptoms. The control or onset of oxidative stress is linked to the activity of the amyloid-β peptide, which may serve as both antioxidant and pro-oxidant molecules. Furthermore, oxidative stress is correlated with oxidative damage to proteins, nucleic acids, and lipids in vulnerable cell populations, which ultimately lead to neuronal death through different molecular mechanisms. By recognizing oxidative stress as an integral feature of AD, alternative therapeutic or preventive interventions are developed and tested as potential or complementary therapies for this devastating neurodegenerative disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "19438813",
+    "pmid": "19438813",
+    "pmcid": "PMC3430854",
+    "doi": "10.1111/j.1582-4934.2009.00742.x",
+    "year": "2009",
+    "first_publication_date": "2009-03-06",
+    "journal": "Journal of cellular and molecular medicine",
+    "title": "Derivation of a novel undifferentiated human foetal phenotype in serum-free cultures with BMP-2.",
+    "abstract": "Skeletal stem and progenitor populations provide a platform for cell-based tissue regeneration strategies. Optimized conditions for ex vivo expansion will be critical and use of serum-free culture may allow enhanced modelling of differentiation potential. Maintenance of human foetal femur-derived cells in a chemically defined medium (CDM) with activin A and fibroblast growth factor-2 generated a unique undifferentiated cell population in comparison to basal cultures, with significantly reduced amino acid depletion, appearance and turnover, reduced alkaline phosphatase (ALP) activity and loss of type I and II collagen expression demonstrated by fluorescence immunocytochemistry. Microarray analysis demonstrated up-regulation of CLU, OSR2, POSTN and RABGAP1 and down-regulation of differentiation-associated genes CRYAB, CSRP1, EPAS1, GREM1, MT1X and SRGN as validated by quantitative real-time polymerase chain reaction. Application of osteogenic conditions to CDM cultures demonstrated partial rescue of ALP activity. In contrast, the addition of bone morphogenetic protein-2 (BMP-2) resulted in reduced ALP levels, increased amino acid metabolism and, strikingly, a marked shift to a cobblestone-like cellular morphology, with expression of SOX-2 and SOX-9 but not STRO-1 as shown by immunocytochemistry, and significantly altered expression of metabolic genes (GFPT2, SC4MOL and SQLE), genes involved in morphogenesis (SOX15 and WIF1) and differentiation potential (C1orf19, CHSY-2,DUSP6, HMGCS1 and PPL). These studies demonstrate the use of an intermediary foetal cellular model for differentiation studies in chemically defined conditions and indicate the in vitro reconstruction of the mesenchymal condensation phenotype in the presence of BMP-2, with implications therein for rescue studies, screening assays and skeletal regeneration research.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "22480234",
+    "pmid": "22480234",
+    "pmcid": "PMC3338085",
+    "doi": "10.1186/1471-2164-13-130",
+    "year": "2012",
+    "first_publication_date": "2012-04-05",
+    "journal": "BMC genomics",
+    "title": "Gene expression in Atlantic salmon skin in response to infection with the parasitic copepod Lepeophtheirus salmonis, cortisol implant, and their combination.",
+    "abstract": "Background The salmon louse is an ectoparasitic copepod that causes major economic losses in the aquaculture industry of Atlantic salmon. This host displays a high level of susceptibility to lice which can be accounted for by several factors including stress. In addition, the parasite itself acts as a potent stressor of the host, and outcomes of infection can depend on biotic and abiotic factors that stimulate production of cortisol. Consequently, examination of responses to infection with this parasite, in addition to stress hormone regulation in Atlantic salmon, is vital for better understanding of the host pathogen interaction. Results Atlantic salmon post smolts were organised into four experimental groups: lice + cortisol, lice + placebo, no lice + cortisol, no lice + placebo. Infection levels were equal in both treatments upon termination of the experiment. Gene expression changes in skin were assessed with 21 k oligonucleotide microarray and qPCR at the chalimus stage 18 days post infection at 9°C. The transcriptomic effects of hormone treatment were significantly greater than lice-infection induced changes. Cortisol stimulated expression of genes involved in metabolism of steroids and amino acids, chaperones, responses to oxidative stress and eicosanoid metabolism and suppressed genes related to antigen presentation, B and T cells, antiviral and inflammatory responses. Cortisol and lice equally down-regulated a large panel of motor proteins that can be important for wound contraction. Cortisol also suppressed multiple genes involved in wound healing, parts of which were activated by the parasite. Down-regulation of collagens and other structural proteins was in parallel with the induction of proteinases that degrade extracellular matrix (MMP9 and MMP13). Cortisol reduced expression of genes encoding proteins involved in formation of various tissue structures, regulators of cell differentiation and growth factors. Conclusions These results suggest that cortisol-induced stress does not affect the level of infection of Atlantic salmon with the parasite, however, it may retard repair of skin. The cortisol induced changes are in close concordance with the existing concept of wound healing cascade.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30246797",
+    "pmid": "30246797",
+    "pmcid": "PMC6140834",
+    "doi": "10.3389/fphys.2018.01154",
+    "year": "2018",
+    "first_publication_date": "2018-09-10",
+    "journal": "Frontiers in physiology",
+    "title": "Integrative Transcriptomic and microRNAomic Profiling Reveals Immune Mechanism for the Resilience to Soybean Meal Stress in Fish Gut and Liver.",
+    "abstract": "In aquafeeds, fish-meal has been commonly replaced with plant protein, which often causes enteritis. Currently, foodborne enteritis has few solutions in regards to prevention or cures. The recovery mechanism from enteritis in herbivorous fish may further help understand prevention or therapy. However, few reports could be found regarding the recovery or resilience to fish foodborne enteritis. In this study, grass carp was used as an animal model for soybean meal induced enteritis and it was found that the fish could adapt to the soybean meal at a moderate level of substitution. Resilience to soybean meal stress was found in the 40% soybean meal group for juvenile fish at growth performance, morphological and gene expression levels, after a 7-week feeding trial. Furthermore, the intestinal transcriptomic data, including transcriptome and miRNAome, was applied to demonstrate resilience mechanisms. The result of this study revealed that in juvenile grass carp after a 7-week feeding cycle with 40% soybean meal, the intestine recovered via enhancing both an immune tolerance and wound healing, the liver gradually adapted via re-balancing immune responses, such as phagosome and complement cascades. Also, many immune factors in the gut and liver were systemically revealed among stages of on-setting, remising, and recovering (or relief). In addition, miRNA regulation played a key role in switching immune states. Thus, the present data systemically demonstrated that the molecular adaptation mechanism of fish gut-liver immunity is involved in the resilience to soybean meal stress.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "22982179",
+    "pmid": "22982179",
+    "pmcid": "PMC3679193",
+    "doi": "10.1016/j.preteyeres.2012.08.004",
+    "year": "2013",
+    "first_publication_date": "2012-09-11",
+    "journal": "Progress in retinal and eye research",
+    "title": "Role of the retinal vascular endothelial cell in ocular disease.",
+    "abstract": "Retinal endothelial cells line the arborizing microvasculature that supplies and drains the neural retina. The anatomical and physiological characteristics of these endothelial cells are consistent with nutritional requirements and protection of a tissue critical to vision. On the one hand, the endothelium must ensure the supply of oxygen and other nutrients to the metabolically active retina, and allow access to circulating cells that maintain the vasculature or survey the retina for the presence of potential pathogens. On the other hand, the endothelium contributes to the blood-retinal barrier that protects the retina by excluding circulating molecular toxins, microorganisms, and pro-inflammatory leukocytes. Features required to fulfill these functions may also predispose to disease processes, such as retinal vascular leakage and neovascularization, and trafficking of microbes and inflammatory cells. Thus, the retinal endothelial cell is a key participant in retinal ischemic vasculopathies that include diabetic retinopathy and retinopathy of prematurity, and retinal inflammation or infection, as occurs in posterior uveitis. Using gene expression and proteomic profiling, it has been possible to explore the molecular phenotype of the human retinal endothelial cell and contribute to understanding of the pathogenesis of these diseases. In addition to providing support for the involvement of well-characterized endothelial molecules, profiling has the power to identify new players in retinal pathologies. Findings may have implications for the design of new biological therapies. Additional progress in this field is anticipated as other technologies, including epigenetic profiling methods, whole transcriptome shotgun sequencing, and metabolomics, are used to study the human retinal endothelial cell.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26487969",
+    "pmid": "26487969",
+    "pmcid": "PMC4607824",
+    "doi": "10.7497/j.issn.2095-3941.2015.0010",
+    "year": "2015",
+    "first_publication_date": "2015-09-01",
+    "journal": "Cancer biology & medicine",
+    "title": "Quantitative proteomic analysis for high-throughput screening of differential glycoproteins in hepatocellular carcinoma serum.",
+    "abstract": "Objective Hepatocellular carcinoma (HCC) is a leading cause of cancer-related deaths. Novel serum biomarkers are required to increase the sensitivity and specificity of serum screening for early HCC diagnosis. This study employed a quantitative proteomic strategy to analyze the differential expression of serum glycoproteins between HCC and normal control serum samples. Methods Lectin affinity chromatography (LAC) was used to enrich glycoproteins from the serum samples. Quantitative mass spectrometric analysis combined with stable isotope dimethyl labeling and 2D liquid chromatography (LC) separations were performed to examine the differential levels of the detected proteins between HCC and control serum samples. Western blot was used to analyze the differential expression levels of the three serum proteins. Results A total of 2,280 protein groups were identified in the serum samples from HCC patients by using the 2D LC-MS/MS method. Up to 36 proteins were up-regulated in the HCC serum, whereas 19 proteins were down-regulated. Three differential glycoproteins, namely, fibrinogen gamma chain (FGG), FOS-like antigen 2 (FOSL2), and α-1,6-mannosylglycoprotein 6-β-N-acetylglucosaminyltransferase B (MGAT5B) were validated by Western blot. All these three proteins were up-regulated in the HCC serum samples. Conclusion A quantitative glycoproteomic method was established and proven useful to determine potential novel biomarkers for HCC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"CHSY1\" OR \"Temtamy preaxial brachydactyly syndrome\"",
+    "query.intr": "\"vitamin D3\" OR \"calciol\" OR \"cholecalciferol\" OR \"Zymad\" OR \"Calceos\" OR \"Calci-d\" OR \"Delta-D\" OR \"Desunin\" OR \"Thorens\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7979b605bad409334f00848694630f8c894c4bc65785f09fa6bdb9931e81f357",
+   "fetched_at_utc": "2026-11-20T17:52:47Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

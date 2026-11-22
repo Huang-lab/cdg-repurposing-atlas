@@ -1,0 +1,421 @@
+{
+ "pair_id": "Q0079",
+ "gene": "PIGB",
+ "intervention_id": "N:757",
+ "intervention_name": "arginine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q92521",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GPI mannosyltransferase III",
+    "Phosphatidylinositol-glycan biosynthesis class B protein"
+   ],
+   "alternative_short": [
+    "GPI-MT-III",
+    "PIG-B"
+   ],
+   "recommended": "GPI alpha-1,2-mannosyltransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 80"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16467",
+  "chebi_label": "L-arginine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGB",
+   "GPI alpha-1,2-mannosyltransferase 3",
+   "GPI mannosyltransferase III",
+   "Phosphatidylinositol-glycan biosynthesis class B protein",
+   "GPI-MT-III",
+   "PIG-B"
+  ],
+  "intervention_terms": [
+   "arginine",
+   "L-arginine",
+   "L-Arginin",
+   "L-(+)-arginine",
+   "(S)-2-Amino-5-guanidinovaleric acid",
+   "(S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-(carbamimidamido)pentanoic acid"
+  ],
+  "condition_terms": [
+   "PIGB",
+   "Developmental and epileptic encephalopathy 80"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGB\" OR \"GPI alpha-1,2-mannosyltransferase 3\" OR \"GPI mannosyltransferase III\" OR \"Phosphatidylinositol-glycan biosynthesis class B protein\" OR \"GPI-MT-III\" OR \"PIG-B\") AND TITLE_ABS:(\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "3d2a4adedbe4eed0f9f0eec2668bdec8dc67fe470482f245d92e8761edbc7d8c",
+   "fetched_at_utc": "2026-11-20T17:52:53Z"
+  },
+  "q2": {
+   "query": "(\"PIGB\" OR \"GPI alpha-1,2-mannosyltransferase 3\" OR \"GPI mannosyltransferase III\" OR \"Phosphatidylinositol-glycan biosynthesis class B protein\" OR \"GPI-MT-III\" OR \"PIG-B\") AND (\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 103,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "4b6429158857c3cdb7b6aa26c37a452b55afb898bf8cbc1c28dc2b990f8e4309",
+   "fetched_at_utc": "2026-11-20T17:52:54Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38261271",
+    "pmid": "38261271",
+    "pmcid": "PMC10808031",
+    "doi": "10.1083/jcb.202301062",
+    "year": "2024",
+    "first_publication_date": "2024-01-23",
+    "journal": "The Journal of cell biology",
+    "title": "PIGB maintains nuclear lamina organization in skeletal muscle of Drosophila.",
+    "abstract": "The nuclear lamina (NL) plays various roles and participates in nuclear integrity, chromatin organization, and transcriptional regulation. Lamin proteins, the main components of the NL, form a homogeneous meshwork structure under the nuclear envelope. Lamins are essential, but it is unknown whether their homogeneous distribution is important for nuclear function. Here, we found that PIGB, an enzyme involved in glycosylphosphatidylinositol (GPI) synthesis, is responsible for the homogeneous lamin meshwork in Drosophila. Loss of PIGB resulted in heterogeneous distributions of B-type lamin and lamin-binding proteins in larval muscles. These phenotypes were rescued by expression of PIGB lacking GPI synthesis activity. The PIGB mutant exhibited changes in lamina-associated domains that are large heterochromatic genomic regions in the NL, reduction of nuclear stiffness, and deformation of muscle fibers. These results suggest that PIGB maintains the homogeneous meshwork of the NL, which may be essential for chromatin distribution and nuclear mechanical properties.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41910414",
+    "pmid": "41910414",
+    "pmcid": "PMC13534948",
+    "doi": "10.1111/febs.70518",
+    "year": "2026",
+    "first_publication_date": "2026-03-30",
+    "journal": "The FEBS journal",
+    "title": "Mechanistic insights into HapC: A key enzyme in prodiginine biosynthesis in Hahella chejuensis.",
+    "abstract": "Research to understand the enzymatic machinery underlying the biosynthesis of red prodigiosin, a potent secondary metabolite with significant biological activity, led to the identification of HapC, an enzyme from the marine bacterium Hahella chejuensis. In this study, we demonstrated the catalytic capability of HapC in synthesizing a diverse array of short-chain prodiginines through the condensation of various 2-methyl-3-amylpyrrole (MAP) analogs with 4-methoxy-2,2'-bipyrrole-5-carboxaldehyde (MBC). Six prodiginines, all non-native to HapC, were enzymatically synthesized in vitro, including two analogs, 3,4-dimethyl-6-methoxyprodiginine and 2-ethyl-6-methoxyprodiginine, that have not been successfully produced by any prodigiosin-forming enzyme to date, demonstrating the subtle differences in the products formed by HapC. Constructing a structural model of HapC and performing ligand docking simulations with representative ligands corresponding to different reaction steps, including an ATP analog, a phosphorylated MBC, and a prodiginine product, revealed catalytic residues in the two active sites of HapC. To extend from local catalytic interactions to the global mechanistic level, a comparative structural analysis with the homologous rifampin phosphotransferase from Listeria monocytogenes was applied to infer domain dynamics in HapC. A well-defined three-phase catalytic cycle was delineated, highlighting the role of domain rearrangements and phosphotransfer mediated by the conserved histidine residue H859. These findings enhance our understanding of HapC, with the potential to diversify prodiginine libraries and guide rational drug design.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34381832",
+    "pmid": "34381832",
+    "pmcid": "PMC8350117",
+    "doi": "10.3389/fvets.2021.679947",
+    "year": "2021",
+    "first_publication_date": "2021-07-26",
+    "journal": "Frontiers in veterinary science",
+    "title": "Non-targeted Metabolomics Reveals Metabolic Characteristics of Porcine Atretic Follicles.",
+    "abstract": "Follicular atresia is one of the main factors limiting the reproductive power of domestic animals. At present, the molecular mechanisms involved in porcine follicular atresia at the metabolic level remain unclear. In this study, we divided the follicles of Bama Xiang pigs into healthy follicles (HFs) and atretic follicles (AFs) based on the follicle morphology. The expression of genes related to atresia in granulosa cells (GCs) and the concentration of hormones in the follicular fluid (FF) from HFs and AFs were detected. We then used liquid chromatography-mass spectrometry-based non-targeted metabolomic approach to analyze the metabolites in the FF from HFs and AFs. The results showed that the content of estradiol was significantly lower in AFs than in HFs, whereas that of progesterone was significantly higher in AFs than that in HFs. The expression of BCL2, VEGFA, and CYP19A1 was significantly higher in HFs than in AFs. In contrast, the expression of BAX and CASPASE3 was significantly lower in HFs. A total of 18 differential metabolites (DMs) were identified, including phospholipids, bioactive substances, and amino acids. The DMs were involved in 12 metabolic pathways, including arginine biosynthesis and primary bile acid biosynthesis. The levels of eight DMs were higher in the HF group than those in the AF group (p < 0.01), and those of 10 DMs were higher in the AF group than those in the HF group (p < 0.01). These findings indicate that the metabolic characteristics of porcine AFs are lower levels of lipids such as phospholipids and higher levels of amino acids and bile acids than those in HFs. Disorders of amino acid metabolism and cholic acid metabolism may contribute to porcine follicular atresia.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR1072972",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2025.08.24.671450",
+    "year": "2025",
+    "first_publication_date": "2025-08-25",
+    "journal": "bioRxiv",
+    "title": "Paralog-specific intrabodies for PSD-93 and SAP102 expand the molecular toolkit to resolve excitatory synapse organization",
+    "abstract": "ABSTRACT A scarcity of live, paralog-specific tools has limited analysis of PSD-MAGUKs at excitatory synapses. To address this gap, we engineered small, 10 FN3-derived binders that selectively recognize PSD-93 and SAP102 -alongside an enhanced PSD-95 reagent- and converted them into regulated, gene-encoded intrabodies for endogenous imaging. Through sequence-guided selection and targeted optimization, we obtained high-specificity reagents that label their native targets in neurons with minimal perturbation and support multiplexed live-cell and advanced imaging modalities. This toolkit enables differential visualization of MAGUK paralogs at native levels and provides a practical route to dissect their distinct contributions to synapse organization and plasticity.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40245464",
+    "pmid": "40245464",
+    "pmcid": "PMC12065929",
+    "doi": "10.1016/j.semcdb.2025.103608",
+    "year": "2025",
+    "first_publication_date": "2025-04-17",
+    "journal": "Seminars in cell & developmental biology",
+    "title": "Emerging roles for microproteins as critical regulators of endoplasmic reticulum function and cellular homeostasis.",
+    "abstract": "The endoplasmic reticulum (ER) is a multifunctional organelle essential for key cellular processes including protein synthesis, calcium homeostasis, and the cellular stress response. It is composed of distinct domains, such as the rough and smooth ER, as well as membrane regions that facilitate direct communication with other organelles, enabling its diverse functions. While many well-characterized ER proteins contribute to these processes, recent studies have revealed a previously underappreciated class of small proteins that play critical regulatory roles. Microproteins, typically under 100 amino acids in length, were historically overlooked due to size-based biases in genome annotation and often misannotated as noncoding RNAs. Advances in ribosome profiling, mass spectrometry, and computational approaches have now enabled the discovery of numerous previously unrecognized microproteins, significantly expanding our understanding of the proteome. While some ER-associated microproteins, such as phospholamban and sarcolipin, were identified decades ago, newly discovered microproteins share similar fundamental characteristics, underscoring the need to refine our understanding of the coding potential of the genome. Molecular studies have demonstrated that ER microproteins play essential roles in calcium regulation, ER stress response, organelle communication, and protein translocation. Moreover, growing evidence suggests that ER microproteins contribute to cellular homeostasis and are implicated in disease processes, including cardiovascular disease and cancer. This review examines the shared and unique functions of ER microproteins, their implications for health and disease, and their potential as therapeutic targets for conditions associated with ER dysfunction.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29764287",
+    "pmid": "29764287",
+    "pmcid": "PMC6056205",
+    "doi": "10.1080/15384101.2018.1456294",
+    "year": "2018",
+    "first_publication_date": "2018-05-15",
+    "journal": "Cell cycle (Georgetown, Tex.)",
+    "title": "Function of a membrane-embedded domain evolutionarily multiplied in the GPI lipid anchor pathway proteins PIG-B, PIG-M, PIG-U, PIG-W, PIG-V, and PIG-Z.",
+    "abstract": "Distant homology relationships among proteins with many transmembrane regions (TMs) are difficult to detect as they are clouded by the TMs' hydrophobic compositional bias and mutational divergence in connecting loops. In the case of several GPI lipid anchor biosynthesis pathway components, the hidden evolutionary signal can be revealed with dissectHMMER, a sequence similarity search tool focusing on fold-critical, high complexity sequence segments. We find that a sequence module with 10 TMs in PIG-W, described as acyl transferase, is homologous to PIG-U, a transamidase subunit without characterized molecular function, and to mannosyltransferases PIG-B, PIG-M, PIG-V and PIG-Z. We conclude that this new, membrane-embedded domain named BindGPILA functions as the unit for recognizing, binding and stabilizing the GPI lipid anchor in a modification-competent form as this appears the only functional aspect shared among all proteins. Thus, PIG-U's likely molecular function is shuttling/presenting the anchor in a productive conformation to the transamidase complex.",
+    "has_abstract": true,
+    "pub_types": [
+     "report",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35652318",
+    "pmid": "35652318",
+    "pmcid": "PMC9744553",
+    "doi": "10.1111/gbb.12812",
+    "year": "2022",
+    "first_publication_date": "2022-06-02",
+    "journal": "Genes, brain, and behavior",
+    "title": "Effects of pairing on color change and central gene expression in lined seahorses.",
+    "abstract": "Social monogamy is a reproductive strategy characterized by pair living and defense of a common territory. Pair bonding, sometimes displayed by monogamous species, is an affective construct that includes preference for a specific partner, distress upon separation, and the ability of the partner to buffer against stress. Many seahorse species show a monogamous social structure in the wild, but their pair bond has not been well studied. We examined the gene expression of lined seahorses (Hippocampus erectus) during and after the process of pairing in the laboratory as well as color change (luminance), a potential form of social communication and behavioral synchrony between pair mates. When a seahorse of either sex was interacting with its pair mate, their changes in luminance (\"brightness\") were correlated and larger than when interacting with an opposite-sex stranger. At the conclusion of testing, subjects were euthanized, RNA was extracted from whole brains and analyzed via RNA sequencing. Changes in gene expression in paired males versus those that were unpaired included processes governing metabolic activity, hormones and cilia. Perhaps most interesting is the overlap in gene expression change induced by pairing in both male seahorses and male prairie voles, including components of hormone systems regulating reproduction. Because of our limited sample size, we consider our results and interpretations to be preliminary, and prompts for further exploration. Future studies will expand upon these findings and investigate the neuroendocrine and genetic basis of these behaviors.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42321549",
+    "pmid": "42321549",
+    "pmcid": "PMC13434451",
+    "doi": "10.1038/s44318-026-00826-9",
+    "year": "2026",
+    "first_publication_date": "2026-06-19",
+    "journal": "The EMBO journal",
+    "title": "The identity crisis of cryptic lncRNAs: when non-coding RNAs translate into small peptides.",
+    "abstract": "From a historical perspective, long non-coding RNAs (lncRNAs) represent a relatively short story. However, this story has many plot lines, thrills, twists, and turns that altogether form quite a long saga of its own. lncRNAs stay at the forefront of a recent paradigm shift from a protein-only world to the mysterious RNA world, the enormous complexity of which we are only beginning to appreciate. Here, we review the most enigmatic aspect of lncRNAs, their coding ability in the context of whole-cell regulation. What peptides do lncRNAs encode as true translons? What is the mechanism of their translation? What roles do these ncRNA-encoded peptides (ncPEPs) play during differentiation and development and in distinct pathologies? Do these ncPEPs contribute to the already known regulatory roles of lncRNAs? Shouldn't we coin the coding subset of lncRNAs its apt name: cryptic long non-coding RNAs (crpt-lncRNAs) for their cryptic coding capacity? These and other questions concerning these current winners of the spotlight in molecular biology, which await resolution, are discussed so that molecular history can be rewritten once again.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39518928",
+    "pmid": "39518928",
+    "pmcid": "PMC11546620",
+    "doi": "10.3390/ijms252111375",
+    "year": "2024",
+    "first_publication_date": "2024-10-23",
+    "journal": "International journal of molecular sciences",
+    "title": "Early-Stage Infection-Specific Heterobasidion annosum (Fr.) Bref. Transcripts in H. annosum-Pinus sylvestris L. Pathosystem.",
+    "abstract": "Transcriptomes from stem-inoculated Scots pine saplings were analyzed to identify unique and enriched H. annosum transcripts in the early stages of infection. Comparing different time points since inoculation identified 131 differentially expressed H. annosum genes with p-values of ≤0.01. Our research supports the results of previous studies on the Norway spruce-Heterobasidion annosum s.l. pathosystem, indicating the role of carbohydrate and lignin degradation genes in pathogenesis at different time points post-inoculation and the role of lipid metabolism genes (including but not limited to the delta-12 fatty acid desaturase gene previously reported to be an important factor). The results of this study indicate that the malic enzyme could be a potential gene of interest in the context of H. annosum virulence. During this study, difficulties related to incomplete reference material of the host plant species and a low proportion of H. annosum transcripts in the RNA pool were encountered. In addition, H. annosum transcripts are currently not well annotated. Improvements in sequencing technologies (including sequencing depth) or bioinformatics focusing on small subpopulations of RNA would be welcome.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31569500",
+    "pmid": "31569500",
+    "pmcid": "PMC6801728",
+    "doi": "10.3390/ijms20194842",
+    "year": "2019",
+    "first_publication_date": "2019-09-29",
+    "journal": "International journal of molecular sciences",
+    "title": "Membrane Topological Model of Glycosyltransferases of the GT-C Superfamily.",
+    "abstract": "Glycosyltransferases that use polyisoprenol-linked donor substrates are categorized in the GT-C superfamily. In eukaryotes, they act in the endoplasmic reticulum (ER) lumen and are involved in N-glycosylation, glypiation, O-mannosylation, and C-mannosylation of proteins. We generated a membrane topology model of C-mannosyltransferases (DPY19 family) that concurred perfectly with the 13 transmembrane domains (TMDs) observed in oligosaccharyltransferases (STT3 family) structures. A multiple alignment of family members from diverse organisms highlighted the presence of only a few conserved amino acids between DPY19s and STT3s. Most of these residues were shown to be essential for DPY19 function and are positioned in luminal loops that showed high conservation within the DPY19 family. Multiple alignments of other eukaryotic GT-C families underlined the presence of similar conserved motifs in luminal loops, in all enzymes of the superfamily. Most GT-C enzymes are proposed to have an uneven number of TDMs with 11 (POMT, TMTC, ALG9, ALG12, PIGB, PIGV, and PIGZ) or 13 (DPY19, STT3, and ALG10) membrane-spanning helices. In contrast, PIGM, ALG3, ALG6, and ALG8 have 12 or 14 TMDs and display a C-terminal dilysine ER-retrieval motif oriented towards the cytoplasm. We propose that all members of the GT-C superfamily are evolutionary related enzymes with preserved membrane topology.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34800366",
+    "pmid": "34800366",
+    "pmcid": "PMC8664129",
+    "doi": "10.1016/j.cmet.2021.11.001",
+    "year": "2021",
+    "first_publication_date": "2021-11-19",
+    "journal": "Cell metabolism",
+    "title": "Quantitative high-confidence human mitochondrial proteome and its dynamics in cellular context.",
+    "abstract": "Mitochondria are key organelles for cellular energetics, metabolism, signaling, and quality control and have been linked to various diseases. Different views exist on the composition of the human mitochondrial proteome. We classified >8,000 proteins in mitochondrial preparations of human cells and defined a mitochondrial high-confidence proteome of >1,100 proteins (MitoCoP). We identified interactors of translocases, respiratory chain, and ATP synthase assembly factors. The abundance of MitoCoP proteins covers six orders of magnitude and amounts to 7% of the cellular proteome with the chaperones HSP60-HSP10 being the most abundant mitochondrial proteins. MitoCoP dynamics spans three orders of magnitudes, with half-lives from hours to months, and suggests a rapid regulation of biosynthesis and assembly processes. 460 MitoCoP genes are linked to human diseases with a strong prevalence for the central nervous system and metabolism. MitoCoP will provide a high-confidence resource for placing dynamics, functions, and dysfunctions of mitochondria into the cellular context.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37627769",
+    "pmid": "37627769",
+    "pmcid": "PMC10451959",
+    "doi": "10.3390/bioengineering10080884",
+    "year": "2023",
+    "first_publication_date": "2023-07-25",
+    "journal": "Bioengineering (Basel, Switzerland)",
+    "title": "Gaining New Insights into Fundamental Biological Pathways by Bacterial Toxin-Based Genetic Screens.",
+    "abstract": "Genetic screen technology has been applied to study the mechanism of action of bacterial toxins-a special class of virulence factors that contribute to the pathogenesis caused by bacterial infections. These screens aim to identify host factors that directly or indirectly facilitate toxin intoxication. Additionally, specific properties of certain toxins, such as membrane interaction, retrograde trafficking, and carbohydrate binding, provide robust probes to comprehensively investigate the lipid biosynthesis, membrane vesicle transport, and glycosylation pathways, respectively. This review specifically focuses on recent representative toxin-based genetic screens that have identified new players involved in and provided new insights into fundamental biological pathways, such as glycosphingolipid biosynthesis, protein glycosylation, and membrane vesicle trafficking pathways. Functionally characterizing these newly identified factors not only expands our current understanding of toxin biology but also enables a deeper comprehension of fundamental biological questions. Consequently, it stimulates the development of new therapeutic approaches targeting both bacterial infectious diseases and genetic disorders with defects in these factors and pathways.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35058908",
+    "pmid": "35058908",
+    "pmcid": "PMC8764370",
+    "doi": "10.3389/fmicb.2021.793202",
+    "year": "2021",
+    "first_publication_date": "2022-01-04",
+    "journal": "Frontiers in microbiology",
+    "title": "Transcriptomic Analysis Reveals Competitive Growth Advantage of Non-pigmented Serratia marcescens Mutants.",
+    "abstract": "Serratia marcescens is a common bacterium well-known for the red secondary metabolite prodigiosin. However, color mutants have long been described. Non-pigmented strains can be found to exist both naturally and under laboratory conditions. It is unclear why S. marcescens loses prodigiosin synthesis capacity in certain conditions. In the present study, we find that the spontaneous color mutants arise within a few generations (about five passages) and rapidly replace the wild-type parent cells (about 24 passages), which indicates a growth advantage of the former. Although, the loss of prodigiosin synthesis genes (pigA-N) is frequently reported as the major reason for pigment deficiency, it was unexpected that the whole gene cluster is completely preserved in the different color morphotypes. Comparative transcriptomic analysis indicates a dramatic variation at the transcriptional level. Most of the pig genes are significantly downregulated in the color morphotypes which directly lead to prodigiosin dyssynthesis. Besides, the transcriptional changes of several other genes have been noticed, of which transcriptional regulators, membrane proteins, and nearly all type VI secretion system (T6SS) components are generally downregulated, while both amino acid metabolite and transport systems are activated. In addition, we delete the transcription regulator slyA to generate a non-pigmented mutant. The ΔslyA strain loses prodigiosin synthesis capacity, but has a higher cell density, and surprisingly enhances the virulence as an entomopathogen. These data indicate that S. marcescens shuts down several high-cost systems and activates the amino acid degradation and transport pathways at the transcriptional level to obtain extra resources, which provides new insights into the competitive growth advantage of bacterial spontaneous color mutants.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39280835",
+    "pmid": "39280835",
+    "pmcid": "PMC11395495",
+    "doi": "10.3389/fvets.2024.1455338",
+    "year": "2024",
+    "first_publication_date": "2024-08-30",
+    "journal": "Frontiers in veterinary science",
+    "title": "Differential analysis of ubiquitin-proteomics in skeletal muscle of Duroc pigs and Tibetan fragrant pigs.",
+    "abstract": "Understanding the differences in ubiquitination-modified proteins between Duroc pigs and Tibetan fragrant pigs is crucial for comprehending the growth and development of their skeletal muscles. In this study, skeletal muscle samples from 30-day-old Duroc pigs and Tibetan fragrant pigs were collected. Using ubiquitination 4D-Label free quantitative proteomics, we analyzed and identified ubiquitination-modified peptides, screening out 109 differentially expressed ubiquitination-modified peptides. Further enrichment analysis was conducted on the proteins associated with these differential peptides. GO analysis results indicated that the differential genes were primarily enriched in processes such as regulation of protein transport, motor activity, myosin complex, and actin cytoskeleton. KEGG pathway analysis revealed significant enrichment in pathways such as Glycolysis/Gluconeogenesis and Hippo signaling pathway. The differentially expressed key ubiquitinated proteins, including MYL1, MYH3, TNNC2, TNNI1, MYLPF, MYH1, MYH7, TNNT2, TTN, and TNNC1, were further identified. Our analysis demonstrates that these genes play significant roles in skeletal muscle protein synthesis and degradation, providing new insights into the molecular mechanisms of muscle development in Duroc pigs and Tibetan fragrant pigs, and offering theoretical support for breeding improvements in the swine industry.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41646255",
+    "pmid": "41646255",
+    "pmcid": "PMC12870848",
+    "doi": "10.1093/tas/txag002",
+    "year": "2026",
+    "first_publication_date": "2026-01-06",
+    "journal": "Translational animal science",
+    "title": "Pistachio shell powder may be included in diets for weanling pigs without compromising growth performance or blood characteristics.",
+    "abstract": "An experiment was conducted to test the hypothesis that pistachio shell powder can be used as a fiber source in diets for weanling pigs without any negative impacts on pig growth performance. A total of 160 newly weaned pigs (initial body weight = 5.23 ± 0.54 kg) were allotted to 4 dietary treatments using a randomized complete block design with initial body weight being the blocking factor. There were 10 replicate pens per treatment. The control diet contained mainly corn and soybean meal and three additional diets were formulated to contain 5.0, 7.5, or 10.0% pistachio shell powder at the expense of corn. Dietary nutrient and energy concentrations were maintained among diets. Average daily gain (ADG), average daily feed intake (ADFI), and gain to feed ratio (G:F) were calculated for phase 1 (d 1 to 21), phase 2 (d 22 to 42), and for the overall experiment. Blood samples were collected at the end of each phase to analyze for blood characteristics. Fecal scores were also recorded during phase 1. Phase 1 results indicated that ADG, final body weight, and G:F tended to increase as pistachio shell powder increased in the diet (quadratic; P < 0.10), and ADFI increased as pistachio shell powder increased in the diet (quadratic; P < 0.05). In phase 2 and overall, ADG and G:F were not affected by treatment, but ADFI from day 1 to 42 tended to increase as the inclusion of pistachio shell powder increased in the diets (quadratic, P < 0.10). On day 21, total protein in blood increased (quadratic, P < 0.05) with increasing pistachio shell powder in diets. Albumin and gamma-glutamyl transferase also increased (linear, P < 0.05) and chloride (linear, P < 0.10) tended to increase whereas glutamate dehydrogenase and bicarbonate (linear, P < 0.10) tended to decrease as pistachio shell powder increased in diets. On day 42, red blood cell count was reduced by pistachio shell powder (quadratic, P < 0.05) whereas mean corpuscular hemoglobin tended to increase (linear, P < 0.10), blood urea nitrogen increased (quadratic, P < 0.05), chloride tended to increase (quadratic, P < 0.10), and cholesterol increased (linear, P < 0.05) with increasing dietary pistachio shell powder. In conclusion, with the exception of a tendency for increased ADFI, overall growth performance of weanling pigs was not affected by including up to 10% pistachio shell powder in diets for weanling pigs indicating that pistachio shell powder may be added to diets for weanling pigs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGB\" OR \"Developmental and epileptic encephalopathy 80\"",
+    "query.intr": "\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ecdacc9ffafacf6f0f5078a34be2d8c87ceb5848c6df6cbbcf2ba5e379443c80",
+   "fetched_at_utc": "2026-11-20T17:52:55Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,151 @@
+{
+ "pair_id": "Q0252",
+ "gene": "VPS53",
+ "intervention_id": "N:498",
+ "intervention_name": "5-formyl-THF",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q5VIR6",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Vacuolar protein sorting-associated protein 53 homolog",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Pontocerebellar hypoplasia 2E"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:15640",
+  "chebi_label": "5-formyltetrahydrofolic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "VPS53",
+   "Vacuolar protein sorting-associated protein 53 homolog"
+  ],
+  "intervention_terms": [
+   "5-formyl-THF",
+   "5-formyltetrahydrofolic acid",
+   "folinate",
+   "Leucovorin",
+   "Folinic acid",
+   "Leucovorinum",
+   "Acide folinique",
+   "N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid",
+   "5-Formyltetrahydrofolate"
+  ],
+  "condition_terms": [
+   "VPS53",
+   "Pontocerebellar hypoplasia 2E"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"VPS53\" OR \"Vacuolar protein sorting-associated protein 53 homolog\") AND TITLE_ABS:(\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid\" OR \"5-Formyltetrahydrofolate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "95c36b3de0e3971df1500f1d20647ecaeb0979ff4577d0d45961de782c3eab96",
+   "fetched_at_utc": "2026-11-20T18:04:15Z"
+  },
+  "q2": {
+   "query": "(\"VPS53\" OR \"Vacuolar protein sorting-associated protein 53 homolog\") AND (\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid\" OR \"5-Formyltetrahydrofolate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "2f6146b65f7755e0b7830a06e02236bf004e271b23c3e652486a375fa8000fdf",
+   "fetched_at_utc": "2026-11-20T18:04:19Z"
+  },
+  "n_records": 2,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29159215",
+    "pmid": "29159215",
+    "pmcid": "PMC5675994",
+    "doi": "10.1016/j.dib.2017.09.068",
+    "year": "2017",
+    "first_publication_date": "2017-10-06",
+    "journal": "Data in brief",
+    "title": "Nfs1 cysteine desulfurase protein complexes and phosphorylation sites as assessed by mass spectrometry.",
+    "abstract": "Fe-S clusters are cofactors that participate in diverse and essential biological processes. Mitochondria contain a complete machinery for Fe-S cluster assembly. Cysteine desulfurase (Nfs1) is required generation of a form of activated sulfur and is essential for the initial Fe-S cluster assembly step. Using mass-spectometry we identified proteins that were copurified with Nfs1 using a pull-down strategy, including a novel protein kinase. Furthermore, we were able to identify phosphorylation sites on the Nfs1 protein. These data and analyses support the research article \"Cysteine desulfurase is regulated by phosphorylation of Nfs1 in yeast mitochondria\" by Rocha et al. (in press) [1].",
+    "has_abstract": true,
+    "pub_types": [
+     "other",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC3684198",
+    "pmid": "",
+    "pmcid": "PMC3684198",
+    "doi": "",
+    "year": "2013",
+    "first_publication_date": "2013-06-01",
+    "journal": "Haematologica",
+    "title": "18th Congress of the European Hematology Association, Stockholm, Sweden, June 13–16, 2013",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 2
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"VPS53\" OR \"Pontocerebellar hypoplasia 2E\"",
+    "query.intr": "\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"5-Formyltetrahydrofolate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "611d6ed4b6dfcc3ff687189ab0ff6fc3eac4477884a8e59de471f5a5c7e64aae",
+   "fetched_at_utc": "2026-11-20T18:04:20Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

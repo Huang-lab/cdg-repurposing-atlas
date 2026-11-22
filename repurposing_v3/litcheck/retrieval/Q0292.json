@@ -1,0 +1,110 @@
+{
+ "pair_id": "Q0292",
+ "gene": "GALNT14",
+ "intervention_id": "N:1192",
+ "intervention_name": "linoleic-carnitine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q96FL9",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 14",
+    "Protein-UDP acetylgalactosaminyltransferase 14",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14"
+   ],
+   "alternative_short": [
+    "GalNAc-T14",
+    "pp-GaNTase 14"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 14",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": []
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:84098",
+  "chebi_label": "O-linoleyl-L-carnitine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT14",
+   "Polypeptide N-acetylgalactosaminyltransferase 14",
+   "Polypeptide GalNAc transferase 14",
+   "Protein-UDP acetylgalactosaminyltransferase 14",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14",
+   "GalNAc-T14",
+   "pp-GaNTase 14"
+  ],
+  "intervention_terms": [
+   "linoleic-carnitine",
+   "O-linoleyl-L-carnitine",
+   "Decadienylcarnitine",
+   "Octadecadienyl-L-carnitine",
+   "(3R)-3-[(9Z,12Z)-octadeca-9,12-dienoyloxy]-4-(trimethylammonio)butanoate"
+  ],
+  "condition_terms": [
+   "GALNT14"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT14\" OR \"Polypeptide N-acetylgalactosaminyltransferase 14\" OR \"Polypeptide GalNAc transferase 14\" OR \"Protein-UDP acetylgalactosaminyltransferase 14\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14\" OR \"GalNAc-T14\" OR \"pp-GaNTase 14\") AND TITLE_ABS:(\"linoleic-carnitine\" OR \"O-linoleyl-L-carnitine\" OR \"Decadienylcarnitine\" OR \"Octadecadienyl-L-carnitine\" OR \"(3R)-3-[(9Z,12Z)-octadeca-9,12-dienoyloxy]-4-(trimethylammonio)butanoate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "17600a7b589650668c7b4bab6a98c87ae2aac230d330d937208860fd181d4045",
+   "fetched_at_utc": "2026-11-20T18:06:22Z"
+  },
+  "q2": {
+   "query": "(\"GALNT14\" OR \"Polypeptide N-acetylgalactosaminyltransferase 14\" OR \"Polypeptide GalNAc transferase 14\" OR \"Protein-UDP acetylgalactosaminyltransferase 14\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 14\" OR \"GalNAc-T14\" OR \"pp-GaNTase 14\") AND (\"linoleic-carnitine\" OR \"O-linoleyl-L-carnitine\" OR \"Decadienylcarnitine\" OR \"Octadecadienyl-L-carnitine\" OR \"(3R)-3-[(9Z,12Z)-octadeca-9,12-dienoyloxy]-4-(trimethylammonio)butanoate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "b9f0762a6ce079f7a97ba6042b0fffd99e7f818d1cecafd798dfd14c9bcacfd3",
+   "fetched_at_utc": "2026-11-20T18:06:26Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT14\"",
+    "query.intr": "\"linoleic-carnitine\" OR \"O-linoleyl-L-carnitine\" OR \"Decadienylcarnitine\" OR \"Octadecadienyl-L-carnitine\" OR \"(3R)-3-[(9Z,12Z)-octadeca-9,12-dienoyloxy]-4-(trimethylammonio)butanoate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "afe6a047f926cde3065ce1fca45531d792a6454837774c30a9904e83ed3cca4a",
+   "fetched_at_utc": "2026-11-20T18:06:27Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

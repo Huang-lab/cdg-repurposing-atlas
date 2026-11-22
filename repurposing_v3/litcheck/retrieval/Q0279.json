@@ -1,0 +1,439 @@
+{
+ "pair_id": "Q0279",
+ "gene": "C1GALT1C1",
+ "intervention_id": "N:863",
+ "intervention_name": "copper atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q96EU7",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "C38H2-like protein 1",
+    "Core 1 beta1,3-galactosyltransferase 2",
+    "Core 1 beta3-galactosyltransferase-specific molecular chaperone"
+   ],
+   "alternative_short": [
+    "C38H2-L1",
+    "C1Gal-T2",
+    "C1GalT2",
+    "Core 1 beta3-Gal-T2"
+   ],
+   "recommended": "C1GALT1-specific chaperone 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "COSMC"
+  ],
+  "uniprot_disorders": [
+   "Tn polyagglutination syndrome",
+   "Hemolytic uremic syndrome, atypical, 8, with rhizomelic short stature"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28694",
+  "chebi_label": "copper atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "C1GALT1C1",
+   "C1GALT1-specific chaperone 1",
+   "COSMC",
+   "C38H2-like protein 1",
+   "Core 1 beta1,3-galactosyltransferase 2",
+   "Core 1 beta3-galactosyltransferase-specific molecular chaperone",
+   "C38H2-L1",
+   "C1Gal-T2",
+   "C1GalT2",
+   "Core 1 beta3-Gal-T2"
+  ],
+  "intervention_terms": [
+   "copper atom",
+   "copper",
+   "cobre",
+   "cuivre",
+   "cuprum",
+   "Kupfer"
+  ],
+  "condition_terms": [
+   "C1GALT1C1",
+   "Tn polyagglutination syndrome",
+   "Hemolytic uremic syndrome, atypical, 8, with rhizomelic short stature"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"C1GALT1C1\" OR \"C1GALT1-specific chaperone 1\" OR \"COSMC\" OR \"C38H2-like protein 1\" OR \"Core 1 beta1,3-galactosyltransferase 2\" OR \"Core 1 beta3-galactosyltransferase-specific molecular chaperone\" OR \"C38H2-L1\" OR \"C1Gal-T2\" OR \"C1GalT2\" OR \"Core 1 beta3-Gal-T2\") AND TITLE_ABS:(\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "874d92bbe78e926b9285f182a9c694523875c42b5c22e90507063d0286194c63",
+   "fetched_at_utc": "2026-11-20T18:05:41Z"
+  },
+  "q2": {
+   "query": "(\"C1GALT1C1\" OR \"C1GALT1-specific chaperone 1\" OR \"COSMC\" OR \"C38H2-like protein 1\" OR \"Core 1 beta1,3-galactosyltransferase 2\" OR \"Core 1 beta3-galactosyltransferase-specific molecular chaperone\" OR \"C38H2-L1\" OR \"C1Gal-T2\" OR \"C1GalT2\" OR \"Core 1 beta3-Gal-T2\") AND (\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 49,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "870caf45ca0be621e768fffd73233a02636c0ccb40e002541452db45099881f4",
+   "fetched_at_utc": "2026-11-20T18:05:48Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41301470",
+    "pmid": "41301470",
+    "pmcid": "PMC12650285",
+    "doi": "10.3390/biom15111552",
+    "year": "2025",
+    "first_publication_date": "2025-11-05",
+    "journal": "Biomolecules",
+    "title": "Intestinal Mucin Glycosylation: Structural Regulation, Homeostasis Maintenance and Disease Association.",
+    "abstract": "The intestinal barrier is a complex configuration that defends against external assaults and maintains intestinal health. Disruption of barrier function can lead to intestinal inflammation and various diseases. Mucins are the primary structural components of the intestinal barrier, and their extensive glycosylation is critical for their protective function. Mucin glycans enhance the physicochemical integrity of the mucus barrier, protect against enzymatic degradation, modulate host immune responses, and shape the gut microbiota by providing adhesion sites and selective nutrient sources. While proper glycosylation maintains barrier integrity, supports a balanced microbial ecosystem, and limits unnecessary immune activation, its disruption leads to compromised barrier function, microbial dysbiosis, increased intestinal permeability, and ultimately contributes to the development of chronic colitis and colorectal cancer. Therefore, mucin glycosylation plays a crucial role in preserving intestinal barrier integrity and preventing colonic diseases. This review summarizes the classifications and structural features of intestinal mucin glycosylation, elucidates their roles in maintaining barrier function and their pathological alterations in intestinal disorders, and highlights the implications of mucin glycosylation for precision diagnosis and targeted therapy of intestinal diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39906564",
+    "pmid": "39906564",
+    "pmcid": "PMC11791300",
+    "doi": "10.1016/j.isci.2025.111758",
+    "year": "2025",
+    "first_publication_date": "2025-01-04",
+    "journal": "iScience",
+    "title": "Multilevel plasticity and altered glycosylation drive aggressiveness in hypoxic and glucose-deprived bladder cancer cells.",
+    "abstract": "Bladder tumors with aggressive characteristics often present microenvironmental niches marked by low oxygen levels (hypoxia) and limited glucose supply due to inadequate vascularization. The molecular mechanisms facilitating cellular adaptation to these stimuli remain largely elusive. Employing a multi-omics approach, we discovered that hypoxic and glucose-deprived cancer cells enter a quiescent state supported by mitophagy, fatty acid β-oxidation, and amino acid catabolism, concurrently enhancing their invasive capabilities. Reoxygenation and glucose restoration efficiently reversed cell quiescence without affecting cellular viability, highlighting significant molecular plasticity in adapting to microenvironmental challenges. Furthermore, cancer cells exhibited substantial perturbation of protein O-glycosylation, leading to simplified glycophenotypes with shorter glycosidic chains. Exploiting glycoengineered cell models, we established that immature glycosylation contributes to reduced cell proliferation and increased invasion. Our findings collectively indicate that hypoxia and glucose deprivation trigger cancer aggressiveness, reflecting an adaptive escape mechanism underpinned by altered metabolism and protein glycosylation, providing grounds for clinical intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41931467",
+    "pmid": "41931467",
+    "pmcid": "PMC13154189",
+    "doi": "10.1021/jasms.6c00005",
+    "year": "2026",
+    "first_publication_date": "2026-04-03",
+    "journal": "Journal of the American Society for Mass Spectrometry",
+    "title": "Mass Spectrometry-Based Proteomics Methods for Systematic Identification and Quantification of Protein O-Glycosylation in Complex Biological Samples.",
+    "abstract": "Protein O-glycosylation is one of the most common and important modifications in human cells. It regulates protein folding, trafficking, stability, and interactions with other molecules, and its dysregulation is directly related to numerous diseases such as cancer and neurodegenerative diseases. Modern mass spectrometry (MS)-based proteomics provides a unique opportunity to systematically characterize O-glycosylated proteins. However, it is still extremely challenging due to the low abundance of many glycoproteins, the heterogeneity of O-glycans, and the complexity of biological samples. In this review, we discuss recent advances in MS-based proteomics methods designed to overcome the challenges for global and site-specific characterization of protein O-glycosylation. We begin with an overview of the biosynthetic pathways underlying the major classes of protein O-glycosylation. Then, we discuss different methods to enrich O-glycopeptides with diverse structures of O-glycans. Furthermore, various MS dissociation techniques for intact glycopeptide profiling are covered. In addition, different quantitative approaches are included for studying protein O-glycosylation in biological and biomedical research. We also discuss computational tools for intact O-glycopeptide identification, highlighting the challenges in search space requirement, false discovery rate control, and glycosylation site localization. The advancements of MS-based glycoproteomics are critical for gaining insights into the critical roles of protein O-glycosylation in biology and human disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41204359",
+    "pmid": "41204359",
+    "pmcid": "PMC12595828",
+    "doi": "10.1186/s12987-025-00725-x",
+    "year": "2025",
+    "first_publication_date": "2025-11-07",
+    "journal": "Fluids and barriers of the CNS",
+    "title": "Age‑dependent and post‑intraventricular hemorrhage remodeling of the ependymal glycocalyx in mice.",
+    "abstract": "BACKGROUND: The ependymal glycocalyx (Gcx) is a glycan-rich apical structure that lines the ventricular brain surface. It is thought to contribute to cerebrospinal fluid dynamics and brain homeostasis by forming a selective barrier, preserving surface charge, and supporting ciliary function. Despite its importance, the structural integrity and glycan composition of the ependymal Gcx remain poorly understood, particularly in the context of physiological aging and acute neurological injury, such as intraventricular hemorrhage (IVH). We aimed to elucidate the physiological role of the ependymal Gcx and its alterations in response to aging and acute brain injury. METHODS: We comprehensively investigated age- and injury-related changes in the ependymal Gcx using young (8–10-week-old), aged (60–62-week-old), and IVH model mice. The Gcx structure was visualized using lanthanum-enhanced electron microscopy, and glycan profiles were assessed through double immunofluorescence staining with S100β and a panel of 21 fluorescent lectins. Gcx thickness was quantitatively analyzed using a novel image analysis approach based on fluorescence intensity profiles. Single-cell RNA sequencing (scRNA-seq) was performed on ventricular tissue to identify transcriptional changes in aged ependymal cells related to glycan biosynthesis, glycan sialylation, desialylation, vesicular transport, and inflammatory responses. RESULTS: Immunohistochemistry showed that, in young mice, the ependymal Gcx was bound to SiaFind and Lycopersicon esculentum lectin; additionally, it is bound to PNA even without desialylation. In aged mice, the Gcx displayed marked thinning, detachment, and significant loss of terminal sialic acids. In young mice, Gcx disruption after IVH peaked on day 3 and correlated with periventricular inflammation; in contrast, the inflammation persisted in aged IVH mice. Integrated single-cell RNA-seq revealed age-related alterations. Key sialylation genes (ST3GAL1, SLC35A1) and core 1 O-glycan enzymes (C1GALT1, C1GALT1C1) were downregulated, whereas ST3GAL5 and plasma-membrane sialidase NEU3 were upregulated. Additionally, senescence markers (Cdkn1a, Trp53) and multiple interferon-stimulated genes were elevated. CONCLUSIONS: The ependymal Gcx is a dynamic and injury-sensitive structure whose integrity is compromised by aging and IVH. Its disruption promotes neuroinflammation and may contribute to the development of hydrocephalus and neurodegeneration. Therapeutic modulation of glycosylation pathways may provide a promising strategy to preserve Gcx function and protect the internal brain environment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40449597",
+    "pmid": "40449597",
+    "pmcid": "PMC12269846",
+    "doi": "10.1016/j.jbc.2025.110313",
+    "year": "2025",
+    "first_publication_date": "2025-05-29",
+    "journal": "The Journal of biological chemistry",
+    "title": "Map of the neuronal O-glycoproteome reveals driver functions in the regulated secretory pathway.",
+    "abstract": "Impairments in protein glycosylation, including O-GalNAc-type glycosylation, are linked to severe developmental disorders with prominent neurological involvement. However, the role of this glycosylation pathway at a cellular level is not yet fully understood. Here, we report a comprehensive map of GalNAc-type O-glycoproteins (>800) and O-glycosites (>4000) from neuronal tissues and cell lines and identify abundant O-glycosites within major classes of proteins involved in neuroplasticity, including axon guidance, membrane remodeling, and regulated vesicular secretion. Applying the map, we demonstrate that the regulated secretory pathway constitutes highly O-glycosylated proteins including Chromogranin A, a key player in dense core granulogenesis, and that correct O-glycosylation is important for its multimerization. Concurrently, genetically engineered neuronal cell lines deficient in O-glycosylation exhibit altered capacity for storing neurotransmitter noradrenaline and present enlarged neurotransmitter-containing dense core granules. Collectively, this map provides the foundation for uncovering critical roles for O-glycosylation in regulating neuroplasticity and provides evidence that dense core granule content is regulated by this pathway. Subjects: Granin, glycosylation, glycosaminoglycans, dense core granules (DCG), perineuronal net (PNN), mucin, central nervous system (CNS), neuron, neuroplasticity, neurotransmitter.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42288157",
+    "pmid": "42288157",
+    "pmcid": "PMC13333300",
+    "doi": "10.1016/j.molmet.2026.102400",
+    "year": "2026",
+    "first_publication_date": "2026-06-13",
+    "journal": "Molecular metabolism",
+    "title": "Cross-talk between glycosylation pathways: Mechanistic insights and implications for human diseases.",
+    "abstract": "Glycosylation encompasses a broad spectrum of post-translational modifications (PTMs) that shape protein stability, spatial organization, and function. Traditionally, it is classified into two major categories: complex glycosylation within the secretory pathway - including N-glycosylation, mucin-type O-glycosylation, glycosaminoglycans (GAGs), and glycolipids - which generate structurally stable and long-lived modifications; and O-GlcNAcylation, a highly dynamic modification of nucleocytoplasmic and mitochondrial proteins that rapidly responds to metabolic and environmental cues. While this dichotomous framework has guided our understanding of glycan biology, emerging evidence now reveals that glycosylations are functionally interconnected through shared metabolic substrates, and regulatory circuits. Here, we revisit this classical classification and integrate it into a modern, systems-level view of glycosylation. We highlight the nucleotide sugar UDP-N-acetylglucosamine (UDP-GlcNAc) as a metabolic node reflecting cellular nutrient status and fuelling both complex glycan synthesis and O-GlcNAcylation. UDP-GlcNAc pool fluctuations drive coordinated remodeling across glycosylation pathways, and dysregulation of this hub is associated with diverse human diseases. We discuss how O-GlcNAcylation functions as a supplementary regulatory PTM, modulating glycosylation-related enzymes and proteins through both direct effects on their interactions, stability, localisation and activity, and via broader transcriptional and epigenetic programs, thereby dynamically controlling otherwise stable glycosylation processes. Examples from metabolic, cardiovascular, neurological diseases, cancer and congenital disorders of glycosylation (CDGs) illustrate how perturbations in one glycosylation pathway propagate through the glycosylation network, reshaping cellular identity and disease trajectories. We support a paradigm in which glycosylation operates as an integrated regulatory framework linking metabolism, signaling, and extracellular architecture, providing new perspectives for disease stratification and therapeutic intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37816758",
+    "pmid": "37816758",
+    "pmcid": "PMC10564759",
+    "doi": "10.1038/s41467-023-41642-7",
+    "year": "2023",
+    "first_publication_date": "2023-10-10",
+    "journal": "Nature communications",
+    "title": "Proteomics of CKD progression in the chronic renal insufficiency cohort.",
+    "abstract": "Progression of chronic kidney disease (CKD) portends myriad complications, including kidney failure. In this study, we analyze associations of 4638 plasma proteins among 3235 participants of the Chronic Renal Insufficiency Cohort Study with the primary outcome of 50% decline in estimated glomerular filtration rate or kidney failure over 10 years. We validate key findings in the Atherosclerosis Risk in the Communities study. We identify 100 circulating proteins that are associated with the primary outcome after multivariable adjustment, using a Bonferroni statistical threshold of significance. Individual protein associations and biological pathway analyses highlight the roles of bone morphogenetic proteins, ephrin signaling, and prothrombin activation. A 65-protein risk model for the primary outcome has excellent discrimination (C-statistic[95%CI] 0.862 [0.835, 0.889]), and 14/65 proteins are druggable targets. Potentially causal associations for five proteins, to our knowledge not previously reported, are supported by Mendelian randomization: EGFL9, LRP-11, MXRA7, IL-1 sRII and ILT-2. Modifiable protein risk markers can guide therapeutic drug development aimed at slowing CKD progression.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42340347",
+    "pmid": "42340347",
+    "pmcid": "PMC13424894",
+    "doi": "10.1093/glycob/cwag049",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Glycobiology",
+    "title": "Cancer-associated alterations in O-GalNAc glycosylation.",
+    "abstract": "Aberrant O-GalNAc glycans such as Tn, STn, and T are among the most consistent tumor-associated carbohydrate antigens, broadly expressed on carcinomas but largely absent from healthy epithelia. In parallel, O-glycans can also be modified to carry functional motifs, such as Lewis antigens. Rather than a simple shift from elongated to truncated structures, cancer-associated O-glycans form a heterogeneous repertoire of truncated and elongated glycoforms that coexist across the tumor glycocalyx. Collectively, both short and elongated cancer-associated O-glycans co-drive tumor formation through their simultaneous influence on multiple cancer hallmarks, including adhesion, receptor signaling, dissemination, and immune evasion. The latter occurs through interactions with glycan-binding proteins including Selectins, Siglecs, macrophage galactose-type lectin (MGL), and galectins. The stable expression of especially truncated O-glycans across cancer stages, as well as their driving influence on cancer progression, make short, truncated O-glycans attractive therapeutic targets. While early vaccine approaches had limited efficacy, strategies that couple O-glycan recognition with potent effector mechanisms have shown promise. This includes O-glycan-directed chimeric antigen receptor T cells (CARTs), T-cell bispecifics (TCBs), and particularly antibody-drug conjugates (ADCs), which have demonstrated strong preclinical activity. Looking forward, multi-specific antibodies, bio-orthogonal chemistry, and artificial intelligence-driven engineering are expected to enhance safety, selectivity, and improve patient stratification, helping to further exploit O-GalNAc glycans in precision oncology.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32710848",
+    "pmid": "32710848",
+    "pmcid": "PMC7497784",
+    "doi": "10.1016/j.devcel.2020.06.039",
+    "year": "2020",
+    "first_publication_date": "2020-07-24",
+    "journal": "Developmental cell",
+    "title": "Essential Functions of Glycans in Human Epithelia Dissected by a CRISPR-Cas9-Engineered Human Organotypic Skin Model.",
+    "abstract": "The glycome undergoes characteristic changes during histogenesis and organogenesis, but our understanding of the importance of select glycan structures for tissue formation and homeostasis is incomplete. Here, we present a human organotypic platform that allows genetic dissection of cellular glycosylation capacities and systematic interrogation of the roles of distinct glycan types in tissue formation. We used CRISPR-Cas9 gene targeting to generate a library of 3D organotypic skin tissues that selectively differ in their capacity to produce glycan structures on the main types of N- and O-linked glycoproteins and glycolipids. This tissue library revealed distinct changes in skin formation associated with a loss of features for all tested glycoconjugates. The organotypic skin model provides phenotypic cues for the distinct functions of glycoconjugates and serves as a unique resource for further genetic dissection and identification of the specific structural features involved. The strategy is also applicable to other organotypic tissue models.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31436916",
+    "pmid": "31436916",
+    "pmcid": "PMC6764500",
+    "doi": "10.1002/acn3.50876",
+    "year": "2019",
+    "first_publication_date": "2019-08-22",
+    "journal": "Annals of clinical and translational neurology",
+    "title": "Smoking affects gene expression in blood of patients with ischemic stroke.",
+    "abstract": "Objective Though cigarette smoking (CS) is a well-known risk factor for ischemic stroke (IS), there is no data on how CS affects the blood transcriptome in IS patients. Methods We recruited IS-current smokers (IS-SM), IS-never smokers (IS-NSM), control-smokers (C-SM), and control-never smokers (C-NSM). mRNA expression was assessed on HTA-2.0 microarrays and unique as well as commonly expressed genes identified for IS-SM versus IS-NSM and C-SM versus C-NSM. Results One hundred and fifty-eight genes were differentially expressed in IS-SM versus IS-NSM; 100 genes were differentially expressed in C-SM versus C-NSM; and 10 genes were common to both IS-SM and C-SM (P < 0.01; |fold change| ≥ 1.2). Functional pathway analysis showed the 158 IS-SM-regulated genes were associated with T-cell receptor, cytokine-cytokine receptor, chemokine, adipocytokine, tight junction, Jak-STAT, ubiquitin-mediated proteolysis, and adherens junction signaling. IS-SM showed more altered genes and functional networks than C-SM. Interpretation We propose some of the 10 genes that are elevated in both IS-SM and C-SM (GRP15, LRRN3, CLDND1, ICOS, GCNT4, VPS13A, DAP3, SNORA54, HIST1H1D, and SCARNA6) might contribute to increased risk of stroke in current smokers, and some genes expressed by blood leukocytes and platelets after stroke in smokers might contribute to worse stroke outcomes that occur in smokers.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38757972",
+    "pmid": "38757972",
+    "pmcid": "PMC11237518",
+    "doi": "10.1128/jvi.00524-24",
+    "year": "2024",
+    "first_publication_date": "2024-05-17",
+    "journal": "Journal of virology",
+    "title": "Targeting host O-linked glycan biosynthesis affects Ebola virus replication efficiency and reveals differential GalNAc-T acceptor site preferences on the Ebola virus glycoprotein.",
+    "abstract": "Ebola virus glycoprotein (EBOV GP) is one of the most heavily O-glycosylated viral glycoproteins, yet we still lack a fundamental understanding of the structure of its large O-glycosylated mucin-like domain and to what degree the host O-glycosylation capacity influences EBOV replication. Using tandem mass spectrometry, we identified 47 O-glycosites on EBOV GP and found similar glycosylation signatures on virus-like particle- and cell lysate-derived GP. Furthermore, we performed quantitative differential O-glycoproteomics on proteins produced in wild-type HEK293 cells and cell lines ablated for the three key initiators of O-linked glycosylation, GalNAc-T1, -T2, and -T3. The data show that 12 out of the 47 O-glycosylated sites were regulated, predominantly by GalNAc-T1. Using the glycoengineered cell lines for authentic EBOV propagation, we demonstrate the importance of O-linked glycan initiation and elongation for the production of viral particles and the titers of progeny virus. The mapped O-glycan positions and structures allowed to generate molecular dynamics simulations probing the largely unknown spatial arrangements of the mucin-like domain. The data highlight targeting GALNT1 or C1GALT1C1 as a possible way to modulate O-glycan density on EBOV GP for novel vaccine designs and tailored intervention approaches.IMPORTANCEEbola virus glycoprotein acquires its extensive glycan shield in the host cell, where it is decorated with N-linked glycans and mucin-type O-linked glycans. The latter is initiated by a family of polypeptide GalNAc-transferases that have different preferences for optimal peptide substrates resulting in a spectrum of both very selective and redundant substrates for each isoform. In this work, we map the exact locations of O-glycans on Ebola virus glycoprotein and identify subsets of sites preferentially initiated by one of the three key isoforms of GalNAc-Ts, demonstrating that each enzyme contributes to the glycan shield integrity. We further show that altering host O-glycosylation capacity has detrimental effects on Ebola virus replication, with both isoform-specific initiation and elongation playing a role. The combined structural and functional data highlight glycoengineered cell lines as useful tools for investigating molecular mechanisms imposed by specific glycans and for steering the immune responses in future vaccine designs.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39363353",
+    "pmid": "39363353",
+    "pmcid": "PMC11448288",
+    "doi": "10.1186/s12917-024-04014-x",
+    "year": "2024",
+    "first_publication_date": "2024-10-03",
+    "journal": "BMC veterinary research",
+    "title": "Impact of a teat disinfectant based on Lactococcus cremoris on the cow milk proteome.",
+    "abstract": "Background Dairy cow milking practices require cleaning and disinfection of the teat skin before and after milking to ensure the safety and quality of milk and prevent intramammary infections. Antimicrobial proteins of natural origin can be valuable alternatives to traditional disinfectants. In a recent field trial, we demonstrated that a teat dip based on a nisin A-producing Lactococcus cremoris (L) had comparable efficacy to conventional iodophor dip (C) in preventing dairy cow mastitis. Here, we present the differential shotgun proteomics investigation of the milk collected during the trial. Methods Four groups of quarter milk samples with low (LSCC) and high somatic cell count (HSCC) collected at the beginning (T0) and end (TF) of the trial were analyzed for a total of 28 LSCC (14 LSCC T0 and 14 LSCC TF) and 12 HSCC (6 HSCC T0 and 6 HSCC TF) samples. Milk proteins were digested into peptides, separated by nanoHPLC, and analyzed by tandem mass spectrometry (LC-MS/MS) on an Orbitrap Fusion Tribrid mass spectrometer. The proteins were identified with MaxQuant and interaction networks of the differential proteins were investigated with STRING. The proteomics data have been deposited to the ProteomeXchange Consortium via the PRIDE partner repository with the dataset identifier PXD045030. Results In healthy milk (LSCC), we detected 90 and 80 differential proteins at T0 and TF, respectively. At TF, the Lactococcus group showed higher levels of antimicrobial proteins. In mastitis milk (HSCC), we detected 88 and 106 differential proteins at T0 and TF, respectively. In the Lactococcus group, 14 proteins with antimicrobial and immune defense functions were enriched at TF vs. 4 proteins at T0. Cathelicidins were among the most relevant enriched proteins. Western immunoblotting validation confirmed the differential abundance. Conclusions At T0, the proteomic differences observed in healthy milk of the two groups were most likely dependent on physiological variation. On the other hand, antimicrobial and immune defense functions were higher in the milk of cows with mammary gland inflammation of the Lactococcus-treated group. Among other factors, the immunostimulatory action of nisin A might be considered as a contributor.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41264770",
+    "pmid": "41264770",
+    "pmcid": "PMC12959772",
+    "doi": "10.1093/procel/pwaf102",
+    "year": "2026",
+    "first_publication_date": "2026-02-01",
+    "journal": "Protein & cell",
+    "title": "GlycoRNA research: from unknown unknowns to known unknowns.",
+    "abstract": "Recent discoveries have revealed the existence of glycosylated RNAs (glycoRNA), in which glycans are covalently linked to small non‑coding RNAs and are predominantly localized to the cell surface. Since the initial discovery in 2021, glycoRNA has become an emerging field: 4 years in glycoRNA research have produced advances in labeling, imaging, and mass spectrometry that now highlight the role of glycoRNA in cell communication, immune regulation, and disease progression. In this review, we summarize current knowledge of glycoRNA biogenesis, detection techniques, and biological functions, and discuss how these findings reshape the future interface between glycobiology and RNA biology.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42153620",
+    "pmid": "42153620",
+    "pmcid": "PMC13234820",
+    "doi": "10.1021/acs.analchem.6c00972",
+    "year": "2026",
+    "first_publication_date": "2026-05-19",
+    "journal": "Analytical chemistry",
+    "title": "Systematic Quantification of Protein O-GlcNAcylation Reveals Common and Cell-Type-Specific Responses to N-Glycosylation Inhibition in Human Cells.",
+    "abstract": "Both protein O-GlcNAcylation and N-glycosylation are extremely important in human cells and regulate many cellular events. While O-GlcNAcylation is known to act as a stress sensor, its changes in human cells with N-glycosylation perturbations remain to be explored. In this study, we comprehensively and site-specifically studied common and cell-type-specific responses of protein O-GlcNAcylation under N-glycosylation inhibition in three types of human cells (HEK293T, HepG2, and Jurkat cells) by integrating metabolic labeling, bio-orthogonal chemistry, and multiplexed proteomics. In total, more than 1000 O-GlcNAcylated proteins were identified and quantified, and the results demonstrate that under the inhibition of protein N-glycosylation, O-GlcNAcylated proteins related to stress response and translation are commonly changed in different types of cells. Furthermore, O-GlcNAcylation changes are cell-type-specific, and O-GlcNAcylated proteins related to leukocyte proliferation and T-cell activation were upregulated in Jurkat cells, while in HEK293T cells, those associated with ribonucleotide metabolism and ribosome biogenesis were upregulated. Site-specific analysis revealed that O-GlcNAcylation sites in structured regions exhibited larger abundance changes compared with those in intrinsically disordered regions. This study provides valuable insights into the regulation of protein O-GlcNAcylation in human cells under N-glycosylation inhibition, advancing our understanding of protein glycosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37014015",
+    "pmid": "37014015",
+    "pmcid": "PMC10281556",
+    "doi": "10.1093/eurheartj/ehad115",
+    "year": "2023",
+    "first_publication_date": "2023-06-01",
+    "journal": "European heart journal",
+    "title": "Proteomic cardiovascular risk assessment in chronic kidney disease.",
+    "abstract": "Aims Chronic kidney disease (CKD) is widely prevalent and independently increases cardiovascular risk. Cardiovascular risk prediction tools derived in the general population perform poorly in CKD. Through large-scale proteomics discovery, this study aimed to create more accurate cardiovascular risk models. Methods and results Elastic net regression was used to derive a proteomic risk model for incident cardiovascular risk in 2182 participants from the Chronic Renal Insufficiency Cohort. The model was then validated in 485 participants from the Atherosclerosis Risk in Communities cohort. All participants had CKD and no history of cardiovascular disease at study baseline when ∼5000 proteins were measured. The proteomic risk model, which consisted of 32 proteins, was superior to both the 2013 ACC/AHA Pooled Cohort Equation and a modified Pooled Cohort Equation that included estimated glomerular filtrate rate. The Chronic Renal Insufficiency Cohort internal validation set demonstrated annualized receiver operating characteristic area under the curve values from 1 to 10 years ranging between 0.84 and 0.89 for the protein and 0.70 and 0.73 for the clinical models. Similar findings were observed in the Atherosclerosis Risk in Communities validation cohort. For nearly half of the individual proteins independently associated with cardiovascular risk, Mendelian randomization suggested a causal link to cardiovascular events or risk factors. Pathway analyses revealed enrichment of proteins involved in immunologic function, vascular and neuronal development, and hepatic fibrosis. Conclusion In two sizeable populations with CKD, a proteomic risk model for incident cardiovascular disease surpassed clinical risk models recommended in clinical practice, even after including estimated glomerular filtration rate. New biological insights may prioritize the development of therapeutic strategies for cardiovascular risk reduction in the CKD population.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"C1GALT1C1\" OR \"Tn polyagglutination syndrome\" OR \"Hemolytic uremic syndrome, atypical, 8, with rhizomelic short stature\"",
+    "query.intr": "\"copper atom\" OR \"copper\" OR \"cobre\" OR \"cuivre\" OR \"cuprum\" OR \"Kupfer\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "674a98d0e6c41098491c518c7168a26197f293b89113d7540799ce7b1798e401",
+   "fetched_at_utc": "2026-11-20T18:05:48Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

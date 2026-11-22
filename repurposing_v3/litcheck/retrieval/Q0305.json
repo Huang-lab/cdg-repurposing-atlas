@@ -1,0 +1,429 @@
+{
+ "pair_id": "Q0305",
+ "gene": "GNPTAB",
+ "intervention_id": "N:1542",
+ "intervention_name": "ubiquinone",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q3T906",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GlcNAc-1-phosphotransferase subunits alpha/beta",
+    "Stealth protein GNPTAB",
+    "UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta"
+   ],
+   "alternative_short": [],
+   "recommended": "N-acetylglucosamine-1-phosphotransferase subunits alpha/beta",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GNPTA",
+   "KIAA1208"
+  ],
+  "uniprot_disorders": [
+   "Mucolipidosis type II",
+   "Mucolipidosis type III complementation group A"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:46245",
+  "chebi_label": "coenzyme Q10",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GNPTAB",
+   "N-acetylglucosamine-1-phosphotransferase subunits alpha/beta",
+   "GNPTA",
+   "KIAA1208",
+   "GlcNAc-1-phosphotransferase subunits alpha/beta",
+   "Stealth protein GNPTAB",
+   "UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta"
+  ],
+  "intervention_terms": [
+   "ubiquinone",
+   "coenzyme Q10",
+   "ubidecarenone",
+   "Adelir",
+   "Oristar ubq",
+   "ubidecarenona",
+   "all-trans-ubiquinone",
+   "Ubidecarenone for system suitability",
+   "ubiquinone-10"
+  ],
+  "condition_terms": [
+   "GNPTAB",
+   "Mucolipidosis type II",
+   "Mucolipidosis type III complementation group A"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GNPTAB\" OR \"N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\" OR \"GNPTA\" OR \"KIAA1208\" OR \"GlcNAc-1-phosphotransferase subunits alpha/beta\" OR \"Stealth protein GNPTAB\" OR \"UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\") AND TITLE_ABS:(\"ubiquinone\" OR \"coenzyme Q10\" OR \"ubidecarenone\" OR \"Adelir\" OR \"Oristar ubq\" OR \"ubidecarenona\" OR \"all-trans-ubiquinone\" OR \"Ubidecarenone for system suitability\" OR \"ubiquinone-10\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "47a16c119731106cf215ffc05b2b13d7de7cf4128ce545f509fd250a3effdf59",
+   "fetched_at_utc": "2026-11-20T18:06:47Z"
+  },
+  "q2": {
+   "query": "(\"GNPTAB\" OR \"N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\" OR \"GNPTA\" OR \"KIAA1208\" OR \"GlcNAc-1-phosphotransferase subunits alpha/beta\" OR \"Stealth protein GNPTAB\" OR \"UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\") AND (\"ubiquinone\" OR \"coenzyme Q10\" OR \"ubidecarenone\" OR \"Adelir\" OR \"Oristar ubq\" OR \"ubidecarenona\" OR \"all-trans-ubiquinone\" OR \"Ubidecarenone for system suitability\" OR \"ubiquinone-10\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 35,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "c41f7cebd6f9878207f87fd7958000bbd1104845700388c702f4ae179a1df6ea",
+   "fetched_at_utc": "2026-11-20T18:06:53Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40336053",
+    "pmid": "40336053",
+    "pmcid": "PMC12060532",
+    "doi": "10.1186/s13023-025-03732-1",
+    "year": "2025",
+    "first_publication_date": "2025-05-07",
+    "journal": "Orphanet journal of rare diseases",
+    "title": "Diagnostic impact of whole exome sequencing in neurometabolic disorders in Syrian children: a single center experience.",
+    "abstract": "Background Childhood neurometabolic disorders encompass a range of heterogeneous conditions often presenting with atypical or overlapping symptoms, making accurate diagnosis challenging, time-consuming, and costly. Whole exome sequencing (WES) has recently become a valuable diagnostic tool for suspected genetic or idiopathic neurometabolic disorders. This study evaluates the diagnostic utility of WES in Syrian patients with neurological and metabolic disorders, marking the first report of WES outcomes in this context. Results Among 54 patients, 42 (78%) were from consanguineous families, of whom 38 (90%) had positive WES results. WES identified pathogenic or likely pathogenic variants in 28 patients (52%) and discovered 14 novel mutations. Seventeen patients (31%) had variants of uncertain significance (VUS) aligning with their clinical presentation, and nine (17%) had negative results. WES provided clinically relevant information for 45 patients (83%), with a definitive diagnosis in 28 (52%). Additionally, WES led to diagnostic changes in 45 cases (83%) and treatment alterations in 40 cases (74%). Conclusion Our findings demonstrate the high diagnostic yield of WES and its substantial impact on clinical outcomes. WES has facilitated changes in diagnosis, treatment adjustments, prognostic modifications, and preventive measures, supporting its utility in undiagnosed neurometabolic diseases. This study advocates for WES in pediatric neurometabolic cases, particularly where consanguinity is present.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41459346",
+    "pmid": "41459346",
+    "pmcid": "PMC12743418",
+    "doi": "10.1016/j.ymgmr.2025.101284",
+    "year": "2025",
+    "first_publication_date": "2025-12-08",
+    "journal": "Molecular genetics and metabolism reports",
+    "title": "A novel SLC17A5 variant in infantile sialic acid storage disease with hyporegenerative anemia: Neuroimaging insights and literature review.",
+    "abstract": "Infantile sialic acid storage disorder (ISSD) represents the most severe form of free sialic acid storage disease (FSASD), a rare lysosomal storage disorder caused by mutations in SLC17A5, which encodes the lysosomal sialic acid transporter sialin. These mutations lead to the accumulation of free sialic acid within lysosomes, resulting in multisystemic involvement. Through a case report and literature review, we explored the phenotypic spectrum of FSASD, with a particular focus on neurological manifestations and characteristic neuroimaging findings of ISSD. Our patient exhibited severe hypotonia shortly after birth, dysmorphic features, and hyporegenerative anemia, a clinical presentation that has not previously described in ISSD. Brain MRI revealed hypomyelination, periventricular white matter T1-hyperintensity and T2-hypointensity, callosal thinning, and optic atrophy, providing critical diagnostic clues. MR spectroscopy showed an elevated NAA-like peak, further supporting the suspicion of ISSD. Laboratory tests demonstrated increased chitotriosidase activity and elevated urinary excretion of free sialic acid. Next-generation sequencing identified compound heterozygosity for a known pathogenic variant and a previously unreported SLC17A5 variant (c.709G>A), affecting a highly conserved transmembrane domain residue and predicted to be pathogenic. Our findings underscore the role of neuroimaging in the early diagnosis of ISSD and suggest a potential link between sialic acid metabolism and erythropoiesis, suggesting further investigation. Despite the lack of targeted therapies, recognizing FSASD remains essential for patient management and genetic counselling, ensuring appropriate clinical care and family support.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41899406",
+    "pmid": "41899406",
+    "pmcid": "PMC13025149",
+    "doi": "10.3390/cimb48030254",
+    "year": "2026",
+    "first_publication_date": "2026-02-26",
+    "journal": "Current issues in molecular biology",
+    "title": "Parkinson's Disease: From Metabolism to Genetics-A Comprehensive Review.",
+    "abstract": "Parkinson's disease (PD) is a progressive neurodegenerative disorder in which metabolic, inflammatory and proteostatic disturbances converge to drive dopaminergic neuron loss and widespread network failure. In this narrative review, we synthesize clinical, epidemiological and experimental evidence to organize PD pathophysiology around three interconnected metabolic axes: mitochondrial dysfunction and impaired glucose and lipid metabolism; chronic oxidative stress; and glial reprogramming and neuroinflammation, with α-synuclein acting as a central integrator at their interface. We then map how currently available dopaminergic, neuromodulatory and rehabilitative therapies interact with these axes, largely providing downstream symptomatic compensation while leaving core metabolic and inflammatory drivers only partially addressed. Next, we review RNA sequencing (RNA-Seq) and related transcriptomic studies in human brain and peripheral tissues, highlighting convergent differentially expressed genes in mitochondrial, synaptic, immune and proteostasis pathways, as well as major methodological challenges and opportunities for molecular subtyping and biomarker discovery. Together, these lines of evidence support a systems-level view of PD in which α-synuclein-centered metabolic failure and glial dysregulation are key therapeutic targets and in which high-quality RNA-Seq, integrated with advanced bioinformatics, may help define biologically grounded PD endotypes and accelerate the development of truly disease-modifying interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32341820",
+    "pmid": "32341820",
+    "pmcid": "PMC7183396",
+    "doi": "10.1055/s-0039-1700519",
+    "year": "2020",
+    "first_publication_date": "2019-10-24",
+    "journal": "Journal of pediatric genetics",
+    "title": "Term Neonate Presenting with the Combined Occurrence of Mucolipidosis Type II and Leigh Syndrome.",
+    "abstract": "Mucolipidosis II α/beta (MLII) is an autosomal recessive disease in which a gene mutation leads to improper targeting of lysosomal enzymes with an end result of accumulation of lysosomes in the mitochondria resulting in a dysfunctional mitochondria. 1 Leigh syndrome (LS) is a rare progressive neurodegenerative disorder associated with dysfunctional mitochondria and oxidative phosphorylation. 4 Both disease processes typically present in infancy. 3 7 Herein, we present a case of an infant diagnosed with both mucolipidosis II and Leigh syndrome. Genetic analysis in this case revealed two mutations (NDUFA12 c.178C > T p.Arg60* and GNPTAB c.732_733delAA) on the long arm of chromosome 12 as the etiology of MLII and LS in this neonate, respectively. We are unaware of any previously published cases of the presence of these two diseases occurring in the same patient. The complex clinical presentation of this case led to a delay in the diagnosis, and we believe that the clinical phenotypes of these two conditions were likely worsened. The genetic alterations presented in this case occurred as a result of mutations on chromosome 12. We suggest further investigation into the potential overlap in the pathophysiology, specifically the inheritance pattern, linkage disequilibrium, mitochondrial-lysosomal interaction, or crosstalk contributing to both diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36139881",
+    "pmid": "36139881",
+    "pmcid": "PMC9495848",
+    "doi": "10.3390/antiox11091807",
+    "year": "2022",
+    "first_publication_date": "2022-09-14",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "New Players in Neuronal Iron Homeostasis: Insights from CRISPRi Studies.",
+    "abstract": "Selective regional iron accumulation is a hallmark of several neurodegenerative diseases, including Alzheimer's disease and Parkinson's disease. The underlying mechanisms of neuronal iron dyshomeostasis have been studied, mainly in a gene-by-gene approach. However, recent high-content phenotypic screens using CRISPR/Cas9-based gene perturbations allow for the identification of new pathways that contribute to iron accumulation in neuronal cells. Herein, we perform a bioinformatic analysis of a CRISPR-based screening of lysosomal iron accumulation and the functional genomics of human neurons derived from induced pluripotent stem cells (iPSCs). Consistent with previous studies, we identified mitochondrial electron transport chain dysfunction as one of the main mechanisms triggering iron accumulation, although we substantially expanded the gene set causing this phenomenon, encompassing mitochondrial complexes I to IV, several associated assembly factors, and coenzyme Q biosynthetic enzymes. Similarly, the loss of numerous genes participating through the complete macroautophagic process elicit iron accumulation. As a novelty, we found that the impaired synthesis of glycophosphatidylinositol (GPI) and GPI-anchored protein trafficking also trigger iron accumulation in a cell-autonomous manner. Finally, the loss of critical components of the iron transporters trafficking machinery, including MON2 and PD-associated gene VPS35, also contribute to increased neuronal levels. Our analysis suggests that neuronal iron accumulation can arise from the dysfunction of an expanded, previously uncharacterized array of molecular pathways.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31419939",
+    "pmid": "31419939",
+    "pmcid": "PMC6697928",
+    "doi": "10.1186/s12864-019-6030-5",
+    "year": "2019",
+    "first_publication_date": "2019-08-16",
+    "journal": "BMC genomics",
+    "title": "ITRAQ-based proteomic analysis reveals possible target-related proteins in human adrenocortical adenomas.",
+    "abstract": "Background Adrenocortical adenomas (ACAs) can lead to the autonomous secretion of aldosterone responsible for primary aldosteronism (PA), which is the most common form of secondary arterial hypertension. However, the authentic fundamental mechanisms underlying ACAs remain unclear. Objective Isobaric tags for relative and absolute quantitation (iTRAQ)-based proteomics and bioinformatics analyses from etiological studies of ACAs were performed to screen the differentially expressed proteins (DEPs) and investigate the relevant mechanisms of their occurrence and development. Results could help determine therapeutic targets of clinical significance. Methods In the present study, iTRAQ-based proteomics was applied to analyze ACA tissue samples from normal adrenal cortex tissues adjacent to the tumor. Using proteins extracted from a panel of four pairs of ACA samples, we identified some upregulated proteins and other downregulated proteins in all four pairs of ACA samples compared with adjacent normal tissue. Subsequently, we predicted protein-protein interaction networks of three DEPs to determine the authentic functional factors in ACA. Results A total of 753 DEPs were identified, including 347 upregulated and 406 downregulated proteins. The expression of three upregulated proteins (E2F3, KRT6A, and ALDH1A2) was validated by Western blot in 24 ACA samples. Our data suggested that some DEPs might be important hallmarks during the development of ACA. Conclusions This study is the first proteomic research to investigate alterations in protein levels and affected pathways in ACA using the iTRAQ technique. Thus, this study not only provides a comprehensive dataset on overall protein changes but also sheds light on its potential molecular mechanism in human ACAs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41516090",
+    "pmid": "41516090",
+    "pmcid": "PMC12785397",
+    "doi": "10.3390/ijms27010206",
+    "year": "2025",
+    "first_publication_date": "2025-12-24",
+    "journal": "International journal of molecular sciences",
+    "title": "Uncovering the Molecular Signatures of Rare Genetic Diseases in the Punjabi Population.",
+    "abstract": "Rare genetic diseases (RGDs) affect individuals, families, and healthcare systems worldwide. Population-scale genomic data remain largely restricted to Western cohorts with an estimated 10,000 RGDs. South Asian populations remain underrepresented in molecular, clinical, and genomic databases. This study presents the first preliminary molecular genetic characterization of RGDs in the Punjabi population of Pakistan. Data were collected from the provincial RGD registry at the Punjab Thalassemia and Other Genetic Disorders Prevention and Research Institute (PTGDPRI), Lahore. Families diagnosed using next-generation sequencing (NGS) between 2021 and 2023 were enrolled. Structured questionnaires captured clinical, demographic, and socioeconomic information, and statistical and genetic analyses were performed to assess allele frequencies, and disease distribution. The registry included 167 families with 72 distinct RGDs, with a mean burden of 0.81 ± 0.24 affected children per family. Niemann-Pick disease (NP), progressive familial intrahepatic cholestasis (PFIC), and mucopolysaccharidosis (MPS) were the most common diseases. Consanguinity was observed in 89% of families, 77% of which involved first-cousin marriages, and was significantly associated with RGD incidence. Most families belonged to low-income groups despite high literacy rates, underscoring inequity in healthcare. The primary and secondary variants included 131 variants, including copy number variants (CNVs) and single nucleotide variants (SNVs), annotated as pathogenic, likely pathogenic, or variants of unknown significance (VUS) across 109 genes, including 24 South Asian-enriched variants. This study provides the first genomic and epidemiological overview of RGDs in the Punjabi population. The findings reveal how genetic, socioeconomic, and cultural factors converge to amplify the RGD burden and highlight the need for affordable molecular diagnostics, inclusive genomic databases, and regional genomic surveillance initiatives in South Asia.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Observational Study"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36902174",
+    "pmid": "36902174",
+    "pmcid": "PMC10002607",
+    "doi": "10.3390/ijms24054747",
+    "year": "2023",
+    "first_publication_date": "2023-03-01",
+    "journal": "International journal of molecular sciences",
+    "title": "Zebra-Sphinx: Modeling Sphingolipidoses in Zebrafish.",
+    "abstract": "Sphingolipidoses are inborn errors of metabolism due to the pathogenic mutation of genes that encode for lysosomal enzymes, transporters, or enzyme cofactors that participate in the sphingolipid catabolism. They represent a subgroup of lysosomal storage diseases characterized by the gradual lysosomal accumulation of the substrate(s) of the defective proteins. The clinical presentation of patients affected by sphingolipid storage disorders ranges from a mild progression for some juvenile- or adult-onset forms to severe/fatal infantile forms. Despite significant therapeutic achievements, novel strategies are required at basic, clinical, and translational levels to improve patient outcomes. On these bases, the development of in vivo models is crucial for a better understanding of the pathogenesis of sphingolipidoses and for the development of efficacious therapeutic strategies. The teleost zebrafish (Danio rerio) has emerged as a useful platform to model several human genetic diseases owing to the high grade of genome conservation between human and zebrafish, combined with precise genome editing and the ease of manipulation. In addition, lipidomic studies have allowed the identification in zebrafish of all of the main classes of lipids present in mammals, supporting the possibility to model diseases of the lipidic metabolism in this animal species with the advantage of using mammalian lipid databases for data processing. This review highlights the use of zebrafish as an innovative model system to gain novel insights into the pathogenesis of sphingolipidoses, with possible implications for the identification of more efficacious therapeutic approaches.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35141356",
+    "pmid": "35141356",
+    "pmcid": "PMC8810437",
+    "doi": "10.1002/mdc3.13398",
+    "year": "2022",
+    "first_publication_date": "2022-01-03",
+    "journal": "Movement disorders clinical practice",
+    "title": "Biallelic Loss-of-Function NDUFA12 Variants Cause a Wide Phenotypic Spectrum from Leigh/Leigh-Like Syndrome to Isolated Optic Atrophy.",
+    "abstract": "Background Biallelic loss-of-function NDUFA12 variants have hitherto been linked to mitochondrial complex I deficiency presenting with heterogeneous clinical and radiological features in nine cases only. Objectives To fully characterize, both phenotypically and genotypically, NDUFA12-related mitochondrial disease. Methods We collected data from cases identified by screening genetic databases of several laboratories worldwide and systematically reviewed the literature. Results Nine unreported NDUFA12 cases from six pedigrees were identified, with presentation ranging from movement disorder phenotypes (dystonia and/or spasticity) to isolated optic atrophy. MRI showed basal ganglia abnormalities (n = 6), optic atrophy (n = 2), or was unremarkable (n = 1). All carried homozygous truncating NDUFA12 variants, three of which are novel. Conclusions Our case series expands phenotype-genotype correlations in NDUFA12-associated mitochondrial disease, providing evidence of intra- and inter-familial clinical heterogeneity for the same variant. It confirms NDUFA12 variants should be included in the diagnostic workup of Leigh/Leigh-like syndromes - particularly with dystonia - as well as isolated optic atrophy.",
+    "has_abstract": true,
+    "pub_types": [
+     "brief-report",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37217505",
+    "pmid": "37217505",
+    "pmcid": "PMC10203365",
+    "doi": "10.1038/s41439-023-00238-9",
+    "year": "2023",
+    "first_publication_date": "2023-05-22",
+    "journal": "Human genome variation",
+    "title": "Clinical diagnosis of genetic disorders at both single-nucleotide and chromosomal levels based on BGISEQ-500 platform.",
+    "abstract": "Most variations in the human genome refer to single-nucleotide variation (SNV), small fragment insertions and deletions, and genomic copy number variation (CNV). Many human diseases including genetic disorders are associated with variations in the genome. These disorders are often difficult to be diagnosed because of their complex clinical conditions, therefore, an effective detection method is needed to facilitate clinical diagnosis and prevent birth defects. With the development of high-throughput sequencing technology, the method of targeted sequence capture chip has been extensively used owing to its high throughput, high accuracy, fast speed, and low cost. In this study, we designed a chip that potentially captured the coding region of 3043 genes associated with 4013 monogenic diseases, with an addition of 148 chromosomal abnormalities that can be identified by targeting specific regions. To assess the efficiency, a strategy of combining the BGISEQ500 sequencing platform with the designed chip was utilized to screen variants in 63 patients. Eventually, 67 disease-associated variants were found, 31 of which were novel. The results of the evaluation test also show that this combined strategy complies with the requirements of clinical testing and has proper clinical application value.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "22645681",
+    "pmid": "22645681",
+    "pmcid": "PMC3356913",
+    "doi": "10.1155/2012/876234",
+    "year": "2012",
+    "first_publication_date": "2012-05-08",
+    "journal": "Neurology research international",
+    "title": "From genetics to genomics of epilepsy.",
+    "abstract": "The introduction of DNA microarrays and DNA sequencing technologies in medical genetics and diagnostics has been a challenge that has significantly transformed medical practice and patient management. Because of the great advancements in molecular genetics and the development of simple laboratory technology to identify the mutations in the causative genes, also the diagnostic approach to epilepsy has significantly changed. However, the clinical use of molecular cytogenetics and high-throughput DNA sequencing technologies, which are able to test an entire genome for genetic variants that are associated with the disease, is preparing a further revolution in the near future. Molecular Karyotype and Next-Generation Sequencing have the potential to identify causative genes or loci also in sporadic or non-familial epilepsy cases and may well represent the transition from a genetic to a genomic approach to epilepsy.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32796538",
+    "pmid": "32796538",
+    "pmcid": "PMC7463786",
+    "doi": "10.3390/jcm9082596",
+    "year": "2020",
+    "first_publication_date": "2020-08-11",
+    "journal": "Journal of clinical medicine",
+    "title": "Mechanisms of Mitochondrial Dysfunction in Lysosomal Storage Disorders: A Review.",
+    "abstract": "Mitochondrial dysfunction is emerging as an important contributory factor to the pathophysiology of lysosomal storage disorders (LSDs). The cause of mitochondrial dysfunction in LSDs appears to be multifactorial, although impaired mitophagy and oxidative stress appear to be common inhibitory mechanisms shared amongst these heterogeneous disorders. Once impaired, dysfunctional mitochondria may impact upon the function of the lysosome by the generation of reactive oxygen species as well as depriving the lysosome of ATP which is required by the V-ATPase proton pump to maintain the acidity of the lumen. Given the reported evidence of mitochondrial dysfunction in LSDs together with the important symbiotic relationship between these two organelles, therapeutic strategies targeting both lysosome and mitochondrial dysfunction may be an important consideration in the treatment of LSDs. In this review we examine the putative mechanisms that may be responsible for mitochondrial dysfunction in reported LSDs which will be supplemented with morphological and clinical information.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33023209",
+    "pmid": "33023209",
+    "pmcid": "PMC7600643",
+    "doi": "10.3390/diagnostics10100779",
+    "year": "2020",
+    "first_publication_date": "2020-10-02",
+    "journal": "Diagnostics (Basel, Switzerland)",
+    "title": "Syndromic Inherited Retinal Diseases: Genetic, Clinical and Diagnostic Aspects.",
+    "abstract": "Inherited retinal diseases (IRDs), which are among the most common genetic diseases in humans, define a clinically and genetically heterogeneous group of disorders. Over 80 forms of syndromic IRDs have been described. Approximately 200 genes are associated with these syndromes. The majority of syndromic IRDs are recessively inherited and rare. Many, although not all, syndromic IRDs can be classified into one of two major disease groups: inborn errors of metabolism and ciliopathies. Besides the retina, the systems and organs most commonly involved in syndromic IRDs are the central nervous system, ophthalmic extra-retinal tissues, ear, skeleton, kidney and the cardiovascular system. Due to the high degree of phenotypic variability and phenotypic overlap found in syndromic IRDs, correct diagnosis based on phenotypic features alone may be challenging and sometimes misleading. Therefore, genetic testing has become the benchmark for the diagnosis and management of patients with these conditions, as it complements the clinical findings and facilitates an accurate clinical diagnosis and treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33746903",
+    "pmid": "33746903",
+    "pmcid": "PMC7971177",
+    "doi": "10.3389/fendo.2021.631176",
+    "year": "2021",
+    "first_publication_date": "2021-03-04",
+    "journal": "Frontiers in endocrinology",
+    "title": "Adaptive Thermogenesis Driving Catch-Up Fat Is Associated With Increased Muscle Type 3 and Decreased Hepatic Type 1 Iodothyronine Deiodinase Activities: A Functional and Proteomic Study.",
+    "abstract": "Refeeding after caloric restriction induces weight regain and a disproportionate recovering of fat mass rather than lean mass (catch-up fat) that, in humans, associates with higher risks to develop chronic dysmetabolism. Studies in a well-established rat model of semistarvation-refeeding have reported that catch-up fat associates with hyperinsulinemia, glucose redistribution from skeletal muscle to white adipose tissue and suppressed adaptive thermogenesis sustaining a high efficiency for fat deposition. The skeletal muscle of catch-up fat animals exhibits reduced insulin-stimulated glucose utilization, mitochondrial dysfunction, delayed in vivo contraction-relaxation kinetics, increased proportion of slow fibers and altered local thyroid hormone metabolism, with suggestions of a role for iodothyronine deiodinases. To obtain novel insights into the skeletal muscle response during catch-up fat in this rat model, the functional proteomes of tibialis anterior and soleus muscles, harvested after 2 weeks of caloric restriction and 1 week of refeeding, were studied. Furthermore, to assess the implication of thyroid hormone metabolism in catch-up fat, circulatory thyroid hormones as well as liver type 1 (D1) and liver and skeletal muscle type 3 (D3) iodothyronine deiodinase activities were evaluated. The proteomic profiling of both skeletal muscles indicated catch-up fat-induced alterations, reflecting metabolic and contractile adjustments in soleus muscle and changes in glucose utilization and oxidative stress in tibialis anterior muscle. In response to caloric restriction, D3 activity increased in both liver and skeletal muscle, and persisted only in skeletal muscle upon refeeding. In parallel, liver D1 activity decreased during caloric restriction, and persisted during catch-up fat at a time-point when circulating levels of T4, T3 and rT3 were all restored to those of controls. Thus, during catch-up fat, a local hypothyroidism may occur in liver and skeletal muscle despite systemic euthyroidism. The resulting reduced tissue thyroid hormone bioavailability, likely D1- and D3-dependent in liver and skeletal muscle, respectively, may be part of the adaptive thermogenesis sustaining catch-up fat. These results open new perspectives in understanding the metabolic processes associated with the high efficiency of body fat recovery after caloric restriction, revealing new implications for iodothyronine deiodinases as putative biological brakes contributing in suppressed thermogenesis driving catch-up fat during weight regain.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39138584",
+    "pmid": "39138584",
+    "pmcid": "PMC11323464",
+    "doi": "10.1186/s13023-024-03300-z",
+    "year": "2024",
+    "first_publication_date": "2024-08-13",
+    "journal": "Orphanet journal of rare diseases",
+    "title": "Burden of rare genetic disorders in India: twenty-two years' experience of a tertiary centre.",
+    "abstract": "Background Rare disorders comprise of ~ 7500 different conditions affecting multiple systems. Diagnosis of rare diseases is complex due to dearth of specialized medical professionals, testing labs and limited therapeutic options. There is scarcity of data on the prevalence of rare diseases in different populations. India being home to a large population comprising of 4600 population groups, of which several thousand are endogamous, is likely to have a high burden of rare diseases. The present study provides a retrospective overview of a cohort of patients with rare genetic diseases identified at a tertiary genetic test centre in India. Results Overall, 3294 patients with 305 rare diseases were identified in the present study cohort. These were categorized into 14 disease groups based on the major organ/ organ system affected. Highest number of rare diseases (D = 149/305, 48.9%) were identified in the neuromuscular and neurodevelopmental (NMND) group followed by inborn errors of metabolism (IEM) (D = 47/305; 15.4%). Majority patients in the present cohort (N = 1992, 61%) were diagnosed under IEM group, of which Gaucher disease constituted maximum cases (N = 224, 11.2%). Under the NMND group, Duchenne muscular dystrophy (N = 291/885, 32.9%), trinucleotide repeat expansion disorders (N = 242/885; 27.3%) and spinal muscular atrophy (N = 141/885, 15.9%) were the most common. Majority cases of β-thalassemia (N = 120/149, 80.5%) and cystic fibrosis (N = 74/75, 98.7%) under the haematological and pulmonary groups were observed, respectively. Founder variants were identified for Tay-Sachs disease and mucopolysaccharidosis IVA diseases. Recurrent variants for Gaucher disease (GBA:c.1448T > C), β-thalassemia (HBB:c.92.+5G > C), non-syndromic hearing loss (GJB2:c.71G > A), albinism (TYR:c.832 C > T), congenital adrenal hyperplasia (CYP21A2:c.29-13 C > G) and progressive pseudo rheumatoid dysplasia (CCN6:c.298T > A) were observed in the present study. Conclusion The present retrospective study of rare disease patients diagnosed at a tertiary genetic test centre provides first insight into the distribution of rare genetic diseases across the country. This information will likely aid in drafting future health policies, including newborn screening programs, development of target specific panel for affordable diagnosis of rare diseases and eventually build a platform for devising novel treatment strategies for rare diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GNPTAB\" OR \"Mucolipidosis type II\" OR \"Mucolipidosis type III complementation group A\"",
+    "query.intr": "\"ubiquinone\" OR \"coenzyme Q10\" OR \"ubidecarenone\" OR \"Adelir\" OR \"Oristar ubq\" OR \"ubidecarenona\" OR \"all-trans-ubiquinone\" OR \"Ubidecarenone for system suitability\" OR \"ubiquinone-10\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "93b4cc684c8faa89a73bd9e1f00f02c16088ee035798f0c197aa19288bd928d4",
+   "fetched_at_utc": "2026-11-20T18:06:53Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

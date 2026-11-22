@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0146",
+ "gene": "GALNT2",
+ "intervention_id": "N:1286",
+ "intervention_name": "nickel atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q10471",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 2",
+    "Protein-UDP acetylgalactosaminyltransferase 2",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2"
+   ],
+   "alternative_short": [
+    "GalNAc-T2",
+    "pp-GaNTase 2"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28112",
+  "chebi_label": "nickel atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT2",
+   "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "Polypeptide GalNAc transferase 2",
+   "Protein-UDP acetylgalactosaminyltransferase 2",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2",
+   "GalNAc-T2",
+   "pp-GaNTase 2"
+  ],
+  "intervention_terms": [
+   "nickel atom",
+   "nickel",
+   "niquel",
+   "niccolum",
+   "Raney alloy"
+  ],
+  "condition_terms": [
+   "GALNT2",
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND TITLE_ABS:(\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "6177c7be199b0eb4c3e6dfa1d4e88926da12ec8912398eff2c744aa69f9178b3",
+   "fetched_at_utc": "2026-11-20T17:57:00Z"
+  },
+  "q2": {
+   "query": "(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND (\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 25,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "07d79615371e527b448ef6ef795aab3bb03117b183b5de1795a582628dba83e1",
+   "fetched_at_utc": "2026-11-20T17:57:08Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "25582753",
+    "pmid": "25582753",
+    "pmcid": "PMC4299809",
+    "doi": "10.1186/s12934-014-0186-0",
+    "year": "2015",
+    "first_publication_date": "2015-01-13",
+    "journal": "Microbial cell factories",
+    "title": "Expression of the functional recombinant human glycosyltransferase GalNAcT2 in Escherichia coli.",
+    "abstract": "Background Recombinant protein-based therapeutics have become indispensable for the treatment of many diseases. They are produced using well-established expression systems based on bacteria, yeast, insect and mammalian cells. The majority of therapeutic proteins are glycoproteins and therefore the post-translational attachment of sugar residues is required. The development of an engineered Escherichia coli-based expression system for production of human glycoproteins could potentially lead to increased yields, as well as significant decreases in processing time and costs. Results This work describes the expression of functional human-derived glycosyltransferase UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2 (GalNAcT2) in a recombinant E. coli strain. For expression, a codon-optimised gene encoding amino acids 52-571 of GalNAcT2 lacking the transmembrane N-terminal domain was inserted into a pET-23 derived vector encoding a polyhistidine-tag which was translationally fused to the N-terminus of the glycosyltransferase (HisDapGalNAcT2). The glycosyltransferase was produced in E. coli using a recently published expression system. Soluble HisDapGalNAcT2 produced in SHuffle® T7 host cells was purified using nickel affinity chromatography and was subsequently analysed by size exclusion chromatography coupled to multi-angle light scattering (SEC-MALS) and circular dichroism spectroscopy to determine molecular mass, folding state and thermal transitions of the protein. The activity of purified HisDapGalNAcT2 was monitored using a colorimetric assay based on the release of phosphate during transfer of glycosyl residues to a model acceptor peptide or, alternatively, to the granulocyte-colony stimulating growth factor (G-CSF). Modifications were assessed by Matrix Assisted Laser Desorption Ionization Time-of-flight Mass Spectrometry analysis (MALDI-TOF-MS) and Electrospray Mass Spectrometry analysis (ESI-MS). The results clearly indicate the glycosylation of the acceptor peptide and of G-CSF. Conclusion In the present work, we isolated a human-derived glycosyltransferase by expressing soluble HisDapGalNAcT2 in E. coli. The functional activity of the enzyme was shown in vitro. Further investigations are needed to assess the potential of in vivo glycosylation in E. coli.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42603102",
+    "pmid": "42603102",
+    "pmcid": "PMC13703833",
+    "doi": "10.1002/1873-3468.70438",
+    "year": "2026",
+    "first_publication_date": "2026-08-15",
+    "journal": "FEBS letters",
+    "title": "Golgi enzymes are retrieved from the plasma membrane to the trans-Golgi network.",
+    "abstract": "The Golgi complex is not only a central hub for bidirectional protein trafficking, but also a key site for post-translational modifications; the enzymes responsible are trafficked to the Golgi. To determine whether Golgi-resident enzymes can be recaptured from distal sites, we employed a nanobody-based transport assay. While most enzymes studied localized predominantly to the Golgi complex, some were also observed at the plasma membrane. Using sulfation-competent and fluorescently marked nanobody, we observed that certain enzymes are capable of retrograde transport to the trans-Golgi network. In contrast, classical and abundant recycling receptors readily internalized the nanobody but did not undergo retrograde transport. Our findings provide evidence that select Golgi enzymes can be retrieved from the cell surface to the sulfation compartment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41975264",
+    "pmid": "41975264",
+    "pmcid": "PMC13508552",
+    "doi": "10.1186/s12864-026-12801-z",
+    "year": "2026",
+    "first_publication_date": "2026-04-13",
+    "journal": "BMC genomics",
+    "title": "Age-associated changes in the shell gland transcriptomics and eggshell quality of broiler breeder hens.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38042488",
+    "pmid": "38042488",
+    "pmcid": "PMC10784704",
+    "doi": "10.1016/j.jbc.2023.105519",
+    "year": "2024",
+    "first_publication_date": "2023-11-30",
+    "journal": "The Journal of biological chemistry",
+    "title": "Position-specific N- and O-glycosylation of the reactive center loop impacts neutrophil elastase-mediated proteolysis of corticosteroid-binding globulin.",
+    "abstract": "Corticosteroid-binding globulin (CBG) delivers anti-inflammatory cortisol to inflamed tissues through proteolysis of an exposed reactive center loop (RCL) by neutrophil elastase (NE). We previously demonstrated that RCL-localized Asn347-linked N-glycans impact NE proteolysis, but a comprehensive structure-function characterization of the RCL glycosylation is still required to better understand CBG glycobiology. Herein, we first performed RCL-centric glycoprofiling of serum-derived CBG to elucidate the Asn347-glycans and then used molecular dynamics simulations to study their impact on NE proteolysis. Importantly, we also identified O-glycosylation (di/sialyl T) across four RCL sites (Thr338/Thr342/Thr345/Ser350) of serum CBG close to the NE-targeted Val344-Thr345 cleavage site. A restricted N- and O-glycan co-occurrence pattern on the RCL involving exclusively Asn347 and Thr338 glycosylation was experimentally observed and supported in silico by modeling of a CBG-GalNAc-transferase (GalNAc-T) complex with various RCL glycans. GalNAc-T2 and GalNAc-T3 abundantly expressed by liver and gall bladder, respectively, showed in vitro a capacity to transfer GalNAc (Tn) to multiple RCL sites suggesting their involvement in RCL O-glycosylation. Recombinant CBG was then used to determine roles of RCL O-glycosylation through longitudinal NE-centric proteolysis experiments, which demonstrated that both sialoglycans (disialyl T) and asialoglycans (T) decorating Thr345 inhibit NE proteolysis. Synthetic RCL O-glycopeptides expanded on these findings by showing that Thr345-Tn and Thr342-Tn confer strong and moderate protection against NE cleavage, respectively. Molecular dynamics substantiated that short Thr345-linked O-glycans abrogate NE interactions. In conclusion, we report on biologically relevant CBG RCL glycosylation events, which improve our understanding of mechanisms governing cortisol delivery to inflamed tissues.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40449597",
+    "pmid": "40449597",
+    "pmcid": "PMC12269846",
+    "doi": "10.1016/j.jbc.2025.110313",
+    "year": "2025",
+    "first_publication_date": "2025-05-29",
+    "journal": "The Journal of biological chemistry",
+    "title": "Map of the neuronal O-glycoproteome reveals driver functions in the regulated secretory pathway.",
+    "abstract": "Impairments in protein glycosylation, including O-GalNAc-type glycosylation, are linked to severe developmental disorders with prominent neurological involvement. However, the role of this glycosylation pathway at a cellular level is not yet fully understood. Here, we report a comprehensive map of GalNAc-type O-glycoproteins (>800) and O-glycosites (>4000) from neuronal tissues and cell lines and identify abundant O-glycosites within major classes of proteins involved in neuroplasticity, including axon guidance, membrane remodeling, and regulated vesicular secretion. Applying the map, we demonstrate that the regulated secretory pathway constitutes highly O-glycosylated proteins including Chromogranin A, a key player in dense core granulogenesis, and that correct O-glycosylation is important for its multimerization. Concurrently, genetically engineered neuronal cell lines deficient in O-glycosylation exhibit altered capacity for storing neurotransmitter noradrenaline and present enlarged neurotransmitter-containing dense core granules. Collectively, this map provides the foundation for uncovering critical roles for O-glycosylation in regulating neuroplasticity and provides evidence that dense core granule content is regulated by this pathway. Subjects: Granin, glycosylation, glycosaminoglycans, dense core granules (DCG), perineuronal net (PNN), mucin, central nervous system (CNS), neuron, neuroplasticity, neurotransmitter.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39384781",
+    "pmid": "39384781",
+    "pmcid": "PMC11479620",
+    "doi": "10.1038/s41467-024-53030-w",
+    "year": "2024",
+    "first_publication_date": "2024-10-10",
+    "journal": "Nature communications",
+    "title": "NanoPlex: a universal strategy for fluorescence microscopy multiplexing using nanobodies with erasable signals.",
+    "abstract": "Fluorescence microscopy has long been a transformative technique in biological sciences. Nevertheless, most implementations are limited to a few targets, which have been revealed using primary antibodies and fluorescently conjugated secondary antibodies. Super-resolution techniques such as Exchange-PAINT and, more recently, SUM-PAINT have increased multiplexing capabilities, but they require specialized equipment, software, and knowledge. To enable multiplexing for any imaging technique in any laboratory, we developed NanoPlex, a streamlined method based on conventional antibodies revealed by engineered secondary nanobodies that allow the selective removal of fluorescence signals. We develop three complementary signal removal strategies: OptoPlex (light-induced), EnzyPlex (enzymatic), and ChemiPlex (chemical). We showcase NanoPlex reaching 21 targets for 3D confocal analyses and 5-8 targets for dSTORM and STED super-resolution imaging. NanoPlex has the potential to revolutionize multi-target fluorescent imaging methods, potentially redefining the multiplexing capabilities of antibody-based assays.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29559555",
+    "pmid": "29559555",
+    "pmcid": "PMC5949982",
+    "doi": "10.1074/jbc.m117.817981",
+    "year": "2018",
+    "first_publication_date": "2018-03-20",
+    "journal": "The Journal of biological chemistry",
+    "title": "Site-specific O-glycosylation of members of the low-density lipoprotein receptor superfamily enhances ligand interactions.",
+    "abstract": "The low-density lipoprotein receptor (LDLR) and related receptors are important for the transport of diverse biomolecules across cell membranes and barriers. Their functions are especially relevant for cholesterol homeostasis and diseases, including neurodegenerative and kidney disorders. Members of the LDLR-related protein family share LDLR class A (LA) repeats providing binding properties for lipoproteins and other biomolecules. We previously demonstrated that short linker regions between these LA repeats contain conserved O-glycan sites. Moreover, we found that O-glycan modifications at these sites are selectively controlled by the GalNAc-transferase isoform, GalNAc-T11. However, the effects of GalNAc-T11-mediated O-glycosylation on LDLR and related receptor localization and function are unknown. Here, we characterized O-glycosylation of LDLR-related proteins and identified conserved O-glycosylation sites in the LA linker regions of VLDLR, LRP1, and LRP2 (Megalin) from both cell lines and rat organs. Using a panel of gene-edited isogenic cell line models, we demonstrate that GalNAc-T11-mediated LDLR and VLDLR O-glycosylation is not required for transport and cell-surface expression and stability of these receptors but markedly enhances LDL and VLDL binding and uptake. Direct ELISA-based binding assays with truncated LDLR constructs revealed that O-glycosylation increased affinity for LDL by ∼5-fold. The molecular basis for this observation is currently unknown, but these findings open up new avenues for exploring the roles of LDLR-related proteins in disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "22334671",
+    "pmid": "22334671",
+    "pmcid": "PMC3320939",
+    "doi": "10.1074/jbc.m111.312918",
+    "year": "2012",
+    "first_publication_date": "2012-02-14",
+    "journal": "The Journal of biological chemistry",
+    "title": "Engineering mammalian mucin-type O-glycosylation in plants.",
+    "abstract": "Mucin-type O-glycosylation is an important post-translational modification that confers a variety of biological properties and functions to proteins. This post-translational modification has a particularly complex and differentially regulated biosynthesis rendering prediction and control of where O-glycans are attached to proteins, and which structures are formed, difficult. Because plants are devoid of GalNAc-type O-glycosylation, we have assessed requirements for establishing human GalNAc O-glycosylation de novo in plants with the aim of developing cell systems with custom-designed O-glycosylation capacity. Transient expression of a Pseudomonas aeruginosa Glc(NAc) C4-epimerase and a human polypeptide GalNAc-transferase in leaves of Nicotiana benthamiana resulted in GalNAc O-glycosylation of co-expressed human O-glycoprotein substrates. A chimeric YFP construct containing a 3.5 tandem repeat sequence of MUC1 was glycosylated with up to three and five GalNAc residues when co-expressed with GalNAc-T2 and a combination of GalNAc-T2 and GalNAc-T4, respectively, as determined by mass spectrometry. O-Glycosylation was furthermore demonstrated on a tandem repeat of MUC16 and interferon α2b. In plants, prolines in certain classes of proteins are hydroxylated and further substituted with plant-specific O-glycosylation; unsubstituted hydroxyprolines were identified in our MUC1 construct. In summary, this study demonstrates that mammalian type O-glycosylation can be established in plants and that plants may serve as a host cell for production of recombinant O-glycoproteins with custom-designed O-glycosylation. The observed hydroxyproline modifications, however, call for additional future engineering efforts.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "21768105",
+    "pmid": "21768105",
+    "pmcid": "PMC3173194",
+    "doi": "10.1074/jbc.m111.273722",
+    "year": "2011",
+    "first_publication_date": "2011-07-15",
+    "journal": "The Journal of biological chemistry",
+    "title": "Lectin domains of polypeptide GalNAc transferases exhibit glycopeptide binding specificity.",
+    "abstract": "UDP-GalNAc:polypeptide α-N-acetylgalactosaminyltransferases (GalNAc-Ts) constitute a family of up to 20 transferases that initiate mucin-type O-glycosylation. The transferases are structurally composed of catalytic and lectin domains. Two modes have been identified for the selection of glycosylation sites by GalNAc-Ts: confined sequence recognition by the catalytic domain alone, and concerted recognition of acceptor sites and adjacent GalNAc-glycosylated sites by the catalytic and lectin domains, respectively. Thus far, only the catalytic domain has been shown to have peptide sequence specificity, whereas the primary function of the lectin domain is to increase affinity to previously glycosylated substrates. Whether the lectin domain also has peptide sequence selectivity has remained unclear. Using a glycopeptide array with a library of synthetic and recombinant glycopeptides based on sequences of mucins MUC1, MUC2, MUC4, MUC5AC, MUC6, and MUC7 as well as a random glycopeptide bead library, we examined the binding properties of four different lectin domains. The lectin domains of GalNAc-T1, -T2, -T3, and -T4 bound different subsets of small glycopeptides. These results indicate an additional level of complexity in the initiation step of O-glycosylation by GalNAc-Ts.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "24619124",
+    "pmid": "24619124",
+    "pmcid": "PMC3987013",
+    "doi": "10.3390/ijerph110302922",
+    "year": "2014",
+    "first_publication_date": "2014-03-10",
+    "journal": "International journal of environmental research and public health",
+    "title": "Genotoxic changes to rodent cells exposed in vitro to tungsten, nickel, cobalt and iron.",
+    "abstract": "Tungsten-based materials have been proposed as replacements for depleted uranium in armor-penetrating munitions and for lead in small-arms ammunition. A recent report demonstrated that a military-grade composition of tungsten, nickel, and cobalt induced a highly-aggressive, metastatic rhabdomyosarcoma when implanted into the leg muscle of laboratory rats to simulate a shrapnel wound. The early genetic changes occurring in response to embedded metal fragments are not known. In this study, we utilized two cultured rodent myoblast cell lines, exposed to soluble tungsten alloys and the individual metals comprising the alloys, to study the genotoxic effects. By profiling cell transcriptomes using microarray, we found slight, yet distinct and unique, gene expression changes in rat myoblast cells after 24 h metal exposure, and several genes were identified that correlate with impending adverse consequences of ongoing exposure to weapons-grade tungsten alloy. These changes were not as apparent in the mouse myoblast cell line. This indicates a potential species difference in the cellular response to tungsten alloy, a hypothesis supported by current findings with in vivo model systems. Studies examining genotoxic-associated gene expression changes in cells from longer exposure times are warranted.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35247390",
+    "pmid": "35247390",
+    "pmcid": "PMC8980628",
+    "doi": "10.1016/j.jbc.2022.101784",
+    "year": "2022",
+    "first_publication_date": "2022-03-02",
+    "journal": "The Journal of biological chemistry",
+    "title": "Exploring the glycosylation of mucins by use of O-glycodomain reporters recombinantly expressed in glycoengineered HEK293 cells.",
+    "abstract": "Mucins and glycoproteins with mucin-like regions contain densely O-glycosylated domains often found in tandem repeat (TR) sequences. These O-glycodomains have traditionally been difficult to characterize because of their resistance to proteolytic digestion, and knowledge of the precise positions of O-glycans is particularly limited for these regions. Here, we took advantage of a recently developed glycoengineered cell-based platform for the display and production of mucin TR reporters with custom-designed O-glycosylation to characterize O-glycodomains derived from mucins and mucin-like glycoproteins. We combined intact mass and bottom-up site-specific analysis for mapping O-glycosites in the mucins, MUC2, MUC20, MUC21, protein P-selectin-glycoprotein ligand 1, and proteoglycan syndecan-3. We found that all the potential Ser/Thr positions in these O-glycodomains were O-glycosylated when expressed in human embryonic kidney 293 SimpleCells (Tn-glycoform). Interestingly, we found that all potential Ser/Thr O-glycosites in TRs derived from secreted mucins and most glycosites from transmembrane mucins were almost fully occupied, whereas TRs from a subset of transmembrane mucins were less efficiently processed. We further used the mucin TR reporters to characterize cleavage sites of glycoproteases StcE (secreted protease of C1 esterase inhibitor from EHEC) and BT4244, revealing more restricted substrate specificities than previously reported. Finally, we conducted a bottom-up analysis of isolated ovine submaxillary mucin, which supported our findings that mucin TRs in general are efficiently O-glycosylated at all potential glycosites. This study provides insight into O-glycosylation of mucins and mucin-like domains, and the strategies developed open the field for wider analysis of native mucins.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37073796",
+    "pmid": "37073796",
+    "pmcid": "PMC10114103",
+    "doi": "10.1002/jev2.12317",
+    "year": "2023",
+    "first_publication_date": "2023-04-01",
+    "journal": "Journal of extracellular vesicles",
+    "title": "Extracellular vesicles from the trematodes Fasciola hepatica and Dicrocoelium dendriticum trigger different responses in human THP-1 macrophages.",
+    "abstract": "Extracellular vesicles (EVs) released by the helminths Dicrocoelium dendriticum and Fasciola hepatica are important modulators of the host immune response, contributing to the establishment of the infection. Monocytes and, in particular, macrophages are major regulators of the inflammatory response and are likely responsible for the phagocytosis of most of the parasite EVs. In this study, we isolated EVs from F. hepatica (FhEVs) and D. dendriticum (DdEVs) by size exclusion chromatography (SEC) and characterized them by nanoparticle tracking analysis, transmission electron microscopy and LC-MS/MS, and analyzed the cohort of proteins. The treatment of monocytes/macrophages with FhEVs, DdEVs or EV-depleted fractions from SEC, demonstrated species-specific effects of the EVs. In particular, FhEVs reduce the migratory capacity of monocytes and the analysis of the cytokine profile showed that they induce a mixed M1/M2 response, exerting anti-inflammatory properties in Lipopolysaccharide-activated macrophages. In contrast, DdEVs do not affect monocyte migration and seem to have pro-inflammatory properties. These results correlate with the differences in the life cycle of both parasites, suggesting different host immune responses. Only F. hepatica migrates to the bile duct through the liver parenchyma, driving the host immune response to heal deep erosions. Furthermore, the proteomic analysis of the macrophages upon FhEV treatment identified several proteins that might be involved in FhEV-macrophage interactions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36845552",
+    "pmid": "36845552",
+    "pmcid": "PMC9950641",
+    "doi": "10.3389/fmolb.2023.1117850",
+    "year": "2023",
+    "first_publication_date": "2023-02-10",
+    "journal": "Frontiers in molecular biosciences",
+    "title": "The effect of a methyl group on structure and function: Serine vs. threonine glycosylation and phosphorylation.",
+    "abstract": "A variety of glycan structures cover the surface of all cells and are involved in myriad biological processes, including but not limited to, cell adhesion and communication, protein quality control, signal transduction and metabolism, while also being intimately involved in innate and adaptive immune functions. Immune surveillance and responses to foreign carbohydrate antigens, such as capsular polysaccharides on bacteria and surface protein glycosylation of viruses, are the basis of microbial clearance, and most antimicrobial vaccines target these structures. In addition, aberrant glycans on tumors called Tumor-Associated Carbohydrate Antigens (TACAs) elicit immune responses to cancer, and TACAs have been used in the design of many antitumor vaccine constructs. A majority of mammalian TACAs are derived from what are referred to as mucin-type O-linked glycans on cell-surface proteins and are linked to the protein backbone through the hydroxyl group of either serine or threonine residues. A small group of structural studies that have compared mono- and oligosaccharides attached to each of these residues have shown that there are distinct differences in conformational preferences assumed by glycans attached to either \"unmethylated\" serine or ß-methylated threonine. This suggests that the linkage point of antigenic glycans will affect their presentation to the immune system as well as to various carbohydrate binding molecules (e.g., lectins). This short review, followed by our hypothesis, will examine this possibility and extend the concept to the presentation of glycans on surfaces and in assay systems where recognition of glycans by proteins and other binding partners can be defined by different attachment points that allow for a range of conformational presentations.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33692908",
+    "pmid": "33692908",
+    "pmcid": "PMC7928203",
+    "doi": "10.1093/eep/dvaa022",
+    "year": "2021",
+    "first_publication_date": "2021-02-28",
+    "journal": "Environmental epigenetics",
+    "title": "Effect of concentration and duration of particulate matter exposure on the transcriptome and DNA methylome of bronchial epithelial cells.",
+    "abstract": "Exposure to particulate matter (PM) from ambient air pollution is a well-known risk factor for many lung diseases, but the mechanism(s) for this is not completely understood. Bronchial epithelial cells, which line the airway of the respiratory tract, undergo genome-wide level changes in gene expression and DNA methylation particularly when exposed to fine (<2.5 µm) PM (PM2.5). Although some of these changes have been reported in other studies, a comparison of how different concentrations and duration of exposure affect both the gene transcriptome and DNA methylome has not been done. Here, we exposed BEAS-2B, a bronchial epithelial cell line, to different concentrations of PM2.5, and compared how single or repeated doses of PM2.5 affect both the transcriptome and methylome of cells. Widespread changes in gene expression occurred after cells were exposed to a single treatment of high-concentration (30 µg/cm2) PM2.5 for 24 h. These genes were enriched in pathways regulating cytokine-cytokine interactions, Mitogen-Activated Protein Kinase (MAPK) signaling, PI3K-Akt signaling, IL6, and P53. DNA methylomic analysis showed that nearly half of the differentially expressed genes were found to also have DNA methylation changes, with just a slightly greater trend toward overall hypomethylation across the genome. Cells exposed to a lower concentration (1 µg/cm2) of PM2.5 demonstrated a comparable, but more attenuated change in gene expression compared to cells exposed to higher concentrations. There were also many genes affected by lower concentrations of PM2.5, but not higher concentrations. Additionally, repeated exposure to PM2.5 (1 µg/cm2) for seven days resulted in transcriptomic and DNA methylomic changes that were distinct from cells treated with PM2.5 for only one day. Compared to single exposure, repeated exposure to PM2.5 caused a more notable degree of hypomethylation across the genome, though certain genes and regions demonstrated increased DNA methylation. The overall increase in hypomethylation, especially with repeated exposure to PM2.5, was associated with an increase in expression of ten-eleven translocation enzymes. These data demonstrate how variations in concentration and duration of PM2.5 exposure induce distinct differences in the transcriptomic and DNA methylomic profile of bronchial epithelial cells, which may have important implications in the development of both acute and chronic lung disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "20937827",
+    "pmid": "20937827",
+    "pmcid": "PMC3000981",
+    "doi": "10.1074/jbc.m110.189449",
+    "year": "2010",
+    "first_publication_date": "2010-10-11",
+    "journal": "The Journal of biological chemistry",
+    "title": "Mitotic inhibition of GRASP65 organelle tethering involves Polo-like kinase 1 (PLK1) phosphorylation proximate to an internal PDZ ligand.",
+    "abstract": "GRASP65 links cis-Golgi cisternae via a homotypic, N-terminal PDZ interaction, and its mitotic phosphorylation disrupts this activity. Neither the identity of the PDZ ligand involved in the GRASP65 self-interaction nor the mechanism by which phosphorylation inhibits its interaction is known. Phospho-mimetic mutation of known cyclin-dependent kinase 1/cyclin B sites, all of which are in the C-terminal \"regulatory domain\" of the molecule, failed to block organelle tethering. However, we identified a site phosphorylated by Polo-like kinase 1 (PLK1) in the GRASP65 N-terminal domain for which mutation to aspartic acid blocked tethering and alanine substitution prevented mitotic Golgi unlinking. Further, using interaction assays, we discovered an internal PDZ ligand adjacent to the PLK phosphorylation site that was required for tethering. These results reveal the mechanism of phosphoinhibition as direct inhibition by PLK1 of the PDZ ligand underlying the GRASP65 self-interaction.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT2\" OR \"Congenital disorder of glycosylation 2T\"",
+    "query.intr": "\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a304f6355bf7fb06a6c4bafbc32d2cb556e2930318257492f72a3d2368b517f6",
+   "fetched_at_utc": "2026-11-20T17:57:08Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

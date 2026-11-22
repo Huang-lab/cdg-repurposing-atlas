@@ -1,0 +1,427 @@
+{
+ "pair_id": "Q0274",
+ "gene": "GALNT2",
+ "intervention_id": "N:1227",
+ "intervention_name": "mannose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q10471",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 2",
+    "Protein-UDP acetylgalactosaminyltransferase 2",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2"
+   ],
+   "alternative_short": [
+    "GalNAc-T2",
+    "pp-GaNTase 2"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4208",
+  "chebi_label": "D-mannopyranose",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT2",
+   "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "Polypeptide GalNAc transferase 2",
+   "Protein-UDP acetylgalactosaminyltransferase 2",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2",
+   "GalNAc-T2",
+   "pp-GaNTase 2"
+  ],
+  "intervention_terms": [
+   "mannose",
+   "D-mannopyranose",
+   "D-Mannose",
+   "Seminose",
+   "Carubinose",
+   "mannopyranose",
+   "(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol"
+  ],
+  "condition_terms": [
+   "GALNT2",
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND TITLE_ABS:(\"mannose\" OR \"D-mannopyranose\" OR \"D-Mannose\" OR \"Seminose\" OR \"Carubinose\" OR \"mannopyranose\" OR \"(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "6ed89dec4a52b6a48145f3563554fa617e6b2e84b72494af693af985e386c584",
+   "fetched_at_utc": "2026-11-20T18:05:29Z"
+  },
+  "q2": {
+   "query": "(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND (\"mannose\" OR \"D-mannopyranose\" OR \"D-Mannose\" OR \"Seminose\" OR \"Carubinose\" OR \"mannopyranose\" OR \"(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 245,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "a817ae6a9d09a7b20fec3e89bd64df73dbb275a603f1a5a9f73730fb5c31bf2d",
+   "fetched_at_utc": "2026-11-20T18:05:37Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "PPR",
+    "id": "PPR80244",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/649996",
+    "year": "2019",
+    "first_publication_date": "2019-05-24",
+    "journal": "bioRxiv",
+    "title": "Altered protein expression of galactose and N -acetylgalactosamine transferases in schizophrenia superior temporal gyrus",
+    "abstract": "Abnormal glycosylation in schizophrenia brain has been previously implicated in disruptions to protein trafficking, localization, and function. Glycosylation is an enzyme-mediated posttranslational modification and, along with reports of altered glycan biosynthesis and abnormal glycan levels in peripheral fluids, growing evidence for altered glycosylation pathway activity in schizophrenia prompted investigation of specific enzymes which may be responsible for these abnormalities. Glycosylation is a highly variable yet tightly controlled cellular process and, depending on the molecule(s) affected, altered glycan modifications can influence the trajectory of many key functional pathways. In a preliminary gene array study, abnormal transcript expression of 36 glycosylation-associated enzymes was identified in schizophrenia brain. Subsequently, protein expression abnormalities of enzymes which act on glucose (UGGT2), mannose (EDEM2), fucose (FUT8, POFUT2), and N-acetylglucosamine (MGAT4A, B3GNT8) have been reported in this illness. The current study investigates protein expression levels by western blot analysis of the galactose and N-acetylgalactosamine (GalNAc) transferases B3GALTL1, B4GALT1, C1GALT1, GALNT2, GALNT7, GALNT16, and GALNTL5, as well as a related chaperone protein, COSMC, in superior temporal gyrus of age- and sex-matched pairs of schizophrenia and non-psychiatrically ill comparison subjects (N = 16 pairs). In schizophrenia, reduced β-1,4-galactosyltransferase 1 (B4GALT1) and polypeptide GalNAc-transferase 16 (GALNT16) were identified. These findings add support to the hypothesis that dysregulated glycosylation-associated enzyme expression contributes to altered protein glycosylation and downstream substrate-specific defects in schizophrenia.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42464112",
+    "pmid": "42464112",
+    "pmcid": "PMC13579979",
+    "doi": "10.1186/s10020-026-01565-7",
+    "year": "2026",
+    "first_publication_date": "2026-07-16",
+    "journal": "Molecular medicine (Cambridge, Mass.)",
+    "title": "Glycosylation modification: a trigger for obesity and its complications?",
+    "abstract": "Obesity and its related metabolic diseases have increasingly become a significant public health challenge threatening the health of populations worldwide. The pathophysiological mechanisms contributing to the progression of obesity are intricate and diverse, highlighting the need for the creation of novel and effective intervention strategies aimed at the treatment of obesity and its associated metabolic diseases. An increasing number of studies indicate that glycosylation modifications play a crucial role in the onset and progression of obesity and its complications. Studies on glycosylation not only reveal its involvement in regulating the mechanisms of obesity and its complications but also provide new avenues for targeted therapies. Although significant advancements have been made in understanding the fundamental molecular mechanisms by which glycosylation modifications affect obesity and its related complications, many questions remain unanswered. For instance, through which specific sites does glycosylation regulate the occurrence of obesity and its complications? Furthermore, do glycosylation modifications interact with other post-translational modifications (PTMs) of proteins in the regulation of obesity and its complications? What are the specific pathways of O-linked β-N-acetylglucosamine (O-GlcNAc) signaling in obesity and its complications? This article summarizes recent research on the role of glycosylation in obesity and its complications, lists relevant specific glycosylation sites, and discusses the interactions between glycosylation modifications and other PTMs of proteins, providing new perspectives and insights for clinical treatment of obesity and its complications.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38502587",
+    "pmid": "38502587",
+    "pmcid": "PMC11745429",
+    "doi": "10.14336/ad.2024.0308",
+    "year": "2024",
+    "first_publication_date": "2024-03-08",
+    "journal": "Aging and disease",
+    "title": "Emerging Roles of UDP-GalNAc Polypeptide N-Acetylgalactosaminyltransferases in Cardiovascular Disease.",
+    "abstract": "UDP-GalNAc polypeptide N-acetylgalactosaminyltransferases (GalNAc-Ts) catalyze mucin-type O-glycosylation by transferring α-N-acetylgalactosamine (GalNAc) from UDP-GalNAc to Ser or Thr residues of target proteins. This post-translational modification is common in eukaryotes, yet its biological functions remain unclear. Recent studies have identified specific receptors in the heart and vascular wall cells that can be mucin-type O-glycosylated, and there is now substantial evidence confirming that patients with various cardiovascular diseases (CVDs), such as heart failure, coronary artery disease, myocardial hypertrophy, and vascular calcification, exhibit abnormal changes in GalNAc-Ts. This review aims to highlight recent advances in GalNAc-Ts and their roles in the cardiovascular system, intending to provide evidence for clinical treatment and prevention of CVDs.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42603102",
+    "pmid": "42603102",
+    "pmcid": "PMC13703833",
+    "doi": "10.1002/1873-3468.70438",
+    "year": "2026",
+    "first_publication_date": "2026-08-15",
+    "journal": "FEBS letters",
+    "title": "Golgi enzymes are retrieved from the plasma membrane to the trans-Golgi network.",
+    "abstract": "The Golgi complex is not only a central hub for bidirectional protein trafficking, but also a key site for post-translational modifications; the enzymes responsible are trafficked to the Golgi. To determine whether Golgi-resident enzymes can be recaptured from distal sites, we employed a nanobody-based transport assay. While most enzymes studied localized predominantly to the Golgi complex, some were also observed at the plasma membrane. Using sulfation-competent and fluorescently marked nanobody, we observed that certain enzymes are capable of retrograde transport to the trans-Golgi network. In contrast, classical and abundant recycling receptors readily internalized the nanobody but did not undergo retrograde transport. Our findings provide evidence that select Golgi enzymes can be retrieved from the cell surface to the sulfation compartment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42689126",
+    "pmid": "42689126",
+    "pmcid": "PMC13536898",
+    "doi": "10.3389/fneur.2026.1878916",
+    "year": "2026",
+    "first_publication_date": "2026-08-19",
+    "journal": "Frontiers in neurology",
+    "title": "Glycosylation disorders in pediatric epilepsy: pathophysiology, imaging and precision therapy.",
+    "abstract": "Epilepsy is a common neurological disorder in children and about 30% of children with epilepsy develop drug-resistant epilepsy. Epilepsy resulting from genetic variations and structural brain abnormalities has been extensively studied. Based on the current evidence, however, glycosylation, a major post-translational modification on over 70% of human brain proteins, is necessary for the stability of neural networks. This article delves into the many aspects of glycosylation abnormalities in epilepsy, including impairing early neural development, affecting the transport and function of ion channels, disrupting synaptic receptor and vesicular transport, and exacerbating neuroinflammatory damage. At the same time, the relationship between glycosylation and epilepsy is bidirectional. Glycosylation disorders induce seizures and chronic seizures induce a glycomic remodeling of the brain. This forms a vicious cycle and becomes a \"background mechanism\" of susceptibility and drug resistance for epilepsy. Specific and individualized approaches to clinical management must be adopted, including substrate supplementation, the ketogenic diet, and new specific drugs, such as enzyme inhibitors, pharmacological chaperones, and gene therapy. Future studies should focus on combining multi-omics data with high resolution neuroimaging to gain insights into the spatiotemporal dynamics of glycosylation abnormalities; the development of more targeted drugs according to the level of post-translational modification; and the formulation of more precise intervention strategies involving pediatric patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42677388",
+    "pmid": "42677388",
+    "pmcid": "PMC13523644",
+    "doi": "10.1021/acs.chemrev.5c00901",
+    "year": "2026",
+    "first_publication_date": "2026-08-01",
+    "journal": "Chemical reviews",
+    "title": "From Glycocode to Precision Oncology: Therapeutic Strategies Targeting Aberrant O-GalNAc Glycosylation in Cancer.",
+    "abstract": "Aberrant O-glycosylation is a prominent feature of cancer and contributes directly to multiple hallmarks of malignant transformation. Cancer-associated O-glycans include both truncated structures that are unique to mucin-type O-glycosylation and more elongated terminal motifs that function as ligands for glycan-binding proteins. Instead of representing a simple binary change from elongated to truncated structures, it is increasingly understood that these glycans decorate the cancer cell surface with a heterogeneous pattern of truncated, elongated, capped, and partially processed glycoforms, which coexist even on individual proteins and within the tumor glycocalyx. Functionally, truncated aberrant O-GalNAc glycans, such as Tn, STn, and T perturb epithelial differentiation, barrier integrity, signaling, and immunosuppression through interactions with glycan binding receptors, such as Siglecs and MGL. In addition, more elongated O-glycans, including Lewis antigens, interact with selectins promoting metastasis and cellular trafficking. Moreover, individual GalNAc-transferase isoenzymes, governing site-specific O-glycosylation, are emerging as context-dependent regulators of oncogenic processes through glycosylation of selected proteins. These observations establish cancer-associated O-glycans as context-dependent molecular drivers of tumor progression and promising therapeutic entry points. In this review, we discuss the expression, regulation, and functions of cancer-associated O-glycans, their roles in glycan-binding protein biology, and emerging therapeutic strategies that may enable a new generation of glycan-directed precision treatments in oncology.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42340347",
+    "pmid": "42340347",
+    "pmcid": "PMC13424894",
+    "doi": "10.1093/glycob/cwag049",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Glycobiology",
+    "title": "Cancer-associated alterations in O-GalNAc glycosylation.",
+    "abstract": "Aberrant O-GalNAc glycans such as Tn, STn, and T are among the most consistent tumor-associated carbohydrate antigens, broadly expressed on carcinomas but largely absent from healthy epithelia. In parallel, O-glycans can also be modified to carry functional motifs, such as Lewis antigens. Rather than a simple shift from elongated to truncated structures, cancer-associated O-glycans form a heterogeneous repertoire of truncated and elongated glycoforms that coexist across the tumor glycocalyx. Collectively, both short and elongated cancer-associated O-glycans co-drive tumor formation through their simultaneous influence on multiple cancer hallmarks, including adhesion, receptor signaling, dissemination, and immune evasion. The latter occurs through interactions with glycan-binding proteins including Selectins, Siglecs, macrophage galactose-type lectin (MGL), and galectins. The stable expression of especially truncated O-glycans across cancer stages, as well as their driving influence on cancer progression, make short, truncated O-glycans attractive therapeutic targets. While early vaccine approaches had limited efficacy, strategies that couple O-glycan recognition with potent effector mechanisms have shown promise. This includes O-glycan-directed chimeric antigen receptor T cells (CARTs), T-cell bispecifics (TCBs), and particularly antibody-drug conjugates (ADCs), which have demonstrated strong preclinical activity. Looking forward, multi-specific antibodies, bio-orthogonal chemistry, and artificial intelligence-driven engineering are expected to enhance safety, selectivity, and improve patient stratification, helping to further exploit O-GalNAc glycans in precision oncology.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41939458",
+    "pmid": "41939458",
+    "pmcid": "PMC13043385",
+    "doi": "10.3389/fonc.2026.1758628",
+    "year": "2026",
+    "first_publication_date": "2026-03-19",
+    "journal": "Frontiers in oncology",
+    "title": "Regulation of glycosylation in radiotherapy: exploring the multiple effects of DNA damage, immune response, stromal microenvironment and metabolism.",
+    "abstract": "Radiotherapy remains a central component of cancer care, but its clinical benefit is frequently compromised by intrinsic or acquired radioresistance. Growing evidence indicates that glycosylation, one of the most prevalent post-translational modifications, is not merely a bystander but an active determinant of how tumors respond to irradiation. In this review, we organize the literature by separating glycosylation into mechanistically distinct layers-O-GlcNAcylation, N-glycosylation, mucin-type O-glycosylation, and terminal sialylation-and summarize how each layer shapes radiotherapy outcomes through effects on the DNA damage response (DDR), antitumor immunity, stromal remodeling, and metabolic adaptation. Within DDR, dynamic O-GlcNAc cycling governed by OGT and OGA can promote repair signaling and post-irradiation survival. By contrast, changes in N-glycan processing more often affect DDR indirectly, for example by tuning proteostasis and receptor-dependent signaling, and in certain settings through PD-L1 trafficking and functions. In the tumor immune microenvironment, glycosylation influences both checkpoint stability and glycan-lectin interactions (such as sialoglycan-Siglec pathways) that can dampen immunity after radiotherapy. Irradiation can also remodel glycosylation in endothelial cells and the extracellular matrix, with consequences for immune-cell recruitment and fibrotic responses. Finally, radiation-induced metabolic stress may shift nucleotide-sugar availability (including HBP-derived UDP-GlcNAc), linking metabolic state to glycosylation programs and radiosensitivity. We conclude by outlining therapeutic opportunities as well as practical hurdles-such as specificity, toxicity, and delivery-that must be addressed before glycosylation-targeted radiosensitization can be translated to the clinic.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42012463",
+    "pmid": "42012463",
+    "pmcid": "PMC13098630",
+    "doi": "10.1096/fj.202504815r",
+    "year": "2026",
+    "first_publication_date": "2026-04-01",
+    "journal": "FASEB journal : official publication of the Federation of American Societies for Experimental Biology",
+    "title": "The Critical Role of GALNTs-Regulated O-GalNAc Glycosylation in Cancer Malignancy.",
+    "abstract": "Aberrant mucin-type O-glycosylation, mediated by the Polypeptide N-acetylgalactosaminyltransferase (GALNT) family of enzymes, is a defining feature of many cancers and has also been strongly linked to non-neoplastic conditions, including developmental disorders and metabolic abnormalities. Mucin-type O-GalNAc glycosylation, a prevalent and highly specific form of post-translational modification, is centrally involved in key processes underlying cancer progression, such as cell signaling, invasion, angiogenesis, and metastasis. It is intricately linked to a diverse array of human diseases, with a particular association with cancer. Ongoing research endeavors to elucidate the functional mechanisms by which GALNT enzymes regulate O-GalNAc glycosylation, thereby enhancing our understanding of their pivotal roles in cancer biology. Although significant advances have been made in understanding their contributions to cancer initiation and progression, a comprehensive characterization of both the GALNT family and O-GalNAc glycosylation in oncology remains lacking. This review aims to summarize the structure of the GALNT family and its regulatory roles in the initiation and elongation of O-GalNAc glycans, providing an in-depth exploration of the functions of GALNT-mediated O-GalNAc glycosylation in cancer. Ultimately, these insights will help uncover underlying oncogenic mechanisms and may offer new potential directions for the development of anticancer therapeutics and diagnostic biomarkers.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "43032988",
+    "pmid": "43032988",
+    "pmcid": "PMC13769034",
+    "doi": "10.1002/cbic.70593",
+    "year": "2026",
+    "first_publication_date": "2026-11-01",
+    "journal": "Chembiochem : a European journal of chemical biology",
+    "title": "Expanding the Reach of Targeted Protein Degradation: The Golgi Apparatus as a New Frontier.",
+    "abstract": "Targeted protein degradation (TPD) is a rapidly evolving field that has expanded the druggable proteome by enabling the selective elimination of proteins across diverse subcellular compartments. Recent mechanistic advances have shed light on protein degradation pathways operating at the Golgi apparatus, creating new opportunities to exploit these processes in chemical biology approaches and eventually for therapeutic intervention. Hijacking Golgi-associated degradation mechanisms and adapting established TPD modalities will provide a framework to selectively target both Golgi-resident proteins and numerous secretory and transmembrane proteins that traffic through the Golgi during biosynthesis and maturation. Here, we review recent progress in the field, discuss the unique opportunities and challenges of hijacking Golgi-associated degradation strategies, and outline future directions for developing the next-generation of TPD modalities.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39859496",
+    "pmid": "39859496",
+    "pmcid": "PMC11766332",
+    "doi": "10.3390/ijms26020783",
+    "year": "2025",
+    "first_publication_date": "2025-01-17",
+    "journal": "International journal of molecular sciences",
+    "title": "Glycosylation Pathways Targeted by Deregulated miRNAs in Autism Spectrum Disorder.",
+    "abstract": "Autism Spectrum Disorder (ASD) is a complex condition with a multifactorial aetiology including both genetic and epigenetic factors. MicroRNAs (miRNAs) play a role in ASD and may influence metabolic pathways. Glycosylation (the glycoconjugate synthesis pathway) is a necessary process for the optimal development of the central nervous system (CNS). Congenital Disorders of Glycosylation (CDGs) (CDGs) are linked to over 180 genes and are predominantly associated with neurodevelopmental disorders (NDDs) including ASD. From a literature search, we considered 64 miRNAs consistently deregulated in ASD patients (ASD-miRNAs). Computational tools, including DIANA-miRPath v3.0 and TarBase v8, were employed to investigate the potential involvement of ASD-miRNAs in glycosylation pathways. A regulatory network constructed through miRNet 2.0 revealed the involvement of these miRNAs in targeting genes linked to glycosylation. Protein functions were further validated through the Human Protein Atlas. A total of twenty-five ASD-miRNAs were identified, including nine miRNAs that were differentially expressed in cells or brain tissue in ASD patients and associated with glycosylation pathways, specifically protein N- and O-glycosylation and glycosaminoglycan biosynthesis (heparan sulfate). A number of CDG genes and/or ASD-risk genes, including DOLK, GALNT2, and EXT1, were identified as targets, along with validated interactions involving four key miRNAs (hsa-miR-423-5p, hsa-miR-30c-5p, hsa-miR-195-5p, and hsa-miR-132-5p). B4GALT1, an ASD susceptibility gene, emerged as a central regulatory hub, reinforcing the link between glycosylation and ASD. In sum, the evidence presented here supports the hypothesis that ASD-miRNAs mediate the epigenetic regulation of glycosylation, thus unveiling possible novel patho-mechanisms underlying ASD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40708831",
+    "pmid": "40708831",
+    "pmcid": "PMC12289112",
+    "doi": "10.25259/cytojournal_21_2025",
+    "year": "2025",
+    "first_publication_date": "2025-06-14",
+    "journal": "CytoJournal",
+    "title": "Aberrations in the glycosylation of receptor tyrosine kinases: A focus on lung adenocarcinoma.",
+    "abstract": "Lung cancer is the leading cause of cancer-related deaths worldwide, with genetic- and protein-based diagnostics playing a crucial role in disease detection and improving patient outcomes. Glycosylation, a major post-translational modification, has recently emerged as a factor influencing cancer progression, immune evasion, and therapeutic resistance. Aberrant glycosylation patterns, particularly among receptor tyrosine kinases (RTKs), have been shown to modulate oncogenic signaling pathways and influence tumor growth. This review provides a comprehensive overview of how glycosylation alterations affect the stability, function, and therapeutic targeting of key RTKs relevant in lung adenocarcinoma: Epidermal growth factor receptor, human epidermal growth factor receptor 2, and cellular mesenchymal-epithelial transition factor, rearranged during transfection, anaplastic lymphoma kinase, and ROS proto-oncogene 1 receptor tyrosine kinase. Despite substantial advances in targeted therapies, initial and acquired resistance remain a major challenge in the treatment of lung cancer. There is growing evidence that strategies targeting glycosylation can be combined with established treatment protocols to help overcome resistance. Finally, we propose future directions for the advancement of glycosylation-based approaches to improve precision medicine.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41807387",
+    "pmid": "41807387",
+    "pmcid": "PMC13106649",
+    "doi": "10.1038/s41467-026-70402-6",
+    "year": "2026",
+    "first_publication_date": "2026-03-11",
+    "journal": "Nature communications",
+    "title": "Molecular insights into the regulation of GNPTαβ by LYSET.",
+    "abstract": "In vertebrates, newly synthesized lysosomal enzymes traffic to lysosomes through the mannose-6-phosphate (M6P) pathway. The Golgi membrane protein LYSET was recently discovered to regulate lysosome biogenesis by controlling the level of GlcNAc-1-phosphotransferase (GNPT). However, its working mechanism remained unclear. In this study, we demonstrate that LYSET is a two-transmembrane protein essential for GNPT stability, cleavage by Site-1 Protease (S1P), and enzymatic activity. We reconcile conflicting models by showing that LYSET enhances GNPT cleavage and prevents its mislocalization to lysosomes for degradation. We further establish that LYSET achieves this by interacting with GOLPH3 and retromer complexes to anchor the LYSET-GNPT complex at the Golgi. Alanine mutagenesis identified an F4XXR7 motif in LYSET's N-tail for GOLPH3 binding. The retromer further promotes Golgi retention by binding to the C-terminal of LYSET and recycling it from endolysosomes. Together, our findings reveal LYSET's multifaceted role in stabilizing GNPT, retaining it at the Golgi, and ensuring the fidelity of the M6P pathway, thereby providing insights into its molecular function.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40397568",
+    "pmid": "40397568",
+    "pmcid": "PMC12260175",
+    "doi": "10.1091/mbc.e24-12-0556",
+    "year": "2025",
+    "first_publication_date": "2025-05-21",
+    "journal": "Molecular biology of the cell",
+    "title": "Deep proteomic profiling of the intra-Golgi trafficking intermediates.",
+    "abstract": "Intracellular trafficking relies on small membrane intermediates that transport cargo between different compartments. However, the precise role of vesicles in preserving Golgi function remains uncertain. To clarify this, we induced acute inactivation of the Conserved Oligomeric Golgi (COG) complex and analyzed vesicles from the different Golgi compartments. Proteomic analysis of the resulting vesicles revealed distinct molecular profiles, indicating a robust recycling system for Golgi proteins. All glycosylation enzymes and sugar transporters were detected in immunoisolated vesicles. The abundance of glycosylation machinery in intra-Golgi vesicles significantly increased following acute COG malfunction. Vesicles isolated from wild-type cells retained various vesicular coats, which were detaching from COG complex-dependent (CCD) vesicles stalled in the untethered state. Additionally, COG depletion led to increased molecular overlap among different populations of vesicles, suggesting that defects in vesicle tethering disrupt intra-Golgi sorting. Notably, CCD vesicles were functional and could be specifically rerouted to mitochondria that ectopically express Golgi tethers. Our findings demonstrate that the entire Golgi glycosylation machinery recycles within vesicles in a COG-dependent manner, whereas secretory and ER-Golgi trafficking proteins were not enriched. These results support a model in which the COG complex orchestrates the multistep recycling of glycosylation machinery, coordinated by specific coats, tethers, and SNAREs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42276998",
+    "pmid": "42276998",
+    "pmcid": "PMC13408441",
+    "doi": "10.1038/s41467-026-74133-6",
+    "year": "2026",
+    "first_publication_date": "2026-06-11",
+    "journal": "Nature communications",
+    "title": "Molecular regulation and physiological role of GOLPH3-mediated Golgi retention.",
+    "abstract": "The Golgi complex serves as the central hub of the biosynthetic pathway, where anterograde and retrograde trafficking converge. How cargo and Golgi-resident proteins traverse this organelle has long been debated. Recent studies have identified a molecular machinery that sorts resident proteins into retrograde-directed COPI vesicles during cisternal maturation. Golgi phosphoprotein 3 (GOLPH3) is a key component of this system; however, its physiological relevance and regulatory mechanisms remain poorly defined. Here, we show that GOLPH3 depletion in mice alters both protein and lipid glycosylation, causes partially penetrant embryonic lethality, and severely impairs growth and bone mineralization. At the molecular level, we find that GOLPH3 is regulated by functionally antagonistic S-acylation events that control the topology of its membrane association. To mediate retrograde trafficking of Golgi-resident glycosyltransferases, GOLPH3 must bind their cytosolic tails. This occurs via a negatively charged surface region, which is correctly oriented only in one of the S-acylated GOLPH3 conformations. Together, these findings reveal a lipid-mediated regulatory mechanism for intra-Golgi trafficking and establish the critical role of GOLPH3 in vertebrate development.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT2\" OR \"Congenital disorder of glycosylation 2T\"",
+    "query.intr": "\"mannose\" OR \"D-mannopyranose\" OR \"D-Mannose\" OR \"Seminose\" OR \"Carubinose\" OR \"mannopyranose\" OR \"(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "6c7fd88b2efccdc60601dceee07374747114483f9dc1386abf012136693ea326",
+   "fetched_at_utc": "2026-11-20T18:05:37Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,429 @@
+{
+ "pair_id": "Q0050",
+ "gene": "B4GAT1",
+ "intervention_id": "N:1063",
+ "intervention_name": "H2O",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "O43505",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "I-beta-1,3-N-acetylglucosaminyltransferase",
+    "N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase",
+    "Poly-N-acetyllactosamine extension enzyme",
+    "UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1"
+   ],
+   "alternative_short": [
+    "iGnT"
+   ],
+   "recommended": "Beta-1,4-glucuronyltransferase 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "B3GNT1",
+   "B3GNT6"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:15377",
+  "chebi_label": "water",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "B4GAT1",
+   "Beta-1,4-glucuronyltransferase 1",
+   "B3GNT1",
+   "B3GNT6",
+   "I-beta-1,3-N-acetylglucosaminyltransferase",
+   "N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase",
+   "Poly-N-acetyllactosamine extension enzyme",
+   "UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1",
+   "iGnT"
+  ],
+  "intervention_terms": [
+   "water",
+   "oxidane",
+   "agua",
+   "aqua",
+   "acqua",
+   "Wasser",
+   "BOUND WATER",
+   "dihydridooxygen"
+  ],
+  "condition_terms": [
+   "B4GAT1",
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"B4GAT1\" OR \"Beta-1,4-glucuronyltransferase 1\" OR \"B3GNT1\" OR \"B3GNT6\" OR \"I-beta-1,3-N-acetylglucosaminyltransferase\" OR \"N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase\" OR \"Poly-N-acetyllactosamine extension enzyme\" OR \"UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1\" OR \"iGnT\") AND TITLE_ABS:(\"water\" OR \"oxidane\" OR \"agua\" OR \"aqua\" OR \"acqua\" OR \"Wasser\" OR \"BOUND WATER\" OR \"dihydridooxygen\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e61c713cd47d16de638d787c07006b8af0c06760249902bdaf192f2fab00c4a6",
+   "fetched_at_utc": "2026-11-20T17:50:16Z"
+  },
+  "q2": {
+   "query": "(\"B4GAT1\" OR \"Beta-1,4-glucuronyltransferase 1\" OR \"B3GNT1\" OR \"B3GNT6\" OR \"I-beta-1,3-N-acetylglucosaminyltransferase\" OR \"N-acetyllactosaminide beta-1,3-N-acetylglucosaminyltransferase\" OR \"Poly-N-acetyllactosamine extension enzyme\" OR \"UDP-GlcNAc:betaGal beta-1,3-N-acetylglucosaminyltransferase 1\" OR \"iGnT\") AND (\"water\" OR \"oxidane\" OR \"agua\" OR \"aqua\" OR \"acqua\" OR \"Wasser\" OR \"BOUND WATER\" OR \"dihydridooxygen\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 479,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "8b3d690726dabad655094ac08e9552d88952e94ccdfde9a87ca62d9629c62fd8",
+   "fetched_at_utc": "2026-11-20T17:50:29Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42323288",
+    "pmid": "42323288",
+    "pmcid": "PMC13530250",
+    "doi": "10.1038/s41419-026-08981-x",
+    "year": "2026",
+    "first_publication_date": "2026-06-21",
+    "journal": "Cell death & disease",
+    "title": "Restoring O-glycosylation and expression of MUC2 limits progression of colorectal cancer.",
+    "abstract": "Colorectal cancer (CRC) progression is associated with intestinal barrier dysfunction, yet the molecular mechanisms governing mucin glycosylation remain unclear. This study aims to investigate the regulatory pathway controlling MUC2 expression and O-glycosylation in CRC and assess the therapeutic potential of rosiglitazone in restoring mucosal integrity. In this study, B3GNT6 was identified as a key glycosyltransferase that promotes MUC2 O-glycosylation and protein stability. KLF4 was shown to transcriptionally regulate both B3GNT6 and MUC2, with its activity modulated by PPARg. Treatment with the PPARg agonist rosiglitazone activated the PPARg-KLF4-B3GNT6 axis, restoring MUC2 function and enhancing the mucus barrier integrity. These findings highlight a novel therapeutic avenue for CRC by targeting mucin glycosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40085221",
+    "pmid": "40085221",
+    "pmcid": "PMC11909034",
+    "doi": "10.1007/s00415-025-12984-7",
+    "year": "2025",
+    "first_publication_date": "2025-03-14",
+    "journal": "Journal of neurology",
+    "title": "Long-term CSF responses in adult patients with spinal muscular atrophy type 2 or 3 on treatment with nusinersen.",
+    "abstract": "Background 5q-associated spinal muscular atrophy (SMA) is a monogenic disease causing progressive alpha motor neuron degeneration, muscle atrophy, and weakness. Intrathecal therapy with the antisense oligonucleotide nusinersen modifies the disease course. However, biomarkers for understanding underlying molecular pathomechanisms and monitoring therapy are not yet known. Methods A total of 130 cerebrospinal fluid (CSF) samples from 24 adult patients with SMA type 2 or 3 were collected over 3.5 years, and CSF proteome was analyzed using mass spectrometry (MS). By applying two complementary MS protein quantification methods, label-free quantification (LFQ) and tandem mass tag (TMT) isotopic labeling, specific protein patterns reflecting changes in the CSF in response to nusinersen therapy were identified. These results were combined with cellular and metabolic profiles. Results Nusinersen therapy led to a median motor function improvement of 2.2 Hammersmith Functional Motor Scale-Expanded points after 10 months and 2.6 points after 34 months. CSF macrophages increased in number and showed an altered morphology. Albumin quotient (qAlb), glucose, and lactate concentrations were inversely correlated with clinical improvement. MS analysis of CSF identified 1,674 (TMT) and 441 (LFQ) proteins. Protein profiles reflected reduced inhibition of \"nervous system development\" and \"axogenesis\" pathways under therapy. In addition, clinical improvement was associated with upregulation of the interacting proteins α-dystroglycan and beta-1,4-glucuronyltransferase 1, reduction of complement factors, negative correlation in immunoglobulin- and B cell-related pathways, and reduction of cellular mediators such as lymphocytes. Conclusion The present multi-proteomic analysis contributes to the understanding of the molecular mechanisms underlying nusinersen's therapeutic effects and offers potential biomarkers for monitoring treatment response in SMA.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42575931",
+    "pmid": "42575931",
+    "pmcid": "PMC13458581",
+    "doi": "10.1038/s41598-026-66227-4",
+    "year": "2026",
+    "first_publication_date": "2026-08-11",
+    "journal": "Scientific reports",
+    "title": "Transcriptome, glycome, and mucinome analysis reveal zinc is essential for the composition of mucus in the human goblet cell model HT-29-MTX.",
+    "abstract": "Zinc (Zn) deficiency affects approximately 1 billion people worldwide with severe consequences for their health, including increased intestinal infections, inflammation, and diarrhea. Accordingly, the intestinal defense barrier is compromised, leading to epithelial destruction and alteration of mucus. However, the processes and the extent to which Zn deficiency affects mucin synthesis in intestinal goblet cells (GCs) remain poorly understood. To this end, we investigated the impact of Zn deficiency on mucin expression and glycosylation in the human GC model HT-29-MTX. Zn deprivation altered the GC transcriptome, affecting genes involved in Zn transport, mucin synthesis and glycosylation. Accordingly, mucus composition was changed in Zn-deficient GCs, significantly increasing MUC2 and MUC17 on the mRNA and protein level. Several Zn transporters, mostly those associated with the early secretory pathway (ESP), were dysregulated, indicating an adaptive response of cellular Zn homeostasis. Additionally, free Zn was markedly reduced in the ESP, a critical location for glycosylation. Zn deficit substantially changed mucin glycosylation, characterized by an increase in sialylation and a strong decrease in complex N-glycans. All these changes involved widespread dysregulation of glycosyltransferase expression, including an increase in COSMC, a Zn-binding chaperone essential for the core 1 O-glycan formation. Collectively, our in vitro findings demonstrate that Zn is a critical regulator of mucin production and glycosylation in GCs. Zn deficiency might weaken the protective and functional qualities of intestinal mucus, increasing the risk of infections and potentially disrupting host-microbiome interactions.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42941272",
+    "pmid": "42941272",
+    "pmcid": "PMC13706984",
+    "doi": "10.3390/metabo16100797",
+    "year": "2026",
+    "first_publication_date": "2026-10-21",
+    "journal": "Metabolites",
+    "title": "Dietary BmKn2-7 Supplementation Modulates Intestinal Microbiota and Hepatopancreatic Responses and Enhances Resistance to Vibrio parahaemolyticus in Litopenaeus vannamei.",
+    "abstract": "Background: Global expansion of Litopenaeus vannamei aquaculture has intensified the reliance on antibiotics for disease control, raising concerns about hepatotoxicity, microbiota dysbiosis and antimicrobial resistance. Synthesized scorpion venom-derived antimicrobial peptide BmKn2-7 is a promising alternative, but its efficacy and mechanisms as a dietary additive in shrimp remain unclear. Methods: A 56-day feeding trial was conducted with six diets: a basal diet (FM), four diets supplemented with BmKn2-7 (0.8, 1.6, 2.4 and 3.2 mg/kg), and a florfenicol diet (FL, 3.2 mg/kg). Results: Growth performance was unaffected by any treatment. However, FL group significantly reduced condition factor and hepatosomatic index and markedly increased serum ALT and AST. The A2.4 diet increased whole-body crude lipid contents and significantly elevated serum ACP, AKP, HDL-C, and TG. 16S rRNA gene sequencing showed that intestinal microbial diversity indices were numerically highest in the A2.4 group, although pairwise differences were not statistically significant. A2.4 was also associated with reduced Vibrio abundance and enrichment of genera such as Acinetobacter, while FL induced pronounced community shifts. Hepatopancreatic transcriptomics and pathway analysis indicated that A2.4 was associated with shifts in amino acid, organic acid, and carbohydrate metabolism, together with enhanced endoplasmic reticulum protein processing, whereas FL was mainly associated with reduced V-ATPase-related proton transport. Key BmKn2-7 responsive genes were positively correlated with phosphatase activities and lipid parameters, and Hsp90b1 was negatively correlated with ALT and AST. Following V. parahaemolyticus challenge, A2.4 showed the lowest cumulative mortality, significantly outperforming FL and high-dose BmKn2-7. Conclusions: Dietary supplementation with BmKn2-7 at 2.4 mg/kg improves intestinal microbial homeostasis, metabolic and proteostatic functions, and resistance to V. parahaemolyticus. These findings support the further evaluation of BmKn2-7 as a potential feed additive for reducing antibiotic dependence in shrimp aquaculture.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "43027438",
+    "pmid": "43027438",
+    "pmcid": "PMC13763209",
+    "doi": "10.3390/foods15213806",
+    "year": "2026",
+    "first_publication_date": "2026-10-23",
+    "journal": "Foods (Basel, Switzerland)",
+    "title": "Galacto-Oligosaccharides Preserve the Colonic Mucus Barrier Against Dietary Advanced Glycation End Products Through Modulation of Mucin Glycosylation and ERK Signaling.",
+    "abstract": "Advanced glycation end products (AGEs) are prevalent in thermally processed foods. Long-term intake of AGEs has been linked to intestinal barrier damage, contributing to the development of chronic diseases. Galacto-oligosaccharides (GOS) restored mucus barrier damage induced by dietary AGEs, but the underlying mechanisms remained unclear. This study focused on investigating the effects of GOS on mucin synthesis-related glycosyltransferases, as well as differentiation and apoptosis of goblet cells (GCs) in dietary AGEs-fed C57BL/6 mice. Fecal microbiota transplantation (FMT) was used to probe a possible contribution of the intestinal microbiota. The findings demonstrated that GOS upregulated the mRNA expression of glycosyltransferases (St3gal1 and St3gal3) while inhibiting p-ERK signaling. In addition, no marked changes in mRNA expression of the Wnt, BMP, Notch, and CHOP pathways (which are involved in GC proliferation, differentiation, and apoptosis) were observed following GOS intervention. FMT data suggested the hypothesis that the gut microbiota may participate in mediating changes in St3gal1 and p-ERK/ERK in response to GOS. These findings provided valuable insights into potential interventions for intestinal mucus barrier damage induced by AGEs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42451686",
+    "pmid": "42451686",
+    "pmcid": "PMC13363446",
+    "doi": "10.3390/molecules31132319",
+    "year": "2026",
+    "first_publication_date": "2026-07-02",
+    "journal": "Molecules (Basel, Switzerland)",
+    "title": "Decoding the CSF Proteomic Signature of Idiopathic Normal Pressure Hydrocephalus: A Systematic Review.",
+    "abstract": "Idiopathic normal pressure hydrocephalus (iNPH) is a potentially reversible neurological disorder characterized by gait disturbance, cognitive impairment, and urinary incontinence; however, its diagnosis and prediction of shunt responsiveness remain challenging. This systematic review aimed to synthesize current evidence on cerebrospinal fluid (CSF) proteomic biomarkers in iNPH and to identify molecular patterns with diagnostic and prognostic relevance. A PRISMA-guided search of PubMed, Web of Science, and Google Scholar identified 14 eligible studies comprising 1171 iNPH patients. Proteomic analyses revealed substantial heterogeneity in study design and detected proteins; however, consistent patterns emerged. iNPH is associated with upregulation of inflammatory and extracellular matrix-related proteins and relative downregulation of synaptic and neuronal markers. Neurodegenerative proteins, including amyloid-β, tau, and neurofilament light chain, demonstrated value in differentiating iNPH from comorbid neurodegenerative diseases and in predicting response to ventriculoperitoneal shunting (VPS). These findings support a multifactorial model of iNPH involving impaired glymphatic clearance, neuroinflammation, blood-brain barrier dysfunction, and mechanical axonal stress. Multidimensional biomarker profiles, rather than single proteins, appear to provide the greatest clinical utility, highlighting the need for standardized proteomic panels and integrative predictive models. However, given the substantial heterogeneity of the included studies and the predominantly exploratory nature of current proteomic evidence, the identified proteins should be interpreted as candidate biomarkers rather than clinically validated diagnostic or prognostic tools. Multidimensional biomarker profiles appear biologically plausible and may offer greater explanatory value than single proteins, but their clinical utility requires validation in standardized prospective cohorts. The authors therefore propose a conceptual iNPH proteomic \"Vulnerability Model\" integrating CSF biomarkers to reflect the balance between reversible and irreversible pathology; this is currently a hypothetical model that requires rigorous statistical and clinical validation through large-scale prospective cohort studies before it can fulfill its potential for improving patient stratification and prediction of postoperative outcomes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Systematic Review",
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42742225",
+    "pmid": "42742225",
+    "pmcid": "PMC13730043",
+    "doi": "10.1128/jvi.01006-26",
+    "year": "2026",
+    "first_publication_date": "2026-09-15",
+    "journal": "Journal of virology",
+    "title": "RABV P protein activates the GSK3β-NF-κB signaling pathway to promote viral replication by interacting with the host protein Snapin.",
+    "abstract": "Rabies virus (RABV), a lethal neurotropic pathogen, relies on interaction with the host to sustain neuronal infection; however, how it balances replication with neuronal survival remains unclear. Here, we revealed Snapin, a neuronal trafficking regulator, to be a critical host factor co-opted by RABV to enhance neuroinvasion. We found that RABV infection upregulated Snapin expression in N2a cells, and Snapin could promote the replication of RABV CVS11 and SRV9 strains in a dose-dependent manner. Mechanistic studies demonstrated that RABV P protein interacts with the 37-78 aa domain of Snapin via its C-terminal domain (172-297 aa), recruits glycogen synthase kinase 3β (GSK3β) in a Snapin-dependent manner, and forms a tripartite complex. Upon complex formation, the phosphorylation level at the Tyr216 site of GSK3β is increased, leading to activation of the NF-κB pathway. This activation enhances viral replication by upregulating neuronal stability genes (Septin2, B4gat1, and Disc1) without inducing interferon responses. In vivo studies show that knockdown of Snapin in infected mice delays clinical symptom onset and improves host survival. This study uncovers a unique strategy wherein RABV exploits Snapin as a molecular scaffold linking P to GSK3β/NF-κB signaling, coupling viral replication to neuronal homeostasis. Our work identifies a host-dependent axis for therapeutic targeting in rabies and offers broader implications for understanding neurotropic pathogens utilizing analogous mechanisms. Importance Rabies virus (RABV) depends on host factors to maintain neuronal infection while avoiding cell death, but the mechanisms balancing viral replication and neuronal survival are unclear. This study identifies Snapin as a critical host factor commandeered by RABV to enhance neuroinvasion. Upon RABV infection, Snapin is upregulated and subsequently hijacked by the C-terminal domain of the RABV P protein. This interaction recruits GSK3β in a Snapin-dependent manner, forming a tripartite complex that increases phosphorylation of GSK3β at Tyr216 and activates the NF-κB pathway. Such activation upregulates neuronal stability genes (Septin2, B4gat1, and Disc1), thereby promoting viral replication without eliciting interferon responses. In vivo functional validation further confirms that Snapin deficiency attenuates RABV pathogenicity and prolongs host survival. Collectively, our study highlights a Snapin-dependent GSK3β/NF-κB axis as a potential therapeutic target for rabies treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41559728",
+    "pmid": "41559728",
+    "pmcid": "PMC12903257",
+    "doi": "10.1186/s12964-026-02672-y",
+    "year": "2026",
+    "first_publication_date": "2026-01-20",
+    "journal": "Cell communication and signaling : CCS",
+    "title": "CD276 immature glycosylation drives colorectal cancer aggressiveness and T cell mediated immune escape.",
+    "abstract": "Background Colorectal cancer (CRC) progression is fuelled by immune evasion, yet the underlying molecular mechanisms remain to be fully characterized. CD276 (B7-H3), an immune checkpoint glycoprotein frequently overexpressed in aggressive tumors, is extensively modified by glycosylation, a process known to regulate protein stability, localization, and immune interactions. However, its glycosylation-dependent functions in CRC remain unclear. Methods TCGA Transcriptomic data were analysed to identify glycogene alterations linked to patient prognosis. The O-glycome of advanced CRC and normal mucosa was profiled by mass spectrometry. CD276 expression and glycosylation were examined in primary tumors, lymph nodes, and metastases by immunohistochemistry, proximity ligation assays, and dual immunofluorescence. CRC proteomic datasets from PRIDE (≥ 90 cases) were reanalyzed to map CD276 immature glycosylation across differentiation states. C1GALT1 knockout CRC cell lines were generated with CRISPR-Cas9 to mimic immature glycosylation in tumors, and CD276 was silenced with siRNAs. Immunoprecipitation, lectin blotting, protein stability assays, proliferation, invasion, phosphoproteomics, and T cell co-culture experiments were used to assess functional consequences. Results Downregulation of B3GNT6 and C1GALT1 or C1GALT1C1 defined an immature O-glycosylation phenotype associated with poor prognosis. Glycomic profiling revealed Tn- and sialyl-Tn(sTn)-enriched glycophenotypes in both epithelial- and mesenchymal-like tumors, with subtype-specific patterns. CD276 colocalized with Tn and sTn, carried immature O-glycans absent from healthy tissues, and was enriched in right-sided and metastatic CRC, correlating with worse survival. PRIDE reanalysis suggested widespread CD276 expression and revealed differentiation-linked glycosylation, which was denser in the IgV and IgC domains of epithelial-like tumors and sparser, membrane-proximal in mesenchymal-like tumors. C1GALT1 knockout in CRC cells enhanced invasion while increasing CD276 stability and transcription, driving its overexpression. Aberrantly glycosylated CD276 promoted proliferation, invasion, kinase-driven signalling, and T cell suppression while driving cytokines toward immunosuppression. TCGA confirmed that high CD276 and low C1GALT1 expression correlated with transcriptional signatures of heightened immune checkpoint activity and T cell exhaustion. Conclusions Immature CD276 glycosylation promotes CRC aggressiveness and immune escape, representing a candidate prognostic biomarker and therapeutic target.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42020444",
+    "pmid": "42020444",
+    "pmcid": "PMC13103387",
+    "doi": "10.1038/s41467-026-72151-y",
+    "year": "2026",
+    "first_publication_date": "2026-04-22",
+    "journal": "Nature communications",
+    "title": "An in vitro approach for simulating divergent Golgi O-glycosylation of tumor-associated MUC1 from normal MUC1.",
+    "abstract": "Peptide O-glycosylation relies on the coordinated action of glycosyltransferases across the endoplasmic reticulum (ER) and Golgi apparatus. However, the molecular mechanisms driving aberrant glycosylation in cancer remain poorly understood. Here we show an in vitro one-pot synthetic biology approach that simulates divergent glycosylation pathways to map the synthesis of mucin 1 (MUC1) tumor-associated antigens. By modeling the cancer-associated relocation of initiation enzymes (GALNTs) to the ER, we demonstrate that this spatial shift leads to complete GalNAc (Tn antigen) occupancy. This occurs because ER localization extends reaction times and prevents inhibition by downstream Golgi enzymes. Furthermore, combined kinetic and computer reaction dynamic simulations reveal that ST6GALNAC1 exclusively drives α-2-6 sialylation, with a strict preference for the T13 site on fully glycosylated MUC1. This suggests that cancer-associated sTn upregulation is directly linked to T13 occupancy. Ultimately, this systems modeling approach decodes the enzyme localization and substrate specificities fundamental to tumourigenesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13649504",
+    "pmid": "",
+    "pmcid": "PMC13649504",
+    "doi": "",
+    "year": "",
+    "first_publication_date": "2026-10-10",
+    "journal": "Frontiers in cellular and infection microbiology",
+    "title": "Development of a novel organoid-based two-dimensional system to model the intestinal host–parasite interface in fasciolosis",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42211568",
+    "pmid": "42211568",
+    "pmcid": "PMC13212451",
+    "doi": "10.3389/fcell.2026.1752740",
+    "year": "2026",
+    "first_publication_date": "2026-05-13",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "Defining the urine proteome in boys with posterior urethral valves: a pilot study.",
+    "abstract": "Introduction Posterior urethral valves (PUV) is the most common cause of congenital bladder outlet obstruction and a major etiology of end-stage kidney disease in boys. There are significant knowledge gaps about the pathogenesis and prognostic indicators of kidney and bladder dysfunction in boys with PUV. Methods We utilized liquid chromatography-tandem mass spectrometry to analyze the urine proteome in a pilot cohort of 20 boys with PUV compared to 20 unaffected controls, with a focus on estimated glomerular filtration rate (eGFR) variation within the PUV group and its impact on urine protein signatures. Eight complementary workflows for differential expression analysis were developed to ensure robust detection of differential protein expression. A single-cell RNA-seq atlas of 162,083 healthy kidney, ureter, and bladder cells was assembled to infer tissue and cellular origins of PUV-associated proteins. Results In cases of PUV with preserved eGFR, upregulation of keratins and uroplakins was detected, suggestive of urothelial injury and remodeling that may reflect bladder dysfunction that occurs early in the disease process, even before a decline in renal function. In contrast, cases with low eGFR were associated with declining levels of the proteins related to viability and synthetic function of specific nephron and collecting duct segments, along with increased levels of proteins related to complement activation and inflammation, suggestive of progressive renal injury. The single-cell atlas provided biological context, identifying putative renal and urothelial cell sources for these proteins. Conclusion This integrative analysis highlights biological pathways and proteins that may reflect kidney and urinary tract injury and dysfunction in a pilot cohort of boys with PUV. These initial findings warrant further testing in longitudinal studies with larger cohorts to link the urine proteome to clinically relevant kidney and bladder outcomes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40063838",
+    "pmid": "40063838",
+    "pmcid": "PMC11943483",
+    "doi": "10.1093/glycob/cwaf014",
+    "year": "2025",
+    "first_publication_date": "2025-03-01",
+    "journal": "Glycobiology",
+    "title": "Charge matters: how flanking substrate charge modulates O-glycan Core elongation.",
+    "abstract": "Mucin type O-glycan core elongation is typically performed by the C1GALT1, B3GNT6, and ST6GalNAc-I/-II O-glycosyltransferases. These enzymes target the Tn antigen (GalNAc-O-Thr/Ser) dictating the fate of O-glycan elongation, playing important roles in health and disease. Changes in transferase expression and glycan structure are commonly associated with diseases such as cancer, Tn-syndrome, and ulcerative colitis. Despite their significance, their substrate specificities and their biological roles remain elusive. Here, we examine the roles of flanking glycopeptide substrate charge using a library of differently charged glycopeptides and a small library of PSGL-1 Thr57 based charged glycopeptides. We found that C1GALT1 was most influenced by flanking charge preferring negatively charged substrates, while B3GNT6 and ST6GalNAc-II were less influenced, showing unique N- and C-terminal charge preferences. Interestingly, ST6GalNAc-I was not influenced by flanking charge. These charge specificities were further maintained against the charged PSGL-1 glycopeptides, although ST6GalNAc-I showed an increased preference towards a remote N-terminal positive charge. The observed charge preferences were to a large part driven by substrate interactions with the electrostatic surface of the transferase. We propose that negative flanking charge may assist C1GALT1 in targeting key glycosites such as in PSGL-1 and podoplanin. Our findings are consistent with a Golgi hierarchy, where the cis-Golgi localized GalNAc-Ts and C1GALT1 determine the site and thus fate of glycosylation, while the trans-Golgi less-specific ST6GalNAc-I provides a final capping function. This characterization of substrate charge preference furthers our understanding of how these enzymes select their substrates and may contribute to our understanding of their biological roles.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42294494",
+    "pmid": "42294494",
+    "pmcid": "PMC13256011",
+    "doi": "10.1093/pcmedi/pbag016",
+    "year": "2026",
+    "first_publication_date": "2026-05-27",
+    "journal": "Precision clinical medicine",
+    "title": "GALNT7 promotes the malignant progression of gastrointestinal stromal tumors by regulating KIT O-GalNAc glycosylation.",
+    "abstract": "Background Gastrointestinal stromal tumor (GIST) is the most common mesenchymal tumor of the gastrointestinal tract and is mainly driven by activating KIT or PDGFRA mutations. Although tyrosine kinase inhibitors (TKIs) improve outcomes, primary and acquired resistance remain major challenges, especially in high-risk and wild-type GIST. Protein O-linked N-acetylgalactosamine (O-GalNAc) glycosylation regulates protein stability and signaling, but its role in GIST remains unclear. Methods Bulk RNA-seq, proteomic, and single-cell RNA-seq data were integrated to identify O-glycosylation-related programs and key glycosyltransferases in GIST. Functional assays in GIST-T1 and GIST-882 cells, together with xenograft models, were performed to assess the effects of GalNAc-transferase 7 (GALNT7). GALNT7-KIT interaction, KIT O-GalNAcylation, and protein stability were examined by co-immunoprecipitation, VVA lectin blotting, confocal microscopy, and cycloheximide chase assays. Benzyl-α-GalNAc was evaluated as an O-glycosylation-targeting strategy in vitro and in vivo. Results O-glycosylation signatures were enriched in high-risk GIST and correlated with pathological risk. High O-glycosylation scores co-segregated with elevated copy-number variation in a fibroblast-like malignant cell population. GALNT7 was identified as a hub gene, upregulated in GIST, and associated with poor progression-free survival. GALNT7 promoted GIST cell growth, migration, and xenograft formation. Mechanistically, GALNT7 interacted with KIT, catalyzed its Tn-antigen O-GalNAcylation, increased KIT protein stability, and sustained PI3K/AKT and MAPK/ERK1/2 signaling. Benzyl-α-GalNAc reduced KIT O-GalNAcylation and stability, attenuated GALNT7-driven phenotypes, and inhibited xenograft growth. Conclusions GALNT7-mediated O-GalNAc glycosylation stabilizes KIT and drives GIST progression. GALNT7 may serve as a prognostic biomarker and therapeutic target in GIST.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41301470",
+    "pmid": "41301470",
+    "pmcid": "PMC12650285",
+    "doi": "10.3390/biom15111552",
+    "year": "2025",
+    "first_publication_date": "2025-11-05",
+    "journal": "Biomolecules",
+    "title": "Intestinal Mucin Glycosylation: Structural Regulation, Homeostasis Maintenance and Disease Association.",
+    "abstract": "The intestinal barrier is a complex configuration that defends against external assaults and maintains intestinal health. Disruption of barrier function can lead to intestinal inflammation and various diseases. Mucins are the primary structural components of the intestinal barrier, and their extensive glycosylation is critical for their protective function. Mucin glycans enhance the physicochemical integrity of the mucus barrier, protect against enzymatic degradation, modulate host immune responses, and shape the gut microbiota by providing adhesion sites and selective nutrient sources. While proper glycosylation maintains barrier integrity, supports a balanced microbial ecosystem, and limits unnecessary immune activation, its disruption leads to compromised barrier function, microbial dysbiosis, increased intestinal permeability, and ultimately contributes to the development of chronic colitis and colorectal cancer. Therefore, mucin glycosylation plays a crucial role in preserving intestinal barrier integrity and preventing colonic diseases. This review summarizes the classifications and structural features of intestinal mucin glycosylation, elucidates their roles in maintaining barrier function and their pathological alterations in intestinal disorders, and highlights the implications of mucin glycosylation for precision diagnosis and targeted therapy of intestinal diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41585903",
+    "pmid": "41585903",
+    "pmcid": "PMC12824011",
+    "doi": "10.3389/fphar.2025.1723072",
+    "year": "2025",
+    "first_publication_date": "2026-01-08",
+    "journal": "Frontiers in pharmacology",
+    "title": "Exploratory research on therapeutic agents combined with early diagnostic biomarkers for colorectal cancer.",
+    "abstract": "Introduction Colorectal cancer (CRC) remains a leading cause of cancer-related mortality worldwide. Although diagnostic and therapeutic strategies have advanced, the molecular mechanisms driving CRC pathogenesis are not fully understood, highlighting the need for novel biomarkers and therapeutic agents. Methods Integrated bioinformatics analyses of transcriptomic datasets from The Cancer Genome Atlas (TCGA) and Gene Expression Omnibus (GEO) were performed to identify survival-associated differentially expressed genes (DEGs) in CRC (|log2FC| > 1.5, p < 0.05). These key DEGs were then used to query the L1000FWD, DGIdb, and CMap platforms to predict candidate small-molecule drugs. The top candidate was evaluated by molecular docking, and its anti-tumor effects were validated by MTT cell viability assays in CRC cell lines. Results We identified 15 survival-associated DEGs-MELK, NFE2L3, MCM2, MAD2L1, AUNIP, CXCL3, GLDN, GREM2, ALDH1A1, CILP, FABP4, AOC3, CNN1, ANGPTL1, and DES-as potential early diagnostic biomarkers for CRC. Drug-repositioning analyses convergently highlighted SB-225002 as a promising therapeutic agent. Molecular docking showed high binding affinity of SB-225002 to multiple key targets. MTT assays demonstrated that SB-225002 exerted dose-dependent inhibitory effects on the proliferation of CRC cell lines (SW-480, DLD-1, and MC38), with IC50 values of 2.307 μM, 0.9456 μM, and 3.449 μM, respectively. Discussion This study systematically delineates a novel panel of early-detection biomarkers for CRC and identifies SB-225002 as a repurposed candidate therapeutic agent. The integrative strategy combining multi-cohort transcriptomic analysis, drug-repositioning platforms, molecular docking, and experimental validation offers a feasible framework for discovering clinically actionable biomarkers and small-molecule therapies for CRC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"B4GAT1\" OR \"Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A13\"",
+    "query.intr": "\"water\" OR \"oxidane\" OR \"agua\" OR \"aqua\" OR \"acqua\" OR \"Wasser\" OR \"BOUND WATER\" OR \"dihydridooxygen\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "93e2da79ffe97352f1362e127342fce7ef465b2e81c537ed071e845f61a5f09d",
+   "fetched_at_utc": "2026-11-20T17:50:29Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

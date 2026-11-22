@@ -1,0 +1,424 @@
+{
+ "pair_id": "Q0047",
+ "gene": "DPM3",
+ "intervention_id": "N:1581",
+ "intervention_name": "zinc atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9P2X0",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Dolichol-phosphate mannose synthase subunit 3",
+    "Dolichyl-phosphate beta-D-mannosyltransferase subunit 3",
+    "Mannose-P-dolichol synthase subunit 3",
+    "Prostin-1"
+   ],
+   "alternative_short": [
+    "DPM synthase subunit 3",
+    "MPD synthase subunit 3"
+   ],
+   "recommended": "Dolichol-phosphate mannosyltransferase subunit 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B15",
+   "Muscular dystrophy-dystroglycanopathy limb-girdle C15"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27363",
+  "chebi_label": "zinc atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "DPM3",
+   "Dolichol-phosphate mannosyltransferase subunit 3",
+   "Dolichol-phosphate mannose synthase subunit 3",
+   "Dolichyl-phosphate beta-D-mannosyltransferase subunit 3",
+   "Mannose-P-dolichol synthase subunit 3",
+   "Prostin-1",
+   "DPM synthase subunit 3",
+   "MPD synthase subunit 3"
+  ],
+  "intervention_terms": [
+   "zinc atom",
+   "zinc",
+   "cinc",
+   "Zink",
+   "zincum"
+  ],
+  "condition_terms": [
+   "DPM3",
+   "Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B15",
+   "Muscular dystrophy-dystroglycanopathy limb-girdle C15"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"DPM3\" OR \"Dolichol-phosphate mannosyltransferase subunit 3\" OR \"Dolichol-phosphate mannose synthase subunit 3\" OR \"Dolichyl-phosphate beta-D-mannosyltransferase subunit 3\" OR \"Mannose-P-dolichol synthase subunit 3\" OR \"Prostin-1\" OR \"DPM synthase subunit 3\" OR \"MPD synthase subunit 3\") AND TITLE_ABS:(\"zinc atom\" OR \"zinc\" OR \"cinc\" OR \"Zink\" OR \"zincum\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "8abe5d3840e452a6cc829ecd682ac6e9d60d6cda2dd5fdcba8226ba1b01a8b1b",
+   "fetched_at_utc": "2026-11-20T17:50:00Z"
+  },
+  "q2": {
+   "query": "(\"DPM3\" OR \"Dolichol-phosphate mannosyltransferase subunit 3\" OR \"Dolichol-phosphate mannose synthase subunit 3\" OR \"Dolichyl-phosphate beta-D-mannosyltransferase subunit 3\" OR \"Mannose-P-dolichol synthase subunit 3\" OR \"Prostin-1\" OR \"DPM synthase subunit 3\" OR \"MPD synthase subunit 3\") AND (\"zinc atom\" OR \"zinc\" OR \"cinc\" OR \"Zink\" OR \"zincum\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 66,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "9cd4aa1c31408a5b3b2a17ed43e2a0e927caa9c0309fbd33b389c2ddd3d4032a",
+   "fetched_at_utc": "2026-11-20T17:50:13Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41064708",
+    "pmid": "41064708",
+    "pmcid": "PMC12503864",
+    "doi": "10.12890/2025_005706",
+    "year": "2025",
+    "first_publication_date": "2025-09-23",
+    "journal": "European journal of case reports in internal medicine",
+    "title": "A Very Rare Setx Gene Variant (C.2750T>C) In a 72-year-old Man with Amyotrophic Lateral Sclerosis and an Unremarkable Family History. Should Genetic Testing be Routinely Performed in all Patients?",
+    "abstract": "Amyotrophic lateral sclerosis (ALS) is a severe neurodegenerative multisystem disease with loss of spinal, bulbar and cortical upper and lower motor neurons resulting in progressive and generalised paralysis. Unfortunately, many aspects of this disease remain unclear. In the age of next generation sequencing, numerous gene variants have been discovered that are associated with ALS. In this article, a 72-year-old male underwent a medical history interview, clinical neurological examinations, neuropsychological tests, electrophysiological examinations (electromyography, electroneurography, somatosensory evoked potentials), computed tomography scan of the head and the cervical spine, blood and cerebrospinal fluid tests and a genetic analysis. The results of these examinations provided the definitive diagnosis of ALS. Whole-exome sequencing revealed the very rare genetic finding of the SETX Class-4 variant c.2750T>C (p.Met917Thr). The case presented here discusses the role of the SETX gene as a possible pathogenetic variant of adult-onset ALS. It demonstrates the relevance of genetic screening for gene variants of ALS in routine diagnostics. The precise classification of disease-related gene variants is of great relevance for clinical practice. Learning points Amyotrophic lateral sclerosis (ALS) is a severe neurodegenerative multisystem disease with loss of spinal, bulbar and cortical upper and lower motor neurons resulting in progressive and generalised paralysis.The case presented here describes a very rare variant in the SETX gene (heterozygous Class-4 variant c.2750T>C, p.Met917Thr) in an adult man with sporadic rapidly progressive ALS, with an unremarkable family history.This case demonstrates the relevance of genetic screening for gene variants of ALS in routine diagnostics, both in sporadic and familial cases. This may add to the accuracy of diagnosis and may improve genetic counselling for rare diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41154064",
+    "pmid": "41154064",
+    "pmcid": "PMC12563558",
+    "doi": "10.3390/foods14203528",
+    "year": "2025",
+    "first_publication_date": "2025-10-16",
+    "journal": "Foods (Basel, Switzerland)",
+    "title": "Selenium Supplementation Mitigates Copper-Induced Systemic Toxicity via Transcriptomic Reprogramming and Redox Homeostasis in Mice.",
+    "abstract": "Copper is an essential trace element that supports numerous physiological functions; however, excessive copper accumulation can disrupt cellular and biological processes. In this study, forty-eight male mice were randomly divided into four groups (n = 12): Control (fed normal rice), Cu300 (300 mg/kg copper), Cu300+Se (Cu300 + selenium-enriched rice), and Cu300+iSe (Cu300 + 1 mg/kg iSe), and were treated for 180 days. Copper exposure resulted in reduced body weight, hepatomegaly and nephritis, elevated copper deposition in organs, oxidative stress, and significant declines in RBC, HGB, and WBC counts, leading to anemia and immunosuppression. Selenium supplementation, effectively mitigated these effects by reducing copper accumulation, restoring antioxidant balance, and enhancing selenoprotein-related functions. Histopathological analysis revealed that copper toxicity induced hydropic degeneration and focal necrosis in hepatic and renal tissues, effects that were significantly attenuated by selenium supplementation. Transcriptomic profiling revealed that selenium-enriched rice reversed copper-induced gene expression changes. In the liver, selenium treatment significantly upregulated protective genes such as Slc7a, Bola1, Uqcrq, Dtx1, and Znrd2, while downregulating stress-related genes like Trim75, Dpm3, Moxd1, Tnfrsf25, and Gpr75. In the kidneys, selenium enhanced the expression of detoxification and immune-modulating genes (Mt1, Mt2, Rhbdl1, Crisp3, Mif) and suppressed stress-related genes (Nnt, Ifi44l, NLRP12, Eno1b, Ugt1a), demonstrating its role in mitigating oxidative and inflammatory stress. Collectively, these findings demonstrate that selenium-enriched rice exerts potent protective effects against chronic copper toxicity through multiple mechanisms: (1) restoration of mitochondrial function, (2) attenuation of ER stress and apoptosis, (3) enhancement of antioxidant and detoxification pathways, and (4) modulation of metabolic and immune responses. This study highlights selenium-enriched rice as a promising nutritional intervention for mitigating chronic copper toxicity and maintaining hepatorenal health.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13670568",
+    "pmid": "",
+    "pmcid": "PMC13670568",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-01-01",
+    "journal": "BMC biology",
+    "title": "Deeply conserved and expressed small ORFs in the model beetle Tribolium castaneum",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41897664",
+    "pmid": "41897664",
+    "pmcid": "PMC13025604",
+    "doi": "10.3390/diagnostics16060931",
+    "year": "2026",
+    "first_publication_date": "2026-03-21",
+    "journal": "Diagnostics (Basel, Switzerland)",
+    "title": "Proteomics-Based Study of Potential Emphysema Biomarkers Reveals Systemic Redox System and Extracellular Matrix Component Dysregulation.",
+    "abstract": "Objective: Emphysema is an important chronic obstructive pulmonary disease (COPD) phenotype characterized by the destruction of air spaces distal to the terminal bronchiole. Aiming to detect potential emphysema biomarkers and to assess the systemic effects of emphysema in blood plasma, we conducted a small cross-sectional shotgun proteomics study. Methods: This study included N = 40 participants divided into four subgroups (N = 10 per group): patients with emphysema and COPD (CE), patients with COPD but without emphysema (CN), healthy smokers (HS) and healthy never-smokers (HN). The participants were sampled non-probabilistically to be similar in terms of age, sex and comorbidities. Participants' blood plasma was analyzed using liquid chromatography-mass spectrometry. Bioinformatic analysis included detection of differentially expressed proteins (DEPs) and overrepresentation analysis (ORA). Results: Across all groups, a total of 994 proteins were identified, with NADP-dependent malic enzyme (NADP-ME; encoded by ME1) being the only DEP in the CE vs. CN contrast. Proteins such as BMP1, ADAMTSL-2, -4 and IGFBP4, -5, 6 were identified to be upregulated in CE vs. HN. Fibulin-1, -3 and several immunoglobulin components were identified to be downregulated in the CE vs. HN contrast. ORA revealed several enriched processes, including serine-type endopeptidase activity, insulin-like growth factor I and II binding, and signaling receptor binding. Conclusion: We propose NADP-ME, an important enzyme of intermediary metabolism and redox homeostasis, as a potential biomarker candidate of emphysema. Notably, NADP-ME is also implicated in anoikis resistance. Additionally, changes in the expression levels of BMP1, ADAMTSL-2 and -4, and fibulin suggest potential major systemic effects of extracellular matrix perturbation. As all data was derived from LC-MS analysis, these findings need to be further evaluated with complementary methods.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36352089",
+    "pmid": "36352089",
+    "pmcid": "PMC9646906",
+    "doi": "10.1038/s42003-022-04092-3",
+    "year": "2022",
+    "first_publication_date": "2022-11-09",
+    "journal": "Communications biology",
+    "title": "A genome-wide association study with tissue transcriptomics identifies genetic drivers for classic bladder exstrophy.",
+    "abstract": "Classic bladder exstrophy represents the most severe end of all human congenital anomalies of the kidney and urinary tract and is associated with bladder cancer susceptibility. Previous genetic studies identified one locus to be involved in classic bladder exstrophy, but were limited to a restrict number of cohort. Here we show the largest classic bladder exstrophy genome-wide association analysis to date where we identify eight genome-wide significant loci, seven of which are novel. In these regions reside ten coding and four non-coding genes. Among the coding genes is EFNA1, strongly expressed in mouse embryonic genital tubercle, urethra, and primitive bladder. Re-sequence of EFNA1 in the investigated classic bladder exstrophy cohort of our study displays an enrichment of rare protein altering variants. We show that all coding genes are expressed and/or significantly regulated in both mouse and human embryonic developmental bladder stages. Furthermore, nine of the coding genes residing in the regions of genome-wide significance are differentially expressed in bladder cancers. Our data suggest genetic drivers for classic bladder exstrophy, as well as a possible role for these drivers to relevant bladder cancer susceptibility.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37239976",
+    "pmid": "37239976",
+    "pmcid": "PMC10218694",
+    "doi": "10.3390/ijms24108632",
+    "year": "2023",
+    "first_publication_date": "2023-05-11",
+    "journal": "International journal of molecular sciences",
+    "title": "Metabolic Cardiomyopathies and Cardiac Defects in Inherited Disorders of Carbohydrate Metabolism: A Systematic Review.",
+    "abstract": "Heart failure (HF) is a progressive chronic disease that remains a primary cause of death worldwide, affecting over 64 million patients. HF can be caused by cardiomyopathies and congenital cardiac defects with monogenic etiology. The number of genes and monogenic disorders linked to development of cardiac defects is constantly growing and includes inherited metabolic disorders (IMDs). Several IMDs affecting various metabolic pathways have been reported presenting cardiomyopathies and cardiac defects. Considering the pivotal role of sugar metabolism in cardiac tissue, including energy production, nucleic acid synthesis and glycosylation, it is not surprising that an increasing number of IMDs linked to carbohydrate metabolism are described with cardiac manifestations. In this systematic review, we offer a comprehensive overview of IMDs linked to carbohydrate metabolism presenting that present with cardiomyopathies, arrhythmogenic disorders and/or structural cardiac defects. We identified 58 IMDs presenting with cardiac complications: 3 defects of sugar/sugar-linked transporters (GLUT3, GLUT10, THTR1); 2 disorders of the pentose phosphate pathway (G6PDH, TALDO); 9 diseases of glycogen metabolism (GAA, GBE1, GDE, GYG1, GYS1, LAMP2, RBCK1, PRKAG2, G6PT1); 29 congenital disorders of glycosylation (ALG3, ALG6, ALG9, ALG12, ATP6V1A, ATP6V1E1, B3GALTL, B3GAT3, COG1, COG7, DOLK, DPM3, FKRP, FKTN, GMPPB, MPDU1, NPL, PGM1, PIGA, PIGL, PIGN, PIGO, PIGT, PIGV, PMM2, POMT1, POMT2, SRD5A3, XYLT2); 15 carbohydrate-linked lysosomal storage diseases (CTSA, GBA1, GLA, GLB1, HEXB, IDUA, IDS, SGSH, NAGLU, HGSNAT, GNS, GALNS, ARSB, GUSB, ARSK). With this systematic review we aim to raise awareness about the cardiac presentations in carbohydrate-linked IMDs and draw attention to carbohydrate-linked pathogenic mechanisms that may underlie cardiac complications.",
+    "has_abstract": true,
+    "pub_types": [
+     "Systematic Review",
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34215297",
+    "pmid": "34215297",
+    "pmcid": "PMC8254242",
+    "doi": "10.1186/s13039-021-00553-2",
+    "year": "2021",
+    "first_publication_date": "2021-07-02",
+    "journal": "Molecular cytogenetics",
+    "title": "The pattern of gene copy number alteration (CNAs) in hepatocellular carcinoma: an in silico analysis.",
+    "abstract": "Background Hepatocellular carcinoma (HCC) is the most common type of liver cancer that occurs predominantly in patients with previous liver conditions. In the absence of an ideal screening modality, HCC is usually diagnosed at an advanced stage. Recent studies show that loss or gain of genomic materials can activate the oncogenes or inactivate the tumor suppressor genes to predispose cells toward carcinogenesis. Here, we evaluated both the copy number alteration (CNA) and RNA sequencing data of 361 HCC samples in order to locate the frequently altered chromosomal regions and identify the affected genes. Results Our data show that the chr1q and chr8p are two hotspot regions for genomic amplifications and deletions respectively. Among the amplified genes, YY1AP1 (chr1q22) possessed the largest correlation between CNA and gene expression. Moreover, it showed a positive correlation between CNA and tumor grade. Regarding deleted genes, CHMP7 (chr8p21.3) possessed the largest correlation between CNA and gene expression. Protein products of both genes interact with other cellular proteins to carry out various functional roles. These include ASH1L, ZNF496, YY1, ZMYM4, CHMP4A, CHMP5, CHMP2A and CHMP3, some of which are well-known cancer-related genes. Conclusions Our in-silico analysis demonstrates the importance of copy number alterations in the pathology of HCC. These findings open a door for future studies that evaluate our results by performing additional experiments.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39295194",
+    "pmid": "39295194",
+    "pmcid": "PMC11628932",
+    "doi": "10.1002/tpg2.20512",
+    "year": "2024",
+    "first_publication_date": "2024-09-18",
+    "journal": "The plant genome",
+    "title": "Deciphering the genetic basis of novel traits that discriminate useful and non-useful biomass to enhance harvest index in wheat.",
+    "abstract": "Wheat (Triticum aestivum L.) production must be doubled in the next 25 years to meet the global food demand. Harvest index (HI) is an important indicator of efficient partitioning of photosynthetic assimilates to grains. Reducing competition from alternative sinks, such as stems, and deviating assimilates toward grain increase grain number (GN), HI, and grain yield (GY). Novel partitioning traits have great potential to be utilized in wheat breeding programs to increase HI. In this study, we evaluated 236 US facultative soft wheat genotypes for multiple stem and spike partitioning traits at 7 days after anthesis, and for GN, HI, and GY in two locations of Florida in 2016-2017 and 2017-2018 wheat growing seasons. The panel was genotyped with 20,706 single nucleotide polymorphisms generated by genotype-by-sequencing approach. Spike partitioning index (SPI) showed negative significant correlations with lamina partitioning index and true stem partitioning index. Internode 2 and 3 lengths and partitioning indices had significant negative correlations with SPI and HI. The results indicate enhanced competition for assimilates between spikes and second and third internodes during stem elongation. Genome-wide association study (GWAS) identified 114 unique significant marker-trait associations (MTAs) for 12 traits, and 58 MTAs were found within genes that encode different proteins related to biotic/abiotic stress tolerance and other functions. Significant MTAs identified in the GWAS were converted into kompetitive allele specific PCR markers. Some of the markers were validated and can be effectively employed in marker-assisted selection to improve HI, GY, and GN.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36672180",
+    "pmid": "36672180",
+    "pmcid": "PMC9856280",
+    "doi": "10.3390/cells12020245",
+    "year": "2023",
+    "first_publication_date": "2023-01-06",
+    "journal": "Cells",
+    "title": "A Multi-Trait Association Analysis of Brain Disorders and Platelet Traits Identifies Novel Susceptibility Loci for Major Depression, Alzheimer's and Parkinson's Disease.",
+    "abstract": "Among candidate neurodegenerative/neuropsychiatric risk-predictive biomarkers, platelet count, mean platelet volume and platelet distribution width have been associated with the risk of major depressive disorder (MDD), Alzheimer's disease (AD) and Parkinson's disease (PD) through epidemiological and genomic studies, suggesting partial co-heritability. We exploited these relationships for a multi-trait association analysis, using publicly available summary statistics of genome-wide association studies (GWASs) of all traits reported above. Gene-based enrichment tests were carried out, as well as a network analysis of significantly enriched genes. We analyzed 4,540,326 single nucleotide polymorphisms shared among the analyzed GWASs, observing 149 genome-wide significant multi-trait LD-independent associations (p < 5 × 10-8) for AD, 70 for PD and 139 for MDD. Among these, 27 novel associations were detected for AD, 34 for PD and 40 for MDD. Out of 18,781 genes with annotated variants within ±10 kb, 62 genes were enriched for associations with AD, 70 with PD and 125 with MDD (p < 2.7 × 10-6). Of these, seven genes were novel susceptibility loci for AD (EPPK1, TTLL1, PACSIN2, TPM4, PIF1, ZNF689, AZGP1P1), two for PD (SLC26A1, EFNA3) and two for MDD (HSPH1, TRMT61A). The resulting network showed a significant excess of interactions (enrichment p = 1.0 × 10-16). The novel genes that were identified are involved in the organization of cytoskeletal architecture (EPPK1, TTLL1, PACSIN2, TPM4), telomere shortening (PIF1), the regulation of cellular aging (ZNF689, AZGP1P1) and neurodevelopment (EFNA3), thus, providing novel insights into the shared underlying biology of brain disorders and platelet parameters.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37686279",
+    "pmid": "37686279",
+    "pmcid": "PMC10488017",
+    "doi": "10.3390/ijms241713477",
+    "year": "2023",
+    "first_publication_date": "2023-08-30",
+    "journal": "International journal of molecular sciences",
+    "title": "Blood Proteome Profiling Reveals Biomarkers and Pathway Alterations in Fragile X PM at Risk for Developing FXTAS.",
+    "abstract": "Fragile X-associated Tremor/Ataxia Syndrome (FXTAS) is a neurodegenerative disorder associated with the FMR1 premutation. Currently, it is not possible to determine when and if individual premutation carriers will develop FXTAS. Thus, with the aim to identify biomarkers for early diagnosis, development, and progression of FXTAS, along with associated dysregulated pathways, we performed blood proteomic profiling of premutation carriers (PM) who, as part of an ongoing longitudinal study, emerged into two distinct groups: those who developed symptoms of FXTAS (converters, CON) over time (at subsequent visits) and those who did not (non-converters, NCON). We compared these groups to age-matched healthy controls (HC). We assessed CGG repeat allele size by Southern blot and PCR analysis. The proteomic profile was obtained by liquid chromatography mass spectrometry (LC-MS/MS). We identified several significantly differentiated proteins between HC and the PM groups at Visit 1 (V1), Visit 2 (V2), and between the visits. We further reported the dysregulated protein pathways, including sphingolipid and amino acid metabolism. Our findings are in agreement with previous studies showing that pathways involved in mitochondrial bioenergetics, as observed in other neurodegenerative disorders, are significantly altered and appear to contribute to the development of FXTAS. Lastly, we compared the blood proteome of the PM who developed FXTAS over time with the CSF proteome of the FXTAS patients recently reported and found eight significantly differentially expressed proteins in common. To our knowledge, this is the first report of longitudinal proteomic profiling and the identification of unique biomarkers and dysregulated protein pathways in FXTAS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38643244",
+    "pmid": "38643244",
+    "pmcid": "PMC11031936",
+    "doi": "10.1186/s13072-024-00533-x",
+    "year": "2024",
+    "first_publication_date": "2024-04-20",
+    "journal": "Epigenetics & chromatin",
+    "title": "Analysis of long-range chromatin contacts, compartments and looping between mouse embryonic stem cells, lens epithelium and lens fibers.",
+    "abstract": "Background Nuclear organization of interphase chromosomes involves individual chromosome territories, \"open\" and \"closed\" chromatin compartments, topologically associated domains (TADs) and chromatin loops. The DNA- and RNA-binding transcription factor CTCF together with the cohesin complex serve as major organizers of chromatin architecture. Cellular differentiation is driven by temporally and spatially coordinated gene expression that requires chromatin changes of individual loci of various complexities. Lens differentiation represents an advantageous system to probe transcriptional mechanisms underlying tissue-specific gene expression including high transcriptional outputs of individual crystallin genes until the mature lens fiber cells degrade their nuclei. Results Chromatin organization between mouse embryonic stem (ES) cells, newborn (P0.5) lens epithelium and fiber cells were analyzed using Hi-C. Localization of CTCF in both lens chromatins was determined by ChIP-seq and compared with ES cells. Quantitative analyses show major differences between number and size of TADs and chromatin loop size between these three cell types. In depth analyses show similarities between lens samples exemplified by overlaps between compartments A and B. Lens epithelium-specific CTCF peaks are found in mostly methylated genomic regions while lens fiber-specific and shared peaks occur mostly within unmethylated DNA regions. Major differences in TADs and loops are illustrated at the ~ 500 kb Pax6 locus, encoding the critical lens regulatory transcription factor and within a larger ~ 15 Mb WAGR locus, containing Pax6 and other loci linked to human congenital diseases. Lens and ES cell Hi-C data (TADs and loops) together with ATAC-seq, CTCF, H3K27ac, H3K27me3 and ENCODE cis-regulatory sites are shown in detail for the Pax6, Sox1 and Hif1a loci, multiple crystallin genes and other important loci required for lens morphogenesis. The majority of crystallin loci are marked by unexpectedly high CTCF-binding across their transcribed regions. Conclusions Our study has generated the first data on 3-dimensional (3D) nuclear organization in lens epithelium and lens fibers and directly compared these data with ES cells. These findings generate novel insights into lens-specific transcriptional gene control, open new research avenues to study transcriptional condensates in lens fiber cells, and enable studies of non-coding genetic variants linked to cataract and other lens and ocular abnormalities.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31513600",
+    "pmid": "31513600",
+    "pmcid": "PMC6742230",
+    "doi": "10.1371/journal.pone.0216849",
+    "year": "2019",
+    "first_publication_date": "2019-09-12",
+    "journal": "PloS one",
+    "title": "Computational and experimental analysis of the glycophosphatidylinositol-anchored proteome of the human parasitic nematode Brugia malayi.",
+    "abstract": "Further characterization of essential systems in the parasitic filarial nematode Brugia malayi is needed to better understand its biology, its interaction with its hosts, and to identify critical components that can be exploited to develop novel treatments. The production of glycophosphatidylinositol-anchored proteins (GPI-APs) is essential for eukaryotic cellular and physiological function. In addition, GPI-APs perform many important roles for cells. In this study, we characterized the B. malayi GPI-anchored proteome using both computational and experimental approaches. We used bioinformatic strategies to show the presence or absence of B. malayi GPI-AP biosynthetic pathway genes and to compile a putative B. malayi GPI-AP proteome using available prediction programs. We verified these in silico analyses using proteomics to identify GPI-AP candidates prepared from the surface of intact worms and from membrane enriched extracts. Our study represents the first description of the GPI-anchored proteome in B. malayi and lays the groundwork for further exploration of this essential protein modification as a target for novel anthelmintic therapeutic strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33152070",
+    "pmid": "33152070",
+    "pmcid": "PMC7779007",
+    "doi": "10.1093/nar/gkaa980",
+    "year": "2021",
+    "first_publication_date": "2021-01-01",
+    "journal": "Nucleic acids research",
+    "title": "Genenames.org: the HGNC and VGNC resources in 2021.",
+    "abstract": "The HUGO Gene Nomenclature Committee (HGNC) based at EMBL's European Bioinformatics Institute (EMBL-EBI) assigns unique symbols and names to human genes. There are over 42,000 approved gene symbols in our current database of which over 19 000 are for protein-coding genes. While we still update placeholder and problematic symbols, we are working towards stabilizing symbols where possible; over 2000 symbols for disease associated genes are now marked as stable in our symbol reports. All of our data is available at the HGNC website https://www.genenames.org. The Vertebrate Gene Nomenclature Committee (VGNC) was established to assign standardized nomenclature in line with human for vertebrate species lacking their own nomenclature committee. In addition to the previous VGNC core species of chimpanzee, cow, horse and dog, we now name genes in cat, macaque and pig. Gene groups have been added to VGNC and currently include two complex families: olfactory receptors (ORs) and cytochrome P450s (CYPs). In collaboration with specialists we have also named CYPs in species beyond our core set. All VGNC data is available at https://vertebrate.genenames.org/. This article provides an overview of our online data and resources, focusing on updates over the last two years.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33193035",
+    "pmid": "33193035",
+    "pmcid": "PMC7661737",
+    "doi": "10.3389/fneur.2020.580997",
+    "year": "2020",
+    "first_publication_date": "2020-10-30",
+    "journal": "Frontiers in neurology",
+    "title": "Electroacupuncture Alleviates Mechanical Allodynia of a Rat Model of CRPS-I and Modulates Gene Expression Profiles in Dorsal Root Ganglia.",
+    "abstract": "Complex regional pain syndrome type-I (CRPS-I) is chronic neurological disorder accompanied with devastating pain. Most conventional medical treatments lack effectiveness, making CRPS-I a challenging clinical condition. Electroacupuncture (EA) showed effectiveness in alleviating the pain symptoms of CRPS-I patients. However, the molecular mechanisms underlying EA's therapeutic effect are still not well-understood. Here, we established the rat chronic post-ischemic pain (CPIP) model to mimic CRPS-I and performed repetitive EA on bilateral hind limbs of the CPIP model rats. We then performed RNA-sequencing (RNA-Seq) to study the differences in gene expression, gene networks, and molecular pathways in ipsilateral DRGs innervating the hind limb of the CPIP model rats with and without repetitive EA treatment. Our results found that repetitive EA treatment significantly alleviated mechanical allodynia in bilateral hind limbs of CPIP model rats. RNA-Seq analysis indicated that EA modulated the expression of multiple genes and gene networks in the DRGs of CPIP model rats. Further bioinformatics analysis identified the up-regulation of an array of genes involved in biological process such as neutrophil chemotaxis and immune response in the DRGs of CPIP model rats after EA treatment. Thus, these results suggest that EA may alleviate pain response in CPIP model rats via regulating multiple genes. Our work may help to further advance the understandings of the molecular mechanisms underlying EA's therapeutic effects on CRPS-I and help to identify novel targets for CRPS-I treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40394630",
+    "pmid": "40394630",
+    "pmcid": "PMC12093845",
+    "doi": "10.1186/s12935-025-03803-0",
+    "year": "2025",
+    "first_publication_date": "2025-05-20",
+    "journal": "Cancer cell international",
+    "title": "CCDC110 promotes the progression of hepatocellular carcinoma by activating the TGF-β/SMAD signaling pathway through targeted regulation of TGFBR1.",
+    "abstract": "Background Hepatocellular carcinoma (HCC) is recognized for its high growth rate, high degree of invasiveness, and tendency to spread, leading to a significant number of deaths. In the course of studying the transcriptome of HCC tissues, the protein coiled-coil domain-containing 110 (CCDC110) was identified. By employing tandem mass tag (TMT) quantitative proteomics, this research identified transforming growth factor beta receptor 1 (TGFBR1) as a potential target influenced by CCDC110. The purpose of this study was to examine the role of CCDC110 in the growth and invasion of HCC and to identify new potential targets for the treatment of HCC. Methods In vitro and in vivo experiments were conducted to investigate the role and mechanism of CCDC110 in promoting the malignant behaviors of hepatocellular carcinoma through the regulation of TGFBR1. Results We determined that the mRNA and protein levels of CCDC110 are elevated in hepatocellular carcinoma tissues and cell lines, which is correlated with a worse patient prognosis. CCDC110 enhances the proliferation of hepatocellular carcinoma cells, reduces their apoptosis, and increases their migration and invasion capabilities. In the cytoplasm, CCDC110 interacts with TGFBR1, enhancing stability of TGFBR1, promoting proliferation, and reducing the apoptosis, migration, and invasion of hepatocellular carcinoma cells through TGFBR1 both in vivo and in vitro. The CCDC110-TGFBR1 axis stimulates EMT, thereby enhancing the malignant biological behavior of hepatocellular carcinoma by activating the TGF-β/SMAD signaling pathway. The protein levels of CCDC110/TGFBR1 in hepatocellular carcinoma tissues are highly expressed and positively correlated. A combined analysis of CCDC110 and TGFBR1 provides improved guidance for the prognosis of patients with hepatocellular carcinoma. Conclusion CCDC110 is highly expressed in hepatocellular carcinoma tissues and cell lines, and the CCDC110-TGFBR1 axis facilitates EMT and the malignant biological behavior of hepatocellular carcinoma through the activation of the TGF-β/SMAD signaling pathway.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"DPM3\" OR \"Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B15\" OR \"Muscular dystrophy-dystroglycanopathy limb-girdle C15\"",
+    "query.intr": "\"zinc atom\" OR \"zinc\" OR \"cinc\" OR \"Zink\" OR \"zincum\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "155548033bebcabd2509d170437bbd7253481209d7e8df06eae4053d040fe802",
+   "fetched_at_utc": "2026-11-20T17:50:13Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

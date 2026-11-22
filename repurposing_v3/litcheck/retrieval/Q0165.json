@@ -1,0 +1,419 @@
+{
+ "pair_id": "Q0165",
+ "gene": "SEC23B",
+ "intervention_id": "N:757",
+ "intervention_name": "arginine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q15437",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "SEC23-related protein B"
+   ],
+   "alternative_short": [],
+   "recommended": "Protein transport protein Sec23B",
+   "recommended_short": [
+    "hSec23B"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Cowden syndrome 7",
+   "Anemia, congenital dyserythropoietic, 2"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16467",
+  "chebi_label": "L-arginine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "SEC23B",
+   "Protein transport protein Sec23B",
+   "hSec23B",
+   "SEC23-related protein B"
+  ],
+  "intervention_terms": [
+   "arginine",
+   "L-arginine",
+   "L-Arginin",
+   "L-(+)-arginine",
+   "(S)-2-Amino-5-guanidinovaleric acid",
+   "(S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-guanidinopentanoic acid",
+   "(2S)-2-amino-5-(carbamimidamido)pentanoic acid"
+  ],
+  "condition_terms": [
+   "SEC23B",
+   "Cowden syndrome 7",
+   "Anemia, congenital dyserythropoietic, 2"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"SEC23B\" OR \"Protein transport protein Sec23B\" OR \"hSec23B\" OR \"SEC23-related protein B\") AND TITLE_ABS:(\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "4aab404fd4f13e1918210e616db740c3905b11778ed2ce86408958935f223fdd",
+   "fetched_at_utc": "2026-11-20T17:58:06Z"
+  },
+  "q2": {
+   "query": "(\"SEC23B\" OR \"Protein transport protein Sec23B\" OR \"hSec23B\" OR \"SEC23-related protein B\") AND (\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 132,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "b8c8a6fdb673431e03575e36091d24a8b4a17fa1b2dc025bfe213a16f57f7beb",
+   "fetched_at_utc": "2026-11-20T17:58:06Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "32017353",
+    "pmid": "32017353",
+    "pmcid": "",
+    "doi": "10.1111/cmi.13181",
+    "year": "2020",
+    "first_publication_date": "2020-02-15",
+    "journal": "Cellular microbiology",
+    "title": "Hepatitis B subviral envelope particles use the COPII machinery for intracellular transport via selective exploitation of Sec24A and Sec23B.",
+    "abstract": "Hepatitis B virus (HBV) is a leading cause of liver disease. Its success as a human pathogen is related to the immense production of subviral envelope particles (SVPs) contributing to viral persistence by interfering with immune functions. To explore cellular pathways involved in SVP formation and egress, we investigated host-pathogen interactions. Yeast-based proteomics revealed Sec24A, a component of the coat protein complex II (COPII), as an interaction partner of the HBV envelope S domain. To understand how HBV co-opts COPII as a proviral machinery, we studied roles of key Sec proteins in HBV-expressing liver cells. Silencing of Sar1, Sec23, and Sec24, which promote COPII assembly concomitant with cargo loading, strongly diminished endoplasmic reticulum (ER) envelope export and SVP secretion. By analysing Sec paralog specificities, we unexpectedly found that the HBV envelope is a selective interaction partner of Sec24A and Sec23B whose functions could not be substituted by their related isoforms. In support, we found that HBV replication upregulated Sec24A and Sec23B transcription. Furthermore, HBV encountered the Sec24A/Sec23B complex via an interaction that involved the N-terminal half of Sec24A and a di-arginine motif of its S domain, mirroring a novel ER export code. Accordingly, an interference with the COPII/HBV cross-talk might display a tool to effectively inhibit SVP release.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "29188620",
+    "pmid": "29188620",
+    "pmcid": "",
+    "doi": "10.3760/cma.j.issn.1003-9406.2017.06.020",
+    "year": "2017",
+    "first_publication_date": "2017-12-01",
+    "journal": "Zhonghua yi xue yi chuan xue za zhi = Zhonghua yixue yichuanxue zazhi = Chinese journal of medical genetics",
+    "title": "[Analysis of genotype and phenotype of SEC23B gene in a family affected with congenital dyserythropoietic anemia type II].",
+    "abstract": "Objective To detect potential mutation in a family affected with congenital dyserythropoietic anemia type II (CDA II). Methods Targeted sequence capture and next-generation sequencing (NGS) were used to analyze the exons and exon-intron boundaries of the SEC23B gene in a clinically suspected CDA II patient. Genotypes of the relatives were validated by Sanger sequencing. Potential impact of amino acid substitution on the structure and function of SEC23B protein was predicted with MutationTaster and PolyPhen-2. The protein structure was predicted with SWISS-MODEL software. Results The proband was found to harbor double heterozygous mutations of the SEC23B gene, c.1727T>C (p.F576S) and c.1831C>T (p.R611W), which resulted in amino acid substitutions p.F576S and p.R611W. Both mutations were confirmed by Sanger sequencing. The sister of the proband was found to have carried c.1727T>C (p.F576S), while her father and son have carried c.1831C>T (p.R611W) mutation. In addition, the proband was detected to have carried c.211C>T (p.R71X) of the HFE gene, which resulted in substitution of arginine by a stop codon. The impact of above mutations on the structure or function of protein was predicted to be harmful. Splenectomy and iron chelation therapy have achieved effective improvement of anemia and iron overload. Computer simulation suggested that the mutations have altered the 3D structure of the SEC23B protein. Conclusion The novel compound mutations of c.1727T>C and c.1831C>T of the SEC23B gene probably underlie the CDA II in the family, and there is a strong correlation between the genotype and phenotype.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41441881",
+    "pmid": "41441881",
+    "pmcid": "PMC12738437",
+    "doi": "10.1007/s00018-025-05938-9",
+    "year": "2025",
+    "first_publication_date": "2025-12-24",
+    "journal": "Cellular and molecular life sciences : CMLS",
+    "title": "Free D-aspartate modulates the expression of proteins linked to schizophrenia and autism spectrum disorder during early postnatal life.",
+    "abstract": "D-aspartate is an endogenous agonist of NMDA and mGlu5 receptors, with a distinctive spatiotemporal expression profile that peaks in the prenatal and early postnatal brain. This suggests a critical role for D-aspartate metabolism in modulating neurodevelopmental processes linked to glutamatergic neurotransmission. However, the precise mechanisms through which D-aspartate exerts its effects remain unclear. To elucidate the molecular pathways orchestrated by early D-aspartate signalling, we employed a knock-in mouse model characterized by constitutive D-aspartate depletion due to the prenatal expression of its degradative enzyme, D-aspartate oxidase. Using an advanced quantitative proteomic approach based on Tandem Mass Tag isobaric labelling and nano-liquid chromatography coupled with high-resolution tandem mass spectrometry, we investigated the proteomic variations induced by D-aspartate depletion during postnatal brain development, comparing Ddo knock-in mice with their wild-type littermates. Our findings reveal that D-aspartate modulates the neonatal expression of proteins involved in glutamatergic neurotransmission, nervous system development, and cytoskeleton organization. Moreover, proteomic analysis identified a subset of D-aspartate-regulated proteins mapping molecular pathways associated with autism spectrum disorder and schizophrenia. These findings offer new perspectives on the complex protein networks influenced by D-aspartate metabolism in the developing brain and highlight its potential impact on cerebral function in health and psychiatric disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42115487",
+    "pmid": "42115487",
+    "pmcid": "PMC13333555",
+    "doi": "10.1007/s00277-026-07018-9",
+    "year": "2026",
+    "first_publication_date": "2026-05-12",
+    "journal": "Annals of hematology",
+    "title": "Expanding the PKLR mutation spectrum: discovery of two novel variants in two pediatric cases of pyruvate kinase deficiency.",
+    "abstract": "Diagnosing neonatal pyruvate kinase (PK) deficiency is challenging, especially when early transfusions render conventional testing inconclusive. Genetic testing, however, is not influenced by transfusions and can provide, in most cases, a definitive diagnosis. We report two unrelated infants with symptomatic PK deficiency, both compound heterozygous for PKLR mutations, including two undescribed missense variants (c.865C>T; p.(Arg289Trp) and c.1016A>G; p.(Asp339Gly)). These cases underscore the critical role of molecular testing -particularly hereditary hemolytic anemia next-generation sequencing (NGS) panels-in confirming the diagnosis when enzymatic assays are unfeasible, further shortening time to diagnosis in congenital hemolytic anemias.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42591134",
+    "pmid": "42591134",
+    "pmcid": "PMC13461409",
+    "doi": "10.3389/fcvm.2026.1760172",
+    "year": "2026",
+    "first_publication_date": "2026-07-29",
+    "journal": "Frontiers in cardiovascular medicine",
+    "title": "Impaired lymphatic drainage in a child with hydrops fetalis and a novel variant in the PROX1 gene: case report and review of literature.",
+    "abstract": "PROX1 is a gene that encodes a protein that may play a key role in the development of the lymphatic system. This report describes impaired lymphatic drainage, with non-immune hydrops fetalis, congenital bilateral chylothorax, chylous ascites, and the need for peritoneal dialysis in a preterm neonate born at 32 weeks of gestation. The child died at about seven months of life. Clinical Exome Sequencing revealed the novel heterozygous variant c.502C > T in the PROX1 gene, which determines the change p.Arg168Trp at the protein level. This de novo missense variant was not detected in the analyzed parental DNA samples and has not been previously described in the literature. Although the identified PROX1 variant represents a biologically plausible contributor to the phenotype, causality cannot currently be established, and additional environmental or maternal factors cannot be excluded. Identifying this variant in affected individuals can have implications for perinatal and postnatal management and genetic counseling. To the best of our knowledge, this is the first case reported of a child carrier of a PROX1 variant with hydrops fetalis. PROX1 screening could be requested in prenatal diagnosis of hydrops fetalis and included in Next-Generation DNA Sequencing panels.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37373084",
+    "pmid": "37373084",
+    "pmcid": "PMC10298408",
+    "doi": "10.3390/ijms24129935",
+    "year": "2023",
+    "first_publication_date": "2023-06-09",
+    "journal": "International journal of molecular sciences",
+    "title": "New Cases and Mutations in SEC23B Gene Causing Congenital Dyserythropoietic Anemia Type II.",
+    "abstract": "Congenital dyserythropoietic anemia type II (CDA II) is an inherited autosomal recessive blood disorder which belongs to the wide group of ineffective erythropoiesis conditions. It is characterized by mild to severe normocytic anemia, jaundice, and splenomegaly owing to the hemolytic component. This often leads to liver iron overload and gallstones. CDA II is caused by biallelic mutations in the SEC23B gene. In this study, we report 9 new CDA II cases and identify 16 pathogenic variants, 6 of which are novel. The newly reported variants in SEC23B include three missenses (p.Thr445Arg, p.Tyr579Cys, and p.Arg701His), one frameshift (p.Asp693GlyfsTer2), and two splicing variants (c.1512-2A>G, and the complex intronic variant c.1512-3delinsTT linked to c.1512-16_1512-7delACTCTGGAAT in the same allele). Computational analyses of the missense variants indicated a loss of key residue interactions within the beta sheet and the helical and gelsolin domains, respectively. Analysis of SEC23B protein levels done in patient-derived lymphoblastoid cell lines (LCLs) showed a significant decrease in SEC23B protein expression, in the absence of SEC23A compensation. Reduced SEC23B mRNA expression was only detected in two probands carrying nonsense and frameshift variants; the remaining patients showed either higher gene expression levels or no expression changes at all. The skipping of exons 13 and 14 in the newly reported complex variant c.1512-3delinsTT/c.1512-16_1512-7delACTCTGGAAT results in a shorter protein isoform, as assessed by RT-PCR followed by Sanger sequencing. In this work, we summarize a comprehensive spectrum of SEC23B variants, describe nine new CDA II cases accounting for six previously unreported variants, and discuss innovative therapeutic approaches for CDA II.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39336800",
+    "pmid": "39336800",
+    "pmcid": "PMC11431818",
+    "doi": "10.3390/genes15091209",
+    "year": "2024",
+    "first_publication_date": "2024-09-15",
+    "journal": "Genes",
+    "title": "Constitutional Mutation of PIK3CA: A Variant of Cowden Syndrome?",
+    "abstract": "We present a family in which four individuals have been identified with the same likely pathogenic genetic alteration in the PIK3CA gene at the germinal level; specifically, c.1145G>A p.(Arg382Lys) missense type. The index case patient was diagnosed with multinodular goiter and breast cancer at 61 years old. Among the other three carrier relatives: one has been diagnosed with serous cystadenoma of the ovary and a thyroid nodule with no radiological suspicion of malignancy; the other two present multinodular goiter. Additionally, a sister of three of the carriers suffered from an ovarian teratoma, follicular thyroid carcinoma on multinodular goiter, and high-grade serous ovarian carcinoma. No direct mutation study was performed on her as she had died due to ovarian carcinoma. This finding suggests that the PIK3CA gene should be considered in Cowden-like families when no other gene mutations have been found. Furthermore, this report contributes to characterization of the clinical phenotype caused by mutations in PIK3CA, which may be shared with other hereditary breast and ovarian cancer syndromes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37931793",
+    "pmid": "37931793",
+    "pmcid": "PMC11068858",
+    "doi": "10.1016/j.biochi.2023.10.018",
+    "year": "2024",
+    "first_publication_date": "2023-11-04",
+    "journal": "Biochimie",
+    "title": "Evaluation of the effect of dimethyl fumarate on human bone marrow-derived mesenchymal stem cells using bottom-up proteomics.",
+    "abstract": "Mesenchymal stem cells (MSCs) have potential as a viable treatment option in the field of regenerative medicine, but MSC-based therapy needs to be more efficient. Preconditioning is a method to improve MSC-based therapy, and dimethyl fumarate (DMF) - an agent that can enhance the antioxidative capacity of cells - can be considered for preconditioning of MSCs. In this study, we treated bone marrow-derived MSCs with DMF and evaluated their proteome using bottom-up proteomics. The MSCs were exposed to 10 μM DMF for 24 h, followed by lysis with an SDS solution, digestion with trypsin using an s-trap column, and analysis using nanoLC-MS/MS, which identified 2262 proteins with confidence. Bioinformatic analysis of the identified proteins revealed 47 upregulated proteins and 81 downregulated proteins upon DMF treatment. Pathway enrichment analysis suggested a possible decrease in autophagy and a decrease in the activity of the TCA cycle, while indicating a potential increase in proliferation and antioxidant activity in DMF-treated MSCs compared to untreated MSCs. Our findings suggest that DMF can enhance the proliferation of MSCs and increase their stability, and that preconditioning could improve the therapeutic efficacy of MSCs for the treatment of regenerative diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37639212",
+    "pmid": "37639212",
+    "pmcid": "PMC10602526",
+    "doi": "10.1002/advs.202303207",
+    "year": "2023",
+    "first_publication_date": "2023-08-28",
+    "journal": "Advanced science (Weinheim, Baden-Wurttemberg, Germany)",
+    "title": "The Deubiquitinase OTUD1 Suppresses Secretory Neutrophil Polarization And Ameliorates Immunopathology of Periodontitis.",
+    "abstract": "Tissue-infiltrating neutrophils (TINs) secrete various signaling molecules to establish paracrine communication within the inflammatory milieu. It is imperative to identify molecular mediators that control this secretory phenotype of TINs. The present study uncovers a secretory neutrophil subset that exhibits increased pro-inflammatory cytokine production and enhanced migratory capacity which is highly related with periodontal pathogenesis. Further analysis identifies the OTU domain-containing protein 1 (OTUD1) plays a regulatory role in this secretory neutrophil polarization. In human and mouse periodontitis, the waning of inflammation is correlated with OTUD1 upregulation, whereas severe periodontitis is induced when neutrophil-intrinsic OTUD1 is depleted. Mechanistically, OTUD1 interacts with SEC23B, a component of the coat protein II complex (COPII). By removing the K63-linked polyubiquitin chains on SEC23B Lysine 81, the deubiquitinase OTUD1 negatively regulates the COPII secretory machinery and limits protein ER-to-Golgi trafficking, thus restricting the surface expression of integrin-regulated proteins, CD9 and CD47. Accordingly, blockade of protein transport by Brefeldin A (BFA) curbs recruitment of Otud1-deficient TINs and attenuates inflammation-induced alveolar bone destruction. The results thus identify OTUD1 signaling as a negative feedback loop that limits the polarization of neutrophils with secretory phenotype and highlight the potential application of BFA in the treatment of periodontal inflammation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40918205",
+    "pmid": "40918205",
+    "pmcid": "PMC12412403",
+    "doi": "10.1016/j.bsheal.2025.07.005",
+    "year": "2025",
+    "first_publication_date": "2025-07-11",
+    "journal": "Biosafety and health",
+    "title": "DeepHVI: A multimodal deep learning framework for predicting human-virus protein-protein interactions using protein language models.",
+    "abstract": "Understanding human-virus protein-protein interactions is critical for studying molecular mechanisms driving viral infection, immune evasion, and propagation, thereby informing strategies for public health. Here, we introduce a novel multimodal deep learning framework that integrates high-confidence experimental datasets to systematically predict putative interactions between human and viral proteins. Our approach incorporates two complementary tasks: binary classification for interaction prediction and conditional sequence generation to identify interacting protein partners. By leveraging protein language models and multimodal fusion, the framework demonstrates improved accuracy in identifying biologically relevant interactions. For empirical validation, we applied this method to predict severe acute respiratory syndrome coronavirus 2 (SARS-CoV-2)-human interactions, identifying candidate proteins absent from training data, several of which were corroborated by independent studies. These predictions offer critical insights into potential therapeutic targets, facilitating the design of antiviral drugs and vaccines. By enabling rapid, cost-effective discovery pipelines, our study contributes to pandemic preparedness and public health interventions, underscoring its value in combating emerging infectious diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39609531",
+    "pmid": "39609531",
+    "pmcid": "PMC11604918",
+    "doi": "10.1038/s41598-024-81321-1",
+    "year": "2024",
+    "first_publication_date": "2024-11-28",
+    "journal": "Scientific reports",
+    "title": "Differential regulation of brain microvessel transcriptome and brain metabolome by western and heart-healthy dietary patterns in Ossabaw pigs.",
+    "abstract": "Diet is a potentially modifiable neurodegenerative disease risk factor. We studied the effects of a typical Western diet (WD; high in refined carbohydrates, cholesterol and saturated fat), relative to a heart-healthy diet (HHD; high in unrefined carbohydrates, polyunsaturated fat and fiber, and low in cholesterol) on brain microvessel transcriptomics and brain metabolomics of the temporal region in Ossabaw minipigs. Thirty-two pigs (16 male and 16 females) were fed a WD or HHD starting at the age of 4 months for a period of 6 months. The WD and HHD were isocaloric and had a similar macronutrient content but differed in macronutrient quality. Within each dietary group, half of the pigs also received atorvastatin. Relative to HHD-fed pigs, WD-fed pigs had 175 genes differentially expressed (fold change > 1.3, FDR < 0.05) by diet, 46 upregulated and 129 downregulated. Gene Set Enrichment Analysis identified 22 gene sets enriched in WD-fed pigs, comprising pathways related to inflammation, angiogenesis, and apoptosis, and 53 gene sets enriched in the HHD-fed pigs, including cell energetics, neurotransmission, and inflammation resolution pathways. Metabolite analysis showed enrichment in arginine, tyrosine, and lysine in WD-fed pigs, and ergothioneine and S-adenosyl methionine in HHD-fed pigs. Atorvastatin treatment did not affect gene expression. These results suggest a likely contribution of diet to brain pathologies characterized by neuroinflammation and neurodegeneration.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40303507",
+    "pmid": "40303507",
+    "pmcid": "PMC12035040",
+    "doi": "10.1177/09727531231194399",
+    "year": "2025",
+    "first_publication_date": "2023-10-02",
+    "journal": "Annals of neurosciences",
+    "title": "Multiomics Approach Reveal Novel Insights in FUS Driven Juvenile Amyotrophic Lateral Sclerosis: A Family Quartet Analysis.",
+    "abstract": "Background Juvenile amyotrophic lateral sclerosis (JALS) is a rare and severe form of motor neuron disease characterized by progressive loss of upper and lower motor neurons with an early onset (<25 years). Purpose Due to complex etiology and clinical heterogeneity, it is indispensable to unravel molecular mechanisms underlying JALS pathology. The study aimed to identify disease-specific signatures in a 14-years-old sporadic JALS patient. Methods Genomic, transcriptomic, and metabolomic analysis of proband and first-degree relatives (FDR). Results Exome sequencing identified a novel de novo frameshift variation (c.1465dupG: p.D490Gfs*26) in the fused in sarcoma (FUS) gene in proband. Interestingly, rare and potentially deleterious, disease-modifying variations in DDHD domain containing 1 (DDHD1) and fibrillin 2 (FBN2) were observed. Differentially expressed genes (DGEs) enriched in neuromuscular transmission and inflammatory response were identified by RNA-sequencing. In addition, alterations in purine and pyrimidine, vitamin B6, and sphingolipid metabolism reflect the involvement of inflammatory process in disease pathobiology. Conclusion Our findings suggest the involvement of multiple genetic factors coupled with hampered neuromuscular transmission and systemic inflammation in the onset and disease course of JALS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34595166",
+    "pmid": "34595166",
+    "pmcid": "PMC8476785",
+    "doi": "10.3389/fcell.2021.704781",
+    "year": "2021",
+    "first_publication_date": "2021-09-14",
+    "journal": "Frontiers in cell and developmental biology",
+    "title": "Characterization of the Primary Human Trophoblast Cell Secretome Using Stable Isotope Labeling With Amino Acids in Cell Culture.",
+    "abstract": "The placental villus syncytiotrophoblast, the nutrient-transporting and hormone-producing epithelium of the human placenta, is a critical regulator of fetal development and maternal physiology. However, the identities of the proteins synthesized and secreted by primary human trophoblast (PHT) cells remain unknown. Stable Isotope Labeling with Amino Acids in Cell Culture followed by mass spectrometry analysis of the conditioned media was used to identify secreted proteins and obtain information about their relative rates of synthesis in syncytialized multinucleated PHT cells isolated from normal term placental villus tissue (n = 4/independent placenta). A total of 1,344 proteins were identified, most of which have not previously been reported to be secreted by the human placenta or trophoblast. The majority of secreted proteins are involved in energy and carbon metabolism, glycolysis, biosynthesis of amino acids, purine metabolism, and fatty acid degradation. Histone family proteins and mitochondrial proteins were among proteins with the slowest synthesis rate whereas proteins associated with signaling and the plasma membrane were synthesized rapidly. There was a significant overlap between the PHT secretome and proteins known be secreted to the fetal circulation by the human placenta in vivo. The generated data will guide future experiments to determine the function of individual secreted proteins and will help us better understand how the placenta controls maternal and fetal physiology.",
+    "has_abstract": true,
+    "pub_types": [
+     "brief-report",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38473953",
+    "pmid": "38473953",
+    "pmcid": "PMC10931551",
+    "doi": "10.3390/ijms25052707",
+    "year": "2024",
+    "first_publication_date": "2024-02-26",
+    "journal": "International journal of molecular sciences",
+    "title": "Molecular Targets of the 5-Amido-Carboxamide Bumped Kinase Inhibitor BKI-1748 in Cryptosporidium parvum and HCT-8 Host Cells.",
+    "abstract": "Cryptosporidium parvum is an apicomplexan parasite causing persistent diarrhea in humans and animals. Issuing from target-based drug development, calcium-dependent protein kinase 1 inhibitors, collectively named bumped kinase inhibitors (BKIs), with excellent efficacies in vitro and in vivo have been generated. Some BKIs including BKI-1748 share a core structure with similarities to the first-generation antiprotozoal drug quinine, which is known to exert notorious side effects. Unlike quinine, BKI-1748 rapidly interfered with C. parvum proliferation in the human colon tumor (HCT) cell line HCT-8 cells and caused dramatic effects on the parasite ultrastructure. To identify putative BKI targets in C. parvum and in host cells, we performed differential affinity chromatography with cell-free extracts from non-infected and infected HCT-8 cells using BKI-1748 and quinine epoxy-activated sepharose columns followed by mass spectrometry. C. parvum proteins of interest were identified in eluates from columns coupled to BKI-1748, or in eluates from both BKI-1748 and quinine columns. However, no C. parvum proteins could be identified binding exclusively to BKI-1748. In contrast, 25 BKI-1748-specific binding proteins originating from HCT-8 cells were detected. Moreover, 29 C. parvum and 224 host cell proteins were identified in both BKI-1748 as well as in quinine eluates. In both C. parvum and host cells, the largest subset of binding proteins was involved in RNA binding and modification, with a focus on ribosomal proteins and proteins involved in RNA splicing. These findings extend previous results, showing that BKI-1748 interacts with putative targets involved in common, essential pathways such as translation and RNA processing.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41729081",
+    "pmid": "41729081",
+    "pmcid": "PMC12956001",
+    "doi": "10.1172/jci.insight.198810",
+    "year": "2026",
+    "first_publication_date": "2026-02-23",
+    "journal": "JCI insight",
+    "title": "Single-cell capture of on-ART SIV transcription reveals TGF-β-mediated metabolic control of viral latency.",
+    "abstract": "We previously demonstrated that blocking TGF-β with galunisertib, a safe, orally available small drug, reactivated latent SIV in vivo by shifting T cells toward a transitional effector phenotype. Here, we investigated the mechanisms underlying this effect using single-cell RNA sequencing, metabolic profiling, and high-dimensional spectral flow cytometry of samples from SIV-infected, antiretroviral therapy-treated (ART-treated) macaques before and after galunisertib. To characterize virus-transcribing, infected cells during ART, we developed a novel, sensitive SIV Transcripts Capture Assay (SCAP) that detected 127 SIV-expressing cells within lymph node single-cell transcriptome libraries. Galunisertib drove broad metabolic reprogramming in CD4+ T cells, with transcriptional upregulation of inflammatory and mitochondrial biosynthesis pathways, confirmed by Seahorse profiling. Metabolomics revealed increased energy metabolites and amino acids and enhanced metabolic flux without proliferation. SIV transcript-positive cells before galunisertib were metabolically quiescent compared with cells without detectable viral transcripts. After galunisertib, virus-expressing cells showed a dramatic metabolic activation, with upregulation of glycolysis, fatty acid metabolism, and TNF-α signaling. High-dimensional flow cytometry demonstrated effects beyond CD4+ T cells, including fewer tissue-resident memory T cells, but more inflammatory macrophages. In conclusion, SCAP represents a specific tool for characterizing rare SIV-infected cells transcribing virus during ART, and it reveals TGF-β as a key mediator of viral latency in vivo through metabolic suppression.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"SEC23B\" OR \"Cowden syndrome 7\" OR \"Anemia, congenital dyserythropoietic, 2\"",
+    "query.intr": "\"arginine\" OR \"L-arginine\" OR \"L-Arginin\" OR \"L-(+)-arginine\" OR \"(S)-2-Amino-5-guanidinovaleric acid\" OR \"(S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-guanidinopentanoic acid\" OR \"(2S)-2-amino-5-(carbamimidamido)pentanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "60ca14003d40fccf58317ed98542d094c454172008edf202def237d586910d34",
+   "fetched_at_utc": "2026-11-20T17:58:06Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

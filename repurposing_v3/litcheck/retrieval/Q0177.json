@@ -1,0 +1,436 @@
+{
+ "pair_id": "Q0177",
+ "gene": "PIGQ",
+ "intervention_id": "N:1401",
+ "intervention_name": "pyridoxine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9BRB3",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "N-acetylglucosamyl transferase component GPI1",
+    "Phosphatidylinositol-glycan biosynthesis class Q protein"
+   ],
+   "alternative_short": [
+    "PIG-Q"
+   ],
+   "recommended": "Phosphatidylinositol N-acetylglucosaminyltransferase subunit Q",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GPI1"
+  ],
+  "uniprot_disorders": [
+   "Multiple congenital anomalies-hypotonia-seizures syndrome 4"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16709",
+  "chebi_label": "pyridoxine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGQ",
+   "Phosphatidylinositol N-acetylglucosaminyltransferase subunit Q",
+   "GPI1 gene",
+   "GPI1 deficiency",
+   "N-acetylglucosamyl transferase component GPI1",
+   "Phosphatidylinositol-glycan biosynthesis class Q protein",
+   "PIG-Q"
+  ],
+  "intervention_terms": [
+   "pyridoxine",
+   "Hexabione",
+   "Pyridoxol",
+   "pyridoxina",
+   "piridossina",
+   "pyridoxinum",
+   "pyridoxolum",
+   "4,5-bis(hydroxymethyl)-2-methylpyridin-3-ol",
+   "vitamin B6"
+  ],
+  "condition_terms": [
+   "PIGQ",
+   "Multiple congenital anomalies-hypotonia-seizures syndrome 4"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGQ\" OR \"Phosphatidylinositol N-acetylglucosaminyltransferase subunit Q\" OR \"GPI1 gene\" OR \"GPI1 deficiency\" OR \"N-acetylglucosamyl transferase component GPI1\" OR \"Phosphatidylinositol-glycan biosynthesis class Q protein\" OR \"PIG-Q\") AND TITLE_ABS:(\"pyridoxine\" OR \"Hexabione\" OR \"Pyridoxol\" OR \"pyridoxina\" OR \"piridossina\" OR \"pyridoxinum\" OR \"pyridoxolum\" OR \"4,5-bis(hydroxymethyl)-2-methylpyridin-3-ol\" OR \"vitamin B6\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a551fe302515f95d335ae9a14fb1908ea3af806de00eb93e9d4ba5ac8fab17e9",
+   "fetched_at_utc": "2026-11-20T17:58:41Z"
+  },
+  "q2": {
+   "query": "(\"PIGQ\" OR \"Phosphatidylinositol N-acetylglucosaminyltransferase subunit Q\" OR \"GPI1 gene\" OR \"GPI1 deficiency\" OR \"N-acetylglucosamyl transferase component GPI1\" OR \"Phosphatidylinositol-glycan biosynthesis class Q protein\" OR \"PIG-Q\") AND (\"pyridoxine\" OR \"Hexabione\" OR \"Pyridoxol\" OR \"pyridoxina\" OR \"piridossina\" OR \"pyridoxinum\" OR \"pyridoxolum\" OR \"4,5-bis(hydroxymethyl)-2-methylpyridin-3-ol\" OR \"vitamin B6\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 33,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "faf4d136df8ef07b16235fe029072cef4af3f78afd19b6008a4f831196df8f5e",
+   "fetched_at_utc": "2026-11-20T17:58:45Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41912906",
+    "pmid": "41912906",
+    "pmcid": "PMC13035579",
+    "doi": "10.1007/s10072-026-08936-2",
+    "year": "2026",
+    "first_publication_date": "2026-03-31",
+    "journal": "Neurological sciences : official journal of the Italian Neurological Society and of the Italian Society of Clinical Neurophysiology",
+    "title": "Heterogeneity of monogenic epilepsy in loci, phenotypes, and treatment approaches.",
+    "abstract": "BACKGROUND: Monogenic epilepsies are a group of rare disorders that manifest in early childhood and are usually associated with neurodevelopmental abnormalities and poor drug response. The field of genetic epilepsy is continuously evolving in alignment with the vast advancements in genetic testing in the last decade. METHODS: Recent studies and databases were reviewed to explore the latest updates in monogenic epilepsies. FINDINGS: This literature review reveals the remarkable progress in understanding monogenic epilepsy classification, genetic aetiologies, and treatment over the past decade. The International League Against Epilepsy classification system continues to evolve, providing increasingly precise diagnostic frameworks that incorporate genetic and etiologic information. The genetic landscape of epilepsy has expanded dramatically, with around 2000 genes now associated with seizures and/ or epilepsy pertaining to complex and overlapping neuronal networks. Besides the locus heterogeneity, monogenic epilepsy phenotypes exhibit phenotypic variabilities due to differences in pathogenic causative variants as well as unique genetic backgrounds in affected individuals. Identification of the underlying molecular aetiology permits personalized management approaches which are currently limited approved agents. Genes encoding antiepileptic drug targets, metabolic enzymes and transporters are additionally implicated in the precision medicine. CONCLUSION: Current knowledge in Locus heterogeneity should be addressed in epilepsy phenotypes to avoid extensive diagnostic delays particularly in cases that can be rescued with available management options.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39081219",
+    "pmid": "39081219",
+    "pmcid": "PMC11466713",
+    "doi": "10.3724/abbs.2024128",
+    "year": "2024",
+    "first_publication_date": "2024-07-01",
+    "journal": "Acta biochimica et biophysica Sinica",
+    "title": "Inherited glycosylphosphatidylinositol deficiency: a review from molecular and clinical perspectives.",
+    "abstract": "Glycosylphosphatidylinositol (GPI) is a highly conserved post-translational modification in eukaryotes, which is essential for anchoring various proteins to the cell surface. Dysfunction of GPI biogenesis leads to human diseases, such as inherited GPI deficiency (IGD) caused by germline mutations in GPI-related genes. With accumulating reports on individuals with IGD, there has been increasing interest and studies on disease mechanism, diagnosis, and therapy. This review outlines the biosynthetic pathway of GPI-anchored proteins (GPI-APs) and summarizes clinical IGD cases from a molecular perspective. We also review current diagnostic and therapeutic approaches for IGD. Finally, we discuss future research directions to facilitate the understanding and treatment of GPI-related disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39428571",
+    "pmid": "39428571",
+    "pmcid": "PMC11491295",
+    "doi": "10.1111/jcmm.70047",
+    "year": "2024",
+    "first_publication_date": "2024-10-01",
+    "journal": "Journal of cellular and molecular medicine",
+    "title": "Transcriptome-wide RNA m6A methylation profiles in an endemic osteoarthropathy, Kashin-Beck disease.",
+    "abstract": "Kashin-Beck disease (KBD) is a chronic degenerative, disabling disease of the bones and joints and its exact aetiology and pathogenesis remain uncertain. This study is to investigate the role of m6A modification in the pathogenesis of KBD. Combined analysis of m6A MeRIP-Seq and RNA-Seq were used to analyse human peripheral blood samples from three KBD patients and three normal controls (NC). Bioinformatic methods were used to analyse m6A-modified differential genes and RT-qPCR was performed to validate the mRNA expression of several KBD-related genes. The results indicated that the total of 16,811 genes were modified by m6A in KBD group, of which 4882 genes were differential genes. A large number of differential genes were associated with regulation of transcription, signal transduction and protein binding. KEGG analysis showed that m6A-enriched genes participated the pathways of Vitamin B6 metabolism, endocytosis and Rap 1 signalling pathway. There was a positive association between m6A abundance and levels of gene expression, that there were 6 hypermethylated and upregulated genes (hyper-up), 23 hypomethylated and downregulated genes (hypo-down) in KBD group compared with NC. In addition, the mRNA expression of levels of MMP8, IL32 and GPX1 were verified and the protein-protein interaction networks of these key factors were constructed. Our study showed that m6A modifications may play a vital role in modulating gene expression, which represents a new clue to reveal the pathogenesis of KBD.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42297634",
+    "pmid": "42297634",
+    "pmcid": "PMC13339114",
+    "doi": "10.1002/mdc3.70683",
+    "year": "2026",
+    "first_publication_date": "2026-06-15",
+    "journal": "Movement disorders clinical practice",
+    "title": "Data-Driven Insights into Hyperkinetic Disorders in Neurodevelopmental Syndromes and Epileptic Encephalopathies.",
+    "abstract": "Background Childhood-onset hyperkinetic movement disorders occur in a range of genetic conditions. Recently, there has been an increase in recognition of hyperkinetic movement disorders, mainly dystonia, chorea and dyskinesia, with monogenic conditions associated with neurodevelopmental delay (NDD) and also with developmental and epileptic encephalopathies (DEE), however, the full spectrum of genotypes and phenotypes remains underexplored. Objectives We conducted a comprehensive literature review to identify monogenic NDD and DEE disorders that are reported with hyperkinetic movement disorders-specifically dystonia, chorea, and dyskinesia-and analyzed the frequency of neurological, extra-neurological and phenomenological features. Methods Using cluster analysis, we identified data-driven phenotypic groupings to inform diagnostic strategies. Results Among 210 monogenic conditions (44.7% autosomal dominant, 45.2% autosomal recessive, 7.6% X-linked), 131 (62.3%) segregated into two major clusters: one predominantly NDD and the other predominantly DEE. A variable combination of neurological, extra-neurological and imaging features, as well as phenomenologies, distinguished subclusters within the NDD and DEE groups. Across both groups, dystonia was the most frequently reported movement disorder, followed in order by chorea, ataxia, dyskinesia, and myoclonus. Only a small subset of conditions expressed paroxysmal movement disorders and alternating hemiplegia of childhood, highlighting these clinical features as specific diagnostic clues. Conclusion Based on these findings, we propose a clinical and syndromic diagnostic framework for clinicians evaluating patients with NDD, DEE, and hyperkinetic movement disorders. This approach may aid diagnosis in settings lacking access to next-generation sequencing and support reverse phenotyping to improve diagnostic precision and interpretation of genomic data.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41982212",
+    "pmid": "41982212",
+    "pmcid": "PMC13075117",
+    "doi": "10.3389/ebm.2026.10933",
+    "year": "2026",
+    "first_publication_date": "2026-03-19",
+    "journal": "Experimental biology and medicine (Maywood, N.J.)",
+    "title": "Genetics of epilepsy.",
+    "abstract": "Epilepsy is one of the most common neurological diseases in the world, but it is also complex and difficult to study. There is a significant genetic component to epilepsy and more information is being published frequently. It is difficult to group and summarise all of this information in a way that is beneficial for both researchers and clinicians. The aim of this paper is to create a summary of all currently known epilepsy associated genes in order to aid epilepsy research to better understand the aetiology of the disease. This was achieved through gathering genetic data from three databases: Online Mendelian Inheritance in Man (OMIM), Clincal Genome (ClinGen), and PubMed. Genes were filtered based on specific criteria and were summarised into three tables: Epilepsy genes, Epilepsy associated genes and Predicted epilepsy associated genes. A fourth table was produced to showcase all epilepsy genes that were identified in all three databases. A total of 2,536 genes were identified to have some level of association with epilepsy. A total of 238 genes were classified as Epilepsy genes, 1,317 genes were classified as Epilepsy associated genes and 981 genes were classified as Predicted epilepsy genes. Finally, 86 genes were identified to be epilepsy genes that were found in all three genetic databases and represent the highest confidence in association with epilepsy. The significance of this study involves the ability to give researchers an up-to-date list of genes that have an association to epilepsy and a summary of information about said genes.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39920804",
+    "pmid": "39920804",
+    "pmcid": "PMC11803973",
+    "doi": "10.1186/s40168-025-02042-9",
+    "year": "2025",
+    "first_publication_date": "2025-02-07",
+    "journal": "Microbiome",
+    "title": "Fecal microbiota transplantation modulates jejunal host-microbiota interface in weanling piglets.",
+    "abstract": "Background Weaning-associated enteric diseases are a major concern in the swine industry. This study investigates the effects of fecal microbiota transplantation (FMT) on the jejunum of weanling piglets, a segment of bowel less studied in terms of microbiomic changes despite its primary involvement in major post-weaning enteric diseases, including postweaning diarrhea (PWD). Thirty-two 3-week-old piglets were divided equally into two groups: Control and FMT. The FMT group received fecal microbiota preparation from 3-month-old healthy pigs on the 1st and 3rd day after weaning. Half of each group was inoculated with an enterotoxigenic E. coli (ETEC) isolate 10 days post-FMT. Piglets were euthanized in the third week (14th and 18th days post-FMT) after weaning to collect intestinal tissues and contents for microbiomic, metabolomic, and transcriptomic analyses. Results The jejunal microbiota showed a significant increase in alpha diversity in the third week post-FMT compared with the ileum and colon. FMT significantly enriched the jejunal microbiota composition, while multiple bacterial genera were specifically lacking in control weanling piglets. FMT was strongly associated with the enrichment of the genus Pseudoscardovia of the Bifidobacteriaceae family, which was found lacking in the jejunum of weanling control piglets and inversely associated with the abundance of the genus Bifidobacterium within the same family. Other genera associated with FMT included Solobacterium, Shuttleworthia, and Pseudoraminibacter, whereas bacteria such as Erysipelotrichaceae and Acidaminococcus were identified as most abundant in the control piglets. Metabolomic analysis revealed a significant modulatory effect of FMT on carbohydrate, amino acid, nucleotide, vitamin, and xenobiotic metabolisms, suggesting improved nutrient utilization. Transcriptomic analyses further confirmed the regulatory effects of FMT on gene expression associated with immune, metabolic, barrier, and neuroendocrine functions. Prior FMT treatment in the context of ETEC infection indicated a potential protective role, as evidenced by a significant shift in microbial diversity and metabolomic compositions and decreased diarrhea severity even though no effect on pathogen shedding was evident. Conclusions This study underscores the promise of FMT in enhancing jejunal health. In addition, the results suggest that FMT could be considered a potential strategy to address conditions associated with small intestinal dysbiosis in swine and other monogastric species with similar gut anatomy and physiology, such as humans. Video Abstract.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32466763",
+    "pmid": "32466763",
+    "pmcid": "PMC7254680",
+    "doi": "10.1186/s13023-020-01401-z",
+    "year": "2020",
+    "first_publication_date": "2020-05-28",
+    "journal": "Orphanet journal of rare diseases",
+    "title": "The Glycosylphosphatidylinositol biosynthesis pathway in human diseases.",
+    "abstract": "Glycosylphosphatidylinositol biosynthesis defects cause rare genetic disorders characterised by developmental delay/intellectual disability, seizures, dysmorphic features, and diverse congenital anomalies associated with a wide range of additional features (hypotonia, hearing loss, elevated alkaline phosphatase, and several other features). Glycosylphosphatidylinositol functions as an anchor to link cell membranes and protein. These proteins function as enzymes, adhesion molecules, complement regulators, or co-receptors in signal transduction pathways. Biallelic variants involved in the glycosylphosphatidylinositol anchored proteins biosynthetic pathway are responsible for a growing number of disorders, including multiple congenital anomalies-hypotonia-seizures syndrome; hyperphosphatasia with mental retardation syndrome/Mabry syndrome; coloboma, congenital heart disease, ichthyosiform dermatosis, mental retardation, and ear anomalies/epilepsy syndrome; and early infantile epileptic encephalopathy-55. This review focuses on the current understanding of Glycosylphosphatidylinositol biosynthesis defects and the associated genes to further understand its wide phenotype spectrum.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41782195",
+    "pmid": "41782195",
+    "pmcid": "PMC13394327",
+    "doi": "10.1002/acn3.70341",
+    "year": "2026",
+    "first_publication_date": "2026-03-04",
+    "journal": "Annals of clinical and translational neurology",
+    "title": "Developmental and Epileptic Encephalopathy due to Biallelic Pathogenic Variants in PIGM.",
+    "abstract": "Objective PIGM encodes a critical enzyme in the glycosylphosphatidylinositol (GPI)-anchor biosynthesis pathway. While promoter-region mutations in PIGM have been associated with a relatively mild phenotype characterized by portal vein thrombosis and absence seizures, recent evidence suggests that coding-region mutations result in a more severe multisystemic disorder. Methods Whole-exome sequencing reanalysis was performed in a patient with early-onset developmental and epileptic encephalopathy, and subsequent matchmaking identified another patient with a similar phenotype. The pathogenicity of the variant was evaluated through multiple functional assays. To further delineate the genotypic and phenotypic spectrum of PIGM, we reviewed all patients reported to date with PIGM variants. Results We describe two unrelated patients, both carrying the same homozygous missense variant in PIGM (c.1001A > C, p.Gln334Pro), presenting with early-onset developmental and epileptic encephalopathy, profound neurodevelopmental impairment, multi-organ involvement, and distinctive neuroimaging findings including hypomyelination. Both patients died in infancy due to super-refractory status epilepticus. Treatment with sodium phenylbutyrate was attempted in one patient without clinical benefit. Flow cytometry revealed partial GPI-anchor deficiency. Comparative analysis with previously reported cases highlights a potential genotype-phenotype correlation between coding region variants and disease severity. Interpretation Our findings establish PIGM as a causative gene of early-onset developmental and epileptic encephalopathy and expand the clinical and radiological spectrum of PIGM deficiency to include hypomyelination and prenatal onset. This study underscores the importance of including PIGM in the differential diagnosis of developmental and epileptic encephalopathy and leukoencephalopathies and provides further insight into the molecular mechanisms underlying phenotypic variability of GPI-anchor disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35058872",
+    "pmid": "35058872",
+    "pmcid": "PMC8763846",
+    "doi": "10.3389/fneur.2021.758899",
+    "year": "2021",
+    "first_publication_date": "2022-01-04",
+    "journal": "Frontiers in neurology",
+    "title": "Spectrum of Neurological Symptoms in Glycosylphosphatidylinositol Biosynthesis Defects: Systematic Review.",
+    "abstract": "Background: Mutations of genes involved in the synthesis of glycosylphosphatidylinositol and glycosylphosphatidylinositol-anchored proteins lead to rare syndromes called glycosylphosphatidylinositol-anchored proteins biosynthesis defects. Alterations of their structure and function in these disorders impair often fundamental processes in cells, resulting in severe clinical image. This study aimed to provide a systematic review of GPIBD cases reports published in English-language literature. Methods: The browsing of open-access databases (PubMed, PubMed Central. and Medline) was conducted, followed by statistical analysis of gathered information concerning neurological symptomatology. The inclusion criteria were: studies on humans, age at onset (<18 y.o.), and report of GPIBD cases with adequate data on the genetic background and symptomatology. Exclusion criteria were: publication type (manuscripts, personal communication, review articles); reports of cases of GPI biosynthesis genes mutations in terms of other disorders; reports of GPIBD cases concentrating on non-neurological symptoms; or articles concentrating solely on the genetic issues of GPI biosynthesis. Risk of bias was assessed using Joanna Brigs Institute Critical Appraisal Checklists. Data synthesis was conducted using STATISTICA 13.3.721.1 (StatSoft Polska Sp. z.o.o.). Used tests were chi-square, Fisher's exact test (for differences in phenotype), and Mann-Whitney U test (for differences in onset of developmental delay). Results: Browsing returned a total of 973 articles which, after ruling out the repetitions and assessing the inclusion and exclusion criteria, led to final inclusion of 77 articles (337 GPIBD cases) in the analysis. The main outcomes were prevalence of neurological symptoms, onset and semiology of seizures and their response to treatment, and onset of developmental delay. Based on this data a synthesis of phenotypical differences between the groups of GPIBD cases and the general GPIBD cases population was made. Discussion: A synthetical analysis of neurological components in clinical image of GPIBD patients was presented. It highlights the main features of these disorders, which might be useful in clinical practice for consideration in differential diagnosis with children presenting with early-onset seizures and developmental delay. The limitation of this review is the scarcity of the specific data in some reports, concerning the semiology and onset of two main features of GPIBD.",
+    "has_abstract": true,
+    "pub_types": [
+     "Systematic Review",
+     "systematic-review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33410539",
+    "pmid": "33410539",
+    "pmcid": "PMC7898547",
+    "doi": "10.1111/epi.16801",
+    "year": "2021",
+    "first_publication_date": "2021-01-07",
+    "journal": "Epilepsia",
+    "title": "Expanding the phenotype of PIGS-associated early onset epileptic developmental encephalopathy.",
+    "abstract": "The phosphatidylinositol glycan anchor biosynthesis class S protein (PIGS) gene has recently been implicated in a novel congenital disorder of glycosylation resulting in autosomal recessive inherited glycosylphosphatidylinositol-anchored protein (GPI-AP) deficiency. Previous studies described seven patients with biallelic variants in the PIGS gene, of whom two presented with fetal akinesia and five with global developmental delay and epileptic developmental encephalopathy. We present the molecular and clinical characteristics of six additional individuals from five families with unreported variants in PIGS. All individuals presented with hypotonia, severe global developmental delay, microcephaly, intractable early infantile epilepsy, and structural brain abnormalities. Additional findings include vision impairment, hearing loss, renal malformation, and hypotonic facial appearances with minor dysmorphic features but without a distinctive facial gestalt. Four individuals died due to neurologic complications. GPI anchoring studies performed on one individual revealed a significant decrease in GPI-APs. We confirm that biallelic variants in PIGS cause vitamin pyridoxine-responsive epilepsy due to inherited GPI deficiency and expand the genotype and phenotype of PIGS-related disorder. Further delineation of the molecular spectrum of PIGS-related disorders would improve management, help develop treatments, and encourage the expansion of diagnostic genetic testing to include this gene as a potential cause of neurodevelopmental disorders and epilepsy.",
+    "has_abstract": true,
+    "pub_types": [
+     "brief-report",
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40962973",
+    "pmid": "40962973",
+    "pmcid": "PMC12669652",
+    "doi": "10.1038/s41431-025-01923-9",
+    "year": "2025",
+    "first_publication_date": "2025-09-17",
+    "journal": "European journal of human genetics : EJHG",
+    "title": "PIGC-related encephalopathy: Lessons learned from 18 new probands.",
+    "abstract": "PIGC encodes a protein essential for the biosynthesis of glycophosphatidylinositol-anchored proteins (GPI-APs). So far, three families with biallelic PIGC variants have been reported to exhibit developmental delay/intellectual disability and seizures. Our aim was to further elucidate the clinical and biomolecular characteristics of PIGC pathogenic or likely pathogenic variants. We established a cohort of 18 previously unreported probands. Clinical data were collected, and causative variants were identified though genome/exome sequencing. Variants were modelled in silico using AlphaFold2. Flow cytometry was performed to analyze the cell-surface expression of GPI-APs. The probands displayed a severe neurodevelopmental disorder characterized by developmental and cognitive impairment, early-onset and treatment-resistant seizures, and premature death affecting 10 out of 18 individuals (median age of 40 months, ranging from 40 days to 7 years). Additional features included brain imaging abnormalities (14/15), hypotonia (15/18), and skeletal anomalies (5/17). One patient exhibited mildly elevated alkaline phosphatase levels. All harbored biallelic PIGC variants, with 14 out of 18 of those being homozygous variants. Analysis of samples derived from probands and cellular models showed reduced cell surface levels of GPI-APs. This study confirms the association of PIGC biallelic variants with refractory seizures, severe developmental and cognitive impairments, and highlights their association with childhood-onset mortality. Additionally, it shows that dysfunctional PIGC results in defective biosynthesis of GPI-AP.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32588908",
+    "pmid": "32588908",
+    "pmcid": "PMC7689772",
+    "doi": "10.1002/jimd.12278",
+    "year": "2020",
+    "first_publication_date": "2020-08-03",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Early infantile epileptic encephalopathy due to biallelic pathogenic variants in PIGQ: Report of seven new subjects and review of the literature.",
+    "abstract": "We investigated seven children from six families to expand the phenotypic spectrum associated with an early infantile epileptic encephalopathy caused by biallelic pathogenic variants in the phosphatidylinositol glycan anchor biosynthesis class Q (PIGQ) gene. The affected children were all identified by clinical or research exome sequencing. Clinical data, including EEGs and MRIs, was comprehensively reviewed and flow cytometry and transfection experiments were performed to investigate PIGQ function. Pathogenic biallelic PIGQ variants were associated with increased mortality. Epileptic seizures, axial hypotonia, developmental delay and multiple congenital anomalies were consistently observed. Seizure onset occurred between 2.5 months and 7 months of age and varied from treatable seizures to recurrent episodes of status epilepticus. Gastrointestinal issues were common and severe, two affected individuals had midgut volvulus requiring surgical correction. Cardiac anomalies including arrythmias were observed. Flow cytometry using granulocytes and fibroblasts from affected individuals showed reduced expression of glycosylphosphatidylinositol (GPI)-anchored proteins. Transfection of wildtype PIGQ cDNA into patient fibroblasts rescued this phenotype. We expand the phenotypic spectrum of PIGQ-related disease and provide the first functional evidence in human cells of defective GPI-anchoring due to pathogenic variants in PIGQ.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Case Reports",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38903302",
+    "pmid": "38903302",
+    "pmcid": "PMC11187727",
+    "doi": "10.7759/cureus.60737",
+    "year": "2024",
+    "first_publication_date": "2024-05-21",
+    "journal": "Cureus",
+    "title": "Spectrum of Multiple Congenital Anomalies-Hypotonia-Seizures Syndrome 3 (MCAHS3) Due to Phosphatidylinositol Glycan Biosynthesis Class T (PIGT) Gene Mutations: A Narrative Review.",
+    "abstract": "Multiple congenital anomalies-hypotonia-seizures syndrome 3 (MCAHS3) results from mutations in the phosphatidylinositol glycan biosynthesis class T (PIGT) gene leading to defects in glycosylphosphatidylinositol transamidase complex (GPI-TA) synthesis. Glycosylphosphatidylinositol serves as an anchor to more than 150 mammalian proteins for attachment on cell surfaces, enabling specific functional properties. Mutations in the PIGT gene result in disruption of this extremely important post-translational protein modification, yielding dysfunctional proteins leading to MCAHS3. An exhaustive literature search was conducted across various electronic databases to reveal only 41 reported cases of MCAHS3 worldwide, emphasizing the rarity of this condition. Multiple congenital anomalies-hypotonia-seizures syndrome 3 has been reported as secondary to 18 different known PIGT variants to date, manifesting as a varying spectrum of craniofacial dysmorphism, developmental delay with epilepsy, cardiac and renal malformations, and unique features in biochemical testing and neuroimaging. This review aims to highlight the constellation of clinical symptoms, diagnostic modalities, and management challenges associated with MCAHS3 cases. It would help determine optimal diagnostic and treatment strategies for newly identified cases and facilitate new research on this rare condition.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34163418",
+    "pmid": "34163418",
+    "pmcid": "PMC8215605",
+    "doi": "10.3389/fneur.2021.633637",
+    "year": "2021",
+    "first_publication_date": "2021-06-07",
+    "journal": "Frontiers in neurology",
+    "title": "Gene and Phenotype Expansion of Unexplained Early Infantile Epileptic Encephalopathy.",
+    "abstract": "Objective: The genetic aetiology of epileptic encephalopathy (EE) is growing rapidly based on next generation sequencing (NGS) results. In this single-centre study, we aimed to investigate a cohort of Chinese children with early infantile epileptic encephalopathy (EIEE). Methods: NGS was performed on 50 children with unexplained EIEE. The clinical profiles of children with pathogenic variants were characterised and analysed in detail. Conservation analysis and homology modelling were performed to predict the impact of STXBP1 variant on the protein structure. Results: Pathogenic variants were identified in 17 (34%) of 50 children. Sixteen variants including STXBP1 (n = 2), CDKL5 (n = 2), PAFAH1B1, SCN1A (n = 9), SCN2A, and KCNQ2 were de novo, and one (PIGN) was a compound heterozygous variant. The phenotypes of the identified genes were broadened. PIGN phenotypic spectrum may include EIEE. The STXBP1 variants were predicted to affect protein stability. Significance: NGS is a useful diagnostic tool for EIEE and contributes to expanding the EIEE-associated genotypes. Early diagnosis may lead to precise therapeutic interventions and can improve the developmental outcome.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38456468",
+    "pmid": "38456468",
+    "pmcid": "PMC11292905",
+    "doi": "10.1093/brain/awae056",
+    "year": "2024",
+    "first_publication_date": "2024-08-01",
+    "journal": "Brain : a journal of neurology",
+    "title": "The clinical and genetic spectrum of inherited glycosylphosphatidylinositol deficiency disorders.",
+    "abstract": "Inherited glycosylphosphatidylinositol deficiency disorders (IGDs) are a group of rare multisystem disorders arising from pathogenic variants in glycosylphosphatidylinositol anchor pathway (GPI-AP) genes. Despite associating 24 of at least 31 GPI-AP genes with human neurogenetic disease, prior reports are limited to single genes without consideration of the GPI-AP as a whole and with limited natural history data. In this multinational retrospective observational study, we systematically analyse the molecular spectrum, phenotypic characteristics and natural history of 83 individuals from 75 unique families with IGDs, including 70 newly reported individuals; the largest single cohort to date. Core clinical features were developmental delay or intellectual disability (DD/ID, 90%), seizures (83%), hypotonia (72%) and motor symptoms (64%). Prognostic and biologically significant neuroimaging features included cerebral atrophy (75%), cerebellar atrophy (60%), callosal anomalies (57%) and symmetric restricted diffusion of the central tegmental tracts (60%). Sixty-one individuals had multisystem involvement including gastrointestinal (66%), cardiac (19%) and renal (14%) anomalies. Though dysmorphic features were appreciated in 82%, no single dysmorphic feature had a prevalence >30%, indicating substantial phenotypic heterogeneity. Follow-up data were available for all individuals, 15 of whom were deceased at the time of writing. Median age at seizure onset was 6 months. Individuals with variants in synthesis stage genes of the GPI-AP exhibited a significantly shorter time to seizure onset than individuals with variants in transamidase and remodelling stage genes of the GPI-AP (P = 0.046). Forty individuals had intractable epilepsy. The majority of individuals experienced delayed or absent speech (95%), motor delay with non-ambulance (64%), and severe-to-profound DD/ID (59%). Individuals with a developmental epileptic encephalopathy (51%) were at greater risk of intractable epilepsy (P = 0.003), non-ambulance (P = 0.035), ongoing enteral feeds (P < 0.001) and cortical visual impairment (P = 0.007). Serial neuroimaging showed progressive cerebral volume loss in 87.5% and progressive cerebellar atrophy in 70.8%, indicating a neurodegenerative process. Genetic analyses identified 93 unique variants (106 total), including 22 novel variants. Exploratory analyses of genotype-phenotype correlations using unsupervised hierarchical clustering identified novel genotypic predictors of clinical phenotype and long-term outcome with meaningful implications for management. In summary, we expand both the mild and severe phenotypic extremities of the IGDs, provide insights into their neurological basis, and vitally, enable meaningful genetic counselling for affected individuals and their families.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Multicenter Study",
+     "Journal Article",
+     "Observational Study"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGQ\" OR \"Multiple congenital anomalies-hypotonia-seizures syndrome 4\"",
+    "query.intr": "\"pyridoxine\" OR \"Hexabione\" OR \"Pyridoxol\" OR \"pyridoxina\" OR \"piridossina\" OR \"pyridoxinum\" OR \"pyridoxolum\" OR \"4,5-bis(hydroxymethyl)-2-methylpyridin-3-ol\" OR \"vitamin B6\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "8731ddebbf713386b6c1d7e968a4aa41a9ef0e84bf790b93d4b4fd78848c4d26",
+   "fetched_at_utc": "2026-11-20T17:58:46Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

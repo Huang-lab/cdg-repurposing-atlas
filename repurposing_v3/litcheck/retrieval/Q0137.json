@@ -1,0 +1,419 @@
+{
+ "pair_id": "Q0137",
+ "gene": "SEC23B",
+ "intervention_id": "N:1581",
+ "intervention_name": "zinc atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q15437",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "SEC23-related protein B"
+   ],
+   "alternative_short": [],
+   "recommended": "Protein transport protein Sec23B",
+   "recommended_short": [
+    "hSec23B"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Cowden syndrome 7",
+   "Anemia, congenital dyserythropoietic, 2"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27363",
+  "chebi_label": "zinc atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "SEC23B",
+   "Protein transport protein Sec23B",
+   "hSec23B",
+   "SEC23-related protein B"
+  ],
+  "intervention_terms": [
+   "zinc atom",
+   "zinc",
+   "cinc",
+   "Zink",
+   "zincum"
+  ],
+  "condition_terms": [
+   "SEC23B",
+   "Cowden syndrome 7",
+   "Anemia, congenital dyserythropoietic, 2"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"SEC23B\" OR \"Protein transport protein Sec23B\" OR \"hSec23B\" OR \"SEC23-related protein B\") AND TITLE_ABS:(\"zinc atom\" OR \"zinc\" OR \"cinc\" OR \"Zink\" OR \"zincum\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "83c038c0cf660245563613fe190d5e217c26d3a979e052569515514085ff87e0",
+   "fetched_at_utc": "2026-11-20T17:56:43Z"
+  },
+  "q2": {
+   "query": "(\"SEC23B\" OR \"Protein transport protein Sec23B\" OR \"hSec23B\" OR \"SEC23-related protein B\") AND (\"zinc atom\" OR \"zinc\" OR \"cinc\" OR \"Zink\" OR \"zincum\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 171,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "3245a2ab11972c750a3f5ec7cb44e38b8360cbb46d53b7101aa17c9f44b88d03",
+   "fetched_at_utc": "2026-11-20T17:56:51Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41721223",
+    "pmid": "41721223",
+    "pmcid": "PMC13032501",
+    "doi": "10.1186/s12864-026-12634-w",
+    "year": "2026",
+    "first_publication_date": "2026-02-21",
+    "journal": "BMC genomics",
+    "title": "Integrated DIA proteomics and transcriptomics unravel molecular mechanisms of uterine prolificacy in Yunshang Black goats during the estrous cycle.",
+    "abstract": "BACKGROUND: The uterus is a pivotal organ for mammalian reproduction, directly determining reproductive success by orchestrating embryo implantation, placental development, fetal nourishment, and parturition. However, the molecular mechanisms regulating high fecundity in the uterus across different stages of the estrous cycle remain unclear. This study aimed to elucidate the genetic regulation of goat fecundity through integrated proteomic and transcriptomic analyses of uterine tissues. RESULTS: Twenty healthy female Yunshang black goats (2–3 years old, body weight 52.22 ± 0.43 kg) were stratified into high- and low-fecundity groups during the follicular (FH and FL, n = 5 per group) and luteal (LH and LL, n = 5 per group) phases. Using data-independent acquisition (DIA) mass spectrometry, we quantified 4,455 proteins. Weighted gene co-expression network analysis (WGCNA) identified the lightcyan module as highly correlated with high fecundity in the luteal phase, with hub proteins including IDH2, PSAT1, MDH1, UBQLN1, RPLP1, SEC23B, RAD23B, PSPH, and MTHFD2. Additionally, 125 and 183 differentially abundant proteins (DAPs) were detected in the FH vs. FL and LH vs. LL comparisons, respectively. Biological adhesion processes, closely linked to transport activity, were implicated in uterine function, with key proteins such as PKP4, COL4A1, LPCAT4, ARRB1, SERPINA5, CDK9, and HDAC7 identified as potentially critical for embryo–uterine communication. Integrated transcriptomic and proteomic analyses revealed significant upregulation of the relaxin signaling pathway during the follicular phase, which may promote uterine tissue remodeling, extracellular matrix degradation, and angiogenesis, thereby facilitating preparation for embryo implantation. During the luteal phase, enhanced activity of the terpenoid backbone biosynthesis pathway was observed, which may indicate an increase in the production of cholesterol and steroid hormone precursors, potentially supporting metabolic demands and pre-receptive steroid signaling in the uterus. CONCLUSION: Our findings demonstrate that specific protein co-expression modules and hub proteins are closely associated with high fecundity in goats. The stage-specific activation of key pathways, including relaxin signaling and terpenoid backbone biosynthesis, may reflect dynamic molecular reprogramming of the uterus during the estrous cycle. This study provides insights into the molecular mechanisms underlying uterine prolificacy in Yunshang Black goats. However, these findings are based on proteomic and transcriptomic data, and further experimental validation is needed to confirm the causal relationships.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR1265899",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.64898/2026.04.17.26351108",
+    "year": "2026",
+    "first_publication_date": "2026-04-20",
+    "journal": "medRxiv",
+    "title": "A loss of function variant in SLC30A8/ZnT8 drives proteomic changes associated with lowered apoptosis in human stem cell-derived islets",
+    "abstract": "(1) Aims and hypothesis Loss-of-function mutations in SLC30A8 , encoding the zinc ion (Zn 2+ ) transporter ZnT8 in pancreatic beta cells, lower type 2 diabetes risk dose-dependently, but the underlying mechanisms remain unclear. Here, we combine proteomic, transcriptomic and functional approaches in human stem cell-derived islet-like clusters bearing common alleles or the inactivating variant R138X. We hypothesized that this variant protects against the deleterious effect of Zn 2+ depletion on cell survival and function. (2) Methods Human embryonic stem cells INS(GFP/w) (MEL1), and CRISPR/Cas9-derived heterozygous or homozygous R138X lines were differentiated into stem cell-derived islet-like clusters. Intracellular Zn 2+ levels were reduced using the chelator N,N,N′,N′-tetrakis(2-pyridylmethyl)-1,2-ethanediamine (TPEN). Apoptosis was assessed by TUNEL staining and protein expression by immunofluorescence. Glucose-stimulated calcium (Ca 2+ ) dynamics were measured using the intracellular probe (Cal590) and insulin secretion by homogenous time-resolved fluorescence. Transcriptomic profiling was performed by bulk mRNA sequencing and proteomics by liquid chromatography-tandem mass spectrometry. (3) Results Intracellular Zn 2+ depletion increased apoptosis in wild-type islet-like clusters, whereas R138X clusters were protected. R138X heterozygous clusters showed a mild increase in GCG + cells and R138X homozygous clusters exhibited increased NKX6.1 + cells, without affecting polyhormonal populations. These changes were reversed under Zn 2+ depletion. Transcriptomic and proteomic analyses, assessing genotype effects while accounting for Zn 2+ depletion, showed that R138X clusters (versus wild-type) exhibited upregulation of genes and proteins involved in vesicle trafficking, secretion, Ca²⁺ signaling and mitochondrial metabolism, consistent with enhanced glucose-stimulated insulin secretion in homozygous clusters. Conversely, genes and proteins associated with extracellular matrix remodeling, metal-ion handling, apoptosis and cellular stress were downregulated. R138X clusters displayed altered Ca 2+ signaling, with decreased area under the curve and oscillation amplitude, but increased frequency. These differences were reversed by TPEN, while Zn 2+ depletion impaired Ca 2+ response in wild-type clusters. Despite lowered overall activity, R138X homozygous clusters showed enhanced overall cell-cell connectivity, reversed by TPEN treatment. The opposite effects were observed in R138X heterozygous clusters, showing improved connectivity and activity under Zn 2+ depletion. (4) Conclusion and interpretation Intracellular Zn 2+ depletion compromises islet-like cluster identity and function, while the R138X variant confers protection against these effects. Under Zn 2+ -depleted conditions, ZnT8 deficiency promotes a more mature and metabolically active state of the R138X clusters, with enhanced Ca 2+ signaling and insulin secretion, supported by a structural remodeling and the downregulation of apoptosis and cellular stress. These findings highlight the therapeutic potential of targeting ZnT8 in type 2 diabetes and support its relevance for further improving cell-based therapies. Research in Context What is already know about this subject? Rare inactivating mutations in the insulin granule-associated zinc transporter gene, SLC30A8/ZnT8 , drive lowered type 2 diabetes risk. Previous studies have indicated that apoptosis is lowered, and glucose-stimulated insulin secretion enhanced, after ZnT8 inactivation. The molecular mechanisms underlying these changes are unclear. What is the key question? How do inactivating mutations in SL30A8/ZnT8 lead to lowered apoptosis and enhanced insulin secretion from stem cell-derived islet-like clusters, and is altered susceptibility to intracellular zinc depletion involved? What are the new findings? The rare inactivating R138X mutation in SLC30A8 leads to gene dose-dependent changes in the transcriptome and proteome of islet-like clusters. Changes include upregulation of maturity and downregulation of immaturity genes. Depletion of intracellular Zn 2+ exaggerates the protective effects of the inactivating mutation on apoptosis and insulin secretion How might this impact on clinical practice in the foreseeable future? Our findings suggest that careful monitoring of both dietary zinc intake and of circulating levels of zinc ions, whose effects are mitigated in SLC30A8 mutation carriers, may be helpful in some populations to lower diabetes risk.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37373084",
+    "pmid": "37373084",
+    "pmcid": "PMC10298408",
+    "doi": "10.3390/ijms24129935",
+    "year": "2023",
+    "first_publication_date": "2023-06-09",
+    "journal": "International journal of molecular sciences",
+    "title": "New Cases and Mutations in SEC23B Gene Causing Congenital Dyserythropoietic Anemia Type II.",
+    "abstract": "Congenital dyserythropoietic anemia type II (CDA II) is an inherited autosomal recessive blood disorder which belongs to the wide group of ineffective erythropoiesis conditions. It is characterized by mild to severe normocytic anemia, jaundice, and splenomegaly owing to the hemolytic component. This often leads to liver iron overload and gallstones. CDA II is caused by biallelic mutations in the SEC23B gene. In this study, we report 9 new CDA II cases and identify 16 pathogenic variants, 6 of which are novel. The newly reported variants in SEC23B include three missenses (p.Thr445Arg, p.Tyr579Cys, and p.Arg701His), one frameshift (p.Asp693GlyfsTer2), and two splicing variants (c.1512-2A>G, and the complex intronic variant c.1512-3delinsTT linked to c.1512-16_1512-7delACTCTGGAAT in the same allele). Computational analyses of the missense variants indicated a loss of key residue interactions within the beta sheet and the helical and gelsolin domains, respectively. Analysis of SEC23B protein levels done in patient-derived lymphoblastoid cell lines (LCLs) showed a significant decrease in SEC23B protein expression, in the absence of SEC23A compensation. Reduced SEC23B mRNA expression was only detected in two probands carrying nonsense and frameshift variants; the remaining patients showed either higher gene expression levels or no expression changes at all. The skipping of exons 13 and 14 in the newly reported complex variant c.1512-3delinsTT/c.1512-16_1512-7delACTCTGGAAT results in a shorter protein isoform, as assessed by RT-PCR followed by Sanger sequencing. In this work, we summarize a comprehensive spectrum of SEC23B variants, describe nine new CDA II cases accounting for six previously unreported variants, and discuss innovative therapeutic approaches for CDA II.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41463496",
+    "pmid": "41463496",
+    "pmcid": "PMC12730717",
+    "doi": "10.3390/biology14121723",
+    "year": "2025",
+    "first_publication_date": "2025-12-01",
+    "journal": "Biology",
+    "title": "AI-Powered Structural and Co-Expression Analysis of Potato (Solanum tuberosum) StABCG25 Transporters Under Drought: A Combined AlphaFold, WGCNA, and MD Approach.",
+    "abstract": "Drought stress significantly impacts potato (Solanum tuberosum) yield and quality, necessitating the identification of molecular regulators involved in stress response. This study presents a systems-level, integrative in silico strategy to characterize StABCG25 transporter homologs, key players in abscisic acid (ABA) export in Arabidopsis, to evaluate their potential role in drought adaptation. We performed a genome-wide scan of the potato genome and identified four StABCG25 isoforms. A comprehensive computational framework was applied, including transcriptomic profiling, Weighted Gene Co-expression Network Analysis (WGCNA), AlphaFold2-based 3D modeling, docking, and long-timescale Molecular Dynamics (MD) simulations. Expression analyses revealed the coordinated upregulation of StABCG25-2 and -4 in the drought-tolerant FB clone, contrasted by suppression or instability in sensitive cultivars. WGCNA placed StABCG25-2 as a hub gene in ABA-enriched stress response modules, while StABCG25-4 was associated with plastid-related pathways, suggesting functional divergence. Structurally, StABCG25-2 and -6 exhibited high conformational stability in MD simulations, supported by consistent RMSD/RMSF profiles and MM/PBSA-based binding energy estimates. In contrast, StABCG25-5B, despite favorable docking scores, demonstrated poor dynamic stability and unreliable binding affinity. Overall, this study highlights the critical role of transcriptional coordination and structural robustness in the functional specialization of StABCG25 isoforms under drought stress. Our findings underscore the value of combining WGCNA and molecular dynamics simulations to identify structurally and functionally relevant ABA transporters for future crop improvement strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42919397",
+    "pmid": "42919397",
+    "pmcid": "PMC13692995",
+    "doi": "10.1186/s12967-026-08780-0",
+    "year": "2026",
+    "first_publication_date": "2026-08-13",
+    "journal": "Journal of translational medicine",
+    "title": "BRAP maintains SEC24D stability to regulate ER stress and promote cervical adenocarcinoma progression.",
+    "abstract": "Background Cervical adenocarcinoma (ADC) exhibits a poorer prognosis than cervical squamous cell carcinoma and lacks effective targeted therapies. Bombesin receptor- activated protein (BRAP, encoded by C6orf89) has been implicated in cell proliferation and stress responses in multiple biological contexts; however, its role in ADC progression and endoplasmic reticulum (ER) homeostasis remains unknown. Methods BRAP expression was evaluated in human cervical adenocarcinoma (ADC) tissues by immunohistochemistry and western blotting, and its clinicopathological significance was analyzed. BRAP function was investigated by siRNA-mediated knockdown in HeLa and SiHa cells using proliferation, apoptosis, migration, invasion, and epithelial-mesenchymal transition (EMT) assays, and further validated in xenograft models. Ultrastructural alterations were examined by transmission electron microscopy. BRAP-interacting proteins were identified by yeast two-hybrid screening and validated by co-immunoprecipitation. ER stress, ER exit site (ERES) homeostasis, and autophagic flux were evaluated, and rescue experiments were performed by re-expression of BRAP or SEC24D. Results BRAP was markedly upregulated in cervical adenocarcinoma tissues and was associated with poor tumor differentiation. BRAP depletion selectively inhibited proliferation, migration, invasion, and EMT while promoting apoptosis in ADC-derived HeLa cells, but not in squamous cell carcinoma-derived SiHa cells. Mechanistically, BRAP deficiency disrupted ER homeostasis and selectively activated the PERK-ATF4-DDIT3/CHOP branch of the unfolded protein response (UPR), whereas pharmacological inhibition with GSK2606414 largely reversed these phenotypic alterations. We identified the COPII cargo adaptor SEC24D as a novel BRAP-interacting protein. BRAP maintained SEC24D protein stability by preventing excessive autophagy-lysosome-mediated degradation, thereby preserving ERES number and function, as reflected by SEC16A-positive ERES and peripheral LMAN1-positive structures, and maintaining ER-Golgi trafficking homeostasis. Restoration of SEC24D rescued ERES defects, attenuated PERK-dependent UPR activation, and reversed the impaired proliferation, migration, invasion, apoptosis, and EMT induced by BRAP depletion. Conclusion BRAP promotes cervical adenocarcinoma progression by maintaining SEC24D stability and preserving ERES organization and function, thereby sustaining COPII-dependent ER export and ER homeostasis. Disruption of the BRAP-SEC24D axis impairs ERES integrity, activates PERK-dependent ER stress, and suppresses malignant phenotypes. These findings identify BRAP as a previously unrecognized regulator of ER homeostasis and establish the BRAP-SEC24D signaling axis as a potential therapeutic target for cervical adenocarcinoma.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42989590",
+    "pmid": "42989590",
+    "pmcid": "PMC13740394",
+    "doi": "10.1002/1878-0261.70357",
+    "year": "2026",
+    "first_publication_date": "2026-11-05",
+    "journal": "Molecular oncology",
+    "title": "An outer membrane vesicle-associated two-track model for enterotoxigenic Bacteroides fragilis oncogenesis.",
+    "abstract": "Enterotoxigenic Bacteroides fragilis (ETBF) is a pro-carcinogenic pathobiont thought to drive oncogenesis solely through E-cadherin cleavage by its metalloprotease toxin, Bacteroides fragilis toxin (BFT). This canonical framework leaves three paradoxes unresolved: the cell type selectivity of BFT, the cytosolic engagement of NOD1 by an extracellularly secreted toxin, and the divergent epidemiology of BFT isoforms. The recent identification of claudin-4 as the obligate BFT receptor resolves the first but sharpens the others. Here we propose an outer membrane vesicle (OMV)-associated two-track model. In Track 1, the surface program, claudin-4-dependent docking drives E-cadherin ectodomain cleavage, junctional disruption and β-catenin/Th17-driven inflammation. In Track 2, the proposed intracellular program, OMV-mediated endocytosis delivers OMV-anchored BFT-1 into the endocytic compartment, where endosomal escape would permit cytosolic NOD1 engagement and activation of a GAK-NUMB-NOTCH1-HEY1 axis linked to cancer stem cell expansion and chemoresistance-an axis so far demonstrated in breast cancer cells, not in colonic epithelium. We further hypothesize an intrinsic isoform bias: BFT-2 toward surface cleavage, BFT-1 toward intracellular NOD1 engagement. This spatially resolved model unifies recent mechanistic advances with unexplained epidemiological patterns.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31595159",
+    "pmid": "31595159",
+    "pmcid": "PMC6775307",
+    "doi": "10.7150/ijbs.37008",
+    "year": "2019",
+    "first_publication_date": "2019-09-07",
+    "journal": "International journal of biological sciences",
+    "title": "The Functional Role of SEC23 in Vesicle Transportation, Autophagy and Cancer.",
+    "abstract": "SEC23, the core component of the coat protein complex II (COPII), functions to transport newly synthesized proteins and lipids from the endoplasmic reticulum (ER) to the Golgi apparatus in cells for secretion. SEC23 protein has two isoforms (SEC23A and SEC23B) and their aberrant expression and mutations were reported to cause human diseases and oncogenesis, whereas SEC23A and SEC23B may have the opposite activity in human cancer, for a reason that remains unclear. This review summarizes recent research in SEC23, COPII-vesicle transportation, autophagy, and cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC10672637",
+    "pmid": "",
+    "pmcid": "PMC10672637",
+    "doi": "",
+    "year": "2023",
+    "first_publication_date": "2023-11-01",
+    "journal": "Journal of personalized medicine",
+    "title": "Proteome Analysis of Bevacizumab Intervention in Experimental Central Retinal Vein Occlusion",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40131364",
+    "pmid": "40131364",
+    "pmcid": "PMC12128993",
+    "doi": "10.1172/jci.insight.173484",
+    "year": "2025",
+    "first_publication_date": "2025-03-25",
+    "journal": "JCI insight",
+    "title": "SEC24C deficiency causes trafficking and glycosylation abnormalities in an epileptic encephalopathy with cataracts and dyserythropoeisis.",
+    "abstract": "As a major component of intracellular trafficking, the coat protein complex II (COPII) is indispensable for cellular function during embryonic development and throughout life. The 4 SEC24 proteins (A-D) are essential COPII components involved in cargo selection and packaging. A human disorder corresponding to alterations of SEC24 function is currently known only for SEC24D. Here, we reported that biallelic loss of SEC24C leads to a syndrome characterized by primary microcephaly, brain anomalies, epilepsy, hearing loss, liver dysfunction, anemia, and cataracts in an extended consanguineous family with 4 affected individuals. We showed that knockout of sec24C in zebrafish recapitulated important aspects of the human phenotype. SEC24C-deficient fibroblasts displayed alterations in the expression of several COPII components as well as impaired anterograde trafficking to the Golgi, indicating a severe impact on COPII function. Transcriptome analysis revealed that SEC24C deficiency also affected the proteasome and autophagy pathways. Moreover, a shift in the N-glycosylation pattern and deregulation of the N-glycosylation pathway suggested a possible secondary alteration of protein glycosylation, linking the described disorder with the congenital disorders of glycosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35441598",
+    "pmid": "35441598",
+    "pmcid": "PMC9021540",
+    "doi": "10.1097/moh.0000000000000697",
+    "year": "2022",
+    "first_publication_date": "2021-12-24",
+    "journal": "Current opinion in hematology",
+    "title": "The congenital dyserythropoieitic anemias: genetics and pathophysiology.",
+    "abstract": "Purpose of review The congenital dyserythropoietic anemias (CDA) are hereditary disorders characterized by ineffective erythropoiesis. This review evaluates newly developed CDA disease models, the latest advances in understanding the pathogenesis of the CDAs, and recently identified CDA genes. Recent findings Mice exhibiting features of CDAI were recently generated, demonstrating that Codanin-1 (encoded by Cdan1) is essential for primitive erythropoiesis. Additionally, Codanin-1 was found to physically interact with CDIN1, suggesting that mutations in CDAN1 and CDIN1 result in CDAI via a common mechanism. Recent advances in CDAII (which results from SEC23B mutations) have also been made. SEC23B was found to functionally overlap with its paralogous protein, SEC23A, likely explaining the absence of CDAII in SEC23B-deficient mice. In contrast, mice with erythroid-specific deletion of 3 or 4 of the Sec23 alleles exhibited features of CDAII. Increased SEC23A expression rescued the CDAII erythroid defect, suggesting a novel therapeutic strategy for the disease. Additional recent advances included the identification of new CDA genes, RACGAP1 and VPS4A, in CDAIII and a syndromic CDA type, respectively. Summary Establishing cellular and animal models of CDA is expected to result in improved understanding of the pathogenesis of these disorders, which may ultimately lead to the development of new therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35829701",
+    "pmid": "35829701",
+    "pmcid": "PMC9284426",
+    "doi": "10.1083/jcb.202110081",
+    "year": "2022",
+    "first_publication_date": "2022-07-13",
+    "journal": "The Journal of cell biology",
+    "title": "Regulation of the COPII secretory machinery via focal adhesions and extracellular matrix signaling.",
+    "abstract": "Proteins that enter the secretory pathway are transported from their place of synthesis in the endoplasmic reticulum to the Golgi complex by COPII-coated carriers. The networks of proteins that regulate these components in response to extracellular cues have remained largely elusive. Using high-throughput microscopy, we comprehensively screened 378 cytoskeleton-associated and related proteins for their functional interaction with the coat protein complex II (COPII) components SEC23A and SEC23B. Among these, we identified a group of proteins associated with focal adhesions (FERMT2, MACF1, MAPK8IP2, NGEF, PIK3CA, and ROCK1) that led to the downregulation of SEC23A when depleted by siRNA. Changes in focal adhesions induced by plating cells on ECM also led to the downregulation of SEC23A and decreases in VSVG transport from ER to Golgi. Both the expression of SEC23A and the transport defect could be rescued by treatment with a focal adhesion kinase inhibitor. Altogether, our results identify a network of cytoskeleton-associated proteins connecting focal adhesions and ECM-related signaling with the gene expression of the COPII secretory machinery and trafficking.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39626954",
+    "pmid": "39626954",
+    "pmcid": "PMC11882760",
+    "doi": "10.1111/cpr.13781",
+    "year": "2025",
+    "first_publication_date": "2024-12-03",
+    "journal": "Cell proliferation",
+    "title": "Ubiquitin-Proteasome System in Periodontitis: Mechanisms and Clinical Implications.",
+    "abstract": "The progression of periodontitis, a bacteria-driven inflammatory and bone-destructive disease, involves myriad cellular and molecular mechanisms. Protein regulation significantly influences the pathogenesis and management of periodontitis. However, research regarding its regulatory role in periodontitis remains relatively limited. The ubiquitin-proteasome system (UPS), which mainly involves ubiquitination by E3 ubiquitin ligases (E3s) and deubiquitination by deubiquitinating enzymes (DUBs), is the primary intracellular and non-lysosomal mechanism of protein degradation. Recent studies have provided compelling evidence to support the involvement of UPS in periodontitis progression. Increasing evidence indicated that E3s, such as CUL3, Nedd4-2, Synoviolin, FBXL19, PDLIM2, TRIMs and TRAFs, modulate inflammatory responses and bone resorption in periodontitis through multiple classical signalling pathways, including NLRP3, GSDMD, NF-κB, Wnt/β-catenin and Nrf2. Meanwhile, DUBs, including OTUD1, A20, CYLD, UCH-L1 and USPs, also broadly modulate periodontitis progression by regulating signalling pathways such as NF-κB, Wnt/β-catenin, NLRP3, and BMP2. Therefore, the modulation of E3s and DUBs has proven to be an effective therapy against periodontitis. This review provides a comprehensive overview of the regulatory role of ubiquitinating and deubiquitinating enzymes in periodontitis progression and the underlying mechanisms. Finally, we summarise several chemical and genetic methods that regulate UPS enzymes and pave the way for the development of targeted therapies for periodontitis.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34818036",
+    "pmid": "34818036",
+    "pmcid": "PMC8612686",
+    "doi": "10.1126/sciadv.abj5293",
+    "year": "2021",
+    "first_publication_date": "2021-11-24",
+    "journal": "Science advances",
+    "title": "SEC23A rescues SEC23B-deficient congenital dyserythropoietic anemia type II.",
+    "abstract": "Congenital dyserythropoietic anemia type II (CDAII) results from loss-of-function mutations in SEC23B. In contrast to humans, SEC23B-deficient mice deletion do not exhibit CDAII but die perinatally with pancreatic degeneration. Here, we demonstrate that expression of the full SEC23A protein (the SEC23B paralog) from the endogenous regulatory elements of Sec23b completely rescues the SEC23B-deficient mouse phenotype. Consistent with these data, while mice with erythroid-specific deletion of either Sec23a or Sec23b do not exhibit CDAII, we now show that mice with erythroid-specific deletion of all four Sec23 alleles die in mid-embryogenesis with features of CDAII and that mice with deletion of three Sec23 alleles exhibit a milder erythroid defect. To test whether the functional overlap between the SEC23 paralogs is conserved in human erythroid cells, we generated SEC23B-deficient HUDEP-2 cells. Upon differentiation, these cells exhibited features of CDAII, which were rescued by increased expression of SEC23A, suggesting a novel therapeutic strategy for CDAII.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39062121",
+    "pmid": "39062121",
+    "pmcid": "PMC11274388",
+    "doi": "10.3390/biomedicines12071548",
+    "year": "2024",
+    "first_publication_date": "2024-07-12",
+    "journal": "Biomedicines",
+    "title": "Unraveling Chylomicron Retention Disease Enhances Insight into SAR1B GTPase Functions and Mechanisms of Actions, While Shedding Light of Intracellular Chylomicron Trafficking.",
+    "abstract": "Over the past three decades, significant efforts have been focused on unraveling congenital intestinal disorders that disrupt the absorption of dietary lipids and fat-soluble vitamins. The primary goal has been to gain deeper insights into intra-enterocyte sites, molecular steps, and crucial proteins/regulatory pathways involved, while simultaneously identifying novel therapeutic targets and diagnostic tools. This research not only delves into specific and rare malabsorptive conditions, such as chylomicron retention disease (CRD), but also contributes to our understanding of normal physiology through the utilization of cutting-edge cellular and animal models alongside advanced research methodologies. This review elucidates how modern techniques have facilitated the decoding of CRD gene defects, the identification of dysfunctional cellular processes, disease regulatory mechanisms, and the essential role of coat protein complex II-coated vesicles and cargo receptors in chylomicron trafficking and endoplasmic reticulum (ER) exit sites. Moreover, experimental approaches have shed light on the multifaceted functions of SAR1B GTPase, wherein loss-of-function mutations not only predispose individuals to CRD but also exacerbate oxidative stress, inflammation, and ER stress, potentially contributing to clinical complications associated with CRD. In addition to dissecting the primary disease pathology, genetically modified animal models have emerged as invaluable assets in exploring various ancillary aspects, including responses to environmental challenges such as dietary alterations, gender-specific disparities in disease onset and progression, and embryonic lethality or developmental abnormalities. In summary, this comprehensive review provides an in-depth and contemporary analysis of CRD, offering a meticulous examination of the CRD current landscape by synthesizing the latest research findings and advancements in the field.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37046730",
+    "pmid": "37046730",
+    "pmcid": "PMC10093042",
+    "doi": "10.3390/cancers15072065",
+    "year": "2023",
+    "first_publication_date": "2023-03-30",
+    "journal": "Cancers",
+    "title": "Increased SEC23A Expression Correlates with Poor Prognosis and Immune Infiltration in Stomach Adenocarcinoma.",
+    "abstract": "Background Previous studies have described that the SEC23A gene is involved in the occurrence and development of various tumor entities. However, little is known about its expression and relevance in stomach adenocarcinoma (STAD). The aim of this study was to bioinformatically analyze the role of SEC23A in STAD, followed by patient tissue sample analyses. Materials and methods SEC23A expression levels in STAD and normal gastric tissues were analyzed in the Cancer Genome Atlas and Gene Expression Omnibus databases; results were verified in fresh clinical STAD specimens on both gene and protein expression levels. SEC23A expression correlated with survival parameters by Kaplan-Meier and multivariate Cox regression analyses. The top genes co-expressed with SEC23A were identified by gene set enrichment analysis (GSEA) using the clusterProfiler package in R. Furthermore, the R package (immunedeconv), integrating the CIBERSORT algorithm, was used to estimate immune cell infiltration levels in STAD. Results SEC23A gene and sec23a protein expression were both significantly upregulated in STAD, and this correlated with the pT stage. Moreover, high SEC23A expression was associated with poor disease-free and overall survival of STAD patients. Cox analyses revealed that besides age and pathologic stage, SEC23A expression is an independent risk factor for STAD. GSEA indicated that SEC23A was positively associated with ECM-related pathways. In the CIBERSORT analysis, the level of SEC23A negatively correlated with various infiltrating immune cell subsets, including follicular helper T cells, Tregs, activated NK cells and myeloid dendritic cells. Finally, the expression levels of immune checkpoint-related genes, including HAVCR2 and PDCD1LG2, were significantly increased in the high SEC23A expression group. Conclusions We observed the significantly upregulated expression of SEC23A in STAD, an association with disease progression, patients' prognosis and infiltrating immune cell subsets. Thus, we propose SEC23A as an independent prognostic factor with a putative role in immune response regulation in STAD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"SEC23B\" OR \"Cowden syndrome 7\" OR \"Anemia, congenital dyserythropoietic, 2\"",
+    "query.intr": "\"zinc atom\" OR \"zinc\" OR \"cinc\" OR \"Zink\" OR \"zincum\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "730d06f85076765e38c50bd641faf0d318efcc46fec4e14b82a533fce202fe7e",
+   "fetched_at_utc": "2026-11-20T17:56:51Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

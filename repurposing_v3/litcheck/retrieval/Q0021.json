@@ -1,0 +1,260 @@
+{
+ "pair_id": "Q0021",
+ "gene": "SLC26A2",
+ "intervention_id": "N:1383",
+ "intervention_name": "prostaglandin J2",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "P50443",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Diastrophic dysplasia protein",
+    "Solute carrier family 26 member 2"
+   ],
+   "alternative_short": [],
+   "recommended": "Sulfate transporter",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "DTD",
+   "DTDST"
+  ],
+  "uniprot_disorders": [
+   "Diastrophic dysplasia",
+   "Achondrogenesis 1B",
+   "Atelosteogenesis 2",
+   "Multiple epiphyseal dysplasia 4"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27485",
+  "chebi_label": "prostaglandin J2",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "SLC26A2",
+   "Sulfate transporter",
+   "DTDST",
+   "Diastrophic dysplasia protein",
+   "Solute carrier family 26 member 2"
+  ],
+  "intervention_terms": [
+   "prostaglandin J2",
+   "(5Z,13E,15S)-15-hydroxy-11-oxoprosta-5,9,13-trien-1-oic acid",
+   "9-Deoxy-delta-9-pgd2",
+   "9-Deoxy-delta-9-prostaglandin D2"
+  ],
+  "condition_terms": [
+   "SLC26A2",
+   "Diastrophic dysplasia",
+   "Achondrogenesis 1B",
+   "Atelosteogenesis 2",
+   "Multiple epiphyseal dysplasia 4"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"SLC26A2\" OR \"Sulfate transporter\" OR \"DTDST\" OR \"Diastrophic dysplasia protein\" OR \"Solute carrier family 26 member 2\") AND TITLE_ABS:(\"prostaglandin J2\" OR \"(5Z,13E,15S)-15-hydroxy-11-oxoprosta-5,9,13-trien-1-oic acid\" OR \"9-Deoxy-delta-9-pgd2\" OR \"9-Deoxy-delta-9-prostaglandin D2\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7cefb892a3fde67fab7a8abf6be22f59f132c27b4e1ef5ced3b9022065b29045",
+   "fetched_at_utc": "2026-11-20T17:48:38Z"
+  },
+  "q2": {
+   "query": "(\"SLC26A2\" OR \"Sulfate transporter\" OR \"DTDST\" OR \"Diastrophic dysplasia protein\" OR \"Solute carrier family 26 member 2\") AND (\"prostaglandin J2\" OR \"(5Z,13E,15S)-15-hydroxy-11-oxoprosta-5,9,13-trien-1-oic acid\" OR \"9-Deoxy-delta-9-pgd2\" OR \"9-Deoxy-delta-9-prostaglandin D2\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 7,
+   "n_returned": 7,
+   "message": "",
+   "cache_key": "5218d7dac356bc14364459925f075eb2e586a367285c808e6a5db5501937f535",
+   "fetched_at_utc": "2026-11-20T17:48:42Z"
+  },
+  "n_records": 7,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "12878983",
+    "pmid": "12878983",
+    "pmcid": "",
+    "doi": "10.1016/s0022-2143(03)00058-1",
+    "year": "2003",
+    "first_publication_date": "2003-07-01",
+    "journal": "The Journal of laboratory and clinical medicine",
+    "title": "Activation of peroxisome proliferator-activated receptor-gamma inhibits differentiation of preosteoblasts.",
+    "abstract": "Peroxisome proliferator-activated receptor-gamma (PPAR-gamma) is critical for phenotype determination at early differentiation stages of mesenchymal cells. Activation of this nuclear receptor inhibits gene expression in part by antagonizing the activities of several transcription factors. In this study we examined inhibitory mechanisms of osteoblast differentiation markers by activating PPAR-gamma. Our data indicate that the PPAR-gamma natural ligand 15d-PGJ2 dose-dependently inhibits expression of alkaline phosphatase and mineral deposition by primary stromal cells and by cell lines such as ST2 and MC3T3-E1. We next show that PPAR-gamma nuclear translocation coincides with duration and doses of ligand addition, indicating that 15d-PGJ2-activated PPAR-gamma rapidly translocates to the nuclear component where it exerts its biological effects. Further examination of downstream osteogenic signaling pathways induced by beta-glycerophosphate and ascorbic acid reveals that induction of osteoblast differentiation by these agents involves activation of the transcription factors Cbfa1 and NF-kappaB. The former is critical for osteoblast differentiation. To test whether inhibition of alkaline phosphatase expression and mineral deposition by activated PPAR-gamma reflects attenuation of transcriptional activity, we performed DNA protein-binding assays for NF-kappaB and Cbfa1. Our findings indicate that 15d-PGJ2-induced PPAR-gamma abrogates beta-glycerophosphate-activated Cbfa1 and NF-kappaB. These findings were consistent in primary and stromal cell lines, ST2 and MC3T3-E1. Thus activation of PPAR-gamma by 15d-PGJ2 inhibits DNA-binding activity of the transcription factors Cbfa1 and NF-kappaB, leading to diminished expression of osteoblast/stromal differentiation markers.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35574038",
+    "pmid": "35574038",
+    "pmcid": "PMC9091334",
+    "doi": "10.3389/fendo.2022.855197",
+    "year": "2022",
+    "first_publication_date": "2022-04-27",
+    "journal": "Frontiers in endocrinology",
+    "title": "Role of Innate lymphoid Cells in Obesity and Insulin Resistance.",
+    "abstract": "Obesity, a growing chronic metabolic disease, greatly increases the risk of metabolic syndrome which includes type 2 diabetes, fatty liver and cardiovascular diseases. Obesity-associated metabolic diseases significantly contribute to mortality and reduce life expectancy. Recently, innate lymphoid cells (ILCs) have emerged as crucial regulators of metabolic homeostasis and tissue inflammation. This review focuses on the roles of ILCs in different metabolic tissues, including adipose tissue, liver, pancreas, and intestine. We briefly outline the relationship between obesity, inflammation, and insulin resistance. We then discuss how ILCs in distinct metabolic organs may function to maintain metabolic homeostasis and contribute to obesity and its associated metabolic diseases. The potential of ILCs as the therapeutic target for obesity and insulin resistance is also addressed.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30894990",
+    "pmid": "30894990",
+    "pmcid": "PMC6395233",
+    "doi": "10.1016/j.jds.2016.03.009",
+    "year": "2016",
+    "first_publication_date": "2016-05-13",
+    "journal": "Journal of dental sciences",
+    "title": "Lower dosage of aspirin promotes cell growth and osteogenic differentiation in murine bone marrow stromal cells.",
+    "abstract": "Background/purpose The effect of aspirin on bone regeneration remains controversial. This study aimed to determine the effect of various concentrations of aspirin on cell viability, osteogenic differentiation, cell cycle, and apoptosis on ST2 cells to find an effective range of aspirin for bone regeneration induction. Materials and methods Cell viability was measured with MTT assay after being stimulated with aspirin for 1 day, 2 days, 3 days, 5 days, and 7 days. Alkaline phosphatase (ALP) activity was measured after cells were treated for 1 day, 3 days, and 7 days. Expression of runt-related transcription factor 2 (Runx-2) was evaluated using Western-blot analysis at 3 days and 7 days. Flow cytometry was used for cell cycle and apoptosis measurement after cells were treated for 48 hours. Results Lower concentrations of aspirin (1μΜ and 10μM) promoted cell growth and increased ALP levels and Runx-2 expression, while higher concentrations (100μΜ and 1000μΜ) inhibited cell growth (P < 0.05), and lost their effect on ALP activity after 3 days, while even showing an inhibitory effect on the expression of Runx-2. Aspirin at a concentration of 100μM promoted cell mitosis from the S phase to the G2/M phase, and 1000μM arrested the cell cycle in the resting phase G0/G1 (P < 0.05). Parallel apoptosis/necrosis studies showed the percentage of cells in apoptosis decreased dramatically at any dose of aspirin. Conclusion A lower dosage of aspirin could promote ST2 cell growth, osteogenic differentiation, and inhibit their apoptosis which indicates that aspirin can be used as an alternative for bone regeneration.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "23316218",
+    "pmid": "23316218",
+    "pmcid": "PMC3539391",
+    "doi": "10.1155/2012/607141",
+    "year": "2012",
+    "first_publication_date": "2012-12-20",
+    "journal": "PPAR research",
+    "title": "Signaling Crosstalk between PPARγ and BMP2 in Mesenchymal Stem Cells.",
+    "abstract": "Recent studies have revealed that PPARγ's transactivation function is regulated by extracellular signals. In particular, cytokines and Wnt family proteins suppress the ligand-inducible transactivation function of PPARγ and attenuate adipogenesis/osteoblastogenesis switching in mesenchymal stem cells (MSCs). For example, Wnt5a suppresses PPARγ transcriptional activity through the NLK/SETDB1/CHD7 pathway. Among these factors, BMP2 strongly induces bone formation, but the effect of BMP2 on PPARγ function remains unclear. We examined the effect of BMP2 and PPARγ in ST2 cells and found that PPARγ activation affected BMP2's signaling pathway through epigenetic regulation. Although BMP2 did not interfere with PPARγ-mediated adipogenesis, BMP2 increased mRNA expression levels of PPARγ target genes (such as Fabp4 and Nr1h3) when cells were first treated with troglitazone (TRO). Moreover, PPARγ activation affected BMP2 through enhancement of histone activation markers (acetylated histone H3 and trimethylated Lys4 of histone H3) on the Runx2 promoter. After TRO treatment for three hours, BMP2 enhanced the levels of active histone marks on the promoter of a PPARγ target gene. These results suggest that the order of treatment with BMP2 and a PPARγ ligand is critical for adipogenesis and osteoblastogenesis switching in MSCs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32437300",
+    "pmid": "32437300",
+    "pmcid": "PMC7250138",
+    "doi": "10.1161/circresaha.120.316203",
+    "year": "2020",
+    "first_publication_date": "2020-05-21",
+    "journal": "Circulation research",
+    "title": "Leukocyte Heterogeneity in Adipose Tissue, Including in Obesity.",
+    "abstract": "Adipose tissue (AT) plays a central role in both metabolic health and pathophysiology. Its expansion in obesity results in increased mortality and morbidity, with contributions to cardiovascular disease, diabetes mellitus, fatty liver disease, and cancer. Obesity prevalence is at an all-time high and is projected to be 50% in the United States by 2030. AT is home to a large variety of immune cells, which are critical to maintain normal tissue functions. For example, γδ T cells are fundamental for AT innervation and thermogenesis, and macrophages are required for recycling of lipids released by adipocytes. The expansion of visceral white AT promotes dysregulation of its immune cell composition and likely promotes low-grade chronic inflammation, which has been proposed to be the underlying cause for the complications of obesity. Interestingly, weight loss after obesity alters the AT immune compartment, which may account for the decreased risk of developing these complications. Recent technological advancements that allow molecular investigation on a single-cell level have led to the discovery of previously unappreciated heterogeneity in many organs and tissues. In this review, we will explore the heterogeneity of immune cells within the visceral white AT and their contributions to homeostasis and pathology.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7130195",
+    "pmid": "",
+    "pmcid": "PMC7130195",
+    "doi": "",
+    "year": "2006",
+    "first_publication_date": "2006-01-01",
+    "journal": "FEBS letters",
+    "title": "Subject Index",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Other"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35181845",
+    "pmid": "35181845",
+    "pmcid": "PMC8856871",
+    "doi": "10.1007/s43032-022-00883-5",
+    "year": "2022",
+    "first_publication_date": "2022-03-01",
+    "journal": "Reproductive sciences (Thousand Oaks, Calif.)",
+    "title": "SRI 2022: Scientific Abstracts.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "news",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"SLC26A2\" OR \"Diastrophic dysplasia\" OR \"Achondrogenesis 1B\" OR \"Atelosteogenesis 2\" OR \"Multiple epiphyseal dysplasia 4\"",
+    "query.intr": "\"prostaglandin J2\" OR \"(5Z,13E,15S)-15-hydroxy-11-oxoprosta-5,9,13-trien-1-oic acid\" OR \"9-Deoxy-delta-9-pgd2\" OR \"9-Deoxy-delta-9-prostaglandin D2\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0e60210031a12b2ebb1fc1668f2481b403109a3fa4fa851f2b61c2d5959298ad",
+   "fetched_at_utc": "2026-11-20T17:48:42Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

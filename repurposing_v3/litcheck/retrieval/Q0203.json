@@ -1,0 +1,121 @@
+{
+ "pair_id": "Q0203",
+ "gene": "POMGNT1",
+ "intervention_id": "N:1030",
+ "intervention_name": "Glutaminyl-Histidyl-Lysine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q8WZA1",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2"
+   ],
+   "alternative_short": [
+    "GnT I.2"
+   ],
+   "recommended": "Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1",
+   "recommended_short": [
+    "POMGnT1"
+   ]
+  },
+  "gene_synonyms": [
+   "MGAT1.2"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3",
+   "Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3",
+   "Muscular dystrophy-dystroglycanopathy limb-girdle C3",
+   "Retinitis pigmentosa 76"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:162200",
+  "chebi_label": "Gln-His-Lys",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "POMGNT1",
+   "Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1",
+   "MGAT1.2",
+   "UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2",
+   "GnT I.2"
+  ],
+  "intervention_terms": [
+   "Glutaminyl-Histidyl-Lysine",
+   "(2S)-6-amino-2-[[(2S)-2-[[(2S)-2,5-diamino-5-oxopentanoyl]amino]-3-(1H-imidazol-5-yl)propanoyl]amino]hexanoic acid"
+  ],
+  "condition_terms": [
+   "POMGNT1",
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3",
+   "Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3",
+   "Muscular dystrophy-dystroglycanopathy limb-girdle C3",
+   "Retinitis pigmentosa 76"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"POMGNT1\" OR \"Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1\" OR \"MGAT1.2\" OR \"UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2\" OR \"GnT I.2\") AND TITLE_ABS:(\"Glutaminyl-Histidyl-Lysine\" OR \"(2S)-6-amino-2-[[(2S)-2-[[(2S)-2,5-diamino-5-oxopentanoyl]amino]-3-(1H-imidazol-5-yl)propanoyl]amino]hexanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e960dfbb369e86d97e869042c3f44ce4d557acdc296327622bc14d679b2148c1",
+   "fetched_at_utc": "2026-11-20T18:00:12Z"
+  },
+  "q2": {
+   "query": "(\"POMGNT1\" OR \"Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1\" OR \"MGAT1.2\" OR \"UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2\" OR \"GnT I.2\") AND (\"Glutaminyl-Histidyl-Lysine\" OR \"(2S)-6-amino-2-[[(2S)-2-[[(2S)-2,5-diamino-5-oxopentanoyl]amino]-3-(1H-imidazol-5-yl)propanoyl]amino]hexanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "f5a89e100b0af9201afb1cb4d504779178d4369a729fdfe2afb902fc1a56d1a1",
+   "fetched_at_utc": "2026-11-20T18:00:13Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"POMGNT1\" OR \"Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3\" OR \"Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3\" OR \"Muscular dystrophy-dystroglycanopathy limb-girdle C3\" OR \"Retinitis pigmentosa 76\"",
+    "query.intr": "\"Glutaminyl-Histidyl-Lysine\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0ab981f9dfcea59c8088e24bee1585cc34473f9b9a7e873bfdfbb39c2f4924e0",
+   "fetched_at_utc": "2026-11-20T18:00:13Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "(2S)-6-amino-2-[[(2S)-2-[[(2S)-2,5-diamino-5-oxopentanoyl]amino]-3-(1H-imidazol-5-yl)propanoyl]amino]hexanoic acid",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

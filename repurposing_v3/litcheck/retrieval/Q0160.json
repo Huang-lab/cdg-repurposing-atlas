@@ -1,0 +1,422 @@
+{
+ "pair_id": "Q0160",
+ "gene": "GANAB",
+ "intervention_id": "N:1023",
+ "intervention_name": "glucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q14697",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Alpha-glucosidase 2",
+    "Glucosidase II subunit alpha"
+   ],
+   "alternative_short": [],
+   "recommended": "Neutral alpha-glucosidase AB",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "G2AN",
+   "KIAA0088"
+  ],
+  "uniprot_disorders": [
+   "Polycystic kidney disease 3 with or without polycystic liver disease"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4167",
+  "chebi_label": "D-glucopyranose",
+  "equivalence_group": "D-glucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "GANAB",
+   "Neutral alpha-glucosidase AB",
+   "G2AN",
+   "KIAA0088",
+   "Alpha-glucosidase 2",
+   "Glucosidase II subunit alpha"
+  ],
+  "intervention_terms": [
+   "glucose",
+   "D-glucose",
+   "D-glucopyranose",
+   "dextrose",
+   "Capd",
+   "D-Glcp",
+   "Clintec",
+   "Rapilose",
+   "Dextrogel",
+   "Gambrosol"
+  ],
+  "condition_terms": [
+   "GANAB",
+   "Polycystic kidney disease 3 with or without polycystic liver disease"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GANAB\" OR \"Neutral alpha-glucosidase AB\" OR \"G2AN\" OR \"KIAA0088\" OR \"Alpha-glucosidase 2\" OR \"Glucosidase II subunit alpha\") AND TITLE_ABS:(\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 10,
+   "n_returned": 10,
+   "message": "",
+   "cache_key": "195992ca1265dd2475699c027464c36b72feb56fd5eb3c309786f43b2af949ca",
+   "fetched_at_utc": "2026-11-20T17:57:44Z"
+  },
+  "q2": {
+   "query": "(\"GANAB\" OR \"Neutral alpha-glucosidase AB\" OR \"G2AN\" OR \"KIAA0088\" OR \"Alpha-glucosidase 2\" OR \"Glucosidase II subunit alpha\") AND (\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 632,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "8dd1bb7ec83e096cdc0a47443c44c7cf4d4d59702271c2580cdff9559b6faf20",
+   "fetched_at_utc": "2026-11-20T17:57:45Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "40568278",
+    "pmid": "40568278",
+    "pmcid": "PMC12193748",
+    "doi": "10.7759/cureus.84852",
+    "year": "2025",
+    "first_publication_date": "2025-05-26",
+    "journal": "Cureus",
+    "title": "Molecular Docking and In Silico Predictive Analysis of Potential Herb-Drug Interactions Between Momordica charantia and Miglitol.",
+    "abstract": "Background Diabetes mellitus, particularly type 2 diabetes mellitus (T2DM), is a chronic metabolic disorder characterized by persistent hyperglycemia. Alpha-glucosidase inhibitors like miglitol delay carbohydrate absorption, thereby reducing postprandial glucose levels. Momordica charantia (bitter melon) has demonstrated hypoglycemic effects in various studies, yet its interactions with pharmaceutical antidiabetic agents remain poorly understood. This study investigates the molecular interactions between M. charantia phytoconstituents and miglitol's enzymatic targets using in silico methods. Methods An in silico approach was employed to assess potential herb-drug interactions between M. charantia and miglitol. Phytochemical screening identified 18 bioactive compounds from M. charantia that complied with Lipinski's Rule of Five, evaluated using SwissADME. Molecular docking was performed using AutoDock Tools (v1.5.7) to examine binding affinities between these phytoconstituents and key carbohydrate-metabolizing enzymes: lysosomal alpha-glucosidase (GAA), neutral alpha-glucosidases AB (GANAB) and C (GANC), maltase-glucoamylase (MGAM), and pancreatic alpha-amylase (AMY2A). The binding interactions were visualized using PyMOL and LigPlot+ to assess molecular stability. Results Molecular docking analysis revealed that charantin exhibited the highest binding affinity across all enzymes, particularly with neutral alpha-glucosidase AB (-12.4 kcal/mol) and maltase-glucoamylase (-12.6 kcal/mol), suggesting strong inhibitory potential. Other phytoconstituents, such as quercetin, luteolin, and kaempferol, also displayed moderate to high affinity, indicating possible synergistic effects. In contrast, compounds like cis-sabinol, myrtenol, and beta-sitosterol showed significantly weaker interactions. The binding interaction analysis confirmed stable hydrogen bonding and hydrophobic interactions between charantin and key enzymatic residues, reinforcing its role as a potent inhibitor of carbohydrate metabolism. Conclusion The study suggests that M. charantia phytoconstituents, particularly charantin, may enhance miglitol's effects by inhibiting the same carbohydrate-digesting enzymes. This could lead to increased glucose-lowering efficacy but also raises concerns about excessive inhibition, potentially resulting in postprandial hypoglycemia. These findings underscore the need for careful patient monitoring and dosage adjustments when combining M. charantia with alpha-glucosidase inhibitors. While molecular docking provides valuable insights, further in vitro and in vivo studies are essential to validate these computational predictions, assess bioavailability, and determine the clinical implications of M. charantia-miglitol co-administration.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42331437",
+    "pmid": "42331437",
+    "pmcid": "",
+    "doi": "10.1053/j.akdh.2025.12.003",
+    "year": "2026",
+    "first_publication_date": "2026-01-01",
+    "journal": "Advances in kidney disease and health",
+    "title": "Autosomal Dominant Polycystic Kidney Disease: Genetic Insights, Phenotypic Spectrum, and Advances in Prognosis and Treatment.",
+    "abstract": "Autosomal dominant polycystic kidney disease is a leading cause of inherited kidney failure, primarily due to pathogenic variants in PKD1 (80%) and PKD2 (15%), with rare contributions from genes like GANAB and DNAJB11. This review summarizes the understanding of autosomal dominant polycystic kidney disease's genetic and phenotypic diversity, emphasizing genotype-phenotype correlations that influence disease severity and progression. Truncating PKD1 variants are linked to earlier kidney failure (median onset in the fifth to sixth decade) and a faster estimated glomerular filtration rate decline (-4.7 to -1.44 mL/min/1.73 m2/year) than nontruncating variants or PKD2 variants. Atypical presentations, such as nonenlarged kidneys and absent family history, often relate to phenocopy genes or cases with no mutation detected, exhibiting milder phenotypes. Prognostic tools, such as the Mayo Imaging Classification and the Predicting Renal Outcomes in autosomal dominant polycystic kidney disease score, use height-adjusted total kidney volume in conjunction with clinical and genetic data to assess progression risk. Tolvaptan, the only disease-modifying therapy, slows total kidney volume growth and estimated glomerular filtration rate decline in rapidly progressing cases, although it may have adverse effects. Emerging therapies, like metformin and sodium-glucose co-transporter 2 inhibitors, are under investigation. This review highlights the importance of integrating genetic, imaging, and clinical data for personalized management of autosomal dominant polycystic kidney disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "35806376",
+    "pmid": "35806376",
+    "pmcid": "PMC9266668",
+    "doi": "10.3390/ijms23137373",
+    "year": "2022",
+    "first_publication_date": "2022-07-01",
+    "journal": "International journal of molecular sciences",
+    "title": "GANAB and N-Glycans Substrates Are Relevant in Human Physiology, Polycystic Pathology and Multiple Sclerosis: A Review.",
+    "abstract": "Glycans are one of the four fundamental macromolecular components of living matter, and they are highly regulated in the cell. Their functions are metabolic, structural and modulatory. In particular, ER resident N-glycans participate with the Glc3Man9GlcNAc2 highly conserved sequence, in protein folding process, where the physiological balance between glycosylation/deglycosylation on the innermost glucose residue takes place, according GANAB/UGGT concentration ratio. However, under abnormal conditions, the cell adapts to the glucose availability by adopting an aerobic or anaerobic regimen of glycolysis, or to external stimuli through internal or external recognition patterns, so it responds to pathogenic noxa with unfolded protein response (UPR). UPR can affect Multiple Sclerosis (MS) and several neurological and metabolic diseases via the BiP stress sensor, resulting in ATF6, PERK and IRE1 activation. Furthermore, the abnormal GANAB expression has been observed in MS, systemic lupus erythematous, male germinal epithelium and predisposed highly replicating cells of the kidney tubules and bile ducts. The latter is the case of Polycystic Liver Disease (PCLD) and Polycystic Kidney Disease (PCKD), where genetically induced GANAB loss affects polycystin-1 (PC1) and polycystin-2 (PC2), resulting in altered protein quality control and cyst formation phenomenon. Our topics resume the role of glycans in cell physiology, highlighting the N-glycans one, as a substrate of GANAB, which is an emerging key molecule in MS and other human pathologies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "37289586",
+    "pmid": "37289586",
+    "pmcid": "PMC10592444",
+    "doi": "10.1016/j.celrep.2023.112609",
+    "year": "2023",
+    "first_publication_date": "2023-06-07",
+    "journal": "Cell reports",
+    "title": "High-resolution structural-omics of human liver enzymes.",
+    "abstract": "We applied raw human liver microsome lysate to a holey carbon grid and used cryo-electron microscopy (cryo-EM) to define its composition. From this sample we identified and simultaneously determined high-resolution structural information for ten unique human liver enzymes involved in diverse cellular processes. Notably, we determined the structure of the endoplasmic bifunctional protein H6PD, where the N- and C-terminal domains independently possess glucose-6-phosphate dehydrogenase and 6-phosphogluconolactonase enzymatic activity, respectively. We also obtained the structure of heterodimeric human GANAB, an ER glycoprotein quality-control machinery that contains a catalytic α subunit and a noncatalytic β subunit. In addition, we observed a decameric peroxidase, PRDX4, which directly contacts a disulfide isomerase-related protein, ERp46. Structural data suggest that several glycosylations, bound endogenous compounds, and ions associate with these human liver enzymes. These results highlight the importance of cryo-EM in facilitating the elucidation of human organ proteomics at the atomic level.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "31669635",
+    "pmid": "31669635",
+    "pmcid": "",
+    "doi": "10.1016/j.gene.2019.144192",
+    "year": "2020",
+    "first_publication_date": "2019-10-26",
+    "journal": "Gene",
+    "title": "The in silico characterization of neutral alpha-glucosidase C (GANC) and its evolution from GANAB.",
+    "abstract": "In the Carbohydrate-Active enZymes database (CAZy) glycoside hydrolases (GHs) are classified presently into 156 GH families. In human, there are five known enzymes from the family GH31. Two (MGAM and SI) are intestinal glucosidases involved in saccharide digestion, the acidic glucosidase (GAA) is responsible for glycogen degradation in lysosomes and GANAB (glucosidase II) plays a role in the control of a proper protein folding in the endoplasmic reticulum. The fifth protein is called GANC. It is an α-glucosidase, which is able to release the terminal glucose from maltotriose and glycogen at neutral pH. Its subcellular localization and its physiological function have not been reported in scientific literature yet. Our phylogenetic analysis shows that GANC evolved in early vertebrates from the α-subunit of GANAB. We have thus used an in silico approach to identify changes leading from the α-subunit of GANAB to GANC. We have also searched for residues and regions, which are conserved and under influence of negative selection pressure and which could be important for the function of the enzymes. We have found three residues, which could be responsible for the difference in the substrate specificity reported between the α-subunit of GANAB and GANC. We have also retrieved expression and subcellular localization data, from the Human Protein Atlas database, which shows differences in the expression profiles between GANAB and GANC. Unlike GANAB, GANC seems to be expressed in the nucleoplasm and in the cytoplasm where it colocalizes with actin filaments. The signal sequence and the nuclear localization signal have also been analyzed.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "31037987",
+    "pmid": "31037987",
+    "pmcid": "PMC6768247",
+    "doi": "10.1080/21623945.2019.1608757",
+    "year": "2019",
+    "first_publication_date": "2019-12-01",
+    "journal": "Adipocyte",
+    "title": "Adipocyte abundances of CES1, CRYAB, ENO1 and GANAB are modified in-vitro by glucose restriction and are associated with cellular remodelling during weight regain.",
+    "abstract": "Long-term weight loss maintenance is a problem of overweight and obesity. Changes of gene expression during weight loss (WL) by calorie restriction (CR) are linked to the risk of weight regain (WR). However, detailed information on genes/proteins involved in the mechanism is still lacking. Therefore, we developed an in-vitro model system for glucose restriction (GR) and refeeding (RF) to uncover proteome differences between GR with RF vs normal feeding, of which we explored the relation with WR after WL. Human Simpson-Golabi-Behmel Syndrome cells were subjected to changing levels of glucose to mimic the condition of CR and RF. Proteome profiling was performed by liquid chromatography tandem mass spectrometry. This in-vitro model revealed 44 proteins differentially expressed after GR and RF versus feeding including proteins of the focal adhesions. Four proteins showed a persistent up- or down-regulation: liver carboxylesterase (CES1), mitochondrial superoxide dismutase [Mn] (SOD2), alpha-crystallin B-chain (CRYAB), alpha-enolase (ENO1). In-vivo weight loss-induced RNA expression changes linked CES1, CRYAB and ENO1 to WR. Moreover, of these 44 proteins, CES1 and glucosidase II alpha subunit (GANAB) during follow up correlated with WR. Correlation clustering of in-vivo protein expression data indicated an interaction of these proteins with structural components of the focal adhesions and cytoplasmic filaments in the adipocytes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "35896117",
+    "pmid": "35896117",
+    "pmcid": "PMC9388391",
+    "doi": "10.1016/j.ajhg.2022.06.013",
+    "year": "2022",
+    "first_publication_date": "2022-07-26",
+    "journal": "American journal of human genetics",
+    "title": "Monoallelic pathogenic ALG5 variants cause atypical polycystic kidney disease and interstitial fibrosis.",
+    "abstract": "Disorders of the autosomal dominant polycystic kidney disease (ADPKD) spectrum are characterized by the development of kidney cysts and progressive kidney function decline. PKD1 and PKD2, encoding polycystin (PC)1 and 2, are the two major genes associated with ADPKD; other genes include IFT140, GANAB, DNAJB11, and ALG9. Genetic testing remains inconclusive in ∼7% of the families. We performed whole-exome sequencing in a large multiplex genetically unresolved (GUR) family affected by ADPKD-like symptoms and identified a monoallelic frameshift variant (c.703_704delCA) in ALG5. ALG5 encodes an endoplasmic-reticulum-resident enzyme required for addition of glucose molecules to the assembling N-glycan precursors. To identify additional families, we screened a cohort of 1,213 families with ADPKD-like and/or autosomal-dominant tubulointerstitial kidney diseases (ADTKD), GUR (n = 137) or naive to genetic testing (n = 1,076), by targeted massively parallel sequencing, and we accessed Genomics England 100,000 Genomes Project data. Four additional families with pathogenic variants in ALG5 were identified. Clinical presentation was consistent in the 23 affected members, with non-enlarged cystic kidneys and few or no liver cysts; 8 subjects reached end-stage kidney disease from 62 to 91 years of age. We demonstrate that ALG5 haploinsufficiency is sufficient to alter the synthesis of the N-glycan chain in renal epithelial cells. We also show that ALG5 is required for PC1 maturation and membrane and ciliary localization and that heterozygous loss of ALG5 affects PC1 maturation. Overall, our results indicate that monoallelic variants of ALG5 lead to a disorder of the ADPKD-spectrum characterized by multiple small kidney cysts, progressive interstitial fibrosis, and kidney function decline.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "20954077",
+    "pmid": "20954077",
+    "pmcid": "",
+    "doi": "10.1080/15287394.2010.511575",
+    "year": "2010",
+    "first_publication_date": "2010-01-01",
+    "journal": "Journal of toxicology and environmental health. Part A",
+    "title": "Antidiabetic effects and gene expression profiling in obese mice treated with Isaria sinclairii over a 6-month period.",
+    "abstract": "The molecular mechanisms underlying the glucose-lowering effects of Isaria sinclairii (Cicada Dongchunghacho), a fungus cultured on silkworm, are not fully elucidated. Thus the glucose-lowering effects of I. sinclairii as potential an antidiabetic agent were investigated in C57BL/6 obese (ob/ob) mice over a 6-mo period. For a period of 26 wk, ob mice were administered either 5 or 10% (w/w) I. sinclairii powder (IS), 10% dry mulberry leaf powder (ML), or 10% silkworm (SW) powder in the standard diet while a control group received only standard diet. The ML and SW preparations served as positive controls. Isaria sinclairii at 10% in the diet was more effective in reducing body weight compared to 10% ML, 10% SW, or 5% I. sinclairii. The fall in blood glucose levels in the groups treated for 26 wk was greater in both IS groups at 1 mo compared to ML or SW but equal in all groups at 6 mo. Microarray analyses were performed with a mouse 7.4K cDNA clone set array to identify the gene-expression profiles for the IS-, ML-, and SW-exposed ob mouse liver. The 10% IS group, compared to control, showed that 15 genes including glucokinase (Gk-rs1) and LDL receptor relating protein 1 were upregulated and 12 genes including cell translocation gene2 (antiproliferative) and hydroxyprostaglandin dehydrogenase (Hpgd 15) were downregulated. Upregulation of Gk-rs 1 and downregulation of Hpgd 15 were previously shown to occur in drug-induced suppression of diabetes. With ML, Lepr (leptin receptor), Pik3cb (phosphatidylinositol 3-kinase), and Prodh (proline dehydrogenase), related to suppression of diabetes, were upregulated. In the case of SW, the enzymes (G2an, alpha glucosidase 2) and Mmp9 (matrix metalloproteinase 9) involved in elevation of blood glucose levels were both downregulated. Data suggest that I. sinclarii is effective in lowering blood glucose due to the upregulation of glucokinase (Gk-rs1) and downregulation of hydroxyprostaglandin dehydrogenase (Hpgd 15), both associated with suppression of diabetes, indicating that microarray analysis is a useful tool to assess pharmacological potency of therapeutic compounds.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "29729432",
+    "pmid": "29729432",
+    "pmcid": "",
+    "doi": "10.1016/j.jprot.2018.04.033",
+    "year": "2018",
+    "first_publication_date": "2018-05-02",
+    "journal": "Journal of proteomics",
+    "title": "Quantitative proteomics and biochemical analyses reveal the role of endoplasmin in the regulation of the expression and secretion of A Disintegrin And Metalloproteinase 12.",
+    "abstract": "A Disintegrin And Metalloproteinase 12 (ADAM12) is highly expressed in multiple cancers such as breast and cervical cancers and its high expression reduces the overall patient survival rate. ADAM12 has two major splicing variants, the long membrane-anchored form ADAM12L and the short secreted form ADAM12S. However, how they are regulated and whether they are modulated similarly or differently in cells are not clear. Here, we use affinity purification and mass spectrometry to identify the ADAM12S-interacting proteins. Spectral counting and MaxQuant label-free quantification reveal that ADAM12S but not ADAM12L specifically interacts with a subset of endoplasmic reticulum proteins, such as endoplasmin (GRP94), 78 kDa glucose-regulated protein (GRP78), and UDP-glucose:glycoprotein glucosyltransferase I (UGGT1), that regulate the folding and processing of secreted proteins. Further biochemical experiments validate the interaction between ADAM12S and several of its interacting proteins. Computational docking analysis demonstrates that GRP94 preferentially interacts with ADAM12S over ADAM12L. The data also suggest that both the protein expression level and the secretion of ADAM12S are regulated by GRP94 expression and knockdown. Our results reveal a link between these two proteins that are highly expressed in cancer cells. Furthermore, our studies define a new ADAM12S-specific regulator that may contribute to the cancer development. Significance A Disintegrin And Metalloproteinase 12 (ADAM12) is highly expressed in many cancers such as lung, breast, and cervical cancers. ADAM12 has two major splicing variants, the long membrane-anchored form ADAM12L and the short secreted form ADAM12S. However, how they are regulated and whether they are modulated similarly or differently are not completely understood. We use affinity purification and label-free quantitative proteomics to identify the ADAM12S-interacting proteins. Our results reveal that ADAM12S specifically interacts with a subset of endoplasmic reticulum proteins, including endoplasmin (GRP94), UDP-glucose:glycoprotein glucosyltransferase I (UGGT1), and neutral α-glucosidase AB (GANAB). Computer modeling reveals that ADAM12S interacts with the surface amino acids of GRP94 more strongly than ADAM12L. Biochemical experiments further reveal that GRP94 regulates both the protein level and the secretion of ADAM12S. Database mining finds that both GRP94 and ADAM12 are highly expressed in multiple cancers and their high expression is correlated with poor patient survival rate. Taken together, our work discovers a new upstream regulator for ADAM12S, which may contribute to its distinct functions in the regulation of the migration and invasion of cancer cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "7018580",
+    "pmid": "7018580",
+    "pmcid": "",
+    "doi": "10.1016/0005-2744(81)90295-3",
+    "year": "1981",
+    "first_publication_date": "1981-04-01",
+    "journal": "Biochimica et biophysica acta",
+    "title": "Characterization of neutral isozymes of human alpha-glucosidase: differences in substrate specificity, molecular weight and electrophoretic mobility.",
+    "abstract": "We have previously defined two isozymes of neutral alpha-glucosidase (alpha-D-glucoside glucohydrolase, EC 3.2.1.20) on the basis of differences in electrophoretic mobility and designated these neutral alpha-glucosidase AB and alpha-glucosidase C (Swallow, D.M., Corney, G., Harris, H. and Hirschhorn, R. (1975) Ann. Hum. Gen. 38, 391-406). We now describe differences between the two isozymes with respect to molecular weight, solubility in (NH4)2SO4, glycosylation, isoelectric point and substrate specificities. Neutral alpha-glucosidase C is precipitable in 40-60% (NH4)2SO4, has a molecular weight of 92 000, an isoelectric point of 5.5 and releases glucose from glycogen as well as from low molecular weight artificial and natural substrates containing alpha 1-4 glucosidic linkages. Neutral alpha-glucosidase AB precipitates at 0-40% (NH4)2SO4, binds to concanavalin A, has a molecular weight of greater than 150 000, and does not utilize alpha 1-4 linked glucose substrates larger than a disaccharide. Neutral alpha-glucosidase AB migrates more rapidly to the anode than alpha-glucosidase C when agarose, Cellogel, acrylamide or starch are used as support media. Both isozymes are equally inhibited by Zn2+.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41441336",
+    "pmid": "41441336",
+    "pmcid": "PMC12736457",
+    "doi": "10.3390/proteomes13040065",
+    "year": "2025",
+    "first_publication_date": "2025-12-10",
+    "journal": "Proteomes",
+    "title": "Proteomic Profiling of Non-Muscle Invasive Bladder Cancer Reveals Stage-Specific Molecular Signatures and Prognostic Biomarkers.",
+    "abstract": "Background: Non-muscle invasive bladder cancer (NMIBC) comprises high-grade (HG) and low-grade (LG) variants, classified by aggressiveness, recurrence risk, and stage-either non-invasive (pTa) or invading the lamina propria (pT1). Cystoscopy remains the diagnostic gold standard, with no less-invasive alternatives, while molecular mechanisms driving tumorigenesis and treatment response are poorly understood. Methods: To address this gap, we conducted a preliminary top-down proteomic study on fresh biopsies from pTa-LG and pT1-HG NMIBC at initial diagnosis to identify molecular differences and potential prognostic biomarkers. Results: Distinct protein profiles were observed between stages. Highly abundant proteins in pT1-HG were associated with nitric oxide biosynthesis, signal transduction, inhibition of apoptosis, protein folding, and immune response. Proteins of low abundance were related to cellular localization, cytoskeleton organization, cell adhesion, phagocytosis, and tissue development. Notably, multiple proteoforms of PDC6I/ALIX, a protein implicated in the regulation of apoptosis, proliferation, and PD-L1 surface presentation, were significantly downregulated in pT1-HG tumors. Furthermore, the abundance of proteins such as GANAB, GALE, THIC, SEPT8, and MYDGF/C19orf10 correlated with tumor size, suggesting their potential as prognostic biomarkers. Conclusions: These proteins, taken together, indicate that they may serve as valuable prognostic markers, offering a path toward more personalized management of NMIBC beyond the traditional one-size-fits-all approach.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42258751",
+    "pmid": "42258751",
+    "pmcid": "PMC13293572",
+    "doi": "10.1172/jci.insight.203262",
+    "year": "2026",
+    "first_publication_date": "2026-06-08",
+    "journal": "JCI insight",
+    "title": "Endoplasmic reticulum-resident α-glucosidase II drives non-small cell lung cancer progression via regulation of secretory glycoproteins.",
+    "abstract": "Non-small cell lung cancer (NSCLC) remains a leading cause of cancer-related mortality worldwide, yet its molecular drivers are not fully defined. Emerging evidence highlights the importance of tumor-stroma interactions mediated by secreted glycoproteins. However, the mechanisms by which cancer cells regulate the secretion of these protumorigenic proteins remain largely unknown. Endoplasmic reticulum-resident (ER-resident) N-glycan-processing enzymes regulate proper protein folding, a prerequisite for glycoproteins to exit the ER and undergo secretion. By evaluating their prognostic significance in lung tumors and conducting functional screening in lung cancer cells, we identify α-glucosidase II (α-Glc II) as a key regulator of NSCLC progression. α-Glc II promotes tumor growth and dissemination in a glucosidase activity-dependent manner in orthotopic mouse lung tumor model. Genetic disruption of α-Glc II induced ER stress and reduced cell proliferation and motility. Mechanistically, α-Glc II-mediated N-glycan modification regulated the ER-to-Golgi trafficking and secretion of specific oncogenic glycoproteins, including lysyl hydroxylase 2 (LH2), Tissue Inhibitor of Metalloproteinase 1 (TIMP1), and TGF-β, which are known to be associated with extracellular matrix remodeling. These findings uncover a role for ER glycosylation machinery in shaping the NSCLC secretome and highlight α-Glc II as a potential therapeutic target.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41745916",
+    "pmid": "41745916",
+    "pmcid": "PMC12945069",
+    "doi": "10.3390/vetsci13020122",
+    "year": "2026",
+    "first_publication_date": "2026-01-27",
+    "journal": "Veterinary sciences",
+    "title": "Serum α-Glucosidase Activity as a New Parameter of Negative Energy Balance in Dairy Cows.",
+    "abstract": "Enzymes of the α-glucosidase group cleave α-D-glucose from the non-reducing end of short oligosaccharides. They contribute to carbohydrate digestion as maltase-glucoamylase in the intestinal brush border and as neutral α-glucosidase in other tissues. Neutral α-glucosidase is also active in blood, but little is known about its relevance as an indicator of the body's metabolic state. Therefore, we proved whether the α-glucosidase activity level in blood does reflect the state of negative energy balance (NEB). As NEB commonly occurs in dairy cows around calving, our study included blood (serum, plasma) samples of 73 Holstein Friesian cows collected ±14 d to parturition. After the establishment and characterization of a fast and low-cost activity assay, these blood samples were analyzed for α-glucosidase compared to known NEB biomarkers. This analysis revealed the lowest α-glucosidase activity 5 d post partum (-25% compared to 14 d ante partum) by using two different α-glucosidase substrates. The reduced activity recovered 14 d post partum; however, the degree of recovery depended inversely on the number of parities. In this regard, α-glucosidase activity changed peripartum in line with known biomarkers (e.g., NEFA, IGF-1, glucose). In conclusion, the α-glucosidase activity is a new and easily detectable blood parameter of NEB in dairy cows.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41774594",
+    "pmid": "41774594",
+    "pmcid": "PMC13135869",
+    "doi": "10.1159/000551274",
+    "year": "2026",
+    "first_publication_date": "2026-03-03",
+    "journal": "Nephron",
+    "title": "Characterization of Kidney and Liver Cystic Phenotype Associated with GANAB Using Advanced Imaging Biomarkers.",
+    "abstract": "Background Monoallelic pathogenic variants in GANAB cause autosomal dominant cystic kidney and liver disease, but quantitative imaging phenotypes remain incompletely defined. Methods We performed a retrospective study of 16 individuals with GANAB variants and available abdominal imaging. Deep learning-based cyst segmentation quantified kidney and liver volumes and cyst metrics, including height-adjusted total kidney volume (htTKV), height-adjusted total liver volume, total cyst number (TCN), and height-adjusted total cyst volume. Results Hepatic involvement was common, with polycystic liver disease present in most individuals with varying severity (liver TCN range 22-219). Kidney involvement was more heterogeneous (htTKV range 153-858 mL/m; kidney TCN range 3-42). Individuals with kidney TCN <20 had preserved kidney function and slower annual estimated glomerular filtration rate (eGFR) decline (median -1.68 mL/min/1.73 m2) compared with those with kidney TCN ≥20 (-2.8 mL/min/1.73 m2/year); no individual progressed to kidney failure during follow-up. Hypertension occurred in 50%. Intracranial aneurysms were identified in 3 of 6 screened individuals, including two from a family with known aneurysmal disease. Conclusions Quantitative imaging reveals a phenotypic spectrum in ADPKD-GANAB, ranging from liver-predominant cystic disease with minimal kidney involvement to a phenotype with higher kidney cyst burden and faster eGFR decline. Establishing robust genotype-phenotype relationships in this rare disease will require larger, aggregated cohorts with standardized imaging and systemic extrarenal screening.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42289726",
+    "pmid": "42289726",
+    "pmcid": "PMC13491816",
+    "doi": "10.1186/s13578-026-01607-x",
+    "year": "2026",
+    "first_publication_date": "2026-06-14",
+    "journal": "Cell & bioscience",
+    "title": "CALR-dependent endoplasmic reticulum N-glycoprotein maturation promotes Japanese encephalitis virus entry and replication.",
+    "abstract": "The endoplasmic reticulum (ER) chaperone machinery participates in multiple stages of viral infection, from entry through assembly and release. However, how ER-resident quality-control mechanisms shape cellular permissiveness to Japanese encephalitis virus (JEV) remains unclear. Here, we identify the ER-resident chaperone calreticulin (CALR) as a key host factor that promotes cellular permissiveness to JEV infection. CRISPR/Cas9-mediated knockout of CALR markedly reduces JEV attachment, internalization, and productive replication. Mechanistically, CALR depletion disrupts N-linked glycosylation homeostasis and selectively reduces the abundance of the integrin subunit ITGA3 through an ER glycan-dependent maturation checkpoint. Glycomic analysis revealed accumulation of immature N-glycan precursors, indicating compromised N-glycoprotein maturation. In parallel, CALR deficiency markedly reduced the abundance of the viral envelope (E) glycoprotein, suggesting that CALR plays a dual role in shaping host permissiveness and supporting viral glycoprotein biogenesis. Together, these results identify CALR as a central regulator of a replication-permissive ER glycoprotein maturation state that supports both ITGA3-associated cellular adhesion and efficient viral E protein biogenesis, thereby supporting JEV replication. Our findings highlight the calnexin/calreticulin (CANX/CALR)-dependent N-glycosylation axis as a potential host-directed target for antiviral strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GANAB\" OR \"Polycystic kidney disease 3 with or without polycystic liver disease\"",
+    "query.intr": "\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "f867799450355c62fac60767c1f29f2520a3519173ef59762e0cc0c887ee207d",
+   "fetched_at_utc": "2026-11-20T17:57:45Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

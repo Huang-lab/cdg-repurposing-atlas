@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0001",
+ "gene": "G6PC3",
+ "intervention_id": "N:1028",
+ "intervention_name": "glutamate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9BUM1",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Glucose-6-phosphatase beta",
+    "Ubiquitous glucose-6-phosphatase catalytic subunit-related protein"
+   ],
+   "alternative_short": [
+    "G6Pase-beta"
+   ],
+   "recommended": "Glucose-6-phosphatase 3",
+   "recommended_short": [
+    "G-6-Pase 3",
+    "G6Pase 3"
+   ]
+  },
+  "gene_synonyms": [
+   "UGRP"
+  ],
+  "uniprot_disorders": [
+   "Neutropenia, severe congenital 4, autosomal recessive",
+   "Dursun syndrome"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16015",
+  "chebi_label": "L-glutamic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "G6PC3",
+   "Glucose-6-phosphatase 3",
+   "UGRP",
+   "G-6-Pase 3",
+   "G6Pase 3",
+   "Glucose-6-phosphatase beta",
+   "Ubiquitous glucose-6-phosphatase catalytic subunit-related protein",
+   "G6Pase-beta"
+  ],
+  "intervention_terms": [
+   "glutamate",
+   "L-glutamic acid",
+   "glutamic acid",
+   "acido glutamico",
+   "acide glutamique",
+   "L-Glutaminsaeure",
+   "acidum glutamicum",
+   "L-Glutaminic acid",
+   "(2S)-2-aminopentanedioic acid"
+  ],
+  "condition_terms": [
+   "G6PC3",
+   "Neutropenia, severe congenital 4, autosomal recessive",
+   "Dursun syndrome"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"G6PC3\" OR \"Glucose-6-phosphatase 3\" OR \"UGRP\" OR \"G-6-Pase 3\" OR \"G6Pase 3\" OR \"Glucose-6-phosphatase beta\" OR \"Ubiquitous glucose-6-phosphatase catalytic subunit-related protein\" OR \"G6Pase-beta\") AND TITLE_ABS:(\"glutamate\" OR \"L-glutamic acid\" OR \"glutamic acid\" OR \"acido glutamico\" OR \"acide glutamique\" OR \"L-Glutaminsaeure\" OR \"acidum glutamicum\" OR \"L-Glutaminic acid\" OR \"(2S)-2-aminopentanedioic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "07b43d92626af641fb1f89cc66a39518cd364dafeaa48144e0cdda6b172aa8f8",
+   "fetched_at_utc": "2026-11-20T17:47:36Z"
+  },
+  "q2": {
+   "query": "(\"G6PC3\" OR \"Glucose-6-phosphatase 3\" OR \"UGRP\" OR \"G-6-Pase 3\" OR \"G6Pase 3\" OR \"Glucose-6-phosphatase beta\" OR \"Ubiquitous glucose-6-phosphatase catalytic subunit-related protein\" OR \"G6Pase-beta\") AND (\"glutamate\" OR \"L-glutamic acid\" OR \"glutamic acid\" OR \"acido glutamico\" OR \"acide glutamique\" OR \"L-Glutaminsaeure\" OR \"acidum glutamicum\" OR \"L-Glutaminic acid\" OR \"(2S)-2-aminopentanedioic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 229,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "ed1ea6500dd8e77674668076c80e42faf4c41f680bbc1b1c7b8314a4ce89b0a0",
+   "fetched_at_utc": "2026-11-20T17:47:38Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "40132240",
+    "pmid": "40132240",
+    "pmcid": "PMC12146067",
+    "doi": "10.1016/j.npep.2025.102519",
+    "year": "2025",
+    "first_publication_date": "2025-03-18",
+    "journal": "Neuropeptides",
+    "title": "Astrocyte glucose-6-phosphatase-Beta regulates ventromedial hypothalamic nucleus glucose counterregulatory neurotransmission and systemic hormone profiles.",
+    "abstract": "Brain astrocytes generate free glucose at the conclusion of glycogenolysis or gluconeogenesis by glucose-6-phosphatase-beta (Glc-6-Pase-β) hydrolytic action. Astrocytes shape ventromedial hypothalamic nucleus (VMN) control of glucose counterregulation via lactate provision, yet possible effects of astrocyte endogenous glucose production are unknown. Current research investigated eu- and hypoglycemic patterns of VMN neuron counterregulatory neurotransmitter marker protein expression and counterregulatory hormone secretion following in vivo VMN astrocyte Glc-6-Pase-β gene-knockdown. Gene-silencing caused reductions in VMN astrocyte Glc-6-Pase-β protein expression and tissue glycogen and glucose content. Hypoglycemic suppression (dorsomedial VMN; VMNdm) or augmentation (ventrolateral VMN; VMNvl) of glycogen involves Glc-6-Pase-β -independent versus -dependent mechanisms, respectively. siRNA pretreatment reversed hypoglycemic down-regulation of VMNdm glucose levels and intensified up-regulated VMNvl glucose accumulation. Glc-6-Pase-β gene-knockdown correspondingly suppressed or enhanced baseline expression of glutamate decarboxylase65/67 (GAD) and neuronal nitric oxide synthase (nNOS), protein markers for the counterregulation-inhibiting or -enhancing neurochemicals γ-aminobutyric acid and nitric oxide. Glc-6-Pase-β siRNA pretreatment did not alter hypoglycemic suppression of VMN GAD protein but reversed (VMNdm) or amplified (VMNvl) nNOS up-regulation. VMN Glc-6-Pase-β gene-silencing attenuated hypoglycemic patterns of corticosterone and growth hormone secretion and enhanced glucagon release. In summary, data provide unique evidence that VMN Glc-6-Pase-β activity affects glucose counterregulation. Outcomes document astrocyte Glc-6-Pase-β control of VMN glucose and glycogen accumulation as well as VMN neuron counterregulatory neurotransmission. Further research is warranted to identify Glc-6-Pase-β - mediated adjustments in astrocyte glucose metabolism that affect VMN GABAergic and/or nitrergic signaling within the brain glucostatic circuitry.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "9139453",
+    "pmid": "9139453",
+    "pmcid": "",
+    "doi": "",
+    "year": "1996",
+    "first_publication_date": "1996-07-01",
+    "journal": "Voprosy meditsinskoi khimii",
+    "title": "[Experimental study of the effect of formaldehyde during embryogenesis on the activity of rat liver enzyme systems in ontogenesis].",
+    "abstract": "The pregnant rats were treated with formaldehyde (0.5 mg/kg daily per os) during whole period of pregnancy. The activity of cytochrome-c-oxidase, malate dehydrogenase, nucleotidase, glucose-6-phosphatase, beta-glucuronidase, N-acetyl-beta-glucosaminidase, beta-galactosidase, H(+)-ATPase, glutamate dehydrogenase, NAD- and NADP-isocitrate dehydrogenase, fructose-bisphosphate aldolase, glucose-6-phosphate dehydrogenase and content of protein in liver celts of offsprings (newborns, 2 weeks age and 2 months age) were studied. It was shown differences in development enzyme systems of control and experimental animals during ontogenesis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "English Abstract"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42991133",
+    "pmid": "42991133",
+    "pmcid": "PMC13736471",
+    "doi": "10.1186/s44494-026-00008-8",
+    "year": "2026",
+    "first_publication_date": "2026-11-04",
+    "journal": "Uterine research",
+    "title": "The effects of diet-induced obesity on glucose metabolism in the mouse endometrium.",
+    "abstract": "Background Embryo transfer studies in women with high BMI show lower implantation rates, indicating impaired uterine function. Most mouse studies using diet-induced obesity (DIO) do not characterize the metabolomic phenotype in their models. Additionally, studies usually focus on implantation sites, ignoring the role of the epithelium in supporting embryo development. At proestrus, the uterine epithelium metabolizes glucose for its own needs and stores glycogen to support embryo development after mating. Our objectives were to (1) thoroughly characterize systemic metabolism in a long-term DIO mouse model, and (2) determine how DIO affects glucose metabolism in the uterine epithelium at proestrus. Methods and results Mice were randomly assigned to one of three experimental diets (10%, 45%, or 60% kcal from fat) and fed ad libitum. Both high-fat diet (HFD) groups progressively increased in body mass and glucose intolerance during the course of the experiment. After 18 weeks, the mice were sacrificed at proestrus. In serum, gas chromatography-mass spectrometry (GC-MS) showed that HFDs altered the levels of 23 metabolites (P<0.05). Analysis of these metabolites showed enrichment in pathways related to lipids, glucose, and energy metabolism. Confirming that the HFD mice were insulin-resistant, liver glycogen stores decreased, while hepatic triglyceride levels were increased in the 60% fat group, in agreement with observations in obese people. In contrast, effects on the uterus were minimal. There was no difference in immunostaining in the uterus for the glycolytic enzymes PKM2 and PFKM. There was no difference in the glycogen levels or immunostaining for glycogen-metabolizing enzymes in the endometrium. Additionally, immunostaining for phospho-IRS and phospho-AKT in the uterine epithelium was similar across groups, indicating no change in AKT signaling in fasted mice. GC-MS analysis of the uterus found alterations in only 10 metabolites in the 60% fat group relative to the 10% fat group (P<0.05). Analysis of those metabolites found 4 pathways to be significantly enriched-glycosaminoglycan biosynthesis, mannose type O-glycan biosynthesis, linoleic acid metabolism, and purine metabolism. Conclusion Our DIO model resulted in systemic traits indicative of insulin resistance. However, obesity had a minimal effect on glucose metabolism in the endometrium at proestrus. Supplementary information The online version contains supplementary material available at https://doi.org/10.1186/s44494-026-00008-8.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40565262",
+    "pmid": "40565262",
+    "pmcid": "PMC12192742",
+    "doi": "10.3390/ijms26125798",
+    "year": "2025",
+    "first_publication_date": "2025-06-17",
+    "journal": "International journal of molecular sciences",
+    "title": "Integrated Multi-Omics Analysis Reveals the Mechanisms of Intestinal Cell Injury Under Different Levels of Heat Stress.",
+    "abstract": "Given the escalating global temperatures and the consequent exacerbation of heat stress, dietary interventions have emerged as a promising therapeutic strategy. The gastrointestinal tract, being exquisitely sensitive to thermal challenges, revealing the underlying mechanisms of intestinal cell injury under high temperature, is essential for developing strategies to prevent heat stress. Here, we integrated metabolomic and transcriptomic analyses to investigate the metabolic and genetic changes in murine intestinal cells in response to different levels of heat stress. The results identified the PI3k-Akt-FoxO pathway as the major heat stress regulatory pathway Kin MODE-K cells. The possible regulatory mechanism is to reduce the expression of the FoxO gene through the downstream phosphorylation of PI3K under the stimulation of growth factors such as INS, IGF1 and TGF-β. Then, through acetylation modification, it regulates the expression of the Gadd45 gene, promotes the expression of p19 and BNIP3 genes, and inhibits the expression of the ATG8 gene, thus inducing apoptosis to remove cells that cannot be repaired. It also promotes cyclinB, PLK, and Bcl-6 gene expression in cells surrounding apoptotic cells to inhibit apoptosis. It promotes the expression of RAG1/2 to enhance cellular immunity and regulates the G6pc gene to maintain the homeostasis of glycogen metabolism and glucose under heat stress. Our findings provide a basis for the regulation of intestinal cell damage due to heat stress through dietary interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41081320",
+    "pmid": "41081320",
+    "pmcid": "PMC12519583",
+    "doi": "10.1080/01652176.2025.2570471",
+    "year": "2025",
+    "first_publication_date": "2025-10-13",
+    "journal": "The veterinary quarterly",
+    "title": "Glucose-6-phosphatase catalytic subunit 3 enhances host resistance to porcine epidemic diarrhea virus through regulating glycolysis/gluconeogenesis.",
+    "abstract": "Porcine epidemic diarrhea virus (PEDV) causes a highly contagious disease in pigs, and the intricacies of its host-pathogen interactions require further elucidation. Chinese Min piglets, known for their superior resistance to stress and disease, were compared with Yorkshire piglets to investigate breed-specific resistance mechanisms. We established PEDV infection models in both breeds and analyzed differences by assessing cytokine levels, viral loads, and histological changes in jejunal tissues. Transcriptomic analysis of jejunal tissues identified 5422 differentially expressed (DE) protein-coding genes (PCGs) and 1999 DE long non-coding RNAs (lncRNAs) between the two pig breeds. Functional annotation revealed that Yorkshire piglets exhibited upregulation of inflammatory and apoptotic pathways, whereas Chinese Min piglets displayed strong inflammatory responses and enhanced mucosal immunity. Notably, glucose-6-phosphatase catalytic subunit 3 (G6PC3) expression was significantly higher in Chinese Min piglets than in Yorkshire piglets. Knockdown of G6PC3 in the intestinal porcine epithelial cell line J2 (IPEC-J2) resulted in increased PEDV replication and decreased expression of immune-related genes involved in the glycolysis/gluconeogenesis metabolism pathway. These findings highlight the distinct immune responses of Chinese Min and Yorkshire piglets to PEDV infection, and identify key PCGs and lncRNAs associated with PEDV immunity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42627920",
+    "pmid": "42627920",
+    "pmcid": "PMC13496201",
+    "doi": "10.1126/sciadv.aeb8744",
+    "year": "2026",
+    "first_publication_date": "2026-08-21",
+    "journal": "Science advances",
+    "title": "Constitutively active glucagon receptor (GCGR) physiologically regulates body temperature in lizards.",
+    "abstract": "Endotherms use complex internal mechanisms to maintain a steady body temperature, whereas ectotherms rely on environmental factors and behaviors for thermoregulation. Certain ectothermic animals, like some lizards, can also physiologically regulate their body temperature to some extent, with interspecies variations in thermoregulatory capacity under low-temperature conditions. However, the molecular mechanisms underlying this physiological regulation have remained unclear since its discovery about 80 years ago. Here, we reveal that the hepatic expression of constitutively active glucagon receptor (GCGR) in lizards, particularly in iguana, correlated with their thermoregulatory capacity when kept at low temperatures. When Pogona vitticeps and Phrynocephalus vlangalii with thermoregulatory capacity were treated with short hairpin RNA-GCGR or GCGR antagonist, their body temperatures dropped, and the expression of genes related to energy metabolism and respiratory metabolic rate was down-regulated. In contrast, Eremias argus, lacking thermoregulatory ability, revealed low hepatic GCGR expression. Overexpression of P. vitticeps GCGR (pvGCGR) in the liver of E. argus increased body temperature and enhanced energy metabolism. Furthermore, in mice with reduced thermoregulatory ability by chlorpromazine administration, overexpression of constitutively active GCGR ligand-independently increased body temperature under cold conditions. In conclusion, constitutively active GCGR drives the physiological thermoregulation in lizards, and our study offered previously unidentified insights into expression regulation of constitutively active GPCR into physiological adaptations responding to environmental changes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42367230",
+    "pmid": "42367230",
+    "pmcid": "PMC13305143",
+    "doi": "10.1155/anu/7599690",
+    "year": "2026",
+    "first_publication_date": "2026-06-25",
+    "journal": "Aquaculture nutrition",
+    "title": "Metabolic Responses to Cyclic Fasting in Juvenile Turbot (Scophthalmus maximus).",
+    "abstract": "Feed accounts for the majority of aquaculture production costs, making strategies that reduce feed input without compromising growth economically attractive. This 72-day study evaluated the effects of cyclic fasting regimens on growth, body composition, and liver transcriptome in juvenile turbot (initial body weight 5.54 g). Fish were assigned to a control group (CON) (continuously fed) and three cyclic fasting groups: fasting for 1 day followed by refeeding for 3 days (FT1RF3), fasting for 2 days followed by refeeding for 6 days (FT2RF6), and fasting for 3 days followed by refeeding for 9 days (FT3RF9). The FT1RF3 regimen showed potential for inducing compensatory growth, with final body weight comparable to that of the CON and a numerically lower feed conversion ratio. Minimal differences in protein, amino acid, and fatty acid compositions were observed across groups. FT1RF3 was associated with broad metabolic suppression, enhanced fatty acid utilization, heightened innate immune preparedness, and promotion of cellular renewal. In contrast, FT2RF6 and FT3RF9 resulted in systemic lipid accumulation and numerically lower final body weights, with the metabolic strategy appearing to shift toward survival-oriented energy storage at the expense of somatic growth. Overall, juvenile turbot exhibited period-dependent responses to fasting: FT1RF3 showed potential for inducing compensatory growth through metabolic adaptation, whereas fasting for 2-3 days suggested a tendency toward metabolic dysfunction and growth suppression. These findings provide a scientific basis for applying cyclic fasting regimens in aquaculture, with fasting durations tailored to fish developmental stages.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39959169",
+    "pmid": "39959169",
+    "pmcid": "PMC11829784",
+    "doi": "",
+    "year": "2024",
+    "first_publication_date": "2024-11-10",
+    "journal": "Molecular vision",
+    "title": "Global mapping of BMAL1 protein-DNA interactions in human retinal Müller cells.",
+    "abstract": "The circadian clock, a conserved biologic timekeeping mechanism, is pivotal in orchestrating rhythmic physiologic processes. While extensively studied in the central clock, the involvement of BMAL1 in peripheral clocks, particularly in human Müller cells, remains underexplored. Müller cells, critical for retinal homeostasis, may unveil novel insights into circadian regulation. Employing ChIP-sequencing, we comprehensively mapped BMAL1 binding sites in human Müller cells. The analysis identified 275 reproducible peaks, with predominant distribution across promoters (26.6%), intronic (26.3%), and intergenic (22.1%) regions, with 80% of these confident peaks linked to protein-coding genes. Differential peak analysis revealed 89 unique genes significantly enriched with BMAL1 sites in their promoters, while functional enrichment of the associated genes indicated key biologic processes such as circadian regulation of gene expression, photoperiodism, and glucocorticoid receptor signaling pathway regulation. Motif analysis revealed a highly conserved 6-nucleotide motif, CACGTG, appearing in 89.09% of the peaks. Analysis of the binding sites across genomic regions highlighted the robust BMAL1 binding, further confirmed by qPCR validation of circadian targets such as G6PC3, CIART, PER1, and TXNIP, which are critical for Müller cell health, along with SHMT2 and MALAT1, which have emerged as novel genes that may have implications for Müller cell health. Our findings unveil the regulatory landscape of BMAL1 in Müller cells, contributing to a broader understanding of the clock-mediated mechanism in ocular tissues. These insights hold therapeutic potential for circadian-related retinal diseases, presenting avenues for chronotherapeutic interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40405192",
+    "pmid": "40405192",
+    "pmcid": "PMC12096513",
+    "doi": "10.1186/s12986-025-00938-9",
+    "year": "2025",
+    "first_publication_date": "2025-05-22",
+    "journal": "Nutrition & metabolism",
+    "title": "Multi-omics analysis reveals Lactobacillus and Indolelactic acid involved in small intestinal adaptation of piglet with short bowel syndrome.",
+    "abstract": "Background Short bowel syndrome (SBS) is a condition characterized by malabsorption that occurs when a patient loses a significant amount of bowel length or function, often necessitating lifelong parenteral nutrition support. This study utilized multi-omics analysis to investigate alterations in gut microbiota, metabolism, and transcriptome during the progression of intestinal adaptation in SBS using a piglet model. Methods We established a model of SBS in Bama mini piglets by performing a 75% jejunoileal resection. Fifteen piglets were randomized into EN, PN, and PN-SBS groups. Fecal samples were collected for 16 S rRNA gene-based microbiota analysis. Ileal mucosa and serum were collected for untargeted liquid chromatography-mass spectrometry. Transcriptomic analysis on ileal mucosa was performed. Results The PN-SBS model was established in the newborn piglets. A significant decrease in species-level diversity was observed in piglets with SBS, accompanied by alterations in their microbiome compositions. The beneficial anaerobes from Bacillota and Bacteroidota were depleted while microorganisms from Verrucomicrobiota and Fusobacteriota were enriched in feces from SBS piglets. The dysregulation of metabolites and metabolic pathways was observed in the metabolic profiles of ileal mucosa and serum in SBS piglets. Indolelactic acid (ILA) levels were found to be reduced in the ileal mucosa and serum of SBS piglets. Transcriptomic analysis revealed an extensive functional alteration in SBS, primarily manifested as metabolic changes and intestinal proliferation. The multi-omics analysis revealed that the decreased abundance of Lactobacillus may result in a diminished production of their metabolite ILA, thereby influencing intestinal proliferation and anti-inflammatory responses. Conclusion Disrupted homeostasis of gut microbiota, metabolism, and transcriptome were reported in the SBS piglets. Multi-omics analysis demonstrated Lactobacillus and its metabolite ILA may be involved in small intestinal adaptation of SBS. These alterations may contribute to the proinflammatory state and the delay of intestinal adaptation in SBS, which in turn provide promising targets for therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40671160",
+    "pmid": "40671160",
+    "pmcid": "PMC12265336",
+    "doi": "10.1186/s40168-025-02150-6",
+    "year": "2025",
+    "first_publication_date": "2025-07-16",
+    "journal": "Microbiome",
+    "title": "Disruption of hindgut microbiome homeostasis promotes postpartum energy metabolism disorders in dairy ruminants by inhibiting acetate-mediated hepatic AMPK-PPARA axis.",
+    "abstract": "Background Postpartum energy metabolism disorders pose a significant challenge to the health and productivity of dairy ruminants, yet their underlying pathogenesis remains poorly understood. The critical role of the gut microbiota in regulating host metabolic processes via the \"gut-liver axis\" has garnered increasing attention, but its specific mechanisms in dairy ruminant energy metabolism disorders are still unclear. This study uses dairy cows as a model and employs a large-scale case-control analysis to systematically investigate the pathophysiological basis of postpartum energy metabolism disorders through the lens of the \"gut-liver axis.\" Results Postpartum energy metabolism disorders in dairy cows are characterized by elevated blood β-hydroxybutyrate (BHB) and aspartate aminotransferase (AST) levels, and hepatic steatosis. A random forest model based on gut microbiota effectively predicts disease occurrence (AUC = 0.74). Multi-omics (metagenomics, metabolomics, and transcriptomics) analysis further identified key microbes, including Faecousia species (sp017465625 and sp017380435), Methanosphaera species (sp016282985), and Bifidobacterium globosum. These microbes regulate acetate concentration in the gut, which is significantly correlated with key genes in the hepatic PPAR and PI3K-AKT pathways, as well as with blood BHB levels. Primary hepatocyte culture experiments further confirmed that sodium acetate effectively inhibits hepatic fat deposition induced by mixed fatty acids through the hepatic AMPK-PPARA axis and reduces the production of BHB in the culture medium. Conclusion This study demonstrates that key gut microbes and their metabolic product (acetate) inhibit the occurrence of metabolic disorders through the hepatic AMPK-PPARA axis. These findings provide new insights and potential therapeutic targets for understanding and mitigating postpartum metabolic disorders in dairy ruminants. Video Abstract.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42278305",
+    "pmid": "42278305",
+    "pmcid": "PMC13256450",
+    "doi": "10.3390/ijms27114775",
+    "year": "2026",
+    "first_publication_date": "2026-05-26",
+    "journal": "International journal of molecular sciences",
+    "title": "Hybridization-Driven Herbivorous Adaptation in Fish: Morphological, Digestive, Transcriptome, and Microbial Evidence from a Hybrid of Megalobrama amblycephala (♀) × Culter mongolicus (♂).",
+    "abstract": "Modifying the feeding habits of economically valuable carnivorous fish species towards omnivorous or herbivorous diets is of significant importance in aquaculture. In previous studies, we obtained a hybrid fish (BM) by crossing herbivorous female Megalobrama amblycephala (BSB) (♀) with carnivorous male Culter mongolicus (MC) (♂). Preliminary research indicated that BM exhibits herbivorous tendencies and rapid growth. To further evaluate the feeding characteristics and application potential of BM, this study systematically analyzed and compared BM with its parental groups, focusing on the structural traits of feeding organs, digestive enzyme activity, hepatic transcriptome, and gut microbiota features. The results demonstrate that BM possesses intermediate morphological traits in its feeding organs, with measurable ratios lying between those of BSB and MC and closer to BSB. In terms of intestinal morphology, BM also exhibits hybrid characteristics, showing greater similarity to BSB. Compared to BSB, BM exhibited significantly higher trypsin and lipase activities in both the intestine and liver (p < 0.05), although these levels remained lower than those in MC (p < 0.05) and were closer to BSB. The α-amylase activity in BM was significantly lower than in BSB (p < 0.05) but higher than in MC (p < 0.05). Regarding muscle composition, BM showed a significant increase in protein content compared to both parental lines BSB and MC (p < 0.05), while its crude fat content was significantly lower than that of the paternal line MC (p < 0.05), and showed no significant difference from the maternal line BSB. Transcriptome analysis revealed that differentially expressed genes in the liver of BM were significantly enriched in pathways related to nutrient intake and metabolism, including the MAPK signaling pathway, insulin signaling pathway, glycerophospholipid metabolism, adipocytokine signaling pathway, arginine and proline metabolism, and glycolysis/gluconeogenesis, all closely associated with feeding habits in fish. The analysis of gut microbiota showed greater similarity between BM and BSB. Overall, the findings demonstrate that BM is a high-quality hybrid fish with herbivorous tendencies and elevated muscle protein content, which highlights its considerable potential for reducing feed costs and promoting sustainable aquaculture. These results provide supporting data for the future promotion and utilization of BM.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39777342",
+    "pmid": "39777342",
+    "pmcid": "PMC11703747",
+    "doi": "10.3389/fonc.2024.1519046",
+    "year": "2024",
+    "first_publication_date": "2024-12-24",
+    "journal": "Frontiers in oncology",
+    "title": "The role of GOT1 in cancer metabolism.",
+    "abstract": "GOT1, a cytoplasmic glutamic oxaloacetic transaminase, plays a critical role in various metabolic pathways essential for cellular homeostasis and dysregulated metabolism. Recent studies have highlighted the significant plasticity and roles of GOT1 in metabolic reprogramming through participating in both classical and non-classical glutamine metabolism, glycolytic metabolism, and other metabolic pathways. This review summarizes emerging insights on the metabolic roles of GOT1 in cancer cells and emphasizes the response of cancer cells to altered metabolism when the expression of GOT1 is altered. We review how cancer cells repurpose cell intrinsic metabolism and their flexibility when GOT1 is inhibited and delineate the molecular mechanisms of GOT1's interaction with specific oncogenes and regulators at multiple levels, including transcriptional and epigenetic regulation, which govern cellular growth and metabolism. These insights may provide new directions for cancer metabolism research and novel targets for cancer treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37710165",
+    "pmid": "37710165",
+    "pmcid": "PMC10500822",
+    "doi": "10.1186/s12864-023-09587-9",
+    "year": "2023",
+    "first_publication_date": "2023-09-14",
+    "journal": "BMC genomics",
+    "title": "Physiological, metabolomic, and transcriptomic reveal metabolic pathway alterations in Gymnocypris przewalskii due to cold exposure.",
+    "abstract": "Teleost fish have evolved various adaptations that allow them to tolerate cold water conditions. However, the underlying mechanism of this adaptation is poorly understood in Tibetan Plateau fish. RNA-seq combined with liquid chromatography‒mass spectrometry (LC‒MS/MS) metabolomics was used to investigate the physiological responses of a Tibetan Plateau-specific teleost, Gymnocypris przewalskii, under cold conditions. The 8-month G. przewalskii juvenile fish were exposed to cold (4 ℃, cold acclimation, CA) and warm (17 ℃, normal temperature, NT) temperature water for 15 days. Then, the transcript profiles of eight tissues, including the brain, gill, heart, intestine, hepatopancreas, kidney, muscle, and skin, were evaluated by transcriptome sequencing. The metabolites of the intestine, hepatopancreas, and muscle were identified by LC‒MS/MS. A total of 5,745 differentially expressed genes (DEGs) were obtained in the CA group. The key DEGs were annotated using Gene Ontology and Kyoto Encyclopedia of Genes and Genomes analysis. The DEGs from the eight tissues were significantly enriched in spliceosome pathways, indicating that activated alternative splicing is a critical biological process that occurs in the tissues to help fish cope with cold stress. Additionally, 82, 97, and 66 differentially expressed metabolites were identified in the intestine, hepatopancreas, and muscle, respectively. Glutathione metabolism was the only overlapping significant pathway between the transcriptome and metabolome analyses in these three tissues, indicating that an activated antioxidative process was triggered during cold stress. In combination with the multitissue transcriptome and metabolome, we established a physiology-gene‒metabolite interaction network related to energy metabolism during cold stress and found that gluconeogenesis and long-chain fatty acid metabolism played critical roles in glucose homeostasis and energy supply.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37594549",
+    "pmid": "37594549",
+    "pmcid": "PMC10439028",
+    "doi": "10.1007/s00018-023-04884-8",
+    "year": "2023",
+    "first_publication_date": "2023-08-18",
+    "journal": "Cellular and molecular life sciences : CMLS",
+    "title": "SGLT5 is the renal transporter for 1,5-anhydroglucitol, a major player in two rare forms of neutropenia.",
+    "abstract": "Neutropenia and neutrophil dysfunction in glycogen storage disease type 1b (GSD1b) and severe congenital neutropenia type 4 (SCN4), associated with deficiencies of the glucose-6-phosphate transporter (G6PT/SLC37A4) and the phosphatase G6PC3, respectively, are the result of the accumulation of 1,5-anhydroglucitol-6-phosphate in neutrophils. This is an inhibitor of hexokinase made from 1,5-anhydroglucitol (1,5-AG), an abundant polyol in blood. 1,5-AG is presumed to be reabsorbed in the kidney by a sodium-dependent-transporter of uncertain identity, possibly SGLT4/SLC5A9 or SGLT5/SLC5A10. Lowering blood 1,5-AG with an SGLT2-inhibitor greatly improved neutrophil counts and function in G6PC3-deficient and GSD1b patients. Yet, this effect is most likely mediated indirectly, through the inhibition of the renal 1,5-AG transporter by glucose, when its concentration rises in the renal tubule following inhibition of SGLT2. To identify the 1,5-AG transporter, both human and mouse SGLT4 and SGLT5 were expressed in HEK293T cells and transport measurements were performed with radiolabelled compounds. We found that SGLT5 is a better carrier for 1,5-AG than for mannose, while the opposite is true for human SGLT4. Heterozygous variants in SGLT5, associated with a low level of blood 1,5-AG in humans cause a 50-100% reduction in 1,5-AG transport activity tested in model cell lines, indicating that SGLT5 is the predominant kidney 1,5-AG transporter. These and other findings led to the conclusion that (1) SGLT5 is the main renal transporter of 1,5-AG; (2) frequent heterozygous mutations (allelic frequency > 1%) in SGLT5 lower blood 1,5-AG, favourably influencing neutropenia in G6PC3 or G6PT deficiency; (3) the effect of SGLT2-inhibitors on blood 1,5-AG level is largely indirect; (4) specific SGLT5-inhibitors would be more efficient to treat these neutropenias than SGLT2-inhibitors.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40754129",
+    "pmid": "40754129",
+    "pmcid": "PMC12425446",
+    "doi": "10.1016/j.neuroscience.2025.07.042",
+    "year": "2025",
+    "first_publication_date": "2025-08-05",
+    "journal": "Neuroscience",
+    "title": "Sex-specific recurrent insulin-induced hypoglycemia (RIIH) effects on ventromedial hypothalamic nucleus astrocyte metabolic sensor expression and glycogen metabolism.",
+    "abstract": "Brain astrocytes support neuron energy stability by maintaining an energy reserve and by catabolizing glucose to the transferrable oxidizable fuel L-lactate. Astrocyte-neuron metabolic coupling shapes ventromedial hypothalamic nucleus (VMN) counterregulatory neurotransmission. VMN astrocyte involvement in recurring insulin-induced hypoglycemia (RIIH)-associated sex-specific acclimation of these neurochemical signals is unclear. Current research implemented combinatory in situ immunocytochemistry/laser-catapult-microdissection/Western blotting and micropunch-dissection/HPLC-electrospray ionization-mass spectrometry methods to investigate whether RIIH alters VMN astrocyte glucose sensing and glycogen metabolism according to sex. Data disclose distinctive effects of single and repetitive hypoglycemia exposure on glucose transporter-2, glucokinase, and total/phosphorylated 5'-AMP-activated protein kinase protein profiles in dorsomedial (dm) versus ventrolateral (vl) VMN astrocytes. Acute hypoglycemia down-regulated VMNdm and VMNvl astrocyte glycogen synthase protein; in each sex, this inhibitory response was abolished (VMNdm) or persisted (VMNvl) during RIIH. Singular hypoglycemia respectively up- or down-regulated glycogen phosphorylase-brain (GPbb) and -muscle type (GPmm) proteins in female VMN astrocytes, responses that were correspondingly amplified by or refractory to RIIH. Male astrocytes exhibited RIIH-associated habituation of VMNdm GPbb (inhibitory) and GPmm (stimulatory) responses to hypoglycemia. Acute hypoglycemia amplified (male) or decreased (female) glycogen levels in each VMN division. RIIH exacerbated (VMNdm) or normalized (VMNvl) glycogen augmentation in males, yet reversed glycogen diminution in the female VMNdm, not VMNvl. Results show that RIIH elicits VMN division-specific adjustments in male and female astrocyte glucose and energy sensing functions and tissue glycogen content. Further research is needed to examine whether precedent hypoglycemia-associated acclimation of VMNdm and/or VMNvl astrocyte glucose handling controls sex-specific counterregulatory neurotransmission and hormone secretion during RIIH.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"G6PC3\" OR \"Neutropenia, severe congenital 4, autosomal recessive\" OR \"Dursun syndrome\"",
+    "query.intr": "\"glutamate\" OR \"L-glutamic acid\" OR \"glutamic acid\" OR \"acido glutamico\" OR \"acide glutamique\" OR \"L-Glutaminsaeure\" OR \"acidum glutamicum\" OR \"L-Glutaminic acid\" OR \"(2S)-2-aminopentanedioic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d22e25c733e9f8fd11f0391a36315aaee41862f5765c13a75c90f33fe6415305",
+   "fetched_at_utc": "2026-11-20T17:47:38Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

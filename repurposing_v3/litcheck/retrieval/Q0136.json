@@ -1,0 +1,437 @@
+{
+ "pair_id": "Q0136",
+ "gene": "MAN2B2",
+ "intervention_id": "N:1227",
+ "intervention_name": "mannose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9Y2E5",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Alpha-1,6-mannosidase",
+    "Core-specific lysosomal alpha-1,6-Mannosidase",
+    "Mannosidase alpha class 2B member 2"
+   ],
+   "alternative_short": [],
+   "recommended": "Epididymis-specific alpha-mannosidase",
+   "recommended_short": [
+    "Epman"
+   ]
+  },
+  "gene_synonyms": [
+   "KIAA0935"
+  ],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1EE with or without immunodeficiency"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4208",
+  "chebi_label": "D-mannopyranose",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "MAN2B2",
+   "Epididymis-specific alpha-mannosidase",
+   "KIAA0935",
+   "Epman",
+   "Alpha-1,6-mannosidase",
+   "Core-specific lysosomal alpha-1,6-Mannosidase",
+   "Mannosidase alpha class 2B member 2"
+  ],
+  "intervention_terms": [
+   "mannose",
+   "D-mannopyranose",
+   "D-Mannose",
+   "Seminose",
+   "Carubinose",
+   "mannopyranose",
+   "(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol",
+   "(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol"
+  ],
+  "condition_terms": [
+   "MAN2B2",
+   "Congenital disorder of glycosylation 1EE with or without immunodeficiency"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"MAN2B2\" OR \"Epididymis-specific alpha-mannosidase\" OR \"KIAA0935\" OR \"Epman\" OR \"Alpha-1,6-mannosidase\" OR \"Core-specific lysosomal alpha-1,6-Mannosidase\" OR \"Mannosidase alpha class 2B member 2\") AND TITLE_ABS:(\"mannose\" OR \"D-mannopyranose\" OR \"D-Mannose\" OR \"Seminose\" OR \"Carubinose\" OR \"mannopyranose\" OR \"(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 7,
+   "n_returned": 7,
+   "message": "",
+   "cache_key": "76fb3d34cfb6610767c50bebaf5dc4eec18ee2311570e1cdb843787b3cc682fe",
+   "fetched_at_utc": "2026-11-20T17:56:35Z"
+  },
+  "q2": {
+   "query": "(\"MAN2B2\" OR \"Epididymis-specific alpha-mannosidase\" OR \"KIAA0935\" OR \"Epman\" OR \"Alpha-1,6-mannosidase\" OR \"Core-specific lysosomal alpha-1,6-Mannosidase\" OR \"Mannosidase alpha class 2B member 2\") AND (\"mannose\" OR \"D-mannopyranose\" OR \"D-Mannose\" OR \"Seminose\" OR \"Carubinose\" OR \"mannopyranose\" OR \"(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 206,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "a5d7ce8ff669afba37d578bd417d0cfe875abcca5637304c1df8f11ab0868059",
+   "fetched_at_utc": "2026-11-20T17:56:36Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42602962",
+    "pmid": "42602962",
+    "pmcid": "PMC13475535",
+    "doi": "10.2147/copd.s604522",
+    "year": "2026",
+    "first_publication_date": "2026-08-10",
+    "journal": "International journal of chronic obstructive pulmonary disease",
+    "title": "Identification and Validation of Mannose Metabolism-Related Biomarkers in COPD Through Integrated Bioinformatics and Machine Learning Analysis: A Pilot Study.",
+    "abstract": "Background Chronic obstructive pulmonary disease (COPD) represents a progressive respiratory disorder marked by sustained airflow restriction and ongoing inflammatory processes. Recently, mannose metabolism has emerged as a significant factor in chronic disease development. This investigation explored how mannose metabolism-related genes (MMRGs) contribute to COPD pathogenesis and evaluated their utility as candidate diagnostic and therapeutic targets. Methods We obtained blood sample gene expression data from COPD patients and healthy controls via the GEO database. Differentially expressed genes (DEGs) were identified and intersected with MMRGs to obtain candidate genes. Three machine learning algorithms combined with expression validation across independent datasets were applied to identify biomarkers. A nomogram prediction model was constructed and its diagnostic performance was assessed using receiver operating characteristic (ROC) curve analysis. Subsequently, gene set enrichment analysis (GSEA), immune infiltration analysis, drug prediction, and molecular docking were performed. Results Nineteen candidate genes were identified from 1685 DEGs and subsequently screened for two biomarkers: MAN1C1 and MAN2B2. A nomogram model constructed on the basis of the two showed moderate discriminatory efficacy (area under the curve (AUC) = 0.701). In addition, GSEA analysis showed that both were co-enriched in pathways such as TNF's target up-regulated gene sets. The immune infiltration results revealed significant differences (p < 0.05) between COPD and controls in a total of 12 categories of immune cells, such as activated B cells. Finally, drug prediction revealed 12 and 3 potential drugs for MAN1C1 and MAN2B2, respectively, with trichostatin A showing a potential binding conformation. Conclusion This study revealed the potential roles of MMRGs in COPD and identified novel biomarkers. These findings provided new insights and research foundations for the early diagnosis, personalized treatment, and drug development of COPD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Validation Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "16115860",
+    "pmid": "16115860",
+    "pmcid": "PMC1351102",
+    "doi": "10.1074/jbc.m508930200",
+    "year": "2005",
+    "first_publication_date": "2005-08-22",
+    "journal": "The Journal of biological chemistry",
+    "title": "Characterization of a human core-specific lysosomal {alpha}1,6-mannosidase involved in N-glycan catabolism.",
+    "abstract": "In humans and rodents, the lysosomal catabolism of core Man(3)GlcNAc(2) N-glycan structures is catalyzed by the concerted action of several exoglycosidases, including a broad specificity lysosomal alpha-mannosidase (LysMan), core-specific alpha1,6-mannosidase, beta-mannosidase, and cleavage at the reducing terminus by a di-N-acetylchitobiase. We describe here the first cloning, expression, purification, and characterization of a novel human glycosylhydrolase family 38 alpha-mannosidase with catalytic characteristics similar to those established previously for the core-specific alpha1,6-mannosidase (acidic pH optimum, inhibition by swainsonine and 1,4-dideoxy-1,4-imino-d-mannitol, and stimulation by Co(2+) and Zn(2+)). Substrate specificity studies comparing the novel human alpha-mannosidase with human LysMan revealed that the former enzyme efficiently cleaved only the alpha1-6mannose residue from Man(3)GlcNAc but not Man(3)GlcNAc(2) or other larger high mannose oligosaccharides, indicating a requirement for chitobiase action before alpha1,6-mannosidase activity. In contrast, LysMan cleaved all of the alpha-linked mannose residues from high mannose oligosaccharides except the core alpha1-6mannose residue. alpha1,6-Mannosidase transcripts were ubiquitously expressed in human tissues, and expressed sequence tag searches identified homologous sequences in murine, porcine, and canine databases. No expressed sequence tags were identified for bovine alpha1,6-mannosidase, despite the identification of two sequence homologs in the bovine genome. The lack of conservation in 5'-flanking sequences for the bovine alpha1,6-mannosidase genes may lead to defective transcription similar to transcription defects in the bovine chitobiase gene. These results suggest that the chitobiase and alpha1,6-mannosidase function in tandem for mammalian lysosomal N-glycan catabolism.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Research Support, U.S. Gov't, P.H.S.",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "17513593",
+    "pmid": "17513593",
+    "pmcid": "PMC1932813",
+    "doi": "10.1128/aem.02058-06",
+    "year": "2007",
+    "first_publication_date": "2007-05-18",
+    "journal": "Applied and environmental microbiology",
+    "title": "Engineering of the yeast Yarrowia lipolytica for the production of glycoproteins lacking the outer-chain mannose residues of N-glycans.",
+    "abstract": "In an attempt to engineer a Yarrowia lipolytica strain to produce glycoproteins lacking the outer-chain mannose residues of N-linked oligosaccharides, we investigated the functions of the OCH1 gene encoding a putative alpha-1,6-mannosyltransferase in Y. lipolytica. The complementation of the Saccharomyces cerevisiae och1 mutation by the expression of YlOCH1 and the lack of in vitro alpha-1,6-mannosyltransferase activity in the Yloch1 null mutant indicated that YlOCH1 is a functional ortholog of S. cerevisiae OCH1. The oligosaccharides assembled on two secretory glycoproteins, the Trichoderma reesei endoglucanase I and the endogenous Y. lipolytica lipase, from the Yloch1 null mutant contained a single predominant species, the core oligosaccharide Man8GlcNAc2, whereas those from the wild-type strain consisted of oligosaccharides with heterogeneous sizes, Man8GlcNAc2 to Man12GlcNAc2. Digestion with alpha-1,2- and alpha-1,6-mannosidase of the oligosaccharides from the wild-type and Yloch1 mutant strains strongly supported the possibility that the Yloch1 mutant strain has a defect in adding the first alpha-1,6-linked mannose to the core oligosaccharide. Taken together, these results indicate that YlOCH1 plays a key role in the outer-chain mannosylation of N-linked oligosaccharides in Y. lipolytica. Therefore, the Yloch1 mutant strain can be used as a host to produce glycoproteins lacking the outer-chain mannoses and further developed for the production of therapeutic glycoproteins containing human-compatible oligosaccharides.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "12203898",
+    "pmid": "12203898",
+    "pmcid": "",
+    "doi": "10.1002/1615-9861(200208)2:8<1026::aid-prot1026>3.0.co;2-i",
+    "year": "2002",
+    "first_publication_date": "2002-08-01",
+    "journal": "Proteomics",
+    "title": "Proteomic analysis of human lysosomes: application to monocytic and breast cancer cells.",
+    "abstract": "To date, about fifty lysosomal hydrolases have been identified, and most of them are targeted towards the lysosomes through a specific mannose-6-phosphate (M-6-P) tag. As more lysosomal hydrolases were expected to be discovered, we performed a proteomic study of soluble lysosomal proteins. Human cells were induced to secrete M-6-P proteins which were affinity purified on immobilized M-6-P receptor. The purified proteins were resolved by two-dimensional electrophoresis and analyzed by mass spectrometry. Twenty-two proteins were identified, among which 16 were well-known lysosomal hydrolases. The remaining species distributed as follows: epididymis-specific alpha-mannosidase is a new mannosidase homolog, cystatin F and CREG (cellular repressor of E1A-stimulated genes) were previously identified as M-6-P proteins (Journet et al., Electrophoresis 2000, 21, 3411-3419), and the last three, which are not hydrolases, were up to now considered as nonlysosomal. This two-dimensional reference map of human U937 M-6-P proteins was afterwards used for comparison with M-6-P proteins purified either from U937 differentiated into macrophage-like cells, or from human breast cancer MCF7 cells. Phorbol ester induced differentiation of U937 cells led to limited proteolytic cleavage or maturation of a discrete number of hydrolases. Five additional lysosomal hydrolases were identified from MCF7 samples. These results prove the usefulness of such a procedure to analyze the lysosomal content of various cell lines, to discover new M-6-P proteins, as well as to point towards unknown biological processes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "10407159",
+    "pmid": "10407159",
+    "pmcid": "",
+    "doi": "10.1016/s0167-4838(99)00117-x",
+    "year": "1999",
+    "first_publication_date": "1999-07-01",
+    "journal": "Biochimica et biophysica acta",
+    "title": "Purification and properties of major alpha-D-mannosidase in the luminal fluid of porcine epididymis.",
+    "abstract": "A lysosomal type alpha-D-mannosidase was successfully purified by DEAE-Sephacel, Red-Amicon and Superdex 200 column chromatographies from porcine cauda epididymal fluid. The purified enzyme consisted of 63 and 51 kDa subunits at equimolar amounts. It cleaved alpha1-2 linked mannosyl residues and less but significantly cleaved alpha1-3 and alpha1-6 linked mannosyl residues in the high-mannose oligosaccharides. The optimal pH to hydrolyze oligosaccharide was in the acidic pH range (pH 3.5 approximately 4.0). Total alpha-D-mannosidase activities in the porcine epididymal fluid increased from proximal to distal caput epididymis, which maintained to cauda epididymis. At least two kinds of alpha-D-mannosidase (lysosomal type enzyme and 135 kDa alpha-D-mannosidase (MAN2B2)) were contained in the porcine epididymal fluid. The activity of the lysosomal type enzyme is much higher than MAN2B2 at the physiological pH. These results suggest that the lysosomal type alpha-D-mannosidase is the predominantly active enzyme in the luminal fluid of porcine epididymis and that it participates in the glycoprotein modification on the sperm surface during epididymal transit.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "8562059",
+    "pmid": "8562059",
+    "pmcid": "",
+    "doi": "10.1002/mrd.1080420203",
+    "year": "1995",
+    "first_publication_date": "1995-10-01",
+    "journal": "Molecular reproduction and development",
+    "title": "Cloning of complementary DNA encoding a 135-kilodalton protein secreted from porcine corpus epididymis and its identification as an epididymis-specific alpha-mannosidase.",
+    "abstract": "In the preceding study (Okamura et al., 1992; Biol Reprod 47:1040-1052) we suggested that a 135-kDa protein secreted by porcine epididymis is involved in the sperm maturation. In this work, we have isolated the cDNA clone coding the 135-kDa protein in an effort to investigate its structure and function. The 135-kDa protein was purified from porcine cauda epididymal fluid. Three oligonucleotide probes were synthesized according to the amino acid sequences of N-termini of the native protein and trypsin-digested peptides. A cDNA clone hybridizing with these three probes was isolated from the cDNA library derived from the porcine proximal corpus epididymis. It encodes a novel protein with 1,006 amino acid residues in an open reading frame. Its overall amino acid sequence was significantly homologous (25.7%) to the alpha-mannosidase precursor of Dictiostelium discoideum (P34098). The 135-kDa protein could digest both p-nitro-phenyl-alpha-D-mannoside and high mannose oligo saccharide (Man8-GlcNAc2), strongly suggesting that it is an alpha-mannosidase homologue. The expression of this protein was specific to porcine and was localized to the very narrow parts of epididymis: the border of the caput and corpus epididymis. This protein may serve as a good marker for the functional differentiation in porcine epididymis. A possible role of this protein in the species-specific sperm-egg interaction is discussed.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "1757461",
+    "pmid": "1757461",
+    "pmcid": "PMC2289207",
+    "doi": "10.1083/jcb.115.6.1521",
+    "year": "1991",
+    "first_publication_date": "1991-12-01",
+    "journal": "The Journal of cell biology",
+    "title": "Isolation, characterization, and expression of cDNAs encoding murine alpha-mannosidase II, a Golgi enzyme that controls conversion of high mannose to complex N-glycans.",
+    "abstract": "Golgi alpha-mannosidase II (GlcNAc transferase I-dependent alpha 1,3[alpha 1,6] mannosidase, EC 3.2.1.114) catalyzes the final hydrolytic step in the N-glycan maturation pathway acting as the committed step in the conversion of high mannose to complex type structures. We have isolated overlapping clones from a murine cDNA library encoding the full length alpha-mannosidase II open reading frame and most of the 5' and 3' untranslated region. The coding sequence predicts a type II transmembrane protein with a short cytoplasmic tail (five amino acids), a single transmembrane domain (21 amino acids), and a large COOH-terminal catalytic domain (1,124 amino acids). This domain organization which is shared with the Golgi glycosyl-transferases suggests that the common structural motifs may have a functional role in Golgi enzyme function or localization. Three sets of polyadenylated clones were isolated extending 3' beyond the open reading frame by as much as 2,543 bp. Northern blots suggest that these polyadenylated clones totaling 6.1 kb in length correspond to minor message species smaller than the full length message. The largest and predominant message on Northern blots (7.5 kb) presumably extends another approximately 1.4-kb downstream beyond the longest of the isolated clones. Transient expression of the alpha-mannosidase II cDNA in COS cells resulted in 8-12-fold overexpression of enzyme activity, and the appearance of cross-reactive material in a perinuclear membrane array consistent with a Golgi localization. A region within the catalytic domain of the alpha-mannosidase II open reading frame bears a strong similarity to a corresponding sequence in the rat liver endoplasmic reticulum alpha-mannosidase and the vacuolar alpha-mannosidase of Saccharomyces cerevisiae. Partial human alpha-mannosidase II cDNA clones were also isolated and the gene was localized to human chromosome 5.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31775018",
+    "pmid": "31775018",
+    "pmcid": "PMC7062559",
+    "doi": "10.1016/j.jaci.2019.11.016",
+    "year": "2020",
+    "first_publication_date": "2019-11-24",
+    "journal": "The Journal of allergy and clinical immunology",
+    "title": "Defining a new immune deficiency syndrome: MAN2B2-CDG.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Letter",
+     "Research Support, N.I.H., Intramural",
+     "research-article",
+     "Case Reports",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38622837",
+    "pmid": "38622837",
+    "pmcid": "PMC11019143",
+    "doi": "10.1002/mgg3.2422",
+    "year": "2024",
+    "first_publication_date": "2024-04-01",
+    "journal": "Molecular genetics & genomic medicine",
+    "title": "Congenital disorders of glycosylation with multiorgan disruption and immune dysregulation caused by compound heterozygous variants in MAN2B2.",
+    "abstract": "Background Congenital disorders of glycosylation (CDG) are a type of inborn error of metabolism (IEM) resulting from defects in glycan synthesis or failed attachment of glycans to proteins or lipids. One rare type of CDG is caused by homozygous or compound heterozygous loss-of-function variants in mannosidase alpha class 2B member 2 (MAN2B2). To date, only two cases of MAN2B2-CDG have been reported worldwide. Methods Trio whole-exome sequencing (Trio-WES) was conducted to screen for candidate variants. N-glycan profiles were measured by liquid chromatography-tandem mass spectrometry (LC-MS/MS). MAN2B2 expression was evaluated by western blotting. MX dynamin like GTPase 1 (MX1) function was estimated via Thogoto virus (THOV) minireplicon assay. Results Trio-WES identified compound heterozygous MAN2B2 (hg19, NM_015274.1) variants (c.384G>T; c.926T>A) in a CDG patient. This patient exhibited metabolic abnormalities, symptoms of digestive tract dysfunction, infection, dehydration, and seizures. Novel immune dysregulation characterized by abnormal lymphocytes and immunoglobulin was observed. The MAN2B2 protein level was not affected, while LC-MS/MS showed obvious disruption of N-glycans and N-linked glycoproteins. Conclusion We described a CDG patient with novel phenotypes and disruptive N-glycan profiling caused by compound heterozygous MAN2B2 variants (c.384G>T; c.926T>A). Our findings broadened both the genetic and clinical spectra of CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42445474",
+    "pmid": "42445474",
+    "pmcid": "PMC13361192",
+    "doi": "10.2147/idr.s607119",
+    "year": "2026",
+    "first_publication_date": "2026-07-09",
+    "journal": "Infection and drug resistance",
+    "title": "Deglycosylation at War: Host N-Glycoprotein Remodeling in Infection and Immunity.",
+    "abstract": "N-glycan remodeling, including the hydrolysis of both glycopeptide linkages and glycosidic linkages, serves as a critical regulatory mechanism in biological processes including molecular recognition and immune responses. Growing evidence reveals that the dynamic balance between host protein glycosylation and N-glycan remodeling significantly influences the outcomes of infectious diseases. During infection, host N-glycoproteins remodeling can be driven either by the host as a defense strategy or by pathogens as an offensive mechanism. This review systematically examines how both host- and pathogen-induced N-glycan remodelling events affect infection outcomes. We highlight the dual functionality: host-driven remodeling often enhances immune recognition and pathogen clearance, whereas pathogen-driven remodeling facilitates adhesion, immune evasion, and nutrient acquisition. By integrating evidence from direct enzymatic N-glycan remodeling and indirect glycan-processing models, this review offers a novel perspective on glycan-mediated microbial-host interactions, highlighting how targeted modulation of these processes may advance therapeutic strategies against infectious diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39382616",
+    "pmid": "39382616",
+    "pmcid": "PMC11735522",
+    "doi": "10.1007/s10719-024-10169-4",
+    "year": "2024",
+    "first_publication_date": "2024-10-09",
+    "journal": "Glycoconjugate journal",
+    "title": "Production of Domain 9 from the cation-independent mannose-6-phosphate receptor fused with an Fc domain.",
+    "abstract": "Lysosomal storage diseases (LSDs) are genetic disorders caused by mutations in lysosomal enzymes, lysosomal membrane proteins or genes related to intracellular transport that result in impaired lysosomal function. Currently, the primary treatment for several LSDs is enzyme replacement therapy (ERT), which involves intravenous administration of the deficient lysosomal enzymes to ameliorate symptoms. The efficacy of ERT largely depends on the mannose-6-phosphate (M6P) modification of the N-glycans associated with the enzyme, as M6P is a marker for the recognition and trafficking of lysosomal enzymes. In cells, N-glycan processing and M6P modification occur in the endoplasmic reticulum and Golgi apparatus. This is a complex process involving multiple enzymes. In the trans-Golgi network (TGN), M6P-modified enzymes are recognized by the cation-independent mannose-6-phosphate receptor (CIMPR) and transported to the lysosome to exert their activities. In this study, we used the 9th domain of CIMPR, which exhibits a high affinity for M6P binding, and fused it with the Fc domain of human immunoglobulin G1 (IgG1). The resulting fusion protein specifically binds to M6P-modified proteins. This provides a tool for the rapid detection and concentration of M6P-containing recombinant enzymes to assess the effectiveness of ERT. The advantages of this approach include its high specificity and sensitivity and may lead to the development of new treatments for LSDs.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38550576",
+    "pmid": "38550576",
+    "pmcid": "PMC10972870",
+    "doi": "10.3389/fimmu.2024.1350101",
+    "year": "2024",
+    "first_publication_date": "2024-03-14",
+    "journal": "Frontiers in immunology",
+    "title": "Revisiting the immunopathology of congenital disorders of glycosylation: an updated review.",
+    "abstract": "Glycosylation is a critical post-translational modification that plays a pivotal role in several biological processes, such as the immune response. Alterations in glycosylation can modulate the course of various pathologies, such as the case of congenital disorders of glycosylation (CDG), a group of more than 160 rare and complex genetic diseases. Although the link between glycosylation and immune dysfunction has already been recognized, the immune involvement in most CDG remains largely unexplored and poorly understood. In this study, we provide an update on the immune dysfunction and clinical manifestations of the 12 CDG with major immune involvement, organized into 6 categories of inborn errors of immunity according to the International Union of Immunological Societies (IUIS). The immune involvement in phosphomannomutase 2 (PMM2)-CDG - the most frequent CDG - was comprehensively reviewed, highlighting a higher prevalence of immune issues during infancy and childhood and in R141H-bearing genotypes. Finally, using PMM2-CDG as a model, we point to links between abnormal glycosylation patterns in host cells and possibly favored interactions with microorganisms that may explain the higher susceptibility to infection. Further characterizing immunopathology and unusual host-pathogen adhesion in CDG can not only improve immunological standards of care but also pave the way for innovative preventive measures and targeted glycan-based therapies that may improve quality of life for people living with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38033892",
+    "pmid": "38033892",
+    "pmcid": "PMC10685318",
+    "doi": "10.1039/d3sc05016e",
+    "year": "2023",
+    "first_publication_date": "2023-11-17",
+    "journal": "Chemical science",
+    "title": "Trans-cyclosulfamidate mannose-configured cyclitol allows isoform-dependent inhibition of GH47 α-d-mannosidases through a bump-hole strategy.",
+    "abstract": "Class I inverting exo-acting α-1,2-mannosidases (CAZY family GH47) display an unusual catalytic itinerary featuring ring-flipped mannosides, 3S1 → 3H4‡ → 1C4. Conformationally locked 1C4 compounds, such as kifunensine, display nanomolar inhibition but large multigene GH47 mannosidase families render specific \"isoform-dependent\" inhibition impossible. Here we develop a bump-and-hole strategy in which a new mannose-configured 1,6-trans-cyclic sulfamidate inhibits α-d-mannosidases by virtue of its 1C4 conformation. This compound does not inhibit the wild-type GH47 model enzyme by virtue of a steric clash, a \"bump\", in the active site. An L310S (a conserved residue amongst human GH47 enzymes) mutant of the model Caulobacter GH47 awoke 574 nM inhibition of the previously dormant inhibitor, confirmed by structural analysis of a 0.97 Å structure. Considering that L310 is a conserved residue amongst human GH47 enzymes, this work provides a unique framework for future biotechnological studies on N-glycan maturation and ER associated degradation by isoform-specific GH47 α-d-mannosidase inhibition through a bump-and-hole approach.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42646485",
+    "pmid": "42646485",
+    "pmcid": "PMC13514649",
+    "doi": "10.3390/md24080285",
+    "year": "2026",
+    "first_publication_date": "2026-08-19",
+    "journal": "Marine drugs",
+    "title": "Synergistic Application of Cytidine Monophosphate and Sodium Chloride for Enhanced Co-Production of Astaxanthin and Fatty Acids in Haematococcus lacustris Motile Cells Under High-Light Stress.",
+    "abstract": "This study evaluated the synergistic effects of sodium chloride (NaCl) and cytidine monophosphate (CMP) on enhancing the co-production of astaxanthin and fatty acids while suppressing secondary cell wall (SCW) formation in Haematococcus lacustris (synonym: H. pluvialis) under high-light stress. An orthogonal design identified the optimal combination (0.5 g/L NaCl and 0.5 mM CMP), which significantly increased astaxanthin yield by over 35.6% and total fatty acid yield by 28%, while maintaining 96.8% of cells in motile state (SCW-deficient). Physiological analyses revealed elevated reactive oxygen species levels, concomitant with higher actual photochemical efficiency (Fv'/Fm') and relative electron transport rates II (rETR(II)) along with enhanced non-photochemical quenching (NPQ) capacity, and metabolic reprogramming characterized by the accumulation of lipids, sugars, and starch alongside decreased protein yield. Metabolomics indicated reduced carbon supply for SCW polysaccharide biosynthesis, coupled with decreased protein yield and altered amino acid profiles characteristic of nitrogen-limited metabolism, which collectively favored the reallocation of carbon resources toward nitrogen-free high-value products. Transcriptomics confirmed the downregulation of SCW component biosynthetic genes and the upregulation of the methylerythritol phosphate (MEP) pathway and astaxanthin biosynthetic pathway. Scale-up experiments validated this strategy for producing astaxanthin-rich motile cells, offering a promising approach for microalgal biorefinery.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"MAN2B2\" OR \"Congenital disorder of glycosylation 1EE with or without immunodeficiency\"",
+    "query.intr": "\"mannose\" OR \"D-mannopyranose\" OR \"D-Mannose\" OR \"Seminose\" OR \"Carubinose\" OR \"mannopyranose\" OR \"(3S,4S,5R,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5S,6R)-6-(hydroxymethyl)oxane-2,3,4,5-tetrol\" OR \"(3S,4S,5R,6R)-6-methyloltetrahydropyran-2,3,4,5-tetrol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "2aad90028b1f61a0fa1af87eeb1bfddf7830edd2510eb9fbfdcb2e8f51296912",
+   "fetched_at_utc": "2026-11-20T17:56:36Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,425 @@
+{
+ "pair_id": "Q0184",
+ "gene": "MAGT1",
+ "intervention_id": "N:1581",
+ "intervention_name": "zinc atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9H0U3",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Implantation-associated protein",
+    "Magnesium transporter protein 1"
+   ],
+   "alternative_short": [
+    "IAP",
+    "MagT1"
+   ],
+   "recommended": "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1",
+   "recommended_short": [
+    "Oligosaccharyl transferase subunit MAGT1"
+   ]
+  },
+  "gene_synonyms": [
+   "IAG2"
+  ],
+  "uniprot_disorders": [
+   "Immunodeficiency, X-linked, with magnesium defect, Epstein-Barr virus infection and neoplasia",
+   "Congenital disorder of glycosylation 1CC"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27363",
+  "chebi_label": "zinc atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "MAGT1",
+   "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1",
+   "IAG2",
+   "Oligosaccharyl transferase subunit MAGT1",
+   "Implantation-associated protein",
+   "Magnesium transporter protein 1"
+  ],
+  "intervention_terms": [
+   "zinc atom",
+   "zinc",
+   "cinc",
+   "Zink",
+   "zincum"
+  ],
+  "condition_terms": [
+   "MAGT1",
+   "Immunodeficiency, X-linked, with magnesium defect, Epstein-Barr virus infection and neoplasia",
+   "Congenital disorder of glycosylation 1CC"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"MAGT1\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1\" OR \"IAG2\" OR \"Oligosaccharyl transferase subunit MAGT1\" OR \"Implantation-associated protein\" OR \"Magnesium transporter protein 1\") AND TITLE_ABS:(\"zinc atom\" OR \"zinc\" OR \"cinc\" OR \"Zink\" OR \"zincum\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "66a0cd28cc233ba8cb5e1cd1f084014225670d10a54fb82112c6e09db3e506c7",
+   "fetched_at_utc": "2026-11-20T17:59:08Z"
+  },
+  "q2": {
+   "query": "(\"MAGT1\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit MAGT1\" OR \"IAG2\" OR \"Oligosaccharyl transferase subunit MAGT1\" OR \"Implantation-associated protein\" OR \"Magnesium transporter protein 1\") AND (\"zinc atom\" OR \"zinc\" OR \"cinc\" OR \"Zink\" OR \"zincum\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 269,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "3e6c289e8a17e6cf0fe9cd9b949203e8cf59102454bf9a36b39f17c74bb5ac11",
+   "fetched_at_utc": "2026-11-20T17:59:12Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42680959",
+    "pmid": "42680959",
+    "pmcid": "PMC13675278",
+    "doi": "10.1007/s10787-026-02383-3",
+    "year": "2026",
+    "first_publication_date": "2026-09-02",
+    "journal": "Inflammopharmacology",
+    "title": "The lithium-magnesium-zinc axis under stress: regulation of N-glycosylation-linked proteostasis and Alzheimer's disease.",
+    "abstract": "Inflammation resulting from the unfolded protein response to glycosylation dysfunction may be the key driver in the progression of Alzheimer's disease. Stress increases the risk of Alzheimer's disease, in part, by depleting essential cofactors required by enzymes involved in N-glycosylation (the first and third, second, fourth, and fifth enzymes-essential cofactors required for dolichol diphosphate-sugar conjugate synthesis are, respectively: DHRSX-NAD/NADPH, SRD5A3-NADPH, DOLK-Zn2+, and DPAGT1-Mg2+). Lithium reduces the risk of Alzheimer's disease by: (1) increasing transcription of DPAGT1, the gene for the first committed enzyme of N-glycosylation, stimulating levels of β-catenin through glycogen synthase kinase 3-β (GSK-3β) inhibition; (2) increasing transcription of SRD5A3, DHRSX, and DOLK, the genes for the enzymes of dolichol phosphate synthesis, stimulating levels of transcription factors through GSK-3β inhibition; and (3) inositol monophosphatase (IMPase) inhibition-increased autophagy clearance of amyloid produced by N-glycosylation pathway dysfunction. Together, lithium, magnesium, and zinc constitute a regulatory axis for protein N-glycosylation, in which lithium levels determine the threshold for pathology during magnesium and zinc depletion under stress. Magnesium is also required by the oligosaccharyltransferase complex, which catalyzes the conversion of dolichol-pyrophosphate-GlcNAc2-Mana9-Glc3 and a protein asparaginyl residue to an N-glycosylated protein and dolichol-pyrophosphate. Stress-induced Mg2+ deficiency impairs the oligosaccharyltransferase complex by affecting MAGT1 (magnesium transporter 1) and the STT3A component, resulting in N-glycan defects and hypoglycosylation. Endoplasmic reticulum stress, resulting from the unfolded protein response, stimulates N-glycan branching (bisected N-glycans) and hyperglycosylation due to the effect on TUSC3 (a regulator of Mg2+ influx) and the STT3B component of the oligosaccharyltransferase complex.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "27915020",
+    "pmid": "27915020",
+    "pmcid": "",
+    "doi": "10.1016/j.actbio.2016.11.067",
+    "year": "2017",
+    "first_publication_date": "2016-11-30",
+    "journal": "Acta biomaterialia",
+    "title": "Multifunctions of dual Zn/Mg ion co-implanted titanium on osteogenesis, angiogenesis and bacteria inhibition for dental implants.",
+    "abstract": "In order to improve the osseointegration and long-term survival of dental implants, it is urgent to develop a multifunctional titanium surface which would simultaneously have osteogeneic, angiogeneic and antibacterial properties. In this study, a potential dental implant material-dual Zn/Mg ion co-implanted titanium (Zn/Mg-PIII) was developed via plasma immersion ion implantation (PIII). The Zn/Mg-PIII surfaces were found to promote initial adhesion and spreading of rat bone marrow mesenchymal stem cells (rBMSCs) via the upregulation of the gene expression of integrin α1 and integrin β1. More importantly, it was revealed that Zn/Mg-PIII could increase Zn2+ and Mg2+ concentrations in rBMSCs by promoting the influx of Zn2+ and Mg2+ and inhibiting the outflow of Zn2+, and then could enhance the transcription of Runx2 and the expression of ALP and OCN. Meanwhile, Mg2+ ions from Zn/Mg-PIII increased Mg2+ influx by upregulating the expression of MagT1 transporter in human umbilical vein endothelial cells (HUVECs), and then stimulated the transcription of VEGF and KDR via activation of hypoxia inducing factor (HIF)-1α, thus inducing angiogenesis. In addition to this, it was discovered that zinc in Zn/Mg-PIII had certain inhibitory effects on oral anaerobic bacteria (Pg, Fn and Sm). Finally, the Zn/Mg-PIII implants were implanted in rabbit femurs for 4 and 12weeks with Zn-PIII, Mg-PIII and pure titanium as controls. Micro-CT evaluation, sequential fluorescent labeling, histological analysis and push-out test consistently demonstrated that Zn/Mg-PIII implants exhibit superior capacities for enhancing bone formation, angiogenesis and osseointegration, while consequently increasing the bonding strength at bone-implant interfaces. All these results suggest that due to the multiple functions co-produced by zinc and magnesium, rapid osseointegration and sustained biomechanical stability are enhanced by the novel Zn/Mg-PIII implants, which have the potential application in dental implantation in the future. Statement of significance In order to enhance the rapid osseointegration and long-term survival of dental implants, various works on titanium surface modification have been carried out. However, only improving osteogenic activity of implants is not enough, because angiogenesis and bacteria inhibition are also very important for dental implants. In the present study, a novel dental implant material-dual Zn/Mg ion co-implanted titanium (Zn/Mg-PIII) was developed, which was found to have superior osteoinductivity, pro-angiogenic effects and inhibitory effects against oral anaerobes. Furthermore, synergistic effects of Zn/Mg ions on osteogenic differentiation of rBMSCs and the possible mechanism were discovered. In addition, rapid osseointegration and sustained biomechanical stability are greatly enhanced by Zn/Mg-PIII implants, which may have the potential application in dental implantation in the future. We believe this paper may be of particular interest to the readers.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42006149",
+    "pmid": "42006149",
+    "pmcid": "PMC13087893",
+    "doi": "10.1155/humu/8673018",
+    "year": "2026",
+    "first_publication_date": "2026-04-17",
+    "journal": "Human mutation",
+    "title": "Integrative Genomic Analysis Identifies MAGT1 as a Key Regulator of Proliferation and Poor Prognosis in Breast Cancer.",
+    "abstract": "Objective Magnesium transporter 1 (MAGT1) plays a crucial role in magnesium homeostasis and immune regulation, yet its clinical significance and functional role in breast cancer remain largely unexplored. Methods The expression pattern and prognostic value of MAGT1 in breast cancer were analyzed using data from The Cancer Genome Atlas (TCGA) and validated by immunohistochemistry on a tissue microarray comprising 60 patient samples. Genomic alteration analysis of MAGT1 with BRCA clinical implications was performed. The biological functions of MAGT1 were investigated in vitro using MCF-7 and MDA-MB-231 cell lines. MAGT1 expression was knocked down by siRNA, and its effects on cell proliferation, colony formation, DNA synthesis, migration, and invasion abilities were inhibited through MTT assays, colony formation assays, EdU assays, wound healing assays, and Transwell assays. Immune cell infiltration associated with MAGT1 expression was analyzed using bioinformatics tools. Results MAGT1 was significantly overexpressed in breast cancer tissues compared with adjacent normal tissues. High MAGT1 expression was strongly associated with advanced tumor stage, poorer histological grade, and unfavorable patient prognosis, serving as an independent risk factor for overall survival. MAGT1 mutations were not statistically significantly associated with overall survival (OS) in breast cancer, but MAGT1 mutations were closely associated with ERBB2 and CDH1. Bioinformatic analysis revealed a correlation between MAGT1 expression and altered immune cell infiltration within the tumor microenvironment. In vitro functional assays demonstrated that silencing MAGT1 markedly inhibited the proliferative capacity, clonogenicity, migration, and invasion of breast cancer cells. Conclusion Our findings indicate that MAGT1 is frequently upregulated in breast cancer and correlates with aggressive tumor behavior and poor clinical outcomes. MAGT1 promotes key oncogenic phenotypes in breast cancer cells and may influence the immune landscape, highlighting its potential as both a prognostic biomarker and a promising therapeutic target.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35796007",
+    "pmid": "35796007",
+    "pmcid": "PMC9282640",
+    "doi": "10.3892/ijmm.2022.5171",
+    "year": "2022",
+    "first_publication_date": "2022-07-07",
+    "journal": "International journal of molecular medicine",
+    "title": "Transcription factor KLF16 activates MAGT1 to regulate the tumorigenesis and progression of breast cancer.",
+    "abstract": "Breast cancer is the most frequent cause of cancer‑related mortality among women worldwide. The present study aimed to explore the role of magnesium transporter protein 1 (MAGT1) in breast cancer and to illustrate the potential underlying molecular mechanisms. Bioinformatic analysis was performed to explore the association between MAGT1 expression and patients with breast cancer. MTT, colony formation, wound healing and Transwell assays were performed to examine the proliferative, migratory and invasive abilities of MCF‑7 cells. Western blot analysis was conducted to determine the corresponding protein expression. Chromatin immunoprecipitation and luciferase reporter assays were carried out to reveal the interaction between MAGT1 and the Kruppel‑like factor 16 (KLF16). In addition, an experimental animal model was established by the subcutaneous injection of MCF‑7 cells into BALB/c nude mice, and tumor weight and size were measured. The results revealed that MAGT1 expression was upregulated in breast cancer. MAGT1 knockdown significantly suppressed the MCF‑7 cell proliferative, migratory and invasive abilities, and downregulated the protein expression of Ki67, proliferating cell nuclear antigen, MMP2 and MMP9. MAGT1 knockdown also markedly suppressed tumor growth in vivo. Moreover, KLF6 could bind to the MAGT1 promoter and positively regulate MAGT1 expression. The inhibitory effects of KLF6 knockdown on cell proliferation, migration and invasion in vitro, and tumor growth in vivo were partly abolished by MAGT1 overexpression. On the whole, the findings of the present study suggest that MAGT1 knockdown exerts notable inhibitory effects on the progression of breast cancer, providing a potential therapeutic target for the treatment of breast cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42374758",
+    "pmid": "42374758",
+    "pmcid": "PMC13315832",
+    "doi": "10.1155/jimr/1138548",
+    "year": "2026",
+    "first_publication_date": "2026-01-01",
+    "journal": "Journal of immunology research",
+    "title": "Metal Ions Within the Neuro-Immune-Tumor Axis.",
+    "abstract": "Metal ions are key regulators of the neuro-immune-tumor axis. Recent studies provide concrete evidence that neuronal Ca2+ pulses drive tumor-neuron integration and shape immune signaling. Synaptic Zn2+ and ZIP transporters modulate synaptic transmission and tumor growth. Tumor iron accumulation fuels proliferation while creating a clear ferroptosis vulnerability. Copper promotes angiogenesis, lysyl oxidase (LOX)-mediated extracellular matrix (ECM) remodeling and metastasis, and implicates cuproptosis as a therapeutic target. Mn potentiates cyclic GMP-AMP synthase (cGAS)-STING signaling and serves as both an immune adjuvant and manganese-enhanced magnetic resonance imaging (MEMRI) contrast. Besides, Mg and K+ regulate kinase/T-cell receptor (TCR) function and tumor-neuron excitability, respectively. Despite these advances, major gaps persist, notably limited spatial and temporal mapping of labile metal pools, a paucity of cell-type-specific causal perturbations, and underdeveloped tumor-targeted metal-modulating therapies with proven safety. We therefore propose a focused research agenda: integrate spatial metallomics with single-cell multiomics, deploy metal-sensitive longitudinal imaging, apply conditional genetic and chemogenetic perturbations and organotypic models to dissect neuro-immune cross-talk, and implement preclinical pipelines emphasizing tumor-selective delivery and comprehensive safety testing.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42373227",
+    "pmid": "42373227",
+    "pmcid": "PMC13321713",
+    "doi": "10.21873/cgp.20591",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Cancer genomics & proteomics",
+    "title": "Upregulated CircRNAs With Efficacy in Preclinical In Vivo Models Reveal New Targets for Therapeutic Intervention in Glioma.",
+    "abstract": "There is a significant need to improve treatment efficacy for patients with glioma. Therefore, we have analyzed the literature for the role of circular RNAs (circRNAs) with respect to selected pathology-related topics of glioma. We have focused on upregulated circRNAs with efficacy in preclinical in vivo models. The identified circRNAs cover the following topics: Temozolomide (TMZ) resistance, transmembrane and secreted proteins, wingless-related integration site (WNT) signaling, cytoskeleton dynamics, cell-cell and cell-extracellular matrix interactions, as well as circRNAs with additional functions. We describe possible therapeutic tools and challenges with respect to delivery of the corresponding inhibitory agents.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41983156",
+    "pmid": "41983156",
+    "pmcid": "PMC13071946",
+    "doi": "10.14740/jh2190",
+    "year": "2026",
+    "first_publication_date": "2026-04-06",
+    "journal": "Journal of hematology",
+    "title": "Engraftment Outcome of CRISPR/Cas9-Edited Hematopoietic Stem Cells for Genetic Diseases: A Systematic Review and Meta-Analysis of Preclinical Evidence.",
+    "abstract": "Background CRISPR-Cas9 (clustered regularly interspaced short palindromic repeats and CRISPR-associated protein 9)-based gene editing represents a promising frontier for treating monogenic hematologic disorders. Several preclinical studies have demonstrated the transplantation efficiency of CRISPR-Cas9-mediated gene editing in hematopoietic stem and progenitor cells (HSPCs) using various animal models. Nonetheless, these studies have employed diverse gene-editing strategies, utilizing HSPCs from different origins and transplanting them into distinct mouse strains. The present study aimed to determine the optimum conditions for efficient engraftment of genetically modified HSPCs across various organs, thereby facilitating the translation of preclinical research into clinical applications. Methods We conducted a comprehensive literature search using PubMed Medline, Web of Science, and Google Scholar for relevant articles published from 2014 to 2025 that evaluated the engraftment potential of CRISPR-Cas9 HSPCs in genetic disease models. A total of 39 studies met the inclusion criteria and were included in a meta-analysis using Jamovi software. Results The study revealed a significantly reduced engraftment of gene-edited cells in the bone marrow, spleen, and peripheral blood in the pooled analysis. Subgroup analyses revealed that knockout cells exhibited diminished engraftment, whereas knock-in cells demonstrated engraftment levels comparable to those of their non-edited counterparts. No evidence of publication bias or substantial heterogeneity in the study design or outcomes was detected. Conclusions Identifying the optimal parameters for gene editing to enhance engraftment efficiency may provide crucial insights for designing future clinical trials and advancing the therapeutic application of CRISPR-Cas9 edited HSPCs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39549729",
+    "pmid": "39549729",
+    "pmcid": "",
+    "doi": "10.1016/j.jconrel.2024.11.027",
+    "year": "2025",
+    "first_publication_date": "2024-11-17",
+    "journal": "Journal of controlled release : official journal of the Controlled Release Society",
+    "title": "Pluripotent polysaccharide coordinated hydrogels remodel inflammation, neovascularization and reepithelization for efficient diabetic wound prohealing.",
+    "abstract": "Chronic diabetic wounds seriously threaten the health and life of human beings, however, it is challenging to develop pluripotent dressings that comprehensively remodel inflammation microenvironment, neovascularization and reepithelization to achieve high performance healing in diabetic wounds. Herein we construct a bioinspired polysaccharide coordinated hydrogel composed of bisphosphate-modified β-glucan (BG) with bioactive metal ions of Zn2+ and Mg2+, in which multiple chelation enables fast gelation, self-healing, and dynamically sealing wounds. In vitro Mg2+ release from BGM or BGMZ could promote intracellular uptake of Zn2+ through upregulating Zn2+-related transporter protein ZIP6 while intracellular Mg2+ remained relatively stable via downregulating the Mg2+ transporter protein of MagT1. The screened lead hydrogel BGMZ could substantially polarize proinflammatory M1 to prohealing M2 phenotypes by the main BG-downregulating NF-kB signaling pathway, and both Mg2+ and Zn2+ release from BGMZ synergistically promoted proliferation and angiogenesis by upregulating PI3K/Akt signaling pathway, facilitating the reepithelization and tissue remodeling. Remarkably, single BGMZ treatment performed full-thickness wound closure, fast granulation and dermis regeneration, optimal neovascularization and reepithelization, high levels of overall collagen and fibrous collagen-I, and dense hair follicles, thus achieving high performance prohealing in diabetic wounds. Consequently, this study opens a new avenue to design pluripotent polysaccharide hydrogel dressing for structures and functions remodeling of chronic and diabetic wounds.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42104472",
+    "pmid": "42104472",
+    "pmcid": "PMC13182072",
+    "doi": "10.1186/s13223-025-01009-7",
+    "year": "2026",
+    "first_publication_date": "2026-05-08",
+    "journal": "Allergy, asthma, and clinical immunology : official journal of the Canadian Society of Allergy and Clinical Immunology",
+    "title": "Navigating primary and secondary immunodeficiency intersections: how to find IEI hidden within SID.",
+    "abstract": "Primary immunodeficiencies, also known as inborn errors of immunity (IEIs), and secondary immunodeficiencies (SIDs) present a multitude of challenges for clinicians due to their overlapping clinical features and diverse underlying aetiologies. IEIs mainly arise from inherited genetic defects, while SIDs are acquired conditions. IEIs are associated with an increased risk of cancer, particularly haematological malignancies, which have been linked to SID, highlighting an area of overlap. It is being increasingly recognised that in the context of cancer, immune deficiencies initially attributed to secondary causes were in fact due to an underlying IEI. This article aims to provide a comprehensive guide for recognising the subtle, yet pivotal clues that may help identify an underlying IEI in patients with haematological malignancies. Combinations of clinical features aligned to the manifestations of IEI, laboratory markers, functional studies, IEI experienced histological assessment, and genetic studies, alongside recognition of atypical responses to therapy for autoimmune and inflammatory features of IEI, and atypical features of the malignancy and its response to therapy and recurrence, can help unmask the IEI hidden within SID. This distinction is of critical importance for patients and their families, as it alters both the treatment of the underlying IEI as well as potentially the approach to the treatment of malignancy.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39769039",
+    "pmid": "39769039",
+    "pmcid": "PMC11675721",
+    "doi": "10.3390/ijms252413274",
+    "year": "2024",
+    "first_publication_date": "2024-12-11",
+    "journal": "International journal of molecular sciences",
+    "title": "IL-6 Does Not Influence the Expression of SLC41A1 and Other Mg-Homeostatic Factors.",
+    "abstract": "Together with chronic inflammation, disturbed magnesium homeostasis is a factor accompanying chronic disease which thus contributes to a reduced quality of human life. In this study, our objective was to examine the possible IL-6-mediated chronic inflammation-dependent regulation of nine magnesiotropic genes encoding for constituents of magnesium homeostasis of the cell. We used three cell lines (HepG2, U-266, and PANC-1), all characterized by high expression of the IL6R gene and the presence of a membrane form of IL-6R capable of responding to human IL-6. Despite the confirmed activation of the IL-6R/JAK/STAT3 pathway after hIL-6 treatment, we observed no biologically relevant changes in the transcription intensity of the studied magnesiotropic genes. This, however, does not exclude the possibility that IL-6 can affect magnesium homeostasis at levels other than through modified transcription.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42346086",
+    "pmid": "42346086",
+    "pmcid": "PMC13296761",
+    "doi": "10.3390/cells15121060",
+    "year": "2026",
+    "first_publication_date": "2026-06-10",
+    "journal": "Cells",
+    "title": "Molecular Functions of Ubiquitin-like Modifiers in Bacterial Infection.",
+    "abstract": "Ubiquitin-like proteins (UBLs) such as SUMO, NEDD8, ISG15, FAT10, and UFM1 are proteins that share structural similarities to ubiquitin. Like ubiquitin, they function as protein modifiers, catalyzing modifications through a conserved enzymatic cascade of E1 activating enzymes, E2 conjugating enzymes, and E3 ligases. In doing so, UBLs regulate a diverse set of cellular processes, including stress response, antiviral activity, nuclear transport, cancer development, and autophagy. In recent years, the roles of UBLs during pathogenic bacteria infection have gained attention, although much still remains elusive. This review describes current findings related to UBL systems in the context of pathogenic bacteria infection, focusing on NEDD8, ISG15, FAT10, and UFM1. Specifically, we look at how the host UBL system responds to bacterial infection by inducing the host's defense system, and how pathogenic bacteria manipulate the host UBL system to ensure successful infection.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40438604",
+    "pmid": "40438604",
+    "pmcid": "PMC12117264",
+    "doi": "10.3389/fphar.2025.1507348",
+    "year": "2025",
+    "first_publication_date": "2025-05-14",
+    "journal": "Frontiers in pharmacology",
+    "title": "Associations between ionomic profile and metabolic abnormalities in a murine model of sodium sulfide induced alopecia areata.",
+    "abstract": "Background Alopecia areata (AA) is a common autoimmune disorder marked by non-scarring hair loss, which imposes significant psychosocial stress on patients. To investigate key metabolites and ions involved in AA's pathogenesis, we utilized gas chromatography-mass spectrometry (GC-MS) for non-targeted metabolomics and inductively coupled plasma mass spectrometry (ICP-MS) for ionomics. Methods A total of 36 six-week-old Kunming mice were divided into control (n = 12), an AA model (n = 12), and tofacitinib-treated groups (n = 12). A mouse model of AA was established by sodium sulfide (Na2S) induction in both the model and treatment groups, while the treatment group (n = 12) received tofacitinib treatment at a dose of 1 mg/kg. GC-MS was used to determine the metabolic profiling in serum samples, and ICP-MS was applied to assess ionomic changes in the serum samples. Potential metabolites and ions were identified using orthogonal partial least squares-discriminant analysis (OPLS-DA). Subsequently, MetaboAnalyst 5.0 and the Kyoto Encyclopedia of Genes and Genomes database (KEGG) were used to map the metabolic pathways. Spearman correlation analysis was conducted to identify relationships and potential regulatory interactions between differential metabolites and individual ions. Results Metabolomics analysis revealed that D-lactic acid, glycolic acid, linoleic acid, petroselinic acid, and stearic acid are key differential metabolites between the control, AA model, and tofacitinib groups. Pathway analysis highlighted that the biosynthesis of unsaturated fatty acids and linoleic acid metabolism are pivotal pathways implicated in the onset and progression of AA. Furthermore, ionomics analysis identified magnesium, aluminum, titanium, and nickel as differential ions among the three groups. The integrated metabolomics and ionomics analysis indicated that linoleic acid, a key differential metabolite according to the KEGG database, shows a positive correlation with phosphorus, vanadium, magnesium, and zinc. Among these, Mg2+ (Mg2+) play a crucial role in modulating CD8+ T cell infiltration, thereby influencing the disease progression in AA. Conclusion Tofacitinib inhibits CD8+ T cell infiltration in hair follicles affected by sodium sulfide-induced AA by modulating the linoleic acid metabolism-Mg2+ pathway. Our findings offer new insights and potential avenues for the clinical diagnosis and treatment of AA, suggesting that targeting metabolic and ionic pathways could enhance therapeutic outcomes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37705981",
+    "pmid": "37705981",
+    "pmcid": "PMC10497217",
+    "doi": "10.3389/fimmu.2023.1238171",
+    "year": "2023",
+    "first_publication_date": "2023-08-29",
+    "journal": "Frontiers in immunology",
+    "title": "The role of ion channels in T cell function and disease.",
+    "abstract": "T lymphocytes (T cells) are an important sub-group of cells in our immune system responsible for cell-mediated adaptive responses and maintaining immune homeostasis. Abnormalities in T cell function, lead the way to the persistence of infection, impaired immunosurveillance, lack of suppression of cancer growth, and autoimmune diseases. Ion channels play a critical role in the regulation of T cell signaling and cellular function and are often overlooked and understudied. Little is known about the ion \"channelome\" and the interaction of ion channels in immune cells. This review aims to summarize the published data on the impact of ion channels on T cell function and disease. The importance of ion channels in health and disease plus the fact they are easily accessible by virtue of being expressed on the surface of plasma membranes makes them excellent drug targets.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41595237",
+    "pmid": "41595237",
+    "pmcid": "PMC12838760",
+    "doi": "10.3390/cancers18020318",
+    "year": "2026",
+    "first_publication_date": "2026-01-20",
+    "journal": "Cancers",
+    "title": "An Overview of the Mechanisms of HPV-Induced Cervical Cancer: The Role of Kinase Targets in Pathogenesis and Drug Resistance.",
+    "abstract": "Despite a thorough understanding of the structure of human papillomavirus (HPV) and its genotypic variations (high-risk and low-risk variants), the mechanisms underlying HPV-induced cervical cancer (CC) pathogenesis and the molecular signatures of drug resistance remain to be fully understood. Accumulating evidence has shown the involvement of kinase targets in the induction of drug resistance in high-risk (HR) HPV-CC. Molecularly, the genome of high-risk HPV is reported to control the expression of host kinases. In particular, Aurora kinases A, B, and C (ARKA, ARKB, and ARKC), phosphotidylinositol-trisphosphate kinase (PI3K)-Akt, and Glycogen synthase kinase3-α/β (GSK3 α/β) promote the transformation of infected cells, and also enhance the resistance of cells to various chemotherapeutic agents such as nelfinavir and cisplatin. However, the precise mechanisms through which HPV activates these kinases are yet to be fully elucidated. Furthermore, there is still ambiguity surrounding whether targeting HPV-induced kinases along with HPV-targeted therapies (such as phytopharmaceuticals and PROTAC/CRISPR-CAS-based systems) synergistically inhibit cervical tumor growth. Given the critical role of kinases in the pathogenesis and treatment of CC, a comprehensive review of current evidence is warranted. This review aims to provide key insights into the mechanisms of HPV-induced CC development, the involvement of kinases in drug resistance induction, and the rationale for combination therapies to improve clinical outcomes.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41892858",
+    "pmid": "41892858",
+    "pmcid": "PMC13027659",
+    "doi": "10.3390/medsci14010143",
+    "year": "2026",
+    "first_publication_date": "2026-03-18",
+    "journal": "Medical sciences (Basel, Switzerland)",
+    "title": "Risk of Functional Disorders and/or Thyroid Autoimmunity and Its Association with 25OH Vitamin D and Magnesium Levels: A Population-Based Case-Control Study.",
+    "abstract": "Background/objectives Vitamin D (Vit-D) and magnesium (Mg) levels have been associated with an increased risk of developing functional thyroid disorders or autoimmune thyroid diseases (AITD). In this study, our objective was to evaluate if 25-hydroxyvitamin D (25OH Vit-D) and/or Mg levels are associated with an increased risk of functional thyroid disorders and/or AITD. Methods A population-based case-control study was conducted, with a total of 1028 participants (514 cases and 514 controls). Blood concentrations of 25OH Vit-D, Mg, TSH, FT4, FT3, and thyroid autoantibodies (TPOAb, TgAb, and TRAb) were determined in the study participants. Results Among the cases (in women), the prevalence of goiter, hypothyroidism, and thyroid autoantibody positivity was significantly higher. No differences were found in the prevalence of functional thyroid disorders or in thyroid antibody positivity (among cases) according to sex or age. The prevalence of thyroid antibody positivity (specifically TPOAb and/or TgAb) was significantly higher in cases with 25OH Vit-D and/or Mg deficiency. The 25OH Vit-D level that best discriminated the highest frequency of AITD was 23.5 ng/mL [AUC: 0.665 (95% CI: 0.636-0.694, p < 0.001)]; while for Mg it was 1.8 mg/dL [AUC: 0.697 (95% CI: 0.668-0.725, p < 0.001)], indicating that the model has weak discrimination (although better than chance), with good sensitivity and low specificity, being able to identify the vast majority of positive cases (with AITDs), at the cost of including a significant proportion of false positives. Conclusions Overall, we found that low serum levels of 25OH Vit-D and/or Mg appear to be associated with a significantly increased risk of goiter, functional thyroid disorders (specifically hypothyroidism), and with greater positivity of thyroid antibodies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"MAGT1\" OR \"Immunodeficiency, X-linked, with magnesium defect, Epstein-Barr virus infection and neoplasia\" OR \"Congenital disorder of glycosylation 1CC\"",
+    "query.intr": "\"zinc atom\" OR \"zinc\" OR \"cinc\" OR \"Zink\" OR \"zincum\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "9039329eb0ee77a72a6667fd4ba76977e1e8e26e90df483b3f18d7da6dc6fdb6",
+   "fetched_at_utc": "2026-11-20T17:59:12Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

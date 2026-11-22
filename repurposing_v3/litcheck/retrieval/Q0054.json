@@ -1,0 +1,153 @@
+{
+ "pair_id": "Q0054",
+ "gene": "TMTC3",
+ "intervention_id": "N:1025",
+ "intervention_name": "glucose-1-phosphate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q6ZXV5",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Protein SMILE",
+    "Transmembrane O-mannosyltransferase targeting cadherins 3",
+    "Transmembrane and tetratricopeptide repeat-containing 3"
+   ],
+   "alternative_short": [],
+   "recommended": "Protein O-mannosyl-transferase TMTC3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Lissencephaly 8"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16077",
+  "chebi_label": "D-glucopyranose 1-phosphate",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TMTC3",
+   "Protein O-mannosyl-transferase TMTC3",
+   "Protein SMILE",
+   "Transmembrane O-mannosyltransferase targeting cadherins 3",
+   "Transmembrane and tetratricopeptide repeat-containing 3"
+  ],
+  "intervention_terms": [
+   "glucose-1-phosphate",
+   "D-glucopyranose 1-phosphate",
+   "Cori ester",
+   "D-glucopyranose 1-(dihydrogen phosphate)",
+   "D-Glucose 1-phosphate",
+   "1-O-phosphono-D-glucopyranose"
+  ],
+  "condition_terms": [
+   "TMTC3",
+   "Lissencephaly 8"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TMTC3\" OR \"Protein O-mannosyl-transferase TMTC3\" OR \"Protein SMILE\" OR \"Transmembrane O-mannosyltransferase targeting cadherins 3\" OR \"Transmembrane and tetratricopeptide repeat-containing 3\") AND TITLE_ABS:(\"glucose-1-phosphate\" OR \"D-glucopyranose 1-phosphate\" OR \"Cori ester\" OR \"D-glucopyranose 1-(dihydrogen phosphate)\" OR \"D-Glucose 1-phosphate\" OR \"1-O-phosphono-D-glucopyranose\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "de523396286cbbb82f0622ccedd6e107ab552ac8075008e6efdb3f6370cef89a",
+   "fetched_at_utc": "2026-11-20T17:50:19Z"
+  },
+  "q2": {
+   "query": "(\"TMTC3\" OR \"Protein O-mannosyl-transferase TMTC3\" OR \"Protein SMILE\" OR \"Transmembrane O-mannosyltransferase targeting cadherins 3\" OR \"Transmembrane and tetratricopeptide repeat-containing 3\") AND (\"glucose-1-phosphate\" OR \"D-glucopyranose 1-phosphate\" OR \"Cori ester\" OR \"D-glucopyranose 1-(dihydrogen phosphate)\" OR \"D-Glucose 1-phosphate\" OR \"1-O-phosphono-D-glucopyranose\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "5f300225aaa5e48a5957b88170e3915dbf10e1351688b0ac6dd632c98ab2f185",
+   "fetched_at_utc": "2026-11-20T17:50:32Z"
+  },
+  "n_records": 2,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26176541",
+    "pmid": "26176541",
+    "pmcid": "PMC4503422",
+    "doi": "10.1371/journal.pone.0132088",
+    "year": "2015",
+    "first_publication_date": "2015-07-15",
+    "journal": "PloS one",
+    "title": "Gene Transcriptional and Metabolic Profile Changes in Mimetic Aging Mice Induced by D-Galactose.",
+    "abstract": "D-galactose injection has been shown to induce many changes in mice that represent accelerated aging. This mouse model has been widely used for pharmacological studies of anti-aging agents. The underlying mechanism of D-galactose induced aging remains unclear, however, it appears to relate to glucose and 1ipid metabolic disorders. Currently, there has yet to be a study that focuses on investigating gene expression changes in D-galactose aging mice. In this study, integrated analysis of gas chromatography/mass spectrometry-based metabonomics and gene expression profiles was used to investigate the changes in transcriptional and metabolic profiles in mimetic aging mice injected with D-galactose. Our findings demonstrated that 48 mRNAs were differentially expressed between control and D-galactose mice, and 51 potential biomarkers were identified at the metabolic level. The effects of D-galactose on aging could be attributed to glucose and 1ipid metabolic disorders, oxidative damage, accumulation of advanced glycation end products (AGEs), reduction in abnormal substance elimination, cell apoptosis, and insulin resistance.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26964834",
+    "pmid": "26964834",
+    "pmcid": "PMC4892876",
+    "doi": "10.1038/emm.2015.122",
+    "year": "2016",
+    "first_publication_date": "2016-03-11",
+    "journal": "Experimental & molecular medicine",
+    "title": "Regulation of glucose metabolism from a liver-centric perspective.",
+    "abstract": "Glucose homeostasis is tightly regulated to meet the energy requirements of the vital organs and maintain an individual's health. The liver has a major role in the control of glucose homeostasis by controlling various pathways of glucose metabolism, including glycogenesis, glycogenolysis, glycolysis and gluconeogenesis. Both the acute and chronic regulation of the enzymes involved in the pathways are required for the proper functioning of these complex interwoven systems. Allosteric control by various metabolic intermediates, as well as post-translational modifications of these metabolic enzymes constitute the acute control of these pathways, and the controlled expression of the genes encoding these enzymes is critical in mediating the longer-term regulation of these metabolic pathways. Notably, several key transcription factors are shown to be involved in the control of glucose metabolism including glycolysis and gluconeogenesis in the liver. In this review, we would like to illustrate the current understanding of glucose metabolism, with an emphasis on the transcription factors and their regulators that are involved in the chronic control of glucose homeostasis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TMTC3\" OR \"Lissencephaly 8\"",
+    "query.intr": "\"glucose-1-phosphate\" OR \"D-glucopyranose 1-phosphate\" OR \"Cori ester\" OR \"D-glucopyranose 1-(dihydrogen phosphate)\" OR \"D-Glucose 1-phosphate\" OR \"1-O-phosphono-D-glucopyranose\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "cf5d9d47bf7879796ffbd77694d0dbba63628778b04de538209dd46b9059cb1d",
+   "fetched_at_utc": "2026-11-20T17:50:33Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

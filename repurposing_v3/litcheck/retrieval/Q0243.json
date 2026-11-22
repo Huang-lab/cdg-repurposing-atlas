@@ -1,0 +1,368 @@
+{
+ "pair_id": "Q0243",
+ "gene": "GALNT3",
+ "intervention_id": "N:1057",
+ "intervention_name": "GSSG",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q14435",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 3",
+    "Protein-UDP acetylgalactosaminyltransferase 3",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3"
+   ],
+   "alternative_short": [
+    "GalNAc-T3",
+    "pp-GaNTase 3"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Tumoral calcinosis, hyperphosphatemic, familial, 1"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17858",
+  "chebi_label": "glutathione disulfide",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT3",
+   "Polypeptide N-acetylgalactosaminyltransferase 3",
+   "Polypeptide GalNAc transferase 3",
+   "Protein-UDP acetylgalactosaminyltransferase 3",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3",
+   "GalNAc-T3",
+   "pp-GaNTase 3"
+  ],
+  "intervention_terms": [
+   "GSSG",
+   "glutathione disulfide",
+   "oxiglutatione",
+   "oxiglutationa",
+   "oxidised glutathione",
+   "Oxidized glutathione",
+   "glutathione disulphide",
+   "OXIDIZED GLUTATHIONE DISULFIDE",
+   "(2S,2'S)-5,5'-[disulfanediylbis({(2R)-3-[(carboxymethyl)amino]-3-oxopropane-1,2-diyl}imino)]bis(2-amino-5-oxopentanoic acid)"
+  ],
+  "condition_terms": [
+   "GALNT3",
+   "Tumoral calcinosis, hyperphosphatemic, familial, 1"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT3\" OR \"Polypeptide N-acetylgalactosaminyltransferase 3\" OR \"Polypeptide GalNAc transferase 3\" OR \"Protein-UDP acetylgalactosaminyltransferase 3\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3\" OR \"GalNAc-T3\" OR \"pp-GaNTase 3\") AND TITLE_ABS:(\"GSSG\" OR \"glutathione disulfide\" OR \"oxiglutatione\" OR \"oxiglutationa\" OR \"oxidised glutathione\" OR \"Oxidized glutathione\" OR \"glutathione disulphide\" OR \"OXIDIZED GLUTATHIONE DISULFIDE\" OR \"(2S,2'S)-5,5'-[disulfanediylbis({(2R)-3-[(carboxymethyl)amino]-3-oxopropane-1,2-diyl}imino)]bis(2-amino-5-oxopentanoic acid)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "8edac0772be897f04f39a92e55fd01e5f510e63ad2f3597b41f78e41cb73515f",
+   "fetched_at_utc": "2026-11-20T18:03:06Z"
+  },
+  "q2": {
+   "query": "(\"GALNT3\" OR \"Polypeptide N-acetylgalactosaminyltransferase 3\" OR \"Polypeptide GalNAc transferase 3\" OR \"Protein-UDP acetylgalactosaminyltransferase 3\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 3\" OR \"GalNAc-T3\" OR \"pp-GaNTase 3\") AND (\"GSSG\" OR \"glutathione disulfide\" OR \"oxiglutatione\" OR \"oxiglutationa\" OR \"oxidised glutathione\" OR \"Oxidized glutathione\" OR \"glutathione disulphide\" OR \"OXIDIZED GLUTATHIONE DISULFIDE\" OR \"(2S,2'S)-5,5'-[disulfanediylbis({(2R)-3-[(carboxymethyl)amino]-3-oxopropane-1,2-diyl}imino)]bis(2-amino-5-oxopentanoic acid)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 12,
+   "n_returned": 12,
+   "message": "",
+   "cache_key": "1d7f3efe19e3b19eb3134f5f2599c649d2d0fc7145855cb7f2b283bb9ce6b0ec",
+   "fetched_at_utc": "2026-11-20T18:03:17Z"
+  },
+  "n_records": 12,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41814467",
+    "pmid": "41814467",
+    "pmcid": "PMC13093832",
+    "doi": "10.1002/cns.70828",
+    "year": "2026",
+    "first_publication_date": "2026-03-01",
+    "journal": "CNS neuroscience & therapeutics",
+    "title": "GALNT3 Inhibits the Progression of Cerebral Ischemia-Reperfusion Injury by Stabilizing TREM2 via O-GalNAc Glycosylation.",
+    "abstract": "Background and objective Cerebral ischemia-reperfusion injury (CIRI) is a major cause of poor outcome after ischemic stroke, and effective therapeutic targets are lacking. This study aimed to investigate the role of polypeptide N-acetylgalactosaminyltransferase 3 (GALNT3) in CIRI. Methods The mouse transient middle cerebral artery occlusion/reperfusion (tMCAO/R) model was established, and transcriptomic analysis of the peri-infarct cortex was performed to screen target genes. In vivo experiments, neurological scoring and TTC staining were used to assess the effects of GALNT3 on brain injury. In vitro, microglial HMC3 cells subjected to oxygen-glucose deprivation/reoxygenation (OGD/R) were used to model CIRI and further analyze the effects of GALNT3 on macrophage polarization and inflammatory factor expression. Results Transcriptomic analysis of the peri-infarct cortex in the tMCAO/R model identified GALNT3 as a significantly down-regulated gene. GALNT3 overexpression reduced infarct volume, improved neurological function, and suppressed neuronal apoptosis, oxidative stress, and neuroinflammation in tMCAO/R mice. Subsequently, GALNT3 was further demonstrated to inhibit microglial M1 polarization and down-regulate inflammatory factors in the OGD/R model. Further mechanism investigation revealed that GALNT3, acting as a mucin type O glycosylation initiating enzyme, directly interacted with triggering receptor expressed on myeloid cells 2 (TREM2) and promoted its O GalNAc glycosylation, predominantly at serine 147, thereby enhancing TREM2 protein stability. TREM2 knockdown stimulated inflammatory responses that were inhibited by GALNT3 overexpression in OGD/R-treated microglia. Conclusion This study revealed a novel GALNT3/TREM2 regulatory axis that restricts neuroinflammation and injury after CIRI, highlighting GALNT3-mediated O-glycosylation as a potential therapeutic strategy for CIRI.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42511522",
+    "pmid": "42511522",
+    "pmcid": "PMC13411056",
+    "doi": "10.3390/ijms27146178",
+    "year": "2026",
+    "first_publication_date": "2026-07-10",
+    "journal": "International journal of molecular sciences",
+    "title": "Integrating Proteome-Wide Association Studies and Single-Cell Transcriptomics Identifies GSTT2B as a Causal Mediator and Prioritizes COL4A1 in Diabetic Retinopathy.",
+    "abstract": "Diabetic retinopathy (DR) is a leading cause of vision loss, yet its systemic proteomic mediators remain largely elusive. This study aimed to identify causal plasma proteins, map their cell-type-specific localization in the retina, and experimentally validate their expression under disease-relevant stress. We conducted a proteome-wide association study (PWAS) integrating UK Biobank plasma pQTL data (N = 53,022) with DR GWAS summary statistics. Causal relationships were inferred utilizing summary-data-based Mendelian randomization (SMR) and Bayesian colocalization. Prioritized candidates were mapped to the Human and Mouse Retina Cell Atlases via single-nucleus RNA sequencing (snRNA-seq). Finally, to substantiate the computational findings, in vitro validation of COL4A1 was performed in ARPE-19 cells cultured under hyperglycemic conditions utilizing quantitative real-time PCR (qPCR) and transcriptomic dataset re-analysis. The PWAS identified 26 proteins significantly associated with DR. Subsequent causal inference prioritized 12 high-confidence candidates, including GSTT2B, COL4A1, PAM, and GALNT3. Notably, GSTT2B emerged as a Tier-1 protective causal protein (Z = -3.609; PSMR = 1.22 × 10-4). snRNA-seq mapping revealed that GSTT2B is robustly expressed in Müller glia and the retinal pigment epithelium (RPE), whereas COL4A1 is prominently enriched in vascular compartments. These specific expression signatures exhibited partial conservation across species with notable cell-type specific variations. Crucially, in vitro validation confirmed that COL4A1 mRNA expression is significantly upregulated under high-glucose stress. Furthermore, druggability analysis highlighted actionable targets, identifying GSTT2B as a highly probable causal mediator and COL4A1 as a prioritized candidate for structural intervention. This study provides robust genetic, single-cell, and experimental evidence implicating specific plasma proteins in DR pathogenesis. The identification of GSTT2B-mediated protective pathways and the hyperglycemia-induced upregulation of COL4A1 offer a high-resolution molecular atlas to guide drug repositioning and precision therapeutic strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40911105",
+    "pmid": "40911105",
+    "pmcid": "PMC12413393",
+    "doi": "10.1186/s43556-025-00293-4",
+    "year": "2025",
+    "first_publication_date": "2025-09-05",
+    "journal": "Molecular biomedicine",
+    "title": "Acute kidney injury: pathogenesis and therapeutic interventions.",
+    "abstract": "Acute kidney injury (AKI) is a prevalent clinical condition that is associated with unacceptably high morbidity and mortality, as well as the development of chronic kidney disease (CKD). The pathogenesis of AKI is highly complex and heterogeneous, primarily attributed to metabolic disturbances arising from the disease itself and the administration of medications related to treatment. In recent years, AKI in cancer patients is highly concerned. The emergence of AKI caused injuries and dysfunction of remote organs but also enhanced the health-care costs. It's essential for early recognition of AKI by biomarker or prediction models and further, take a timely intervention. This review aims to provide the pathophysiology of AKI covering the intricate mechanisms underpinning AKI in the dynamic context of the clinical setting, the tailored role of inflammation and ischemia, and the cellular and molecular crosstalk pathways involved. These events closely related to patients at high risk of AKI and underscore the characteristics that may make these patients more susceptible to injury. Furthermore, the diagnosis of AKI relies on clinical criteria, biomarkers, and imaging, but it should be distinguished from CKD. Finally, the review offers the therapeutic intervention in clinical practice and preclinical or clinical trials, focusing on the improvement of conventional therapy and advanced novel treatment strategies. Simultaneously, the challenge and future direction on early identifying renal impairment and performing renoprotection are also discussed, further supporting the novel discipline including onco-nephrology. The development of effective interventions that reduce nephrotoxicity is highly contingent upon a thorough understanding of the molecular pathophysiology of AKI.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37958752",
+    "pmid": "37958752",
+    "pmcid": "PMC10648156",
+    "doi": "10.3390/ijms242115772",
+    "year": "2023",
+    "first_publication_date": "2023-10-30",
+    "journal": "International journal of molecular sciences",
+    "title": "Molecular and Cellular Mechanisms of Osteoporosis.",
+    "abstract": "Osteoporosis is a widespread systemic disease characterized by a decrease in bone mass and an imbalance of the microarchitecture of bone tissue. Experimental and clinical studies devoted to investigating the main pathogenetic mechanisms of osteoporosis revealed the important role of estrogen deficiency, inflammation, oxidative stress, cellular senescence, and epigenetic factors in the development of bone resorption due to osteoclastogenesis, and decreased mineralization of bone tissue and bone formation due to reduced function of osteoblasts caused by apoptosis and age-depended differentiation of osteoblast precursors into adipocytes. The current review was conducted to describe the basic mechanisms of the development of osteoporosis at molecular and cellular levels and to elucidate the most promising therapeutic strategies of pathogenetic therapy of osteoporosis based on articles cited in PubMed up to September 2023.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39022606",
+    "pmid": "39022606",
+    "pmcid": "PMC11253777",
+    "doi": "10.3389/fpls.2024.1392460",
+    "year": "2024",
+    "first_publication_date": "2024-07-03",
+    "journal": "Frontiers in plant science",
+    "title": "Comparative metabolomics and transcriptomics provide new insights into florpyrauxifen-benzyl resistance in Echinochloa glabrescens.",
+    "abstract": "Echinochloa glabrescens Munro ex Hook. f. is a weed of the genus Echinocloa (Echinocloa spp.) that occurs frequently in paddy fields, causing serious harm to rice production. Florpyrauxifen-benzyl (FPB) is a foliar-applied herbicide used to control Echinocloa spp. in paddy fields. However, in recent years, with the widespread use of FPB in rice production, FPB-resistant barnyard grasses have been reported. Here, we identified an FPB-resistant E. glabrescens population with a resistance index (RI) of 10.65 and conducted a comparative analysis using untargeted metabolomics and transcriptomics to investigate the differences between an FPB-resistant E. glabrescens population and a susceptible E. glabrescens population after treatment with the recommended field dose of FPB. Our results showed that the FPB-resistant E. glabrescens had 115 differentially accumulated metabolites (DAMs; 65 up-regulated and 50 down-regulated) and 6397 differentially expressed genes (DEGs; 65 up-regulated and 50 down-regulated) compared to the susceptible E. glabrescens. The analysis of DAMs and DEGs revealed that DAMs were significantly enriched in Glutathione metabolism, Arginine and proline metabolism, and Zeatin biosynthesis pathways, while DEGs were mainly enriched in carbon fixation in photosynthetic organisms, photosynthesis, cyanoamino acid metabolism and glutathione metabolism, etc. The glutathione metabolism pathway was found to be significantly enriched for both DEGs and DAMs. Within this pathway, the metabolites (spermine) and genes (GSTU8, GSTU18, GSTF1) may play a pivotal role in the resistance mechanism of FPB-resistant E. glabrescens. Furthermore, we demonstrated the presence of GST-mediated metabolic resistance in an FPB-resistant E. glabrescens population by using NBD-Cl. Overall, our study provides new insights into the underlying mechanisms of E. glabrescens resistance to FPB through a comparative analysis of untargeted metabolomics and transcriptomics. Additionally, we identified the GST-mediated metabolic resistance in an FPB-resistant E. glabrescens population, and screened for three candidate genes (GSTU8, GSTU18, GSTF1), which has significant implications for improving the weed management efficacy of FPB in rice production and guiding judicious herbicide usage.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36107781",
+    "pmid": "36107781",
+    "pmcid": "PMC9539386",
+    "doi": "10.1002/acn3.51657",
+    "year": "2022",
+    "first_publication_date": "2022-09-15",
+    "journal": "Annals of clinical and translational neurology",
+    "title": "Metabolome and transcriptome analysis on muscle of sporadic inclusion body myositis.",
+    "abstract": "Objective Sporadic inclusion body myositis (sIBM) is the most common acquired myopathy in patients older than 50 years of age. sIBM is hardly responds to any immunosuppressing theraphies, and its pathophysiology remains elusive. This study aims to explore pathogenic pathways underlying sIBM and identify novel therapeutic targets using metabolomic and transcriptomic analyses. Methods In this retrospective observational study, we analyzed biopsied muscle samples from 14 sIBM patients and six non-diseased subjects to identify metabolic profiles. Frozen muscle samples were used to measure metabolites with cation and anion modes of capillary electrophoresis time of flight mass spectrometry. We validated the metabolic pathway altered in muscles of sIBM patients through RNA sequencing and histopathological studies. Results A total of 198 metabolites were identified. Metabolomic and transcriptomic analyses identified specific metabolite changes in sIBM muscle samples. The pathways of histamine biosynthesis and certain glycosaminoglycan biosynthesis were upregulated in sIBM patients, whereas those of carnitine metabolism and creatine metabolism were downregulated. Histopathological examination showed infiltration of mast cells and deposition of chondroitin sulfate in skeletal muscle samples, supporting the results of metabolomic and transcriptomic analyses. Interpretation We identified alterations of several metabolic pathways in muscle samples of sIBM patients. These results suggest that mast cells, chondroitin sulfate biosynthesis, carnitine, and creatine play roles in sIBM pathophysiology.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Observational Study"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40496246",
+    "pmid": "40496246",
+    "pmcid": "PMC12148923",
+    "doi": "10.3389/fphys.2025.1527814",
+    "year": "2025",
+    "first_publication_date": "2025-05-27",
+    "journal": "Frontiers in physiology",
+    "title": "TNF receptor-associated factors: promising targets of natural products for the treatment of osteoporosis.",
+    "abstract": "Tumor necrosis factor receptor-associated factors (TRAFs) are crucial intracellular signaling proteins in bone homeostasis. TRAFs mediate pathways associated with bone remodeling, particularly in response to inflammatory stimuli, influencing osteoclast differentiation and function. Dysregulation of TRAF-mediated signaling contributes significantly to osteoporosis, a condition marked by increased bone resorption and fragility. Natural products, with their anti-inflammatory and antioxidant properties, offer promising therapeutic potential by targeting TRAF-associated pathways to inhibit excessive osteoclast activity and promote bone formation. This review explores the mechanisms by which natural compounds modulate TRAF signaling in osteoclastogenesis and osteoblastogenesis, providing insights into their potential for osteoporosis treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41132539",
+    "pmid": "41132539",
+    "pmcid": "PMC12540487",
+    "doi": "10.3389/fphar.2025.1678812",
+    "year": "2025",
+    "first_publication_date": "2025-10-08",
+    "journal": "Frontiers in pharmacology",
+    "title": "Enzymatic post-translational modifications of proteins in chronic kidney disease: mechanisms, regulation, and clinical significance.",
+    "abstract": "Chronic kidney disease (CKD) involves intricate pathological mechanisms that currently lack definitive therapeutic interventions to halt disease progression. Increasing evidence suggests that enzymatic post-translational modifications (ePTMs) of proteins play an important role in CKD. As a dynamic and reversible type of PTM, ePTMs offer advantages such as enzyme-specific catalysis, high reversibility, and precise regulation. Various forms of ePTMs have been reported in CKD, including methylation, acetylation, ubiquitination, enzymatic glycosylation, lactylation, palmitoylation, crotonylation, SUMOylation, and prenylation. Given the critical roles of these ePTMs in CKD, this review summarizes their molecular mechanisms in disease progression, explores their potential as diagnostic markers and therapeutic targets, and highlights advances in small-molecule drugs targeting ePTMs. It is important to note that most ePTMs remain in the early stages of research, with evidence of cross-regulation and synergistic effects among different modifications. Further investigation will require more basic studies and clinical trials. This review aims to help bridge the gap between basic research and clinical application of ePTMs in CKD, and to support the development of more effective treatment strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32708716",
+    "pmid": "32708716",
+    "pmcid": "PMC7404119",
+    "doi": "10.3390/ijms21145023",
+    "year": "2020",
+    "first_publication_date": "2020-07-16",
+    "journal": "International journal of molecular sciences",
+    "title": "Beyond the Genomic Mutation: Rethinking the Molecular Biomarkers of K-RAS Dependency in Pancreatic Cancers.",
+    "abstract": "Oncogenic v-Ki-ras2 Kirsten rat sarcoma viral oncogene homolog (K-RAS) plays a key role in the development and maintenance of pancreatic ductal adenocarcinoma (PDAC). The targeting of K-RAS would be beneficial to treat tumors whose growth depends on active K-RAS. The analysis of K-RAS genomic mutations is a clinical routine; however, an emerging question is whether the mutational status is able to identify tumors effectively dependent on K-RAS for tailoring targeted therapies. With the emergence of novel K-RAS inhibitors in clinical settings, this question is relevant. Several studies support the notion that the K-RAS mutation is not a sufficient biomarker deciphering the effective dependency of the tumor. Transcriptomic and metabolomic profiles of tumors, while revealing K-RAS signaling complexity and K-RAS-driven molecular pathways crucial for PDAC growth, are opening the opportunity to specifically identify K-RAS-dependent- or K-RAS-independent tumor subtypes by using novel molecular biomarkers. This would help tumor selection aimed at tailoring therapies against K-RAS. In this review, we will present studies about how the K-RAS mutation can also be interpreted in a state of K-RAS dependency, for which it is possible to identify specific K-RAS-driven molecular biomarkers in certain PDAC subtypes, beyond the genomic K-RAS mutational status.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC5350776",
+    "pmid": "",
+    "pmcid": "PMC5350776",
+    "doi": "",
+    "year": "2013",
+    "first_publication_date": "2013-04-01",
+    "journal": "Clinical and translational science",
+    "title": "Translational Science 2013 Abstracts",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7101932",
+    "pmid": "",
+    "pmcid": "PMC7101932",
+    "doi": "",
+    "year": "2007",
+    "first_publication_date": "2007-01-01",
+    "journal": "Pediatric nephrology (Berlin, Germany)",
+    "title": "Scientific Programme",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Calendar"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC9429973",
+    "pmid": "",
+    "pmcid": "PMC9429973",
+    "doi": "",
+    "year": "2022",
+    "first_publication_date": "2022-06-01",
+    "journal": "HemaSphere",
+    "title": "Abstract Book for the 27th Congress of the European Hematology Association",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 12
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT3\" OR \"Tumoral calcinosis, hyperphosphatemic, familial, 1\"",
+    "query.intr": "\"GSSG\" OR \"glutathione disulfide\" OR \"oxiglutatione\" OR \"oxiglutationa\" OR \"oxidised glutathione\" OR \"Oxidized glutathione\" OR \"glutathione disulphide\" OR \"OXIDIZED GLUTATHIONE DISULFIDE\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "9541dd38771728c7d9e0c9a2ec1d0f6c4068fd7b818c960c3e48284bf1450c53",
+   "fetched_at_utc": "2026-11-20T18:03:18Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "(2S,2'S)-5,5'-[disulfanediylbis({(2R)-3-[(carboxymethyl)amino]-3-oxopropane-1,2-diyl}imino)]bis(2-amino-5-oxopentanoic acid)",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

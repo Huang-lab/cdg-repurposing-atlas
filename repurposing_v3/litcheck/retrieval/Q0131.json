@@ -1,0 +1,423 @@
+{
+ "pair_id": "Q0131",
+ "gene": "MAN2B2",
+ "intervention_id": "N:1539",
+ "intervention_name": "tyrosine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9Y2E5",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Alpha-1,6-mannosidase",
+    "Core-specific lysosomal alpha-1,6-Mannosidase",
+    "Mannosidase alpha class 2B member 2"
+   ],
+   "alternative_short": [],
+   "recommended": "Epididymis-specific alpha-mannosidase",
+   "recommended_short": [
+    "Epman"
+   ]
+  },
+  "gene_synonyms": [
+   "KIAA0935"
+  ],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1EE with or without immunodeficiency"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17895",
+  "chebi_label": "L-tyrosine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "MAN2B2",
+   "Epididymis-specific alpha-mannosidase",
+   "KIAA0935",
+   "Epman",
+   "Alpha-1,6-mannosidase",
+   "Core-specific lysosomal alpha-1,6-Mannosidase",
+   "Mannosidase alpha class 2B member 2"
+  ],
+  "intervention_terms": [
+   "tyrosine",
+   "L-tyrosine",
+   "L-Tyrosin",
+   "(S)-Tyrosine",
+   "(S)-(-)-Tyrosine",
+   "4-hydroxy-L-phenylalanine",
+   "(S)-3-(p-Hydroxyphenyl)alanine",
+   "(-)-alpha-amino-p-hydroxyhydrocinnamic acid",
+   "(S)-2-Amino-3-(p-hydroxyphenyl)propionic acid"
+  ],
+  "condition_terms": [
+   "MAN2B2",
+   "Congenital disorder of glycosylation 1EE with or without immunodeficiency"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"MAN2B2\" OR \"Epididymis-specific alpha-mannosidase\" OR \"KIAA0935\" OR \"Epman\" OR \"Alpha-1,6-mannosidase\" OR \"Core-specific lysosomal alpha-1,6-Mannosidase\" OR \"Mannosidase alpha class 2B member 2\") AND TITLE_ABS:(\"tyrosine\" OR \"L-tyrosine\" OR \"L-Tyrosin\" OR \"(S)-Tyrosine\" OR \"(S)-(-)-Tyrosine\" OR \"4-hydroxy-L-phenylalanine\" OR \"(S)-3-(p-Hydroxyphenyl)alanine\" OR \"(-)-alpha-amino-p-hydroxyhydrocinnamic acid\" OR \"(S)-2-Amino-3-(p-hydroxyphenyl)propionic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "89f655ad6369d09f5abeb8f2aa6dae7f2b6ef83f81d00d52b31c428aa82581c3",
+   "fetched_at_utc": "2026-11-20T17:56:26Z"
+  },
+  "q2": {
+   "query": "(\"MAN2B2\" OR \"Epididymis-specific alpha-mannosidase\" OR \"KIAA0935\" OR \"Epman\" OR \"Alpha-1,6-mannosidase\" OR \"Core-specific lysosomal alpha-1,6-Mannosidase\" OR \"Mannosidase alpha class 2B member 2\") AND (\"tyrosine\" OR \"L-tyrosine\" OR \"L-Tyrosin\" OR \"(S)-Tyrosine\" OR \"(S)-(-)-Tyrosine\" OR \"4-hydroxy-L-phenylalanine\" OR \"(S)-3-(p-Hydroxyphenyl)alanine\" OR \"(-)-alpha-amino-p-hydroxyhydrocinnamic acid\" OR \"(S)-2-Amino-3-(p-hydroxyphenyl)propionic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 305,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "34644df933fa7442a76e58e67632faf1b9108c0b410a783b35fea6e2226bb18d",
+   "fetched_at_utc": "2026-11-20T17:56:34Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41387498",
+    "pmid": "41387498",
+    "pmcid": "PMC12765007",
+    "doi": "10.1038/s41598-025-29398-0",
+    "year": "2025",
+    "first_publication_date": "2025-12-12",
+    "journal": "Scientific reports",
+    "title": "Apple oil as a source of ursolic acid for the treatment of hyperpigmentary disorders with molecular and clinical evaluation.",
+    "abstract": "Skin hyperpigmentation represents a common aesthetic and dermatological concern, often resulting from excessive melanin synthesis and oxidative stress. Effective skin-lightening strategies target these processes by inhibiting tyrosinase activity, modulating melanogenic regulators, and enhancing antioxidant defenses. Ursolic acid, a natural triterpene abundant in apple peel, has shown potential as a safe and multifunctional skin-brightening molecule. In this study, an apple oil extract rich in ursolic acid (Annurca Apple Oleolite, AAO) was developed and standardized to 784.40 ± 7.58 µg/mL. The extract demonstrated significant tyrosinase inhibition and a marked reduction in melanin content in A375 melanoma cells, accompanied by downregulation of TYRP-1, TYRP-2, and MITF expression and modulation of oxidative stress markers. These molecular effects were confirmed in a randomized, double-blind, placebo-controlled clinical trial involving 42 subjects with hyperpigmented skin. Topical application of a formulation containing 2.5% AAO for 28 days significantly reduced UV and brown spot scores (-6.4% and - 4.1%, respectively; p < 0.001), decreased melanin index (-10.2%, p < 0.001), and improved skin brightness and tone uniformity (ITA° +12.4%; L* +3.1%; both p < 0.001) compared with placebo. Overall, the results highlight AAO as a promising natural agent for managing skin hyperpigmentation through multiple mechanisms, suggesting its potential utility in both cosmetic and dermatological formulations.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Randomized Controlled Trial",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41596098",
+    "pmid": "41596098",
+    "pmcid": "PMC12837751",
+    "doi": "10.3390/antiox15010039",
+    "year": "2025",
+    "first_publication_date": "2025-12-26",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Alkyl N-Benzylthiocarbamates, the First Copper(II) Ion-Chelating Tyrosinase Inhibitors with a Thiocarbamate Group and ROS-Scavenging Activity, Exhibit Different Inhibitory Activities Depending on the Origin of Tyrosinase.",
+    "abstract": "N-Benzylthiocarbamate (NBTC) analogs 1-10 were synthesized as potential Cu2+-chelating tyrosinase inhibitors. Most analogs exhibited strong Cu2+-chelating activity, but none inhibited mushroom tyrosinase (mTYR) activity better than kojic acid (KA). However, owing to their potent cellular TYR inhibitory activity, all analogs, except 8, inhibited melanin formation in B16F10 cells more than KA. Analogs 3, 4, and 9 exhibited stronger antimelanogenic properties than N-phenylthiourea. The TYR inhibitory activity of the analogs of mTYR and B16F10 TYR was probably different because mTYR and mammalian TYR have different structural characteristics. All analogs had a potency to significantly scavenge reactive oxygen species (ROS). Analog 1 was very effective in reducing browning in potato juice. Furthermore, analog 3 inhibited zebrafish larval pigmentation 2000 times more potently than KA and was more effective than N-phenylthiourea. It is believed that their capacity to scavenge ROS amplifies their antimelanogenic effects. Exogenously added CuSO4 attenuated the inhibitions of cellular TYR activity and melanin formation in B16F10 cells caused by analog 9. This result might have been due to the externally added Cu2+ ions forming chelates with 9. The differential TYR inhibitory activity of NBTC analogs appeared to be due to their high sensitivity to interactions with TYRs of different origins.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13666330",
+    "pmid": "",
+    "pmcid": "PMC13666330",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-09-28",
+    "journal": "Molecules (Basel, Switzerland)",
+    "title": "Hemp Seed-Derived Vesicle-like Nanoparticles Modulate Dermal Collagen Homeostasis and Attenuate UVB-Induced Photoaging-Related Responses",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC13295824",
+    "pmid": "",
+    "pmcid": "PMC13295824",
+    "doi": "",
+    "year": "2026",
+    "first_publication_date": "2026-06-01",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Skin-Protective Activities of Dioscorea batatas Decne Peel Extracts with Differential Phenanthrene Contents",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39457011",
+    "pmid": "39457011",
+    "pmcid": "PMC11509080",
+    "doi": "10.3390/ijms252011227",
+    "year": "2024",
+    "first_publication_date": "2024-10-18",
+    "journal": "International journal of molecular sciences",
+    "title": "Discovery of Kuraridin as a Potential Natural Anti-Melanogenic Agent: Focusing on Specific Target Genes and Multidirectional Signaling Pathways.",
+    "abstract": "Abnormal melanogenesis upon UV exposure causes excessive oxidative stress, leading to hyperpigmentation disorders. As a key rate-limiting enzyme in melanogenesis, tyrosinase is considered a primary target for depigmenting agents. Sophora flavescens is used as a food and in traditional medicine as a valuable source of prenylated flavonoids. The present study aimed to elucidate the anti-melanogenic effect and potential mechanism of kuraridin, one of the major prenylated flavonoids. Kuraridin showed anti-tyrosinase activity with an IC50 value in the nanomolar range, superior to that of kojic acid, a positive control. It significantly reduced tyrosinase activity with the least cytotoxicity, suppressing melanogenesis in α-MSH-induced B16F10 cells. Furthermore, kuraridin considerably reduced melanogenesis in a 3D human skin model. To elucidate the anti-melanogenic mechanism of kuraridin, target genes (KIT, MAP2K1, and PRKCA) and pathways (c-KIT and ETB-R pathways) were identified using network pharmacology. KIT and MAP2K1 are simultaneously involved in the c-KIT cascade and are considered the most important in melanogenesis. PRKCA acts directly on MITF and its downstream enzymes through another pathway. Docking simulation showed strong interactions between kuraridin and c-KIT, ERK1/2, and PKC encoded by target genes. Overall, the present study showed kuraridin to be a novel natural anti-melanogenic agent in hyperpigmentation disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41407325",
+    "pmid": "41407325",
+    "pmcid": "PMC12723476",
+    "doi": "10.4014/jmb.2511.11022",
+    "year": "2025",
+    "first_publication_date": "2025-12-15",
+    "journal": "Journal of microbiology and biotechnology",
+    "title": "Anti-Inflammatory and Skin-Lightening Activities of Exosomes Derived from Latilactobacillus sakei BK-5 Isolated from Aster koraiensis Flowers.",
+    "abstract": "Exosomes are nanosized vesicles released from multivesicular bodies into the extracellular space. Lactic acid bacteria-derived exosomes have emerged as promising next-generation bioactive agents with beneficial effects on skin health and immune regulation. In this study, we aimed to investigate the anti-inflammatory and skin-lightening activities of exosomes derived from Latilactobacillus sakei isolated from the flowers of Aster koraiensis (BK-5 exosomes). Experiments were performed using lipopolysaccharide-stimulated RAW 264.7 macrophages and α-melanocyte-stimulating hormone-induced B16F10 melanoma cells. BK-5 exosomes exhibited no cytotoxicity in either cell line and effectively suppressed the production of proinflammatory cytokines, including interleukin (IL)-6, IL-1β, tumor necrosis factor-α, and prostaglandin E2, as well as the expression of inducible nitric oxide synthase and cyclooxygenase-2. Moreover, BK-5 exosomes reduced the expression of melanogenesis-related proteins, including tyrosinase, tyrosinase-related protein (TRP)-1, TRP-2, and microphthalmia-associated transcription factor in a dose-dependent manner. Furthermore, BK-5 exosomes inhibited the phosphorylation of nuclear factor kappa-light-chain-enhancer of activated B cells and inhibitor of κB alpha, as well as the phosphorylation of mitogen-activated protein kinase pathway components, including extracellular signal-regulated kinase, c-Jun N-terminal kinase, and p38. Collectively, these findings confirm that BK-5 exosomes effectively attenuate inflammatory responses in RAW 264.7 macrophages through suppression of multiple signaling pathways and inhibit melanin biosynthesis in B16F10 cells, thereby demonstrating their potential as multifunctional bioactive materials applicable to pharmaceutical and cosmetic fields.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41179221",
+    "pmid": "41179221",
+    "pmcid": "PMC12573049",
+    "doi": "10.1021/acsomega.5c06176",
+    "year": "2025",
+    "first_publication_date": "2025-10-17",
+    "journal": "ACS omega",
+    "title": "Optimizing a Skin Depigmentation Formula Using a 24 Factorial Design: Evaluating 4‑n‑Butylresorcinol, Undecylenoyl Phenylalanine, Diglucosyl Gallic Acid, and trans-Resveratrol.",
+    "abstract": "The aim of this study was to evaluate the skin depigmentation properties of mixtures containing 4-n-butylresorcinol (BR), undecylenoyl phenylalanine (UP), diglucosyl gallic acid (DG), and trans-resveratrol (TR) through the inhibition of melanocyte-stimulating hormone (MSH), inflammatory mediators, tyrosinase enzyme activity, and copper ion chelation. A 24 full factorial design with 33 experimental runs was used to assess the effects of different concentrations of BR, UP, DG, and TR in the mixtures on skin depigmentation. There was no significant effect of BR, UP, DG, or TR concentrations on anti-MSH and copper chelating activities. However, BR and UP showed a positive interaction effect on anti-inflammatory and anti-tyrosinase activities, while DG concentration was negatively correlated with anti-inflammatory activity. The optimized mixture contained 0.1% BR, 0.5% UP, 1% DG, and 0.1% TR, yielding anti-MSH (35.20%), anti-inflammatory (24.66%), anti-tyrosinase (98.12%), and copper chelating (54.66%) activities. This study demonstrates that a combination of BR, UP, DG, and TR can effectively target multiple pathways in melanogenesis, providing a synergistic skin-whitening effect. The optimized mixture shows promise for dermatological and cosmetic applications and may warrant further in vivo and clinical investigations.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36498516",
+    "pmid": "36498516",
+    "pmcid": "PMC9740016",
+    "doi": "10.3390/jcm11236941",
+    "year": "2022",
+    "first_publication_date": "2022-11-25",
+    "journal": "Journal of clinical medicine",
+    "title": "Global Transcriptional Profiling of Granulosa Cells from Polycystic Ovary Syndrome Patients: Comparative Analyses of Patients with or without History of Ovarian Hyperstimulation Syndrome Reveals Distinct Biomarkers and Pathways.",
+    "abstract": "Ovarian hyperstimulation syndrome (OHSS) is often a complication of polycystic ovarian syndrome (PCOS), the most frequent disorder of the endocrine system, which affects women in their reproductive years. The etiology of OHSS is multifactorial, though the factors involved are not apparent. In an attempt to unveil the molecular basis of OHSS, we conducted transcriptome analysis of total RNA extracted from granulosa cells from PCOS patients with a history of OHSS (n = 6) and compared them to those with no history of OHSS (n = 18). We identified 59 significantly dysregulated genes (48 down-regulated, 11 up-regulated) in the PCOS with OHSS group compared to the PCOS without OHSS group (p-value < 0.01, fold change >1.5). Functional, pathway and network analyses revealed genes involved in cellular development, inflammatory and immune response, cellular growth and proliferation (including DCN, VIM, LIFR, GRN, IL33, INSR, KLF2, FOXO1, VEGF, RDX, PLCL1, PAPPA, and ZFP36), and significant alterations in the PPAR, IL6, IL10, JAK/STAT and NF-κB signaling pathways. Array findings were validated using quantitative RT-PCR. To the best of our knowledge, this is the largest cohort of Saudi PCOS cases (with or without OHSS) to date that was analyzed using a transcriptomic approach. Our data demonstrate alterations in various gene networks and pathways that may be involved in the pathophysiology of OHSS. Further studies are warranted to confirm the findings.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39893495",
+    "pmid": "39893495",
+    "pmcid": "PMC11786417",
+    "doi": "10.1186/s41065-025-00376-w",
+    "year": "2025",
+    "first_publication_date": "2025-02-01",
+    "journal": "Hereditas",
+    "title": "Mediating Mendelian randomization in the proteome identified potential drug targets for obesity-related allergic asthma.",
+    "abstract": "Background With the development of the economy, the number of obese patients has been increasing annually worldwide. The proportion of asthma patients associated with obesity is also gradually rising. However, the pathogenesis of obesity-related asthma remains incompletely understood, and conventional pharmacological treatments generally show limited efficacy. Objective This study aims to explore the causal relationship between obesity and allergic asthma, elucidate the pathogenesis of obesity-related asthma, and identify the plasma proteins involved in its development, providing new insights for clinical interventions. Methods In this study, we employed a two-step approach for mediation Mendelian randomization (MR) analysis, utilizing stringent selection criteria to identify instrumental variables (IVs). This approach was used to assess the causal impact of obesity on allergic asthma and to validate the plasma proteins identified as mediating factors. We further explored the functions and enriched pathways of the mediating proteins using Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) analyses. Finally, we conducted drug-targeted MR analysis to evaluate the potential of each mediator plasma proteins as a drug target gene. If significant heterogeneity remained among the IVs, we applied the weighted median method as the primary analytical tool. Otherwise, we utilized the inverse variance weighted (IVW) method as the main analytical approach. Additionally, we conducted various sensitivity analyses and statistical tests to further illustrate the robustness of the observed associations. Results The research findings indicate a causal relationship between obesity and allergic asthma. Plasma proteins such as TPST1, ROR1, and DAPK1 mediate this relationship, with TPST1 accounting for over 10% of the mediation effect. GO and KEGG analyses show that the genes corresponding to these mediator proteins are primarily enriched in pathways related to responses to stimuli, carbohydrate synthesis and metabolism, regulation of certain protein activities, and synaptic connections. The drug-targeted MR analysis suggests that SIGLEC12, BOLA1, HOMER2, and TPST1 all have the potential to be drug target genes. Conclusion This study suggests that obese patients defined by BMI may promote the development of allergic asthma by influencing the expression of plasma proteins such as TPST1, ROR1, and DAPK1. Furthermore, some of these plasma proteins, including TPST1, could potentially serve as therapeutic targets for treating allergic asthma in these patients. However, further research is needed to explore their therapeutic potential and the mechanisms underlying their effects. Clinical trial number Not applicable.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42511715",
+    "pmid": "42511715",
+    "pmcid": "PMC13409932",
+    "doi": "10.3390/ijms27146374",
+    "year": "2026",
+    "first_publication_date": "2026-07-17",
+    "journal": "International journal of molecular sciences",
+    "title": "Vitiligo-Current Treatment Options and Future Perspectives.",
+    "abstract": "Vitiligo is a chronic autoimmune disease characterized by the loss of melanocytes, resulting in the appearance of depigmented patches on the skin. The aim of the present review is to discuss current therapeutic methods and to outline promising directions for the treatment of this dermatosis. The review describes pathogenetic mechanisms, including the role of oxidative stress, immune dysregulation, and the JAK/STAT pathways, which constitute the foundation of contemporary therapeutic interventions. The efficacy and safety of topical treatments (corticosteroids, calcineurin inhibitors, JAK inhibitors), phototherapy (NB-UVB, PUVA, excimer laser), combination therapies, and surgical methods such as cellular and tissue grafts are discussed. Data indicate that the combination of phototherapy with topical agents enhances repigmentation efficacy, and JAK inhibitors represent promising drugs in targeted therapy. Particular value is attributed to preparations modulating the immune response and to melanocyte transplantation techniques, which emerge as highly effective and forward-looking treatment options for vitiligo. Nevertheless, effective management of vitiligo requires a multidirectional approach combining pharmacological, immunomodulatory, and regenerative interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38539863",
+    "pmid": "38539863",
+    "pmcid": "PMC10968093",
+    "doi": "10.3390/antiox13030330",
+    "year": "2024",
+    "first_publication_date": "2024-03-07",
+    "journal": "Antioxidants (Basel, Switzerland)",
+    "title": "Multifaceted Effects of L-Cysteine, L-Ascorbic Acid, and Their Derivatives on the Viability and Melanin Synthesis of B16/F10 Cells under Different Conditions.",
+    "abstract": "The total melanin synthesis in the skin depends on various melanogenic factors, including the number of viable melanocytes, the level of melanogenic enzymes per cell, and the reaction rate of the enzymes. The purpose of this study is to examine the effects of L-cysteine (L-Cys), L-ascorbic acid (L-AA), and their derivatives on the tyrosinase (TYR) activity and autoxidation of L-3,4-dihydroxyphenylalanine (L-DOPA) in vitro and the viability and melanin synthesis of B16/F10 cells under different conditions. L-Cysteinamide (C-NH2), glutathione (GSH), L-Cys, L-AA, and N-acetyl L-cysteine (NAC) inhibited the catalytic activity of TYR in vitro. L-AA, C-NH2, L-ascorbic acid 2-O-glucoside (AAG), and 3-O-ethyl L-ascorbic acid (EAA) inhibited the autoxidation of L-DOPA in vitro. L-DOPA exhibited cytotoxicity at 0.1 mM and higher concentrations, whereas L-tyrosine (L-Tyr) did not affect cell viability up to 3 mM. L-AA, magnesium L-ascorbyl 2-phosphate (MAP), and L-Cys attenuated the cell death induced by L-DOPA. C-NH2 decreased the intracellular melanin level at the basal state, whereas L-AA, MAP, and AAG conversely increased it. C-NH2 reduced the number of darkly pigmented cells via in situ L-DOPA staining, whereas L-AA, MAP, GSH, and AAG increased it. C-NH2 decreased the intracellular melanin level at the alpha-melanocyte-stimulating hormone (α-MSH)-stimulated state, while NAC and GSH increased it. L-AA and C-NH2 decreased the intracellular melanin level at the L-Tyr-stimulated state, but NAC and GSH increased it. L-Ascorbyl tetraisopalmitate (ATI) showed no or minor effects in most experiments. This study suggests that L-AA can either promote or inhibit the different melanogenic factors, and C-NH2 can inhibit the multiple melanogenic factors consistently. This study highlights the multifaceted properties of L-Cys, L-AA, and their derivatives that can direct their therapeutic applications in hyperpigmentation, hypopigmentation, or both disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41688983",
+    "pmid": "41688983",
+    "pmcid": "PMC13005343",
+    "doi": "10.1186/s12915-026-02540-8",
+    "year": "2026",
+    "first_publication_date": "2026-02-13",
+    "journal": "BMC biology",
+    "title": "Chromosomal rearrangements and segmental deletions contribute to gene loss in squamates.",
+    "abstract": "Background Genomic rearrangements, including segmental deletions, duplications, translocations, and inversions of DNA segments, can contribute to gene losses, thereby reshaping genome architecture and potentially resulting in functional consequences. In squamates, karyotypic evolution mainly involves chromosome number reduction through fusions and microchromosome to macrochromosome translocations, although fissions have also contributed to diversification in several lineages. Despite these dynamics, the evolutionary processes and underlying genetic mechanisms driving chromosomal rearrangements and associated gene losses in squamates remain poorly understood. Results In this study, we analysed chromosome/scaffold-level assemblies of 261 squamates, corroborated by short-read, long-read, and transcriptomic data. We found multiple lines of evidence for the putative loss of 53 genes in the squamate lineage. Synteny and phylogenetic analysis revealed that, among the 53 unretrieved orthologs, 14 are lost in squamates with no retained paralog, 15 show ortholog loss with retained paralogs, and 24 remain as unretrieved orthologs. Furthermore, we find that many of the genes lost from squamates are organised in syntenic clusters and are involved in essential immune functions-raising important questions about the role of paralogs in compensating for the function of lost genes, strengthening the 'less-is-more' hypothesis in the squamate lineage. Conclusions Together, our comparative genomic analyses highlight that the loss of crucial genes in squamate lineages has occurred primarily through inter- and intrachromosomal rearrangements, including segmental deletions. These findings offer insights into the evolutionary loss of genes involved in macrophage differentiation and inform the development of novel pharmaceutical approaches for modulating immune responses.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41303342",
+    "pmid": "41303342",
+    "pmcid": "PMC12652859",
+    "doi": "10.3390/ijms262210856",
+    "year": "2025",
+    "first_publication_date": "2025-11-08",
+    "journal": "International journal of molecular sciences",
+    "title": "Hormonal Crosstalk in Melasma: Unraveling the Dual Roles of Estrogen and Progesterone in Melanogenesis.",
+    "abstract": "Melasma is a commonly acquired hyperpigmentation disorder characterized by symmetrical facial macules, with a notably higher prevalence in women and individuals with darker skin tones. Its etiology involves a multifactorial interplay of genetic predisposition, ultraviolet radiation exposure, and hormonal factors. This review consolidates current evidence highlighting the instrumental roles of estrogen and progesterone in modulating melanogenesis. These hormones regulate melanocyte activity via genomic and non-genomic signaling pathways, impacting key enzymes and transcription factors critical to pigment synthesis. Furthermore, crosstalk between hormonal signaling cascades exacerbates hyperpigmentation, contributing to the development of melasma. Therapeutically, targeting endocrine pathways is a promising yet investigational approach, as long-term clinical data remain scarce. Interventions such as receptor modulators and metabolic inhibitors may offer potential for reducing melanin production. Elucidating these endocrine mechanisms provides essential insights for developing more effective and personalized therapeutic strategies for melasma.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39148763",
+    "pmid": "39148763",
+    "pmcid": "PMC11325013",
+    "doi": "10.1155/2024/7416277",
+    "year": "2024",
+    "first_publication_date": "2024-08-07",
+    "journal": "Case reports in psychiatry",
+    "title": "An Unusual Presentation with Facial Hyperpigmentation on Escalation of the Dose of Sertraline.",
+    "abstract": "Background Hyperpigmentation is a common side effect of different drugs with many of these having a well-explained mechanism and some even having a characteristic distribution. However, it is a rare side effect of sertraline, a selective serotonin reuptake inhibitor (SSRI), with only a few reported cases. In addition, there are no specific characteristics of the lesions or the risk factors. Case Summary. This is a case report of a 24-year-old male with panic disorder, who developed hyperpigmentation over the face after 5 days of increasing the dosage of sertraline to 100 mg/day. There were no other significant findings from the physical examination or investigations. The patient was treated as a case of sertraline-induced hyperpigmentation, and the dose was reduced to 75 mg/day and maintained at 50 mg/day after 1 week along with tablet propranolol 20 mg/day. He was also prescribed tablet tranexamic acid 500 mg/day and sunscreen with sun protection factor 50. The hyperpigmentation disappeared within 2 months, and the medication was gradually tapered after 7 months of treatment. Conclusion Hyperpigmentation is a rare but distressing side effect of sertraline. It is a potentially curable side effect if recognized early. Early recognition and intervention can decrease unnecessary investigations and treatment. There are limited studies highlighting this unusual adverse effect of this commonly used SSRI. Hence, further studies are needed to better understand various aspects of this condition including the characteristics, patients at risk, and possible management. The development of diagnostic and treatment guidelines would decrease the dilemma of identification and management.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42358820",
+    "pmid": "42358820",
+    "pmcid": "PMC13292060",
+    "doi": "10.32604/or.2026.074013",
+    "year": "2026",
+    "first_publication_date": "2026-06-16",
+    "journal": "Oncology research",
+    "title": "Integrative Analysis of Glycosylation-Related Genes Reveals Prognostic Subtypes, Immune Evasion, and Therapeutic Vulnerabilities in Lung Adenocarcinoma.",
+    "abstract": "Background: Lung adenocarcinoma (LUAD) is the most common subtype of non-small cell lung cancer (NSCLC) and remains a leading cause of cancer-related mortality worldwide. Aberrant glycosylation contributes to tumor progression by regulating receptor signalling, immune evasion, and metastatic. However, the prognostic and therapeutic relevance of glycosylation-related genes (GRGs) in LUAD has not been comprehensively defined. Therefore, this study aimed to comprehensively evaluate GRG-associated molecular subtypes and their clinical and therapeutic relevance in LUAD. Methods: GRGs were curated from multiple public databases and integrated with transcriptomic and clinical data from The Cancer Genome Atlas LUAD cohort (TCGA-LUAD) with validation in Gene Expression Omnibus (GEO) datasets. Consensus clustering, pathway enrichment, and immune profiling were used to identify glycosylation-associated subtypes. A glycosylation activity scoring (Glyco. marker) was developed to quantify glycosylation features. Drug response prediction was analyzed using OncoPredict and the Genomics of Drug Sensitivity in Cancer (GDSC) database. Single-cell RNA sequencing (scRNA-seq) was analyzed to evaluate cell-type-specific GRG expression. Selected proteins were by immunohistochemistry (IHC) in LUAD tissue microarrays. Results: GRG expression stratified 513 LUAD patients into four molecular clusters with distinct clinical and immune characteristics. The Glyco.High group showed elevated expression of MGAT5 (mannosyl (α-1,6)-glycoprotein β-1,6-N-acetylglucosaminyltransferase), ST6GAL1 (β-galactoside α-2,6-sialyltransferase 1), GALNT7 (polypeptide N-acetylgalactosaminyltransferase 7), and FUT8 (fucosyltransferase 8), frequent tumor protein p53 (TP53) mutations, increased immune checkpoint expression, and enrichment of regulatory T cells. The Glyco. marker score predicted overall survival and was associated with stemness signatures. Drug response prediction suggested reduced sensitivity to platinum chemotherapy and epidermal growth factor receptor (EGFR) inhibitors but increased sensitivity to phosphoinositide 3-kinase/protein kinase B/mechanistic target of rapamycin (PI3K/AKT/mTOR) inhibitors. Conclusion: GRG-based molecular stratification identifies clinically distinct LUAD subtypes associated with immune regulation, tumor stemness, and therapeutic response. The Glyco. marker system provides a potential framework for prognostic assessment and precision oncology strategies in LUAD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"MAN2B2\" OR \"Congenital disorder of glycosylation 1EE with or without immunodeficiency\"",
+    "query.intr": "\"tyrosine\" OR \"L-tyrosine\" OR \"L-Tyrosin\" OR \"(S)-Tyrosine\" OR \"(S)-(-)-Tyrosine\" OR \"4-hydroxy-L-phenylalanine\" OR \"(S)-3-(p-Hydroxyphenyl)alanine\" OR \"(-)-alpha-amino-p-hydroxyhydrocinnamic acid\" OR \"(S)-2-Amino-3-(p-hydroxyphenyl)propionic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "85f20a6a12dc8d2b86c6403fff0fb444219a5aa806efe633e2b513e21f6d81d3",
+   "fetched_at_utc": "2026-11-20T17:56:34Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

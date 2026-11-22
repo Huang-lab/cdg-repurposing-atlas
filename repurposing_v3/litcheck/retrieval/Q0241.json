@@ -1,0 +1,435 @@
+{
+ "pair_id": "Q0241",
+ "gene": "UGGT1",
+ "intervention_id": "N:1286",
+ "intervention_name": "nickel atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NYU2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "UDP--Glc:glycoprotein glucosyltransferase",
+    "UDP-glucose ceramide glucosyltransferase-like 1"
+   ],
+   "alternative_short": [],
+   "recommended": "UDP-glucose:glycoprotein glucosyltransferase 1",
+   "recommended_short": [
+    "UGT1",
+    "hUGT1"
+   ]
+  },
+  "gene_synonyms": [
+   "GT",
+   "UGCGL1",
+   "UGGT",
+   "UGT1",
+   "UGTR"
+  ],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2CC"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28112",
+  "chebi_label": "nickel atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "UGGT1",
+   "UDP-glucose:glycoprotein glucosyltransferase 1",
+   "UGCGL1",
+   "UGGT",
+   "UGT1 gene",
+   "UGT1 deficiency",
+   "UGTR",
+   "hUGT1",
+   "UDP--Glc:glycoprotein glucosyltransferase",
+   "UDP-glucose ceramide glucosyltransferase-like 1"
+  ],
+  "intervention_terms": [
+   "nickel atom",
+   "nickel",
+   "niquel",
+   "niccolum",
+   "Raney alloy"
+  ],
+  "condition_terms": [
+   "UGGT1",
+   "Congenital disorder of glycosylation 2CC"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"UGGT1\" OR \"UDP-glucose:glycoprotein glucosyltransferase 1\" OR \"UGCGL1\" OR \"UGGT\" OR \"UGT1 gene\" OR \"UGT1 deficiency\" OR \"UGTR\" OR \"hUGT1\" OR \"UDP--Glc:glycoprotein glucosyltransferase\" OR \"UDP-glucose ceramide glucosyltransferase-like 1\") AND TITLE_ABS:(\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0369e4b4de7b06272a4c3af8ab892827b26c35cd019e362aba9906c7108c53ae",
+   "fetched_at_utc": "2026-11-20T18:02:53Z"
+  },
+  "q2": {
+   "query": "(\"UGGT1\" OR \"UDP-glucose:glycoprotein glucosyltransferase 1\" OR \"UGCGL1\" OR \"UGGT\" OR \"UGT1 gene\" OR \"UGT1 deficiency\" OR \"UGTR\" OR \"hUGT1\" OR \"UDP--Glc:glycoprotein glucosyltransferase\" OR \"UDP-glucose ceramide glucosyltransferase-like 1\") AND (\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 40,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "a0f22777ec6db32f06d5a16d104764adb05f663e630fefe801538af79be3e5ff",
+   "fetched_at_utc": "2026-11-20T18:03:05Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42722689",
+    "pmid": "42722689",
+    "pmcid": "PMC13562589",
+    "doi": "10.1038/s41467-026-77731-6",
+    "year": "2026",
+    "first_publication_date": "2026-09-10",
+    "journal": "Nature communications",
+    "title": "Dynamic states of an MHC class I molecule during peptide exchange.",
+    "abstract": "Antigens of intracellular origin are processed then presented by proteins of the highly polymorphic major histocompatibility complex I (MHCI), thereby enabling T cell activation during an immune response. In particular, the peptide-exchange catalyst tapasin (Tsn) plays a critical role in shaping the pool of peptide antigens that ultimately reach the cell surface. Here, using disulfide bond engineering in conjunction with cryogenic electron microscopy (cryoEM) and molecular dynamics simulations, we provide evidence for partial collapse of the antigen binding groove during the peptide exchange process. An intermediate is formed that is characterized by interactions between the peptide's N-terminus and conserved tyrosine side chains in MHCI. Unfolding of the MHCI α1-helix in the Tsn-bound state is contrasted by a stable α2-helix that is kept in its native-like major conformation by the support of the large interface it entertains with the exchange catalyst. Helical disorder propensities and backbone flexibilities of the α1-helix are predicted to have increased during evolution, suggesting that the dynamic features introduced by polymorphic variation may have contributed to shaping the pool of antigens presented to T cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39322243",
+    "pmid": "39322243",
+    "pmcid": "PMC11523097",
+    "doi": "10.1093/mtomcs/mfae045",
+    "year": "2024",
+    "first_publication_date": "2024-10-01",
+    "journal": "Metallomics : integrated biometal science",
+    "title": "Putative retina metal/metalloid-binding proteins: molecular functions, biological processes and retina disease associations.",
+    "abstract": "The mammalian retina contains high amounts of metals/metalloid-selenium. Their dyshomeostases are associated with certain retinal diseases. We carried out this bioinformatics study to identify the relationships between putative retinal metal/selenium binding proteins, their molecular functions, and biological processes. Identification of putative mouse metal/selenium binding proteins was based on known binding motifs, domains, patterns, and profiles. Annotations were obtained from Uniprot keywords 'metal binding', 'metal ion co-factors', 'selenium proteins'. Protein functions were estimated by associative frequency with key words in UniProt annotations. The raw data of five mouse proteomics PRIDE datasets (available to date) were downloaded and processed with Mascot against the mouse taxa of Uniprot (SwissProt/Trembl) and MaxQuant (version 1.6.10.43) for qualitative and quantitative datasets, respectively. Clinically relevant variants were evaluated using archives and aggregated information in ClinVar. The 438 proteins common to all the retina proteomics datasets were used to identify over-represented Gene Ontology categories. The putative mouse retinal metal/metalloid binding proteins identified are mainly involved in: (1) metabolic processes (enzymes), (2) homeostasis, (3) transport (vesicle mediated, transmembrane, along microtubules), (4) cellular localization, (5) regulation of signalling and exocytosis, (6) organelle organization, (7) (de)phosphorylation, and (8) complex assembly. Twenty-one proteins were identified as involved in response to light stimulus and/or visual system development. An association of metal ion binding proteins rhodopsin, photoreceptor specific nuclear receptor, calcium binding protein 4 with disease-related mutations in inherited retinal conditions was identified, where the mutations affected an area within or in close proximity to the metal binding site or domain. These findings suggest a functional role for the putative metal/metalloid binding site in retinal proteins in certain retinal disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41807832",
+    "pmid": "41807832",
+    "pmcid": "PMC13503287",
+    "doi": "10.1038/s41589-026-02164-7",
+    "year": "2026",
+    "first_publication_date": "2026-03-10",
+    "journal": "Nature chemical biology",
+    "title": "Structures of ALG3/9/12 reveal the assembly logic of the N-glycan oligomannose core.",
+    "abstract": "Asparagine-linked glycans are essential for the maturation and function of most eukaryotic secretory proteins. The biosynthesis and transfer of dolichylpyrophosphate-anchored GlcNAc2Man9Glc3 glycan is a highly conserved process occurring in the endoplasmic reticulum (ER) membrane and involving over a dozen membrane proteins whose dysfunction is linked to congenital disorders of glycosylation (CDGs). Three membrane-integral mannosyltransferases, ALG3, ALG9 and ALG12, mediate four consecutive mannosylation reactions that convert GlcNAc2Man5 to GlcNAc2Man9. Here, using chemoenzymatically synthesized lipid-linked glycan donor and acceptor analogs, we recapitulated this biosynthetic pathway in vitro. High-resolution cryo-electron microscopy structures of pseudo-Michaelis complexes of each step revealed how the branched glycan is accurately synthesized and unwanted side products are averted. Molecular dynamics simulations and mutagenesis studies uncovered a subtle but precise mechanism selecting the dolichylphosphomannose donor substrate over dolichylphosphoglucose, which is also present in the ER membrane. Our results also provide mechanistic explanations for enzyme dysfunction in CDGs and offer opportunities for N-glycan engineering.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35458238",
+    "pmid": "35458238",
+    "pmcid": "PMC9032979",
+    "doi": "10.3390/nu14081676",
+    "year": "2022",
+    "first_publication_date": "2022-04-18",
+    "journal": "Nutrients",
+    "title": "iTRAQ-Based Quantitative Proteomics Reveals the Energy Metabolism Alterations Induced by Chlorogenic Acid in HepG2 Cells.",
+    "abstract": "Epidemiological studies have suggested that coffee consumption is associated with a decrease in the risk of developing obesity and diabetes; however, the detailed mechanisms underlying these effects of coffee consumption remain poorly understood. In this study, we examined the effects of chlorogenic acid on energy metabolism in vitro. Hepatocellular carcinoma G2 (HepG2) cells were cultured in a medium containing chlorogenic acid. Chlorogenic acid increased the activity of mitochondrial enzymes, including citrate synthase, isocitrate dehydrogenase, and malate dehydrogenase (MDH), which are involved in the tricarboxylic acid (TCA) cycle. Proteome analysis using the isobaric tags for the relative and absolute quantitation (iTRAQ) method revealed the upregulation of proteins involved in the glycolytic system, electron transport system, and ATP synthesis in mitochondria. Therefore, we propose a notable mechanism whereby chlorogenic acid enhances energy metabolism, including the TCA cycle, glycolytic system, electron transport, and ATP synthesis. This mechanism provides important insights into understanding the beneficial effects of coffee consumption.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32917674",
+    "pmid": "32917674",
+    "pmcid": "PMC7259962",
+    "doi": "10.1126/sciadv.aba5412",
+    "year": "2020",
+    "first_publication_date": "2020-05-29",
+    "journal": "Science advances",
+    "title": "Oncoprotein SND1 hijacks nascent MHC-I heavy chain to ER-associated degradation, leading to impaired CD8+ T cell response in tumor.",
+    "abstract": "SND1 is highly expressed in various cancers. Here, we identify oncoprotein SND1 as a previously unidentified endoplasmic reticulum (ER) membrane-associated protein. The amino-terminal peptide of SND1 predominantly associates with SEC61A, which anchors on ER membrane. The SN domain of SND1 catches and guides the nascent synthesized heavy chain (HC) of MHC-I to ER-associated degradation (ERAD), hindering the normal assembly of MHC-I in the ER lumen. In mice model bearing tumors, especially in transgenic OT-I mice, deletion of SND1 promotes the presentation of MHC-I in both B16F10 and MC38 cells, and the infiltration of CD8+ T cells is notably increased in tumor tissue. It was further confirmed that SND1 impaired tumor antigen presentation to cytotoxic CD8+ T cells both in vivo and in vitro. These findings reveal SND1 as a novel ER-associated protein facilitating immune evasion of tumor cells through redirecting HC to ERAD pathway that consequently interrupts antigen presentation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35041824",
+    "pmid": "35041824",
+    "pmcid": "PMC9010763",
+    "doi": "10.1016/j.jbc.2021.101537",
+    "year": "2022",
+    "first_publication_date": "2022-01-15",
+    "journal": "The Journal of biological chemistry",
+    "title": "The broad range di- and tri-nucleotide exchanger SLC35B1 displays asymmetrical affinities for ATP transport across the ER membrane.",
+    "abstract": "In eukaryotic cells, uptake of cytosolic ATP into the endoplasmic reticulum (ER) lumen is critical for the proper functioning of chaperone proteins. The human transport protein SLC35B1 was recently postulated to mediate ATP/ADP exchange in the ER; however, the underlying molecular mechanisms mediating ATP uptake are not completely understood. Here, we extensively characterized the transport kinetics of human SLC35B1 expressed in yeast that was purified and reconstituted into liposomes. Using [α32P]ATP uptake assays, we tested the nucleotide concentration dependence of ATP/ADP exchange activity on both sides of the membrane. We found that the apparent affinities of SLC35B1 for ATP/ADP on the internal face were approximately 13 times higher than those on the external side. Because SLC35B1-containing liposomes were preferentially inside-out oriented, these results suggest a low-affinity external site and a high-affinity internal site in the ER. Three different experimental approaches indicated that ATP/ADP exchange by SLC35B1 was not strict, and that other di- and tri-nucleotides could act as suitable counter-substrates for ATP, although mononucleotides and nucleotide sugars were not transported. Finally, bioinformatic analysis and site-directed mutagenesis identified that conserved residues K117 and K120 from transmembrane helix 4 and K277 from transmembrane helix 9 play critical roles in transport. The fact that SLC35B1 can promote ATP transport in exchange for ADP or UDP suggest a more direct coupling between ATP import requirements and the need for eliminating ADP and UDP, which are generated as side products of reactions taking place in the ER-lumen.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28490633",
+    "pmid": "28490633",
+    "pmcid": "PMC5500813",
+    "doi": "10.1074/jbc.m117.789495",
+    "year": "2017",
+    "first_publication_date": "2017-05-10",
+    "journal": "The Journal of biological chemistry",
+    "title": "Single-particle electron microscopy structure of UDP-glucose:glycoprotein glucosyltransferase suggests a selectivity mechanism for misfolded proteins.",
+    "abstract": "The enzyme UDP-glucose:glycoprotein glucosyltransferase (UGGT) mediates quality control of glycoproteins in the endoplasmic reticulum by attaching glucose to N-linked glycan of misfolded proteins. As a sensor, UGGT ensures that misfolded proteins are recognized by the lectin chaperones and do not leave the secretory pathway. The structure of UGGT and the mechanism of its selectivity for misfolded proteins have been unknown for 25 years. Here, we used negative-stain electron microscopy and small-angle X-ray scattering to determine the structure of UGGT from Drosophila melanogaster at 18-Å resolution. Three-dimensional reconstructions revealed a cage-like structure with a large central cavity. Particle classification revealed flexibility that precluded determination of a high-resolution structure. Introduction of biotinylation sites into a fungal UGGT expressed in Escherichia coli allowed identification of the catalytic and first thioredoxin-like domains. We also used hydrogen-deuterium exchange mass spectrometry to map the binding site of an accessory protein, Sep15, to the first thioredoxin-like domain. The UGGT structural features identified suggest that the central cavity contains the catalytic site and is lined with hydrophobic surfaces. This enhances the binding of misfolded substrates with exposed hydrophobic residues and excludes folded proteins with hydrophilic surfaces. In conclusion, we have determined the UGGT structure, which enabled us to develop a plausible functional model of the mechanism for UGGT's selectivity for misfolded glycoproteins.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "25446110",
+    "pmid": "25446110",
+    "pmcid": "PMC4300297",
+    "doi": "10.1016/j.bbrc.2014.11.046",
+    "year": "2015",
+    "first_publication_date": "2014-11-24",
+    "journal": "Biochemical and biophysical research communications",
+    "title": "ABCD2 identifies a subclass of peroxisomes in mouse adipose tissue.",
+    "abstract": "ATP-binding cassette transporter D2 (D2) is an ABC half transporter that is thought to promote the transport of very long-chain fatty acyl-CoAs into peroxisomes. Both D2 and peroxisomes increase during adipogenesis. Although peroxisomes are essential to both catabolic and anabolic lipid metabolism, their function, and that of D2, in adipose tissues remain largely unknown. Here, we investigated the D2 localization and the proteome of D2-containing organelles, in adipose tissue. Centrifugation of mouse adipose homogenates generated a fraction enriched with D2, but deficient in peroxisome markers including catalase, PEX19, and ABCD3 (D3). Electron microscopic imaging of this fraction confirmed the presence of D2 protein on an organelle with a dense matrix and a diameter of ∼ 200 nm, the typical structure and size of a microperoxisome. D2 and PEX19 antibodies recognized distinct structures in mouse adipose. Immunoisolation of the D2-containing compartment confirmed the scarcity of PEX19 and proteomic profiling revealed the presence of proteins associated with peroxisome, endoplasmic reticulum (ER), and mitochondria. D2 is localized to a distinct class of peroxisomes that lack many peroxisome proteins, and may associate physically with mitochondria and the ER.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "22117070",
+    "pmid": "22117070",
+    "pmcid": "PMC3268431",
+    "doi": "10.1074/jbc.m111.302406",
+    "year": "2012",
+    "first_publication_date": "2011-11-23",
+    "journal": "The Journal of biological chemistry",
+    "title": "Molecular cloning of a xylosyltransferase that transfers the second xylose to O-glucosylated epidermal growth factor repeats of notch.",
+    "abstract": "The extracellular domain of Notch contains epidermal growth factor (EGF) repeats that are extensively modified with different O-linked glycans. O-Fucosylation is essential for receptor function, and elongation with N-acetylglucosamine, catalyzed by members of the Fringe family, modulates Notch activity. Only recently, genes encoding enzymes involved in the O-glucosylation pathway have been cloned. In the Drosophila mutant rumi, characterized by a mutation in the protein O-glucosyltransferase, Notch signaling is impaired in a temperature-dependent manner, and a mouse knock-out leads to embryonic lethality. We have previously identified two human genes, GXYLT1 and GXYLT2, encoding glucoside xylosyltransferases responsible for the transfer of xylose to O-linked glucose. The identity of the enzyme further elongating the glycan to generate the final trisaccharide xylose-xylose-glucose, however, remained unknown. Here, we describe that the human gene C3ORF21 encodes a UDP-xylose:α-xyloside α1,3-xylosyltransferase, acting on xylose-α1,3-glucoseβ1-containing acceptor structures. We have, therefore, renamed it XXYLT1 (xyloside xylosyltransferase 1). XXYLT1 cannot act on a synthetic acceptor containing an α-linked xylose alone, but requires the presence of the underlying glucose. Activity on Notch EGF repeats was proven by in vitro xylosylation of a mouse Notch1 fragment recombinantly produced in Sf9 insect cells, a bacterially expressed EGF repeat from mouse Notch2 modified in vitro by Rumi and Gxylt2 and in vivo by co-expression of the enzyme with the Notch1 fragment. The enzyme was shown to be a typical type II membrane-bound glycosyltransferase localized in the endoplasmic reticulum.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33710763",
+    "pmid": "33710763",
+    "pmcid": "PMC8724677",
+    "doi": "10.15252/embr.202051412",
+    "year": "2021",
+    "first_publication_date": "2021-03-12",
+    "journal": "EMBO reports",
+    "title": "Reflux of Endoplasmic Reticulum proteins to the cytosol inactivates tumor suppressors.",
+    "abstract": "In the past decades, many studies reported the presence of endoplasmic reticulum (ER)-resident proteins in the cytosol. However, the mechanisms by which these proteins relocate and whether they exert cytosolic functions remain unknown. We find that a subset of ER luminal proteins accumulates in the cytosol of glioblastoma cells isolated from mouse and human tumors. In cultured cells, ER protein reflux to the cytosol occurs upon ER proteostasis perturbation. Using the ER luminal protein anterior gradient 2 (AGR2) as a proof of concept, we tested whether the refluxed proteins gain new functions in the cytosol. We find that refluxed, cytosolic AGR2 binds and inhibits the tumor suppressor p53. These data suggest that ER reflux constitutes an ER surveillance mechanism to relieve the ER from its contents upon stress, providing a selective advantage to tumor cells through gain-of-cytosolic functions-a phenomenon we name ER to Cytosol Signaling (ERCYS).",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33296727",
+    "pmid": "33296727",
+    "pmcid": "PMC7856049",
+    "doi": "10.1016/j.nbd.2020.105216",
+    "year": "2021",
+    "first_publication_date": "2020-12-06",
+    "journal": "Neurobiology of disease",
+    "title": "MANF is neuroprotective against ethanol-induced neurodegeneration through ameliorating ER stress.",
+    "abstract": "Fetal alcohol spectrum disorders (FASD) are a spectrum of developmental disorders caused by prenatal alcohol exposure. Neuronal loss or neurodegeneration in the central nervous system (CNS) is one of the most devastating features in FASD. It is imperative to delineate the underlying mechanisms to facilitate the treatment of FASD. Endoplasmic reticulum (ER) stress is a hallmark and an underlying mechanism of many neurodegenerative diseases, including ethanol-induced neurodegeneration. Mesencephalic astrocyte-derived neurotrophic factor (MANF) responds to ER stress and has been identified as a protein upregulated in response to ethanol exposure during the brain development. To investigate the role of MANF in ethanol-induced neurodegeneration and its association with ER stress regulation, we established a CNS-specific Manf knockout mouse model and examined the effects of MANF deficiency on ethanol-induced neuronal apoptosis and ER stress using a third-trimester equivalent mouse model. We found MANF deficiency exacerbated ethanol-induced neuronal apoptosis and ER stress and that blocking ER stress abrogated the harmful effects of MANF deficiency on ethanol-induced neuronal apoptosis. Moreover, using an animal model of ER-stress-induced neurodegeneration, we demonstrated that MANF deficiency potentiated tunicamycin (TM)-induced ER stress and neurodegeneration. A whole transcriptome RNA sequencing also supported the functionality of MANF in ER stress modulation and revealed targets that may mediate the ER stress-buffering capacity of MANF. Collectively, these results suggest that MANF is a neurotrophic factor that can protect neurons against ethanol-induced neurodegeneration by ameliorating ER stress.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29669012",
+    "pmid": "29669012",
+    "pmcid": "PMC6095244",
+    "doi": "10.1093/jas/sky131",
+    "year": "2018",
+    "first_publication_date": "2018-06-01",
+    "journal": "Journal of animal science",
+    "title": "Characterization of the acute heat stress response in gilts: III. Genome-wide association studies of thermotolerance traits in pigs.",
+    "abstract": "Heat stress is one of the limiting factors negatively affecting pig production, health, and fertility. Characterizing genomic regions responsible for variation in HS tolerance would be useful in identifying important genetic factor(s) regulating physiological responses to HS. In the present study, we performed genome-wide association analyses for respiration rate (RR), rectal temperature (TR), and skin temperature (TS) during HS in 214 crossbred gilts genotyped for 68,549 single nucleotide polymorphisms (SNP) using the Porcine SNP 70K BeadChip. Considering the top 0.1% smoothed phenotypic variances explained by SNP windows, we detected 26, 26, 21, and 14 genes that reside within SNPs explaining the largest proportion of variance (top 25 SNP windows) and associated with change in RR (ΔRR) from thermoneutral (TN) conditions to HS environment, as well as the change in prepubertal TR (ΔTR), change in postpubertal ΔTR, and change in TS (ΔTS), respectively. The region between 28.85 Mb and 29.10 Mb on chromosome 16 explained about 0.05% of the observed variation for ΔRR. The growth hormone receptor (GHR) gene resides in this region and is associated with the HS response. The other important candidate genes associated with ΔRR (PAIP1, NNT, and TEAD4), ΔTR (LIMS2, TTR, and TEAD4), and ΔTS (ERBB4, FKBP1B, NFATC2, and ATP9A) have reported roles in the cellular stress response. The SNP explaining the largest proportion of variance and located within and in the vicinity of genes were related to apoptosis or cellular stress and are potential candidates that underlie the physiological response to HS in pigs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37373256",
+    "pmid": "37373256",
+    "pmcid": "PMC10298544",
+    "doi": "10.3390/ijms241210109",
+    "year": "2023",
+    "first_publication_date": "2023-06-14",
+    "journal": "International journal of molecular sciences",
+    "title": "Biological and Catalytic Properties of Selenoproteins.",
+    "abstract": "Selenocysteine is a catalytic residue at the active site of all selenoenzymes in bacteria and mammals, and it is incorporated into the polypeptide backbone by a co-translational process that relies on the recoding of a UGA termination codon into a serine/selenocysteine codon. The best-characterized selenoproteins from mammalian species and bacteria are discussed with emphasis on their biological function and catalytic mechanisms. A total of 25 genes coding for selenoproteins have been identified in the genome of mammals. Unlike the selenoenzymes of anaerobic bacteria, most mammalian selenoenzymes work as antioxidants and as redox regulators of cell metabolism and functions. Selenoprotein P contains several selenocysteine residues and serves as a selenocysteine reservoir for other selenoproteins in mammals. Although extensively studied, glutathione peroxidases are incompletely understood in terms of local and time-dependent distribution, and regulatory functions. Selenoenzymes take advantage of the nucleophilic reactivity of the selenolate form of selenocysteine. It is used with peroxides and their by-products such as disulfides and sulfoxides, but also with iodine in iodinated phenolic substrates. This results in the formation of Se-X bonds (X = O, S, N, or I) from which a selenenylsulfide intermediate is invariably produced. The initial selenolate group is then recycled by thiol addition. In bacterial glycine reductase and D-proline reductase, an unusual catalytic rupture of selenium-carbon bonds is observed. The exchange of selenium for sulfur in selenoproteins, and information obtained from model reactions, suggest that a generic advantage of selenium compared with sulfur relies on faster kinetics and better reversibility of its oxidation reactions.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28729422",
+    "pmid": "28729422",
+    "pmcid": "PMC5612125",
+    "doi": "10.1074/jbc.m117.800102",
+    "year": "2017",
+    "first_publication_date": "2017-07-20",
+    "journal": "The Journal of biological chemistry",
+    "title": "O-Glycosylation modulates the stability of epidermal growth factor-like repeats and thereby regulates Notch trafficking.",
+    "abstract": "Glycosylation in the endoplasmic reticulum (ER) is closely associated with protein folding and quality control. We recently described a non-canonical ER quality control mechanism for folding of thrombospondin type 1 repeats by protein O-fucosyltransferase 2 (POFUT2). Epidermal growth factor-like (EGF) repeats are also small cysteine-rich protein motifs that can be O-glycosylated by several ER-localized enzymes, including protein O-glucosyltransferase 1 (POGLUT1) and POFUT1. Both POGLUT1 and POFUT1 modify the Notch receptor on multiple EGF repeats and are essential for full Notch function. The fact that POGLUT1 and POFUT1 can distinguish between folded and unfolded EGF repeats raised the possibility that they participate in a quality control pathway for folding of EGF repeats in proteins such as Notch. Here, we demonstrate that cell-surface expression of endogenous Notch1 in HEK293T cells is dependent on the presence of POGLUT1 and POFUT1 in an additive manner. In vitro unfolding assays reveal that addition of O-glucose or O-fucose stabilizes a single EGF repeat and that addition of both O-glucose and O-fucose enhances stability in an additive manner. Finally, we solved the crystal structure of a single EGF repeat covalently modified by a full O-glucose trisaccharide at 2.2 Å resolution. The structure reveals that the glycan fills up a surface groove of the EGF with multiple contacts with the protein, providing a chemical basis for the stabilizing effects of the glycans. Taken together, this work suggests that O-fucose and O-glucose glycans cooperatively stabilize individual EGF repeats through intramolecular interactions, thereby regulating Notch trafficking in cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "19940119",
+    "pmid": "19940119",
+    "pmcid": "PMC2804315",
+    "doi": "10.1074/jbc.c109.065409",
+    "year": "2010",
+    "first_publication_date": "2009-11-25",
+    "journal": "The Journal of biological chemistry",
+    "title": "Identification of glycosyltransferase 8 family members as xylosyltransferases acting on O-glucosylated notch epidermal growth factor repeats.",
+    "abstract": "The epidermal growth factor repeats of the Notch receptor are extensively glycosylated with three different O-glycans. O-Fucosylation and elongation by the glycosyltransferase Fringe have been well studied and shown to be essential for proper Notch signaling. In contrast, biosynthesis of O-glucose and O-N-acetylglucosamine is less well understood. Recently, the isolation of the Drosophila mutant rumi has shown that absence of O-glucose impairs Notch function. O-Glucose is further extended by two contiguous alpha1,3-linked xylose residues. We have identified two enzymes of the human glycosyltransferase 8 family, now named GXYLT1 and GXYLT2 (glucoside xylosyltransferase), as UDP-d-xylose:beta-d-glucoside alpha1,3-d-xylosyltransferases adding the first xylose. The enzymes are specific for beta-glucose-terminating acceptors and UDP-xylose as donor substrate. Generation of the alpha1,3-linkage was confirmed by nuclear magnetic resonance. Activity on a natural acceptor could be shown by in vitro xylosylation of a Notch fragment expressed in a UDP-xylose-deficient cell line and in vivo by co-expression of the enzymes and the Notch fragment in insect cells followed by mass spectrometric analysis of peptide fragments.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"UGGT1\" OR \"Congenital disorder of glycosylation 2CC\"",
+    "query.intr": "\"nickel atom\" OR \"nickel\" OR \"niquel\" OR \"niccolum\" OR \"Raney alloy\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "12e6cbaf7c4e2d79eb24d947eb2e6d8781024e45085734ffcd3b18be0e318214",
+   "fetched_at_utc": "2026-11-20T18:03:05Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

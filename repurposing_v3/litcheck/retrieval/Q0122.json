@@ -1,0 +1,410 @@
+{
+ "pair_id": "Q0122",
+ "gene": "ALG5",
+ "intervention_id": "N:1063",
+ "intervention_name": "H2O",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9Y673",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Asparagine-linked glycosylation protein 5 homolog"
+   ],
+   "alternative_short": [],
+   "recommended": "Dolichyl-phosphate beta-glucosyltransferase",
+   "recommended_short": [
+    "DolP-glucosyltransferase"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Polycystic kidney disease 7"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:15377",
+  "chebi_label": "water",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "ALG5",
+   "Dolichyl-phosphate beta-glucosyltransferase",
+   "DolP-glucosyltransferase",
+   "Asparagine-linked glycosylation protein 5 homolog"
+  ],
+  "intervention_terms": [
+   "water",
+   "oxidane",
+   "agua",
+   "aqua",
+   "acqua",
+   "Wasser",
+   "BOUND WATER",
+   "dihydridooxygen"
+  ],
+  "condition_terms": [
+   "ALG5",
+   "Polycystic kidney disease 7"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ALG5\" OR \"Dolichyl-phosphate beta-glucosyltransferase\" OR \"DolP-glucosyltransferase\" OR \"Asparagine-linked glycosylation protein 5 homolog\") AND TITLE_ABS:(\"water\" OR \"oxidane\" OR \"agua\" OR \"aqua\" OR \"acqua\" OR \"Wasser\" OR \"BOUND WATER\" OR \"dihydridooxygen\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 3,
+   "n_returned": 3,
+   "message": "",
+   "cache_key": "305efca46d3ac460b7abc4ce7e7ae485c12c50c585f492c6389389c7bba3f4de",
+   "fetched_at_utc": "2026-11-20T17:55:56Z"
+  },
+  "q2": {
+   "query": "(\"ALG5\" OR \"Dolichyl-phosphate beta-glucosyltransferase\" OR \"DolP-glucosyltransferase\" OR \"Asparagine-linked glycosylation protein 5 homolog\") AND (\"water\" OR \"oxidane\" OR \"agua\" OR \"aqua\" OR \"acqua\" OR \"Wasser\" OR \"BOUND WATER\" OR \"dihydridooxygen\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 273,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "48bd8b78ac66f980fc5f23aa8988c37275cd61bf5f17573782b01104d0a66b2b",
+   "fetched_at_utc": "2026-11-20T17:55:57Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "40077339",
+    "pmid": "40077339",
+    "pmcid": "PMC11901742",
+    "doi": "10.3390/ma18051114",
+    "year": "2025",
+    "first_publication_date": "2025-02-28",
+    "journal": "Materials (Basel, Switzerland)",
+    "title": "Comprehensive Physicochemical Analysis of Polyphosphate-Modified Alginate Matrices: Synthesis, Structural Analysis, and Calcium Ion Release Dynamics.",
+    "abstract": "The selection of cross-linking techniques is essential for the development of the alginate matrix. In this study, we investigated porous sodium alginate matrices (ALG1@in, ALG3@in, ALG5@in) synthesized by internal gelation and further functionalized with polyphosphate (PP) at concentrations of 5% and 15% (ALG3@inPP5, ALG3@inPP15). Extensive characterizations were conducted, employing scanning electron microscopy coupled with energy-dispersive spectroscopy (SEM-EDS) for morphological and compositional analysis, Fourier transform infrared spectroscopy (FTIR-ATR) for structural elucidation, thermogravimetric analysis (TGA-DTG) for thermal stability, and porosimetry (ASAP) for surface area and pore size evaluation. Surface charge density (pHZPC) was determined, and Ca2⁺ release kinetics were monitored in demineralized water over 7 days and Dulbecco's phosphate-buffered saline (DPBS) over 14 days. The increase in sodium alginate concentration increases the BET surface area and pore volume, which improves adsorption and transport properties. The thermal stability of the tested matrices at 37 °C confirms their suitability for biomedical applications. The ALG3@in sample showed the best parameters, combining high BET surface area (11.02 m2/g), significant pore volume (0.08 cm3/g) and thermal stability up to 257 °C, making it a suitable candidate for applications in biology, tissue engineering and processes requiring sterilization and high temperatures. These findings underscore the potential of polyphosphate modifications to improve alginate matrices, opening avenues for future applications in areas like cell culture scaffolds or environmental chemistry solutions.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "20301424",
+    "pmid": "20301424",
+    "pmcid": "",
+    "doi": "",
+    "year": "1993",
+    "first_publication_date": "2022-09-29",
+    "journal": "University of Washington, Seattle, Seattle (WA)",
+    "title": "Polycystic Kidney Disease, Autosomal Dominant",
+    "abstract": "Clinical characteristics Autosomal dominant polycystic kidney disease (ADPKD) is generally a late-onset multisystem disorder characterized by bilateral kidney cysts, liver cysts, and an increased risk of intracranial aneurysms. Other manifestations include: cysts in the pancreas, seminal vesicles, and arachnoid membrane; dilatation of the aortic root and dissection of the thoracic aorta; mitral valve prolapse; and abdominal wall hernias. Kidney manifestations include early-onset hypertension, kidney pain, and kidney insufficiency. Approximately 50% of individuals with ADPKD have end-stage kidney disease (ESKD) by age 60 years. The prevalence of liver cysts increases with age and occasionally results in clinically significant severe polycystic liver disease (PLD), most often in females. Overall, the prevalence of intracranial aneurysms is fivefold higher than in the general population and further increased in those with a positive family history of aneurysms or subarachnoid hemorrhage. There is substantial variability in the severity of kidney disease and other extra-kidney manifestations. Diagnosis/testing The diagnosis of ADPKD is established in a proband with age-specific kidney imaging criteria and either an affected first-degree relative with ADPKD or a heterozygous pathogenic variant in PKD1, PKD2, or one of the less common associated genes (ALG5, ALG9, DNAJB11, GANAB, IFT140) identified by molecular genetic testing. Management Treatment of manifestations: Treatment with vasopressin V2 receptor antagonists (e.g., tolvaptan) to slow disease progression is approved for individuals with rapidly progressive disease. Treatment for hypertension may include ACE inhibitors or angiotensin II receptor blockers and diet modification. Delayed onset of ESKD has been suggested with lipid control; low osmolar intake (e.g., moderate sodium and protein); increased hydration by moderate water intake; maintenance of sodium bicarbonate ≥22 mEq/L; moderation of dietary phosphorus intake; moderation of caloric intake; and low-impact exercise to maintain normal body mass index. Conservative treatment of flank pain includes nonopioid agents, tricyclic antidepressants, narcotic analgesics, and splanchnic nerve blockade. More aggressive treatments include cyst decompression with cyst aspiration and sclerosis, laparoscopic or surgical cyst fenestration, kidney denervation, and nephrectomy. Cyst hemorrhage and/or gross hematuria usually responds to bed rest, analgesics, and adequate hydration. Severe bleeding may require transfusion, segmental arterial embolization, or surgery. Treatment of nephrolithiasis is standard. Treatment of cyst infections is difficult, with a high failure rate. Therapeutic agents of choice include trimethoprim-sulfamethoxazole, fluoroquinolones, clindamycin, vancomycin, and metronidazole. ESKD is treated with dialysis and transplantation. Symptomatic liver cysts may improve with avoidance of estrogens and the use of H2 blockers or proton pump inhibitors. Severe symptoms may require percutaneous aspiration and sclerosis, laparoscopic fenestration, combined hepatic resection and cyst fenestration, liver transplantation, or selective hepatic artery embolization. The mainstay of therapy for ruptured or symptomatic intracranial aneurysm is surgical clipping of the ruptured aneurysm at its neck; however, for some individuals, endovascular treatment with detachable platinum coils may be indicated. Thoracic aortic replacement is indicated when the aortic root diameter reaches 55-60 mm. Surveillance: CT or MRI examination of the abdomen with and without contrast enhancement every one to five years in adults depending on disease stage; blood pressure monitoring every three years beginning at age five years in those with normal blood pressure; urine studies for microalbuminuria or proteinuria every one to five years in adults depending on disease stage; echocardiography or chest MRI every two to three years in adults with a first-degree relative with thoracic aortic dissection; MRA examination for intracranial aneurysms in adults determined to be at high risk. Agents/circumstances to avoid: Long-term administration of nephrotoxic agents, high levels of caffeine, high-salt diet, smoking, and obesity, and in individuals with severe PLD, use of estrogens and possibly progestogens. Evaluation of relatives at risk: Testing of adult relatives at risk permits early diagnosis, initiation of treatment, and treatment of associated complications. Pregnancy management: Pregnant women with ADPKD should be monitored for the development of hypertension, urinary tract infections, oligohydramnios, and preeclampsia; the fetus should be monitored for intrauterine fetal growth restriction, oligohydramnios, and fetal kidney anomalies including cysts, enlarged size, and atypical echogenicity. Genetic counseling In most affected families, ADPKD is caused by a heterozygous PKD1 or PKD2 pathogenic variant and inherited in an autosomal dominant manner. More rarely, ADPKD is caused by a heterozygous pathogenic variant in ALG5, ALG9, DNAJB11, GANAB, or IFT140. Complex inheritance (biallelic PKD1- or PKD2-related ADPKD or digenic ADPKD) may play a role in a minority of families and is important when considering the risk to other family members. Most individuals diagnosed with ADPKD have an affected parent; 10%-20% of affected individuals have the disorder as the result of a de novo pathogenic variant. Each child of an individual who is heterozygous for an ADPKD-causing pathogenic variant has a 50% chance of inheriting the pathogenic variant. Once the ADPKD-causing pathogenic variant has been identified in an affected family member, prenatal and preimplantation genetic testing are possible.",
+    "has_abstract": true,
+    "pub_types": [
+     "Review"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "28821089",
+    "pmid": "28821089",
+    "pmcid": "",
+    "doi": "10.1016/j.carbpol.2017.06.112",
+    "year": "2017",
+    "first_publication_date": "2017-06-29",
+    "journal": "Carbohydrate polymers",
+    "title": "Preparation and evaluation of chitosan/alginate porous microspheres/Bletilla striata polysaccharide composite hemostatic sponges.",
+    "abstract": "We prepared a novel hemostatic material using chitosan (CS), alginate, and Bletilla striata, which showed good biocompatibility and hemostatic properties. Alginate-calcium porous microspheres (Alg) were prepared by emulsification/cross-linking methods, and Bletilla striata polysaccharide (Bsp) was extracted from the tubers by water extraction and alcohol precipitation. To improve the water absorption and accelerate the blood coagulation, Alg and Bsp were mixed with chitosan solution to form CS/Alg and CS/Alg/Bsp composite sponges by lyophilization. Based on SEM images, the microspheres exhibited good spherical shape, possessed many pores on the surface, and were well dispersed in the CS/Alg5 and CS/Alg10 composite sponges. The CS/Alg10 composite sponges showed higher water absorption and porosity. In addition, the cytotoxicity assay and hemostatic property of the CS/Alg and CS/Alg/Bsp composite sponges were tested by CCK-8 assay, in vitro blood clotting, red blood cell (RBC) adhesion, and rabbit ear artery bleeding. These ternary composite sponges could be used as potential novel hemostatic materials in surgical treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42756431",
+    "pmid": "42756431",
+    "pmcid": "PMC13582560",
+    "doi": "10.3389/fmicb.2026.1894250",
+    "year": "2026",
+    "first_publication_date": "2026-09-03",
+    "journal": "Frontiers in microbiology",
+    "title": "Transient acceleration of Lyophyllum decastes mycelial biomass accumulation by Acanthopanax senticosus extract.",
+    "abstract": "Introduction Lyophyllum decastes is an edible mushroom with nutritional and medicinal value, but approaches for accelerating mycelial biomass accumulation during submerged cultivation remain limited. Methods This study evaluated the effects of Acanthopanax senticosus aqueous extract (ASAE) on submerged mycelial growth and examined associated transcriptional responses using time-course RNA sequencing, weighted gene co-expression network analysis, gene set enrichment analysis, and independent RT-qPCR experiments. Results Among the concentrations tested, 50 mg/L ASAE produced the greatest biomass accumulation at day 7, increasing mycelial dry weight by 22.7% relative to the untreated control, whereas 1,000 mg/L ASAE inhibited biomass accumulation. However, the treatment effect was no longer statistically significant at day 9, indicating a transient acceleration of biomass accumulation rather than an increase in final biomass yield under the conditions tested. Two-way ANOVA identified significant effects of cultivation time, treatment, and their interaction on mycelial dry weight. WGCNA module eigengenes were further analyzed using models incorporating cultivation time, treatment, and their interaction. MEblue remained significantly associated with all three factors, including their interaction, but was interpreted as a time- and treatment-associated co-expression module rather than a treatment-specific regulatory module. Direction-separated GSEA showed time-resolved enrichment of gene sets related to energy metabolism, RNA processing, protein homeostasis, carbon metabolism, translation, intracellular trafficking, and carbohydrate-associated metabolism. Upregulated GSEA leading-edge genes were intersected with MEblue genes for candidate-gene visualization without performing a second enrichment analysis. Independent RT-qPCR experiments confirmed the expression trends of selected candidates, including CHSG, UAP1, ALG5, and RPN12. A homology-based transcript-collapse sensitivity analysis produced qualitatively similar module- and pathway-level patterns. Discussion These findings indicate that ASAE-associated acceleration of L. decastes biomass accumulation is accompanied by time-resolved transcriptional remodeling. The proposed biological interpretation remains hypothesis-generating, and direct physiological, biochemical, protein-level, and genetic validation will be required to establish causality.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39588532",
+    "pmid": "39588532",
+    "pmcid": "PMC11585819",
+    "doi": "10.1016/j.jor.2024.10.047",
+    "year": "2025",
+    "first_publication_date": "2024-11-01",
+    "journal": "Journal of orthopaedics",
+    "title": "Transcription factor SMAD5 upregulates ALG5 to alleviate osteoporosis development by inducing osteogenic differentiation.",
+    "abstract": "Background Impaired osteogenic differentiation ability of mesenchymal stem cells (MSCs) plays a pathogenic role in osteoporosis (OP). ALG5, a key glucosyltransferase, participates in the synthesis of the glucose-residue donor. However, little is known about the role of ALG5 in OP pathogenesis and osteogenic differentiation. Methods The GSE35956 dataset was used to observe OP-associated factors. ALG5 and SMAD5 mRNA analysis was performed by quantitative PCR. Induction of osteoblastic differentiation of human MSCs (hMSCs) was done using specific media for 14 days. The ovariectomy (OVX)-induced osteoporotic mouse model was established. Calcium deposition was detected by alkaline phosphatase (ALP) activity assay and Alizarin Red staining. Protein expression was evaluated by immunoblot analysis. The relationship of SMAD5 with the ALG5 promoter was predicted by the online tool JASPAR and validated by luciferase assay. Results In bone marrow of OP, ALG5 and SMAD5 levels were decreased. Overexpression of ALG5 acted for in vitro enhancement of osteogenic differentiation and autophagy of hMSCs. Mechanistically, SMAD5 enhanced ALG5 transcription to increase ALG5 expression. Moreover, increased SMAD5 expression promoted in vitro osteogenic differentiation of hMSCs through ALG5. ALG5 and SMAD5 were also underexpressed in bone samples of OVX-osteoporotic mice. Furthermore, increased SMAD5 expression alleviated OP development of OVX mice by inducing osteogenic differentiation by upregulating ALG5. Conclusion Our findings demonstrate that increased SMAD5 expression upregulates ALG5 to enhance osteogenic differentiation of hMSCs and thus alleviates OP development, providing novel potential approaches to combat OP.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39760914",
+    "pmid": "39760914",
+    "pmcid": "PMC11703790",
+    "doi": "10.1007/s00018-024-05566-9",
+    "year": "2025",
+    "first_publication_date": "2025-01-06",
+    "journal": "Cellular and molecular life sciences : CMLS",
+    "title": "ALG5 downregulation inhibits osteogenesis and promotes adipogenesis by regulating the N-glycosylation of SLC6A9 in osteoporosis.",
+    "abstract": "Osteoporosis is characterized by decreased bone mass and accumulation of adipocytes in the bone marrow. The mechanism underlying the imbalance between osteoblastogenesis and adipogenesis in bone marrow mesenchymal stem cells (BMSCs) remains unclear. We found that ALG5 was significantly downregulated in BMSCs from osteoporotic specimens. ALG5 knockdown inhibited osteogenic differentiation and increased adipogenic differentiation of BMSCs. ALG5 deficiency diminished the N-glycosylation of SLC6A9, thereby altering its protein stability and disrupting SLC6A9-mediated glycine uptake in BMSCs. ALG5 overexpression by adeno-associated virus serotype 9 (rAAV9) alleviated bone loss in OVX mice. Taken together, our findings suggest a novel role for the ALG5-SLC6A9-glycine axis in the imbalance of BMSC differentiation in osteoporosis. Moreover, we identify ALG5 overexpression as a potential therapeutic strategy for treating osteoporosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42942657",
+    "pmid": "42942657",
+    "pmcid": "PMC13709172",
+    "doi": "10.3390/polym18202536",
+    "year": "2026",
+    "first_publication_date": "2026-10-15",
+    "journal": "Polymers",
+    "title": "Bio-Based Deproteinized Natural Rubber/Alginate/Poly(vinyl alcohol) Films with Ca2+-Mediated and Tannic Acid-Induced Crosslinked Networks for Biodegradable Adhesive Materials.",
+    "abstract": "In this study, biodegradable adhesive composite films based on deproteinized natural rubber/alginate/poly(vinyl alcohol) (DPNR/ALG/PVA) were developed through Ca2+-mediated ionic crosslinking and tannic acid (TA)-induced hydrogen bonding interactions. DPNR/ALG/PVA mixtures were ionically crosslinked through ALG-Ca2+ interactions, cast into films, and subsequently immersed in TA-containing ethanol/water cosolvent systems. Treatment in a 75:25 ethanol/water solution at a PVA/TA weight ratio of 1:7 for 12 h produced stable films with a high gel fraction. The TA-treated DPNR/ALG3/PVA40 film exhibited gel fraction of 91.01 ± 0.79%, higher than that of the untreated film (71.22 ± 1.62%), indicating improved network stability after TA treatment. FTIR analysis confirmed the incorporation of ALG and PVA within the DPNR matrix and suggested the formation of interactions involving TA. Increasing ALG content from 1 to 5 phr enhanced swelling capacity, reaching 241.81 ± 22.30%, whereas increasing PVA content (20-80 phr) improved tensile strength from 3.51 ± 0.10 to 6.39 ± 0.43 MPa. Moreover, the PVA-TA network improved adhesive performance, increasing lap shear strength from 1.23 ± 0.20 to 1.83 ± 0.12 MPa and peel strength from 70.37 ± 15.10 to 280.94 ± 68.45 N/m. Soil burial tests revealed the biodegradability of composite films, with no recoverable residue detected after 180 days. These results demonstrate the potential of the developed composites as biodegradable adhesive materials for biomedical applications.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42211131",
+    "pmid": "42211131",
+    "pmcid": "PMC13214265",
+    "doi": "10.1016/j.isci.2026.116012",
+    "year": "2026",
+    "first_publication_date": "2026-05-20",
+    "journal": "iScience",
+    "title": "Glycosylation modulation as a therapeutic strategy for neuroinflammatory disorders: The potential of Tanshinone IIA.",
+    "abstract": "Neuroinflammation is a pivotal pathological process underlying numerous neurological disorders. While the interplay between neuroinflammation and glycosylation is gaining increasing attention, it remains unclear whether modulating glycosylation can effectively inhibit neuroinflammation. To address this, our study employed a combined proteomic and glycoproteomic approach to investigate the role of protein glycosylation in lipopolysaccharide (LPS)-induced neuroinflammation models. There was a significant association between the changes we observed and pathways related to glycation and neuroinflammation. Moreover, during neuroinflammation, protein glycosylation levels exhibit fluctuations. Crucially, we demonstrated that the pan-glycosylation inhibitor NGI-1 effectively suppressed the inflammatory response. We subsequently screened Tanshinone IIA (STS), identifying it as a potent therapeutic candidate for neuroinflammatory disorders. Tanshinone IIA exerts its anti-inflammatory effects partially through the targeted inhibition of Hsp90b1 glycosylation at position 217, thereby attenuating the activation of the NF-κB pathway. Collectively, our findings offer novel insights into the therapeutic potential of targeting glycosylation modifications in neuroinflammation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41409194",
+    "pmid": "41409194",
+    "pmcid": "PMC12706639",
+    "doi": "10.1002/fsn3.71255",
+    "year": "2025",
+    "first_publication_date": "2025-12-16",
+    "journal": "Food science & nutrition",
+    "title": "Co-Encapsulation of Bioactive Whey Peptides and Probiotics in a Coated Alginate Matrix for the Formulation of a Value-Added Sports Drink Based on Whey Permeate.",
+    "abstract": "This study aimed to develop a value-added, functional hydroelectrolytic beverage based on whey permeate, providing a natural alternative to conventional sports drinks. To achieve this, Lactobacillus plantarum, Lactobacillus casei, and hydrolyzed whey protein were co-encapsulated in an alginate (ALG) matrix and coated with whey protein isolate (WPI). The drink samples, containing either ALG or WPI-coated ALG beads, were evaluated for antioxidant activity, probiotic viability, and sensory attributes following fermentation and during a 28-day storage period. Additionally, the survival of the encapsulated probiotics under simulated gastrointestinal conditions (SGC) was assessed. The encapsulated whey protein hydrolysate significantly enhanced the antioxidant capacity of the formulated drink samples. Samples containing beads coated with WPI demonstrated a higher antioxidant capacity (15.37% ± 1.5%) after 28 days of storage compared to those with uncoated beads (7.62% ± 1.6%). Probiotics encapsulated in WPI-coated alginate beads exhibited a significantly lower viability loss during 28-day refrigerated storage, with a survival rate of 8.61 ± 0.08 log CFU/g, compared to 8.29 ± 0.08 CFU/g in uncoated beads. Furthermore, the WPI-coated beads enhanced the survival rates of probiotics under SGC, with a survival rate of 7.68 ± 0.08 log CFU/g. The sports drink, formulated with whey permeate and featuring co-encapsulated whey peptides and probiotics in WPI-coated alginate, exhibited enhanced probiotic viability and antioxidant potential. The encapsulation process effectively neutralized the bitter taste of the peptides, thereby improving the overall sensory experience of the drink. Given these health benefits, this sports drink could be considered a potential alternative to commercially available sports drinks.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42868157",
+    "pmid": "42868157",
+    "pmcid": "PMC13686456",
+    "doi": "10.1371/journal.pbio.3003709",
+    "year": "2026",
+    "first_publication_date": "2026-10-13",
+    "journal": "PLoS biology",
+    "title": "An inositol receptor Itr4 coordinates carbon catabolite regulation and virulence in Cryptococcus neoformans.",
+    "abstract": "Nutrient sensing and utilization are critical for microbes to adapt to their environment and evade predators. The encapsuled yeast Cryptococcus neoformans has a unique ability to sense and utilize the sugar inositol as both a signaling molecule and as a carbon source. This trait is advantageous not only in the natural environment but also to promote its pathogenesis, including invasion of the central nervous system. In this study, we have identified a novel inositol transporter-like receptor (transceptor) Itr4 that coordinates inositol and glucose metabolism by regulating inositol transporters (ITRs) and glucose sensor Hxs1. Itr4 binds inositol and regulates the function of other ITRs and its loss leads to a significant decrease in inositol uptake activity, resulting in a lack of mating, reduced capsule size, reduced blood-brain barrier (BBB) penetration, and virulence attenuation. Mutagenesis analysis of Itr4 protein identified an essential N-terminal tail and two amino acids, Q388 and Q389, as sites of functional importance. The ITR4Q388A, Q389A allele showed a dominant phenotype with increased inositol uptake, enlarged capsule and significantly attenuated virulence. In summary, we identify a new C. neoformans inositol transceptor, Itr4, the first such example in eukaryotes, with novel regulatory roles in both inositol and glucose metabolism and fungal virulence.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40873472",
+    "pmid": "40873472",
+    "pmcid": "PMC12378420",
+    "doi": "10.21769/bioprotoc.5418",
+    "year": "2025",
+    "first_publication_date": "2025-08-20",
+    "journal": "Bio-protocol",
+    "title": "Integrated Membrane Yeast Two-Hybrid System for the Analysis of Membrane Protein Complexes.",
+    "abstract": "Protein-protein interactions facilitate cellular functions through the creation of networks and multi-protein complexes. Mapping the interactions within and between protein networks and elucidating the composition of protein complexes provides critical insight into biological processes. Interactions among soluble cytoplasmic proteins have been extensively investigated through the application of immunoaffinity capture as well as conventional nuclear two-hybrid testing. The integrated membrane yeast two-hybrid provides a method to investigate protein-protein interactions between integral membrane proteins in their native membrane environment. This procedure makes use of the ability of the amino-terminal fragment of ubiquitin (Nub) and the carboxyl-terminal fragment of ubiquitin (Cub) to refold reconstituting functional ubiquitin, which can be recognized by a ubiquitin peptidase. Appending a fusion protein composed of Cub fused to LexA and VP16 (CLV) to a candidate \"bait\" protein and Nub to candidate \"prey\" proteins allows a test of their interaction. If the two proteins interact closely, the CLV fragment is cleaved and enters the nucleus to activate the expression of reporter genes, signaling the interaction. When the bait and prey proteins are tagged with CLV and NubG, respectively, at their genomic loci, they are only copies of the bait and prey in the cell and are expressed under the regulation of their native promoters. This avoids overexpression artifacts that can occur if the tagged proteins are expressed from plasmids while the untagged chromosomally encoded copies of the bait and prey continue to be expressed. Key features • Allows an in vivo interaction test with integral membrane proteins in the native membrane environment. • Allows integration of NubG tag at the amino or carboxyl-terminus of prey proteins. • Avoids overexpression artifacts that can be caused by expression of CLV-tagged bait and NubG-tagged prey proteins from plasmid-based systems. • Avoids competition from untagged chromosomally encoded bait and prey proteins, as occurs when CLV-tagged bait and NubG-tagged prey are expressed from plasmids.",
+    "has_abstract": true,
+    "pub_types": [
+     "methods-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39599315",
+    "pmid": "39599315",
+    "pmcid": "PMC11598013",
+    "doi": "10.3390/polym16223224",
+    "year": "2024",
+    "first_publication_date": "2024-11-20",
+    "journal": "Polymers",
+    "title": "Influence of Hydroxyapatite and Gelatin Content on Crosslinking Dynamics and HDFn Cell Viability in Alginate Bioinks for 3D Bioprinting.",
+    "abstract": "This study investigates how varying concentrations of hydroxyapatite (OHAp) and the addition of gelatin influence the ionic crosslinking time of alginate-based bioinks, as well as the shear stress experienced by neonatal human dermal fibroblasts (HDFn) during extrusion. These factors are crucial for validating bioinks and developing viable 3D bioprinted models. Four bioink formulations were created with a 50/50 ratio of alginate to gelatin, incorporating different calcium phosphate concentrations (0%, 1%, 5%, and 10%). The bioink compositions were confirmed via Fourier Transform Infrared (FT-IR) spectroscopy, and rheological analyses evaluated their pseudoplastic behavior, printability limits, and crosslinking times. The results indicated a notable increase in the consistency index (k) from 0.32 for the 0% OHAp formulation to 0.48 for the 10% OHAp formulation, suggesting improved viscoelastic properties. The elastic modulus recovery after crosslinking rose significantly from 245 Pa to 455 Pa. HDFn experienced a shear stress of up to 1.5436 Pa at the tip during extrusion with the HDFn-ALG5-GEL5-OHAp10 bioinks, calculated at a shear rate as low as 2 s-1. Viability assays confirmed over 70% cell viability 24 h post-extrusion and 92% viability after 7 days for the 10% OHAp formulation, highlighting the potential of hydroxyapatite-enhanced bioinks in tissue engineering applications.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42370463",
+    "pmid": "42370463",
+    "pmcid": "PMC13314531",
+    "doi": "10.1042/bst20250461",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Biochemical Society transactions",
+    "title": "Mechanisms influencing transient cytoplasmic protein targeting to intracellular lipid droplets.",
+    "abstract": "Lipid droplets (LDs) have a multitude of functions ranging from lipid storage to fighting infection and are decorated with a variety of proteins on their surface that determine their functions and behaviours. Mass spectrometric analysis has identified the vast array of LD-localised proteins, which have recently been shown to be dynamic, changing in response to cellular stress, infection, and altered homeostasis. Here, we review the key mechanisms of cytoplasmic protein interactions with the LD, highlighting conventional features like amphipathic helices, atypical sequence-based motifs, protein-protein interactions, and post-translational modifications that confer dynamic targeting of proteins to the surface of the LD. A better understanding of the transient LD proteome and the mechanisms that confer LD protein targeting will allow researchers to develop a more thorough understanding of LD biology, and the role of LDs in cellular homeostasis and disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41696525",
+    "pmid": "41696525",
+    "pmcid": "PMC12905779",
+    "doi": "10.1016/j.synbio.2026.01.019",
+    "year": "2026",
+    "first_publication_date": "2026-02-04",
+    "journal": "Synthetic and systems biotechnology",
+    "title": "De novo biosynthesis of eriocitrin in Saccharomyces cerevisiae through deep learning-guided enzyme screening and systematic metabolic engineering.",
+    "abstract": "Eriocitrin, a flavanone-7-O-disaccharide known for its antioxidant and anti-inflammatory properties, holds considerable promise for use in functional foods and pharmaceuticals. However, its large-scale production is constrained by the limitations of conventional plant extraction, including low abundance of active compounds and seasonal variability. Here, we established a de novo biosynthetic pathway for eriocitrin from glucose in engineered Saccharomyces cerevisiae through combinatorial metabolic engineering. First, to verify the feasibility of glycosylation in the eriocitrin synthesis process, two highly efficient flavonoid-7-O-glucosyltransferases were identified using an integrated bioinformatics and deep learning approach. Subsequently, through the reconstruction of the UDP-rhamnose synthesis pathway and enhancement of the key glycosylation precursor UDP-glucose supply, an eriocitrin titer of 147.9 mg/L was achieved following supplementation with 300 mg/L eriodictyol. To further achieve the de novo synthesis of eriocitrin, an eriodictyol-producing strain was developed by screening the optimal F3'H/CPR pair, engineering promoters, and pathway integration, achieving an eriodictyol titer of 237.8 mg/L. Finally, combining the eriodictyol-producing chassis strain with the previously optimized glycosylation module enabled the de novo production of eriocitrin, reaching a titer of 30.5 mg/L. This work demonstrates a proof-of-concept for microbial production of flavonoid disaccharides, providing a foundation for a sustainable and scalable supply of eriocitrin.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42977887",
+    "pmid": "42977887",
+    "pmcid": "PMC13733021",
+    "doi": "10.1186/s12711-026-01103-3",
+    "year": "2026",
+    "first_publication_date": "2026-11-03",
+    "journal": "Genetics, selection, evolution : GSE",
+    "title": "Genetic architecture of bone strength and composition in White Leghorn laying hens.",
+    "abstract": "Background Skeletal issues such as fractures and poor bone quality are increasingly recognized for their negative impacts on animal welfare and the economic challenges they bring to the poultry industry. Previous pedigree-based analyses in White Leghorn laying hens have reported moderate heritabilities for cortical and medullary bone composition traits (ranging from 0.18 to 0.41) and strong genetic correlations (0.69 to 0.90) with tibia breaking strength and density. This study uses genome-wide association studies (GWAS) to identify genetic markers associated with bone strength and composition traits, aiming to advance our understanding of the genetic architecture of bone quality in White Leghorn laying hens. Results We identified a set of markers on chromosome 20 (11.55-12.29 Mb) in strong LD with each other (r2 > 0.8), significantly associated with humeral stiffness, and overlapping with humeral strength and tibial cortical thickness. These markers were located within the previously identified QTL on chromosome 20 for bone biomechanical strength and body weight. This region harbors a bone morphogenetic protein 7 gene (BMP7) with a known role in skeletogenesis and growth in chicken. Genetic markers with the strongest suggestive association with organic and mineral contents, and total amount of carbonate in bone mineral MinCO3 1415 in tibia medullary bone were detected on chromosome 1 (173.5-173.6 Mb). This region contains the long non-coding RNALOC107052041 (LncFAM), which has previously been mapped within growth-related QTL and its polymorphisms have been associated with body weight and skeletal dimensions in chickens. Finally, more accurate heritabilities were estimated for thermogravimetry measurements of bone compositional traits as compared to infrared spectroscopy, with medullary organic and mineral contents being the most heritable (~0.19) and highly correlated with tibia density (0.7). Conclusions This study identified genomic loci associated with variation in bone quality traits, providing candidates for functional validation and for future evaluation of their potential to improve the prediction of bone strength in laying hens.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ALG5\" OR \"Polycystic kidney disease 7\"",
+    "query.intr": "\"water\" OR \"oxidane\" OR \"agua\" OR \"aqua\" OR \"acqua\" OR \"Wasser\" OR \"BOUND WATER\" OR \"dihydridooxygen\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ca9107c701b0ef76ad40e6d34a018e4a4595a8c201444a645fb5400b7afeddf5",
+   "fetched_at_utc": "2026-11-20T17:55:57Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

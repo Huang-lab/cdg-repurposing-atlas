@@ -1,0 +1,419 @@
+{
+ "pair_id": "Q0261",
+ "gene": "GALNT2",
+ "intervention_id": "N:1062",
+ "intervention_name": "H+",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q10471",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Polypeptide GalNAc transferase 2",
+    "Protein-UDP acetylgalactosaminyltransferase 2",
+    "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2"
+   ],
+   "alternative_short": [
+    "GalNAc-T2",
+    "pp-GaNTase 2"
+   ],
+   "recommended": "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:24636",
+  "chebi_label": "proton",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GALNT2",
+   "Polypeptide N-acetylgalactosaminyltransferase 2",
+   "Polypeptide GalNAc transferase 2",
+   "Protein-UDP acetylgalactosaminyltransferase 2",
+   "UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2",
+   "GalNAc-T2",
+   "pp-GaNTase 2"
+  ],
+  "intervention_terms": [
+   "proton",
+   "protium",
+   "protium(1+)"
+  ],
+  "condition_terms": [
+   "GALNT2",
+   "Congenital disorder of glycosylation 2T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND TITLE_ABS:(\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7b00411575be024d8a9052abd4cff40b9d270c518d598b83de7bc6b69e8aa8a0",
+   "fetched_at_utc": "2026-11-20T18:04:56Z"
+  },
+  "q2": {
+   "query": "(\"GALNT2\" OR \"Polypeptide N-acetylgalactosaminyltransferase 2\" OR \"Polypeptide GalNAc transferase 2\" OR \"Protein-UDP acetylgalactosaminyltransferase 2\" OR \"UDP-GalNAc:polypeptide N-acetylgalactosaminyltransferase 2\" OR \"GalNAc-T2\" OR \"pp-GaNTase 2\") AND (\"proton\" OR \"protium\" OR \"protium(1+)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 100,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "28a57eab89d842d9789f35171b74bd2aaac3e2681a2dc2070b39addbba4c06fc",
+   "fetched_at_utc": "2026-11-20T18:05:02Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39328774",
+    "pmid": "39328774",
+    "pmcid": "PMC11423303",
+    "doi": "10.1021/jacsau.4c00633",
+    "year": "2024",
+    "first_publication_date": "2024-09-11",
+    "journal": "JACS Au",
+    "title": "Rational Design of Dual-Domain Binding Inhibitors for N-Acetylgalactosamine Transferase 2 with Improved Selectivity over the T1 and T3 Isoforms.",
+    "abstract": "The GalNAc-transferase (GalNAc-T) family, consisting of 20 isoenzymes, regulates the O-glycosylation process of mucin glycopeptides by transferring GalNAc units to serine/threonine residues. Dysregulation of specific GalNAc-Ts is associated with various diseases, making these enzymes attractive targets for drug development. The development of inhibitors is key to understanding the implications of GalNAc-Ts in human diseases. However, developing selective inhibitors for individual GalNAc-Ts represents a major challenge due to shared structural similarities among the isoenzymes and some degree of redundancy among the natural substrates. Herein, we report the development of a GalNAc-T2 inhibitor with higher potency compared to those of the T1 and T3 isoforms. The most promising candidate features bivalent GalNAc and thiophene moieties on a peptide chain, enabling binding to both the lectin and catalytic domains of the enzyme. The binding mode was confirmed by competitive saturation transfer difference NMR experiments and validated through molecular dynamics simulations. The inhibitor demonstrated an IC50 of 21.4 μM for GalNAc-T2, with 8- and 32-fold higher selectivity over the T3 and T1 isoforms, respectively, representing a significant step forward in the synthesis of specific GalNAc-T inhibitors tailored to the unique structural features of the targeted isoform.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42677388",
+    "pmid": "42677388",
+    "pmcid": "PMC13523644",
+    "doi": "10.1021/acs.chemrev.5c00901",
+    "year": "2026",
+    "first_publication_date": "2026-08-01",
+    "journal": "Chemical reviews",
+    "title": "From Glycocode to Precision Oncology: Therapeutic Strategies Targeting Aberrant O-GalNAc Glycosylation in Cancer.",
+    "abstract": "Aberrant O-glycosylation is a prominent feature of cancer and contributes directly to multiple hallmarks of malignant transformation. Cancer-associated O-glycans include both truncated structures that are unique to mucin-type O-glycosylation and more elongated terminal motifs that function as ligands for glycan-binding proteins. Instead of representing a simple binary change from elongated to truncated structures, it is increasingly understood that these glycans decorate the cancer cell surface with a heterogeneous pattern of truncated, elongated, capped, and partially processed glycoforms, which coexist even on individual proteins and within the tumor glycocalyx. Functionally, truncated aberrant O-GalNAc glycans, such as Tn, STn, and T perturb epithelial differentiation, barrier integrity, signaling, and immunosuppression through interactions with glycan binding receptors, such as Siglecs and MGL. In addition, more elongated O-glycans, including Lewis antigens, interact with selectins promoting metastasis and cellular trafficking. Moreover, individual GalNAc-transferase isoenzymes, governing site-specific O-glycosylation, are emerging as context-dependent regulators of oncogenic processes through glycosylation of selected proteins. These observations establish cancer-associated O-glycans as context-dependent molecular drivers of tumor progression and promising therapeutic entry points. In this review, we discuss the expression, regulation, and functions of cancer-associated O-glycans, their roles in glycan-binding protein biology, and emerging therapeutic strategies that may enable a new generation of glycan-directed precision treatments in oncology.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42340347",
+    "pmid": "42340347",
+    "pmcid": "PMC13424894",
+    "doi": "10.1093/glycob/cwag049",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Glycobiology",
+    "title": "Cancer-associated alterations in O-GalNAc glycosylation.",
+    "abstract": "Aberrant O-GalNAc glycans such as Tn, STn, and T are among the most consistent tumor-associated carbohydrate antigens, broadly expressed on carcinomas but largely absent from healthy epithelia. In parallel, O-glycans can also be modified to carry functional motifs, such as Lewis antigens. Rather than a simple shift from elongated to truncated structures, cancer-associated O-glycans form a heterogeneous repertoire of truncated and elongated glycoforms that coexist across the tumor glycocalyx. Collectively, both short and elongated cancer-associated O-glycans co-drive tumor formation through their simultaneous influence on multiple cancer hallmarks, including adhesion, receptor signaling, dissemination, and immune evasion. The latter occurs through interactions with glycan-binding proteins including Selectins, Siglecs, macrophage galactose-type lectin (MGL), and galectins. The stable expression of especially truncated O-glycans across cancer stages, as well as their driving influence on cancer progression, make short, truncated O-glycans attractive therapeutic targets. While early vaccine approaches had limited efficacy, strategies that couple O-glycan recognition with potent effector mechanisms have shown promise. This includes O-glycan-directed chimeric antigen receptor T cells (CARTs), T-cell bispecifics (TCBs), and particularly antibody-drug conjugates (ADCs), which have demonstrated strong preclinical activity. Looking forward, multi-specific antibodies, bio-orthogonal chemistry, and artificial intelligence-driven engineering are expected to enhance safety, selectivity, and improve patient stratification, helping to further exploit O-GalNAc glycans in precision oncology.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41975264",
+    "pmid": "41975264",
+    "pmcid": "PMC13508552",
+    "doi": "10.1186/s12864-026-12801-z",
+    "year": "2026",
+    "first_publication_date": "2026-04-13",
+    "journal": "BMC genomics",
+    "title": "Age-associated changes in the shell gland transcriptomics and eggshell quality of broiler breeder hens.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42559965",
+    "pmid": "42559965",
+    "pmcid": "PMC13638101",
+    "doi": "10.1002/anie.9633257",
+    "year": "2026",
+    "first_publication_date": "2026-08-06",
+    "journal": "Angewandte Chemie (International ed. in English)",
+    "title": "Unraveling A4GALT Mechanism and Its Modulation With Adamantyl-Galactosylceramide Analogues: Advancing Fabry Disease Therapeutic Strategies.",
+    "abstract": "Fabry disease (FD), one of the most prevalent lysosomal storage disorders in Europe, is caused by mutations in the GLA gene leading to deficient α-galactosidase A activity with lysosomal accumulation of globotriaosylceramide (Gb3). Enzyme replacement therapy (ERT) and pharmacological chaperone therapy (PCT) are used in the clinic to treat FD but are limited in efficacy, underscoring the need for alternative therapeutic strategies. Inhibiting α-1,4-galactosyltransferase (A4GALT), the glycosyltransferase responsible for Gb3 biosynthesis, represents an attractive strategy. Here, we reveal the molecular mechanism of human A4GALT at atomic detail using QM/MM simulations. We reveal a conformational rearrangement involving a 310-helix that stabilizes the donor substrate and promotes a front-face SNi-like catalytic mechanism, in which a short-lived oxocarbenium-ion intermediate forms. The simulations informed the synthesis of a panel of glycosylceramide substrate analogues. Among these, AdaGalCer (Ada = adamantyl) proved able to reduce Gb3 production in fibroblasts while simultaneously being converted by A4GALT into the galactosylated product AdaGb2. These results provide a clear path towards inhibiting A4GALT, paving the way for potential new and effective FD therapeutics.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33652526",
+    "pmid": "33652526",
+    "pmcid": "PMC7936179",
+    "doi": "10.1016/j.psj.2020.12.049",
+    "year": "2021",
+    "first_publication_date": "2020-12-23",
+    "journal": "Poultry science",
+    "title": "Effect of vitamin E and alpha lipoic acid on intestinal development associated with wooden breast myopathy in broilers.",
+    "abstract": "Intestinal development is closely associated with inflammatory wooden breast (WB) myopathy. Vitamin E (VE) and alpha lipoic acid (ALA) with antioxidant and anti-inflammatory effects were used independently and in combination to evaluate their effects on intestinal developmental changes in ileal morphology and expression of genes related with gut nutrient transport, structure, and inflammation in broilers during the first 3 wk posthatch. A total of 160 newly hatched Ross 708 broiler chicks were randomly assigned into a control and 3 dietary treatments with 10 replicates of 4 birds each. Supplementation of VE (160 mg/kg) and ALA (500 mg/kg) independently and in combination were fed during the first 3 wk. At 1, 2, and 3 wk of age, one chick from each pen was harvested. Plasma VE concentration and ileal morphology were determined. Gene expression was measured by real-time quantitative PCR. Broilers in VE and combination of ALA and VE group had higher plasma VE concentration than the control and ALA group at 1, 2, and 3 wk of age (P < 0.01). All dietary treatments increased ileal villus height at 1 wk of age (P < 0.01) and decreased intraepithelial lymphocytes at 3 wk of age compared to the control (P ≤ 0.05). Combination of VE and ALA increased collagen type IV alpha 1 chain expression (P ≤ 0.05) and improved basement membrane structure indicating increased gut basement membrane integrity at 2 and 3 wk of age compared to the control. Expression of lipopolysaccharide-induced tumor necrosis factor-alpha factor associated with inflammation was decreased in all dietary treatments at 3 wk of age compared to the control (P < 0.01). Ileal morphology and gene expression were closely correlated with breast muscle morphology and gene expression. These results suggest that VE and ALA especially when they were combined in the diet had positive effects on mitigating intestinal inflammation and improving nutrient transport beginning at 1 wk of age, which is likely critical in reducing the severity of WB.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40195294",
+    "pmid": "40195294",
+    "pmcid": "PMC11977240",
+    "doi": "10.1038/s41467-025-58118-5",
+    "year": "2025",
+    "first_publication_date": "2025-04-07",
+    "journal": "Nature communications",
+    "title": "RNA G-quadruplexes control mitochondria-localized mRNA translation and energy metabolism.",
+    "abstract": "Cancer cells rely on mitochondria for their bioenergetic supply and macromolecule synthesis. Central to mitochondrial function is the regulation of mitochondrial protein synthesis, which primarily depends on the cytoplasmic translation of nuclear-encoded mitochondrial mRNAs whose protein products are imported into mitochondria. Despite the growing evidence that mitochondrial protein synthesis contributes to the onset and progression of cancer, and can thus offer new opportunities for cancer therapy, knowledge of the underlying molecular mechanisms remains limited. Here, we show that RNA G-quadruplexes (RG4s) regulate mitochondrial function by modulating cytoplasmic mRNA translation of nuclear-encoded mitochondrial proteins. Our data support a model whereby the RG4 folding dynamics, under the control of oncogenic signaling and modulated by small molecule ligands or RG4-binding proteins, modifies mitochondria-localized cytoplasmic protein synthesis. Ultimately, this impairs mitochondrial functions, affecting energy metabolism and consequently cancer cell proliferation.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32329196",
+    "pmid": "32329196",
+    "pmcid": "PMC7271655",
+    "doi": "10.15252/embr.201948885",
+    "year": "2020",
+    "first_publication_date": "2020-04-23",
+    "journal": "EMBO reports",
+    "title": "O-glycan initiation directs distinct biological pathways and controls epithelial differentiation.",
+    "abstract": "Post-translational modifications (PTMs) greatly expand the function and potential for regulation of protein activity, and O-glycosylation is among the most abundant and diverse PTMs. Initiation of O-GalNAc glycosylation is regulated by 20 distinct GalNAc-transferases (GalNAc-Ts), and deficiencies in individual GalNAc-Ts are associated with human disease, causing subtle but distinct phenotypes in model organisms. Here, we generate a set of isogenic keratinocyte cell lines lacking either of the three dominant and differentially expressed GalNAc-Ts. Through the ability of keratinocytes to form epithelia, we investigate the phenotypic consequences of the loss of individual GalNAc-Ts. Moreover, we probe the cellular responses through global transcriptomic, differential glycoproteomic, and differential phosphoproteomic analyses. We demonstrate that loss of individual GalNAc-T isoforms causes distinct epithelial phenotypes through their effect on specific biological pathways; GalNAc-T1 targets are associated with components of the endomembrane system, GalNAc-T2 targets with cell-ECM adhesion, and GalNAc-T3 targets with epithelial differentiation. Thus, GalNAc-T isoforms serve specific roles during human epithelial tissue formation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40579639",
+    "pmid": "40579639",
+    "pmcid": "PMC12423141",
+    "doi": "10.1007/s00125-025-06479-3",
+    "year": "2025",
+    "first_publication_date": "2025-06-27",
+    "journal": "Diabetologia",
+    "title": "Steatotic liver disease interacts with a polygenic risk score for triglyceride clearance to impact the risk of hypertriglyceridaemia: The Maastricht Study.",
+    "abstract": "Aims/hypothesis The pathogenesis of hypertriglyceridaemia is explained by a complex interplay between genetic and environmental factors. We hypothesised that intrahepatic lipid (IHL) content, which drives the production of triacylglycerol-rich VLDL particles, interacts with a polygenic risk score (PRS) for triglyceride clearance to impact the risk of hypertriglyceridaemia. Methods We used data from The Maastricht Study, a population-based prospective cohort study (n=3810; age: 60 years, 48% women, 10% hypertriglyceridaemia, 26% steatotic liver disease). We performed multivariable linear regression analyses to assess the impact of the cross-sectional interaction between IHL content (quantified by MRI) and a PRS for triglyceride clearance (based on nine SNPs) on fasting serum triglycerides, after adjustment for sociodemographic, lifestyle and cardiovascular risk factors. We subsequently explored whether a similar longitudinal interaction affects incident CVD during a 10 year follow-up. Results There was an impact of interaction between IHL content and the PRS for triglyceride clearance on serum triglycerides (p=0.005). The strength of the association between a high PRS and risk of hypertriglyceridaemia was larger in individuals with steatotic liver disease (OR 6.196; 95% CI 3.966, 9.768) than in those without (OR 1.618; 95% CI 1.110, 2.380). A similar trend was observed for incident CVD risk (p=0.078). Conclusions/interpretation Genetically predisposed individuals have a substantially higher risk of hypertriglyceridaemia when they also have steatotic liver disease. This gene-environment interaction might contribute to more personalised treatment approaches, which require further exploration in future studies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36815693",
+    "pmid": "36815693",
+    "pmcid": "PMC9996832",
+    "doi": "10.1021/acs.accounts.2c00723",
+    "year": "2023",
+    "first_publication_date": "2023-02-23",
+    "journal": "Accounts of chemical research",
+    "title": "Molecular Recognition of GalNAc in Mucin-Type O-Glycosylation.",
+    "abstract": "Acetylgalactosamine (GalNAc)-type O-glycosylation is an essential posttranslational modification (PTM) that plays fundamental roles in biology. Malfunction of this PTM is exemplified by the presence of truncated O-glycans in cancer. For instance, the glycoprotein MUC1 is overexpressed in many tumor tissues and tends to carry simple oligosaccharides that allow for the presentation of different tumor-associated antigens, such as the Tn or sTn antigens (GalNAc-α-1-O-Thr/Ser and Neu5Acα2-6GalNAcα1-O-Ser/Thr, respectively). In other cases, such as tumoral calcinosis associated with O-glycosylation of the fibroblast growth factor 23, O-glycans are absent or less abundant. Significant progress has been made in determining the three-dimensional structures of biomolecules that recognize GalNAc, such as antibodies, lectins, mucinases, GalNAc-transferases, and other glycosyltransferases. Analysis of the complexes between these entities and GalNAc-containing glycopeptides, in most cases derived from crystallographic or NMR analysis, provides an understanding of the key structural elements that control molecular recognition of these glycopeptides. Here, we describe and compare the binding sites of these proteins in detail, focusing on how the GalNAc moieties interact selectively with them. We also summarize the differences and similarities in GalNAc recognition. In general, the recognition of GalNAc-containing glycopeptides is determined by hydrogen bonds between hydroxyl groups and the N-acetyl group of GalNAc with proteins, as well as CH-π contacts in which the hydrophobic α-face of the sugar and the methyl group of NHAc can be involved. The latter interaction usually provides the basis for selectivity. It is worth noting that binding of these glycopeptides depends primarily on recognition of the sugar moiety, with some exceptions such as a few anti-MUC1 antibodies that primarily recognize the peptide backbone and use the sugar to facilitate shape complementarity or to establish a limited number of interactions with the protein. Focusing specifically on the GalNAc moiety, we can observe that there is some degeneracy of interactions within the same protein families, likely due to substrate flexibility. However, when all studied proteins are considered together, despite the commonalities within each protein family, no pattern can be discerned between the different families, apart from the presence of common residues such as Tyr, His, or Asp, which are responsible for hydrogen bonds. The lack of a pattern can be anticipated, given the diverse functions of mucinases, glycosyltransferases, antibodies, and lectins. Finally, it is important to point out that the conformational differences observed in solution in glycopeptides bearing GalNAc-α-1-O-Ser or GalNAc-α-1-O-Thr also can be found in the bound state. This unique characteristic is exploited, for instance, by the enzyme C1GalT1 to broadly glycosylate both acceptor substrates. The findings summarized in this review may contribute to the rational structure-guided development of therapeutic vaccines, novel diagnostic tools for early cancer detection, and new cancer treatments for cancer with tailored anti-Tn or anti-STn antibodies or new drugs to inhibit GalNAc-T isoenzymes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42745941",
+    "pmid": "42745941",
+    "pmcid": "PMC13574696",
+    "doi": "10.3389/fphar.2026.1843817",
+    "year": "2026",
+    "first_publication_date": "2026-09-01",
+    "journal": "Frontiers in pharmacology",
+    "title": "Investigation of the putative mechanism by which Ferula sinkiangensis leaves alleviate functional Dyspepsia-like symptoms in rats via modulation of the NO/cGMP/PKG signaling pathway.",
+    "abstract": "Functional dyspepsia (FD) is a common functional gastrointestinal disorder with limited therapeutic options that often cause adverse effects. Ferula sinkiangensis (F. sinkiangensis) leaves have been used traditionally in Xinjiang, China, to relieve gastrointestinal complaints, yet their pharmacodynamic efficacy, active constituents, and molecular mechanisms against FD remain poorly defined. In a prior study, we detected 23 systemically absorbed prototype components of F. sinkiangensis leaf aqueous extract (FSLAE) in rats by ultra-high-performance liquid chromatography coupled with quadrupole time-of-flight mass spectrometry (UPLC-Q-TOF-MS). Building on those results, the present study assessed FSLAE's potential therapeutic effects against FD and investigated its molecular mechanisms based on the previously characterized components. We applied network pharmacology to identify putative core active ingredients, hub targets, and relevant signaling pathways, and then used molecular docking to predict binding interactions between core ingredients and key targets. Finally, we evaluated FSLAE's pharmacodynamic effects and mechanisms in a rat model of FD induced by iodoacetamide plus chronic tail-clamping stress. Network pharmacology highlighted the NO/cGMP/PKG pathway as a likely principal regulatory route, and five core ingredients showed favorable predicted binding affinities for eNOS and PKG1. FSLAE increased gastrointestinal motility in a dose-dependent manner, reduced gastric mucosal injury, restored gastrointestinal hormone balance, and lowered inflammatory cytokine levels in FD model rats. These effects correlated with suppression of aberrant activation of the NO/cGMP/PKG signaling pathway. Together, the findings indicate that FSLAE has therapeutic potential against FD, at least in part by modulating NO/cGMP/PKG signaling. This study therefore provides preliminary scientific support for the traditional use of F. sinkiangensis leaves and identifies FSLAE as a potential novel candidate for FD management.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39931184",
+    "pmid": "39931184",
+    "pmcid": "PMC11808201",
+    "doi": "10.5702/massspectrometry.a0169",
+    "year": "2025",
+    "first_publication_date": "2025-02-08",
+    "journal": "Mass spectrometry (Tokyo, Japan)",
+    "title": "Mass Spectrometry as a First-Line Diagnostic Aid for Congenital Disorders of Glycosylation.",
+    "abstract": "Congenital disorders of glycosylation (CDG) constitute a group of rare inherited metabolic disorders resulting from mutations in genes involved in the biosynthesis of glycan chains that are covalently attached to proteins or lipids. To date, nearly 200 genes have been identified as responsible for these disorders, with approximately half implicated in N-glycosylation defects. Diagnosis of CDG is primarily achieved through genetic analysis and the identification of glycan abnormalities, referred to as molecular phenotypes. With the increasing use of whole exome and genome sequencing in the investigation of diseases with unknown etiology, the number of cases suspected of CDG is increasing, highlighting the necessity for glycan analysis. Molecular phenotyping in CDG typically targets glycoproteins, with transferrin and apolipoprotein CIII being key representatives of N- and mucin-type O-glycosylation, respectively. Mass spectrometry (MS) provides rapid analysis and yields moderately detailed information, establishing it as a first-line molecular diagnostic tool that complements genetic analysis. Structural anomalies detected by MS can be classified into distinct patterns, which may indicate specific defects within the glycosylation pathway. In cases of CDG types that lack clear molecular phenotypes, characteristic metabolites can often be identified and quantified by MS, further aiding in the diagnostic process. Molecular diagnosis of CDG using MS can be performed with a standard mass spectrometer and a dried blood spot on filter paper, enabling its application in population-based mass screening.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42562882",
+    "pmid": "42562882",
+    "pmcid": "PMC13562643",
+    "doi": "10.1038/s44321-026-00484-8",
+    "year": "2026",
+    "first_publication_date": "2026-08-06",
+    "journal": "EMBO molecular medicine",
+    "title": "Deep visual multi-omics profiling links morphology and molecular programs in clear cell renal cell carcinoma.",
+    "abstract": "Clear cell renal cell carcinoma exhibits striking intra-tumoral heterogeneity at morphological and genetic levels, complicating treatment and contributing to disease progression. CcRCCs with rhabdoid differentiation are highly aggressive tumors characterized by distinct histopathologies. However, the relationship between morphology, underlying molecular alterations, and tumor behavior remains largely unclear. Here, we present Deep Visual Multi-Omics, an approach integrating digital pathology, morphology-guided single-cell isolation, and ultra-sensitive multi-omics profiling to link cell morphologies to their molecular underpinnings. Across five tumors, we profiled ~40,000 AI-classified and expert-curated cells. We identified progressive molecular dysregulation across cells with increasing histopathological grade coexisting within heterogeneous tumors as well as distinct molecular alterations associated with aggressive rhabdoid ccRCC cells, including signatures consistent with enhanced FOXM1-driven proliferation, altered cell-matrix interactions, and a putative immunomodulatory phenotype. Notably, rhabdoid cells exhibited elevated expression of IFN-beta, PD-L1, CD38, ITGB2, and integrin signaling, suggesting that they themselves may act as a source of signals influencing the local immune microenvironment. Besides providing new insights into the biology of ccRCC and highlighting avenues for future translational studies, this illustrates the potential of Deep Visual Multi-omics to dissect cancer heterogeneity and characterize high-risk cell populations.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35408886",
+    "pmid": "35408886",
+    "pmcid": "PMC8998908",
+    "doi": "10.3390/ijms23073525",
+    "year": "2022",
+    "first_publication_date": "2022-03-24",
+    "journal": "International journal of molecular sciences",
+    "title": "New Insights into the Treatment of Glomerular Diseases: When Mechanisms Become Vivid.",
+    "abstract": "Treatment for glomerular diseases has been extrapolated from the experience of other autoimmune disorders while the underlying pathogenic mechanisms were still not well understood. As the classification of glomerular diseases was based on patterns of juries instead of mechanisms, treatments were typically the art of try and error. With the advancement of molecular biology, the role of the immune agent in glomerular diseases is becoming more evident. The four-hit theory based on the discovery of gd-IgA1 gives a more transparent outline of the pathogenesis of IgA nephropathy (IgAN), and dysregulation of Treg plays a crucial role in the pathogenesis of minimal change disease (MCD). An epoch-making breakthrough is the discovery of PLA2R antibodies in the primary membranous nephropathy (pMN). This is the first biomarker applied for precision medicine in kidney disease. Understanding the immune system's role in glomerular diseases allows the use of various immunosuppressants or other novel treatments, such as complement inhibitors, to treat glomerular diseases more reasonable. In this era of advocating personalized medicine, it is inevitable to develop precision medicine with mechanism-based novel biomarkers and novel therapies in kidney disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39488576",
+    "pmid": "39488576",
+    "pmcid": "PMC11531556",
+    "doi": "10.1038/s41598-024-77772-1",
+    "year": "2024",
+    "first_publication_date": "2024-11-02",
+    "journal": "Scientific reports",
+    "title": "Comprehensive analysis of glycoprotein profiles and their association with cardiovascular disease-related microRNAs in rheumatoid arthritis, metabolic disorders, and controls.",
+    "abstract": "Rheumatoid arthritis (RA) is a chronic autoimmune disease that causes joint pain and disability. The connection between RA and cardiovascular (CV) disease is still being studied. This research aims to explore the relationship between CV-related microRNAs, inflammation, and glycosylated proteins to understand RA's inflammatory pathophysiology concerning CV disease. The study included 219 RA patients, 82 with metabolic disorders, and 64 controls. Clinical evaluations and blood samples were collected. Quantification of microRNAs (Let7a, 24, 96, 103, 125a, 125b, 132, 146, 191, 223, 425, 451) and measurement of glycoproteins (GlycA, GlycB, GlycF) using proton nuclear magnetic resonance (1 H-NMR) were performed. Multivariate linear models were applied. RA patients showed higher glycoprotein levels than those with metabolic disorders and controls. Significant associations between miRNAs 24, 451, Let7a and glycoprotein levels were found in RA patients, particularly in women. Glycoprotein levels were positively correlated with inflammatory markers, highlighting their role in indicating RA severity. This study highlights elevated glycoprotein levels in RA patients, indicating a severe inflammatory pattern. Moreover, glycoproteins were highly associated with CV-disease-related miRNAs, indicating that glycoproteins are involved in both inflammation and CV disease. Finally, the inflammatory profile of glycoproteins was validated as they were highly associated with inflammatory markers of RA.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GALNT2\" OR \"Congenital disorder of glycosylation 2T\"",
+    "query.intr": "\"proton\" OR \"protium\" OR \"protium(1+)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "f9b8ddff38600a051167a4f144cdd82845ebcd611789a18a8c5c0a253c954051",
+   "fetched_at_utc": "2026-11-20T18:05:02Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

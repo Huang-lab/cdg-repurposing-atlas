@@ -1,0 +1,428 @@
+{
+ "pair_id": "Q0044",
+ "gene": "PIGB",
+ "intervention_id": "N:1158",
+ "intervention_name": "L-carnitine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q92521",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GPI mannosyltransferase III",
+    "Phosphatidylinositol-glycan biosynthesis class B protein"
+   ],
+   "alternative_short": [
+    "GPI-MT-III",
+    "PIG-B"
+   ],
+   "recommended": "GPI alpha-1,2-mannosyltransferase 3",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 80"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16347",
+  "chebi_label": "(R)-carnitine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGB",
+   "GPI alpha-1,2-mannosyltransferase 3",
+   "GPI mannosyltransferase III",
+   "Phosphatidylinositol-glycan biosynthesis class B protein",
+   "GPI-MT-III",
+   "PIG-B"
+  ],
+  "intervention_terms": [
+   "L-carnitine",
+   "(R)-carnitine",
+   "levocarnitine",
+   "Carnicor",
+   "Carnitor",
+   "Karnitin",
+   "Carnitene",
+   "Carnitine",
+   "Vitamin BT"
+  ],
+  "condition_terms": [
+   "PIGB",
+   "Developmental and epileptic encephalopathy 80"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGB\" OR \"GPI alpha-1,2-mannosyltransferase 3\" OR \"GPI mannosyltransferase III\" OR \"Phosphatidylinositol-glycan biosynthesis class B protein\" OR \"GPI-MT-III\" OR \"PIG-B\") AND TITLE_ABS:(\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "8968a0981093461bb72c6955f526cdb01f69162b9b18297b7acb6b818c3559a2",
+   "fetched_at_utc": "2026-11-20T17:49:39Z"
+  },
+  "q2": {
+   "query": "(\"PIGB\" OR \"GPI alpha-1,2-mannosyltransferase 3\" OR \"GPI mannosyltransferase III\" OR \"Phosphatidylinositol-glycan biosynthesis class B protein\" OR \"GPI-MT-III\" OR \"PIG-B\") AND (\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 18,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "13e9884297909951b7c2ae630a640a4ac223e05a9098046e5db5c40d5e67644e",
+   "fetched_at_utc": "2026-11-20T17:49:49Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42738560",
+    "pmid": "42738560",
+    "pmcid": "PMC13564541",
+    "doi": "10.3390/ani16172773",
+    "year": "2026",
+    "first_publication_date": "2026-09-03",
+    "journal": "Animals : an open access journal from MDPI",
+    "title": "Conjugated Linoleic Acid Alleviates Hepatic Steatosis and Liver Damage in Estradiol-Induced FLHS Roosters by Reshaping Lipid Metabolism and Inhibiting the MAPK/NF-κB-Mediated Inflammation Cascade.",
+    "abstract": "Fatty liver hemorrhagic syndrome (FLHS) is a prevalent metabolic disease in laying hens, causing severe economic losses. A previous study showed that conjugated linoleic acids (CLA) alleviated estrogen-induced FLHS in chickens, but the mechanism remains unclear. In the present study, we found that CLA improved serum lipid homeostasis, reduced hepatic lipid accumulation, and enhanced antioxidant activity in FLHS chickens. Transcriptome analysis identified differentially expressed genes enriched in inflammatory response, lipid homeostasis, carbohydrate metabolism, and mitogen-activated protein kinase (MAPK)/peroxisome proliferator-activated receptor (PPAR)/insulin signaling pathways. Metabolome analysis detected differentially abundant metabolites enriched in bile secretion, thyroid hormone synthesis, the insulin signaling pathway, and glycerophospholipid metabolism. Integrated analyses revealed that CLA reshaped the hepatic metabolic profile by upregulating protective metabolites (such as ubiquinol) and downregulating pro-inflammatory/lipogenic metabolites (such as 15-hydroperoxyeicosa-8Z,11Z,13E-trienoate), which synergized with key gene regulation (fatty acid synthase, jun proto-oncogene, and fatty acid desaturase 2) and core pathway activity (MAPK/nuclear factor kappa-B inhibition, PPARα activation). The multi-omics study using an estradiol-induced rooster FLHS model elucidated the molecular regulatory network of CLA against hepatic steatosis and liver injury, and provided preliminary mechanistic clues for developing CLA functional additives to prevent and treat FLHS in commercial laying hens.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40230662",
+    "pmid": "40230662",
+    "pmcid": "PMC11995797",
+    "doi": "10.1016/j.plabm.2025.e00462",
+    "year": "2025",
+    "first_publication_date": "2025-03-19",
+    "journal": "Practical laboratory medicine",
+    "title": "Gene variant analysis in pediatrics with early-onset epilepsy: Identification of novel variants.",
+    "abstract": "Background Epilepsy encompasses a range of brain disorders, often accompanied by growth delay and cerebral palsy. The identification of gene variants is critical for guiding treatment strategies in patients with epilepsy. This study investigates the genetic variants in patients with early-onset epilepsy (EOE) through whole-exome sequencing (WES). Materials and methods DNA was extracted from peripheral blood using a standard salting-out method. Gene variants were identified using WES, and sequencing data were analyzed through a two-step approach. Results Among 20 subjects, WES identified two novel variants. The first variant, AP3B2 (NM_001278512.2: c.3190G > A; p. Val1064Ile), was located in exon 27 and exhibited homozygosity in the proband and heterozygosity in the parents. The second variant, PIGB (NM_004855.5: c.1664G > C; p.Ter555Serext∗54), was located in exon 12 and demonstrated a similar inheritance pattern. Notably, the PIGB variant was associated with elevated ALP levels. Conclusion This study highlights the value of WES in identifying genetic variants associated with epilepsy, particularly the novel AP3B2 and PIGB variants. By focusing on these impactful findings, the study advances understanding of epilepsy genetics and emphasizes the role of WES in enabling early diagnosis, personalized treatment, and improved management strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42321549",
+    "pmid": "42321549",
+    "pmcid": "PMC13434451",
+    "doi": "10.1038/s44318-026-00826-9",
+    "year": "2026",
+    "first_publication_date": "2026-06-19",
+    "journal": "The EMBO journal",
+    "title": "The identity crisis of cryptic lncRNAs: when non-coding RNAs translate into small peptides.",
+    "abstract": "From a historical perspective, long non-coding RNAs (lncRNAs) represent a relatively short story. However, this story has many plot lines, thrills, twists, and turns that altogether form quite a long saga of its own. lncRNAs stay at the forefront of a recent paradigm shift from a protein-only world to the mysterious RNA world, the enormous complexity of which we are only beginning to appreciate. Here, we review the most enigmatic aspect of lncRNAs, their coding ability in the context of whole-cell regulation. What peptides do lncRNAs encode as true translons? What is the mechanism of their translation? What roles do these ncRNA-encoded peptides (ncPEPs) play during differentiation and development and in distinct pathologies? Do these ncPEPs contribute to the already known regulatory roles of lncRNAs? Shouldn't we coin the coding subset of lncRNAs its apt name: cryptic long non-coding RNAs (crpt-lncRNAs) for their cryptic coding capacity? These and other questions concerning these current winners of the spotlight in molecular biology, which await resolution, are discussed so that molecular history can be rewritten once again.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41674575",
+    "pmid": "41674575",
+    "pmcid": "PMC12806034",
+    "doi": "10.1002/imo2.70034",
+    "year": "2025",
+    "first_publication_date": "2025-06-24",
+    "journal": "iMetaOmics",
+    "title": "Microbiota humanization drives human-like metabolic and immune transcriptomic shifts in pigs.",
+    "abstract": "Pigs are increasingly recognized as promising candidates for clinical xenotransplantation and as large-animal models for biomedical research; however, interspecies differences in gut microbiota, immune function, and metabolism remain major barriers. To address this, we established gut microbiota-humanized (GMH) pigs by transplanting human fecal microbiota into antibiotic-treated pigs. We systemically evaluated alterations in microbiota composition, serum metabolites, and immune cell profiles using integrated metagenomic, quasi-targeted metabolomic and single-cell transcriptomic (scRNA-seq) analyses. Metagenomic profiling revealed a shift in the intestinal microbiota of GMH pigs toward a human-like composition, characterized by enrichment of Bacteroidia and depletion of Bacilli. Metabolomic analysis showed that GMH pigs exhibited serum metabolite profiles more closely resembling those of humans. Among 423 detected serum metabolites, 136 that were lower in control pigs than in humans were upregulated in GMH pigs, whereas 79 that were elevated in control pigs decreased post-transplantation. Notably, pathways related to tryptophan metabolism, bile acid biosynthesis, and fatty acid metabolism were enhanced in GMT pigs, while carbon-related and glycolytic pathways were attenuated, indicating partial convergence toward human metabolic phenotype. Integration of microbial and metabolite data identified 20 and 33 metabolites associated with Bacteroidia and Bacilli, respectively. scRNA-seq profiling of peripheral blood mononuclear cells demonstrated transcriptional and compositional remodeling of T cells, monocytes, and B cell subsets in GMH pigs. These findings demonstrated that human fecal microbiota can reshape both systemic metabolic and immune artitecture in pigs, offering a robust large-animal platform for studying host-microbiota interactions and advancing translational application in xenotransplantation and microbiome-based therapeutics.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30846479",
+    "pmid": "30846479",
+    "pmcid": "PMC6571061",
+    "doi": "10.1158/1078-0432.ccr-18-1515",
+    "year": "2019",
+    "first_publication_date": "2019-03-07",
+    "journal": "Clinical cancer research : an official journal of the American Association for Cancer Research",
+    "title": "Multi-omics Integration Analysis Robustly Predicts High-Grade Patient Survival and Identifies CPT1B Effect on Fatty Acid Metabolism in Bladder Cancer.",
+    "abstract": "Purpose The perturbation of metabolic pathways in high-grade bladder cancer has not been investigated. We aimed to identify a metabolic signature in high-grade bladder cancer by integrating unbiased metabolomics, lipidomics, and transcriptomics to predict patient survival and to discover novel therapeutic targets. Experimental design We performed high-resolution liquid chromatography mass spectrometry (LC-MS) and bioinformatic analysis to determine the global metabolome and lipidome in high-grade bladder cancer. We further investigated the effects of impaired metabolic pathways using in vitro and in vivo models. Results We identified 519 differential metabolites and 19 lipids that were differentially expressed between low-grade and high-grade bladder cancer using the NIST MS metabolomics compendium and lipidblast MS/MS libraries, respectively. Pathway analysis revealed a unique set of biochemical pathways that are highly deregulated in high-grade bladder cancer. Integromics analysis identified a molecular gene signature associated with poor patient survival in bladder cancer. Low expression of CPT1B in high-grade tumors was associated with low FAO and low acyl carnitine levels in high-grade bladder cancer, which were confirmed using tissue microarrays. Ectopic expression of the CPT1B in high-grade bladder cancer cells led to reduced EMT in in vitro, and reduced cell proliferation, EMT, and metastasis in vivo. Conclusions Our study demonstrates a novel approach for the integration of metabolomics, lipidomics, and transcriptomics data, and identifies a common gene signature associated with poor survival in patients with bladder cancer. Our data also suggest that impairment of FAO due to downregulation of CPT1B plays an important role in the progression toward high-grade bladder cancer and provide potential targets for therapeutic intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30624972",
+    "pmid": "30624972",
+    "pmcid": "PMC6483213",
+    "doi": "10.1152/ajpregu.00322.2018",
+    "year": "2019",
+    "first_publication_date": "2019-01-09",
+    "journal": "American journal of physiology. Regulatory, integrative and comparative physiology",
+    "title": "Mechanisms of in utero cortisol effects on the newborn heart revealed by transcriptomic modeling.",
+    "abstract": "We have identified effects of elevated maternal cortisol (induced by maternal infusion 1 mg·kg-1·day-1) on fetal cardiac maturation and function using an ovine model. Whereas short-term exposure (115-130-day gestation) increased myocyte proliferation and Purkinje fiber apoptosis, infusions until birth caused bradycardia with increased incidence of arrhythmias at birth and increased perinatal death, despite normal fetal cortisol concentrations from 130 days to birth. Statistical modeling of the transcriptomic changes in hearts at 130 and 140 days suggested that maternal cortisol excess disrupts cardiac metabolism. In the current study, we modeled pathways in the left ventricle (LV) and interventricular septum (IVS) of newborn lambs after maternal cortisol infusion from 115 days to birth. In both LV and IVS the transcriptomic model indicated over-representation of cell cycle genes and suggested disruption of cell cycle progression. Pathways in the LV involved in cardiac architecture, including SMAD and bone morphogenetic protein ( BMP) were altered, and collagen deposition was increased. Pathways in IVS related to metabolism, calcium signaling, and the actin cytoskeleton were altered. Comparison of the effects of maternal cortisol excess to the effects of normal maturation from day 140 to birth revealed that only 20% of the genes changed in the LV were consistent with normal maturation, indicating that chronic elevation of maternal cortisol alters normal maturation of the fetal myocardium. These effects of maternal cortisol on the cardiac transcriptome, which may be secondary to metabolic effects, are consistent with cardiac remodeling and likely contribute to the adverse impact of maternal stress on perinatal cardiac function.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35350651",
+    "pmid": "35350651",
+    "pmcid": "PMC8956829",
+    "doi": "10.1530/raf-21-0104",
+    "year": "2022",
+    "first_publication_date": "2022-01-01",
+    "journal": "Reproduction & fertility",
+    "title": "Conception and early pregnancy in the mare: lipidomics the unexplored frontier.",
+    "abstract": "Lipids are dynamic biological molecules that play key roles in metabolism, inflammation, cell signalling and structure. They are biologically significant in the physiology of conception and reproduction. Many of the mechanisms surrounding equine conception and the early feto-maternal dialogue are yet to be understood at a biochemical level. Recently, lipidomic technologies have advanced considerably and analytical strategies have been enhanced and diversified. Consequently, in-depth lipidomic exploration now has the potential to reveal new lipid biomarkers and biochemical relationships that improve our understanding of the processes leading to efficient and successful reproduction. This review considers the role of lipids in conception and establishment of pregnancy, providing new insights into the enigmatic pathways governing early reproductive physiology of the mare. Lay summary This paper discusses the role that lipids play in the very early stages of pregnancy in the mare. Lipids are microscopic non-soluble molecules that are important components of living cells. The manuscript discusses how lipids influence the reproductive cycle of mares, including ovulation and the detailed biological process of becoming pregnant. It explains how lipids are identified in a laboratory setting with a newly developing technology known as 'lipodomics'. The technology may lead to a more detailed understanding of how mares become pregnant. The focus of the paper is on mare reproduction, but it also draws on similarities with reproduction in other mammals. Remarkably there are gaps in much of our knowledge about the finer details of pregnancy in the horse, and the paper summarises what we already know about lipids, highlighting areas for further research.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35499051",
+    "pmid": "35499051",
+    "pmcid": "PMC9039751",
+    "doi": "10.1016/j.jare.2021.08.007",
+    "year": "2022",
+    "first_publication_date": "2021-08-13",
+    "journal": "Journal of advanced research",
+    "title": "First insights into the honey bee (Apis mellifera) brain lipidome and its neonicotinoid-induced alterations associated with reduced self-grooming behavior.",
+    "abstract": "Introduction Honey bees (Apis mellifera) play key roles in food production performing complex behaviors, like self-grooming to remove parasites. However, the lipids of their central nervous system have not been examined, even though they likely play a crucial role in the performance of cognitive process to perform intricate behaviors. Lipidomics has greatly advanced our understanding of neuropathologies in mammals and could provide the same for honey bees. Objectives The objectives of this study were to characterize the brain lipidome of adult honey bees and to assess the effect of clothianidin (a neurotoxic insecticide) on the brain lipid composition, gene expression, and performance of self-grooming behavior under controlled conditions (cage experiments). Methods After seven days of exposure to oral sublethal doses of clothianidin, the bees were assessed for self-grooming behavior; their brains were dissected to analyze the lipidome using an untargeted lipidomics approach and to perform a high throughput RNAseq analysis. Results Compared to all other organisms, healthy bee brain lipidomes contain unusually high levels of alkyl-ether linked (plasmanyl) phospholipids (51.42%) and low levels of plasmalogens (plasmenyl phospholipids; 3.46%). This could make it more susceptible to the effects of toxins in the environment. A positive correlation between CL 18:3/18:1/14:0/22:6, TG 6:0/11:2/18:1, LPE 18:0e and intense self-grooming was found. Sublethal doses of a neonicotinoid altered PC 20:3e/15:0, PC 16:0/18:3, PA 18:0/24:1, and TG 18:1/18:1/18/1 levels, and affected gene expression linked to GPI-anchor biosynthesis pathway and energy metabolism that may be partially responsible for the altered lipid composition. Conclusion This study showed that lipidomics can reveal honey bee neuropathologies associated with reduced grooming behavior due to sublethal neonicotinoid exposure. The ease of use, unusual brain lipidome as well as characterized behaviors that are affected by the environment make honey bees a promising model organism for studying the neurolipidome and associations with neurobehavioral disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26561807",
+    "pmid": "26561807",
+    "pmcid": "PMC4661832",
+    "doi": "10.3390/ijms161125973",
+    "year": "2015",
+    "first_publication_date": "2015-11-06",
+    "journal": "International journal of molecular sciences",
+    "title": "Low T3 State Is Correlated with Cardiac Mitochondrial Impairments after Ischemia Reperfusion Injury: Evidence from a Proteomic Approach.",
+    "abstract": "Mitochondria are major determinants of cell fate in ischemia/reperfusion injury (IR) and common effectors of cardio-protective strategies in cardiac ischemic disease. Thyroid hormone homeostasis critically affects mitochondrial function and energy production. Since a low T3 state (LT3S) is frequently observed in the post infarction setting, the study was aimed to investigate the relationship between 72 h post IR T3 levels and both the cardiac function and the mitochondrial proteome in a rat model of IR. The low T3 group exhibits the most compromised cardiac performance along with the worst mitochondrial activity. Accordingly, our results show a different remodeling of the mitochondrial proteome in the presence or absence of a LT3S, with alterations in groups of proteins that play a key role in energy metabolism, quality control and regulation of cell death pathways. Overall, our findings highlight a relationship between LT3S in the early post IR and poor cardiac and mitochondrial outcomes, and suggest a potential implication of thyroid hormone in the cardio-protection and tissue remodeling in ischemic disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27867936",
+    "pmid": "27867936",
+    "pmcid": "PMC5109991",
+    "doi": "10.1159/000446348",
+    "year": "2016",
+    "first_publication_date": "2016-06-29",
+    "journal": "Molecular neuropsychiatry",
+    "title": "Effects of Lithium Monotherapy for Bipolar Disorder on Gene Expression in Peripheral Lymphocytes.",
+    "abstract": "Background This study investigated the effect of lithium monotherapy on peripheral lymphocyte gene expression in bipolar disorder (BD). Method Twenty-two medication-free bipolar subjects (11 hypomanic, 11 depressed) were started on lithium monotherapy. Closely matched healthy subjects (n = 15) were included as controls but did not receive treatment. Blood RNA samples were collected at baseline and after 2 and 8 weeks of treatment. RNA expression was measured using the Affymetrix GeneChip® Human Gene 1.0 ST Array followed by Ingenuity pathways analysis. The results for the contrast of weeks 2 and 8 were not significantly different and were combined. Results In BD subjects, 56 genes showed significant (false discovery rate <0.1) expression changes from baseline; the effect sizes and directions for all of these were similar at weeks 2 and 8. Among these were immune-related genes (IL5RA, MOK, IFI6, and RFX2), purinergic receptors (P2RY14, P2RY2, and ADORA3) and signal transduction-related genes (CAMK1 and PIK3R6). Pathway and upstream regulator analysis also revealed that lithium altered several immune- and signal transduction-related functions. Differentially expressed genes did not correlate with week 8 clinical response, but other genes involved in protein synthesis and degradation did. Conclusion Peripheral gene expression may serve as a biomarker of lithium effect.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26681915",
+    "pmid": "26681915",
+    "pmcid": "PMC4671993",
+    "doi": "10.7150/ijbs.13132",
+    "year": "2015",
+    "first_publication_date": "2015-11-01",
+    "journal": "International journal of biological sciences",
+    "title": "Muscle Transcriptional Profile Based on Muscle Fiber, Mitochondrial Respiratory Activity, and Metabolic Enzymes.",
+    "abstract": "Skeletal muscle is a highly metabolically active tissue that both stores and consumes energy. Important biological pathways that affect energy metabolism and metabolic fiber type in muscle cells may be identified through transcriptomic profiling of the muscle, especially ante mortem. Here, gene expression was investigated in malignant hyperthermia syndrome (MHS)-negative Duroc and Pietrian (PiNN) pigs significantly differing for the muscle fiber types slow-twitch-oxidative fiber (STO) and fast-twitch-oxidative fiber (FTO) as well as mitochondrial activity (succinate-dependent state 3 respiration rate). Longissimus muscle samples were obtained 24 h before slaughter and profiled using cDNA microarrays. Differential gene expression between Duroc and PiNN muscle samples were associated with protein ubiquitination, stem cell pluripotency, amyloid processing, and 3-phosphoinositide biosynthesis and degradation pathways. In addition, weighted gene co-expression network analysis within both breeds identified several co-expression modules that were associated with the proportion of different fiber types, mitochondrial respiratory activity, and ATP metabolism. In particular, Duroc results revealed strong correlations between mitochondrion-associated co-expression modules and STO (r = 0.78), fast-twitch glycolytic fiber (r = -0.98), complex I (r=0.72) and COX activity (r = 0.86). Other pathways in the protein-kinase-activity enriched module were positively correlated with STO (r=0.93), while negatively correlated with FTO (r = -0.72). In contrast to PiNN, co-expression modules enriched in macromolecule catabolic process, actin cytoskeleton, and transcription activator activity were associated with fiber types, mitochondrial respiratory activity, and metabolic enzyme activities. Our results highlight the importance of mitochondria for the oxidative capacity of porcine muscle and for breed-dependent molecular pathways in muscle cell fibers.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Validation Study",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34800366",
+    "pmid": "34800366",
+    "pmcid": "PMC8664129",
+    "doi": "10.1016/j.cmet.2021.11.001",
+    "year": "2021",
+    "first_publication_date": "2021-11-19",
+    "journal": "Cell metabolism",
+    "title": "Quantitative high-confidence human mitochondrial proteome and its dynamics in cellular context.",
+    "abstract": "Mitochondria are key organelles for cellular energetics, metabolism, signaling, and quality control and have been linked to various diseases. Different views exist on the composition of the human mitochondrial proteome. We classified >8,000 proteins in mitochondrial preparations of human cells and defined a mitochondrial high-confidence proteome of >1,100 proteins (MitoCoP). We identified interactors of translocases, respiratory chain, and ATP synthase assembly factors. The abundance of MitoCoP proteins covers six orders of magnitude and amounts to 7% of the cellular proteome with the chaperones HSP60-HSP10 being the most abundant mitochondrial proteins. MitoCoP dynamics spans three orders of magnitudes, with half-lives from hours to months, and suggests a rapid regulation of biosynthesis and assembly processes. 460 MitoCoP genes are linked to human diseases with a strong prevalence for the central nervous system and metabolism. MitoCoP will provide a high-confidence resource for placing dynamics, functions, and dysfunctions of mitochondria into the cellular context.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "20590566",
+    "pmid": "20590566",
+    "pmcid": "PMC2931562",
+    "doi": "10.1111/j.1476-5381.2010.00717.x",
+    "year": "2010",
+    "first_publication_date": "2010-06-01",
+    "journal": "British journal of pharmacology",
+    "title": "Evidence for both inverse agonism at the cannabinoid CB1 receptor and the lack of an endogenous cannabinoid tone in the rat and guinea-pig isolated ileum myenteric plexus-longitudinal muscle preparation.",
+    "abstract": "Background and purpose Cannabinoid receptor agonists reduce intestinal propulsion in rodents through the CB(1) receptor. In addition to its antagonistic activity at this receptor, rimonabant (N-(piperidino)-5-(4-chlorophenyl)-1-(2,4-dichlorophenyl)-4-methyl-3-pyrazole-carboxyamide) alone augments intestinal transit. Using rat and guinea-pig ileum MPLM (myenteric plexus-longitudinal muscle) preparations, we investigated whether the latter effect was through inverse agonism or antagonism of endocannabinoid agonist(s). Experimental approach Inverse agonism was investigated by comparing the maximal enhancement of electrically evoked contractions of the MPLM by two CB(1) receptor antagonists, AM 251 (N-(piperidin-1-yl)-5-(4-iodophenyl)-1-(2,4-dichlorophenyl)-4-methyl-1H-pyrazole-3-carboxamide) and O-2050 [(6aR,10aR)-3-(1-methanesulphonylamino-4-hexyn-6-yl)-6a,7,10,10a-tetrahydro-6,6,9-trimethyl-6-H-dibenzo[b,d]pyran], with that produced by rimonabant. To reveal ongoing endocannabinoid activity, effects of inhibiting endocannabinoid hydrolysis by fatty acid amide hydrolase (FAAH) using AA-5HT (arachidonyl-5-hydroxytryptamine), PMSF (phenylmethylsulphonyl fluoride) or URB-597 (3'-carbamoyl-biphenyl-3-yl-cyclohexylcarbamate), or putative uptake using VDM-11 [(5Z,8Z,11Z,14Z)-N-(4-hydroxy-2-methylphenyl)-5,8,11,14-eicosatetraenamide] was evaluated. Key results The presence of CB(1) receptors was revealed by antagonism of exogenous anandamide, arachidonylethanolamide (AEA) and WIN 55,212-2 [(R)-(+)-[2,3-dihydro-5-methyl-3-(4-morpholinylmethyl)-pyrrolo[1,2,3-de]-1,4-benzoxazin-6-yl]-1-naphthalenylmethanone mesylate] by rimonabant. The rank order of potentiation of contractions was AM 251 > rimonabant > O-2050. Neither the FAAH inhibitors nor VDM-11 affected electrically evoked contractions. Each FAAH inhibitor increased the potency of AEA but not WIN 55,212-2. VDM-11 did not alter the inhibitory effect of AEA. Conclusions and implications The different levels of maximal potentiation of contractions by the CB(1) receptor antagonists suggest inverse agonism. The potentiation of the action of AEA by the FAAH inhibitors showed that FAAH was present. The lack of effect of FAAH inhibitors and VDM-11 alone on electrically evoked contractions, and on the potency of exogenous AEA suggests that pharmacologically active endocannabinoids were not released and the endocannabinoid transporter was absent. Thus, the CB(1) receptor antagonists behave as inverse agonists.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32213001",
+    "pmid": "32213001",
+    "pmcid": "PMC8454868",
+    "doi": "10.1177/2050640619854671",
+    "year": "2019",
+    "first_publication_date": "2019-10-01",
+    "journal": "United European gastroenterology journal",
+    "title": "UEG Week 2019 Poster Presentations.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGB\" OR \"Developmental and epileptic encephalopathy 80\"",
+    "query.intr": "\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "f049a01e7d5aaaa545de0403848c057b3bb7af2e69545b86b665b25f41129d3a",
+   "fetched_at_utc": "2026-11-20T17:49:49Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

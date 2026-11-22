@@ -1,0 +1,143 @@
+{
+ "pair_id": "Q0093",
+ "gene": "OSTC",
+ "intervention_id": "N:854",
+ "intervention_name": "cobalt atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NRP0",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Hydrophobic protein HSF-28"
+   ],
+   "alternative_short": [],
+   "recommended": "Oligosaccharyltransferase complex subunit OSTC",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": []
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27638",
+  "chebi_label": "cobalt atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "OSTC",
+   "Oligosaccharyltransferase complex subunit OSTC",
+   "Hydrophobic protein HSF-28"
+  ],
+  "intervention_terms": [
+   "cobalt atom",
+   "cobalt",
+   "Kobalt",
+   "cobalto",
+   "cobaltum"
+  ],
+  "condition_terms": [
+   "OSTC"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"OSTC\" OR \"Oligosaccharyltransferase complex subunit OSTC\" OR \"Hydrophobic protein HSF-28\") AND TITLE_ABS:(\"cobalt atom\" OR \"cobalt\" OR \"Kobalt\" OR \"cobalto\" OR \"cobaltum\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "b208ddabc796bb4298ee9ebe9776c78caf59cae55bb0a2ecd4654ada07567b68",
+   "fetched_at_utc": "2026-11-20T17:53:46Z"
+  },
+  "q2": {
+   "query": "(\"OSTC\" OR \"Oligosaccharyltransferase complex subunit OSTC\" OR \"Hydrophobic protein HSF-28\") AND (\"cobalt atom\" OR \"cobalt\" OR \"Kobalt\" OR \"cobalto\" OR \"cobaltum\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "9b50df114b05af6ac1f3290f63e682230bb9b37cd847d96e917208ec568e526c",
+   "fetched_at_utc": "2026-11-20T17:53:59Z"
+  },
+  "n_records": 2,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41026912",
+    "pmid": "41026912",
+    "pmcid": "PMC7619124",
+    "doi": "10.1152/physrev.00001.2024",
+    "year": "2026",
+    "first_publication_date": "2025-09-30",
+    "journal": "Physiological reviews",
+    "title": "The SLC-ome of membrane transport: from molecular discovery to physiology and clinical applications.",
+    "abstract": "Membrane transporters are essential for human health, mediating the movement of nutrients, electrolytes, metabolites, and other molecules across cellular and organellar membranes. Genes encoding these proteins account for approximately 5.2% of the human protein-coding genome. Nearly half of these belong to the solute carriers (SLC) supergroup, the largest class of membrane transport proteins, collectively termed the \"SLC-ome.\" The current SLC-ome comprises 464 SLCs organized into 76 SLC families, of which 24% (111 SLCs) remain orphan transporters with unknown or incompletely characterized function. An additional 52 SLC-like proteins bring the total to 516 membrane transport proteins. SLCs function as molecular gatekeepers, and their dysfunction contributes to a wide spectrum of human diseases, including cancer, diabetes, and immunological, cardiovascular, and neurodegenerative disorders. Pathological consequences of SLC defects include hypertension, hyperglycemia, hypercholesterolemia, nutritional deficiencies, metal ion imbalance, oxidative stress, and dysfunction of mitochondria, lysosomes, endoplasmic reticulum, and Golgi apparatus. In addition, genetic defects in SLCs are the cause of many rare diseases. Several SLCs require additional subunits to form functional heteromeric complexes, while others exhibit additional or alternative roles, such as acting as transceptors. In this review, we provide updated physiological, structural, mechanistic, and pharmacological insights for each of the 516 human SLC and SLC-like proteins. We also summarize their classification, structural architecture, transport mechanisms, and pharmaceutical relevance and present the most recent SLC gene nomenclature assignments approved by the HUGO Gene Nomenclature Committee (HGNC).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32990380",
+    "pmid": "32990380",
+    "pmcid": "PMC7653263",
+    "doi": "10.1111/cpr.12914",
+    "year": "2020",
+    "first_publication_date": "2020-09-29",
+    "journal": "Cell proliferation",
+    "title": "KLF3 promotes the 8-cell-like transcriptional state in pluripotent stem cells.",
+    "abstract": "Objectives Mouse embryonic stem cell (mESC) culture contains various heterogeneous populations, which serve as excellent models to study gene regulation in early embryo development. The heterogeneity is typically defined by transcriptional activities, for example, the expression of Nanog or Rex1 mRNA. Our objectives were to identify mESC heterogeneity that are caused by mechanisms other than transcriptional control. Materials and methods Klf3 mRNA and protein were analysed by RT-qPCR, Western blotting or immunofluorescence in mESCs, C2C12 cells, early mouse embryos and various mouse tissues. An ESC reporter line expressing KLF3-GFP fusion protein was made to study heterogeneity of KLF3 protein expression in ESCs. GFP-positive mESCs were sorted for further analysis including RT-qPCR and RNA-seq. Results In the majority of mESCs, KLF3 protein is actively degraded due to its proline-rich sequence and highly disordered structure. Interestingly, KLF3 protein is stabilized in a small subset of mESCs. Transcriptome analysis indicates that KLF3-positive mESCs upregulate genes that are initially activated in 8-cell embryos. Consistently, KLF3 protein but not mRNA is dramatically increased in 8-cell embryos. Forced expression of KLF3 protein in mESCs promotes the expression of 8-cell-embryo activated genes. Conclusions Our study identifies previously unrecognized heterogeneity due to KLF3 protein expression in mESCs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"OSTC\"",
+    "query.intr": "\"cobalt atom\" OR \"cobalt\" OR \"Kobalt\" OR \"cobalto\" OR \"cobaltum\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "759349fc9fc6eef30b28c62b1cf1d0458dd06924281997e276889187ba6e68d5",
+   "fetched_at_utc": "2026-11-20T17:53:59Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,426 @@
+{
+ "pair_id": "Q0051",
+ "gene": "SEC23B",
+ "intervention_id": "N:1217",
+ "intervention_name": "manganese atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q15437",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "SEC23-related protein B"
+   ],
+   "alternative_short": [],
+   "recommended": "Protein transport protein Sec23B",
+   "recommended_short": [
+    "hSec23B"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Cowden syndrome 7",
+   "Anemia, congenital dyserythropoietic, 2"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:18291",
+  "chebi_label": "manganese atom",
+  "equivalence_group": "manganese"
+ },
+ "terms": {
+  "gene_terms": [
+   "SEC23B",
+   "Protein transport protein Sec23B",
+   "hSec23B",
+   "SEC23-related protein B"
+  ],
+  "intervention_terms": [
+   "manganese atom",
+   "manganese",
+   "Mangan",
+   "manganum",
+   "manganeso"
+  ],
+  "condition_terms": [
+   "SEC23B",
+   "Cowden syndrome 7",
+   "Anemia, congenital dyserythropoietic, 2"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"SEC23B\" OR \"Protein transport protein Sec23B\" OR \"hSec23B\" OR \"SEC23-related protein B\") AND TITLE_ABS:(\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "10d39dde10bab8307143b3cc028b7cbae9dde48238ea5a39baaa2701791e9d5f",
+   "fetched_at_utc": "2026-11-20T17:50:13Z"
+  },
+  "q2": {
+   "query": "(\"SEC23B\" OR \"Protein transport protein Sec23B\" OR \"hSec23B\" OR \"SEC23-related protein B\") AND (\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 23,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "cb30119d5d66dd3e898b3354f387f58558703e10ec8666813d48cd388f585700",
+   "fetched_at_utc": "2026-11-20T17:50:15Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37931793",
+    "pmid": "37931793",
+    "pmcid": "PMC11068858",
+    "doi": "10.1016/j.biochi.2023.10.018",
+    "year": "2024",
+    "first_publication_date": "2023-11-04",
+    "journal": "Biochimie",
+    "title": "Evaluation of the effect of dimethyl fumarate on human bone marrow-derived mesenchymal stem cells using bottom-up proteomics.",
+    "abstract": "Mesenchymal stem cells (MSCs) have potential as a viable treatment option in the field of regenerative medicine, but MSC-based therapy needs to be more efficient. Preconditioning is a method to improve MSC-based therapy, and dimethyl fumarate (DMF) - an agent that can enhance the antioxidative capacity of cells - can be considered for preconditioning of MSCs. In this study, we treated bone marrow-derived MSCs with DMF and evaluated their proteome using bottom-up proteomics. The MSCs were exposed to 10 μM DMF for 24 h, followed by lysis with an SDS solution, digestion with trypsin using an s-trap column, and analysis using nanoLC-MS/MS, which identified 2262 proteins with confidence. Bioinformatic analysis of the identified proteins revealed 47 upregulated proteins and 81 downregulated proteins upon DMF treatment. Pathway enrichment analysis suggested a possible decrease in autophagy and a decrease in the activity of the TCA cycle, while indicating a potential increase in proliferation and antioxidant activity in DMF-treated MSCs compared to untreated MSCs. Our findings suggest that DMF can enhance the proliferation of MSCs and increase their stability, and that preconditioning could improve the therapeutic efficacy of MSCs for the treatment of regenerative diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39894843",
+    "pmid": "39894843",
+    "pmcid": "PMC11788444",
+    "doi": "10.1038/s41392-024-02071-0",
+    "year": "2025",
+    "first_publication_date": "2025-02-03",
+    "journal": "Signal transduction and targeted therapy",
+    "title": "Homeostasis and metabolism of iron and other metal ions in neurodegenerative diseases.",
+    "abstract": "As essential micronutrients, metal ions such as iron, manganese, copper, and zinc, are required for a wide range of physiological processes in the brain. However, an imbalance in metal ions, whether excessive or insufficient, is detrimental and can contribute to neuronal death through oxidative stress, ferroptosis, cuproptosis, cell senescence, or neuroinflammation. These processes have been found to be involved in the pathological mechanisms of neurodegenerative diseases. In this review, the research history and milestone events of studying metal ions, including iron, manganese, copper, and zinc in neurodegenerative diseases such as Parkinson's disease (PD), Alzheimer's disease (AD), amyotrophic lateral sclerosis (ALS), and Huntington's disease (HD), will be introduced. Then, the upstream regulators, downstream effector, and crosstalk of mental ions under both physiologic and pathologic conditions will be summarized. Finally, the therapeutic effects of metal ion chelators, such as clioquinol, quercetin, curcumin, coumarin, and their derivatives for the treatment of neurodegenerative diseases will be discussed. Additionally, the promising results and limitations observed in clinical trials of these metal ion chelators will also be addressed. This review will not only provide a comprehensive understanding of the role of metal ions in disease development but also offer perspectives on their modulation for the prevention or treatment of neurodegenerative diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41421490",
+    "pmid": "41421490",
+    "pmcid": "PMC12858354",
+    "doi": "10.1016/j.jbc.2025.111067",
+    "year": "2026",
+    "first_publication_date": "2025-12-18",
+    "journal": "The Journal of biological chemistry",
+    "title": "Direct optical activation of human IRE1 identifies unique patterns of transcriptional and post-transcriptional mRNA regulation in the unfolded protein response.",
+    "abstract": "Inositol-requiring enzyme 1 (IRE1) is one of the three known sensor proteins that respond to homeostatic perturbations in the metazoan endoplasmic reticulum. The three sensors collectively initiate an intertwined signaling network called the unfolded protein response (UPR). Although IRE1 plays pivotal roles in human health and development, understanding its specific contributions to the UPR remains a challenge due to signaling crosstalk from the other two stress sensors. To overcome this problem, we engineered a light-activatable version of IRE1 and probed the transcriptomic effects of IRE1 activity in isolation from the other branches of the UPR. We demonstrate that 1) oligomerization alone is sufficient to activate IRE1 in human cells, 2) IRE1's transcriptional response evolves substantially under prolonged activation, and 3) the UPR induces major changes in mRNA splice isoform abundance in an IRE1-independent manner. Our data reveal previously unknown targets of IRE1's transcriptional regulation and direct degradation. Additionally, the tools developed here will be broadly applicable for precise dissection of the UPR in diverse cell types, tissues, and organisms.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42032080",
+    "pmid": "42032080",
+    "pmcid": "PMC13226660",
+    "doi": "10.1038/s44318-026-00754-8",
+    "year": "2026",
+    "first_publication_date": "2026-04-24",
+    "journal": "The EMBO journal",
+    "title": "Tissue-selective COPII modulator SEC16B aggravates cardiovascular disease by promoting lipid export.",
+    "abstract": "The biogenesis and transport of lipoproteins are essential for systemic homeostasis and cardiometabolic health, yet how the secretory pathway acquires specialization to support high-capacity lipoprotein export remains unclear. Here, we report SEC16B as a tissue-selective modulator of the COPII machinery, critical for the efficient secretion of APOB-containing lipoproteins. Integrative bioinformatic analyses identify that SEC16B co-emerges with core genes involved in lipoprotein biogenesis. Functional studies, coupled with AI-driven prediction, reveal that SEC16B acts as a molecular brake to fine-tune COPII condensation for lipoprotein export. Mining of UK biobank data links SEC16B to metabolic traits in humans and suggests HNF4A-dependent regulation of SEC16B expression. Hepatic deletion of SEC16B in mice markedly reduces circulating APOB, triglycerides and cholesterol, while conferring robust protection against atherosclerosis and cardiac dysfunction and maintaining liver health. Collectively, these findings position SEC16B as a specialized modulator of lipoprotein export via the general secretory (SEC) pathway in the liver, suggesting potential therapeutic avenues for combating cardiometabolic diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33554500",
+    "pmid": "33554500",
+    "pmcid": "PMC8518092",
+    "doi": "10.34763/jmotherandchild.20202402si.2005.000004",
+    "year": "2020",
+    "first_publication_date": "2020-11-10",
+    "journal": "Journal of mother and child",
+    "title": "Congenital disorders of glycosylation: A multi-genetic disease family with multiple subcellular locations.",
+    "abstract": "This review discusses a selection of congenital disorders of glycosylation that show peculiar features, such as an unusual presentation, different phenotypes, a novel biochemical/genetic mechanism, a relatively high frequency or a relatively efficient treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34173795",
+    "pmid": "34173795",
+    "pmcid": "PMC9255677",
+    "doi": "10.1097/mpg.0000000000003209",
+    "year": "2021",
+    "first_publication_date": "2021-10-01",
+    "journal": "Journal of pediatric gastroenterology and nutrition",
+    "title": "Liver Involvement in Congenital Disorders of Glycosylation: A Systematic Review.",
+    "abstract": "Abstract An ever-increasing number of disturbances in glycosylation have been described to underlie certain unexplained liver diseases presenting either almost isolated or in a multi-organ context. We aimed to update previous literature screenings which had identified up to 23 forms of congenital disorders of glycosylation (CDG) with associated liver disease. We conducted a comprehensive literature search of three scientific electronic databases looking at articles published during the last 20 years (January 2000-October 2020). Eligible studies were case reports/series reporting liver involvement in CDG patients. Our systematic review led us to point out 41 forms of CDG where the liver is primarily affected (n = 7) or variably involved in a multisystem disease with mandatory neurological abnormalities (n = 34). Herein we summarize individual clinical and laboratory presentation characteristics of these 41 CDG and outline their main presentation and diagnostic cornerstones with the aid of two synoptic tables. Dietary supplementation strategies have hitherto been investigated only in seven of these CDG types with liver disease, with a wide range of results. In conclusion, the systematic review recognized a liver involvement in a somewhat larger number of CDG variants corresponding to about 30% of the total of CDG so far reported, and it is likely that the number may increase further. This information could assist in an earlier correct diagnosis and a possibly proper management of these disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Systematic Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36648436",
+    "pmid": "36648436",
+    "pmcid": "PMC10627246",
+    "doi": "10.1093/glycob/cwad003",
+    "year": "2023",
+    "first_publication_date": "2023-10-01",
+    "journal": "Glycobiology",
+    "title": "CRISPR-screen identifies ZIP9 and dysregulated Zn2+ homeostasis as a cause of cancer-associated changes in glycosylation.",
+    "abstract": "Introduction In epithelial cancers, truncated O-glycans, such as the Thomson-nouveau antigen (Tn) and its sialylated form (STn), are upregulated on the cell surface and associated with poor prognosis and immunological escape. Recent studies have shown that these carbohydrate epitopes facilitate cancer development and can be targeted therapeutically; however, the mechanism underpinning their expression remains unclear. Methods To identify genes directly influencing the expression of cancer-associated O-glycans, we conducted an unbiased, positive-selection, whole-genome CRISPR knockout-screen using monoclonal antibodies against Tn and STn. Results and conclusions We show that knockout of the Zn2+-transporter SLC39A9 (ZIP9), alongside the well-described targets C1GALT1 (C1GalT1) and its molecular chaperone, C1GALT1C1 (COSMC), results in surface-expression of cancer-associated O-glycans. No other gene perturbations were found to reliably induce O-glycan truncation. We furthermore show that ZIP9 knockout affects N-linked glycosylation, resulting in upregulation of oligo-mannose, hybrid-type, and α2,6-sialylated structures as well as downregulation of tri- and tetra-antennary structures. Finally, we demonstrate that accumulation of Zn2+ in the secretory pathway coincides with cell-surface presentation of truncated O-glycans in cancer tissue, and that over-expression of COSMC mitigates such changes. Collectively, the findings show that dysregulation of ZIP9 and Zn2+ induces cancer-like glycosylation on the cell surface by affecting the glycosylation machinery.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37946251",
+    "pmid": "37946251",
+    "pmcid": "PMC10636885",
+    "doi": "10.1186/s13073-023-01240-0",
+    "year": "2023",
+    "first_publication_date": "2023-11-09",
+    "journal": "Genome medicine",
+    "title": "Structural and non-coding variants increase the diagnostic yield of clinical whole genome sequencing for rare diseases.",
+    "abstract": "Background Whole genome sequencing is increasingly being used for the diagnosis of patients with rare diseases. However, the diagnostic yields of many studies, particularly those conducted in a healthcare setting, are often disappointingly low, at 25-30%. This is in part because although entire genomes are sequenced, analysis is often confined to in silico gene panels or coding regions of the genome. Methods We undertook WGS on a cohort of 122 unrelated rare disease patients and their relatives (300 genomes) who had been pre-screened by gene panels or arrays. Patients were recruited from a broad spectrum of clinical specialties. We applied a bioinformatics pipeline that would allow comprehensive analysis of all variant types. We combined established bioinformatics tools for phenotypic and genomic analysis with our novel algorithms (SVRare, ALTSPLICE and GREEN-DB) to detect and annotate structural, splice site and non-coding variants. Results Our diagnostic yield was 43/122 cases (35%), although 47/122 cases (39%) were considered solved when considering novel candidate genes with supporting functional data into account. Structural, splice site and deep intronic variants contributed to 20/47 (43%) of our solved cases. Five genes that are novel, or were novel at the time of discovery, were identified, whilst a further three genes are putative novel disease genes with evidence of causality. We identified variants of uncertain significance in a further fourteen candidate genes. The phenotypic spectrum associated with RMND1 was expanded to include polymicrogyria. Two patients with secondary findings in FBN1 and KCNQ1 were confirmed to have previously unidentified Marfan and long QT syndromes, respectively, and were referred for further clinical interventions. Clinical diagnoses were changed in six patients and treatment adjustments made for eight individuals, which for five patients was considered life-saving. Conclusions Genome sequencing is increasingly being considered as a first-line genetic test in routine clinical settings and can make a substantial contribution to rapidly identifying a causal aetiology for many patients, shortening their diagnostic odyssey. We have demonstrated that structural, splice site and intronic variants make a significant contribution to diagnostic yield and that comprehensive analysis of the entire genome is essential to maximise the value of clinical genome sequencing.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32568377",
+    "pmid": "32568377",
+    "pmcid": "PMC7574959",
+    "doi": "10.1093/hmg/ddaa127",
+    "year": "2020",
+    "first_publication_date": "2020-10-01",
+    "journal": "Human molecular genetics",
+    "title": "PTEN hamartoma tumour syndrome: what happens when there is no PTEN germline mutation?",
+    "abstract": "Hereditary cancer syndromes represent ~10% of all incident cancers. It is important to identify individuals having these disorders because, unlike patients with sporadic cancer, these patients require specialised life-long care, with implications for their families. Importantly, the identification of alterations in cancer-predisposing genes facilitates gene-informed molecular diagnosis, cancer risk assessment and gene-specific clinical management. Moreover, knowledge about gene function in the inherited cancers offers insights towards biological processes pertinent to the more common sporadic cancers. Conversely, without a known gene, clinical management is less precise, and it is impossible to offer predictive testing of family members. PTEN hamartoma tumour syndrome (PHTS) is an umbrella term encompassing four overgrowth and cancer predisposition disorders associated with germline PTEN mutations. With time, it became evident that only a finite subset of individuals with PHTS-associated phenotypes harbour germline PTEN mutations. Therefore, non-PTEN aetiologies exist in PTEN wildtype patients. Indeed, gene discovery efforts over the last decade elucidated multiple candidate cancer predisposition genes. While a subset of genes (e.g. AKT1, PIK3CA) are biologically plausible as being key effectors within the PTEN signalling cascade, other genes required meticulous functional interrogation to explain their contribution to PHTS-related phenotypes. Collectively, the extensive phenotypic heterogeneity of the clinical syndromes typically united by PTEN is reflected by the genetic heterogeneity revealed through gene discovery. Validating these gene discoveries is critical because, while PTEN wildtype patients can be diagnosed clinically, they do not have the benefit of specific gene-informed risk assessment and subsequent management.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34440324",
+    "pmid": "34440324",
+    "pmcid": "PMC8391844",
+    "doi": "10.3390/genes12081150",
+    "year": "2021",
+    "first_publication_date": "2021-07-28",
+    "journal": "Genes",
+    "title": "Molecular Pathways Involved in the Development of Congenital Erythrocytosis.",
+    "abstract": "Patients with idiopathic erythrocytosis are directed to targeted genetic testing including nine genes involved in oxygen sensing pathway in kidneys, erythropoietin signal transduction in pre-erythrocytes and hemoglobin-oxygen affinity regulation in mature erythrocytes. However, in more than 60% of cases the genetic cause remains undiagnosed, suggesting that other genes and mechanisms must be involved in the disease development. This review aims to explore additional molecular mechanisms in recognized erythrocytosis pathways and propose new pathways associated with this rare hematological disorder. For this purpose, a comprehensive review of the literature was performed and different in silico tools were used. We identified genes involved in several mechanisms and molecular pathways, including mRNA transcriptional regulation, post-translational modifications, membrane transport, regulation of signal transduction, glucose metabolism and iron homeostasis, which have the potential to influence the main erythrocytosis-associated pathways. We provide valuable theoretical information for deeper insight into possible mechanisms of disease development. This information can be also helpful to improve the current diagnostic solutions for patients with idiopathic erythrocytosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34573497",
+    "pmid": "34573497",
+    "pmcid": "PMC8466738",
+    "doi": "10.3390/ani11092531",
+    "year": "2021",
+    "first_publication_date": "2021-08-28",
+    "journal": "Animals : an open access journal from MDPI",
+    "title": "Maternal Under- and Over-Nutrition during Gestation Causes Islet Hypertrophy and Sex-Specific Changes to Pancreas DNA Methylation in Fetal Sheep.",
+    "abstract": "The mechanisms by which fetal programming predisposes offspring to reduced β-cell function later in life are poorly understood. We hypothesized that maternal under- and over-nutrition during gestation would negatively affect offspring pancreas development and alter DNA methylation patterns. Pregnant ewes (n = 78) were fed 100, 60, or 140% of NRC requirements beginning at d 30.2 ± 0.2 of gestation. The fetuses are referred to as CON, RES, and OVER, respectively. Fetal pancreas tissue was collected at d 90 or 135 of gestation or within 24 h of birth. Tissue was preserved for histological (n = 8 to 9 offspring per treatment per time point) and DNA methylation analyses (n = 3 to 4 fetuses per treatment per sex). At d 135, OVER exhibited an increased islet size, reduced islet number, and greater insulin positive area compared with CON (p ≤ 0.03). An increased islet size was also observed at d 135 in RES (p ≤ 0.03) compared with CON. Cellular proliferation was reduced at birth in OVER vs. CON (p = 0.01). In the RES vs. CON females, 62% of the differentially methylated regions (DMRs) were hypomethylated (p ≤ 0.001). In the RES vs. CON males, 93% of the DMRs were hypermethylated (p ≤ 0.001). In OVER, 66 and 80% of the DMRs were hypermethylated in the female and male offspring compared with CON (p ≤ 0.001). In conclusion, changes to maternal diet during pregnancy affects the islet hypertrophy and cellular proliferation of the offspring at early post-natal time points. Additionally, changes in DNA methylation patterns appear to be in a diet-specific and sex-dependent manner.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32811814",
+    "pmid": "32811814",
+    "pmcid": "PMC7435177",
+    "doi": "10.1038/s41419-020-02835-w",
+    "year": "2020",
+    "first_publication_date": "2020-08-06",
+    "journal": "Cell death & disease",
+    "title": "S100A8 transported by SEC23A inhibits metastatic colonization via autocrine activation of autophagy.",
+    "abstract": "Metastasis is the main cause of failure of cancer treatment. Metastatic colonization is regarded the most rate-limiting step of metastasis and is subjected to regulation by a plethora of biological factors and processes. On one hand, regulation of metastatic colonization by autophagy appears to be stage- and context-dependent, whereas mechanistic characterization remains elusive. On the other hand, interactions between the tumor cells and their microenvironment in metastasis have long been appreciated, whether the secretome of tumor cells can effectively reshape the tumor microenvironment has not been elucidated mechanistically. In the present study, we have identified \"SEC23A-S1008-BECLIN1-autophagy axis\" in the autophagic regulation of metastatic colonization step, a mechanism that tumor cells can exploit autophagy to exert self-restrain for clonogenic proliferation before the favorable tumor microenvironment is established. Specifically, we employed a paired lung-derived oligometastatic cell line (OL) and the homologous polymetastatic cell line (POL) from human melanoma cell line M14 that differ in colonization efficiency. We show that S100A8 transported by SEC23A inhibits metastatic colonization via autocrine activation of autophagy. Furthermore, we verified the clinical relevance of our experimental findings by bioinformatics analysis of the expression of Sec23a and S100A8 and the clinical-pathological associations. We demonstrate that higher Sec23a and Atg5 expression levels appear to be protective factors and favorable diagnostic (TNM staging) and prognostic (overall survival) markers for skin cutaneous melanoma (SKCM) and colon adenocarcinoma (COAD) patients. And we confirm the bioinformatics analysis results with SKCM biopsy samples.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR840994",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2024.04.19.590338",
+    "year": "2024",
+    "first_publication_date": "2024-04-20",
+    "journal": "bioRxiv",
+    "title": "Spatiotemporal proteomic profiling of cellular responses to NLRP3 agonists",
+    "abstract": "ABSTRACT Nucleotide-binding domain and leucine-rich repeat pyrin-domain containing protein 3 (NLRP3) is an innate immune sensor that forms an inflammasome in response to various cellular stressors. Gain-of-function mutations in NLRP3 cause autoinflammatory diseases and NLRP3 signalling itself exacerbates the pathogenesis of many other human diseases. Despite considerable therapeutic interest, the primary drivers of NLRP3 activation remain controversial due to the diverse array of signals that are integrated through NLRP3. Here, we mapped subcellular proteome changes to lysosomes, mitochondrion, EEA1-positive endosomes, and Golgi caused by the NLRP3 inflammasome agonists nigericin and CL097. We identified several common disruptions to retrograde trafficking pathways, including COPI and Shiga toxin-related transport, in line with recent studies. We further characterized mouse NLRP3 trafficking throughout its activation using temporal proximity proteomics, which supports a recent model of NLRP3 recruitment to endosomes during inflammasome activation. Collectively, these findings provide additional granularity to our understanding of the molecular events driving NLRP3 activation and serve as a valuable resource for cell biological research. We have made our proteomics data accessible through an open-access Shiny browser to facilitate future research within the community, available at: https://harperlab.connect.hms.harvard.edu/inflame/ . We will display anonymous peer review for this manuscript on pubpub.org ( https://harperlab.pubpub.org/pub/nlrp3/ ) rather than a traditional journal. Moreover, we invite community feedback on the pubpub version of this manuscript, and we will address criticisms accordingly.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40617351",
+    "pmid": "40617351",
+    "pmcid": "PMC12314397",
+    "doi": "10.1016/j.jbc.2025.110456",
+    "year": "2025",
+    "first_publication_date": "2025-07-03",
+    "journal": "The Journal of biological chemistry",
+    "title": "Dynamic regulation of Sec24C by phosphorylation and O-GlcNAcylation during cell cycle progression.",
+    "abstract": "During mitosis, eukaryotic cells cease anterograde trafficking from the endoplasmic reticulum (ER) toward the Golgi. This cessation corresponds with the dispersal of the COPII transport protein, Sec24C, from juxtanuclear ER exit sites (ERES) into a diffusely cytosolic pool. Redistribution of Sec24 paralogs and other core COPII proteins may underlie the mitotic pause in secretion and may be required for the equal inheritance of endomembrane organelles and machinery by both daughter cells. Therefore, it is important to understand the mechanisms governing the mitotic relocalization of COPII components. Here, we explore the role of post-translational modifications (PTMs) of the model COPII protein Sec24C in this phenotypic switch during mitosis. In interphase, Sec24C is modified by O-linked β-N-acetylglucosamine (O-GlcNAc), and we show that this glycan is rapidly removed upon mitotic entry, influencing the timing of Sec24C dispersal. Additionally, we identify novel, cell cycle phase-enriched phosphorylation events on Sec24C, including phosphosites that regulate the stability and localization of the protein, providing the first systematic characterization of dynamic PTMs on any Sec24 protein. Together, our data support the hypothesis that phosphorylation and glycosylation of Sec24C act in concert to induce rapid dispersal upon mitotic entry and may promote equal partitioning of the endomembrane system to daughter cells after division.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"SEC23B\" OR \"Cowden syndrome 7\" OR \"Anemia, congenital dyserythropoietic, 2\"",
+    "query.intr": "\"manganese atom\" OR \"manganese\" OR \"Mangan\" OR \"manganum\" OR \"manganeso\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "eb36d3ee9f013a790aacb2d43330d759f8a5ea05efed72caa5979ad5583a1652",
+   "fetched_at_utc": "2026-11-20T17:50:15Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

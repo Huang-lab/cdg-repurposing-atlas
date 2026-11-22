@@ -1,0 +1,241 @@
+{
+ "pair_id": "Q0105",
+ "gene": "ALDOB",
+ "intervention_id": "N:1402",
+ "intervention_name": "pyridoxine 5'-phosphate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "P05062",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Liver-type aldolase"
+   ],
+   "alternative_short": [],
+   "recommended": "Fructose-bisphosphate aldolase B",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "ALDB"
+  ],
+  "uniprot_disorders": [
+   "Hereditary fructose intolerance"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28803",
+  "chebi_label": "pyridoxine 5'-phosphate",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "ALDOB",
+   "Fructose-bisphosphate aldolase B",
+   "ALDB",
+   "Liver-type aldolase"
+  ],
+  "intervention_terms": [
+   "pyridoxine 5'-phosphate",
+   "Pyridoxine phosphate",
+   "[5-hydroxy-4-(hydroxymethyl)-6-methylpyridin-3-yl]methyl dihydrogen phosphate",
+   "pyridoxol 5-phosphate",
+   "pyridoxyl-5-phosphate",
+   "Pyridoxine 5-phosphate",
+   "Pyridoxol 5'-phosphate",
+   "PYRIDOXINE-5'-PHOSPHATE",
+   "pyridoxine 5'-(dihydrogen phosphate)"
+  ],
+  "condition_terms": [
+   "ALDOB",
+   "Hereditary fructose intolerance"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ALDOB\" OR \"Fructose-bisphosphate aldolase B\" OR \"ALDB\" OR \"Liver-type aldolase\") AND TITLE_ABS:(\"pyridoxine 5'-phosphate\" OR \"Pyridoxine phosphate\" OR \"[5-hydroxy-4-(hydroxymethyl)-6-methylpyridin-3-yl]methyl dihydrogen phosphate\" OR \"pyridoxol 5-phosphate\" OR \"pyridoxyl-5-phosphate\" OR \"Pyridoxine 5-phosphate\" OR \"Pyridoxol 5'-phosphate\" OR \"PYRIDOXINE-5'-PHOSPHATE\" OR \"pyridoxine 5'-(dihydrogen phosphate)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "82a505d9562bc9be066ca2558fbacf28a1f09e2217a0be10f48ec5eff26d8258",
+   "fetched_at_utc": "2026-11-20T17:54:56Z"
+  },
+  "q2": {
+   "query": "(\"ALDOB\" OR \"Fructose-bisphosphate aldolase B\" OR \"ALDB\" OR \"Liver-type aldolase\") AND (\"pyridoxine 5'-phosphate\" OR \"Pyridoxine phosphate\" OR \"[5-hydroxy-4-(hydroxymethyl)-6-methylpyridin-3-yl]methyl dihydrogen phosphate\" OR \"pyridoxol 5-phosphate\" OR \"pyridoxyl-5-phosphate\" OR \"Pyridoxine 5-phosphate\" OR \"Pyridoxol 5'-phosphate\" OR \"PYRIDOXINE-5'-PHOSPHATE\" OR \"pyridoxine 5'-(dihydrogen phosphate)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 6,
+   "n_returned": 6,
+   "message": "",
+   "cache_key": "b41037ed06a6c18b4b05f362415c655d3f75dc57228e95a1e9976c5a65110942",
+   "fetched_at_utc": "2026-11-20T17:55:12Z"
+  },
+  "n_records": 6,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42063198",
+    "pmid": "42063198",
+    "pmcid": "PMC13134175",
+    "doi": "10.1186/s40104-026-01396-w",
+    "year": "2026",
+    "first_publication_date": "2026-05-01",
+    "journal": "Journal of animal science and biotechnology",
+    "title": "Recent advances in nonprotein amino acids: insights from function to biosynthesis.",
+    "abstract": "The systematic exploration of novel bioactive compounds with superior functional properties is critical for driving innovations in agriculture, healthcare, and related fields, thereby becoming essential for advancing sustainable biotechnological solutions. Nonprotein amino acids (NPAAs), functional amino acids not incorporated into proteins, exhibit unique physiological activities and provide distinctive advantages in nutritional enhancement, functional product formulation, and food/feed processing. These attributes challenge the conventional perception of proteins as mere nutritional carriers, positioning NPAAs as promising bioproducts for biosynthesis and functional applications in agriculture, food, and medicine. This review summarizes the classification of the available NPAAs based on their synthetic substrates for the first time and then outlines their diverse functional roles. A comprehensive analysis of recent advances in biosynthetic pathways, engineering strategies, and production level demonstrates their primary research progress in the laboratory phase. The further sustainable biomanufacturing of NPAAs is hampered by several challenges, including poorly elucidated biosynthetic mechanisms, limited robustness and low productivity of microbial strains, and difficulties in scaling up production for industrial applications. Addressing these bottlenecks will require innovative strategies and technologies to facilitate the translation of NPAA production from bench to industry. This review offers valuable insights into the potential of NPAAs in the development of next-generation bioproducts of nutrition, immune regulation, antioxidant defense, and intestinal homeostasis maintenance, suggesting a promising direction for microbial production of high-performance bioactive molecules in agricultural synthetic biomanufacturing.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33787481",
+    "pmid": "33787481",
+    "pmcid": "PMC8995791",
+    "doi": "10.1128/ecosalplus.esp-0004-2021",
+    "year": "2021",
+    "first_publication_date": "2021-04-01",
+    "journal": "EcoSal Plus",
+    "title": "Knowns and Unknowns of Vitamin B6 Metabolism in Escherichia coli.",
+    "abstract": "Vitamin B6 is an ensemble of six interconvertible vitamers: pyridoxine (PN), pyridoxamine (PM), pyridoxal (PL), and their 5'-phosphate derivatives, PNP, PMP, and PLP. Pyridoxal 5'-phosphate is a coenzyme in a variety of enzyme reactions concerning transformations of amino and amino acid compounds. This review summarizes all known and putative PLP-binding proteins found in the Escherichia coli MG1655 proteome. PLP can have toxic effects since it contains a very reactive aldehyde group at its 4' position that easily forms aldimines with primary and secondary amines and reacts with thiols. Most PLP is bound either to the enzymes that use it as a cofactor or to PLP carrier proteins, protected from the cellular environment but at the same time readily transferable to PLP-dependent apoenzymes. E. coli and its relatives synthesize PLP through the seven-step deoxyxylulose-5-phosphate (DXP)-dependent pathway. Other bacteria synthesize PLP in a single step, through a so-called DXP-independent pathway. Although the DXP-dependent pathway was the first to be revealed, the discovery of the widespread DXP-independent pathway determined a decline of interest in E. coli vitamin B6 metabolism. In E. coli, as in most organisms, PLP can also be obtained from PL, PN, and PM, imported from the environment or recycled from protein turnover, via a salvage pathway. Our review deals with all aspects of vitamin B6 metabolism in E. coli, from transcriptional to posttranslational regulation. A critical interpretation of results is presented, in particular, concerning the most obscure aspects of PLP homeostasis and delivery to PLP-dependent enzymes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "22548736",
+    "pmid": "22548736",
+    "pmcid": "PMC3423039",
+    "doi": "10.1186/1752-0509-6-30",
+    "year": "2012",
+    "first_publication_date": "2012-05-01",
+    "journal": "BMC systems biology",
+    "title": "Gap-filling analysis of the iJO1366 Escherichia coli metabolic network reconstruction for discovery of metabolic functions.",
+    "abstract": "Background The iJO1366 reconstruction of the metabolic network of Escherichia coli is one of the most complete and accurate metabolic reconstructions available for any organism. Still, because our knowledge of even well-studied model organisms such as this one is incomplete, this network reconstruction contains gaps and possible errors. There are a total of 208 blocked metabolites in iJO1366, representing gaps in the network. Results A new model improvement workflow was developed to compare model based phenotypic predictions to experimental data to fill gaps and correct errors. A Keio Collection based dataset of E. coli gene essentiality was obtained from literature data and compared to model predictions. The SMILEY algorithm was then used to predict the most likely missing reactions in the reconstructed network, adding reactions from a KEGG based universal set of metabolic reactions. The feasibility of these putative reactions was determined by comparing updated versions of the model to the experimental dataset, and genes were predicted for the most feasible reactions. Conclusions Numerous improvements to the iJO1366 metabolic reconstruction were suggested by these analyses. Experiments were performed to verify several computational predictions, including a new mechanism for growth on myo-inositol. The other predictions made in this study should be experimentally verifiable by similar means. Validating all of the predictions made here represents a substantial but important undertaking.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "17967855",
+    "pmid": "17967855",
+    "pmcid": "PMC2223483",
+    "doi": "10.1128/iai.01115-07",
+    "year": "2008",
+    "first_publication_date": "2007-10-29",
+    "journal": "Infection and immunity",
+    "title": "Modulation of the host cell proteome by the intracellular apicomplexan parasite Toxoplasma gondii.",
+    "abstract": "To investigate how intracellular parasites manipulate their host cell environment at the molecular level, we undertook a quantitative proteomic study of cells following infection with the apicomplexan parasite Toxoplasma gondii. Using conventional two-dimensional electrophoresis, difference gel electrophoresis (DIGE), and mass spectrometry, we identified host proteins that were consistently modulated in expression following infection. We detected modification of protein expression in key metabolic pathways, including glycolysis, lipid and sterol metabolism, mitosis, apoptosis, and structural-protein expression, suggestive of global reprogramming of cell metabolism by the parasite. Many of the differentially expressed proteins had not been previously implicated in the response to the parasite, while others provide important corroborative protein evidence for previously proposed hypotheses of pathogen-cell interactions. Significantly, over one-third of all modulated proteins were mitochondrial, and this was further investigated by DIGE analysis of a mitochondrion-enriched preparation from infected cells. Comparison of our proteomic data with previous transcriptional studies suggested that a complex relationship exits between transcription and protein expression that may be partly explained by posttranslational modifications of proteins and revealed the importance of investigating protein changes when interpreting transcriptional data. To investigate this further, we used phosphatase treatment and DIGE to demonstrate changes in the phosphorylation states of several key proteins following infection. Overall, our findings indicate that the host cell proteome responds in a dramatic way to T. gondii invasion, in terms of both protein expression changes and protein modifications, and reveal a complex and intimate molecular relationship between host and parasite.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7087606",
+    "pmid": "",
+    "pmcid": "PMC7087606",
+    "doi": "",
+    "year": "2018",
+    "first_publication_date": "2018-01-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Oral Presentations",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Calendar"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "9729611",
+    "pmid": "9729611",
+    "pmcid": "PMC98936",
+    "doi": "10.1128/mmbr.62.3.814-984.1998",
+    "year": "1998",
+    "first_publication_date": "1998-09-01",
+    "journal": "Microbiology and molecular biology reviews : MMBR",
+    "title": "Linkage map of Escherichia coli K-12, edition 10: the traditional map.",
+    "abstract": "This map is an update of the edition 9 map by Berlyn et al. (M. K. B. Berlyn, K. B. Low, and K. E. Rudd, p. 1715-1902, in F. C. Neidhardt et al., ed., Escherichia coli and Salmonella: cellular and molecular biology, 2nd ed., vol. 2, 1996). It uses coordinates established by the completed sequence, expressed as 100 minutes for the entire circular map, and adds new genes discovered and established since 1996 and eliminates those shown to correspond to other known genes. The latter are included as synonyms. An alphabetical list of genes showing map location, synonyms, the protein or RNA product of the gene, phenotypes of mutants, and reference citations is provided. In addition to genes known to correspond to gene sequences, other genes, often older, that are described by phenotype and older mapping techniques and that have not been correlated with sequences are included.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ALDOB\" OR \"Hereditary fructose intolerance\"",
+    "query.intr": "\"pyridoxine 5'-phosphate\" OR \"Pyridoxine phosphate\" OR \"[5-hydroxy-4-(hydroxymethyl)-6-methylpyridin-3-yl]methyl dihydrogen phosphate\" OR \"pyridoxol 5-phosphate\" OR \"pyridoxyl-5-phosphate\" OR \"Pyridoxine 5-phosphate\" OR \"Pyridoxol 5'-phosphate\" OR \"PYRIDOXINE-5'-PHOSPHATE\" OR \"pyridoxine 5'-(dihydrogen phosphate)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "208b3cd98a5316e09a2dcc9737e511647f4e63282cdbffe0d6227172e08990a7",
+   "fetched_at_utc": "2026-11-20T17:55:12Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

@@ -1,0 +1,234 @@
+{
+ "pair_id": "Q0008",
+ "gene": "ARV1",
+ "intervention_id": "N:1161",
+ "intervention_name": "L-dopa",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9H2C2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Protein ARV1",
+   "recommended_short": [
+    "hARV1"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 38"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:15765",
+  "chebi_label": "L-dopa",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "ARV1",
+   "Protein ARV1",
+   "hARV1"
+  ],
+  "intervention_terms": [
+   "L-dopa",
+   "Dopar",
+   "Inbrija",
+   "levodopa",
+   "Brocadopa",
+   "levodopum",
+   "Dihydroxy-L-phenylalanine",
+   "(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid",
+   "(-)-dopa"
+  ],
+  "condition_terms": [
+   "ARV1",
+   "Developmental and epileptic encephalopathy 38"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ARV1\" OR \"Protein ARV1\" OR \"hARV1\") AND TITLE_ABS:(\"L-dopa\" OR \"Dopar\" OR \"Inbrija\" OR \"levodopa\" OR \"Brocadopa\" OR \"levodopum\" OR \"Dihydroxy-L-phenylalanine\" OR \"(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid\" OR \"(-)-dopa\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "fb3e7d9b0c3bc23db6ff4860667109e93ed9b24255fbd51a4efc349fda656cc3",
+   "fetched_at_utc": "2026-11-20T17:47:57Z"
+  },
+  "q2": {
+   "query": "(\"ARV1\" OR \"Protein ARV1\" OR \"hARV1\") AND (\"L-dopa\" OR \"Dopar\" OR \"Inbrija\" OR \"levodopa\" OR \"Brocadopa\" OR \"levodopum\" OR \"Dihydroxy-L-phenylalanine\" OR \"(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid\" OR \"(-)-dopa\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 6,
+   "n_returned": 6,
+   "message": "",
+   "cache_key": "bd4fadace132a65b058ca7715690a0117a9a4aa36c14cdd2e363559172474e45",
+   "fetched_at_utc": "2026-11-20T17:48:02Z"
+  },
+  "n_records": 6,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39273593",
+    "pmid": "39273593",
+    "pmcid": "PMC11395515",
+    "doi": "10.3390/ijms25179645",
+    "year": "2024",
+    "first_publication_date": "2024-09-06",
+    "journal": "International journal of molecular sciences",
+    "title": "High Diagnostic Yield and Clinical Utility of Next-Generation Sequencing in Children with Epilepsy and Neurodevelopmental Delays: A Retrospective Study.",
+    "abstract": "Advances in genetics led to the identification of hundreds of epilepsy-related genes, some of which are treatable with etiology-specific interventions. However, the diagnostic yield of next-generation sequencing (NGS) in unexplained epilepsy is highly variable (10-50%). We sought to determine the diagnostic yield and clinical utility of NGS in children with unexplained epilepsy that is accompanied by neurodevelopmental delays and/or is medically intractable. A 5-year retrospective review was conducted at the American University of Beirut Medical Center to identify children who underwent whole exome sequencing (WES) or whole genome sequencing (WGS). Data on patient demographics, neurodevelopment, seizures, and treatments were collected. Forty-nine children underwent NGS with an overall diagnostic rate of 68.9% (27/38 for WES, and 4/7 for WGS). Most children (42) had neurodevelopmental delays with (18) or without (24) refractory epilepsy, and only three had refractory epilepsy without delays. The diagnostic yield was 77.8% in consanguineous families (18), and 61.5% in non-consanguineous families (26); consanguinity information was not available for one family. Genetic test results led to anti-seizure medication optimization or dietary therapies in six children, with subsequent improvements in seizure control and neurodevelopmental trajectories. Not only is the diagnostic rate of NGS high in children with unexplained epilepsy and neurodevelopmental delays, but also genetic testing in this population may often lead to potentially life-altering interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40217411",
+    "pmid": "40217411",
+    "pmcid": "PMC11960234",
+    "doi": "10.1186/s42494-024-00194-z",
+    "year": "2025",
+    "first_publication_date": "2025-02-03",
+    "journal": "Acta epileptologica",
+    "title": "Advances in genetic developmental and epileptic encephalopathies with movement disorders.",
+    "abstract": "Genetic developmental and epileptic encephalopathies (DEE) are often associated with movement disorders. Accurate identification and classification of movement disorders are essential for management of these diseases. In this review, we describe the characteristics of various movement disorders associated with DEE and summarize the distribution of common DEE-related gene mutations reported in previous studies, aiming to provide references for the diagnosis and treatment of these disorders.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41026912",
+    "pmid": "41026912",
+    "pmcid": "PMC7619124",
+    "doi": "10.1152/physrev.00001.2024",
+    "year": "2026",
+    "first_publication_date": "2025-09-30",
+    "journal": "Physiological reviews",
+    "title": "The SLC-ome of membrane transport: from molecular discovery to physiology and clinical applications.",
+    "abstract": "Membrane transporters are essential for human health, mediating the movement of nutrients, electrolytes, metabolites, and other molecules across cellular and organellar membranes. Genes encoding these proteins account for approximately 5.2% of the human protein-coding genome. Nearly half of these belong to the solute carriers (SLC) supergroup, the largest class of membrane transport proteins, collectively termed the \"SLC-ome.\" The current SLC-ome comprises 464 SLCs organized into 76 SLC families, of which 24% (111 SLCs) remain orphan transporters with unknown or incompletely characterized function. An additional 52 SLC-like proteins bring the total to 516 membrane transport proteins. SLCs function as molecular gatekeepers, and their dysfunction contributes to a wide spectrum of human diseases, including cancer, diabetes, and immunological, cardiovascular, and neurodegenerative disorders. Pathological consequences of SLC defects include hypertension, hyperglycemia, hypercholesterolemia, nutritional deficiencies, metal ion imbalance, oxidative stress, and dysfunction of mitochondria, lysosomes, endoplasmic reticulum, and Golgi apparatus. In addition, genetic defects in SLCs are the cause of many rare diseases. Several SLCs require additional subunits to form functional heteromeric complexes, while others exhibit additional or alternative roles, such as acting as transceptors. In this review, we provide updated physiological, structural, mechanistic, and pharmacological insights for each of the 516 human SLC and SLC-like proteins. We also summarize their classification, structural architecture, transport mechanisms, and pharmaceutical relevance and present the most recent SLC gene nomenclature assignments approved by the HUGO Gene Nomenclature Committee (HGNC).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37414827",
+    "pmid": "37414827",
+    "pmcid": "PMC10449908",
+    "doi": "10.1038/s41416-023-02317-8",
+    "year": "2023",
+    "first_publication_date": "2023-07-06",
+    "journal": "British journal of cancer",
+    "title": "Radiogenomics: a key component of precision cancer medicine.",
+    "abstract": "Radiogenomics, focusing on the relationship between genomics and imaging phenotypes, has been widely applied to address tumour heterogeneity and predict immune responsiveness and progression. It is an inevitable consequence of current trends in precision medicine, as radiogenomics costs less than traditional genetic sequencing and provides access to whole-tumour information rather than limited biopsy specimens. By providing voxel-by-voxel genetic information, radiogenomics can allow tailored therapy targeting a complete, heterogeneous tumour or set of tumours. In addition to quantifying lesion characteristics, radiogenomics can also be used to distinguish benign from malignant entities, as well as patient characteristics, to better stratify patients according to disease risk, thereby enabling more precise imaging and screening. Here, we have characterised the radiogenomic application in precision medicine using a multi-omic approach. we outline the main applications of radiogenomics in diagnosis, treatment planning and evaluations in the field of oncology with the aim of developing quantitative and personalised medicine. Finally, we discuss the challenges in the field of radiogenomics and the scope and clinical applicability of these methods.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38203200",
+    "pmid": "38203200",
+    "pmcid": "PMC10779156",
+    "doi": "10.3390/ijms25010031",
+    "year": "2023",
+    "first_publication_date": "2023-12-19",
+    "journal": "International journal of molecular sciences",
+    "title": "Clinical and Genetic Features of Dravet Syndrome: A Prime Example of the Role of Precision Medicine in Genetic Epilepsy.",
+    "abstract": "Dravet syndrome (DS), also known as severe myoclonic epilepsy of infancy, is a rare and drug-resistant form of developmental and epileptic encephalopathies, which is both debilitating and challenging to manage, typically arising during the first year of life, with seizures often triggered by fever, infections, or vaccinations. It is characterized by frequent and prolonged seizures, developmental delays, and various other neurological and behavioral impairments. Most cases result from pathogenic mutations in the sodium voltage-gated channel alpha subunit 1 (SCN1A) gene, which encodes a critical voltage-gated sodium channel subunit involved in neuronal excitability. Precision medicine offers significant potential for improving DS diagnosis and treatment. Early genetic testing enables timely and accurate diagnosis. Advances in our understanding of DS's underlying genetic mechanisms and neurobiology have enabled the development of targeted therapies, such as gene therapy, offering more effective and less invasive treatment options for patients with DS. Targeted and gene therapies provide hope for more effective and personalized treatments. However, research into novel approaches remains in its early stages, and their clinical application remains to be seen. This review addresses the current understanding of clinical DS features, genetic involvement in DS development, and outcomes of novel DS therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "21593965",
+    "pmid": "21593965",
+    "pmcid": "PMC3086151",
+    "doi": "",
+    "year": "2008",
+    "first_publication_date": "2008-10-01",
+    "journal": "Indian journal of pharmacology",
+    "title": "Neuropharmacology.",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "abstract",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ARV1\" OR \"Developmental and epileptic encephalopathy 38\"",
+    "query.intr": "\"L-dopa\" OR \"Dopar\" OR \"Inbrija\" OR \"levodopa\" OR \"Brocadopa\" OR \"levodopum\" OR \"Dihydroxy-L-phenylalanine\" OR \"(2S)-2-amino-3-(3,4-dihydroxyphenyl)propanoic acid\" OR \"(-)-dopa\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "5de1645ff1e458c7d6fa92cdd351832c56d81fbca0ef6828b35b696269503bd0",
+   "fetched_at_utc": "2026-11-20T17:48:02Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

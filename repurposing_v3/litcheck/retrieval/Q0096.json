@@ -1,0 +1,434 @@
+{
+ "pair_id": "Q0096",
+ "gene": "NANS",
+ "intervention_id": "N:1231",
+ "intervention_name": "menadione",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9NR45",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase",
+    "N-acetylneuraminic acid phosphate synthase",
+    "Sialic acid phosphate synthase",
+    "Sialic acid synthase"
+   ],
+   "alternative_short": [
+    "NANS"
+   ],
+   "recommended": "N-acetylneuraminate-9-phosphate synthase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "SAS"
+  ],
+  "uniprot_disorders": [
+   "Spondyloepimetaphyseal dysplasia, Genevieve type"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28869",
+  "chebi_label": "menadione",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "NANS",
+   "N-acetylneuraminate-9-phosphate synthase",
+   "3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase",
+   "N-acetylneuraminic acid phosphate synthase",
+   "Sialic acid phosphate synthase",
+   "Sialic acid synthase"
+  ],
+  "intervention_terms": [
+   "menadione",
+   "Aquakay",
+   "Hemodal",
+   "Aquinone",
+   "Kappaxin",
+   "menadion",
+   "menaphthon",
+   "menaphthone",
+   "menaquinone"
+  ],
+  "condition_terms": [
+   "NANS",
+   "Spondyloepimetaphyseal dysplasia, Genevieve type"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"NANS\" OR \"N-acetylneuraminate-9-phosphate synthase\" OR \"3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase\" OR \"N-acetylneuraminic acid phosphate synthase\" OR \"Sialic acid phosphate synthase\" OR \"Sialic acid synthase\") AND TITLE_ABS:(\"menadione\" OR \"Aquakay\" OR \"Hemodal\" OR \"Aquinone\" OR \"Kappaxin\" OR \"menadion\" OR \"menaphthon\" OR \"menaphthone\" OR \"menaquinone\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "917bad0af00ad1a17a75baf914f2b719318d2eb4b0574708f5e70642fe369290",
+   "fetched_at_utc": "2026-11-20T17:54:22Z"
+  },
+  "q2": {
+   "query": "(\"NANS\" OR \"N-acetylneuraminate-9-phosphate synthase\" OR \"3-deoxy-D-glycero-D-galacto-nononate 9-phosphate synthase\" OR \"N-acetylneuraminic acid phosphate synthase\" OR \"Sialic acid phosphate synthase\" OR \"Sialic acid synthase\") AND (\"menadione\" OR \"Aquakay\" OR \"Hemodal\" OR \"Aquinone\" OR \"Kappaxin\" OR \"menadion\" OR \"menaphthon\" OR \"menaphthone\" OR \"menaquinone\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 16,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "94c01fd572e950ee40c3cec9ff7f0dd9ca9c8d72bfc885d78af4007b48df3fc8",
+   "fetched_at_utc": "2026-11-20T17:54:32Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41497495",
+    "pmid": "41497495",
+    "pmcid": "PMC12767191",
+    "doi": "10.1016/j.synbio.2025.08.002",
+    "year": "2025",
+    "first_publication_date": "2025-08-07",
+    "journal": "Synthetic and systems biotechnology",
+    "title": "Development and application of synthetic biology tools for improved production of human breast milk components.",
+    "abstract": "Human breast milk (HBM) is composed of various components that are crucial for providing essential nutrients and enhancing infant immune system. Recently, the synthesis of HBM components through microbial fermentation has garnered significant attention due to its potential to reduce production costs, simplify manufacturing processes, and mitigate environmental pollution. However, this approach results in low yield and is difficult to scale up at the industrial level. Therefore, various synthetic biology tools have been used to enhance the efficiency of HBM component synthesis. This review first summarizes several synthetic biology tools that may improve HBM component production. Next, we have summarized HBM component production using microbial cell factories. Finally, we have summarized the challenges and opportunities presented by the construction of cell factories for the synthesis of HBM using synthetic biology tools. This article therefore provides a general guide to the construction of microbial cell factories for HBM components.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37623572",
+    "pmid": "37623572",
+    "pmcid": "PMC10455844",
+    "doi": "10.3390/jof9080801",
+    "year": "2023",
+    "first_publication_date": "2023-07-29",
+    "journal": "Journal of fungi (Basel, Switzerland)",
+    "title": "ChsA, a Class Ⅱ Chitin Synthase, Contributes to Asexual Conidiation, Mycelial Morphology, Cell Wall Integrity, and the Production of Enzymes and Organic Acids in Aspergillus niger.",
+    "abstract": "Chitin synthases (CHSs) are vital enzymes for the synthesis of chitin and play important and differential roles in fungal development, cell wall integrity, environmental adaptation, virulence, and metabolism in fungi. However, except for ChsC, a class III CHS, little is known about the functions of CHSs in Aspergillus niger, an important fungus that is widely applied in the fermentation industry and food processing, as well as a spoilage fungus of food and a human pathogen. This study showed the important functions of ChsA, a class II CHS, in A. niger using multi-phenotypic and transcriptional analyses under various conditions. The deletion of chsA led to severe defects in conidiation on different media and resulted in the formation of smaller and less compact pellets with less septa in hyphal cells during submerged fermentation. Compared with the WT, the ΔchsA mutants exhibited less chitin content, reduced growth under the stresses of cell wall-disturbing and oxidative agents, more released protoplasts, a thicker conidial wall, decreased production of amylases, pectinases, cellulases, and malic acid, and increased citric acid production. However, ΔchsA mutants displayed insignificant changes in their sensitivity to osmotic agents and infection ability on apple. These findings concurred with the alteration in the transcript levels and enzymatic activities of some phenotype-related genes. Conclusively, ChsA is important for cell wall integrity and mycelial morphology, and acts as a positive regulator of conidiation, cellular responses to oxidative stresses, and the production of malic acid and some enzymes, but negatively regulates the citric acid production in A. niger.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32625486",
+    "pmid": "32625486",
+    "pmcid": "PMC7010012",
+    "doi": "10.2903/j.efsa.2017.4780",
+    "year": "2017",
+    "first_publication_date": "2017-05-22",
+    "journal": "EFSA journal. European Food Safety Authority",
+    "title": "Dietary reference values for vitamin K.",
+    "abstract": "Following a request from the European Commission, the EFSA Panel on Dietetic Products, Nutrition and Allergies (NDA) derives dietary reference values (DRVs) for vitamin K. In this Opinion, the Panel considers vitamin K to comprise both phylloquinone and menaquinones. The Panel considers that none of the biomarkers of vitamin K intake or status is suitable by itself to derive DRVs for vitamin K. Several health outcomes possibly associated with vitamin K intake were also considered but data could not be used to establish DRVs. The Panel considers that average requirements and population reference intakes for vitamin K cannot be derived for adults, infants and children, and therefore sets adequate intakes (AIs). The Panel considers that available evidence on occurrence, absorption, function and content in the body or organs of menaquinones is insufficient, and, therefore, sets AIs for phylloquinone only. Having assessed additional evidence available since 1993 in particular related to biomarkers, intake data and the factorial approach, which all are associated with considerable uncertainties, the Panel maintains the reference value proposed by the Scientific Committee for Food (SCF) in 1993. An AI of 1 μg phylloquinone/kg body weight per day is set for all age and sex population groups. Considering the respective reference body weights, AIs for phylloquinone are set at 70 μg/day for all adults including pregnant and lactating women, at 10 μg/day for infants aged 7-11 months, and between 12 μg/day for children aged 1-3 years and 65 μg/day for children aged 15-17 years.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29141976",
+    "pmid": "29141976",
+    "pmcid": "PMC5682995",
+    "doi": "10.3945/an.117.015578",
+    "year": "2017",
+    "first_publication_date": "2017-11-15",
+    "journal": "Advances in nutrition (Bethesda, Md.)",
+    "title": "25-Hydroxyvitamin D as a Biomarker of Vitamin D Status and Its Modeling to Inform Strategies for Prevention of Vitamin D Deficiency within the Population.",
+    "abstract": "There is substantial evidence that the prevalence of vitamin D deficiency is unacceptably high in the population, and this requires action from a public health perspective. Circulating 25-hydroxyvitamin D [25(OH)D] is a robust and reliable marker of vitamin D status and has been used by numerous agencies in the establishment of vitamin D dietary requirements and for population surveillance of vitamin D deficiency or inadequacy. In a wider context, modeling of serum 25(OH)D data and its contributory sources, namely dietary vitamin D supply and UVB availability, can inform our understanding of population vitamin D status. The aim of this review is to provide the current status of knowledge in relation to modeling of such vitamin D-relevant data. We begin by highlighting the importance of the measurement of 25(OH)D and its standardization, both of which have led to new key data on the prevalence of vitamin D deficiency and inadequacy in North America and Europe. We then overview how state-of-the-art modeling can be used to inform our understanding of the potential effect of ergocalciferol and 25(OH)D on vitamin D intake estimates and how meteorological data on UVB availability, when coupled with other key data, can help predict population serum 25(OH)D concentration, even accounting for seasonal fluctuations, and lastly, how these in silico approaches can help inform policymakers on strategic options on addressing low vitamin D status through food-based approaches and supplementation. The potential of exemplar food-based solutions will be highlighted, as will the possibility of synergies between vitamin D and other dairy food-based micronutrients, in relation to vitamin D status and bone health. Lastly, we will briefly consider the interactions between season and vitamin D supplements on vitamin D status and health.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37314331",
+    "pmid": "37314331",
+    "pmcid": "PMC10434189",
+    "doi": "10.1128/spectrum.04733-22",
+    "year": "2023",
+    "first_publication_date": "2023-06-14",
+    "journal": "Microbiology spectrum",
+    "title": "Iron Deficiency Modulates Metabolic Landscape of Bacteroidetes Promoting Its Resilience during Inflammation.",
+    "abstract": "Bacteria have to persist under low iron conditions in order to adapt to the nutritional immunity of a host. Since the knowledge of iron stimulon of Bacteroidetes is sparse, we examined oral (Porphyromonas gingivalis and Prevotella intermedia) and gut (Bacteroides thataiotaomicron) representatives for their ability to adapt to iron deplete and iron replete conditions. Our transcriptomics and comparative genomics analysis show that many iron-regulated mechanisms are conserved within the phylum. They include genes upregulated in low iron, as follows: fldA (flavodoxin), hmu (hemin uptake operon), and loci encoding ABC transporters. Downregulated genes were frd (ferredoxin), rbr (rubrerythrin), sdh (succinate dehydrogenase/fumarate reductase), vor (oxoglutarate oxidoreductase/dehydrogenase), and pfor (pyruvate:ferredoxin/flavodoxin oxidoreductase). Some genus-specific mechanisms, such as the sus of B. thetaiotaomicron coding for carbohydrate metabolism and the xusABC coding for xenosiderophore utilization were also identified. While all bacteria tested in our study had the nrfAH operon coding for nitrite reduction and were able to reduce nitrite levels present in culture media, the expression of the operon was iron dependent only in B. thetaiotaomicron. It is noteworthy that we identified a significant overlap between regulated genes found in our study and the B. thetaiotaomicron colitis study (W. Zhu, M. G. Winter, L. Spiga, E. R. Hughes et al., Cell Host Microbe 27:376-388, 2020, http://dx.doi.org/10.1016/j.chom.2020.01.010). Many of those commonly regulated genes were also iron regulated in the oral bacterial genera. Overall, this work points to iron being the master regulator enabling bacterial persistence in the host and paves the way for a more generalized investigation of the molecular mechanisms of iron homeostasis in Bacteroidetes. IMPORTANCE Bacteroidetes are an important group of anaerobic bacteria abundant both in the oral and gut microbiomes. Although iron is a required nutrient for most living organisms, the molecular mechanisms of adaptation to the changing levels of iron are not well known in this group of bacteria. We defined the iron stimulon of Bacteroidetes by examination of the transcriptomic response of Porphyromonas gingivalis and Prevotella intermedia (both belong to the oral microbiome) and Bacteroidetes thetaiotaomicron (belongs to the gut microbiome). Our results indicate that many of the iron-regulated operons are shared among the three genera. Furthermore, using bioinformatics analysis, we identified a significant overlap between our in vitro studies and transcriptomic data derived from a colitis study, thus underscoring the biological significance of our work. Defining the iron-dependent stimulon of Bacteroidetes can help to identify the molecular mechanisms of iron-dependent regulation as well as better understand the persistence of the anaerobes in the human host.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33419343",
+    "pmid": "33419343",
+    "pmcid": "PMC7768417",
+    "doi": "10.3390/microorganisms8122043",
+    "year": "2020",
+    "first_publication_date": "2020-12-20",
+    "journal": "Microorganisms",
+    "title": "Identification of Nitrogen Fixation Genes in Lactococcus Isolated from Maize Using Population Genomics and Machine Learning.",
+    "abstract": "Sierra Mixe maize is a landrace variety from Oaxaca, Mexico, that utilizes nitrogen derived from the atmosphere via an undefined nitrogen fixation mechanism. The diazotrophic microbiota associated with the plant's mucilaginous aerial root exudate composed of complex carbohydrates was previously identified and characterized by our group where we found 23 lactococci capable of biological nitrogen fixation (BNF) without containing any of the proposed essential genes for this trait (nifHDKENB). To determine the genes in Lactococcus associated with this phenotype, we selected 70 lactococci from the dairy industry that are not known to be diazotrophic to conduct a comparative population genomic analysis. This showed that the diazotrophic lactococcal genomes were distinctly different from the dairy isolates. Examining the pangenome followed by genome-wide association study and machine learning identified genes with the functions needed for BNF in the maize isolates that were absent from the dairy isolates. Many of the putative genes received an 'unknown' annotation, which led to the domain analysis of the 135 homologs. This revealed genes with molecular functions needed for BNF, including mucilage carbohydrate catabolism, glycan-mediated host adhesion, iron/siderophore utilization, and oxidation/reduction control. This is the first report of this pathway in this organism to underpin BNF. Consequently, we proposed a model needed for BNF in lactococci that plausibly accounts for BNF in the absence of the nif operon in this organism.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "21885482",
+    "pmid": "21885482",
+    "pmcid": "PMC3352272",
+    "doi": "10.1099/mic.0.052498-0",
+    "year": "2011",
+    "first_publication_date": "2011-09-01",
+    "journal": "Microbiology (Reading, England)",
+    "title": "Role of sialidase in glycoprotein utilization by Tannerella forsythia.",
+    "abstract": "The major bacterial pathogens associated with periodontitis include Tannerella forsythia. We previously discovered that sialic acid stimulates biofilm growth of T. forsythia, and that sialidase activity is key to utilization of sialoconjugate sugars and is involved in host-pathogen interactions in vitro. The aim of this work was to assess the influence of the NanH sialidase on initial biofilm adhesion and growth in experiments where the only source of sialic acid was sialoglycoproteins or human oral secretions. After showing that T. forsythia can utilize sialoglycoproteins for biofilm growth, we showed that growth and initial adhesion with sialylated mucin and fetuin were inhibited two- to threefold by the sialidase inhibitor oseltamivir. A similar reduction (three- to fourfold) was observed with a nanH mutant compared with the wild-type. Importantly, these data were replicated using clinically relevant serum and saliva samples as substrates. In addition, the ability of the nanH mutant to form biofilms on glycoprotein-coated surfaces could be restored by the addition of purified NanH, which we show is able to cleave sialic acid from the model glycoprotein fetuin and, much less efficiently, 9-O-acetylated bovine submaxillary mucin. These data show for the first time that glycoprotein-associated sialic acid is likely to be a key in vivo nutrient source for T. forsythia when growing in a biofilm, and suggest that sialidase inhibitors might be useful adjuncts in periodontal therapy.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "25001578",
+    "pmid": "25001578",
+    "pmcid": "PMC11113501",
+    "doi": "10.1007/s00018-014-1669-1",
+    "year": "2015",
+    "first_publication_date": "2014-07-08",
+    "journal": "Cellular and molecular life sciences : CMLS",
+    "title": "Neuraminidase-producing oral mitis group streptococci potentially contribute to influenza viral infection and reduction in antiviral efficacy of zanamivir.",
+    "abstract": "Influenza is a serious respiratory disease among immunocompromised individuals, such as the elderly, and its prevention is an urgent social issue. Influenza viruses rely on neuraminidase (NA) activity to release progeny viruses from infected cells and spreading the infection. NA is, therefore, an important target of anti-influenza drugs. A causal relationship between bacteria and influenza virus infection has not yet been established, however, a positive correlation between them has been reported. Thus, in this study, we examined the biological effects of oral mitis group streptococci, which are predominant constituents of human oral florae, on the release of influenza viruses. Among them, Streptococcus oralis ATCC 10557 and Streptococcus mitis ATCC 6249 were found to exhibit NA activity and their culture supernatants promoted the release of influenza virus and cell-to-cell spread of the infection. In addition, culture supernatants of these NA-producing oral bacteria increased viral M1 protein expression levels and cellular ERK activation. These effects were not observed with culture supernatants of Streptococcus sanguinis ATCC 10556 which lacks the ability to produce NA. Although the NA inhibitor zanamivir suppressed the release of progeny viruses from the infected cells, the viral release was restored upon the addition of culture supernatants of NA-producing S. oralis ATCC 10557 or S. mitis ATCC 6249. These findings suggest that an increase in the number of NA-producing oral bacteria could elevate the risk of and exacerbate the influenza infection, hampering the efficacy of viral NA inhibitor drugs.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39099617",
+    "pmid": "39099617",
+    "pmcid": "PMC11294871",
+    "doi": "10.2903/j.efsa.2024.8953",
+    "year": "2024",
+    "first_publication_date": "2024-08-02",
+    "journal": "EFSA journal. European Food Safety Authority",
+    "title": "Scientific opinion on the tolerable upper intake level for vitamin E.",
+    "abstract": "Following a request from the European Commission, the EFSA Panel on Nutrition, Novel Foods and Food Allergens (NDA) was asked to deliver a scientific opinion on the revision of the tolerable upper intake level (UL) for vitamin E. As α-tocopherol is recognised as the only essential form of vitamin E, the Panel restricted its evaluation to α-tocopherol. Systematic reviews of the literature were conducted to assess evidence on priority adverse health effects of excess intake of vitamin E, namely risk of impaired coagulation and bleeding, cardiovascular disease and prostate cancer. The effect on blood clotting and associated increased risk of bleeding is considered as the critical effect to establish an UL for vitamin E. No new evidence has been published that could improve the characterisation of a dose-response. The ULs for vitamin E from all dietary sources, which were previously established by the Scientific Committee on Food, are retained for all population groups, i.e. 300 mg/day for adults, including pregnant and lactating women, 100 mg/day for children aged 1-3 years, 120 mg/day for 4-6 years, 160 mg/day for 7-10 years, 220 mg/day for 11-14 years and 260 mg/day for 15-17 years. A UL of 50 mg/day is established for infants aged 4-6 months and a UL of 60 mg/day for infants aged 7-11 months. ULs apply to all stereoisomeric forms of α-tocopherol. ULs do not apply to individuals receiving anticoagulant or antiplatelet medications (e.g. aspirin), to patients on secondary prevention for CVD or to patients with vitamin K malabsorption syndromes. It is unlikely that the ULs for vitamin E are exceeded in European populations, except for regular users of food supplements containing high doses of vitamin E.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26890609",
+    "pmid": "26890609",
+    "pmcid": "PMC4758666",
+    "doi": "10.1371/journal.pntd.0004403",
+    "year": "2016",
+    "first_publication_date": "2016-02-18",
+    "journal": "PLoS neglected tropical diseases",
+    "title": "What Makes a Bacterial Species Pathogenic?:Comparative Genomic Analysis of the Genus Leptospira.",
+    "abstract": "Leptospirosis, caused by spirochetes of the genus Leptospira, is a globally widespread, neglected and emerging zoonotic disease. While whole genome analysis of individual pathogenic, intermediately pathogenic and saprophytic Leptospira species has been reported, comprehensive cross-species genomic comparison of all known species of infectious and non-infectious Leptospira, with the goal of identifying genes related to pathogenesis and mammalian host adaptation, remains a key gap in the field. Infectious Leptospira, comprised of pathogenic and intermediately pathogenic Leptospira, evolutionarily diverged from non-infectious, saprophytic Leptospira, as demonstrated by the following computational biology analyses: 1) the definitive taxonomy and evolutionary relatedness among all known Leptospira species; 2) genomically-predicted metabolic reconstructions that indicate novel adaptation of infectious Leptospira to mammals, including sialic acid biosynthesis, pathogen-specific porphyrin metabolism and the first-time demonstration of cobalamin (B12) autotrophy as a bacterial virulence factor; 3) CRISPR/Cas systems demonstrated only to be present in pathogenic Leptospira, suggesting a potential mechanism for this clade's refractoriness to gene targeting; 4) finding Leptospira pathogen-specific specialized protein secretion systems; 5) novel virulence-related genes/gene families such as the Virulence Modifying (VM) (PF07598 paralogs) proteins and pathogen-specific adhesins; 6) discovery of novel, pathogen-specific protein modification and secretion mechanisms including unique lipoprotein signal peptide motifs, Sec-independent twin arginine protein secretion motifs, and the absence of certain canonical signal recognition particle proteins from all Leptospira; and 7) and demonstration of infectious Leptospira-specific signal-responsive gene expression, motility and chemotaxis systems. By identifying large scale changes in infectious (pathogenic and intermediately pathogenic) vs. non-infectious Leptospira, this work provides new insights into the evolution of a genus of bacterial pathogens. This work will be a comprehensive roadmap for understanding leptospirosis pathogenesis. More generally, it provides new insights into mechanisms by which bacterial pathogens adapt to mammalian hosts.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "10477312",
+    "pmid": "10477312",
+    "pmcid": "PMC103750",
+    "doi": "10.1128/mmbr.63.3.675-707.1999",
+    "year": "1999",
+    "first_publication_date": "1999-09-01",
+    "journal": "Microbiology and molecular biology reviews : MMBR",
+    "title": "Helicobacter pylori physiology predicted from genomic comparison of two strains.",
+    "abstract": "Helicobacter pylori is a gram-negative bacteria which colonizes the gastric mucosa of humans and is implicated in a wide range of gastroduodenal diseases. This paper reviews the physiology of this bacterium as predicted from the sequenced genomes of two unrelated strains and reconciles these predictions with the literature. In general, the predicted capabilities are in good agreement with reported experimental observations. H. pylori is limited in carbohydrate utilization and will use amino acids, for which it has transporter systems, as sources of carbon. Energy can be generated by fermentation, and the bacterium possesses components necessary for both aerobic and anaerobic respiration. Sulfur metabolism is limited, whereas nitrogen metabolism is extensive. There is active uptake of DNA via transformation and ample restriction-modification activities. The cell contains numerous outer membrane proteins, some of which are porins or involved in iron uptake. Some of these outer membrane proteins and the lipopolysaccharide may be regulated by a slipped-strand repair mechanism which probably results in phase variation and plays a role in colonization. In contrast to a commonly held belief that H. pylori is a very diverse species, few differences were predicted in the physiology of these two unrelated strains, indicating that host and environmental factors probably play a significant role in the outcome of H. pylori-related disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "4149880",
+    "pmid": "4149880",
+    "pmcid": "PMC246580",
+    "doi": "10.1128/jb.117.3.1017-1022.1974",
+    "year": "1974",
+    "first_publication_date": "1974-03-01",
+    "journal": "Journal of bacteriology",
+    "title": "Alpha-alpha'-dipyridyl or ortho-phenanthroline stimulation of the soluble reduced nicotinamide adenine dinucleotide oxidase from Bacillus subtilis spores and dipicolinic acid inhibition of the stimulated enzymes.",
+    "abstract": "Soluble reduced nicotinamide adenine dinucleotide oxidase activity in extracts of Bacillus subtilis spores was stimulated by the addition of not only flavine mononucleotide (FMN) or flavine adenine dinucleotide (FAD) but also alpha-alpha'-dipyridyl or o-phenanthroline. These chelating agents showed stronger effect on the enzyme from spores than on that from vegetative cells. Activity stimulated by alpha-alpha'-dipyridyl or o-phenanthroline was inhibited by atabrine or dipicolinic acid, whereas FMN or FAD stimulation was inhibited only by atabrine.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7090633",
+    "pmid": "",
+    "pmcid": "PMC7090633",
+    "doi": "",
+    "year": "2017",
+    "first_publication_date": "2017-01-01",
+    "journal": "Biospektrum : Zeitschrift der Gesellschaft fur Biologishe Chemie (GBCH) und der Vereinigung fur Allgemeine und Angewandte Mikrobiologie (VAAM)",
+    "title": "Abstractbook of the Joint Conference 2017 of the DGHM & VAAM: Microbiology and Infection",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "3032796",
+    "pmid": "3032796",
+    "pmcid": "PMC260463",
+    "doi": "10.1128/iai.55.5.1029-1036.1987",
+    "year": "1987",
+    "first_publication_date": "1987-05-01",
+    "journal": "Infection and immunity",
+    "title": "Role of high-avidity binding of human neutrophil myeloperoxidase in the killing of Actinobacillus actinomycetemcomitans.",
+    "abstract": "The binding of the neutrophil enzyme myeloperoxidase (MPO) to microbial surfaces is believed to be the first step in its microbicidal activity. The MPO-H2O2-Cl- system is responsible for most oxidative killing of Actinobacillus actinomycetemcomitans by human neutrophils. There appear to be three forms of MPO (MPO I, II, and III), all of which can kill this organism in the presence of H2O2 and chloride. In this study, we characterized the binding of native human neutrophil MPO to A. actinomycetemcomitans by an elution procedure dependent on the cationic detergent cetyltrimethylammonium bromide. Binding of native MPO was rapid and reached apparent equilibrium within 1 min. A proportion of binding under equilibrium conditions was saturable and highly avid, with a capacity of 4,500 sites per cell and a dissociation constant of 7.9 X 10(-10) M. At equal protein concentrations, more MPO III bound than MPO II, and more MPO II bound than MPO I. The high-avidity interaction was inhibitable with yeast mannan and with the serotype-defining mannan of A. actinomycetemcomitans. Binding was also partially reversible with yeast mannan. MPO bound to the high-avidity sites did not oxidize guaiacol but oxidized chloride, as detected by the chlorination of taurine. MPO bound to the high-avidity sites was incapable of killing A. actinomycetemcomitans alone in the presence of H2O2 and Cl-, but potentiated killing when sufficient additional MPO was provided. The killing of A. actinomycetemcomitans by the MPO-H2O2-Cl- system was inhibited by yeast mannan and a serotype-defining mannan of A. actinomycetemcomitans. We conclude that high-avidity binding of MPO to the surface of A. actinomycetemcomitans is a mannan-specific interaction and that MPO bound to the high-avidity sites is essential but not alone sufficient to kill A. actinomycetemcomitans.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, U.S. Gov't, P.H.S.",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "22982179",
+    "pmid": "22982179",
+    "pmcid": "PMC3679193",
+    "doi": "10.1016/j.preteyeres.2012.08.004",
+    "year": "2013",
+    "first_publication_date": "2012-09-11",
+    "journal": "Progress in retinal and eye research",
+    "title": "Role of the retinal vascular endothelial cell in ocular disease.",
+    "abstract": "Retinal endothelial cells line the arborizing microvasculature that supplies and drains the neural retina. The anatomical and physiological characteristics of these endothelial cells are consistent with nutritional requirements and protection of a tissue critical to vision. On the one hand, the endothelium must ensure the supply of oxygen and other nutrients to the metabolically active retina, and allow access to circulating cells that maintain the vasculature or survey the retina for the presence of potential pathogens. On the other hand, the endothelium contributes to the blood-retinal barrier that protects the retina by excluding circulating molecular toxins, microorganisms, and pro-inflammatory leukocytes. Features required to fulfill these functions may also predispose to disease processes, such as retinal vascular leakage and neovascularization, and trafficking of microbes and inflammatory cells. Thus, the retinal endothelial cell is a key participant in retinal ischemic vasculopathies that include diabetic retinopathy and retinopathy of prematurity, and retinal inflammation or infection, as occurs in posterior uveitis. Using gene expression and proteomic profiling, it has been possible to explore the molecular phenotype of the human retinal endothelial cell and contribute to understanding of the pathogenesis of these diseases. In addition to providing support for the involvement of well-characterized endothelial molecules, profiling has the power to identify new players in retinal pathologies. Findings may have implications for the design of new biological therapies. Additional progress in this field is anticipated as other technologies, including epigenetic profiling methods, whole transcriptome shotgun sequencing, and metabolomics, are used to study the human retinal endothelial cell.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"NANS\" OR \"Spondyloepimetaphyseal dysplasia, Genevieve type\"",
+    "query.intr": "\"menadione\" OR \"Aquakay\" OR \"Hemodal\" OR \"Aquinone\" OR \"Kappaxin\" OR \"menadion\" OR \"menaphthon\" OR \"menaphthone\" OR \"menaquinone\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "ed8096dab0d33c93c4b0b724616a0e95d9033055841454ea12ad96f96fde22e0",
+   "fetched_at_utc": "2026-11-20T17:54:32Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

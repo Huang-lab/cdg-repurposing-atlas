@@ -1,0 +1,140 @@
+{
+ "pair_id": "Q0264",
+ "gene": "UGP2",
+ "intervention_id": "N:588",
+ "intervention_name": "9-cis-retinol",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q16851",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "UDP-glucose pyrophosphorylase"
+   ],
+   "alternative_short": [
+    "UDPGP",
+    "UGPase"
+   ],
+   "recommended": "UTP--glucose-1-phosphate uridylyltransferase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "UGP1"
+  ],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 83"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:78272",
+  "chebi_label": "9-cis-retinol",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "UGP2",
+   "UTP--glucose-1-phosphate uridylyltransferase",
+   "UGP1",
+   "UDP-glucose pyrophosphorylase",
+   "UDPGP",
+   "UGPase"
+  ],
+  "intervention_terms": [
+   "9-cis-retinol",
+   "zuretinol",
+   "(9cis)-retinol",
+   "Retinol, 9-cis-",
+   "9-cis-vitamin a alcohol",
+   "(2E,4E,6Z,8E)-3,7-dimethyl-9-(2,6,6-trimethylcyclohex-1-en-1-yl)nona-2,4,6,8-tetraen-1-ol"
+  ],
+  "condition_terms": [
+   "UGP2",
+   "Developmental and epileptic encephalopathy 83"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"UGP2\" OR \"UTP--glucose-1-phosphate uridylyltransferase\" OR \"UGP1\" OR \"UDP-glucose pyrophosphorylase\" OR \"UDPGP\" OR \"UGPase\") AND TITLE_ABS:(\"9-cis-retinol\" OR \"zuretinol\" OR \"(9cis)-retinol\" OR \"Retinol, 9-cis-\" OR \"9-cis-vitamin a alcohol\" OR \"(2E,4E,6Z,8E)-3,7-dimethyl-9-(2,6,6-trimethylcyclohex-1-en-1-yl)nona-2,4,6,8-tetraen-1-ol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "537b47d17858c0f181e7527a14f42595a9a8b13305251b392d54f1675f9c7c56",
+   "fetched_at_utc": "2026-11-20T18:05:03Z"
+  },
+  "q2": {
+   "query": "(\"UGP2\" OR \"UTP--glucose-1-phosphate uridylyltransferase\" OR \"UGP1\" OR \"UDP-glucose pyrophosphorylase\" OR \"UDPGP\" OR \"UGPase\") AND (\"9-cis-retinol\" OR \"zuretinol\" OR \"(9cis)-retinol\" OR \"Retinol, 9-cis-\" OR \"9-cis-vitamin a alcohol\" OR \"(2E,4E,6Z,8E)-3,7-dimethyl-9-(2,6,6-trimethylcyclohex-1-en-1-yl)nona-2,4,6,8-tetraen-1-ol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "a69b43759d89d80685363d930a8247dcf7bc76369ebc8ae75339c0d3eee1467d",
+   "fetched_at_utc": "2026-11-20T18:05:03Z"
+  },
+  "n_records": 1,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26487969",
+    "pmid": "26487969",
+    "pmcid": "PMC4607824",
+    "doi": "10.7497/j.issn.2095-3941.2015.0010",
+    "year": "2015",
+    "first_publication_date": "2015-09-01",
+    "journal": "Cancer biology & medicine",
+    "title": "Quantitative proteomic analysis for high-throughput screening of differential glycoproteins in hepatocellular carcinoma serum.",
+    "abstract": "Objective Hepatocellular carcinoma (HCC) is a leading cause of cancer-related deaths. Novel serum biomarkers are required to increase the sensitivity and specificity of serum screening for early HCC diagnosis. This study employed a quantitative proteomic strategy to analyze the differential expression of serum glycoproteins between HCC and normal control serum samples. Methods Lectin affinity chromatography (LAC) was used to enrich glycoproteins from the serum samples. Quantitative mass spectrometric analysis combined with stable isotope dimethyl labeling and 2D liquid chromatography (LC) separations were performed to examine the differential levels of the detected proteins between HCC and control serum samples. Western blot was used to analyze the differential expression levels of the three serum proteins. Results A total of 2,280 protein groups were identified in the serum samples from HCC patients by using the 2D LC-MS/MS method. Up to 36 proteins were up-regulated in the HCC serum, whereas 19 proteins were down-regulated. Three differential glycoproteins, namely, fibrinogen gamma chain (FGG), FOS-like antigen 2 (FOSL2), and α-1,6-mannosylglycoprotein 6-β-N-acetylglucosaminyltransferase B (MGAT5B) were validated by Western blot. All these three proteins were up-regulated in the HCC serum samples. Conclusion A quantitative glycoproteomic method was established and proven useful to determine potential novel biomarkers for HCC.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"UGP2\" OR \"Developmental and epileptic encephalopathy 83\"",
+    "query.intr": "\"9-cis-retinol\" OR \"zuretinol\" OR \"(9cis)-retinol\" OR \"Retinol, 9-cis-\" OR \"9-cis-vitamin a alcohol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a9967401ce9e745a25e8d76ba7c3ce8b8e757c1d8b7a6b394792cb7270fab932",
+   "fetched_at_utc": "2026-11-20T18:05:04Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "(2E,4E,6Z,8E)-3,7-dimethyl-9-(2,6,6-trimethylcyclohex-1-en-1-yl)nona-2,4,6,8-tetraen-1-ol",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

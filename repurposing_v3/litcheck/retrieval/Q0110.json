@@ -1,0 +1,111 @@
+{
+ "pair_id": "Q0110",
+ "gene": "B3GALNT2",
+ "intervention_id": "N:508",
+ "intervention_name": "5-hydroxy-L-tryptophan",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q8NCR0",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Beta-1,3-N-acetylgalactosaminyltransferase II"
+   ],
+   "alternative_short": [],
+   "recommended": "UDP-GalNAc:beta-1,3-N-acetylgalactosaminyltransferase 2",
+   "recommended_short": [
+    "Beta-1,3-GalNAc-T2"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A11"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17780",
+  "chebi_label": "5-hydroxy-L-tryptophan",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "B3GALNT2",
+   "UDP-GalNAc:beta-1,3-N-acetylgalactosaminyltransferase 2",
+   "Beta-1,3-GalNAc-T2",
+   "Beta-1,3-N-acetylgalactosaminyltransferase II"
+  ],
+  "intervention_terms": [
+   "5-hydroxy-L-tryptophan",
+   "oxitriptan",
+   "Levothym",
+   "Tript-OH",
+   "Cincofarm",
+   "Levotonine",
+   "Dl-oxitriptan",
+   "Dl-hydroxytryptophan",
+   "(2S)-2-amino-3-(5-hydroxy-1H-indol-3-yl)propanoic acid"
+  ],
+  "condition_terms": [
+   "B3GALNT2",
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A11"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"B3GALNT2\" OR \"UDP-GalNAc:beta-1,3-N-acetylgalactosaminyltransferase 2\" OR \"Beta-1,3-GalNAc-T2\" OR \"Beta-1,3-N-acetylgalactosaminyltransferase II\") AND TITLE_ABS:(\"5-hydroxy-L-tryptophan\" OR \"oxitriptan\" OR \"Levothym\" OR \"Tript-OH\" OR \"Cincofarm\" OR \"Levotonine\" OR \"Dl-oxitriptan\" OR \"Dl-hydroxytryptophan\" OR \"(2S)-2-amino-3-(5-hydroxy-1H-indol-3-yl)propanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "58f806836db39046781b2a1ae675a039b06bc309c52eda7e2cb929cffe9f864e",
+   "fetched_at_utc": "2026-11-20T17:55:32Z"
+  },
+  "q2": {
+   "query": "(\"B3GALNT2\" OR \"UDP-GalNAc:beta-1,3-N-acetylgalactosaminyltransferase 2\" OR \"Beta-1,3-GalNAc-T2\" OR \"Beta-1,3-N-acetylgalactosaminyltransferase II\") AND (\"5-hydroxy-L-tryptophan\" OR \"oxitriptan\" OR \"Levothym\" OR \"Tript-OH\" OR \"Cincofarm\" OR \"Levotonine\" OR \"Dl-oxitriptan\" OR \"Dl-hydroxytryptophan\" OR \"(2S)-2-amino-3-(5-hydroxy-1H-indol-3-yl)propanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "829fd2498f809d0b338c9ba21d872549d3bc1cc0176a5751fdc352c9ffef7b3f",
+   "fetched_at_utc": "2026-11-20T17:55:32Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"B3GALNT2\" OR \"Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A11\"",
+    "query.intr": "\"5-hydroxy-L-tryptophan\" OR \"oxitriptan\" OR \"Levothym\" OR \"Tript-OH\" OR \"Cincofarm\" OR \"Levotonine\" OR \"Dl-oxitriptan\" OR \"Dl-hydroxytryptophan\" OR \"(2S)-2-amino-3-(5-hydroxy-1H-indol-3-yl)propanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "dc998950ed0e9ef7bb333e51cb0808e364dd6dbe791641fc559ce51f712fe46d",
+   "fetched_at_utc": "2026-11-20T17:55:33Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

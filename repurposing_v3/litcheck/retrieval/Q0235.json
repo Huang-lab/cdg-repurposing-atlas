@@ -1,0 +1,105 @@
+{
+ "pair_id": "Q0235",
+ "gene": "PIGT",
+ "intervention_id": "N:690",
+ "intervention_name": "L-2-aminoadipate(2−)",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q969N2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Phosphatidylinositol-glycan biosynthesis class T protein"
+   ],
+   "alternative_short": [],
+   "recommended": "GPI-anchor transamidase component PIGT",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Multiple congenital anomalies-hypotonia-seizures syndrome 3",
+   "Paroxysmal nocturnal hemoglobinuria 2"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:17082",
+  "chebi_label": "L-2-aminoadipate(2-)",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGT",
+   "GPI-anchor transamidase component PIGT",
+   "Phosphatidylinositol-glycan biosynthesis class T protein"
+  ],
+  "intervention_terms": [
+   "L-2-aminoadipate(2−)",
+   "L-2-aminoadipate",
+   "L-2-aminoadipate(2-)",
+   "(2S)-2-aminohexanedioate"
+  ],
+  "condition_terms": [
+   "PIGT",
+   "Multiple congenital anomalies-hypotonia-seizures syndrome 3",
+   "Paroxysmal nocturnal hemoglobinuria 2"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGT\" OR \"GPI-anchor transamidase component PIGT\" OR \"Phosphatidylinositol-glycan biosynthesis class T protein\") AND TITLE_ABS:(\"L-2-aminoadipate(2−)\" OR \"L-2-aminoadipate\" OR \"L-2-aminoadipate(2-)\" OR \"(2S)-2-aminohexanedioate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "0809872457d5a31127715e2077f6bc6d905066f70c37f834bc38519cbc633f21",
+   "fetched_at_utc": "2026-11-20T17:46:08Z"
+  },
+  "q2": {
+   "query": "(\"PIGT\" OR \"GPI-anchor transamidase component PIGT\" OR \"Phosphatidylinositol-glycan biosynthesis class T protein\") AND (\"L-2-aminoadipate(2−)\" OR \"L-2-aminoadipate\" OR \"L-2-aminoadipate(2-)\" OR \"(2S)-2-aminohexanedioate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "772a03279ff1b00bdd5ec61c99731c42c44d652206dbbc267a43dffd489879ec",
+   "fetched_at_utc": "2026-11-20T17:46:10Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGT\" OR \"Multiple congenital anomalies-hypotonia-seizures syndrome 3\" OR \"Paroxysmal nocturnal hemoglobinuria 2\"",
+    "query.intr": "\"L-2-aminoadipate(2−)\" OR \"L-2-aminoadipate\" OR \"L-2-aminoadipate(2-)\" OR \"(2S)-2-aminohexanedioate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "e711e6d3c6d90637e4fc1f0bec4942cd63c08a9d768f9ca43dad2ccde72979f2",
+   "fetched_at_utc": "2026-11-20T17:46:10Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

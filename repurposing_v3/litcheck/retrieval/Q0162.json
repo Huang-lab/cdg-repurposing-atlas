@@ -1,0 +1,425 @@
+{
+ "pair_id": "Q0162",
+ "gene": "TUSC3",
+ "intervention_id": "N:1444",
+ "intervention_name": "selenium atom",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q13454",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Magnesium uptake/transporter TUSC3",
+    "Protein N33",
+    "Tumor suppressor candidate 3"
+   ],
+   "alternative_short": [],
+   "recommended": "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3",
+   "recommended_short": [
+    "Oligosaccharyl transferase subunit TUSC3"
+   ]
+  },
+  "gene_synonyms": [
+   "N33"
+  ],
+  "uniprot_disorders": [
+   "Intellectual developmental disorder, autosomal recessive 7"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:27568",
+  "chebi_label": "selenium atom",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TUSC3",
+   "Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3",
+   "Oligosaccharyl transferase subunit TUSC3",
+   "Magnesium uptake/transporter TUSC3",
+   "Protein N33",
+   "Tumor suppressor candidate 3"
+  ],
+  "intervention_terms": [
+   "selenium atom",
+   "selenium",
+   "Selen",
+   "selenio",
+   "B-traxim se",
+   "Selsaf 2000"
+  ],
+  "condition_terms": [
+   "TUSC3",
+   "Intellectual developmental disorder, autosomal recessive 7"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TUSC3\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3\" OR \"Oligosaccharyl transferase subunit TUSC3\" OR \"Magnesium uptake/transporter TUSC3\" OR \"Protein N33\" OR \"Tumor suppressor candidate 3\") AND TITLE_ABS:(\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "88d512defb9d7e878692d9cfed4e47e19b706366a323e5fe56b58f70556aee85",
+   "fetched_at_utc": "2026-11-20T17:57:59Z"
+  },
+  "q2": {
+   "query": "(\"TUSC3\" OR \"Dolichyl-diphosphooligosaccharide--protein glycosyltransferase subunit TUSC3\" OR \"Oligosaccharyl transferase subunit TUSC3\" OR \"Magnesium uptake/transporter TUSC3\" OR \"Protein N33\" OR \"Tumor suppressor candidate 3\") AND (\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 23,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "d6a539e767b7a3c9b340ced565043dbbdd709dd621488e34ff23b3e2aa66074f",
+   "fetched_at_utc": "2026-11-20T17:58:07Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40595094",
+    "pmid": "40595094",
+    "pmcid": "PMC12216871",
+    "doi": "10.1038/s41598-025-07745-5",
+    "year": "2025",
+    "first_publication_date": "2025-07-01",
+    "journal": "Scientific reports",
+    "title": "Endoplasmic reticulum stress involved in age-related nuclear cataract induced by sodium selenite.",
+    "abstract": "The proteomics were used to investigate the mechanism of sodium selenite causing age-related nuclear cataract in rats. Four pregnant Sprague-Dawley rats were selected, and the neonatal rats were randomly divided into three groups after natural delivery. The rats received subcutaneous injection of sodium selenite in LSe (10 µmol/kg·b.w) and HSe (20 µmol/kg·b.w) group, the rats received equal volume of normal saline in the control group. On postnatal day 21, these rats were sacrificed. Total proteins were extracted from lens tissues for proteomic analysis. Hematoxylin-eosin staining was used to determine the lens lesions. Immunohistochemistry staining and Western blot were used to verify the key proteins. In this study, the cataracts were observed in LSe and HSe group. In the control group, lens epithelial cells (LECs) were lined up with the same morphology, the lens fibers were arranged tightly and neatly. The base of LECs was closely connected with the lens fibers. In LSe and HSe group, the morphology of LECs were irregular, the lens fibers were disordered, vesicles and water cracks were observed within the fiberboard. Proteomic analysis identified 104 differentially expressed proteins (57 up-regulated and 47 down-regulated proteins), which were of great significance for the development of age-related nuclear cataract. KEGG pathway enrichment analysis revealed that protein processing in endoplasmic reticulum pathway was significantly enriched in the HSe group. According to the betweenness centrality, PPI network shown that Hspa5 was the hub protein, which was crucial for understanding and treating age-related nuclear cataract. Immunohistochemistry staining results showed the Hspa5, Manf and Calr were significantly up-regulated in LSe and HSe group. Western blot results showed the Hspa5 and Calr were significantly up-regulated in LSe and HSe group, which were consistent with our proteomic results. In conclusion, moderate sodium selenite induced endoplasmic reticulum stress, and led to age-related nuclear cataract of rats, in which Hspa5 played a key role.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40413286",
+    "pmid": "40413286",
+    "pmcid": "PMC12103375",
+    "doi": "10.1007/s00011-025-02041-4",
+    "year": "2025",
+    "first_publication_date": "2025-05-24",
+    "journal": "Inflammation research : official journal of the European Histamine Research Society ... [et al.]",
+    "title": "Lipopolysaccharide induces retention of E-cadherin in the endoplasmic reticulum and promotes hybrid epithelial-to-mesenchymal transition of human embryonic stem cells-derived expandable lung epithelial cells.",
+    "abstract": "Background Lipopolysaccharide (LPS)-induced inflammation of lung tissues triggers irreversible alterations in the lung parenchyma, leading to fibrosis and pulmonary dysfunction. While the molecular and cellular responses of immune and connective tissue cells in the lungs are well characterized, the specific epithelial response remains unclear due to the lack of representative cell models. Recently, we introduced human embryonic stem cell-derived expandable lung epithelial (ELEP) cells as a novel model for studying lung injury and regeneration. Methods ELEPs were derived from the CCTL 14 human embryonic stem cell line through activin A-mediated endoderm specification, followed by further induction toward pulmonary epithelium using FGF2 and EGF. ELEPs exhibit a high proliferation rate and express key structural and molecular markers of alveolar progenitors, such as NKX2-1. The effects of Escherichia coli LPS serotype O55:B5 on the phenotype and molecular signaling of ELEPs were analyzed using viability and migration assays, mRNA and protein levels were determined by qRT-PCR, western blotting, and immunofluorescent microscopy. Results We demonstrated that purified LPS induces features of a hybrid epithelial-to-mesenchymal transition in pluripotent stem cell-derived ELEPs, triggers the unfolded protein response, and upregulates intracellular β-catenin level through retention of E-cadherin within the endoplasmic reticulum. Conclusions Human embryonic stem cell-derived ELEPs provide a biologically relevant, non-cancerous lung cell model to investigate molecular responses to inflammatory stimuli and address epithelial plasticity. This approach offers novel insights into the fine molecular processes underlying lung injury and repair.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42298579",
+    "pmid": "42298579",
+    "pmcid": "PMC13505025",
+    "doi": "10.1186/s12986-026-01147-8",
+    "year": "2026",
+    "first_publication_date": "2026-06-15",
+    "journal": "Nutrition & metabolism",
+    "title": "The nutrigenomic-epigenetic axis in cancer: from dietary bioactives to precision oncology.",
+    "abstract": "Cancer development and progression are increasingly understood to arise from dynamic interactions between genetic alterations and environmentally driven epigenetic regulation, with dietary exposures representing one of the most biologically influential and modifiable factors. Given the expanding evidence linking nutrition to epigenomic remodeling, a comprehensive synthesis of how specific dietary components influence cancer-relevant epigenetic mechanisms is needed to clarify their preventive and therapeutic relevance. This review brings together mechanistic, epidemiologic, and translational findings to delineate the effects of bioactive dietary constituents, including polyphenols, isoflavones, carotenoids, folate, zinc, vitamin D, sulfur-containing phytochemicals, and microbiome-derived short-chain fatty acids, on DNA methylation, histone modifications, chromatin accessibility, and non-coding RNA regulation. Across these domains, consistent patterns emerge: compounds such as epigallocatechin-3-gallate, resveratrol, quercetin, genistein, and sulforaphane have been shown in preclinical studies to inhibit DNA methyltransferases, modulate histone acetylation and methylation, reprogram microRNA networks, and promote tumor-suppressive transcriptional states; dietary patterns rich in cruciferous vegetables, green tea, grapes, whole grains, marine-derived polyunsaturated fatty acids, and fermentable fibers correlate with reduced cancer incidence; and pro-inflammatory diets high in red meat, processed foods, and added sugars are associated with oxidative stress, inflammation-associated DNA damage, and epigenetic dysregulation. Emerging evidence also highlights the roles of gut microbial metabolites such as butyrate, caloric restriction, and ketogenic regimens in shaping tumor immunometabolism through epigenetically active intermediates, while germline polymorphisms and tumor-intrinsic epigenetic heterogeneity contribute to inter-individual variability in dietary responsiveness. These insights position nutrition as a mechanistically coherent regulator of the cancer epigenome with implications for prevention, prognosis, and integrative oncology, underscoring the need for biomarker-guided dietary interventions and rigorously designed clinical studies to determine the therapeutic potential of personalized nutritional epigenetics.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32971745",
+    "pmid": "32971745",
+    "pmcid": "PMC7563561",
+    "doi": "10.3390/cells9092138",
+    "year": "2020",
+    "first_publication_date": "2020-09-22",
+    "journal": "Cells",
+    "title": "Oxidoreductases in Glycoprotein Glycosylation, Folding, and ERAD.",
+    "abstract": "N-linked glycosylation and sugar chain processing, as well as disulfide bond formation, are among the most common post-translational protein modifications taking place in the endoplasmic reticulum (ER). They are essential modifications that are required for membrane and secretory proteins to achieve their correct folding and native structure. Several oxidoreductases responsible for disulfide bond formation, isomerization, and reduction have been shown to form stable, functional complexes with enzymes and chaperones that are involved in the initial addition of an N-glycan and in folding and quality control of the glycoproteins. Some of these oxidoreductases are selenoproteins. Recent studies also implicate glycan machinery-oxidoreductase complexes in the recognition and processing of misfolded glycoproteins and their reduction and targeting to ER-associated degradation. This review focuses on the intriguing cooperation between the glycoprotein-specific cell machineries and ER oxidoreductases, and highlights open questions regarding the functions of many members of this large family.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33800318",
+    "pmid": "33800318",
+    "pmcid": "PMC8000472",
+    "doi": "10.3390/pharmaceutics13030356",
+    "year": "2021",
+    "first_publication_date": "2021-03-08",
+    "journal": "Pharmaceutics",
+    "title": "Transcriptome Analysis Identifies Novel Mechanisms Associated with the Antitumor Effect of Chitosan-Stabilized Selenium Nanoparticles.",
+    "abstract": "Selenium nanoparticles (SeNPs) have been receiving special attention in recent years due to their antioxidant capacity and antitumor properties. However, the mechanisms associated with these properties remain to be elucidated. For this reason, a global transcriptome analysis has been designed in this work and it was carried out using human hepatocarcinoma cells and chitosan-stabilized SeNPs (Ch-SeNPs) to identify new targets and pathways related to the antitumor mechanisms associated with Ch-SeNPs. The results obtained confirm the alteration of the cell cycle and the effect of Ch-SeNPs on different tumor suppressors and other molecules involved in key mechanisms related to cancer progression. Furthermore, we demonstrated the antioxidant properties of these nanoparticles and their capacity to induce senescence, which was further confirmed through the measurement of β-galactosidase activity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28931403",
+    "pmid": "28931403",
+    "pmcid": "PMC5607508",
+    "doi": "10.1186/s13048-017-0355-y",
+    "year": "2017",
+    "first_publication_date": "2017-09-21",
+    "journal": "Journal of ovarian research",
+    "title": "Racial health disparities in ovarian cancer: not just black and white.",
+    "abstract": "Ovarian cancer (OC) is the most lethal gynecological malignancy, which disproportionately affects African American (AA) women. Lack of awareness and socioeconomic factors are considered important players in OC racial health disparity, while at the same time, some recent studies have brought focus on the genetic basis of disparity as well. Differential polymorphisms, mutations and expressions of genes have been reported in OC patients of diverse racial and ethnic backgrounds. Combined, it appears that neither genetic nor the socioeconomic factors alone might explain the observed racially disparate health outcomes among OC patients. Rather, a more logical explanation would be the one that takes into consideration the combination and/or the interplay of these factors, perhaps even including some environmental ones. Hence, in this article, we attempt to review the available information on OC racial health disparity, and provide an overview of socioeconomic, environmental and genetic factors, as well as the epigenetic changes that can act as a liaison between the three. A better understanding of these underlying causes will help further research on effective cancer management among diverse patient population and ultimately narrow health disparity gaps.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32648373",
+    "pmid": "32648373",
+    "pmcid": "PMC7994655",
+    "doi": "10.5534/wjmh.200014",
+    "year": "2021",
+    "first_publication_date": "2020-05-11",
+    "journal": "The world journal of men's health",
+    "title": "Oxidative Stress, Diet and Prostate Cancer.",
+    "abstract": "Prostate cancer has become the second leading cancer in men worldwide. Androgen plays an important role in normal functioning, development, and differentiation of the prostate, and thus is considered to be the most powerful candidate that mediates reactive oxygen species (ROS) balance in the prostate. The elevation of ROS has been associated with the progression and development of this disease. Conventional therapy has shown a high cure rate in patients with localized prostate cancer. Despite the patients respond favorably initially, this therapy fails to response in the advanced stage of the diseases even in the absence of androgens. Indeed, the onset and progression of prostate cancer could be prevented by changing dietary habits. Much information indicates that oxidative stress and prostate cancer can be modulated by dietary components rich in antioxidants. While there is substantial evidence to suggest an association between prostate cancer risk and ROS-mediated oxidative stress; therefore, the interactions and mechanisms of this phenomenon are worth to discuss further. This review aimed to discuss the mechanisms of action of oxidative stress involved in the progression of prostate cancer. We also highlighted how some of the vital dietary components dampen or exacerbate inflammation, oxidative stress, and prostate cancer. Overall, the reported information would provide a useful approach to the prevention of prostate cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27303918",
+    "pmid": "27303918",
+    "pmcid": "PMC5288241",
+    "doi": "10.18632/oncotarget.9912",
+    "year": "2016",
+    "first_publication_date": "2016-08-01",
+    "journal": "Oncotarget",
+    "title": "Prostate cancer and the unfolded protein response.",
+    "abstract": "The endoplasmic reticulum (ER) is an essential organelle that contributes to several key cellular functions, including lipogenesis, gluconeogenesis, calcium storage, and organelle biogenesis. The ER also serves as the major site for protein folding and trafficking, especially in specialized secretory cells. Accumulation of misfolded proteins and failure of ER adaptive capacity activates the unfolded protein response (UPR) which has been implicated in several chronic diseases, including cancer. A number of recent studies have implicated UPR in prostate cancer (PCa) and greatly expanded our understanding of this key stress signaling pathway and its regulation in PCa. Here we summarize these developments and discuss their potential therapeutic implications.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41986307",
+    "pmid": "41986307",
+    "pmcid": "PMC13083881",
+    "doi": "10.1038/s41392-026-02600-z",
+    "year": "2026",
+    "first_publication_date": "2026-04-16",
+    "journal": "Signal transduction and targeted therapy",
+    "title": "Endoplasmic reticulum stress in disease pathogenesis: its implications for therapy.",
+    "abstract": "Endoplasmic reticulum (ER) stress is a key cellular mechanism that is important in the development of many diseases, including cancer. Since the discovery of the unfolded protein response (UPR), research has greatly improved our understanding of how ER stress affects cellular functions, especially protein folding and adaptation to stress. The UPR consists of three main branches: IRE1, ATF6, and PERK, each of which is crucial for regulating stress responses, protein homeostasis, and apoptosis. These pathways normally help cells handle stress effectively; however, excessive or prolonged activation can lead to cell death and disease progression. In cancer, ER stress not only shapes the tumor environment but also supports immune evasion, making treatment more challenging. Moreover, ER stress is linked to a wide range of other diseases, including cardiovascular diseases, neurodegenerative disorders, metabolic issues, and autoimmune diseases. ER stress can cause inflammation, protein buildup, and disrupted immune responses in these cases. Targeting the pathways involved in ER stress is a promising therapeutic approach with the potential to reduce disease severity and improve treatment outcomes by restoring cellular balance. The current review systematically integrates current findings on the signaling pathways and regulatory mechanisms of ER stress, examines its role in a wide range of diseases, and explores potential therapeutic strategies aimed at modulating this response. By focusing on the complex relationship between ER stress and different diseases, this investigation aims to guide future research and clinical efforts targeting ER stress-related pathways.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "30062144",
+    "pmid": "30062144",
+    "pmcid": "PMC6060229",
+    "doi": "10.1038/s41698-018-0058-x",
+    "year": "2018",
+    "first_publication_date": "2018-07-25",
+    "journal": "NPJ precision oncology",
+    "title": "Nutraceuticals in prostate cancer therapeutic strategies and their neo-adjuvant use in diverse populations.",
+    "abstract": "Prostate cancer (PCa) is the most frequently diagnosed malignancy and second leading cause of cancer mortality in American males. Notably, men of African descent in the United States and Caribbean have the highest PCa mortality rates compared to men with European ancestry. Although current therapeutics are quite potent and effective, disease resistance, progression to metastasis, therapy-associated toxicities and efficacy-related issues in diverse populations develop over time. Thus, non-toxic and efficacious therapeutic strategies are needed to address these major obstacles for the clinical treatment and management of PCa. In this regard, preclinical and population-based efficacy studies have shown the potential of natural non-toxic nutraceuticals as potent anti-PCa agents. Accordingly, the implementation of nutraceutical intervention and genetic testing in diverse populations might aid in the development and design of precision medicine strategies to reduce the burden of chemotherapy-associated toxicities, suppress disease resistance, and treat both localized and advanced PCa. Consequently, additional large-scale and inclusive clinical studies are required to fully assess efficacy and therapeutic limitations of these agents in PCa. This review discusses the most current clinical research on selected nutraceutical agents and their efficacy in the context of clinico-pathological outcomes and disease susceptibility in diverse PCa clinical and epidemiological studies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41026912",
+    "pmid": "41026912",
+    "pmcid": "PMC7619124",
+    "doi": "10.1152/physrev.00001.2024",
+    "year": "2026",
+    "first_publication_date": "2025-09-30",
+    "journal": "Physiological reviews",
+    "title": "The SLC-ome of membrane transport: from molecular discovery to physiology and clinical applications.",
+    "abstract": "Membrane transporters are essential for human health, mediating the movement of nutrients, electrolytes, metabolites, and other molecules across cellular and organellar membranes. Genes encoding these proteins account for approximately 5.2% of the human protein-coding genome. Nearly half of these belong to the solute carriers (SLC) supergroup, the largest class of membrane transport proteins, collectively termed the \"SLC-ome.\" The current SLC-ome comprises 464 SLCs organized into 76 SLC families, of which 24% (111 SLCs) remain orphan transporters with unknown or incompletely characterized function. An additional 52 SLC-like proteins bring the total to 516 membrane transport proteins. SLCs function as molecular gatekeepers, and their dysfunction contributes to a wide spectrum of human diseases, including cancer, diabetes, and immunological, cardiovascular, and neurodegenerative disorders. Pathological consequences of SLC defects include hypertension, hyperglycemia, hypercholesterolemia, nutritional deficiencies, metal ion imbalance, oxidative stress, and dysfunction of mitochondria, lysosomes, endoplasmic reticulum, and Golgi apparatus. In addition, genetic defects in SLCs are the cause of many rare diseases. Several SLCs require additional subunits to form functional heteromeric complexes, while others exhibit additional or alternative roles, such as acting as transceptors. In this review, we provide updated physiological, structural, mechanistic, and pharmacological insights for each of the 516 human SLC and SLC-like proteins. We also summarize their classification, structural architecture, transport mechanisms, and pharmaceutical relevance and present the most recent SLC gene nomenclature assignments approved by the HUGO Gene Nomenclature Committee (HGNC).",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC7258711",
+    "pmid": "",
+    "pmcid": "PMC7258711",
+    "doi": "",
+    "year": "2021",
+    "first_publication_date": "2021-01-01",
+    "journal": "Comprehensive Glycoscience",
+    "title": "Folding and Quality Control of Glycoproteins☆",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "chapter-article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "23568009",
+    "pmid": "23568009",
+    "pmcid": "PMC13016384",
+    "doi": "10.3233/cbm-130307",
+    "year": "2012",
+    "first_publication_date": "2012-01-01",
+    "journal": "Cancer biomarkers : section A of Disease markers",
+    "title": "Identification of low abundance proteins in colorectal cancer tissues.",
+    "abstract": "Background Detection of low abundance proteins always possesses challenges even with the currently available proteomics technologies. Objective We aimed to evaluate the low abundance differentially expressed proteins in colorectal cancerous tissues as compared to colorectal normal tissues. Methodology Protein separation was carried out by using the coupling methods of hydroxyapatite chromatography and SDS-PAGE followed by mass spectrometry analysis. Results Five of the membrane associated low abundance proteins, namely uncharacterized protein C5orf4, coiled-coil domain containing protein 152, DnaJ homolog subfamily C member 22, tumor suppressor candidate 3 and leucine-rich repeat transmembrane neuronal protein 4 that previously only reported at the genome level were identified. Conclusions The proteins were isolated from the cancerous tissues as either up-regulated or down-regulated proteins as compared to normal tissues and therefore may play important roles in cancer development.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "23157586",
+    "pmid": "23157586",
+    "pmcid": "PMC3572581",
+    "doi": "10.1111/acel.12030",
+    "year": "2013",
+    "first_publication_date": "2012-12-06",
+    "journal": "Aging cell",
+    "title": "Nutritional factors and gender influence age-related DNA methylation in the human rectal mucosa.",
+    "abstract": "Aberrant methylation of CpG islands (CGI) occurs in many genes expressed in colonic epithelial cells, and may contribute to the dysregulation of signalling pathways associated with carcinogenesis. This cross-sectional study assessed the relative importance of age, nutritional exposures and other environmental factors in the development of CGI methylation. Rectal biopsies were obtained from 185 individuals (84 male, 101 female) shown to be free of colorectal disease, and for whom measurements of age, body size, nutritional status and blood cell counts were available. We used quantitative DNA methylation analysis combined with multivariate modelling to investigate the relationships between nutritional, anthropometric and metabolic factors and the CGI methylation of 11 genes, together with LINE-1 as an index of global DNA methylation. Age was a consistent predictor of CGI methylation for 9/11 genes but significant positive associations with folate status and negative associations with vitamin D and selenium status were also identified for several genes. There was evidence for positive associations with blood monocyte levels and anthropometric factors for some genes. In general, CGI methylation was higher in males than in females and differential effects of age and other factors on methylation in males and females were identified. In conclusion, levels of age-related CGI methylation in the healthy human rectal mucosa are influenced by gender, the availability of folate, vitamin D and selenium, and perhaps by factors related to systemic inflammation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "28928140",
+    "pmid": "28928140",
+    "pmcid": "PMC5666612",
+    "doi": "10.15252/embr.201643504",
+    "year": "2017",
+    "first_publication_date": "2017-09-19",
+    "journal": "EMBO reports",
+    "title": "Selenoprotein T is a novel OST subunit that regulates UPR signaling and hormone secretion.",
+    "abstract": "Selenoprotein T (SelT) is a recently characterized thioredoxin-like protein whose expression is very high during development, but is confined to endocrine tissues in adulthood where its function is unknown. We report here that SelT is required for adaptation to the stressful conditions of high hormone level production in endocrine cells. Using immunofluorescence and TEM immunogold approaches, we find that SelT is expressed at the endoplasmic reticulum membrane in all hormone-producing pituitary cell types. SelT knockdown in corticotrope cells promotes unfolded protein response (UPR) and ER stress and lowers endoplasmic reticulum-associated protein degradation (ERAD) and hormone production. Using a screen in yeast for SelT-membrane protein interactions, we sort keratinocyte-associated protein 2 (KCP2), a subunit of the protein complex oligosaccharyltransferase (OST). In fact, SelT interacts not only with KCP2 but also with other subunits of the A-type OST complex which are depleted after SelT knockdown leading to POMC N-glycosylation defects. This study identifies SelT as a novel subunit of the A-type OST complex, indispensable for its integrity and for ER homeostasis, and exerting a pivotal adaptive function that allows endocrine cells to properly achieve the maturation and secretion of hormones.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TUSC3\" OR \"Intellectual developmental disorder, autosomal recessive 7\"",
+    "query.intr": "\"selenium atom\" OR \"selenium\" OR \"Selen\" OR \"selenio\" OR \"B-traxim se\" OR \"Selsaf 2000\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "9121350f0fb713247f45e0f72131d54b828e446953d1d5700947690036f2c726",
+   "fetched_at_utc": "2026-11-20T17:58:08Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

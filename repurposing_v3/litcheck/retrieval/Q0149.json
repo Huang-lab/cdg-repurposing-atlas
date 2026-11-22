@@ -1,0 +1,118 @@
+{
+ "pair_id": "Q0149",
+ "gene": "COLGALT1",
+ "intervention_id": "N:646",
+ "intervention_name": "S-hexadecanoyl-4'-phosphopantetheine(2−)",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q8NBJ5",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Collagen beta(1-O)galactosyltransferase 1",
+    "Glycosyltransferase 25 family member 1",
+    "Hydroxylysine galactosyltransferase 1"
+   ],
+   "alternative_short": [
+    "ColGalT 1"
+   ],
+   "recommended": "Procollagen galactosyltransferase 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GLT25D1"
+  ],
+  "uniprot_disorders": [
+   "Brain small vessel disease 3"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:132018",
+  "chebi_label": "S-hexadecanoyl-4'-phosphopantetheine(2-)",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "COLGALT1",
+   "Procollagen galactosyltransferase 1",
+   "GLT25D1",
+   "Collagen beta(1-O)galactosyltransferase 1",
+   "Glycosyltransferase 25 family member 1",
+   "Hydroxylysine galactosyltransferase 1",
+   "ColGalT 1"
+  ],
+  "intervention_terms": [
+   "S-hexadecanoyl-4'-phosphopantetheine(2−)",
+   "S-hexadecanoyl-4'-phosphopantetheine",
+   "S-hexadecanoyl-4'-phosphopantetheine(2-)",
+   "palmitoyl-4'-phosphopantetheine",
+   "S-palmitoyl-4'-phosphopantetheine",
+   "hexadecanoyl-4'-phosphopantetheine",
+   "palmitoyl-4'-phosphopantetheine(2-)",
+   "S-palmitoyl-4'-phosphopantetheine(2-)",
+   "hexadecanoyl-4'-phosphopantetheine(2-)"
+  ],
+  "condition_terms": [
+   "COLGALT1",
+   "Brain small vessel disease 3"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"COLGALT1\" OR \"Procollagen galactosyltransferase 1\" OR \"GLT25D1\" OR \"Collagen beta(1-O)galactosyltransferase 1\" OR \"Glycosyltransferase 25 family member 1\" OR \"Hydroxylysine galactosyltransferase 1\" OR \"ColGalT 1\") AND TITLE_ABS:(\"S-hexadecanoyl-4'-phosphopantetheine(2−)\" OR \"S-hexadecanoyl-4'-phosphopantetheine\" OR \"S-hexadecanoyl-4'-phosphopantetheine(2-)\" OR \"palmitoyl-4'-phosphopantetheine\" OR \"S-palmitoyl-4'-phosphopantetheine\" OR \"hexadecanoyl-4'-phosphopantetheine\" OR \"palmitoyl-4'-phosphopantetheine(2-)\" OR \"S-palmitoyl-4'-phosphopantetheine(2-)\" OR \"hexadecanoyl-4'-phosphopantetheine(2-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a4ae0df7888613c89cfce756ee2b86a934ebf8beffc3674a760e571941cdb3ca",
+   "fetched_at_utc": "2026-11-20T17:57:15Z"
+  },
+  "q2": {
+   "query": "(\"COLGALT1\" OR \"Procollagen galactosyltransferase 1\" OR \"GLT25D1\" OR \"Collagen beta(1-O)galactosyltransferase 1\" OR \"Glycosyltransferase 25 family member 1\" OR \"Hydroxylysine galactosyltransferase 1\" OR \"ColGalT 1\") AND (\"S-hexadecanoyl-4'-phosphopantetheine(2−)\" OR \"S-hexadecanoyl-4'-phosphopantetheine\" OR \"S-hexadecanoyl-4'-phosphopantetheine(2-)\" OR \"palmitoyl-4'-phosphopantetheine\" OR \"S-palmitoyl-4'-phosphopantetheine\" OR \"hexadecanoyl-4'-phosphopantetheine\" OR \"palmitoyl-4'-phosphopantetheine(2-)\" OR \"S-palmitoyl-4'-phosphopantetheine(2-)\" OR \"hexadecanoyl-4'-phosphopantetheine(2-)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "88600b9eece2d05ec5d5eb8929da06a8f6477a7adeb7b74974ee1621c9da1515",
+   "fetched_at_utc": "2026-11-20T17:57:20Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"COLGALT1\" OR \"Brain small vessel disease 3\"",
+    "query.intr": "\"S-hexadecanoyl-4'-phosphopantetheine(2−)\" OR \"S-hexadecanoyl-4'-phosphopantetheine\" OR \"S-hexadecanoyl-4'-phosphopantetheine(2-)\" OR \"palmitoyl-4'-phosphopantetheine\" OR \"S-palmitoyl-4'-phosphopantetheine\" OR \"hexadecanoyl-4'-phosphopantetheine\" OR \"palmitoyl-4'-phosphopantetheine(2-)\" OR \"S-palmitoyl-4'-phosphopantetheine(2-)\" OR \"hexadecanoyl-4'-phosphopantetheine(2-)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7af4a4a4ff16099950da803ac9770193cc89ff1cb05d1937dcefd59a231fe8ca",
+   "fetched_at_utc": "2026-11-20T17:57:20Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

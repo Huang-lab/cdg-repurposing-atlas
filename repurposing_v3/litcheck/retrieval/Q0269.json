@@ -1,0 +1,430 @@
+{
+ "pair_id": "Q0269",
+ "gene": "PIGP",
+ "intervention_id": "N:1158",
+ "intervention_name": "L-carnitine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "P57054",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Down syndrome critical region protein 5",
+    "Down syndrome critical region protein C",
+    "Phosphatidylinositol-glycan biosynthesis class P protein"
+   ],
+   "alternative_short": [
+    "PIG-P"
+   ],
+   "recommended": "Phosphatidylinositol N-acetylglucosaminyltransferase subunit P",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "DCRC",
+   "DSCR5",
+   "DSCRC"
+  ],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 55"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:16347",
+  "chebi_label": "(R)-carnitine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGP",
+   "Phosphatidylinositol N-acetylglucosaminyltransferase subunit P",
+   "DCRC",
+   "DSCR5",
+   "DSCRC",
+   "Down syndrome critical region protein 5",
+   "Down syndrome critical region protein C",
+   "Phosphatidylinositol-glycan biosynthesis class P protein",
+   "PIG-P"
+  ],
+  "intervention_terms": [
+   "L-carnitine",
+   "(R)-carnitine",
+   "levocarnitine",
+   "Carnicor",
+   "Carnitor",
+   "Karnitin",
+   "Carnitene",
+   "Carnitine",
+   "Vitamin BT"
+  ],
+  "condition_terms": [
+   "PIGP",
+   "Developmental and epileptic encephalopathy 55"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGP\" OR \"Phosphatidylinositol N-acetylglucosaminyltransferase subunit P\" OR \"DCRC\" OR \"DSCR5\" OR \"DSCRC\" OR \"Down syndrome critical region protein 5\" OR \"Down syndrome critical region protein C\" OR \"Phosphatidylinositol-glycan biosynthesis class P protein\" OR \"PIG-P\") AND TITLE_ABS:(\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "b866d96f8816a5dca9e981108c0a897591a83879b530b2c81b3b8b7ba5376636",
+   "fetched_at_utc": "2026-11-20T18:05:16Z"
+  },
+  "q2": {
+   "query": "(\"PIGP\" OR \"Phosphatidylinositol N-acetylglucosaminyltransferase subunit P\" OR \"DCRC\" OR \"DSCR5\" OR \"DSCRC\" OR \"Down syndrome critical region protein 5\" OR \"Down syndrome critical region protein C\" OR \"Phosphatidylinositol-glycan biosynthesis class P protein\" OR \"PIG-P\") AND (\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 29,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "f6d4ce7895d978ab41314b20e8a5b995811a8042898b8d2b69babb07e1b4dc4b",
+   "fetched_at_utc": "2026-11-20T18:05:25Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "8360778",
+    "pmid": "8360778",
+    "pmcid": "",
+    "doi": "10.1093/jn/123.9.1531",
+    "year": "1993",
+    "first_publication_date": "1993-09-01",
+    "journal": "The Journal of nutrition",
+    "title": "Medium-chain fatty acid oxidation in colostrum-deprived newborn piglets: stimulative effect of L-carnitine supplementation.",
+    "abstract": "To investigate the role of L-carnitine in medium-chain fatty acid (MCFA, fatty acids with 6-12 carbons) metabolism, 16 newborn pigs were fitted with umbilical arterial catheters. Pigs were placed in respiration chambers, and [1-14C]MCFA were infused for 9-12 h providing energy equivalent to 50-175% of the animals' metabolic rate. After 5-7 h (carnitine-free infusion period) of MCFA infusion, a primed (12.5, 25 or 50 mumol) co-infusion of L-carnitine [5, 10 or 20 mumol/(h.kg0.75), respectively] was started and maintained for 4-5 h (carnitine infusion period). The fatty acid oxidation rate (MCFA-derived CO2/total CO2 x 100) was calculated based on the specific radioactivity of expired CO2 (measured per 20-min interval) and the specific radioactivity of the MCFA infused. A single-pool exponential curve was fitted to the fatty acid oxidation rate of the carnitine-free infusion period and was extrapolated to the carnitine infusion period. For each piglet, the average difference between fatty acid oxidation rate during the carnitine infusion period and the extrapolated curve was calculated and tested for significance using a t test. Under steady state conditions, MCFA oxidation accounted for 40% of MCFA infused. Carnitine, independent of the level, increased the fatty acid oxidation rate by as much as 20% if the energy provided as MCFA exceeded 50% of the metabolic needs of the pig (P < 0.01), and the response above 50% was proportional to the relative rate of fatty acid infusion (increase in fatty acid oxidation rate = -3.9 + 0.07 x infusion rate, r0.76).(ABSTRACT TRUNCATED AT 250 WORDS)",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41374093",
+    "pmid": "41374093",
+    "pmcid": "PMC12694093",
+    "doi": "10.3390/nu17233803",
+    "year": "2025",
+    "first_publication_date": "2025-12-04",
+    "journal": "Nutrients",
+    "title": "The Gut Nexus: Unraveling Microbiota-Mediated Links Between Type 2 Diabetes and Colorectal Cancer.",
+    "abstract": "Background/Objectives: Colorectal cancer (CRC) and type 2 diabetes mellitus (T2DM) are two of the most rapidly rising chronic diseases globally. Despite appearing distinct, an emerging body of literature identifies shared etiopathogenic mechanisms mediated by gut microbiota. This review synthesizes 38 peer-reviewed studies to evaluate the compositional, metabolic, immune, and translational intersections of gut dysbiosis in the pathogenesis of T2DM-associated CRC. Methods: This narrative literature review examined 38 primary research articles (human and animal studies) retrieved from PubMed, Scopus, and Embase. Studies were selected based on relevance to the microbiota-mediated mechanisms linking T2DM and CRC, with a focus on compositional analysis, metabolomic shifts, immune activation, and therapeutic interventions. Results: The findings highlight a mechanistically rich overlap between T2DM and CRC through shared dysbiosis, characterized by depletion of SCFA-producing taxa (e.g., Faecalibacterium, Roseburia, Butyricicoccus), enrichment of pathobionts (e.g., Fusobacterium nucleatum, Peptostreptococcus), and the disruption of mucosal immunity and epithelial integrity. Metabolic shifts include reduced butyrate and increased toxic bile acids (e.g., deoxycholic acid), TMAO, and oxidative metabolites, while immune dysregulation features elevated LPS, IL-1β, CXCL3, and NF-κB signaling. Therapeutically, microbiota modulation via diet, metformin, and probiotics shows promise. Conclusions: Gut microbiota lies at the nexus of T2DM and CRC, functioning as a modifiable mediator rather than a passive bystander. Future research should prioritize longitudinal, multi-omic, and intervention-driven studies to enable personalized prevention and treatment strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39846587",
+    "pmid": "39846587",
+    "pmcid": "PMC11755635",
+    "doi": "10.3390/ijns11010001",
+    "year": "2024",
+    "first_publication_date": "2024-12-28",
+    "journal": "International journal of neonatal screening",
+    "title": "Newborn Screening by DNA-First: Systematic Evaluation of the Eligibility of Inherited Metabolic Disorders Based on Treatability.",
+    "abstract": "The biomarker-based Dutch Newborn Screening (NBS) panel (as of 2024) comprises 19 inherited metabolic disorders (IMDs). With the use of next-generation sequencing (NGS) as a first-tier screen, NBS could expand to include IMDs that lack a reliable biochemical footprint in dried blood spots, while also reducing secondary findings. To be eligible for inclusion in NBS, an IMD needs to fulfill the Wilson and Jungner criteria, with treatability being one of the most important criteria. In this study, we aimed to identify IMDs eligible for DNA-first NBS when considering only treatability in the context of NBS as a prerequisite. First, three independent reviewers performed a systematic literature review of the 1459 genotypic IMDs and their causative gene(s), as described in the International Classification of Inherited Metabolic Disorders (dated 1 February 2021), applying 16 criteria to exclude non-treatable disorders. Eligible disorders were then discussed in three online meetings with a project group of clinical laboratory geneticists, medical laboratory specialists specialized in IMD, and pediatricians with expertise in IMDs. Based on treatability, we identified 100 genes, causing 95 IMDs, as eligible for NBS, including 42 causal genes for the IMDs in the current biomarker-based NBS. The other 58 genes are primarily associated with treatable defects in amino acid metabolism and fatty acid oxidation. Other IMDs were excluded, most often because of insufficient literature. As the evaluation of treatability was not straightforward, we recommend the development of standardized treatability scores for the inclusion of IMDs in NBS.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41004591",
+    "pmid": "41004591",
+    "pmcid": "PMC12467057",
+    "doi": "10.1126/sciadv.adx2407",
+    "year": "2025",
+    "first_publication_date": "2025-09-26",
+    "journal": "Science advances",
+    "title": "A sensory and motor neuropathy caused by a genetic variant of NAMPT.",
+    "abstract": "Nicotinamide phosphoribosyl transferase (NAMPT) is the rate-limiting enzyme in the salvage pathway for nicotinamide adenine dinucleotide (NAD+) biosynthesis in mammalian cells and is essential for survival. Here, we report on a previously unidentified axonal sensory and motor neuropathy likely caused by a homozygous genetic variant of missense mutation (c.472G>C, p.P158A) in the NAMPT gene. Two affected siblings presented with a range of clinical features including impaired motor coordination, muscle atrophy, foot deformities, and positive Babinski sign. Using different preparations including recombinant human and mouse NAMPT proteins, patient fibroblasts, and mouse model, we showed that the p.P158A mutation decreased NAMPT enzyme activity, leading to disrupted cellular bioenergetics, metabolic derangements, and increased oxidative stress. Moreover, the p.P158A mutation could cause synaptic dysfunction and motor neuron degeneration in the mouse model. This Mutation in NAMPT Axonopathy (MINA) syndrome is the first human hereditary neurological disease linking to an NAMPT variant. Our study has substantial clinical implications.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Case Reports",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41901112",
+    "pmid": "41901112",
+    "pmcid": "PMC13029192",
+    "doi": "10.3390/nu18060937",
+    "year": "2026",
+    "first_publication_date": "2026-03-16",
+    "journal": "Nutrients",
+    "title": "Fruit and Vegetable Supplemented-Diet Ameliorates Dextran Sodium Sulfate (DSS)-Induced Colitis by Modulating Host Transcriptome and Gut Metagenome Response.",
+    "abstract": "Background/Objectives: Dietary intake of fruits and vegetables (FVs) has been inversely associated with a lower risk of ulcerative colitis. Using a pig model, we evaluated the effect of FV supplementation on dextran sulfate sodium (DSS)-induced colitis. Methods: Six-week-old pigs were fed a grower diet (negative control), grower diet + 4% DSS (positive control), half-FV diet + DSS, or full-FV diet + DSS. FV levels matched half or full daily recommendations from the Dietary Guidelines for Americans (DGA). Clinical signs were monitored; proximal colon contents (PCs) and mucosa (PCM) were analyzed for metagenome, transcriptome and histopathology. Results: Full-FV pigs showed no diarrhea, less fecal occult blood (FOB), crypt hyperplasia, but no changes in gene expression or microbiome diversity (p < 0.05). Half-FV pigs had increased FOB, differentially expressed genes (DEGs) linked to tissue remodeling, crypt/goblet cell hyperplasia and two cases of diarrhea (p < 0.05). DSS controls showed reduced immune-related DEGs, altered microbiome, PCM erosion, FOB, and persistent diarrhea in one pig (p < 0.05). Conclusions: A three-week full-FV diet conferred protection against DSS-induced colitis, with a dose-dependent protection of intestinal tissue and gut metagenome under inflammatory challenge.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33156547",
+    "pmid": "33156547",
+    "pmcid": "PMC7839508",
+    "doi": "10.1111/cge.13877",
+    "year": "2021",
+    "first_publication_date": "2020-11-27",
+    "journal": "Clinical genetics",
+    "title": "PIGH deficiency can be associated with severe neurodevelopmental and skeletal manifestations.",
+    "abstract": "Phosphatidylinositol Glycan Anchor Biosynthesis class H (PIGH) is an essential player in the glycosylphosphatidylinositol (GPI) synthesis, an anchor for numerous cell membrane-bound proteins. PIGH deficiency is a newly described and rare disorder associated with developmental delay, seizures and behavioral difficulties. Herein, we report three new unrelated families with two different bi-allelic PIGH variants, including one new variant p.(Arg163Trp) which seems associated with a more severe phenotype. The common clinical features in all affected individuals are developmental delay/intellectual disability and hypotonia. Variable clinical features include seizures, autism spectrum disorder, apraxia, severe language delay, dysarthria, feeding difficulties, facial dysmorphisms, microcephaly, strabismus, and musculoskeletal anomalies. The two siblings homozygous for the p.(Arg163Trp) variant have severe symptoms including profound psychomotor retardation, intractable seizures, multiple bone fractures, scoliosis, loss of independent ambulation, and delayed myelination on brain MRI. Serum iron levels were significantly elevated in one individual. All tested individuals with PIGH deficiency had normal alkaline phosphatase and CD16, a GPI-anchored protein (GPI-AP), was found to be decreased by 60% on granulocytes from one individual. This study expands the PIGH deficiency phenotype range toward the severe end of the spectrum with the identification of a novel pathogenic variant.",
+    "has_abstract": true,
+    "pub_types": [
+     "brief-report",
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34456268",
+    "pmid": "34456268",
+    "pmcid": "PMC9128616",
+    "doi": "10.1097/tp.0000000000003940",
+    "year": "2022",
+    "first_publication_date": "2022-06-01",
+    "journal": "Transplantation",
+    "title": "Impact of Red Blood Cells on Function and Metabolism of Porcine Deceased Donor Kidneys During Normothermic Machine Perfusion.",
+    "abstract": "Background Normothermic machine perfusion (NMP) protocols using blood-based solutions are commonly used in the assessment of kidneys before transplantation. This procedure is, nevertheless, limited by blood availability and warrants the search for alternatives. We compared a blood-based solution with a serum-like preservation solution (Aqix) enriched with colloids with and without red blood cells (RBCs). Methods Porcine kidneys retrieved from an abattoir were subjected to 30 min of warm ischemia, followed by 3 h of hypothermic oxygenated machine perfusion at 4 °C. Subsequently, kidneys (n = 6 per group) were evaluated with NMP for 4 h with 5 different solutions: diluted blood, Aqix with BSA ± RBCs, or Aqix with dextran 40 ± RBCs. Results Throughout NMP, markers of renal function and tubular metabolism were favorable in groups with RBCs. The addition of RBCs resulted in 4- to 6-fold higher oxygen consumption rates. Controls had significantly higher ATP levels post-NMP, exhibited decreased production of oxidative stress markers, and had the highest creatinine clearance. In conclusion, this study shows that the addition of RBCs during NMP reduced renal injury, improved function, and was associated with increased renal metabolism. Conclusions Although the RBC-BSA-supplemented Aqix solution was also able to support metabolism and renal function, a blood-based perfusion solution remains superior.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37622414",
+    "pmid": "37622414",
+    "pmcid": "PMC10637066",
+    "doi": "10.1111/cas.15940",
+    "year": "2023",
+    "first_publication_date": "2023-08-25",
+    "journal": "Cancer science",
+    "title": "Adipocyte regulation of cancer stem cells.",
+    "abstract": "Cancer stem cells (CSCs) are a highly tumorigenic subpopulation of the cancer cells within a tumor that drive tumor initiation, progression, and therapy resistance. In general, stem cell niche provides a specific microenvironment in which stem cells are present in an undifferentiated and self-renewable state. CSC niche is a specialized tumor microenvironment for CSCs which provides cues for their maintenance and propagation. However, molecular mechanisms for the CSC-niche interaction remain to be elucidated. We have revealed that adipsin (complement factor D) and its downstream effector hepatocyte growth factor are secreted from adipocytes and enhance the CSC properties in breast cancers in which tumor initiation and progression are constantly associated with the surrounding adipose tissue. Considering that obesity, characterized by excess adipose tissue, is associated with an increased risk of multiple cancers, it is reasonably speculated that adipocyte-CSC interaction is similarly involved in many types of cancers, such as pancreas, colorectal, and ovarian cancers. In this review, various molecular mechanisms by which adipocytes regulate CSCs, including secretion of adipokines, extracellular matrix production, biosynthesis of estrogen, metabolism, and exosome, are discussed. Uncovering the roles of adipocytes in the CSC niche will propose novel strategies to treat cancers, especially those whose progression is linked to obesity.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35222523",
+    "pmid": "35222523",
+    "pmcid": "PMC8867041",
+    "doi": "10.3389/fgene.2021.818813",
+    "year": "2021",
+    "first_publication_date": "2022-02-10",
+    "journal": "Frontiers in genetics",
+    "title": "Weighted Co-Expression Network Analysis Identifies RNF181 as a Causal Gene of Coronary Artery Disease.",
+    "abstract": "Background: Coronary artery disease (CAD) exerts a global challenge to public health. Genetic heritability is one of the most vital contributing factors in the pathophysiology of CAD. Co-expression network analysis is an applicable and robust method for the interpretation of biological interaction from microarray data. Previous CAD studies have focused on peripheral blood samples since the processes of CAD may vary from tissue to blood. It is therefore necessary to find biomarkers for CAD in heart tissues; their association also requires further illustration. Materials and Methods: To filter for causal genes, an analysis of microarray expression profiles, GSE12504 and GSE22253, was performed with weighted gene co-expression network analysis (WGCNA). Co-expression modules were constructed after batch effect removal and data normalization. The results showed that 7 co-expression modules with 8,525 genes and 1,210 differentially expressed genes (DEGs) were identified. Furthermore, Gene Ontology (GO) and Kyoto Encyclopedia of Genes and Genomes (KEGG) enrichment analyses were conducted. Four major pathways in CAD tissue and hub genes were addressed in the Hybrid Mouse Diversity Panel (HMDP) and Human Protein Atlas (HPA), and isoproterenol (ISO)/doxycycline (DOX)-induced heart toxicity models were used to validate the hub genes. Lastly, the hub genes and risk variants were verified in the CAD cohort and in genome-wide association studies (GWAS). Results: The results showed that RNF181 and eight other hub genes are perturbed during CAD in heart tissues. Additionally, the expression of RNF181 was validated using RT-PCR and immunohistochemistry (IHC) staining in two cardiotoxicity mouse models. The association was further verified in the CAD patient cohort and in GWAS. Conclusion: Our findings illustrated for the first time that the E3 ubiquitination ligase protein RNF181 may serve as a potential biomarker in CAD, but further in vivo validation is warranted.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42230551",
+    "pmid": "42230551",
+    "pmcid": "PMC13230995",
+    "doi": "10.1038/s41392-026-02677-6",
+    "year": "2026",
+    "first_publication_date": "2026-06-03",
+    "journal": "Signal transduction and targeted therapy",
+    "title": "Single-cell identifies and validates human circulating Treg subtype/state Tregfci in non-small cell lung cancer.",
+    "abstract": "Regulatory T cells (Treg) play immunosuppressive roles in lung cancer and are key biomarkers in cancer immunology. Using scRNA-seq and stereo-seq, we aimed to identify a novel circulating Treg subtype in non-small cell lung cancer (NSCLC). We developed a regional overlap-expression rate (rOER) system with cell identity marker gene panels (ciMGPs) to quantify T cell subtype specificity across pre/post-operative blood, 31 diseases, and in 17 organs. A Treg subtype (Tregfci, FOXP3+CTLA4+IL2RA+) was identified and validated for disease-, organ-, and time-specific characteristics across spatializations, temporalizations, diseases, and prognoses. Tregfci was prominently enriched in pre-operative blood and NSCLC tissue but markedly decreased or was absent post-operatively. Spatial transcriptome and multiplex immunostaining revealed that Tregfci localized primarily to the interface between NSCLC and normal tissues, as well as in specific micro-niches. ETS Proto-Oncogene 1 (ETS1) was upregulated in Tregfci, confirmed by knockdown and knockout experiments. ETS1 facilitated Tregfci migration from circulation into tumor tissues via cancer cell-derived chemoattraction. Interactions between ETS1 and Tregfci ciMGPs, and between intracellular organelles, were found to modulate metabolism and mitochondrial function. These findings highlight the importance of Tregfci in understanding the molecular mechanism by which Tregs maintain the balance between systemic and local immune ecosystems. ETS1's regulation of Tregfci transcriptomic and metabolic profiles were confirmed in human PBMCs treated with an ETS1 inhibitor and in lung tissues from miceETS1-cKO mice. Furthermore, Tregfci and ETS1 represent a distinct molecular signature of T cells and potential therapeutic targets for clinical intervention in lung cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "32258359",
+    "pmid": "32258359",
+    "pmcid": "PMC7131985",
+    "doi": "10.1002/dad2.12028",
+    "year": "2020",
+    "first_publication_date": "2020-04-05",
+    "journal": "Alzheimer's & dementia (Amsterdam, Netherlands)",
+    "title": "Metabolic correlates of prevalent mild cognitive impairment and Alzheimer's disease in adults with Down syndrome.",
+    "abstract": "Introduction Disruption of metabolic function is a recognized feature of late onset Alzheimer's disease (LOAD). We sought to determine whether similar metabolic pathways are implicated in adults with Down syndrome (DS) who have increased risk for Alzheimer's disease (AD). Methods We examined peripheral blood from 292 participants with DS who completed baseline assessments in the Alzheimer's Biomarkers Consortium-Down Syndrome (ABC-DS) using untargeted mass spectrometry (MS). Our sample included 38 individuals who met consensus criteria for AD (DS-AD), 43 who met criteria for mild cognitive impairment (DS-MCI), and 211 who were cognitively unaffected and stable (CS). Results We measured relative abundance of 8,805 features using MS and 180 putative metabolites were differentially expressed (DE) among the groups at false discovery rate-corrected q< 0.05. From the DE features, a nine-feature classifier model classified the CS and DS-AD groups with receiver operating characteristic area under the curve (ROC AUC) of 0.86 and a two-feature model classified the DS-MCI and DS-AD groups with ROC AUC of 0.88. Metabolite set enrichment analysis across the three groups suggested alterations in fatty acid and carbohydrate metabolism. Discussion Our results reveal metabolic alterations in DS-AD that are similar to those seen in LOAD. The pattern of results in this cross-sectional DS cohort suggests a dynamic time course of metabolic dysregulation which evolves with clinical progression from non-demented, to MCI, to AD. Metabolomic markers may be useful for staging progression of DS-AD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26401656",
+    "pmid": "26401656",
+    "pmcid": "PMC4581711",
+    "doi": "10.1371/journal.pgen.1005510",
+    "year": "2015",
+    "first_publication_date": "2015-09-24",
+    "journal": "PLoS genetics",
+    "title": "Integration of Genome-Wide SNP Data and Gene-Expression Profiles Reveals Six Novel Loci and Regulatory Mechanisms for Amino Acids and Acylcarnitines in Whole Blood.",
+    "abstract": "Profiling amino acids and acylcarnitines in whole blood spots is a powerful tool in the laboratory diagnosis of several inborn errors of metabolism. Emerging data suggests that altered blood levels of amino acids and acylcarnitines are also associated with common metabolic diseases in adults. Thus, the identification of common genetic determinants for blood metabolites might shed light on pathways contributing to human physiology and common diseases. We applied a targeted mass-spectrometry-based method to analyze whole blood concentrations of 96 amino acids, acylcarnitines and pathway associated metabolite ratios in a Central European cohort of 2,107 adults and performed genome-wide association (GWA) to identify genetic modifiers of metabolite concentrations. We discovered and replicated six novel loci associated with blood levels of total acylcarnitine, arginine (both on chromosome 6; rs12210538, rs17657775), propionylcarnitine (chromosome 10; rs12779637), 2-hydroxyisovalerylcarnitine (chromosome 21; rs1571700), stearoylcarnitine (chromosome 1; rs3811444), and aspartic acid traits (chromosome 8; rs750472). Based on an integrative analysis of expression quantitative trait loci in blood mononuclear cells and correlations between gene expressions and metabolite levels, we provide evidence for putative causative genes: SLC22A16 for total acylcarnitines, ARG1 for arginine, HLCS for 2-hydroxyisovalerylcarnitine, JAM3 for stearoylcarnitine via a trans-effect at chromosome 1, and PPP1R16A for aspartic acid traits. Further, we report replication and provide additional functional evidence for ten loci that have previously been published for metabolites measured in plasma, serum or urine. In conclusion, our integrative analysis of SNP, gene-expression and metabolite data points to novel genetic factors that may be involved in the regulation of human metabolism. At several loci, we provide evidence for metabolite regulation via gene-expression and observed overlaps with GWAS loci for common diseases. These results form a strong rationale for subsequent functional and disease-related studies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29377571",
+    "pmid": "29377571",
+    "pmcid": "PMC5821540",
+    "doi": "10.1002/oby.22113",
+    "year": "2018",
+    "first_publication_date": "2018-01-29",
+    "journal": "Obesity (Silver Spring, Md.)",
+    "title": "Transcriptional Regulatory Mechanisms in Adipose and Muscle Tissue Associated with Composite Glucometabolic Phenotypes.",
+    "abstract": "Objective Tissue-specific gene expression is associated with individual metabolic measures. However, these measures may not reflect the true but latent underlying biological phenotype. This study reports gene expression associations with multidimensional glucometabolic characterizations of obesity, glucose homeostasis, and lipid traits. Methods Factor analysis was computed by using orthogonal rotation to construct composite phenotypes (CPs) from 23 traits in 256 African Americans without diabetes. Genome-wide transcript expression data from adipose and muscle were tested for association with CPs, and expression quantitative trait loci (eQTLs) were identified by associations between cis-acting single-nucleotide polymorphisms (SNPs) and gene expression. Results The factor analysis identified six CPs. CPs 1 through 6 individually explained 34%, 12%, 9%, 8%, 6%, and 5% of the variation in 23 glucometabolic traits studied. There were 3,994 and 929 CP-associated transcripts identified in adipose and muscle tissue, respectively; CP2 had the largest number of associated transcripts. Pathway analysis identified multiple canonical pathways from the CP-associated transcripts. In adipose and muscle, significant cis-eQTLs were identified for 558 and 164 CP-associated transcripts (q-value < 0.01), respectively. Conclusions Adipose and muscle transcripts comprehensively define pathways involved in regulating glucometabolic disorders. Cis-eQTLs for CP-associated genes may act as primary causal determinants of glucometabolic phenotypes by regulating transcription of key genes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "27266699",
+    "pmid": "27266699",
+    "pmcid": "PMC4897952",
+    "doi": "10.1186/s12929-016-0265-0",
+    "year": "2016",
+    "first_publication_date": "2016-06-07",
+    "journal": "Journal of biomedical science",
+    "title": "Integrated miRNA and mRNA expression profiling in fetal hippocampus with Down syndrome.",
+    "abstract": "Backgrounds Down syndrome (DS), caused by triplication of human chromosome 21, is the most common aneuploidies. The main characteristic of DS patients is intellectual disability. MicroRNAs (miRNAs) play important regulatory roles in various biological processes, such as embryonic development, cell differentiation, proliferation and apoptosis. Several miRNAs have shown association with DS. However, the role of miRNAs in DS patients has not been well elaborated. Methods In this research, total RNA extracted from fetal hippocampal tissues was used to analyze miRNA and mRNA expression via Affymetrix miRNA 4.0 and PrimeView Human Gene Expression Array, respectively. Then miRNA and gene expression profiles were integrated by correlation analysis to identify dysregulated miRNAs with their predicted target mRNAs. Microarray data were further validated by real-time PCR. Regulation of zeste homolog 2 (EZH2) expression by hsa-miR-138 was determined by luciferase reporter assay. Results We analyzed microRNA expression profile in hippocampal tissues from DS fetal using miRNA microarray. Further with the use of mRNA microarray data, we integrate miRNA expression and mRNA expression in hippocampus of trisomy 21 fetus to elucidate the mechanism that underlying DS abnormalities. We characterized the repertoire of specific miRNAs involved in hippocampus in trisomy 21 patients, highlighting hsa-miR-138 and hsa-miR-409, in particular the importance of hsa-miR-138, especially the -5p strand. Furthermore, the expression level of predicted target genes of hsa-miR-138-5p in trisomy 21 fetus, including zeste homolog 2 (EZH2) were further confirmed. In addition, luciferase assay indicated that EZH2 was a direct target of hsa-miR-138 in HEK293T cells. Conclusion The function of hsa-miR-138-5p and its target EZH2 was involved in hippocampus in DS patients. Our findings provide a clue to study the underlying molecular mechanisms in DS patients, and its potential contribution in improving understanding of intellectual disability development in DS patients.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29072257",
+    "pmid": "29072257",
+    "pmcid": "PMC5843839",
+    "doi": "10.1038/aps.2017.86",
+    "year": "2018",
+    "first_publication_date": "2017-10-26",
+    "journal": "Acta pharmacologica Sinica",
+    "title": "Therapeutic effects of a taurine-magnesium coordination compound on experimental models of type 2 short QT syndrome.",
+    "abstract": "Short QT syndrome (SQTS) is a genetic arrhythmogenic disease that can cause malignant arrhythmia and sudden cardiac death. The current therapies for SQTS have application restrictions. We previously found that Mg· (NH2CH2CH2SO3)2· H2O, a taurine-magnesium coordination compound (TMCC) exerted anti-arrhythmic effects with low toxicity. In this study we established 3 different models to assess the potential anti-arrhythmic effects of TMCC on type 2 short QT syndrome (SQT2). In Langendorff guinea pig-perfused hearts, perfusion of pinacidil (20 μmol/L) significantly shortened the QT interval and QTpeak and increased rTp-Te (P<0.05 vs control). Subsequently, perfusion of TMCC (1-4 mmol/L) dose-dependently increased the QT interval and QTpeak (P<0.01 vs pinacidil). TMCC perfusion also reversed the rTp-Te value to the normal range. In guinea pig ventricular myocytes, perfusion of trapidil (1 mmol/L) significantly shortened the action potential duration at 50% (APD50) and 90% repolarization (APD90), which was significantly reversed by TMCC (0.01-1 mmol/L, P<0.05 vs trapidil). In HEK293 cells that stably expressed the outward delayed rectifier potassium channels (IKs), perfusion of TMCC (0.01-1 mmol/L) dose-dependently inhibited the IKs current with an IC50 value of 201.1 μmol/L. The present study provides evidence that TMCC can extend the repolarization period and inhibit the repolarizing current, IKs, thereby representing a therapeutic candidate for ventricular arrhythmia in SQT2.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGP\" OR \"Developmental and epileptic encephalopathy 55\"",
+    "query.intr": "\"L-carnitine\" OR \"(R)-carnitine\" OR \"levocarnitine\" OR \"Carnicor\" OR \"Carnitor\" OR \"Karnitin\" OR \"Carnitene\" OR \"Carnitine\" OR \"Vitamin BT\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d217ba627716d87164f202ddfd0ad187c18083224326c7b8d0b770d9f7bf92ce",
+   "fetched_at_utc": "2026-11-20T18:05:25Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

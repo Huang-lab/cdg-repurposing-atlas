@@ -1,0 +1,463 @@
+{
+ "pair_id": "Q0273",
+ "gene": "PGM1",
+ "intervention_id": "N:1012",
+ "intervention_name": "galactose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "P36871",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Glucose phosphomutase 1"
+   ],
+   "alternative_short": [],
+   "recommended": "Phosphoglucomutase-1",
+   "recommended_short": [
+    "PGM 1"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28061",
+  "chebi_label": "alpha-D-galactose",
+  "equivalence_group": "D-galactose"
+ },
+ "terms": {
+  "gene_terms": [
+   "PGM1",
+   "Phosphoglucomutase-1",
+   "PGM 1",
+   "Glucose phosphomutase 1"
+  ],
+  "intervention_terms": [
+   "galactose",
+   "D-galactose",
+   "alpha-D-galactose",
+   "alpha-D-galactopyranose",
+   "Gal-alpha",
+   "alpha-D-Gal",
+   "ALPHA D-GALACTOSE"
+  ],
+  "condition_terms": [
+   "PGM1",
+   "Congenital disorder of glycosylation 1T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PGM1\" OR \"Phosphoglucomutase-1\" OR \"PGM 1\" OR \"Glucose phosphomutase 1\") AND TITLE_ABS:(\"galactose\" OR \"D-galactose\" OR \"alpha-D-galactose\" OR \"alpha-D-galactopyranose\" OR \"Gal-alpha\" OR \"alpha-D-Gal\" OR \"ALPHA D-GALACTOSE\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 54,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "577c9abe204d1ef9be407b8c71eb173d624dc27ab7d09f232536db0813ac46e3",
+   "fetched_at_utc": "2026-11-20T18:05:28Z"
+  },
+  "q2": {
+   "status": "not_run",
+   "message": "Q1 returned 15 records, the full page of 15"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42969211",
+    "pmid": "42969211",
+    "pmcid": "",
+    "doi": "10.4274/jcrpe.galenos.2026.2026-7-12",
+    "year": "2026",
+    "first_publication_date": "2026-11-02",
+    "journal": "Journal of clinical research in pediatric endocrinology",
+    "title": "Pregnancy in a Woman with PGM1-CDG: Longitudinal Metabolic Follow-up During a Lactose-Supported Diet.",
+    "abstract": "Phosphoglucomutase-1 deficiency (PGM1-CDG) is an ultra-rare, treatable congenital disorder of glycosylation characterized by multisystem involvement. Although galactose supplementation improves biochemical and clinical manifestations, data on pregnancy management and metabolic follow-up in affected women remain extremely limited. We report a woman with genetically confirmed PGM1-CDG who achieved a successful pregnancy with detailed longitudinal metabolic monitoring and maintenance of galactose intake through a lactose-supported diet. The patient was diagnosed during adolescence with a multisystem phenotype including short stature, craniofacial dysmorphism, hepatic involvement, elevated creatine kinase, reduced antithrombin III and left ventricular hypertrophy. She harbored a homozygous PGM1 c.1508G>A (p.Arg503Gln) variant. Long-term pharmaceutical D-galactose supplementation was associated with biochemical improvement, while cardiac involvement remained clinically stable. At 25 years of age, pregnancy was achieved through assisted reproductive technology with her spouse, who was heterozygous for a different PGM1 variant classified as a variant of uncertain significance (VUS). Given the limited safety data on pharmaceutical D-galactose use during pregnancy and uncertainty regarding potential fetal effects, galactose intake was maintained through a lactose-supported diet (estimated galactose intake of approximately 0.5 g/kg/day). Liver enzymes, coagulation parameters and cardiac status remained stable and creatine kinase levels did not worsen. Gestational diabetes was successfully managed with dietary modification alone. No thrombotic, hepatic or cardiac complications occurred. A healthy female infant was delivered by elective cesarean section at 38 weeks. The newborn had a normal metabolic evaluation and was a heterozygous carrier of the maternal PGM1 variant. This case provides detailed longitudinal data on pregnancy in PGM1-CDG and describes the maintenance of dietary galactose intake derived from lactose during a pregnancy with favorable maternal and neonatal outcomes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "40242152",
+    "pmid": "40242152",
+    "pmcid": "PMC12002938",
+    "doi": "10.1016/j.ymgmr.2025.101212",
+    "year": "2025",
+    "first_publication_date": "2025-04-03",
+    "journal": "Molecular genetics and metabolism reports",
+    "title": "Outcome of creatine supplementation therapy in phosphoglucomutase-1 deficiency associated congenital disorders of glycosylation: Novel insights.",
+    "abstract": "Background Biallelic pathogenic variants in PGM1 result in phosphoglucomutase 1 (PGM1) deficiency that is one of the congenital disorders of glycosylation (CDG) (PGM1-CDG). Phenotypic spectrum includes congenital malformations, and muscular, cardiac, hepatic, endocrine and hematologic phenotypes. Current treatment consists of D-galactose therapy that results in clinical and biochemical improvements. To improve fatigue, and exercise intolerance, we started creatine supplementation therapy. Material and methods We reviewed electronic patient chart. We applied Nijmegen Pediatric CDG Rating Scale (NPCRS) and The Functional Assessment of Chronic Illness Therapy Fatigue scale (FACIT-F). We measured creatine metabolism biomarkers. Results This is a 29-year-old female with PGM1-CDG, confirmed diagnosis by clinical exome sequencing. She has been treated with D-galactose therapy which did not improve her fatigue and exercise intolerance. She was started on creatine supplementation therapy at the age of 27 years which led to decreased daytime sleeping, increased exercise capacity and improvements in her NPCRS, and FACIT-F. Her plasma guanidinoacetate was low. She had elevated urine galactitol on D-galactose therapy. Discussion PGM1-CDG associated myopathy is likely due to combination of several factors including abnormal muscle carbohydrate metabolism, abnormal N-glycosylation of proteins involved in the muscle functions and creatine transport and altered muscle energy homeostasis. It was previously shown that creatine supplementation therapy improves myopathy in patients with mitochondrial cytopathies. We think that the use of creatine supplementation therapy coincided with improvements in fatigue and exercise intolerance subjectively and objectively in our patient.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41182978",
+    "pmid": "41182978",
+    "pmcid": "PMC12594020",
+    "doi": "10.12659/ajcr.948797",
+    "year": "2025",
+    "first_publication_date": "2025-11-03",
+    "journal": "The American journal of case reports",
+    "title": "Novel PGM1 Mutation in Congenital Disorder of Glycosylation Type 1T: A Case Report of Liver Failure and Myopathy.",
+    "abstract": "BACKGROUND Congenital disorders of glycosylation (CDG) are rare, inherited metabolic conditions caused by defects in glycoprotein synthesis. CDG Type 1T, associated with mutations in the phosphoglucomutase 1 (PGM1) gene, often presents with hepatic dysfunction, developmental delay, and multisystem involvement. Due to clinical overlap with other metabolic disorders, misdiagnosis is common, leading to delayed treatment. CASE REPORT We report a 20-month-old boy, born to consanguineous parents, who initially received a misdiagnosis of galactosemia following abnormal newborn screening. Despite dietary modifications, he developed persistent transaminitis, coagulopathy, hypotonia, and delayed motor milestones. Further evaluation revealed abnormal carbohydrate-deficient transferrin analysis, and whole exome sequencing identified a homozygous PGM1 variant of uncertain significance, supporting CDG Type 1T diagnosis. Liver biopsy demonstrated steatosis with bridging portal fibrosis. The patient was started on oral D-galactose supplementation (1.5 g/kg/day). Over a 51-day follow-up period, liver enzymes improved markedly, with AST declining from 1980 to 385 U/L and ALT from 695 to 210 U/L, alongside normalization of coagulation profiles. Muscle enzyme response was partial, with creatine kinase levels remaining mildly elevated, reflecting differential therapeutic effects across tissues. CONCLUSIONS This case underscores the diagnostic challenges of CDG Type 1T and emphasizes the importance of combining biochemical markers and genetic sequencing to achieve timely diagnosis. The identified PGM1 variant, although classified as a variant of uncertain significance, was strongly supported by clinical and biochemical findings. Significant hepatic improvement with D-galactose highlights the therapeutic potential of early targeted supplementation, although incomplete muscular response indicates the need for ongoing follow-up and exploration of adjunctive therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Case Reports"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "36873091",
+    "pmid": "36873091",
+    "pmcid": "PMC9981415",
+    "doi": "10.1002/jmd2.12350",
+    "year": "2023",
+    "first_publication_date": "2022-11-22",
+    "journal": "JIMD reports",
+    "title": "Successful heart transplantation in an infant with phosphoglucomutase 1 deficiency (PGM1-CDG).",
+    "abstract": "We report successful heart transplantation in a phosphoglucomutase 1 deficient (PGM1-CDG) patient. She presented with facial dysmorphism, bifid uvula and structural heart defects. Newborn screening was positive for classic galactosemia. The patient was on a galactose-free diet for 8 months. Eventually, whole exome sequencing excluded the galactosemia and revealed PGM1-CDG. Oral D-galactose therapy was started. Rapid deterioration of the progressive dilated cardiomyopathy prompted heart transplantation at the age of 12 months. Cardiac function was stable in the first 18 months of follow-up, and hematologic, hepatic, and endocrine laboratory findings improved during D-galactose therapy. The latter therapy improves several systemic symptoms and biochemical abnormalities in PGM1-CDG but does not correct the heart failure related to cardiomyopathy. Heart transplantation has so far only been described in DOLK-CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "37175952",
+    "pmid": "37175952",
+    "pmcid": "PMC10179458",
+    "doi": "10.3390/ijms24098247",
+    "year": "2023",
+    "first_publication_date": "2023-05-04",
+    "journal": "International journal of molecular sciences",
+    "title": "In Vitro Skeletal Muscle Model of PGM1 Deficiency Reveals Altered Energy Homeostasis.",
+    "abstract": "Phosphoglucomutase 1 (PGM1) is a key enzyme for the regulation of energy metabolism from glycogen and glycolysis, as it catalyzes the interconversion of glucose 1-phosphate and glucose 6-phosphate. PGM1 deficiency is an autosomal recessive disorder characterized by a highly heterogenous clinical spectrum, including hypoglycemia, cleft palate, liver dysfunction, growth delay, exercise intolerance, and dilated cardiomyopathy. Abnormal protein glycosylation has been observed in this disease. Oral supplementation with D-galactose efficiently restores protein glycosylation by replenishing the lacking pool of UDP-galactose, and rescues some symptoms, such as hypoglycemia, hepatopathy, and growth delay. However, D-galactose effects on skeletal muscle and heart symptoms remain unclear. In this study, we established an in vitro muscle model for PGM1 deficiency to investigate the role of PGM1 and the effect of D-galactose on nucleotide sugars and energy metabolism. Genome-editing of C2C12 myoblasts via CRISPR/Cas9 resulted in Pgm1 (mouse homologue of human PGM1, according to updated nomenclature) knockout clones, which showed impaired maturation to myotubes. No difference was found for steady-state levels of nucleotide sugars, while dynamic flux analysis based on 13C6-galactose suggested a block in the use of galactose for energy production in knockout myoblasts. Subsequent analyses revealed a lower basal respiration and mitochondrial ATP production capacity in the knockout myoblasts and myotubes, which were not restored by D-galactose. In conclusion, an in vitro mouse muscle cell model has been established to study the muscle-specific metabolic mechanisms in PGM1 deficiency, which suggested that galactose was unable to restore the reduced energy production capacity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q1",
+    "source": "PPR",
+    "id": "PPR1046708",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2025.07.01.662580",
+    "year": "2025",
+    "first_publication_date": "2025-07-04",
+    "journal": "bioRxiv",
+    "title": "PGM1 deficiency disrupts sarcomere and mitochondrial function in a stem-cell cardiomyocyte model",
+    "abstract": "Background Phosphoglucomutase-1 (PGM1) plays a pivotal role in glycolysis, glycogen metabolism, and glycosylation. Pathogenic variants in PGM1 cause PGM1-congenital disorder of glycosylation (PGM1-CDG), a multisystem disorder with cardiac involvement. While glycosylation abnormalities in PGM1-CDG are treatable with galactose, cardiomyopathy does not improve suggesting a glycosylation-independent pathomechanism. Recently, mitochondrial abnormalities have been shown in a heart of a PGM1-deficicient patient and PGM1-mouse model. In addition, PGM1 has been associated with LDB3 (ZASP/Cypher), a sarcomeric Z-disk protein also associated with cardiomyopathy. However, the cardiac-specific role of PGM1 remains poorly understood, and targeted therapies for PGM1-related cardiomyopathy are currently lacking. Methods Induced pluripotent stem cell–derived cardiomyocytes (iCMs) were generated from PGM1-deficient patient fibroblasts. Multielectrode array (MEA) recordings, untargeted (glyco)proteomics, and pathway analysis were performed to assess functional and molecular changes. Key findings were validated using tracer metabolomics and mitochondrial respiration assays. Results PGM1-deficient iCMs exhibited reduced beating frequency, impaired contractility, and prolonged contraction kinetics. Proteomic analyses revealed depletion of Z-disk components, including LDB3. AlphaFold3 structural modeling predicted a direct interaction between PGM1 and LDB3, implicating PGM1 in Z-disk integrity, which was confirmed in vitro . In addition, mitochondrial proteins were severely depleted, prompting us to investigate mitochondrial function. Functional validation confirmed extensive metabolic rewiring, energy depletion, and severely impaired mitochondrial respiration. Finally, the in silico drug repurposing identified possible therapeutic options that could target PGM1-deficient cardiomyopathy. Conclusion PGM1 is a key regulator of cardiomyocyte function, linking sarcomeric Z-disk integrity with mitochondrial metabolism. These mechanistic insights offer a foundation for developing targeted therapies for PGM1-CDG and potentially other cardiomyopathies involving Z-disk dysfunction. Graphical abstract",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41018607",
+    "pmid": "41018607",
+    "pmcid": "PMC12461406",
+    "doi": "10.1021/acsomega.5c07074",
+    "year": "2025",
+    "first_publication_date": "2025-09-09",
+    "journal": "ACS omega",
+    "title": "Resolving Hexose-Phosphates by LC-MS Leads to New Insights in PGM1-CDG Pathophysiology.",
+    "abstract": "Hexose-phosphates play a role in many metabolic pathways, such as glycolysis and glycosylation. To understand the molecular basis of diseases such as congenital disorders of glycosylation (CDG), information about the source and abundance of hexose-phosphates is imperative. Mass spectrometry (MS)-based tracer metabolomics can provide this information, but hexose-phosphates are structural isomers with similar physicochemical properties, which makes them difficult to differentiate using MS. Here, we present and compare two optimized liquid-chromatography-based MS methods for the identification of relevant hexose-phosphates, compatible with tracer metabolomics. A combination of these two methods led to the analysis of eight hexose-monophosphates and two hexose-bisphosphates that can occur in humans. Both methods displayed linearity in 3 to 4 orders of magnitude, with limits of quantification between 0.5 and 50 nM, which is well within the cellular concentration range. The applicability of these methods to biological models was then proven in a study of the effect of galactose treatment in phosphoglucomutase 1 (PGM1)-CDG fibroblasts. Here, we show, for the first time, the hexose-phosphate profiles in CDG and how these change upon treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41723528",
+    "pmid": "41723528",
+    "pmcid": "PMC13032676",
+    "doi": "10.1186/s12967-026-07808-9",
+    "year": "2026",
+    "first_publication_date": "2026-02-21",
+    "journal": "Journal of translational medicine",
+    "title": "PGM1 deficiency is linked to sarcomeric and mitochondrial dysfunction in patient-derived iPSC-cardiomyocytes.",
+    "abstract": "Background PGM1-congenital disorder of glycosylation (PGM1-CDG) is frequently associated with cardiomyopathy. Although galactose therapy corrects glycosylation defects, cardiac dysfunction typically persists, suggesting a glycosylation-independent mechanism. Recent evidence of mitochondrial abnormalities in PGM1-deficient human and murine heart, together with the association of PGM1 with the Z-disk protein LDB3 (ZASP/Cypher), suggests a critical role for PGM1 in cardiomyocyte structural and energetic homeostasis. We hypothesized that PGM1-related cardiomyopathy arises from a glycosylation-independent disruption of Z-disk-mitochondrial coupling driven by loss of PGM1-LDB3 interactions, resulting in mitochondrial energy failure and impaired contractile function. Methods Induced pluripotent stem cell-derived cardiomyocytes (iCMs) were generated from PGM1-deficient patient fibroblasts. Multielectrode array (MEA) recordings, untargeted (glyco)proteomics, and pathway analysis were performed to assess functional and molecular changes. Key findings were validated using tracer metabolomics and mitochondrial respiration assays. Results PGM1-deficient iCMs exhibited reduced beating frequency, impaired contractility, and prolonged contraction kinetics. Proteomic analyses revealed depletion of Z-disk components, including LDB3. AlphaFold3 structural modeling predicted a direct interaction between PGM1 and LDB3, implicating PGM1 in Z-disk integrity, which was confirmed in vitro. In addition, mitochondrial proteins were severely depleted, prompting us to investigate mitochondrial function. Functional validation confirmed extensive metabolic rewiring, energy depletion, and severely impaired mitochondrial respiration. Finally, the in silico drug repurposing identified possible therapeutic options that could target PGM1-deficient cardiomyopathy. Conclusion Our data suggests PGM1 is key regulator of cardiomyocyte function, linking sarcomeric Z-disk integrity with mitochondrial metabolism. These mechanistic insights offer a foundation for developing targeted therapies for PGM1-CDG and potentially other cardiomyopathies involving Z-disk dysfunction.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "38968673",
+    "pmid": "38968673",
+    "pmcid": "PMC12682075",
+    "doi": "10.1016/j.ymgme.2024.108530",
+    "year": "2024",
+    "first_publication_date": "2024-07-02",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Coagulation abnormalities and vascular complications are common in PGM1-CDG.",
+    "abstract": "Phosphoglucomutase-1-congenital disorder of glycosylation (PGM1-CDG) is a rare genetic disorder caused by biallelic variants in the PGM1 gene, leading to the deficiency of the PGM1 enzyme. The most common clinical presentations include muscle involvement, failure to thrive, cleft palate, and cardiac involvement. Abnormal serum N-glycosylation, hypoglycemia, and liver function abnormalities including coagulation abnormalities are the most common laboratory abnormalities. While PGM1-CDG has been extensively studied, little is known about the extent of the coagulation abnormalities in individuals with PGM1-CDG. Unlike most CDG, some symptoms of PGM1-CDG are treatable with D-galactose (D-gal) supplementation, though reliable clinical endpoints are necessary to appropriately evaluate the potential improvement with D-gal in PGM1-CDG. Here, we aimed to describe the incidence of coagulation abnormalities in PGM1-CDG and their evolution, their relation to clinical events, and the ability of D-gal treatment to improve them. A retrospective analysis was conducted on 73 reported individuals. All individuals had a molecularly confirmed PGM1-CDG diagnosis. All incidences of antithrombin (AT), aPTT, PT, factor (F) XI, FX, FIX, FVII, protein C and protein S data and major clinical events related to coagulation abnormalities, were collected. Coagulation information was available for only 58.9 % of the reported individuals, out of which 67.4 % of PGM1-CDG individuals were reported to have abnormalities. The most frequently observed abnormality was AT (mean: 30.8% R:80-120 %) deficiency. Four individuals had major thrombotic events. Coagulation status on D-gal treatment, were reported in 19 individuals. Several factors showed improvement including AT (mean: 64.5 %), indicating galactose is beneficial in treating coagulation abnormalities in PGM1-CDG. Due to the scarcity of the reported data on coagulation parameters, we also evaluated data collected in sixteen PGM1-CDG individuals enrolled in the FCDGC Natural History Study. Longitudinal data showed improvements in several coagulant parameters and disease severity improved for almost all patients of whom we had multiple datapoints on D-gal. AT showed significant improvement on D-gal. We conclude that coagulation abnormalities are frequently present in PGM1-CDG and show improvement on D-gal. We recommend coagulation parameters should be routinely checked in individuals with PGM1-CDG or suspected of having PGM1-CDG. Finally, AT may be used as a primary or secondary clinical endpoint for upcoming clinical trials in PGM1-CDG individuals.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "34043239",
+    "pmid": "34043239",
+    "pmcid": "",
+    "doi": "10.1002/jimd.12406",
+    "year": "2021",
+    "first_publication_date": "2021-06-22",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "A new D-galactose treatment monitoring index for PGM1-CDG.",
+    "abstract": "Phosphoglucomutase 1 (PGM1) catalyzes the interconversion of glucose-6-phosphate to glucose-1-phosphate and is a key enzyme of glycolysis, glycogenesis, and glycogenolysis. PGM1 deficiency (OMIM: 614921) was initially defined as a glycogen storage disorder (type XIV), and later re-classified as a PGM1-congenital disorder of glycosylation (PGM1-CDG). Serum transferrin (Tf) glycan isoform analysis by liquid chromatography-mass spectrometry (LC-MS) is used as a primary diagnostic screen tool, and reveals a very unique CDG profile described as a mixture of CDG-type I and CDG-type II patterns. Oral d-galactose supplementation shows significant clinical and metabolic improvements, which are indicated by the Tf glycan isoform normalization over time in patients with PGM1-CDG. Thus, there is a need for biomarkers to guide d-galactose dosage in patients in order to maintain effective and safe drug levels. Here, we present a simplified algorithm called PGM1-CDG Treatment Monitoring Index (PGM1-TMI) for assessing the response of PGM1-CDG patients to d-galactose supplementation. For our single-center cohort of 16 PGM1-CDG patients, the Tf glycan profile analysis provided the biochemical diagnosis in all of them. In addition, the PGM1-TMI was reduced in PGM1-CDG patients under d-galactose supplementation as compared with their corresponding values before treatment, indicating that glycosylation proceeds towards normalization. PGM1-TMI allows tracking Tf glycan isoform normalization over time when the patients are on d-galactose supplementation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42724461",
+    "pmid": "42724461",
+    "pmcid": "PMC13559650",
+    "doi": "10.21037/tcr-2026-0696",
+    "year": "2026",
+    "first_publication_date": "2026-08-27",
+    "journal": "Translational cancer research",
+    "title": "Development and internal validation of a six-gene prognostic model based on galactose metabolism for overall survival in lung adenocarcinoma.",
+    "abstract": "Background Lung cancer remains a leading cause of cancer incidence and mortality globally. Metabolic reprogramming promotes tumor progression and shapes an immunosuppressive tumor microenvironment. Galactose metabolism is involved in multiple malignancies, but its prognostic value in lung adenocarcinoma (LUAD) remains unclear. This study aimed to develop and internally validate a galactose metabolism-related multigene prognostic model for LUAD. Methods A retrospective prognostic model development and internal validation study was performed using RNA sequencing (RNA-seq) and clinical data from 585 LUAD patients in The Cancer Genome Atlas (TCGA). Differential expression, functional enrichment, univariate and multivariate Cox regression were applied to construct a prognostic gene signature. Internal validation was performed using bootstrap resampling. Model performance was evaluated by time-dependent receiver operating characteristic (ROC), C-index, calibration, and Kaplan-Meier analysis. Associations between the model and immune infiltration, immunotherapy responsiveness, and tumor stemness were also analyzed. Results A six-gene prognostic model (GALT, GANC, PGM1, GALM, B4GALT1, PGM2) was developed. The model showed good discrimination with 1-, 3-, and 5-year area under the curve (AUC) values of 0.719, 0.693, and 0.684, respectively. The low-risk group exhibited significantly longer survival, increased antitumor immune infiltration (CD8+ T cells, M1 macrophages, activated CD4+ memory T cells), higher expression of T cell proliferation-related genes, lower immune checkpoint expression, better predicted immunotherapy response, and lower tumor stemness compared with the high-risk group. Conclusions We developed and internally validated a six-gene prognostic model for LUAD based on galactose metabolism. The model shows moderate prognostic performance and is associated with antitumor immunity and tumor stemness. It may be used for prognostic risk stratification and to guide personalized immunotherapy in LUAD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "36709920",
+    "pmid": "36709920",
+    "pmcid": "PMC10192047",
+    "doi": "10.1016/j.trsl.2023.01.004",
+    "year": "2023",
+    "first_publication_date": "2023-01-26",
+    "journal": "Translational research : the journal of laboratory and clinical medicine",
+    "title": "AAV-based gene therapy prevents and halts the progression of dilated cardiomyopathy in a mouse model of phosphoglucomutase 1 deficiency (PGM1-CDG).",
+    "abstract": "Phosphoglucomutase 1 (PGM1) deficiency is recognized as the third most common N-linked congenital disorders of glycosylation (CDG) in humans. Affected individuals present with liver, musculoskeletal, endocrine, and coagulation symptoms; however, the most life-threatening complication is the early onset of dilated cardiomyopathy (DCM). Recently, we discovered that oral D-galactose supplementation improved liver disease, endocrine, and coagulation abnormalities, but does not alleviate the fatal cardiomyopathy and the associated myopathy. Here we report on left ventricular ejection fraction (LVEF) in 6 individuals with PGM1-CDG. LVEF was pathologically low in most of these individuals and varied between 10% and 65%. To study the pathobiology of the cardiac disease observed in PGM1-CDG, we constructed a novel cardiomyocyte-specific conditional Pgm2 gene (mouse ortholog of human PGM1) knockout (Pgm2 cKO) mouse model. Echocardiography studies corroborated a DCM phenotype with significantly reduced ejection fraction and left ventricular dilation similar to those seen in individuals with PGM1-CDG. Histological studies demonstrated excess glycogen accumulation and fibrosis, while ultrastructural analysis revealed Z-disk disarray and swollen/fragmented mitochondria, which was similar to the ultrastructural pathology in the cardiac explant of an individual with PGM1-CDG. In addition, we found decreased mitochondrial function in the heart of KO mice. Transcriptomic analysis of hearts from mutant mice demonstrated a gene signature of DCM. Although proteomics revealed only mild changes in global protein expression in left ventricular tissue of mutant mice, a glycoproteomic analysis unveiled broad glycosylation changes with significant alterations in sarcolemmal proteins including different subunits of laminin-211, which was confirmed by immunoblot analyses. Finally, augmentation of PGM1 in KO mice via AAV9-PGM1 gene replacement therapy prevented and halted the progression of the DCM phenotype.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "37181075",
+    "pmid": "37181075",
+    "pmcid": "PMC10032428",
+    "doi": "10.1177/26330040221150269",
+    "year": "2023",
+    "first_publication_date": "2023-01-26",
+    "journal": "Therapeutic advances in rare disease",
+    "title": "Novel insights into the phenotype and long-term D-gal treatment in PGM1-CDG: a case series.",
+    "abstract": "Phosphoglucomutase-1-congenital disorder of glycosylation (PGM1-CDG) (OMIM: 614921) is a rare autosomal recessive inherited metabolic disease caused by the deficiency of the PGM1 enzyme. Like other CDGs, PGM1-CDG has a multisystemic presentation. The most common clinical findings include liver involvement, rhabdomyolysis, hypoglycemia, and cardiac involvement. Phenotypic severity can vary, though cardiac presentation is usually part of the most severe phenotype, often resulting in early death. Unlike the majority of CDGs, PGM1-CDG has a treatment: oral D-galactose (D-gal) supplementation, which significantly improves many aspects of the disorder. Here, we describe five PGM1-CDG patients treated with D-gal and report both on novel clinical symptoms in PGM1-CDG as well as the effects of the D-gal treatment. D-gal resulted in notable clinical improvement in four patients, though the efficacy of treatment varied between the patients. Furthermore, there was a significant improvement or normalization in transferrin glycosylation, liver transaminases and coagulation factors in three patients, creatine kinase (CK) levels in two, while hypoglycemia resolved in two patients. One patient discontinued the treatment due to urinary frequency and lack of clinical improvement. Furthermore, one patient experienced recurrent episodes of rhabdomyolysis and tachycardia even on higher doses of therapy. D-gal also failed to improve the cardiac function, which was initially abnormal in three patients, and remains the biggest challenge in treating PGM1-CDG. Together, our findings expand the phenotype of PGM1-CDG and underline the importance of developing novel therapies that would specifically treat the cardiac phenotype in PGM1-CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "40119203",
+    "pmid": "40119203",
+    "pmcid": "",
+    "doi": "10.1007/164_2025_745",
+    "year": "2025",
+    "first_publication_date": "2025-01-01",
+    "journal": "Handbook of experimental pharmacology",
+    "title": "Diagnostic and Therapeutic Approaches in Congenital Disorders of Glycosylation.",
+    "abstract": "Congenital disorders of glycosylation (CDG) constitute an increasing group of inborn metabolic disorders, with more than 170 described diseases to date. A disturbed glycosylation process characterizes them, with molecular defects localized in distinct cell compartments. In CDG, N-glycosylation, O-glycosylation, glycosylation of lipids (including phosphatidylinositol) as well as the glycosaminoglycan synthesis can be affected. Owing to the importance of glycosylation for the function of concerned proteins and lipids, glycosylation defects have diverse clinical consequences. CDG affected individuals often present with a non-specific multivisceral syndrome including neurological involvement, intellectual disability, dysmorphia, and hepatopathy. As CDG are rare diseases frequently lacking distinctive symptoms, biochemical and genetic testing bear important and complementary diagnostic roles.After an introduction on glycosylation and CDG, we review current biomarkers and analytical techniques in the field. Furthermore, we illustrate their interests in the follow-up of proven therapeutic approaches including D-mannose in MPI-CDG, D-galactose in PGM1-CDG, and manganese (MnSO4) in TMEM165-CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "33342467",
+    "pmid": "33342467",
+    "pmcid": "",
+    "doi": "10.1016/j.ymgme.2020.08.003",
+    "year": "2020",
+    "first_publication_date": "2020-09-17",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Phosphoglucomutase-1 deficiency: Early presentation, metabolic management and detection in neonatal blood spots.",
+    "abstract": "Phosphoglucomutase 1 deficiency is a congenital disorder of glycosylation (CDG) with multiorgan involvement affecting carbohydrate metabolism, N-glycosylation and energy production. The metabolic management consists of dietary D-galactose supplementation that ameliorates hypoglycemia, hepatic dysfunction, endocrine anomalies and growth delay. Previous studies suggest that D-galactose administration in juvenile patients leads to more significant and long-lasting effects, stressing the urge of neonatal diagnosis (0-6 months of age). Here, we detail the early clinical presentation of PGM1-CDG in eleven infantile patients, and applied the modified Beutler test for screening of PGM1-CDG in neonatal dried blood spots (DBSs). All eleven infants presented episodic hypoglycemia and elevated transaminases, along with cleft palate and growth delay (10/11), muscle involvement (8/11), neurologic involvement (5/11), cardiac defects (2/11). Standard dietary measures for suspected lactose intolerance in four patients prior to diagnosis led to worsening of hypoglycemia, hepatic failure and recurrent diarrhea, which resolved upon D-galactose supplementation. To investigate possible differences in early vs. late clinical presentation, we performed the first systematic literature review for PGM1-CDG, which highlighted respiratory and gastrointestinal symptoms as significantly more diagnosed in neonatal age. The modified Butler-test successfully identified PGM1-CDG in DBSs from seven patients, including for the first time Guthrie cards from newborn screening, confirming the possibility of future inclusion of PGM1-CDG in neonatal screening programs. In conclusion, severe infantile morbidity of PGM1-CDG due to delayed diagnosis could be prevented by raising awareness on its early presentation and by inclusion in newborn screening programs, enabling early treatments and galactose-based metabolic management.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PGM1\" OR \"Congenital disorder of glycosylation 1T\"",
+    "query.intr": "\"galactose\" OR \"D-galactose\" OR \"alpha-D-galactose\" OR \"alpha-D-galactopyranose\" OR \"Gal-alpha\" OR \"alpha-D-Gal\" OR \"ALPHA D-GALACTOSE\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "fb67ae0f4458cc1ef3a8669980ae030a39198bade47bbc0d6a3e4aa679f4dd12",
+   "fetched_at_utc": "2026-11-20T18:05:28Z",
+   "terms_dropped": []
+  },
+  "n_studies": 2,
+  "studies": [
+   {
+    "nct_id": "NCT03404856",
+    "title": "Study of ORL-1G (D-galactose) in Patients With Glycogen Storage Disease Type 14",
+    "official_title": "Study of ORL-1G (D-galactose) in Patients With Glycogen Storage Disease Type 14",
+    "overall_status": "UNKNOWN",
+    "why_stopped": "",
+    "start_date": "2017-10-31",
+    "conditions": [
+     "Glycogen Storage Disease, Type 14"
+    ],
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "ORL-1G - D-galactose"
+     }
+    ],
+    "has_results": false,
+    "phases": [
+     "PHASE1",
+     "PHASE2"
+    ],
+    "study_type": "INTERVENTIONAL",
+    "brief_summary": "Study of ORL-1G in Patients With Glycogen Storage Disease Type 14"
+   },
+   {
+    "nct_id": "NCT05402332",
+    "title": "Evaluating the Efficacy and Safety of D-galactose in PGM1-CDG (AVTX-801)",
+    "official_title": "A Phase 2b, Multicenter, Randomized, Double-blind, Placebo-Controlled, Crossover, Trial Assessing the Efficacy, Safety, and Tolerability of AVTX-801 in Subjects With Phosphoglucomutase 1 Deficiency Related Congenital Disorders of Glycosylation (PGM1-CDG)",
+    "overall_status": "NOT_YET_RECRUITING",
+    "why_stopped": "",
+    "start_date": "2026-10-01",
+    "conditions": [
+     "PGM1-CDG - Phosphoglucomutase 1-Related Congenital Disorder of Glycosylation"
+    ],
+    "interventions": [
+     {
+      "type": "DRUG",
+      "name": "AVTX-801"
+     },
+     {
+      "type": "DRUG",
+      "name": "Placebo"
+     }
+    ],
+    "has_results": false,
+    "phases": [
+     "PHASE2"
+    ],
+    "study_type": "INTERVENTIONAL",
+    "brief_summary": "This is a clinical trial to evaluate the efficacy of AVTX-801 (D-galactose) on the clinical manifestations of PGM1-CDG in participants currently taking D-galactose."
+   }
+  ]
+ }
+}

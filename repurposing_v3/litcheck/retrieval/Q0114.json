@@ -1,0 +1,115 @@
+{
+ "pair_id": "Q0114",
+ "gene": "GFPT1",
+ "intervention_id": "N:1426",
+ "intervention_name": "rhodotorulic acid",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q06210",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "D-fructose-6-phosphate amidotransferase 1",
+    "Glutamine:fructose-6-phosphate amidotransferase 1",
+    "Hexosephosphate aminotransferase 1"
+   ],
+   "alternative_short": [
+    "GFAT 1",
+    "GFAT1"
+   ],
+   "recommended": "Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GFAT",
+   "GFPT"
+  ],
+  "uniprot_disorders": [
+   "Myasthenic syndrome, congenital, 12"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:84731",
+  "chebi_label": "rhodotorulic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GFPT1",
+   "Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1",
+   "GFAT",
+   "GFPT",
+   "D-fructose-6-phosphate amidotransferase 1",
+   "Glutamine:fructose-6-phosphate amidotransferase 1",
+   "Hexosephosphate aminotransferase 1",
+   "GFAT 1",
+   "GFAT1"
+  ],
+  "intervention_terms": [
+   "rhodotorulic acid",
+   "N,N'-{[(2S,5S)-3,6-dioxopiperazine-2,5-diyl]dipropane-3,1-diyl}bis(N-hydroxyacetamide)"
+  ],
+  "condition_terms": [
+   "GFPT1",
+   "Myasthenic syndrome, congenital, 12"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GFPT1\" OR \"Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1\" OR \"GFAT\" OR \"GFPT\" OR \"D-fructose-6-phosphate amidotransferase 1\" OR \"Glutamine:fructose-6-phosphate amidotransferase 1\" OR \"Hexosephosphate aminotransferase 1\" OR \"GFAT 1\" OR \"GFAT1\") AND TITLE_ABS:(\"rhodotorulic acid\" OR \"N,N'-{[(2S,5S)-3,6-dioxopiperazine-2,5-diyl]dipropane-3,1-diyl}bis(N-hydroxyacetamide)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7491a50cc4f861500e567b81607df90772cb2eef6137f3ca5fc83e72bb0c490e",
+   "fetched_at_utc": "2026-11-20T17:55:33Z"
+  },
+  "q2": {
+   "query": "(\"GFPT1\" OR \"Glutamine--fructose-6-phosphate aminotransferase [isomerizing] 1\" OR \"GFAT\" OR \"GFPT\" OR \"D-fructose-6-phosphate amidotransferase 1\" OR \"Glutamine:fructose-6-phosphate amidotransferase 1\" OR \"Hexosephosphate aminotransferase 1\" OR \"GFAT 1\" OR \"GFAT1\") AND (\"rhodotorulic acid\" OR \"N,N'-{[(2S,5S)-3,6-dioxopiperazine-2,5-diyl]dipropane-3,1-diyl}bis(N-hydroxyacetamide)\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "3f6c1677a9a05041404fe8b64553af29823c925597544fd666b3fa9ce1380cbb",
+   "fetched_at_utc": "2026-11-20T17:55:34Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GFPT1\" OR \"Myasthenic syndrome, congenital, 12\"",
+    "query.intr": "\"rhodotorulic acid\" OR \"N,N'-{[(2S,5S)-3,6-dioxopiperazine-2,5-diyl]dipropane-3,1-diyl}bis(N-hydroxyacetamide)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "5471f54d152bf5d765b76c987a59552b934edfa168ccd82cd49b02bde2b9beaf",
+   "fetched_at_utc": "2026-11-20T17:55:34Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

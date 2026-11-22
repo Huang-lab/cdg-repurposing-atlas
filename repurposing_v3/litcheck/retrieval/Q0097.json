@@ -1,0 +1,119 @@
+{
+ "pair_id": "Q0097",
+ "gene": "POMGNT1",
+ "intervention_id": "N:648",
+ "intervention_name": "S-methylcysteine",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q8WZA1",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2"
+   ],
+   "alternative_short": [
+    "GnT I.2"
+   ],
+   "recommended": "Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1",
+   "recommended_short": [
+    "POMGnT1"
+   ]
+  },
+  "gene_synonyms": [
+   "MGAT1.2"
+  ],
+  "uniprot_disorders": [
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3",
+   "Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3",
+   "Muscular dystrophy-dystroglycanopathy limb-girdle C3",
+   "Retinitis pigmentosa 76"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:45658",
+  "chebi_label": "S-methylcysteine",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "POMGNT1",
+   "Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1",
+   "MGAT1.2",
+   "UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2",
+   "GnT I.2"
+  ],
+  "intervention_terms": [
+   "S-methylcysteine",
+   "S-methyl-L-cysteine",
+   "L-Methylcysteine",
+   "3-(Methylthio)-L-alanine",
+   "(R)-2-amino-3-(methylthio)propanoic acid",
+   "(2R)-2-amino-3-(methylsulfanyl)propanoic acid"
+  ],
+  "condition_terms": [
+   "POMGNT1",
+   "Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3",
+   "Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3",
+   "Muscular dystrophy-dystroglycanopathy limb-girdle C3",
+   "Retinitis pigmentosa 76"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"POMGNT1\" OR \"Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1\" OR \"MGAT1.2\" OR \"UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2\" OR \"GnT I.2\") AND TITLE_ABS:(\"S-methylcysteine\" OR \"S-methyl-L-cysteine\" OR \"L-Methylcysteine\" OR \"3-(Methylthio)-L-alanine\" OR \"(R)-2-amino-3-(methylthio)propanoic acid\" OR \"(2R)-2-amino-3-(methylsulfanyl)propanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "8dc6ada27bb4bf56934d2f5de49a4a779be869094cda5941460df9a62d1bc76f",
+   "fetched_at_utc": "2026-11-20T17:54:25Z"
+  },
+  "q2": {
+   "query": "(\"POMGNT1\" OR \"Protein O-linked-mannose beta-1,2-N-acetylglucosaminyltransferase 1\" OR \"MGAT1.2\" OR \"UDP-GlcNAc:alpha-D-mannoside beta-1,2-N-acetylglucosaminyltransferase I.2\" OR \"GnT I.2\") AND (\"S-methylcysteine\" OR \"S-methyl-L-cysteine\" OR \"L-Methylcysteine\" OR \"3-(Methylthio)-L-alanine\" OR \"(R)-2-amino-3-(methylthio)propanoic acid\" OR \"(2R)-2-amino-3-(methylsulfanyl)propanoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "b8f399e162ffa47e6482e97c65eaf3fd28b52a44670955a4e21edd4dabcc9513",
+   "fetched_at_utc": "2026-11-20T17:54:26Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"POMGNT1\" OR \"Muscular dystrophy-dystroglycanopathy congenital with brain and eye anomalies A3\" OR \"Muscular dystrophy-dystroglycanopathy congenital with impaired intellectual development B3\" OR \"Muscular dystrophy-dystroglycanopathy limb-girdle C3\" OR \"Retinitis pigmentosa 76\"",
+    "query.intr": "\"S-methylcysteine\" OR \"S-methyl-L-cysteine\" OR \"L-Methylcysteine\" OR \"3-(Methylthio)-L-alanine\" OR \"(R)-2-amino-3-(methylthio)propanoic acid\" OR \"(2R)-2-amino-3-(methylsulfanyl)propanoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "84bc7b9922309aa0a7f86e1be4fe1920d4e87c0eff81e4e8f4950fefba979f38",
+   "fetched_at_utc": "2026-11-20T17:54:26Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

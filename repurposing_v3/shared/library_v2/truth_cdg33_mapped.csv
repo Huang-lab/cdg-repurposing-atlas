@@ -1,0 +1,35 @@
+truth_id,gene,disorder,disorder_ids,intervention,intervention_id,library,intervention_class,mechanism_class,label,evidence_level,direction_of_disease_mechanism,source,quote,notes
+T01,MPI,CDG,,D-mannose,N:1227,L_nutr,nutrient,product_replacement_or_bypass,positive_strict,A,LoF,shared/truth_set.csv B01,,guideline-supported oral mannose; IV not equivalent
+T02,PGM1,CDG,,D-galactose,N:1012,L_nutr,nutrient,product_replacement_or_bypass,positive_strict,A,LoF,shared/truth_set.csv B02,,prospective and case evidence
+T03,SLC35A2,CDG,,D-galactose,N:1012,L_nutr,nutrient,product_replacement_or_bypass,positive_strict,B,LoF,shared/truth_set.csv B03,,open-label series; heterogeneous; mosaicism confounds
+T04,SLC35C1,CDG,,L-fucose,N:1590,L_nutr,nutrient,product_replacement_or_bypass,positive_strict,B,LoF,shared/truth_set.csv B04,,human case evidence; variable response
+T05,GFUS,CDG,,L-fucose,N:1590,L_nutr,nutrient,product_replacement_or_bypass,positive_strict,B,LoF,shared/truth_set.csv B05,,case-based
+T06,SLC39A8,CDG,,manganese,N:1217,L_nutr,cofactor,cofactor_or_vitamin_responsive,positive_strict,B,LoF,shared/truth_set.csv B06,,case-based; neurotoxicity risk
+T07_Mn,TMEM165,CDG,,manganese;D-galactose,N:1217,L_nutr,cofactor,cofactor_or_vitamin_responsive,positive_strict,B,LoF,shared/truth_set.csv B07,,patient report plus cell models; combination; combination row split into manganese and galactose
+T07_Gal,TMEM165,CDG,,manganese;D-galactose,N:1012,L_nutr,cofactor,cofactor_or_vitamin_responsive,positive_strict,B,LoF,shared/truth_set.csv B07,,patient report plus cell models; combination; combination row split into manganese and galactose
+T08,CAD,CDG,,uridine,N:1552,L_nutr,nutrient,product_replacement_or_bypass,positive_strict,B,LoF,shared/truth_set.csv B08,,small human series; CAD-CDG classification debated
+T09,G6PC3,CDG,,empagliflozin,D:3602,L_drug,repurposed_drug,substrate_reduction_or_blocking,positive_strict,A,LoF,shared/truth_set.csv C01,,human observational; mechanism specific
+T10,SLC37A4,CDG,,empagliflozin,D:3602,L_drug,repurposed_drug,substrate_reduction_or_blocking,positive_strict,A,LoF,shared/truth_set.csv C01,,recessive SLC37A4 only
+T11,PIGM,CDG,,sodium phenylbutyrate,D:4714,L_drug,repurposed_drug,other,positive_strict,B,LoF,shared/truth_set.csv C02,,"single patient plus molecular rescue; promoter-specific; sodium phenylbutyrate is not in L_drug, glycerol phenylbutyrate (prodrug) stands in"
+T12,DHDDS,CDG,,miglustat,D:6526,L_drug,repurposed_drug,substrate_reduction_or_blocking,positive_strict,B,LoF,shared/truth_set.csv C03,,partial patient-cell rescue; exposure not bridged
+T13,FKRP,CDG,,ribitol,N:1427,L_nutr,investigational_nutrient,product_replacement_or_bypass,positive_weak,C,LoF,shared/truth_set.csv B09,,mouse efficacy; human PK only
+T14,SRD5A3,CDG,,atorvastatin,D:871,L_drug,repurposed_drug,substrate_reduction_or_blocking,positive_weak,C,LoF,shared/truth_set.csv C04,,weak patient-cell and animal signal
+T15,DPAGT1,CDG,,prochlorperazine,D:8401,L_drug,repurposed_drug,other,positive_weak,C,LoF,shared/truth_set.csv C05,,fly genetic and pharmacological support
+T16,NGLY1,CDG,,lithium,D:5864,L_drug,repurposed_drug,other,positive_weak,C,LoF,shared/truth_set.csv C06,,fly and genetic modifier
+T17,NGLY1,CDG,,trimipramine,D:10531,L_drug,repurposed_drug,other,positive_weak,C,LoF,shared/truth_set.csv C07,,fly only
+T18,MAN1B1,CDG,,ibuprofen,D:5045,L_drug,repurposed_drug,other,positive_weak,C,LoF,shared/truth_set.csv C08,,"conference abstract, fly"
+T19,PIGA,CDG,,quetiapine,D:8589,L_drug,repurposed_drug,other,positive_weak,C,LoF,shared/truth_set.csv C09,,fly eye only
+T20,NUS1,CDG,,hydroxypropyl-beta-cyclodextrin,D:5010,L_drug,repurposed_drug,other,positive_weak,C,LoF,shared/truth_set.csv C10,,zebrafish plus patient-cell pathology
+T21,PMM2,CDG,,govorestat,D:4741,L_drug,investigational_drug,substrate_reduction_or_blocking,positive_weak,C,LoF,shared/truth_set.csv C11,,uncontrolled single patient
+T22,GFPT1,CDG,,pyridostigmine,D:8550,L_drug,repurposed_drug,other,symptomatic,S,LoF,shared/truth_set.csv C15,,CMS phenotype only
+T23,DPAGT1,CDG,,pyridostigmine,D:8550,L_drug,repurposed_drug,other,symptomatic,S,LoF,shared/truth_set.csv C15,,CMS phenotype only
+T24,ALG2,CDG,,pyridostigmine,D:8550,L_drug,repurposed_drug,other,symptomatic,S,LoF,shared/truth_set.csv C15,,CMS phenotype only
+T25,ALG14,CDG,,pyridostigmine,D:8550,L_drug,repurposed_drug,other,symptomatic,S,LoF,shared/truth_set.csv C15,,CMS phenotype only
+T26,GMPPB,CDG,,pyridostigmine,D:8550,L_drug,repurposed_drug,other,symptomatic,S,LoF,shared/truth_set.csv C15,,CMS phenotype only
+T27,GFPT1,CDG,,salbutamol,D:326,L_drug,repurposed_drug,other,symptomatic,S,LoF,shared/truth_set.csv C16,,CMS adjunct
+T28,DPAGT1,CDG,,salbutamol,D:326,L_drug,repurposed_drug,other,symptomatic,S,LoF,shared/truth_set.csv C16,,CMS adjunct
+T29,PMM2,CDG,,epalrestat,D:3693,L_drug,repurposed_drug,substrate_reduction_or_blocking,no_benefit,N,LoF,shared/truth_set.csv C12,,phase 3 terminated for futility (42 enrolled)
+T30,PMM2,CDG,,acetazolamide,D:168,L_drug,repurposed_drug,other,no_benefit,N,LoF,shared/truth_set.csv C13,,newer randomized primary comparison null (P=.84)
+T31,EXT1,CDG,,palovarotene,D:7644,L_drug,repurposed_drug,other,no_benefit,N,LoF,shared/truth_set.csv C14,,negative randomized trial (MHE)
+T32,EXT2,CDG,,palovarotene,D:7644,L_drug,repurposed_drug,other,no_benefit,N,LoF,shared/truth_set.csv C14,,negative randomized trial (MHE)
+T33,PMM2,CDG,,D-mannose,N:1227,L_nutr,nutrient,other,no_benefit,K,LoF,shared/truth_set.csv general literature,,oral mannose does not bypass PMM2; NOT from project tables

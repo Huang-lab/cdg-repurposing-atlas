@@ -1,0 +1,431 @@
+{
+ "pair_id": "Q0284",
+ "gene": "NUS1",
+ "intervention_id": "N:851",
+ "intervention_name": "CoA",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q96E22",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Cis-prenyltransferase subunit NgBR",
+    "Nogo-B receptor",
+    "Nuclear undecaprenyl pyrophosphate synthase 1 homolog"
+   ],
+   "alternative_short": [
+    "NgBR"
+   ],
+   "recommended": "Dehydrodolichyl diphosphate synthase complex subunit NUS1",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "C6orf68",
+   "NGBR"
+  ],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1AA",
+   "Intellectual developmental disorder, autosomal dominant 55, with seizures"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:57287",
+  "chebi_label": "coenzyme A(4-)",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "NUS1",
+   "Dehydrodolichyl diphosphate synthase complex subunit NUS1",
+   "C6orf68",
+   "NGBR",
+   "Cis-prenyltransferase subunit NgBR",
+   "Nogo-B receptor",
+   "Nuclear undecaprenyl pyrophosphate synthase 1 homolog"
+  ],
+  "intervention_terms": [
+   "coenzyme A",
+   "coenzyme A(4-)",
+   "3'-phosphonatoadenosine 5'-{3-[(3R)-3-hydroxy-2,2-dimethyl-4-oxo-4-({3-oxo-3-[(2-sulfanylethyl)amino]propyl}amino)butyl] diphosphate}"
+  ],
+  "condition_terms": [
+   "NUS1",
+   "Congenital disorder of glycosylation 1AA",
+   "Intellectual developmental disorder, autosomal dominant 55, with seizures"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"NUS1\" OR \"Dehydrodolichyl diphosphate synthase complex subunit NUS1\" OR \"C6orf68\" OR \"NGBR\" OR \"Cis-prenyltransferase subunit NgBR\" OR \"Nogo-B receptor\" OR \"Nuclear undecaprenyl pyrophosphate synthase 1 homolog\") AND TITLE_ABS:(\"coenzyme A\" OR \"coenzyme A(4-)\" OR \"3'-phosphonatoadenosine 5'-{3-[(3R)-3-hydroxy-2,2-dimethyl-4-oxo-4-({3-oxo-3-[(2-sulfanylethyl)amino]propyl}amino)butyl] diphosphate}\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "edf74526175582117457a374da6621e3b6ce5b4706763161333df358982c4dc5",
+   "fetched_at_utc": "2026-11-20T18:05:55Z"
+  },
+  "q2": {
+   "query": "(\"NUS1\" OR \"Dehydrodolichyl diphosphate synthase complex subunit NUS1\" OR \"C6orf68\" OR \"NGBR\" OR \"Cis-prenyltransferase subunit NgBR\" OR \"Nogo-B receptor\" OR \"Nuclear undecaprenyl pyrophosphate synthase 1 homolog\") AND (\"coenzyme A\" OR \"coenzyme A(4-)\" OR \"3'-phosphonatoadenosine 5'-{3-[(3R)-3-hydroxy-2,2-dimethyl-4-oxo-4-({3-oxo-3-[(2-sulfanylethyl)amino]propyl}amino)butyl] diphosphate}\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 78,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "5d29bb33d58158aaa2bd1d16e1a1610c12835523db837a8b4e606836f78dc16c",
+   "fetched_at_utc": "2026-11-20T18:06:01Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "40616844",
+    "pmid": "40616844",
+    "pmcid": "",
+    "doi": "10.1016/j.celrep.2025.115947",
+    "year": "2025",
+    "first_publication_date": "2025-07-03",
+    "journal": "Cell reports",
+    "title": "High fructose promotes MYCN-amplified neuroblastoma progression through NgBR-ACSS2-mediated biosynthesis of acetyl-CoA.",
+    "abstract": "MYCN amplification, a characteristic of aggressive neuroblastoma, presents therapeutic challenges. This study uncovered the potential effects of a fructose metabolite, acetate, on the transcriptional regulation of MYCN expression, which is still largely unexplored. We elucidated the pivotal role of acyl-coenzyme A (acyl-CoA) synthetase short-chain family member 2 (ACSS2), found to be heightened in MYCN-amplified neuroblastoma. We demonstrated that ACSS2 enhanced MYCN gene transcription and growth of MYCN-amplified neuroblastoma. Our results revealed a new mechanism wherein ACSS2 orchestrates MYCN transcription by escalating acetyl-CoA levels and histone acetylation, hinting at a metabolic participation in forcibly dictating MYCN regulation. We further demonstrated that fructose or acetate exacerbated neuroblastoma growth, which can be halted by the ACSS2 inhibitor. We further identified the Nogo-B receptor (NgBR) as the trigger for ACSS2 induction through the Akt-SREBP-1 pathway. Our findings propose NgBR as a novel therapeutic target, emphasizing the promising potential of metabolic therapies for managing aggressive MYCN-amplified neuroblastoma.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40438786",
+    "pmid": "40438786",
+    "pmcid": "PMC12116661",
+    "doi": "10.3389/fped.2025.1557103",
+    "year": "2025",
+    "first_publication_date": "2025-05-14",
+    "journal": "Frontiers in pediatrics",
+    "title": "Case Report: De novo variant of the NUS1 gene associated with developmental delay and autism spectrum disorders in a Chinese family.",
+    "abstract": "Background Nuclear undecaprenyl pyrophosphate synthase 1 (NUS1) has been implicated in the pathogenesis of neurodevelopmental disorders, including Parkinson's disease, seizures, intellectual disability, dystonia, and congenital disorder of glycosylation. To this day, there have been limited studies and reports on the NUS1 gene. Methods We described the case of an 8-year-old Chinese boy exhibiting developmental delay, intellectual disability, and autism spectrum disorder (ASD). To elucidate the genetic etiology, whole-exome sequencing was performed on the proband. A candidate variant was subsequently validated by Sanger sequencing in the proband and his unaffected parents. Results Whole-exome sequencing analysis discovered a novel heterozygous variant (c.279del, p.L94Wfs*11) on exon 1 of NUS1 (NM_138459.5), leading to premature termination of protein translation (p.L94Wfs*11). Sanger sequencing failed to identify the candidate variant in his unaffected parents. Following the updated American College of Medical Genetics and Genomics guidelines, the c.279del variant was classified as pathogenic (PVS1+PM6+PM2_Supporting). Based on the clinical phenotype of the proband, he was diagnosed with autosomal dominant intellectual developmental disorder-55 with seizures (MRD55) and ASD. Conclusions This study expands the phenotype and mutation spectrum of the NUS1 gene, which contributes to the diagnosis of related disorders. Furthermore, the identification of the genetic basis of the proband and confirmation of the corresponding loci of his family members will facilitate the genetic counseling of the proband's parents regarding reproduction.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article",
+     "Case Reports",
+     "case-report"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41805633",
+    "pmid": "41805633",
+    "pmcid": "PMC13132402",
+    "doi": "10.1172/jci197719",
+    "year": "2026",
+    "first_publication_date": "2026-03-10",
+    "journal": "The Journal of clinical investigation",
+    "title": "Impaired glycosylation promotes rapid transition to hepatocellular carcinoma in model of diet-induced steatotic liver disease.",
+    "abstract": "Obesity-linked steatosis is a significant risk factor for hepatocellular carcinoma (HCC); however, the molecular mechanisms underlying the transition from metabolic dysfunction-associated steatotic liver disease (MASLD) to HCC remain unclear. Here, we explored the role of the ER-associated protein NgBR, an essential component of the cis-prenyltransferase (cis-PTase) enzyme, in chronic liver disease. Hepatocyte-specific NgBR deletion in mice (N-LKO) intensified triacylglycerol (TAG) accumulation, inflammatory responses, ER/oxidative stress, and fibrosis, ultimately resulting in HCC development with 100% penetrance after 4 months on a high-fat diet. Similarly, liver-specific knockout of DHDDS, NgBR's cis-PTase partner, and a knockin model carrying a human NgBR mutation that impairs cis-PTase activity developed HCC under high-fat diet conditions, although with lower penetrance. A single-cell transcriptomic atlas from affected livers provides a detailed molecular analysis of the transition from liver pathophysiology to HCC development. Mechanistically, NgBR deficiency promoted excessive hepatic TAG accumulation by enhancing lipid uptake and impairing VLDL secretion. Importantly, pharmacological inhibition of diacylglycerol acyltransferase-2 (DGAT2), a key enzyme in TAG synthesis, abrogated diet-induced liver damage and HCC burden in N-LKO mice. Overall, our findings establish cis-PTase as a critical suppressor of MASLD-HCC conversion and suggest DGAT2 inhibition may serve as a promising therapeutic approach to delay HCC formation in advanced metabolic dysfunction-associated steatohepatitis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41566325",
+    "pmid": "41566325",
+    "pmcid": "PMC12829097",
+    "doi": "10.1186/s12987-026-00763-z",
+    "year": "2026",
+    "first_publication_date": "2026-01-21",
+    "journal": "Fluids and barriers of the CNS",
+    "title": "Histone and non-histone (de)acetylation impact on the blood-brain barrier.",
+    "abstract": "BACKGROUND: The blood-brain barrier (BBB) ensures the homeostasis of the central nervous system by regulating the composition of the brain interstitial fluid, required for proper brain function. Nonetheless, its properties are dynamic and susceptible to the influence of environmental factors acting through epigenetic mechanisms, among which are post-translational histone modifications. MAIN BODY: The activity of histone acetylases (HATs) and histone deacetylases (HDACs) on histone and non-histone substrates can alter gene transcription in brain endothelial cells, pericytes, astrocytes and microglia, leading to protective or detrimental effects on BBB integrity and function. These effects may range from the stabilization of intercellular junction proteins in brain endothelial cells to the modulation of neuroinflammation, with consequences on cognitive processes of memory and learning. Ultimately, the positive or negative outcome of HAT/HDAC activity is often context-dependent and varies across different pathologies, according to which corepressors or coactivators are recruited in intracellular signaling cascades, and their subsequent influence on gene expression. CONCLUSIONS: HATs/HDACs modulate the structural integrity and function of the BBB. Further studies in physiologically relevant BBB models are required, in order to provide greater mechanistic insight and overcome translational difficulties.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36996002",
+    "pmid": "36996002",
+    "pmcid": "PMC10069848",
+    "doi": "10.1097/hc9.0000000000000048",
+    "year": "2023",
+    "first_publication_date": "2023-03-30",
+    "journal": "Hepatology communications",
+    "title": "Overexpression of NgBR inhibits high-fat diet-induced atherosclerosis in ApoE-deficiency mice.",
+    "abstract": "Background Hyperlipidemia (hypercholesterolemia and/or hypertriglyceridemia) is a risk factor for atherosclerosis. Nogo-B receptor (NgBR) plays important roles in hepatic steatosis and cholesterol transport. However, the effect of NgBR overexpression on atherosclerosis remains unknown. Materials and methods Apolipoprotein E deficient (ApoE-/-) mice infected with adeno-associated virus (AAV)-NgBR expression vector were fed a high-fat diet for 12 weeks, followed by determination of atherosclerosis and the involved mechanisms. Results We determined that high expression of NgBR by AAV injection mainly occurs in the liver and it can substantially inhibit en face and aortic root sinus lesions. NgBR overexpression also reduced levels of inflammatory factors in the aortic root and serum, and levels of cholesterol, triglyceride, and free fatty acids in the liver and serum. Mechanistically, NgBR overexpression increased the expression of scavenger receptor type BI and the genes for bile acid synthesis, and decreased the expression of cholesterol synthesis genes by reducing sterol regulatory element-binding protein 2 maturation in the liver, thereby reducing hypercholesterolemia. In addition, NgBR overexpression activated AMP-activated protein kinase α via the Ca2+ signaling pathway, which inhibited fat synthesis and improved hypertriglyceridemia. Conclusions Taken together, our study demonstrates that overexpression of NgBR enhanced cholesterol metabolism and inhibited cholesterol/fatty acid synthesis to reduce hyperlipidemia, and reduced vascular inflammation, thereby inhibiting atherosclerosis in ApoE-/- mice. Our study indicates that NgBR might be a potential target for atherosclerosis treatment.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42000723",
+    "pmid": "42000723",
+    "pmcid": "PMC13276073",
+    "doi": "10.1038/s41467-026-71716-1",
+    "year": "2026",
+    "first_publication_date": "2026-04-18",
+    "journal": "Nature communications",
+    "title": "Renal coenzyme A (CoA) production from VB5 fuels stem cell proliferation and tumor growth.",
+    "abstract": "Coenzyme A (CoA), derived from Vitamin B5 (VB5; also called pantothenate), is essential for lipid metabolism, energy production, and cell proliferation. While the intracellular functions of CoA are well-characterized, much less is known about its tissue‑specific regulation and systemic physiological roles. Here, using Drosophila melanogaster, we uncover a gut-renal circuit in which dietary VB5 fuels CoA biosynthesis specifically in the Malpighian tubules (MTs, the fly kidney), non‑autonomously impacting gut homeostasis. We show that, in the MTs, Myc boosts renal CoA production by directly upregulating the pantothenate kinase Fbl (human PANK1-3 ortholog) and downregulating CG5828, which we characterize as the functional ortholog of the metabolite phosphatase and CoA synthesis suppressor PANK4 (dPANK4). Elevated CoA biosynthesis enhances mevalonate-isoprenoid pathway activity in the gut, promoting intestinal stem cell proliferation. We further demonstrate that renal CoA production is required for gut tumor growth in a fly model. Consistently, MYC and genes within the CoA-isoprenoid axis display strong association with clinical outcomes in human cancers. Together, our findings establish that Myc-driven CoA metabolism generates an inter‑organ signal that couples VB5 availability to stem cell control and tumor growth, and identify the CoA-isoprenoid axis as a targetable metabolic vulnerability in cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38132431",
+    "pmid": "38132431",
+    "pmcid": "PMC10741621",
+    "doi": "10.3390/cimb45120585",
+    "year": "2023",
+    "first_publication_date": "2023-11-21",
+    "journal": "Current issues in molecular biology",
+    "title": "Advances in Genome Sequencing and Natural Rubber Biosynthesis in Rubber-Producing Plants.",
+    "abstract": "Natural rubber (cis-1,4-polyisoprene, NR) is an important raw material utilized widely in the manufacturing of medical, agricultural, and industrial products. Rubber tree (Hevea brasiliensis) and several alternative rubber-producing plants (Taraxacum kok-saghyz, Lactuca sativa, and Parthenium argentatum) have the capability to produce high-quality NR. With the progress of genome sequencing, similar rubber biosynthesis pathways have been discovered among different rubber-producing plant species. NR is synthesized and stored in rubber particles, which are specialized organelles comprising a hydrophobic NR core surrounded by a lipid monolayer and membrane-bound proteins. The rubber transferase complex is considered to be the pivotal enzyme involved in catalyzing NR biosynthesis. However, the exact compositions of the RT complex in rubber-producing plants remain elusive and poorly understood. Here, we review the progress of genome sequencing, natural rubber biosynthesis, and the components of the RT complex in rubber-producing plants. We emphasize that identifying the detailed components of the RT complex holds great significance for exploring the mechanism of NR biosynthesis and accelerating molecular breeding in rubber-producing plants.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41168095",
+    "pmid": "41168095",
+    "pmcid": "PMC13247534",
+    "doi": "10.1093/jxb/eraf481",
+    "year": "2026",
+    "first_publication_date": "2026-06-01",
+    "journal": "Journal of experimental botany",
+    "title": "Mysterious giants in the world of lipids: long linear isoprenoid functions in plant physiology and reproduction.",
+    "abstract": "Isoprenoids, sometimes also called terpenoids, form a large and diversified family of natural compounds. All isoprenoids are synthesized from a branched five-carbon isoprene unit, which is derived in plants in the cytoplasmic/endoplasmic reticulum (ER)/peroxisome mevalonic acid (MVA) pathway and plastidial methylerythritol phosphate (MEP) pathway. The isoprene unit modules in isoprenoid molecules may be arranged in various ways, the relatively simplest being iterative head-to-tail condensation. Long-chain linear polymers derived in this manner are present in plastidial membranes, where they play a role in photosynthesis. Long-chain linear isoprenoid polymers synthesized on the MVA pathway are also found in the ER membrane (dolichols) and mitochondrial inner membrane [all-trans(E)-nonaprenol trivial name solanesol or all-trans(E)-decaprenol trivial name spadicol]. Both dolichol and solanesol play crucial roles in eukaryotic metabolism: dolichol serves as a cofactor in protein glycosylation and glycosylphosphatidylinositol (GPI) anchor synthesis, while solanesol (or spadicol) acts as the side chain of ubiquinone in electron transport during cellular respiration. Some new roles of the long-chain linear isoprenoid compounds in plants may also be anticipated based on in vivo work on yeast and in vitro biophysical experiments. This review focuses on the known and emerging roles of these compounds in the context of plant physiology and sexual reproduction.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40419446",
+    "pmid": "40419446",
+    "pmcid": "PMC12180847",
+    "doi": "10.1097/cm9.0000000000003627",
+    "year": "2025",
+    "first_publication_date": "2025-05-26",
+    "journal": "Chinese medical journal",
+    "title": "Lipid metabolism in health and disease: Mechanistic and therapeutic insights for Parkinson's disease.",
+    "abstract": "Abstract Parkinson's disease (PD) is a neurodegenerative disorder characterized by the progressive loss of dopaminergic neurons and the accumulation of Lewy bodies, leading to motor and nonmotor symptoms. While both genetic and environmental factors contribute to PD, recent studies highlight the crucial role of lipid metabolism disturbances in disease progression. Altered lipid homeostasis promotes protein aggregation and oxidative stress, with significant changes in lipid classes such as sphingolipids and glycerolipids observed in patients with PD. These disturbances are involved in key pathological processes, such as α-synuclein aggregation, organelle dysfunction, lipid-mediated neuroinflammation, and impaired lipid homeostasis. This review examines the relationship between lipid species and PD progression, focusing on the physiological roles of lipids in the central nervous system. It explores the mechanistic links between lipid metabolism and PD pathology, along with lipid-related genetic risk factors. Furthermore, this review discusses lipid-targeting therapeutic strategies to mitigate PD progression, emphasizing the potential of lipid modulation for effective treatment development.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42288157",
+    "pmid": "42288157",
+    "pmcid": "PMC13333300",
+    "doi": "10.1016/j.molmet.2026.102400",
+    "year": "2026",
+    "first_publication_date": "2026-06-13",
+    "journal": "Molecular metabolism",
+    "title": "Cross-talk between glycosylation pathways: Mechanistic insights and implications for human diseases.",
+    "abstract": "Glycosylation encompasses a broad spectrum of post-translational modifications (PTMs) that shape protein stability, spatial organization, and function. Traditionally, it is classified into two major categories: complex glycosylation within the secretory pathway - including N-glycosylation, mucin-type O-glycosylation, glycosaminoglycans (GAGs), and glycolipids - which generate structurally stable and long-lived modifications; and O-GlcNAcylation, a highly dynamic modification of nucleocytoplasmic and mitochondrial proteins that rapidly responds to metabolic and environmental cues. While this dichotomous framework has guided our understanding of glycan biology, emerging evidence now reveals that glycosylations are functionally interconnected through shared metabolic substrates, and regulatory circuits. Here, we revisit this classical classification and integrate it into a modern, systems-level view of glycosylation. We highlight the nucleotide sugar UDP-N-acetylglucosamine (UDP-GlcNAc) as a metabolic node reflecting cellular nutrient status and fuelling both complex glycan synthesis and O-GlcNAcylation. UDP-GlcNAc pool fluctuations drive coordinated remodeling across glycosylation pathways, and dysregulation of this hub is associated with diverse human diseases. We discuss how O-GlcNAcylation functions as a supplementary regulatory PTM, modulating glycosylation-related enzymes and proteins through both direct effects on their interactions, stability, localisation and activity, and via broader transcriptional and epigenetic programs, thereby dynamically controlling otherwise stable glycosylation processes. Examples from metabolic, cardiovascular, neurological diseases, cancer and congenital disorders of glycosylation (CDGs) illustrate how perturbations in one glycosylation pathway propagate through the glycosylation network, reshaping cellular identity and disease trajectories. We support a paradigm in which glycosylation operates as an integrated regulatory framework linking metabolism, signaling, and extracellular architecture, providing new perspectives for disease stratification and therapeutic intervention.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38040743",
+    "pmid": "38040743",
+    "pmcid": "PMC10692100",
+    "doi": "10.1038/s41526-023-00334-8",
+    "year": "2023",
+    "first_publication_date": "2023-12-01",
+    "journal": "NPJ microgravity",
+    "title": "Genetic diversity modulates the physical and transcriptomic response of skeletal muscle to simulated microgravity in male mice.",
+    "abstract": "Developments in long-term space exploration necessitate advancements in countermeasures against microgravity-induced skeletal muscle loss. Astronaut data shows considerable variation in muscle loss in response to microgravity. Previous experiments suggest that genetic background influences the skeletal muscle response to unloading, but no in-depth analysis of genetic expression has been performed. Here, we placed eight, male, inbred founder strains of the diversity outbred mice (129S1/SvImJ, A/J, C57BL/6J, CAST/EiJ, NOD/ShiLtJ, NZO/HILtJ, PWK/PhJ, and WSB/EiJ) in simulated microgravity (SM) via hindlimb unloading for three weeks. Body weight, muscle morphology, muscle strength, protein synthesis marker expression, and RNA expression were collected. A/J and CAST/EiJ mice were most susceptible to SM-induced muscle loss, whereas NOD/ShiLtJ mice were the most protected. In response to SM, A/J and CAST/EiJ mice experienced reductions in body weight, muscle mass, muscle volume, and muscle cross-sectional area. A/J mice had the highest number of differentially expressed genes (68) and associated gene ontologies (328). Downregulation of immunological gene ontologies and genes encoding anabolic immune factors suggest that immune dysregulation contributes to the response of A/J mice to SM. Several muscle properties showed significant interactions between SM and mouse strain and a high degree of heritability. These data imply that genetic background plays a role in the degree of muscle loss in SM and that more individualized programs should be developed for astronauts to protect their skeletal muscles against microgravity on long-term missions.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "PPR",
+    "id": "PPR1065035",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2025.08.08.669325",
+    "year": "2025",
+    "first_publication_date": "2025-08-11",
+    "journal": "bioRxiv",
+    "title": "Renal Coenzyme A (CoA) Production from VB5 Fuels Stem Cell Proliferation and Tumor Growth",
+    "abstract": "Coenzyme A (CoA), derived from Vitamin B5 (VB5; also called pantothenate), is essential for lipid metabolism, energy production, and cell proliferation. While the intracellular functions of CoA are well-characterized, much less is known about its tissue-specific regulation and systemic physiological roles. Here, using Drosophila melanogaster , we uncover a gut-renal circuit in which dietary VB5 fuels CoA biosynthesis specifically in the Malpighian tubules (MTs, the fly kidney), non-autonomously impacting gut homeostasis. We show that, in the MTs, Myc boosts renal CoA production by directly upregulating the pantothenate kinase Fbl (human PANK1-3 ortholog) and downregulating CG5828 , which we characterize as the functional ortholog of the metabolite phosphatase and CoA synthesis suppressor PANK4 ( dPANK4 ). Elevated CoA biosynthesis enhances the mevalonate-isoprenoid pathway activity in the gut, promoting intestinal stem cell proliferation. We further demonstrate that renal CoA production is required for gut tumor growth in a fly model. Consistently, MYC and genes within the CoA-isoprenoid axis display strong association with clinical outcomes in human cancers. Together, our findings establish that Myc-driven CoA metabolism generates an inter-organ signal that couples VB5 availability to stem cell control and tumor growth, and identify the CoA-isoprenoid axis as a targetable metabolic vulnerability in cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42459323",
+    "pmid": "42459323",
+    "pmcid": "PMC13368472",
+    "doi": "10.3389/fonc.2026.1884640",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Frontiers in oncology",
+    "title": "Androgen receptor signaling organizes ferroptosis escape in castration-resistant prostate cancer: a threshold-based model for therapeutic timing.",
+    "abstract": "Castration-resistant prostate cancer (CRPC) remains the lethal endpoint of prostate cancer progression, driven by the persistence and adaptive reprogramming of androgen receptor (AR) signaling under therapeutic pressure. Although AR-ferroptosis crosstalk has been increasingly recognized, current models are largely descriptive and fail to explain why ferroptosis escape becomes a stable feature of resistant disease. Here, we propose that in CRPC, AR signaling functions not merely as a molecular regulator, but as the dominant state organizer of ferroptosis resistance, whereas ferroptosis influences AR primarily through a special feedback modulation rather than as an initiating driver of resistance evolution. We further suggest that this state can be understood through the concept of a ferroptosis threshold, which is shaped by AR across four interconnected axes: anti-ferroptotic defense, membrane lipid substrate ecology, edox buffering and iron toxicity boundary. Within this framework, mitochondria emerge not as passive effectors, but as central integrative hubs that couple metabolic rewiring, iron handling, reactive oxygen species control, and organelle communication to consolidate ferroptosis resistance. Building on this view, we propose a temporal model of AR-driven ferroptosis escape in CRPC, spanning an early vulnerability window after AR pathway inhibition, a phase of adaptive anti-ferroptotic reconstruction, and the eventual establishment of a resistant steady state. This model provides a theoretical basis for stage-specific therapeutic intervention. It supports both \"early interception\" during the vulnerability window and \"late-state destabilization\" after resistant homeostasis has been established. In addition, it provides a rationale for biomarker-guided dynamic monitoring and temporally informed combination therapeutic strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31083380",
+    "pmid": "31083380",
+    "pmcid": "PMC6540177",
+    "doi": "10.3390/ijms20092319",
+    "year": "2019",
+    "first_publication_date": "2019-05-10",
+    "journal": "International journal of molecular sciences",
+    "title": "Nogo-B Receptor Directs Mitochondria-Associated Membranes to Regulate Vascular Smooth Muscle Cell Proliferation.",
+    "abstract": "Mitochondria-associated membranes (MAM) are a well-recognized contact link between the mitochondria and endoplasmic reticulum that affects mitochondrial biology and vascular smooth muscle cells (VSMCs) proliferation via the regulation of mitochondrial Ca2+(Ca2+m) influx. Nogo-B receptor (NgBR) plays a vital role in proliferation, epithelial-mesenchymal transition, and chemoresistance of some tumors. Recent studies have revealed that downregulation of NgBR, which stimulates the proliferation of VSMCs, but the underlying mechanism remains unclear. Here, we investigated the role of NgBR in MAM and VSMC proliferation. We analyzed the expression of NgBR in pulmonary arteries using a rat model of hypoxic pulmonary hypertension (HPH), in which rats were subjected to normoxic recovery after hypoxia. VSMCs exposed to hypoxia and renormoxia were used to assess the alterations in NgBR expression in vitro. The effect of NgBR downregulation and overexpression on VSMC proliferation was explored. The results revealed that NgBR expression was negatively related with VSMCs proliferation. Then, MAM formation and the phosphorylation of inositol 1,4,5-trisphosphate receptor type 3 (IP3R3) was detected. We found that knockdown of NgBR resulted in MAM disruption and augmented the phosphorylation of IP3R3 through pAkt, accompanied by mitochondrial dysfunction including decreased Ca2+m, respiration and mitochondrial superoxide, increased mitochondrial membrane potential and HIF-1α nuclear localization, which were determined by confocal microscopy and Seahorse XF-96 analyzer. By contrast, NgBR overexpression attenuated IP3R3 phosphorylation and HIF-1α nuclear localization under hypoxia. These results reveal that dysregulation of NgBR promotes VSMC proliferation via MAM disruption and increased IP3R3 phosphorylation, which contribute to the decrease of Ca2+m and mitochondrial impairment.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "25066056",
+    "pmid": "25066056",
+    "pmcid": "PMC4161961",
+    "doi": "10.1016/j.cmet.2014.06.016",
+    "year": "2014",
+    "first_publication_date": "2014-07-24",
+    "journal": "Cell metabolism",
+    "title": "Mutation of Nogo-B receptor, a subunit of cis-prenyltransferase, causes a congenital disorder of glycosylation.",
+    "abstract": "Dolichol is an obligate carrier of glycans for N-linked protein glycosylation, O-mannosylation, and GPI anchor biosynthesis. cis-prenyltransferase (cis-PTase) is the first enzyme committed to the synthesis of dolichol. However, the proteins responsible for mammalian cis-PTase activity have not been delineated. Here we show that Nogo-B receptor (NgBR) is a subunit required for dolichol synthesis in yeast, mice, and man. Moreover, we describe a family with a congenital disorder of glycosylation caused by a loss of function mutation in the conserved C terminus of NgBR-R290H and show that fibroblasts isolated from patients exhibit reduced dolichol profiles and enhanced accumulation of free cholesterol identically to fibroblasts from mice lacking NgBR. Mutation of NgBR-R290H in man and orthologs in yeast proves the importance of this evolutionarily conserved residue for mammalian cis-PTase activity and function. Thus, these data provide a genetic basis for the essential role of NgBR in dolichol synthesis and protein glycosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"NUS1\" OR \"Congenital disorder of glycosylation 1AA\" OR \"Intellectual developmental disorder, autosomal dominant 55, with seizures\"",
+    "query.intr": "\"coenzyme A\" OR \"coenzyme A(4-)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "98c2438edfdac26a2ad15cbb8afd950126f5f9b447b9fe0a853e26058971a965",
+   "fetched_at_utc": "2026-11-20T18:06:02Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "3'-phosphonatoadenosine 5'-{3-[(3R)-3-hydroxy-2,2-dimethyl-4-oxo-4-({3-oxo-3-[(2-sulfanylethyl)amino]propyl}amino)butyl] diphosphate}",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

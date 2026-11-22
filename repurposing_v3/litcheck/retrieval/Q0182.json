@@ -1,0 +1,126 @@
+{
+ "pair_id": "Q0182",
+ "gene": "B4GALT7",
+ "intervention_id": "N:292",
+ "intervention_name": "16(S)-glycinylcystein-S-yl-17(R)-hydroxy-(4Z,7Z,10,12,14,19Z)-docosahexaenoic acid",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9UBV7",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Proteoglycan UDP-galactose:beta-xylose beta1,4-galactosyltransferase I",
+    "UDP-Gal:beta-GlcNAc beta-1,4-galactosyltransferase 7",
+    "UDP-galactose:beta-N-acetylglucosamine beta-1,4-galactosyltransferase 7",
+    "UDP-galactose:beta-xylose beta-1,4-galactosyltransferase",
+    "XGPT",
+    "XGalT-1",
+    "Xylosylprotein 4-beta-galactosyltransferase",
+    "Xylosylprotein beta-1,4-galactosyltransferase"
+   ],
+   "alternative_short": [],
+   "recommended": "Beta-1,4-galactosyltransferase 7",
+   "recommended_short": [
+    "Beta-1,4-GalTase 7",
+    "Beta4Gal-T7",
+    "b4Gal-T7"
+   ]
+  },
+  "gene_synonyms": [
+   "XGALT1"
+  ],
+  "uniprot_disorders": [
+   "Ehlers-Danlos syndrome, spondylodysplastic type, 1"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:140263",
+  "chebi_label": "16(S)-glycinylcystein-S-yl-17(R)-hydroxy-(4Z,7Z,10,12,14,19Z)-docosahexaenoic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "B4GALT7",
+   "Beta-1,4-galactosyltransferase 7",
+   "XGALT1",
+   "Beta-1,4-GalTase 7",
+   "Beta4Gal-T7",
+   "b4Gal-T7",
+   "Proteoglycan UDP-galactose:beta-xylose beta1,4-galactosyltransferase I",
+   "UDP-Gal:beta-GlcNAc beta-1,4-galactosyltransferase 7",
+   "UDP-galactose:beta-N-acetylglucosamine beta-1,4-galactosyltransferase 7",
+   "UDP-galactose:beta-xylose beta-1,4-galactosyltransferase",
+   "XGPT",
+   "XGalT-1"
+  ],
+  "intervention_terms": [
+   "16(S)-glycinylcystein-S-yl-17(R)-hydroxy-(4Z,7Z,10,12,14,19Z)-docosahexaenoic acid",
+   "S-[(3Z,6R,7S,15Z,18Z)-21-carboxy-6-hydroxyhenicosa-3,8,10,12,15,18-hexaen-7-yl]-L-cysteinylglycine",
+   "PCTR2",
+   "protectin conjugate in tissue regeneration 2",
+   "16-cysteinylglycinyl,17-hydroxy-4Z,7Z,10,12,14,19Z-docosahexaenoic acid"
+  ],
+  "condition_terms": [
+   "B4GALT7",
+   "Ehlers-Danlos syndrome, spondylodysplastic type, 1"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"B4GALT7\" OR \"Beta-1,4-galactosyltransferase 7\" OR \"XGALT1\" OR \"Beta-1,4-GalTase 7\" OR \"Beta4Gal-T7\" OR \"b4Gal-T7\" OR \"Proteoglycan UDP-galactose:beta-xylose beta1,4-galactosyltransferase I\" OR \"UDP-Gal:beta-GlcNAc beta-1,4-galactosyltransferase 7\" OR \"UDP-galactose:beta-N-acetylglucosamine beta-1,4-galactosyltransferase 7\" OR \"UDP-galactose:beta-xylose beta-1,4-galactosyltransferase\" OR \"XGPT\" OR \"XGalT-1\") AND TITLE_ABS:(\"16(S)-glycinylcystein-S-yl-17(R)-hydroxy-(4Z,7Z,10,12,14,19Z)-docosahexaenoic acid\" OR \"S-[(3Z,6R,7S,15Z,18Z)-21-carboxy-6-hydroxyhenicosa-3,8,10,12,15,18-hexaen-7-yl]-L-cysteinylglycine\" OR \"PCTR2\" OR \"protectin conjugate in tissue regeneration 2\" OR \"16-cysteinylglycinyl,17-hydroxy-4Z,7Z,10,12,14,19Z-docosahexaenoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "89dc77463716c810a9a128146dd26be4379d266f04a886119c61ed311e5232ea",
+   "fetched_at_utc": "2026-11-20T17:58:52Z"
+  },
+  "q2": {
+   "query": "(\"B4GALT7\" OR \"Beta-1,4-galactosyltransferase 7\" OR \"XGALT1\" OR \"Beta-1,4-GalTase 7\" OR \"Beta4Gal-T7\" OR \"b4Gal-T7\" OR \"Proteoglycan UDP-galactose:beta-xylose beta1,4-galactosyltransferase I\" OR \"UDP-Gal:beta-GlcNAc beta-1,4-galactosyltransferase 7\" OR \"UDP-galactose:beta-N-acetylglucosamine beta-1,4-galactosyltransferase 7\" OR \"UDP-galactose:beta-xylose beta-1,4-galactosyltransferase\" OR \"XGPT\" OR \"XGalT-1\") AND (\"16(S)-glycinylcystein-S-yl-17(R)-hydroxy-(4Z,7Z,10,12,14,19Z)-docosahexaenoic acid\" OR \"S-[(3Z,6R,7S,15Z,18Z)-21-carboxy-6-hydroxyhenicosa-3,8,10,12,15,18-hexaen-7-yl]-L-cysteinylglycine\" OR \"PCTR2\" OR \"protectin conjugate in tissue regeneration 2\" OR \"16-cysteinylglycinyl,17-hydroxy-4Z,7Z,10,12,14,19Z-docosahexaenoic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "f9e433fbf2b25434e025e56e3a90cb9683d147333efcc251b6087a83fb80fa3a",
+   "fetched_at_utc": "2026-11-20T17:58:52Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"B4GALT7\" OR \"Ehlers-Danlos syndrome, spondylodysplastic type, 1\"",
+    "query.intr": "\"16(S)-glycinylcystein-S-yl-17(R)-hydroxy-(4Z,7Z,10,12,14,19Z)-docosahexaenoic acid\" OR \"S-[(3Z,6R,7S,15Z,18Z)-21-carboxy-6-hydroxyhenicosa-3,8,10,12,15,18-hexaen-7-yl]-L-cysteinylglycine\" OR \"PCTR2\" OR \"protectin conjugate in tissue regeneration 2\" OR \"16-cysteinylglycinyl,17-hydroxy-4Z,7Z,10,12,14,19Z-docosahexaenoic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "5b1ef4626942c1992c01fd7f8402969597cb6e770b61d6c9bd12ce204e65334e",
+   "fetched_at_utc": "2026-11-20T17:58:52Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

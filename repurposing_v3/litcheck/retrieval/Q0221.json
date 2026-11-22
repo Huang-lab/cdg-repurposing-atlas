@@ -1,0 +1,424 @@
+{
+ "pair_id": "Q0221",
+ "gene": "GNPTAB",
+ "intervention_id": "N:1023",
+ "intervention_name": "glucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q3T906",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GlcNAc-1-phosphotransferase subunits alpha/beta",
+    "Stealth protein GNPTAB",
+    "UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta"
+   ],
+   "alternative_short": [],
+   "recommended": "N-acetylglucosamine-1-phosphotransferase subunits alpha/beta",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GNPTA",
+   "KIAA1208"
+  ],
+  "uniprot_disorders": [
+   "Mucolipidosis type II",
+   "Mucolipidosis type III complementation group A"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4167",
+  "chebi_label": "D-glucopyranose",
+  "equivalence_group": "D-glucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "GNPTAB",
+   "N-acetylglucosamine-1-phosphotransferase subunits alpha/beta",
+   "GNPTA",
+   "KIAA1208",
+   "GlcNAc-1-phosphotransferase subunits alpha/beta",
+   "Stealth protein GNPTAB",
+   "UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta"
+  ],
+  "intervention_terms": [
+   "glucose",
+   "D-glucose",
+   "D-glucopyranose",
+   "dextrose",
+   "Capd",
+   "D-Glcp",
+   "Clintec",
+   "Rapilose",
+   "Dextrogel",
+   "Gambrosol"
+  ],
+  "condition_terms": [
+   "GNPTAB",
+   "Mucolipidosis type II",
+   "Mucolipidosis type III complementation group A"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GNPTAB\" OR \"N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\" OR \"GNPTA\" OR \"KIAA1208\" OR \"GlcNAc-1-phosphotransferase subunits alpha/beta\" OR \"Stealth protein GNPTAB\" OR \"UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\") AND TITLE_ABS:(\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "f53edf8f91f1e8099e562762b18647b76094a60533f8a0137ebd7292d51a2f15",
+   "fetched_at_utc": "2026-11-20T18:01:29Z"
+  },
+  "q2": {
+   "query": "(\"GNPTAB\" OR \"N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\" OR \"GNPTA\" OR \"KIAA1208\" OR \"GlcNAc-1-phosphotransferase subunits alpha/beta\" OR \"Stealth protein GNPTAB\" OR \"UDP-N-acetylglucosamine-1-phosphotransferase subunits alpha/beta\") AND (\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 241,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "f7c3a60460b22b182291fd054c1891f0f715ba5dc780a4dd929a06cfb5ab3e65",
+   "fetched_at_utc": "2026-11-20T18:01:34Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "35148990",
+    "pmid": "35148990",
+    "pmcid": "PMC8913297",
+    "doi": "10.1016/j.jbc.2022.101702",
+    "year": "2022",
+    "first_publication_date": "2022-02-09",
+    "journal": "The Journal of biological chemistry",
+    "title": "Structural insights into how GlcNAc-1-phosphotransferase directs lysosomal protein transport.",
+    "abstract": "GlcNAc-1-phosphotransferase catalyzes the initial step in the formation of the mannose-6-phosphate tag that labels ∼60 lysosomal proteins for transport. Mutations in GlcNAc-1-phosphotransferase are known to cause lysosomal storage disorders such as mucolipidoses. However, the molecular mechanism of GlcNAc-1-phosphotransferase activity remains unclear. Mammalian GlcNAc-1-phosphotransferases are α2β2γ2 hexamers in which the core catalytic α- and β-subunits are derived from the GNPTAB (N-acetylglucosamine-1-phosphate transferase subunits alpha and beta) gene. Here, we present the cryo-electron microscopy structure of the Drosophila melanogaster GNPTAB homolog, DmGNPTAB. We identified four conserved regions located far apart in the sequence that fold into the catalytic domain, which exhibits structural similarity to that of the UDP-glucose glycoprotein glucosyltransferase. Comparison with UDP-glucose glycoprotein glucosyltransferase also revealed a putative donor substrate-binding site, and the functional requirements of critical residues in human GNPTAB were validated using GNPTAB-knockout cells. Finally, we show that DmGNPTAB forms a homodimer that is evolutionarily conserved and that perturbing the dimer interface undermines the maturation and activity of human GNPTAB. These results provide important insights into GlcNAc-1-phosphotransferase function and related diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "PPR",
+    "id": "PPR303382",
+    "pmid": "",
+    "pmcid": "",
+    "doi": "10.1101/2021.03.25.436948",
+    "year": "2021",
+    "first_publication_date": "2021-03-25",
+    "journal": "bioRxiv",
+    "title": "Structural insights into GlcNAc-1-phosphotransferase that directs lysosomal protein transport",
+    "abstract": "GlcNAc-1-phosphotransferase (GNPT) catalyzes the initial step in the formation of the mannose-6-phosphate tag that labels ∼60 lysosomal proteins for transport. Mutations in GNPT cause lysosomal storage disorders such as mucolipidoses. However, the molecular mechanism of GNPT remains unclear. Mammalian GNPTs are α2β2γ2 hexamers in which the core catalytic α- and β-subunits are derived from GNPTAB. Here, we present the cryo-electron microscopy structure of the Drosophila melanogaster GNPTAB homolog (DmGNPTAB). Four conserved regions located far apart in the sequence fold into the catalytic domain, which exhibits structural similarity to that of the UDP-glucose glycoprotein glucosyltransferase (UGGT). Comparison with UGGT revealed a putative donor substrate-binding site, and the functional requirements of critical residues in human GNPTAB were validated using GNPTAB -knockout cells. DmGNPTAB forms an evolutionarily conserved homodimer, and perturbing the dimer interface undermines the maturation and activity of human GNPTAB. These results provide important insights into GNPT function and related diseases.",
+    "has_abstract": true,
+    "pub_types": [
+     "Preprint"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42553122",
+    "pmid": "42553122",
+    "pmcid": "PMC13433197",
+    "doi": "10.3389/fmed.2026.1895262",
+    "year": "2026",
+    "first_publication_date": "2026-07-21",
+    "journal": "Frontiers in medicine",
+    "title": "Clinical phenotype and GNPTAB gene mutation spectrum analysis of Chinese patients with mucolipidosis type II α/β.",
+    "abstract": "Background Mucolipidosis type II α/β (ML II α/β) is a rare autosomal recessive lysosomal storage disorder caused by mutations in the GNPTAB gene, leading to GlcNAc-1-phosphotransferase deficiency and subsequent accumulation of intracellular toxic substances. This study aimed to systematically describe the clinical spectrum and mutational characteristics of Chinese patients with ML II α/β to facilitate early diagnosis and provide ethnicity-specific data. Methods Whole-exome sequencing (WES) was performed on a new proband, and a comprehensive literature review was conducted, summarizing a total of 56 Chinese cases (including 1 new case). Results All patients presented with skeletal deformities (100%), 96.4% had coarse facial features, 94.6% had developmental delay, and the median age at diagnosis was 17.5 months. The new proband carried compound heterozygous non-sense mutations NM_024312.4:c.2455G>T (p.Glu819*) and NM_024312.4:c.1123C>T (p.Arg375*) and died of respiratory failure at 27 months of age. Notably, NM_024312.4:c.1090C>T (p.Arg364*) was the most common mutation (found in 39.3% of patients), associated with typical skeletal abnormalities and early death. Cardiac abnormalities (16.1%) and pulmonary complications (12.5%) were common comorbidities. Conclusion This study identified a unique mutational hotspot in Chinese patients with ML II α/β and revealed a severe phenotype with poor prognosis, primarily resulting in death from respiratory failure. These findings are beneficial for clinical diagnosis, genetic counseling, and targeted molecular screening of this disease.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42665096",
+    "pmid": "42665096",
+    "pmcid": "PMC13631582",
+    "doi": "10.1016/j.jbc.2026.113511",
+    "year": "2026",
+    "first_publication_date": "2026-08-31",
+    "journal": "The Journal of biological chemistry",
+    "title": "M6PR/IGF2R double-knockout supplies therapeutic sources for mucolipidosis II and Niemann-Pick C2.",
+    "abstract": "Lysosomal storage disorders (LSDs) are intractable rare diseases caused by lysosomal dysfunction due mainly to defects in lysosomal enzyme genes. For many lysosomal enzymes to be transported correctly into lysosomes, their mannose-6-phosphate (M6P) labeling by GlcNAc-1 phosphotransferase is crucial. M6P-modified lysosomal enzymes are captured by M6P receptors and transported to lysosomes. The M6P-dependent pathway is utilized not only for newly synthesized lysosomal enzymes but also for the intracellular transport of exogenously administered lysosomal enzymes to lysosomes. In this study, we performed gene knockouts targeting the M6PR and IGF2R genes, which encode the M6P receptors. Cells with a double knockout of these genes secrete M6P-modified proteins into the culture supernatant double KO (dKO sup), and we investigated its potential for therapeutic application. I-cell disease (mucolipidosis II, ML-II) arises from GNPT deficiency and is a disorder in which dozens of lysosomal enzymes are deficient within the cell. Treating ML II cells with the dKO sup restored lysosomal enzyme activity, reduced inclusion bodies, and improved autophagic function. ML II patient-derived fibroblasts exhibited increased lysosomal enzyme activities, normalized morphology, and improved cryo-viability with the treatment. Niemann-Pick disease type C2 (NPC2) protein is not a lysosomal enzyme but functions cooperatively with NPC1 protein to mediate cholesterol transport in lysosomes. NPC2 deficiency causes NPC2, and the dKO sup restored the cellular function of the disease by supplementing the NPC2 protein. These results indicate that M6PR/IGF2R double-deficient cells provide a simple platform for supplying M6P-modified proteins that can be applied to the treatment of a broad range of LSDs.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42271546",
+    "pmid": "42271546",
+    "pmcid": "PMC13370254",
+    "doi": "10.1002/jimd.70212",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Validating a Human Cell Model of Null Galactosylceramidase (GALC) Enzyme Activity That Recapitulates Krabbe Disease.",
+    "abstract": "Krabbe Disease (KD) is a lysosomal leukodystrophy characterized by the production of psychosine in oligodendrocytes, leading to neurodegeneration and ultimately death. The only treatment modality currently available for this disease is hematopoietic stem cell transplantation (HSCT), a procedure with high morbidity, highlighting the need for further therapies to be developed. In this study, we established and characterized GALC knockout MO3.13 cells, a cell line derived from human oligodendrocytes, as a model for KD. Clonal MO3.13 cells with GALC KO were obtained via CRISPR/Cas9-mediated gene editing. GALC activity was measured by a 4-methylumbellyferyl (4-MU)-based assay, and morphology analyses were performed using light microscopy and transmission electron microscopy. Psychosine was measured by liquid chromatography-tandem mass spectrometry (LC-MS/MS). The GALC KO cells have elevated levels of psychosine and an increased number of autophagosomes, autolysosomes, and cytoplasmic granules on transmission electron microscopy. Glycogen abundance was decreased in GALC KO cells compared to controls. After administration of BMN-S202, a ceramide galactosyltransferase inhibitor, psychosine levels in GALC KO cells were reduced back to WT levels. In conclusion, we demonstrated that the GALC KO MO3.13 cell line recapitulates the KD phenotype and biochemical response to SRT and may be a useful KD model for mechanistic studies and therapeutic development for KD.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39379558",
+    "pmid": "39379558",
+    "pmcid": "PMC11461706",
+    "doi": "10.1038/s41598-024-74766-x",
+    "year": "2024",
+    "first_publication_date": "2024-10-08",
+    "journal": "Scientific reports",
+    "title": "Atypical gut microbiota composition in a mouse model of developmental stuttering.",
+    "abstract": "Developmental stuttering is a complex neurodevelopmental disorder characterized by disfluent speech. It has been associated with mutations in genes involved in lysosomal enzyme trafficking. Mice with mutations in one such gene, Gnptab, exhibit atypical vocalizations analogous to stuttering in humans. This mouse model has enabled the study of various molecular mechanisms related to the disorder. Simultaneously, an increasing number of reports have suggested the role of gut microbiota in altered brain function and development in neurological disorders. In this study, we compared gut microbiota profiles from Gnptab mutant mice to wildtype control mice. Microbiome analysis demonstrated a distinct microbiota profile in Gnptab mutant mice. The most significant alteration was an increased relative abundance of Akkermansia, a genus of mucin degrading bacteria, which has previously been associated with multiple neurological disorders. Moreover, the altered microbiota profile of these mice was predicted to result in differences in abundance of several metabolic pathways, including short chain fatty acid and lipopolysaccharide synthesis. These pathways may play a role in the onset, progression and persistence of developmental stuttering. This is the first study to show a potential link between developmental stuttering and changes in the gut microbiota, laying the groundwork for a new research direction.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41827457",
+    "pmid": "41827457",
+    "pmcid": "PMC12986215",
+    "doi": "10.3390/jcm15052041",
+    "year": "2026",
+    "first_publication_date": "2026-03-07",
+    "journal": "Journal of clinical medicine",
+    "title": "Exploring Photobiomodulation as a Potential Novel Intervention for Developmental Stuttering: A Review and Hypothesis.",
+    "abstract": "Developmental stuttering (DS) is a complex neurodevelopmental disorder affecting approximately 5% of children, characterized by involuntary disruptions in speech fluency. Despite its prevalence, the precise pathophysiology remains elusive, and current behavioral and pharmacological interventions often yield variable long-term efficacy. This scoping review evaluates the therapeutic potential of transcranial photobiomodulation (t-PBM), a non-invasive neuromodulation technique, by summarizing its mechanisms of action with the known neurophysiological deficits of DS. Evidence indicates that DS is associated with reduced regional cerebral blood flow (rCBF) in Broca's area, mitochondrial dysfunction, and impaired neural connectivity. t-PBM may address these deficits by stimulating cytochrome c oxidase, thereby increasing ATP production and triggering nitric oxide-mediated vasodilation to enhance rCBF. Furthermore, t-PBM promotes neuroplasticity, modulates astrocyte function-potentially counteracting GNPTAB-related deficits-and exhibits anxiolytic effects that may alleviate the secondary psychological burden of DS. By targeting these multifactorial underpinnings, t-PBM may represent a promising, low-risk adjunct or primary intervention for DS, though this remains to be tested empirically. While the theoretical framework is robust, clinical trials are needed to determine whether t-PBM has therapeutic utility, to optimize treatment parameters, establish longitudinal efficacy, and explore synergistic effects with established speech-language therapies.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41437274",
+    "pmid": "41437274",
+    "pmcid": "PMC12837008",
+    "doi": "10.1186/s12964-025-02613-1",
+    "year": "2025",
+    "first_publication_date": "2025-12-23",
+    "journal": "Cell communication and signaling : CCS",
+    "title": "The intracellular localization and the ionic permeation of TRPV6 triggers chronic pancreatitis, skeletal dysplasia and is connected to mucolipidosis type II.",
+    "abstract": "Heterozygous TRPV6 mutations, which reduce significantly the Ca2+-permeability of the channel, lead to chronic pancreatitis and, if both TRPV6-alleles are affected, to skeletal dysplasia with neonatal transient hyperparathyroidism (TNHP) of newborns. We show that TRPV6 channels are localized in intracellular vesicles in pancreatic acinar cells, in the syncytiotrophoblast layer of the placenta and, after overexpression, in HEK293 cells. We identify three motifs within the TRPV6 sequence a N-glycosylation site, an ER- and a sorting-motif which in concerted action leads to an intracellular localisation. The transport to vesicles depends on the N-glycosylation site of TRPV6. We found that the channel interacts with the cation independent mannose-6-phosphate receptor (CI-M6PR/IGF2R) indicating that TRPV6 is a target of the GNPTAB enzyme which targets proteins for endosomes/lysosomes by generating a mannose-6-phosphate residue at the N-glycosyl site chain of TRPV6. Defects in the GNTPAB enzyme cause mucolipidosis type II and patients show at the time of birth overlapping defects with patients with TRPV6 mutations. We show that a TRPV6 mutation, I223T, frequently found in patients with pancreatitis/skeletal dysplasia sticks to the ER but shows not reduced channel activity. The I223T mutation causes the diseases because the TRPV6 channel is not transferred to intracellular vesicles.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40332073",
+    "pmid": "40332073",
+    "pmcid": "PMC12026698",
+    "doi": "10.3390/ijms26083586",
+    "year": "2025",
+    "first_publication_date": "2025-04-10",
+    "journal": "International journal of molecular sciences",
+    "title": "Disruption of Man-6-P-Dependent Sorting to Lysosomes Confers IGF1R-Mediated Apoptosis Resistance.",
+    "abstract": "Mutations in GNPTAB underlie mucolipidosis II and mucolipidosis III α/β, which are inherited lysosomal storage disorders caused by a defective UDP-N-acetylglucosamine:lysosomal-enzyme N-acetylglucosamine phosphotransferase. As a result, newly synthesized acid hydrolases fail to acquire Mannose-6-Phosphate (Man-6-P) sorting signals, or do so to a lesser extent, and exhibit an impaired trafficking to lysosomes. Interestingly, we found that GNPTAB knockout HeLa cells are resistant to several cytotoxic agents: doxorubicin, chloroquine, staurosporine and paclitaxel. While we detected an increased trapping of weak bases in the expanded lysosomal population of these cells, which could reduce the effect of doxorubicin and chloroquine; the decreased cell response to staurosporine and paclitaxel suggested the involvement of alternative resistance mechanisms. Indeed, further investigation revealed that the hyperactivation of the Insulin-like Growth Factor 1 Receptor (IGF1R) pathway is a central player in the apoptosis resistance exhibited by Man-6-P sorting deficient cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40285357",
+    "pmid": "40285357",
+    "pmcid": "PMC12461657",
+    "doi": "10.1016/j.ymthe.2025.04.030",
+    "year": "2025",
+    "first_publication_date": "2025-04-24",
+    "journal": "Molecular therapy : the journal of the American Society of Gene Therapy",
+    "title": "Age-sensitive response of systemic AAV-mediated gene therapy in a newly characterized feline model of mucolipidosis II.",
+    "abstract": "Mucolipidosis II (MLII) is a lysosomal storage disorder (LSD) caused by mutations in GNPTAB and loss of mannose 6-phosphate-dependent targeting of lysosomal enzymes. Affected children exhibit cognitive deficits, skeletal dysplasia, and cardiopulmonary disease, with death typically occurring before age 10. A naturally occurring feline model of MLII results from a nonsense mutation in GNPTAB; cats develop elevated lysosomal enzyme activities, growth retardation, skeletal deformities, blindness, cardiomegaly, and die prematurely. Most LSDs exhibit central nervous system disease, which is a primary contributor to morbidity and mortality. Therefore, we evaluated nervous system disease in feline MLII. MLII cats lived to approximately 5 months of age, had impairments in hearing and sensory nerve conduction, hydrocephalus, and increased expression of lysosomal associated membrane protein 1. Quantification of cytokines and chemokines revealed dysregulation, elucidating potential pathomechanisms and non-invasive biomarkers. We then evaluated adeno-associated virus (AAV)-mediated gene therapy. MLII cats were treated with AAV9 encoding feline GNPTAB. High-dose AAV9-fGNPTAB intervention in the first week of life was fatal; however, delaying treatment to 4 weeks was tolerated. Correction was not complete, however, the highest dose resulted in the greatest correction of ophthalmic, skeletal, and cardiac disease associated with MLII.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC12721881",
+    "pmid": "",
+    "pmcid": "PMC12721881",
+    "doi": "",
+    "year": "",
+    "first_publication_date": "2026-01-02",
+    "journal": "The Journal of clinical investigation",
+    "title": "A tribute to Stuart A. Kornfeld (1936–2025)",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Obituary"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39385049",
+    "pmid": "39385049",
+    "pmcid": "PMC11567901",
+    "doi": "10.1038/s41556-024-01523-7",
+    "year": "2024",
+    "first_publication_date": "2024-10-09",
+    "journal": "Nature cell biology",
+    "title": "Spatial and functional separation of mTORC1 signalling in response to different amino acid sources.",
+    "abstract": "Amino acid (AA) availability is a robust determinant of cell growth through controlling mechanistic/mammalian target of rapamycin complex 1 (mTORC1) activity. According to the predominant model in the field, AA sufficiency drives the recruitment and activation of mTORC1 on the lysosomal surface by the heterodimeric Rag GTPases, from where it coordinates the majority of cellular processes. Importantly, however, the teleonomy of the proposed lysosomal regulation of mTORC1 and where mTORC1 acts on its effector proteins remain enigmatic. Here, by using multiple pharmacological and genetic means to perturb the lysosomal AA-sensing and protein recycling machineries, we describe the spatial separation of mTORC1 regulation and downstream functions in mammalian cells, with lysosomal and non-lysosomal mTORC1 phosphorylating distinct substrates in response to different AA sources. Moreover, we reveal that a fraction of mTOR localizes at lysosomes owing to basal lysosomal proteolysis that locally supplies new AAs, even in cells grown in the presence of extracellular nutrients, whereas cytoplasmic mTORC1 is regulated by exogenous AAs. Overall, our study substantially expands our knowledge about the topology of mTORC1 regulation by AAs and hints at the existence of distinct, Rag- and lysosome-independent mechanisms that control its activity at other subcellular locations. Given the importance of mTORC1 signalling and AA sensing for human ageing and disease, our findings will probably pave the way towards the identification of function-specific mTORC1 regulators and thus highlight more effective targets for drug discovery against conditions with dysregulated mTORC1 activity in the future.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38047750",
+    "pmid": "38047750",
+    "pmcid": "PMC10694850",
+    "doi": "10.1590/1678-4685-gmb-2023-0117",
+    "year": "2023",
+    "first_publication_date": "2023-12-04",
+    "journal": "Genetics and molecular biology",
+    "title": "In vitro substrate reduction, chaperone and immunomodulation treatments reduce heparan sulfate in mucolipidosis III human fibroblasts.",
+    "abstract": "Mucolipidosis II and III (MLII and MLIII) are autosomal recessive diseases caused by pathogenic variants in GNPTAB and GNPTG genes that lead to defects in GlcNAc-1-phosphotransferase. This enzyme adds mannose 6-phosphate residues to lysosomal hydrolases, which allows enzymes to enter lysosomes. Defective GlcNAc-1-phosphotransferase causes substrate accumulation and inflammation. These diseases have no treatment, and we hypothesized that the use of substrate reduction therapy and immunomodulation may be beneficial at the cell level and as a future therapeutic approach. Fibroblasts from two patients with MLIII alpha/beta and 2 patients with MLIII gamma as well as from one healthy control were treated with 10 µM miglustat, 20 µM genistein, and 20 µM thalidomide independently. ELISA assay and confocal immunofluorescence microscopy were used to evaluate the presence of heparan sulfate (HS) and the impact on substrate accumulation. ELISA assay showed HS reduction in all patients with the different treatments used (p=0.05). HS reduction was also observed by immunofluorescence microscopy. Our study produced encouraging results, since the reduction in substrate accumulation, even partial, may offer benefits to the phenotype of patients with inborn errors of metabolism.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41172993",
+    "pmid": "41172993",
+    "pmcid": "PMC12808987",
+    "doi": "10.1016/j.ajhg.2025.10.005",
+    "year": "2025",
+    "first_publication_date": "2025-10-30",
+    "journal": "American journal of human genetics",
+    "title": "Using the ancestral recombination graph to study the history of rare variants in founder populations.",
+    "abstract": "Gene genealogies represent the shared ancestry of a sample and are often encoded as ancestral recombination graphs (ARGs). It has recently become possible to infer these gene genealogies from sequencing or genotyping data and use them for many evolutionary and statistical genetics applications. Here, we use the ARG inference software ARG-needle and the pedigree imputation software ISGen to impute and trace the transmission of disease variants in founder populations where long shared haplotypes allow for accurate timing of relatedness. We applied these methods to the population of Quebec, where multiple founder events led to an uneven distribution of pathogenic variants across regions and where extensive population pedigrees are available via the BALSAC project. We validated this approach with nine founder mutations for the Saguenay-Lac-Saint-Jean region, demonstrating high accuracy for mutation age, imputation, and regional frequency estimation. We used imputed carrier status in a longitudinal cohort to highlight heterozygote effects for known recessive alleles. These heterozygote effects, together with regional frequency estimates, can inform the design of screening programs.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41772667",
+    "pmid": "41772667",
+    "pmcid": "PMC13059280",
+    "doi": "10.1186/s40246-026-00940-z",
+    "year": "2026",
+    "first_publication_date": "2026-03-02",
+    "journal": "Human genomics",
+    "title": "Carrier rates for recessive monogenic diseases in the Chinese Han population: a systematic review.",
+    "abstract": "OBJECTIVE: In China, research on expanded carrier screening (ECS) has exhibited significant inconsistencies due to regional variations, with a lack of large-scale data analysis of the population nationwide. This study aimed to review the carrier rates of monogenic disorders throughout China comprehensively. METHODS: The study was conducted in two stages, with the carrier rate of monogenic diseases as the primary outcome. In the first stage, 1449 articles were identified, of which 11 were ultimately included for data extraction. In the second stage, all 307 genes identified by the first stage were specifically investigated, and both carrier rates and allele frequencies of pathogenic or likely pathogenic (P/LP) variants were extracted. RESULTS: Nineteen genes were associated with monogenic disorders exhibiting carrier frequencies above 1/100, including GJB2 (7.78%), HBA1/2 (6.19%), PAH (2.76%), ATP7B (2.51%), DUOX2 (2.50%), HBB (2.48%), GALC (2.37%), CYP21A2 (2.11%), SLC26A4 (1.96%), POLG (1.92%), USH2A (1.91%), SLC25A13 (1.87%), SLC22A5 (1.78%), SMN1 (1.75%), MMACHC (1.66%), G6PD (1.38%), GAA (1.05%), UGT1A1 (1.02%), and TYR (1.01%). Twenty-seven conditions had carrier rates between 1/100 and 1/200, and thirty had carrier frequencies between 1/200 and 1/400. The ten most common pathogenic/likely pathogenic (P/LP) variants with the highest allele frequencies were: GJB2 c.109G>A (7.3%), POLG c.2890C>T (0.94%), GALC c.1901T>C (0.90%), SMN1 exon 7 deletion (0.87%), SLC25A13 c.2T>C (0.59%), SLC22A5 c.1472C>G (0.52%), GJB2 c.235del (0.50%), SLC22A5 c.1400C>G (0.48%), SLC22A5 c.43G>T (0.44%), and SLC25A13 c.852_855del (0.43%). CONCLUSION: This review provides the first comprehensive summary of carrier rates for monogenic diseases in the Chinese Han population. It not only describes but also ranks the carrier rates and variant frequencies of related genes, offering critical evidence for the tiered inclusion of gene categories in ECS panels or newborn screening programs.",
+    "has_abstract": true,
+    "pub_types": [
+     "Systematic Review",
+     "review-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GNPTAB\" OR \"Mucolipidosis type II\" OR \"Mucolipidosis type III complementation group A\"",
+    "query.intr": "\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "7e918bde10b7a65e369444c73dfcbd04c9fb1d58086694c4a93d1433dfbe2a3b",
+   "fetched_at_utc": "2026-11-20T18:01:34Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

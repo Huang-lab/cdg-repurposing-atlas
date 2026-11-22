@@ -1,0 +1,424 @@
+{
+ "pair_id": "Q0014",
+ "gene": "PIGQ",
+ "intervention_id": "N:851",
+ "intervention_name": "CoA",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q9BRB3",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "N-acetylglucosamyl transferase component GPI1",
+    "Phosphatidylinositol-glycan biosynthesis class Q protein"
+   ],
+   "alternative_short": [
+    "PIG-Q"
+   ],
+   "recommended": "Phosphatidylinositol N-acetylglucosaminyltransferase subunit Q",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GPI1"
+  ],
+  "uniprot_disorders": [
+   "Multiple congenital anomalies-hypotonia-seizures syndrome 4"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:57287",
+  "chebi_label": "coenzyme A(4-)",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PIGQ",
+   "Phosphatidylinositol N-acetylglucosaminyltransferase subunit Q",
+   "GPI1 gene",
+   "GPI1 deficiency",
+   "N-acetylglucosamyl transferase component GPI1",
+   "Phosphatidylinositol-glycan biosynthesis class Q protein",
+   "PIG-Q"
+  ],
+  "intervention_terms": [
+   "coenzyme A",
+   "coenzyme A(4-)",
+   "3'-phosphonatoadenosine 5'-{3-[(3R)-3-hydroxy-2,2-dimethyl-4-oxo-4-({3-oxo-3-[(2-sulfanylethyl)amino]propyl}amino)butyl] diphosphate}"
+  ],
+  "condition_terms": [
+   "PIGQ",
+   "Multiple congenital anomalies-hypotonia-seizures syndrome 4"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PIGQ\" OR \"Phosphatidylinositol N-acetylglucosaminyltransferase subunit Q\" OR \"GPI1 gene\" OR \"GPI1 deficiency\" OR \"N-acetylglucosamyl transferase component GPI1\" OR \"Phosphatidylinositol-glycan biosynthesis class Q protein\" OR \"PIG-Q\") AND TITLE_ABS:(\"coenzyme A\" OR \"coenzyme A(4-)\" OR \"3'-phosphonatoadenosine 5'-{3-[(3R)-3-hydroxy-2,2-dimethyl-4-oxo-4-({3-oxo-3-[(2-sulfanylethyl)amino]propyl}amino)butyl] diphosphate}\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "878dd8453b7c62bd3cfa3683fb438552f848f25dbe480cc950d9fde26eb64292",
+   "fetched_at_utc": "2026-11-20T17:44:07Z"
+  },
+  "q2": {
+   "query": "(\"PIGQ\" OR \"Phosphatidylinositol N-acetylglucosaminyltransferase subunit Q\" OR \"GPI1 gene\" OR \"GPI1 deficiency\" OR \"N-acetylglucosamyl transferase component GPI1\" OR \"Phosphatidylinositol-glycan biosynthesis class Q protein\" OR \"PIG-Q\") AND (\"coenzyme A\" OR \"coenzyme A(4-)\" OR \"3'-phosphonatoadenosine 5'-{3-[(3R)-3-hydroxy-2,2-dimethyl-4-oxo-4-({3-oxo-3-[(2-sulfanylethyl)amino]propyl}amino)butyl] diphosphate}\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 43,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "7d66094d2de2b976eb3686ec9818e4fa88f43eda1045bf5b2af576d3887f5331",
+   "fetched_at_utc": "2026-11-20T17:44:22Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42368527",
+    "pmid": "42368527",
+    "pmcid": "PMC13294368",
+    "doi": "10.3389/fpls.2026.1799568",
+    "year": "2026",
+    "first_publication_date": "2026-06-11",
+    "journal": "Frontiers in plant science",
+    "title": "Dynamic transcriptomic responses reveal candidate defense genes against Spongospora subterranea f. sp. subterranea and Potato mop-top virus infection.",
+    "abstract": "Powdery scab, caused by Spongospora subterranea f.sp. subterranea (Sss), is persistent soilborne disease of potato. Sss is also a vector for Potato mop-top virus (PMTV), posing another significant threat to tuber quality and marketability. Although currently available cultivars exhibit partial resistance to both Sss and PMTV, the genetic mechanisms of resistance remain poorly understood. In this study, we investigated the molecular basis of resistance to Sss and PMTV using a transcriptomics approach. Early infection time-course RNA-seq data were analyzed from three potato cultivars exhibiting differential susceptibility. Integrative analysis of differential gene expression (DGE) and gene co-expression networks (GCN) identified 80 high-confidence candidate genes associated with defense responses, comprising 52 genes associated with Sss infection and 28 with PMTV infection. These included putative immune receptor genes such as nucleotide-binding leucine-rich repeat (NLR) proteins and leucine-rich repeat receptor-like kinases (LRR-RLKs), which function as resistance (R) genes and pattern recognition receptors (PRRs), respectively. Additional candidates included phytohormone-related genes and those encoding lipoxygenase (LOX), glutathione-S-transferase (GST), and Bet v I family protein (PR10). These findings advance our understanding of host defense mechanisms against Sss and PMTV and provide molecular targets for resistance breeding and genetic improvement of commercially important potato cultivars.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39741958",
+    "pmid": "39741958",
+    "pmcid": "PMC11688140",
+    "doi": "10.1155/jimr/5891381",
+    "year": "2024",
+    "first_publication_date": "2024-12-24",
+    "journal": "Journal of immunology research",
+    "title": "Metabolic Reprograming of Macrophages: A New Direction in Traditional Chinese Medicine for Treating Liver Failure.",
+    "abstract": "Acute liver failure (ALF) is a fulminant clinical syndrome that usually leads to multiple organ failure and high mortality. Macrophages play a crucial role in the initiation, development, and recovery of ALF. Targeting macrophages through immunotherapy holds significant promise as a therapeutic strategy. These cells exhibit remarkable plasticity, enabling them to differentiate into various subtypes based on changes in their surrounding microenvironment. M1-type macrophages are associated with a pro-inflammatory phenotype and primarily rely predominantly on glycolysis. In contrast, M2-type macrophages, which are characterized by anti-inflammatory phenotype, predominantly obtain their energy from oxidative phosphorylation (OXPHOS) and fatty acid oxidation (FAO). Shifting macrophage metabolism from glycolysis to OXPHOS inhibits M1 macrophage activation and promotes M2 macrophage activation, thereby exerting anti-inflammatory and reparative effects. This study elucidates the relationship between macrophage activation and glucose metabolism reprograming from an immunometabolism perspective. A comprehensive literature review revealed that several signaling pathways may regulate macrophage polarization through energy metabolism, including phosphatidyl-inositol 3-kinase/protein kinase B (PI3K/AKT), mammalian target of rapamycin (mTOR)/hypoxia-inducible factor 1α (HIF-1α), nuclear factor-κB (NF-κB), and AMP-activated protein kinase (AMPK), which exhibit crosstalk with one another. Additionally, we systematically reviewed several traditional Chinese medicine (TCM) monomers that can modulate glucose metabolism reprograming and influence the polarization states of M1 and M2 macrophages. This review aimed to provide valuable insights that could contribute to the development of new therapies or drugs for ALF.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38903802",
+    "pmid": "38903802",
+    "pmcid": "PMC11188435",
+    "doi": "10.3389/fmicb.2024.1412776",
+    "year": "2024",
+    "first_publication_date": "2024-06-05",
+    "journal": "Frontiers in microbiology",
+    "title": "Prodigiosin: unveiling the crimson wonder - a comprehensive journey from diverse bioactivity to synthesis and yield enhancement.",
+    "abstract": "Prodigiosin (PG) is a red tripyrrole pigment from the prodiginine family that has attracted widespread attention due to its excellent biological activities, including anticancer, antibacterial and anti-algal activities. The synthesis and production of PG is of particular significance, as it has the potential to be utilized in a number of applications, including those pertaining to clinical drug development, food safety, and environmental management. This paper provides a systematic review of recent research on PG, covering aspects like chemical structure, bioactivity, biosynthesis, gene composition and regulation, and optimization of production conditions, with a particular focus on the biosynthesis and regulation of PG in Serratia marcescens. This provides a solid theoretical basis for the drug development and production of PG, and is expected to promote the further development of PG in medicine and other applications.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38388766",
+    "pmid": "38388766",
+    "pmcid": "PMC10883946",
+    "doi": "10.1038/s41598-024-52956-x",
+    "year": "2024",
+    "first_publication_date": "2024-02-22",
+    "journal": "Scientific reports",
+    "title": "Mechanism exploration and biomarker identification of glycemic deterioration in patients with diseases of the exocrine pancreas.",
+    "abstract": "The damage to the endocrine pancreas among patients with diseases of the exocrine pancreas (DP) leads to reduced glycemic deterioration, ultimately resulting in diabetes of the exocrine pancreas (DEP). The present research aims to investigate the mechanism responsible for glycemic deterioration in DP patients, and to identify useful biomarkers, with the ultimate goal of enhancing clinical practice awareness. Gene expression profiles of patients with DP in this study were acquired from the Gene Expression Omnibus database. The original study defines DP patients to belong in one of three categories: non-diabetic (ND), impaired glucose tolerance (IGT) and DEP, which correspond to normoglycemia, early and late glycemic deterioration, respectively. After ensuring quality control, the discovery cohort included 8 ND, 20 IGT, and 12 DEP, while the validation cohort included 27 ND, 15 IGT, and 20 DEP. Gene set enrichment analysis (GSEA) employed differentially expressed genes (DEGs), while immunocyte infiltration was determined using single sample gene set enrichment analysis (ssGSEA). Additionally, correlation analysis was conducted to establish the link between clinical characteristics and immunocyte infiltration. The least absolute shrinkage and selection operator regression and random forest combined to identify biomarkers indicating glycemic deterioration in DP patients. These biomarkers were further validated through independent cohorts and animal experiments. With glycemic deterioration, biological processes in the pancreatic islets such as nutrient metabolism and complex immune responses are disrupted in DP patients. The expression of ACOT4, B2M, and ACKR2 was upregulated, whereas the expression of CACNA1F was downregulated. Immunocyte infiltration in the islet microenvironment showed a significant positive correlation with the age, body mass index (BMI), HbA1c and glycemia at the 2-h of patients. It was a crucial factor in glycemic deterioration. Additionally, B2M demonstrated a significant positive correlation with immunocyte infiltration and clinical features. Quantitative real-time PCR (qRT-PCR) and western blotting confirmed the upregulation in B2M. Immunofluorescent staining suggested the alteration of B2M was mainly in the alpha cells and beta cells. Overall, the study showed that gradually increased immunocyte infiltration was a significant contributor to glycemic deterioration in patients with DP, and it also highlighted B2M as a biomarker.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38049817",
+    "pmid": "38049817",
+    "pmcid": "PMC10694891",
+    "doi": "10.1186/s12944-023-01976-z",
+    "year": "2023",
+    "first_publication_date": "2023-12-04",
+    "journal": "Lipids in health and disease",
+    "title": "Rotundic acid improves nonalcoholic steatohepatitis in mice by regulating glycolysis and the TLR4/AP1 signaling pathway.",
+    "abstract": "Background Steatosis and inflammation are the hallmarks of nonalcoholic steatohepatitis (NASH). Rotundic acid (RA) is among the key triterpenes of Ilicis Rotundae Cortex and has exhibited multipronged effects in terms of lowering the lipid content and alleviating inflammation. The study objective is to systematically evaluate the potential mechanisms through which RA affects the development and progression of NASH. Methods Transcriptomic and proteomic analyses of primary hepatocytes isolated from the control, high-fat diet-induced NASH, and RA treatment groups were performed through Gene Ontology analysis and pathway enrichment. Hub genes were identified through network analysis. Integrative analysis revealed key RA-regulated pathways, which were verified by gene and protein expression studies and cell assays. Results Hub genes were identified and enriched in the Toll-like receptor 4 (TLR4)/activator protein-1 (AP1) signaling pathway and glycolysis pathway. RA reversed glycolysis and attenuated the TLR4/AP1 pathway, thereby reducing lipid accumulation and inflammation. Additionally, lactate release in L-02 cells increased with NaAsO2-treated and significantly decreased with RA treatment, thus revealing that RA had a major impact on glycolysis. Conclusions RA is effective in lowering the lipid content and reducing inflammation in mice with NASH by ameliorating glycolysis and TLR4/AP1 pathways, which contributes to the existing knowledge and potentially sheds light on the development of therapeutic interventions for patients with NASH.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38734828",
+    "pmid": "38734828",
+    "pmcid": "PMC11196215",
+    "doi": "10.1038/s41388-024-03052-x",
+    "year": "2024",
+    "first_publication_date": "2024-05-11",
+    "journal": "Oncogene",
+    "title": "Phosphorylation of FOXK2 at Thr13 and Ser30 by PDK2 sustains glycolysis through a positive feedback manner in ovarian cancer.",
+    "abstract": "Ovarian cancer is one of the most common gynecological malignant tumors with insidious onset, strong invasiveness, and poor prognosis. Metabolic alteration, particularly aerobic glycolysis, which is tightly regulated by transcription factors, is associated with the malignant behavior of OC. We screened FOXK2 in this study as a key transcription factor that regulates glycolysis in OC. FOXK2 is overly expressed in OC, and poor prognosis is predicted by overexpression. FOXK2 promotes OC cell proliferation both in vitro and in vivo and cell migration in vitro. Further studies showed that PDK2 directly binds to the forkhead-associated (FHA) domain of FOXK2 to phosphorylate FOXK2 at Thr13 and Ser30, thereby enhancing the transcriptional activity of FOXK2. FOXK2 transcriptionally regulates the expression of PDK2, thus forming positive feedback to sustain glycolysis in OC cells.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35949981",
+    "pmid": "35949981",
+    "pmcid": "PMC9344316",
+    "doi": "10.1016/j.aninu.2021.10.010",
+    "year": "2022",
+    "first_publication_date": "2021-12-07",
+    "journal": "Animal nutrition (Zhongguo xu mu shou yi xue hui)",
+    "title": "Multi-omics analysis reveals gut microbiota-induced intramuscular fat deposition via regulating expression of lipogenesis-associated genes.",
+    "abstract": "The gut microbiome has great effects on the digestion, absorption, and metabolism of lipids. However, the microbiota composition that can alter the fat deposition and the meat quality of pigs remains unclear. Here, we used Laiwu (LW) pigs (a native Chinese breed with higher intramuscular fat) compared with commercial crossbreed Duroc × (Landrace × Yorkshire) (DLY) pigs to investigate the effects of microbiota on meat quality, especially in intramuscular fat content. A total of 32 DLY piglets were randomly allotted to 4 groups and transplanted with fecal microbiota from healthy LW pigs. The results indicated that the high dose of fecal microbiota transplantation (HFMT) selectively enhanced fat deposition in longissimus dorsi (P < 0.05) but decreased backfat thickness (P < 0.05) compared with control group. HFMT significantly altered meat color and increased feed conversation ratio (P < 0.05). Furthermore, the multi-omics analysis revealed that Bacteroides uniformis, Sphaerochaeta globosa, Hydrogenoanaerobacterium saccharovorans, and Pyramidobacter piscolens are the core species which can regulate lipid deposition. A total of 140 male SPF C57BL/6j mice were randomly allotted into 7 groups and administrated with these 4 microbes alone or consortium to validate the relationships between microbiota and lipid deposition. Inoculating the bacterial consortium into mice increased intramuscular fat content (P < 0.05) compared with control mice. Increased expressions of lipogenesis-associated genes including cluster of differentiation 36 (Cd36), diacylglycerol O-acyltransferase 2 (Dgat2), and fatty acid synthase (FASN) were observed in skeletal muscle in the mice with mixed bacteria compared with control mice. Together, our results suggest that the gut microbiota may play an important role in regulating the lipid deposition in the muscle of pigs and mice.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "29607312",
+    "pmid": "29607312",
+    "pmcid": "PMC5828413",
+    "doi": "10.1155/2018/9025841",
+    "year": "2018",
+    "first_publication_date": "2018-02-11",
+    "journal": "International journal of genomics",
+    "title": "Metabolic Pathway Genes Associated with Susceptibility Genes to Coronary Artery Disease.",
+    "abstract": "Coronary artery disease (CAD) is one of the leading threats to global health. Previous research has proven that metabolic pathway disorders, such as high blood lipids and diabetes, are one of the risk factors that mostly cause CAD. However, the crosstalk between metabolic pathways and CAD was mostly studied on physiology processes by analyzing a single gene function. A canonical correlation analysis was used to identify the metabolic pathways, which were integrated as a unit to coexpress with CAD susceptibility genes, and to resolve additional metabolic factors that are related to CAD. Seven pathways, including citrate cycle, ubiquinone, terpenoid quinone biosynthesis, and N-glycan biosynthesis, were identified as an integrated unit coexpressed with CAD genes. These pathways could not be revealed as a coexpressed pathway through traditional methods as each single gene has weak correlation. Furthermore, sets of genes in these pathways were candidate markers for diagnosis and detection from patients' serum.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34909730",
+    "pmid": "34909730",
+    "pmcid": "PMC8659757",
+    "doi": "10.1016/j.xjidi.2021.100033",
+    "year": "2021",
+    "first_publication_date": "2021-06-15",
+    "journal": "JID innovations : skin science from molecules to population health",
+    "title": "Peroxisomal Fatty Acid Oxidation and Glycolysis Are Triggered in Mouse Models of Lesional Atopic Dermatitis.",
+    "abstract": "Alterations of the lipid profile of the stratum corneum have an important role in the pathogenesis of atopic dermatitis (AD) because they contribute to epidermal barrier impairment. However, they have not previously been envisioned as a cellular response to altered metabolic requirements in AD epidermis. In this study, we report that the lipid composition in the epidermis of flaky tail, that is, ft/ft mice mimics that of human lesional AD (ADL) epidermis, both showing a shift toward shorter lipid species. The amounts of C24 and C26 free fatty acids and C24 and C26 ceramides-oxidized exclusively in peroxisomes-were reduced in the epidermis of ft/ft mice despite increased lipid synthesis, similar to that seen in human ADL edpidermis. Increased ACOX1 protein and activity in granular keratinocytes of ft/ft epidermis, altered lipid profile in human epidermal equivalents overexpressing ACOX1, and increased ACOX1 immunostaining in skin biopsies from patients with ADL suggest that peroxisomal β-oxidation significantly contributes to lipid signature in ADL epidermis. Moreover, we show that increased anaerobic glycolysis in ft/ft mouse epidermis is essential for keratinocyte proliferation and adenosine triphosphate synthesis but does not contribute to local inflammation. Thus, this work evidenced a metabolic shift toward enhanced peroxisomal β-oxidation and anaerobic glycolysis in ADL epidermis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36001642",
+    "pmid": "36001642",
+    "pmcid": "PMC9804257",
+    "doi": "10.1002/mrd.23641",
+    "year": "2022",
+    "first_publication_date": "2022-08-24",
+    "journal": "Molecular reproduction and development",
+    "title": "MicroRNA21 inhibition affects porcine oocyte maturation and alters protein expression critical for metabolic pathway function.",
+    "abstract": "MicroRNA21 (MIR21) abundance in porcine oocytes and cumulus cells increases during in vitro maturation. The mechanism by which MIR21 regulates oocyte maturation and the effect on the developmental competence of subsequent embryos remains unclear. The objective of this study was to assess the function of MIR21 during porcine oocyte maturation and its effect on embryonic development. Treatment with peptide nucleic acid MIR21 inhibitor (MIR21-PNA), designed to specifically bind to and prevent MIR21 activity during in vitro oocyte maturation, decreased cumulus cell expansion, and the oocyte ability to achieve metaphase II maturation stage when compared to control groups. Following parthenogenetic activation, the cleavage rate at 48 h in the MIR21-PNA group was decreased (p ≤ 0.03) relative to the control groups. Additionally, liquid chromatography-mass spectrometry (LC-MS/MS) of oocyte and cumulus cell total protein following MIR21-PNA treatment during in vitro maturation identified changes in signaling pathways with primary involvement of glucose metabolism (GM) pathways. Furthermore, there was no difference (p = 0.21) in oocyte maturation of control and MIR21-PNA treated oocytes when cultured in pyruvate lacking medium. Finally, MIR21-PNA treatment decreased (p = 0.04) glutathione and increased (p = 0.07) reactive oxygen species production in the oocyte. These data suggest that MIR21 influences porcine oocyte maturation by regulating GM pathways in the cumulus-oocyte complex.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38807231",
+    "pmid": "38807231",
+    "pmcid": "PMC11134681",
+    "doi": "10.1186/s13068-024-02518-0",
+    "year": "2024",
+    "first_publication_date": "2024-05-28",
+    "journal": "Biotechnology for biofuels and bioproducts",
+    "title": "Cell envelope and stress-responsive pathways underlie an evolved oleaginous Rhodotorula toruloides strain multi-stress tolerance.",
+    "abstract": "Background The red oleaginous yeast Rhodotorula toruloides is a promising cell factory to produce microbial oils and carotenoids from lignocellulosic hydrolysates (LCH). A multi-stress tolerant strain towards four major inhibitory compounds present in LCH and methanol, was derived in our laboratory from strain IST536 (PYCC 5615) through adaptive laboratory evolution (ALE) under methanol and high glycerol selective pressure. Results Comparative genomic analysis suggested the reduction of the original strain ploidy from triploid to diploid, the occurrence of 21,489 mutations, and 242 genes displaying copy number variants in the evolved strain. Transcriptomic analysis identified 634 genes with altered transcript levels (465 up, 178 down) in the multi-stress tolerant strain. Genes associated with cell surface biogenesis, integrity, and remodelling and involved in stress-responsive pathways exhibit the most substantial alterations at the genome and transcriptome levels. Guided by the suggested stress responses, the multi-stress tolerance phenotype was extended to osmotic, salt, ethanol, oxidative, genotoxic, and medium-chain fatty acid-induced stresses. Conclusions The comprehensive analysis of this evolved strain provided the opportunity to get mechanistic insights into the acquisition of multi-stress tolerance and a list of promising genes, pathways, and regulatory networks, as targets for synthetic biology approaches applied to promising cell factories, toward more robust and superior industrial strains. This study lays the foundations for understanding the mechanisms underlying tolerance to multiple stresses in R. toruloides, underscoring the potential of ALE for enhancing the robustness of industrial yeast strains.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37108156",
+    "pmid": "37108156",
+    "pmcid": "PMC10138596",
+    "doi": "10.3390/ijms24086988",
+    "year": "2023",
+    "first_publication_date": "2023-04-10",
+    "journal": "International journal of molecular sciences",
+    "title": "Transcriptome, Biochemical and Phenotypic Analysis of the Effects of a Precision Engineered Biostimulant for Inducing Salinity Stress Tolerance in Tomato.",
+    "abstract": "Salinity stress is a major problem affecting plant growth and crop productivity. While plant biostimulants have been reported to be an effective solution to tackle salinity stress in different crops, the key genes and metabolic pathways involved in these tolerance processes remain unclear. This study focused on integrating phenotypic, physiological, biochemical and transcriptome data obtained from different tissues of Solanum lycopersicum L. plants (cv. Micro-Tom) subjected to a saline irrigation water program for 61 days (EC: 5.8 dS/m) and treated with a combination of protein hydrolysate and Ascophyllum nodosum-derived biostimulant, namely PSI-475. The biostimulant application was associated with the maintenance of higher K+/Na+ ratios in both young leaf and root tissue and the overexpression of transporter genes related to ion homeostasis (e.g., NHX4, HKT1;2). A more efficient osmotic adjustment was characterized by a significant increase in relative water content (RWC), which most likely was associated with osmolyte accumulation and upregulation of genes related to aquaporins (e.g., PIP2.1, TIP2.1). A higher content of photosynthetic pigments (+19.8% to +27.5%), increased expression of genes involved in photosynthetic efficiency and chlorophyll biosynthesis (e.g., LHC, PORC) and enhanced primary carbon and nitrogen metabolic mechanisms were observed, leading to a higher fruit yield and fruit number (47.5% and 32.5%, respectively). Overall, it can be concluded that the precision engineered PSI-475 biostimulant can provide long-term protective effects on salinity stressed tomato plants through a well-defined mode of action in different plant tissues.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35328062",
+    "pmid": "35328062",
+    "pmcid": "PMC8952328",
+    "doi": "10.3390/genes13030508",
+    "year": "2022",
+    "first_publication_date": "2022-03-12",
+    "journal": "Genes",
+    "title": "2022 Overview of Metabolic Epilepsies.",
+    "abstract": "Understanding the genetic architecture of metabolic epilepsies is of paramount importance, both to current clinical practice and for the identification of further research directions. The main goals of our study were to identify the scope of metabolic epilepsies and to investigate their clinical presentation, diagnostic approaches and treatments. The International Classification of Inherited Metabolic Disorders and IEMbase were used as a basis for the identification and classification of metabolic epilepsies. Six hundred metabolic epilepsies have been identified, accounting for as much as 37% of all currently described inherited metabolic diseases (IMD). Epilepsy is a particularly common symptom in disorders of energy metabolism, congenital disorders of glycosylation, neurotransmitter disorders, disorders of the synaptic vesicle cycle and some other IMDs. Seizures in metabolic epilepsies may present variably, and most of these disorders are complex and multisystem. Abnormalities in routine laboratory tests and/or metabolic testing may be identified in 70% of all metabolic epilepsies, but in many cases they are non-specific. In total, 111 metabolic epilepsies (18% of all) have specific treatments that may significantly change health outcomes if diagnosed in time. Although metabolic epilepsies comprise an important and significant group of disorders, their real scope and frequency may have been underestimated.",
+    "has_abstract": true,
+    "pub_types": [
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "21183667",
+    "pmid": "21183667",
+    "pmcid": "PMC3067589",
+    "doi": "10.1128/jb.00352-10",
+    "year": "2011",
+    "first_publication_date": "2010-12-23",
+    "journal": "Journal of bacteriology",
+    "title": "PigS and PigP regulate prodigiosin biosynthesis in Serratia via differential control of divergent operons, which include predicted transporters of sulfur-containing molecules.",
+    "abstract": "Serratia sp. strain ATCC 39006 produces the red-pigmented antibiotic prodigiosin. Regulation of prodigiosin biosynthesis involves a complex hierarchy, with PigP a master transcriptional regulator of multiple genes involved in prodigiosin production. The focus of this study was a member of the PigP regulon, pigS, which encodes an ArsR/SmtB family transcriptional repressor. Mutations in pigS reduced production of prodigiosin by decreasing the transcription of the biosynthetic operon. The pigS gene is the first in a four-gene operon, which also encodes three membrane proteins (pmpABC) of the COG2391 (DUF395; YedE/YeeE) and COG0730 (DUF81; TauE/SafE) families that we propose constitute transport components for sulfur-containing compounds. We provide the first experimental evidence confirming the membrane localization of a COG2391 protein, that of PmpB. Divergently transcribed from pigS-pmpABC is a bicistronic operon (blhA-orfY), which encodes a metallo-β-lactamase and a coenzyme A-disulfide reductase containing a rhodanese homology domain, both of which may participate in reactions with sulfur-containing compounds. The overproduction of the BlhA and OrfY enzymes and the PmpABC membrane proteins differentially affected pigmentation. We have dissected the contributions of these various proteins and determined their importance in the control of prodigiosin production. PigS-mediated control of prodigiosin occurred via binding directly to a short inverted repeat sequence in the intergenic region overlapping the predicted -10 regions of both pigS and blhA promoters and repressing transcription. PigP was required for the activation of these promoters, but only in the absence of PigS-mediated repression.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34367107",
+    "pmid": "34367107",
+    "pmcid": "PMC8339205",
+    "doi": "10.3389/fmicb.2021.705853",
+    "year": "2021",
+    "first_publication_date": "2021-07-22",
+    "journal": "Frontiers in microbiology",
+    "title": "Identification of Essential Genes Associated With Prodigiosin Production in Serratia marcescens FZSF02.",
+    "abstract": "Prodigiosin is a promising secondary metabolite produced mainly by Serratia strains. To study the global regulatory mechanism of prodigiosin biosynthesis, a mutagenesis library containing 23,000 mutant clones was constructed with the EZ-Tn5 transposon, and 114 clones in the library showed altered prodigiosin production ability. For 37 of the 114 clones, transposon insertion occurred on the prodigiosin biosynthetic cluster genes; transposon inserted genes of the 77 clones belonged to 33 different outside prodigiosin biosynthetic cluster genes. These 33 genes can be divided into transcription-regulating genes, membrane protein-encoding genes, and metabolism enzyme-encoding genes. Most of the genes were newly reported to be involved in prodigiosin production. Transcriptional levels of the pigA gene were significantly downregulated in 22 mutants with different inserted genes, which was in accordance with the phenotype of decreased prodigiosin production. Functional confirmation of the mutant genes involved in the pyrimidine nucleotide biosynthesis pathway was carried out by adding orotate and uridylate (UMP) into the medium. Gene complementation confirmed the regulatory function of the EnvZ/OmpR two-component regulatory system genes envZ and ompR in prodigiosin production.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PIGQ\" OR \"Multiple congenital anomalies-hypotonia-seizures syndrome 4\"",
+    "query.intr": "\"coenzyme A\" OR \"coenzyme A(4-)\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "831e8d2eea8a0cb323185a29a5a117a4d9cee9cbc8a49c1bfc339204df97b36f",
+   "fetched_at_utc": "2026-11-20T17:46:08Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "3'-phosphonatoadenosine 5'-{3-[(3R)-3-hydroxy-2,2-dimethyl-4-oxo-4-({3-oxo-3-[(2-sulfanylethyl)amino]propyl}amino)butyl] diphosphate}",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

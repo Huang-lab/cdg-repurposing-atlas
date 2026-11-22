@@ -1,0 +1,421 @@
+{
+ "pair_id": "Q0111",
+ "gene": "GNPNAT1",
+ "intervention_id": "N:1328",
+ "intervention_name": "pantothenate",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:26Z",
+ "gene_context": {
+  "uniprot_accession": "Q96EK6",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Phosphoglucosamine acetylase",
+    "Phosphoglucosamine transacetylase"
+   ],
+   "alternative_short": [],
+   "recommended": "Glucosamine 6-phosphate N-acetyltransferase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "GNA1"
+  ],
+  "uniprot_disorders": [
+   "Rhizomelic dysplasia, Ain-Naz type"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:7916",
+  "chebi_label": "pantothenic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "GNPNAT1",
+   "Glucosamine 6-phosphate N-acetyltransferase",
+   "GNA1",
+   "Phosphoglucosamine acetylase",
+   "Phosphoglucosamine transacetylase"
+  ],
+  "intervention_terms": [
+   "pantothenate",
+   "pantothenic acid",
+   "3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid",
+   "N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine"
+  ],
+  "condition_terms": [
+   "GNPNAT1",
+   "Rhizomelic dysplasia, Ain-Naz type"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GNPNAT1\" OR \"Glucosamine 6-phosphate N-acetyltransferase\" OR \"GNA1\" OR \"Phosphoglucosamine acetylase\" OR \"Phosphoglucosamine transacetylase\") AND TITLE_ABS:(\"pantothenate\" OR \"pantothenic acid\" OR \"3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid\" OR \"N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "a959bacd5a237c2d66b1afec85423c796f7e59d86d697dec04941b5c9b8d94f1",
+   "fetched_at_utc": "2026-11-20T17:55:24Z"
+  },
+  "q2": {
+   "query": "(\"GNPNAT1\" OR \"Glucosamine 6-phosphate N-acetyltransferase\" OR \"GNA1\" OR \"Phosphoglucosamine acetylase\" OR \"Phosphoglucosamine transacetylase\") AND (\"pantothenate\" OR \"pantothenic acid\" OR \"3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid\" OR \"N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 27,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "429ca0255e8cb6c1a6a3c0f4f4cf54bba5465e9d10e9cfe7233bcda24a2af251",
+   "fetched_at_utc": "2026-11-20T17:55:25Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42460749",
+    "pmid": "42460749",
+    "pmcid": "PMC13373979",
+    "doi": "10.1002/cbdv.71468",
+    "year": "2026",
+    "first_publication_date": "2026-07-01",
+    "journal": "Chemistry & biodiversity",
+    "title": "In Vitro and In Silico Investigations of Antifungal Activity of Ethyl Acetate Extracts of Various Species of Swertia Against Aspergillus fumigatus.",
+    "abstract": "The increased resistance of A. fumigatus to antifungal agents highlights the need for the development of novel therapeutics from natural sources. The present study aimed to assess the antifungal activity of four Swertia species (S. chirayita, S. purpurascens, S. paniculata and S. cordata) using both in vitro and in silico methods. Agar well diffusion and minimum inhibitory concentration (MIC) tests were used to measure in vitro antifungal activity. Gas chromatography‒mass spectrometry (GC‒MS) analysis was performed to identify phytochemicals, which were subsequently docked against glucosamine-6-phosphate N-acetyltransferase (Gna1), an essential enzyme in fungal cell wall biosynthesis. The pharmacokinetics and toxicity of the top candidates were further assessed via absorption, distribution, metabolism, excretion, and toxicity (ADMET) analyses. The extract of S. paniculata presented the greatest antifungal activity, followed by that of S. chirayita, whose inhibition diameters were 16.50 ± 0.4 mm and 13.33 ± 0.47 mm, respectively, at 80 mg/mL. GC‒MS profiling revealed epilupeol, γ-sitosterol, and obacunone, which exhibited stronger binding affinities toward Gna1 than amphotericin B, which was used as the positive docking control. ADMET analysis identified fifteen phytochemicals with favorable drug-likeness and safety profiles. Overall, Swertia species exhibit significant antifungal potential and may provide promising lead compounds for antifungal drug development.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42282358",
+    "pmid": "42282358",
+    "pmcid": "PMC13252273",
+    "doi": "10.6026/973206300222419",
+    "year": "2026",
+    "first_publication_date": "2026-04-30",
+    "journal": "Bioinformation",
+    "title": "PPAR-δ is a potential modulator of central carbon metabolism in human adipocytes.",
+    "abstract": "Adipogenesis involves adipocyte differentiation and synthesis and storage of fats. PPAR-γ is the master regulator of adipogenesis and regulates genes for adipocyte differentiation, lipogenesis, adipocyte survival and adipokine secretion. Central carbon metabolism (CCM) comprises of three key pathways glycolysis, tricarboxylic acid (TCA) cycle and pentose phosphate pathway (PPP). CCM utilizes carbon sources to provide energy and building blocks for lipogenesis. Several targets of transcription factor PPAR-γ have been identified in CCM pathways. However, the exact mechanism of PPAR-γ modulation in adipogenesis via CCM remains elusive. Therefore, it is of interest to evaluate the effects of PPAR-γ on CCM in differentiated human SGBS adipocytes by real time-qPCR and metabolomics using its agonist 15d-PGJ2 and antagonist GW9662. Surprisingly, our results suggest that PPAR-δ rather than PPAR-γ is likely to be the key modulator of CCM in differentiated adipocytes at least under current experimental conditions with both 15d-PGJ2 and GW9662 being PPAR-δ agonists, although PPAR-γ plays a crucial role in adipogenesis and lipogenesis. This data provides insight to manage obesity and diabetes using PPAR-δ agonists. Further studies are warranted to explore the regulation of CCM by PPARs in adipocytes.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33082260",
+    "pmid": "33082260",
+    "pmcid": "PMC7587441",
+    "doi": "10.1128/mbio.02045-20",
+    "year": "2020",
+    "first_publication_date": "2020-10-20",
+    "journal": "mBio",
+    "title": "Plasmodium falciparum Apicomplexan-Specific Glucosamine-6-Phosphate N-Acetyltransferase Is Key for Amino Sugar Metabolism and Asexual Blood Stage Development.",
+    "abstract": "UDP-N-acetylglucosamine (UDP-GlcNAc), the main product of the hexosamine biosynthetic pathway, is an important metabolite in protozoan parasites since its sugar moiety is incorporated into glycosylphosphatidylinositol (GPI) glycolipids and N- and O-linked glycans. Apicomplexan parasites have a hexosamine pathway comparable to other eukaryotic organisms, with the exception of the glucosamine-phosphate N-acetyltransferase (GNA1) enzymatic step that has an independent evolutionary origin and significant differences from nonapicomplexan GNA1s. By using conditional genetic engineering, we demonstrate the requirement of GNA1 for the generation of a pool of UDP-GlcNAc and for the development of intraerythrocytic asexual Plasmodium falciparum parasites. Furthermore, we present the 1.95 Å resolution structure of the GNA1 ortholog from Cryptosporidium parvum, an apicomplexan parasite which is a leading cause of diarrhea in developing countries, as a surrogate for P. falciparum GNA1. The in-depth analysis of the crystal shows the presence of specific residues relevant for GNA1 enzymatic activity that are further investigated by the creation of site-specific mutants. The experiments reveal distinct features in apicomplexan GNA1 enzymes that could be exploitable for the generation of selective inhibitors against these parasites, by targeting the hexosamine pathway. This work underscores the potential of apicomplexan GNA1 as a drug target against malaria.IMPORTANCE Apicomplexan parasites cause a major burden on global health and economy. The absence of treatments, the emergence of resistances against available therapies, and the parasite's ability to manipulate host cells and evade immune systems highlight the urgent need to characterize new drug targets to treat infections caused by these parasites. We demonstrate that glucosamine-6-phosphate N-acetyltransferase (GNA1), required for the biosynthesis of UDP-N-acetylglucosamine (UDP-GlcNAc), is essential for P. falciparum asexual blood stage development and that the disruption of the gene encoding this enzyme quickly causes the death of the parasite within a life cycle. The high-resolution crystal structure of the GNA1 ortholog from the apicomplexan parasite C. parvum, used here as a surrogate, highlights significant differences from human GNA1. These divergences can be exploited for the design of specific inhibitors against the malaria parasite.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35776679",
+    "pmid": "35776679",
+    "pmcid": "PMC9541820",
+    "doi": "10.1002/cbic.202200255",
+    "year": "2022",
+    "first_publication_date": "2022-07-25",
+    "journal": "Chembiochem : a European journal of chemical biology",
+    "title": "Investigating Peptide-Coenzyme A Conjugates as Chemical Probes for Proteomic Profiling of N-Terminal and Lysine Acetyltransferases.",
+    "abstract": "Acetyl groups are transferred from acetyl-coenzyme A (Ac-CoA) to protein N-termini and lysine side chains by N-terminal acetyltransferases (NATs) and lysine acetyltransferases (KATs), respectively. Building on lysine-CoA conjugates as KAT probes, we have synthesized peptide probes with CoA conjugated to N-terminal alanine (α-Ala-CoA), proline (α-Pro-CoA) or tri-glutamic acid (α-3Glu-CoA) units for interactome profiling of NAT complexes. The α-Ala-CoA probe enriched the majority of NAT catalytic and auxiliary subunits, while a lysine CoA-conjugate bound only a subset of endogenous KATs. Interactome profiling with the α-Pro-CoA probe showed reduced NAT recruitment in favor of metabolic CoA binding proteins and α-3Glu-CoA steered the interactome towards NAA80 and NatB. These findings agreed with the inherent substrate specificities of the target proteins and showed that N-terminal CoA-conjugated peptides are versatile probes for NAT complex profiling in lysates of physiological and pathological backgrounds.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37317089",
+    "pmid": "37317089",
+    "pmcid": "PMC10220653",
+    "doi": "10.3390/microorganisms11051115",
+    "year": "2023",
+    "first_publication_date": "2023-04-25",
+    "journal": "Microorganisms",
+    "title": "The Role of the PAA1 Gene on Melatonin Biosynthesis in Saccharomyces cerevisiae: A Search of New Arylalkylamine N-Acetyltransferases.",
+    "abstract": "Recently, the presence of melatonin in fermented beverages has been correlated with yeast metabolism during alcoholic fermentation. Melatonin, originally considered a unique product of the pineal gland of vertebrates, has been also identified in a wide range of invertebrates, plants, bacteria, and fungi in the last two decades. These findings bring the challenge of studying the function of melatonin in yeasts and the mechanisms underlying its synthesis. However, the necessary information to improve the selection and production of this interesting molecule in fermented beverages is to disclose the genes involved in the metabolic pathway. So far, only one gene has been proposed as involved in melatonin production in Saccharomyces cerevisiae, PAA1, a polyamine acetyltransferase, a homolog of the vertebrate's aralkylamine N-acetyltransferase (AANAT). In this study, we assessed the in vivo function of PAA1 by evaluating the bioconversion of the different possible substrates, such as 5-methoxytryptamine, tryptamine, and serotonin, using different protein expression platforms. Moreover, we expanded the search for new N-acetyltransferase candidates by combining a global transcriptome analysis and the use of powerful bioinformatic tools to predict similar domains to AANAT in S. cerevisiae. The AANAT activity of the candidate genes was validated by their overexpression in E. coli because, curiously, this system evidenced higher differences than the overexpression in their own host S. cerevisiae. Our results confirm that PAA1 possesses the ability to acetylate different aralkylamines, but AANAT activity does not seem to be the main acetylation activity. Moreover, we also prove that Paa1p is not the only enzyme with this AANAT activity. Our search of new genes detected HPA2 as a new arylalkylamine N-acetyltransferase in S. cerevisiae. This is the first report that clearly proves the involvement of this enzyme in AANAT activity.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41153889",
+    "pmid": "41153889",
+    "pmcid": "PMC12560920",
+    "doi": "10.3390/ani15202962",
+    "year": "2025",
+    "first_publication_date": "2025-10-13",
+    "journal": "Animals : an open access journal from MDPI",
+    "title": "Analysis of the Biochemical Effect of Enrofloxacin on American Shad (Alosa sapidissima) Infected with Aeromonas hydrophila.",
+    "abstract": "In order to find the biochemical effects of Aeromonas hydrophila and its therapeutic chemical, enrofloxacin (ENR), on American shad (Alosa sapidissima A. Wilson), four groups were set up: a control group (C), an A. hydrophila group (A), an A. hydrophila + 70 mg·L-1 enrofloxacin (ENR) group (E1), and an A. hydrophila + 140 mg·L-1 ENR group (E2). Histological, enzymatic activities, transcriptome, and proteomics have been performed. MDA, PPO, AKP, TNF-α, and AMPK were significantly increased, while AhR and EROD were decreased in the liver of American shad after treatment with A. hydrophila. AhR and EROD showed a significant decrease in E1 group; MDA, PPO, AKP, and AMPK were significantly increased, while AhR and EROD decreased in E2 group. A. hydrophila significantly increased ferroptosis, TGF-β signaling pathway, etc. Ferroptosis, pyrimidine metabolism, and glycerolipid metabolism significantly increased in E1 group, while protein processing in endoplasmic reticulum significantly increased in E2 group. A total of 126 shared metabolites were found in the comparisons of A vs. C and E2 vs. C, and the main enriched pathway were organic oxygen compounds, lipids, and lipid-like molecules. Except for fluorobenzoate degradation, the pathways of ascorbate and aldarate metabolism, pyrimidine metabolism significantly increased in A and E2 groups, which further resulted in vacuolization, cell shedding, and necrosis in the liver. A. hydrophila led to a significant decrease in lipid metabolism, leading to oxidative stress and energy expenditure. The addition of ENR in aquaculture significantly enhanced liver metabolic abnormalities caused by A. hydrophila. Excessive use of ENR leads to oxidative stress in American shad, affecting its immune system as well as lipid, carbohydrate, and energy metabolism.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38978983",
+    "pmid": "38978983",
+    "pmcid": "PMC11228302",
+    "doi": "10.3389/fphar.2024.1412816",
+    "year": "2024",
+    "first_publication_date": "2024-06-24",
+    "journal": "Frontiers in pharmacology",
+    "title": "Evidence of synergistic mechanisms of hepatoprotective botanical herbal preparation of Pueraria montana var. lobata and Schisandra sphenanthera.",
+    "abstract": "Background Pueraria montana var. lobata (Willd.) Maesen & S.M.Almeida ex Sanjappa & Predeep (syn. Pueraria lobata (Willd.) Ohwi) and Schisandra sphenanthera Rehder & E.H. Wilson are traditional edible and medicinal hepatoprotective botanical drugs. Studies have shown that the combination of two botanical drugs enhanced the effects of treating acute liver injury (ALI), but the synergistic effect and its action mechanisms remain unclear. This study aimed to investigate the synergistic effect and its mechanism of the combination of Pueraria montana var. lobata (Willd.) Maesen & S.M.Almeida ex Sanjappa & Predeep (syn. Pueraria lobata (Willd.) Ohwi) (PM) and Schisandra sphenanthera Rehder & E.H. Wilson (SS) in the treatment of ALI. Methods High performance liquid chromatography (HPLC) were utilized to conduct the chemical interaction analysis. Then the synergistic effects of botanical hybrid preparation of PM-SS (BHP PM-SS) against ALI were comprehensively evaluated by the CCl4 induced ALI mice model. Afterwards, symptom-oriented network pharmacology, transcriptomics and metabolomics were applied to reveal the underlying mechanism of action. Finally, the key target genes were experimentally by RT-qPCR. Results Chemical analysis and pharmacodynamic experiments revealed that BHP PM-SS was superior to the single botanical drug, especially at 2:3 ratio, with a better dissolution rate of active ingredients and synergistic anti-ALI effect. Integrated symptom-oriented network pharmacology combined with transcriptomics and metabolomics analyses showed that the active ingredients of BHP PM-SS could regulate Glutathione metabolism, Pyrimidine metabolism, Arginine biosynthesis and Amino acid sugar and nucleotide sugar metabolism, by acting on the targets of AKT1, TNF, EGFR, JUN, HSP90AA1 and STAT3, which could be responsible for the PI3K-AKT signaling pathway, MAPK signaling pathway and Pathway in cancer to against ALI. Conclusion Our study has provided compelling evidence for the synergistic effect and its mechanism of the combination of BHP PM-SS, and has contributed to the development and utilization of BHP PM-SS dietary supplements.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37847725",
+    "pmid": "37847725",
+    "pmcid": "PMC10894671",
+    "doi": "10.1152/ajpgi.00240.2022",
+    "year": "2023",
+    "first_publication_date": "2023-10-17",
+    "journal": "American journal of physiology. Gastrointestinal and liver physiology",
+    "title": "Functional and molecular profiling of fasted piglets reveals decreased energy metabolic function and cell proliferation in the small intestine.",
+    "abstract": "The small intestine requires energy to exert its important role in nutrient uptake and barrier function. Pigs are an important source of food and a model for humans. Young piglets and infants can suffer from periods of insufficient food intake. Whether this functionally affects the small intestinal epithelial cell (IEC) metabolic capacity and how this may be associated with an increased vulnerability to intestinal disease is unknown. We therefore performed a 48-h fasting intervention in young piglets. After feeding a standard weaning diet for 2 wk, 6-wk-old piglets (n = 16/group) were fasted for 48 h, and midjejunal IECs were collected upon euthanasia. Functional metabolism of isolated IECs was analyzed with the Seahorse XF analyzer and gene expression was assessed using RNA-sequencing. Fasting decreased the mitochondrial and glycolytic function of the IECs by 50% and 45%, respectively (P < 0.0001), signifying that overall metabolic function was decreased. The RNA-sequencing results corroborated our functional metabolic measurements, showing that particularly pathways related to mitochondrial energy production were decreased. Besides oxidative metabolic pathways, decreased cell-cycle progression pathways were most regulated in the fasted piglets, which were confirmed by 43% reduction of Ki67-stained cells (P < 0.05). Finally, the expression of barrier function genes was reduced upon fasting. In conclusion, we found that the decreased IEC energy metabolic function in response to fasting is supported by a decreased gene expression of mitochondrial pathways and is likely linked to the observed decreased intestinal cell proliferation and barrier function, providing insight into the vulnerability of piglets, and infants, to decreased food intake.NEW & NOTEWORTHY Fasting is identified as one of the underlying causes potentiating diarrhea development, both in piglets and humans. With this study, we demonstrate that fasting decreases the metabolism of intestinal epithelial cells, on a functional and transcriptional level. Transcriptional and histological data also show decreased intestinal cell proliferation. As such, fasting-induced intestinal energy shortage could contribute to intestinal dysfunction upon fasting.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "34831141",
+    "pmid": "34831141",
+    "pmcid": "PMC8616413",
+    "doi": "10.3390/cells10112918",
+    "year": "2021",
+    "first_publication_date": "2021-10-28",
+    "journal": "Cells",
+    "title": "Transcriptional and Metabolic Investigation in 5'-Nucleotidase Deficient Cancer Cell Lines.",
+    "abstract": "Enzymes of nucleoside and nucleotide metabolism regulate important cellular processes with potential impacts on nucleotide-unrelated parameters. We have used a set of CRISPR/Cas9-modified cell models expressing both, one, or none of the 5'-nucleotidases cN-II and CD73, together with RNA sequencing and targeted metabolomics, to decipher new regulatory roles of these proteins. We observed important transcriptional modifications between models as well as upon exposure to adenosine. Metabolite content varied differently between cell models in response to adenosine exposure but was rather similar in control conditions. Our original cell models allowed us to identify a new unobvious link between proteins in the nucleotide metabolism and other cellular pathways. Further analyses of our models, including additional experiments, could help us to better understand some of the roles played by these enzymes.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "31444295",
+    "pmid": "31444295",
+    "pmcid": "PMC6778808",
+    "doi": "10.1534/g3.119.400522",
+    "year": "2019",
+    "first_publication_date": "2019-10-07",
+    "journal": "G3 (Bethesda, Md.)",
+    "title": "Involvement of a G Protein Regulatory Circuit in Alternative Oxidase Production in Neurospora crassa.",
+    "abstract": "The Neurospora crassa nuclear aod-1 gene encodes an alternative oxidase that functions in mitochondria. The enzyme provides a branch from the standard electron transport chain by transferring electrons directly from ubiquinol to oxygen. In standard laboratory strains, aod-1 is transcribed at very low levels under normal growth conditions. However, if the standard electron transport chain is disrupted, aod-1 mRNA expression is induced and the AOD1 protein is produced. We previously identified a strain of N. crassa, that produces high levels of aod-1 transcript under non-inducing conditions. Here we have crossed this strain to a standard lab strain and determined the genomic sequences of the parents and several progeny. Analysis of the sequence data and the levels of aod-1 mRNA in uninduced cultures revealed that a frameshift mutation in the flbA gene results in the high uninduced expression of aod-1 The flbA gene encodes a regulator of G protein signaling that decreases the activity of the Gα subunit of heterotrimeric G proteins. Our data suggest that strains with a functional flbA gene prevent uninduced expression of aod-1 by inactivating a G protein signaling pathway, and that this pathway is activated in cells grown under conditions that induce aod-1 Induced cells with a deletion of the gene encoding the Gα protein still have a partial increase in aod-1 mRNA levels, suggesting a second pathway for inducing transcription of the gene in N. crassa We also present evidence that a translational control mechanism prevents production of AOD1 protein in uninduced cultures.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39052308",
+    "pmid": "39052308",
+    "pmcid": "PMC11301693",
+    "doi": "10.1021/acs.jproteome.3c00771",
+    "year": "2024",
+    "first_publication_date": "2024-07-25",
+    "journal": "Journal of proteome research",
+    "title": "Development of a Global Metabo-Lipid-Prote-omics Workflow to Compare Healthy Proximal and Distal Colonic Epithelium in Mice.",
+    "abstract": "A multimetabo-lipid-prote-omics workflow was developed to characterize the molecular interplay within proximal (PC) and distal (DC) colonic epithelium of healthy mice. This multiomics data set lays the foundation to better understand the two tissue types and can be used to study, for example, colon-related diseases like colorectal cancer or inflammatory bowel disease. First, the methyl tert-butyl ether extraction method was optimized, so that from a single tissue biopsy >350 reference-matched metabolites, >1850 reference-matched lipids, and >4500 proteins were detected by using targeted and untargeted metabolomics, untargeted lipidomics, and proteomics. Next, each omics-data set was analyzed individually and then merged with the additional omics disciplines to generate a deep understanding of the underlying complex regulatory network within the colon. Our data demonstrates, for example, differences in mucin formation, detected on substrate level as well as on enzyme level, and altered lipid metabolism by the detection of phospholipases hydrolyzing sphingomyelins to ceramides. In conclusion, the combination of the three mass spectrometry-based omics techniques can better entangle the functional and regional differences between PC and DC tissue compared to each single omics technique.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35527485",
+    "pmid": "35527485",
+    "pmcid": "PMC9085589",
+    "doi": "10.12122/j.issn.1673-4254.2022.04.05",
+    "year": "2022",
+    "first_publication_date": "2022-04-01",
+    "journal": "Nan fang yi ke da xue xue bao = Journal of Southern Medical University",
+    "title": "[RUNX3 regulates trastuzumab resistance of gastric cancer cells: a metabolomic analysis based on UPLC-Q Exactive Focus Orbitrap mass spectrometry].",
+    "abstract": "Objective To explore the role of Runt-related transcription factor 3 (RUNX3) in metabolic regulation of trastuzumab-resistant gastric cancer cells and investigate the mechanism of RUNX3 knockdown-mediated reversal of trastuzumab resistance. Methods We performed a metabolomic analysis of trastuzumab-resistant gastric cancer cells (NCI N87R) and RUNX3 knockdown cells (NCI N87R/RUNX3) using ultra performance liquid chromatography (UPLC) coupled with Q Exactive Focus Orbitrap mass spectrometry (MS). Multivariate combined with univariate analyses and MS/MS ion spectrums were used to screen the differential variables. MetaboAnalyst 5.0 database was employed for pathway enrichment analysis. Differential metabolites-genes regulatory relationships were constructed based on OmicsNet database. The changes in GSH/GSSG and NADPH/NADP ratios in NCI N87R/RUNX3 cells were measured using detection kits. Results The metabolic profile of NCI N87R cells was significantly altered after RUNX3 knockdown, with 81 differential metabolites identified to contribute significantly to the classification, among which 43 metabolites were increased and 38 were decreased (P < 0.01). In NCI N87R cells, RUNX3 knockdown resulted in noticeable alterations in 8 pathways involving glutamine metabolism, glycolysis, glycerophospholipid, nicotinate-nicotinamide and glutathione metabolism, causing also significant reduction of intracellular GSH/GSSG and NADPH/NADP ratios (P < 0.01). The differential metabolites-genes network revealed a regulatory relationship between the metabolic molecules and genes. Conclusion RUNX3 reverses trastuzumab resistance in gastric cancer cells by regulating energy metabolism and oxidation-reduction homeostasis and may serve as a potential therapeutic target for trastuzumab-resistant gastric cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "33441844",
+    "pmid": "33441844",
+    "pmcid": "PMC7806880",
+    "doi": "10.1038/s41598-020-80277-2",
+    "year": "2021",
+    "first_publication_date": "2021-01-13",
+    "journal": "Scientific reports",
+    "title": "RNA interference of trehalose-6-phosphate synthase and trehalase genes regulates chitin metabolism in two color morphs of Acyrthosiphon pisum Harris.",
+    "abstract": "Trehalose-6-phosphate synthase (TPS) and trehalase (TRE) directly regulate trehalose metabolism and indirectly regulate chitin metabolism in insects. Real-time quantitative PCR (RT-qPCR) and RNA interference (RNAi) were used to detect the expressions and functions of the ApTPS and ApTRE genes. Abnormal phenotypes were found after RNAi of ApTRE in the Acyrthosiphon pisum. The molting deformities were observed in two color morphs, while wing deformities were only observed in the red morphs. The RNAi of ApTPS significantly down-regulated the expression of chitin metabolism-related genes, UDP-N-acetyglucosamine pyrophosphorylase (ApUAP), chitin synthase 2 (Apchs-2), Chitinase 2, 5 (ApCht2, 5), endo-beta-N-acetylglucosaminidase (ApENGase) and chitin deacetylase (ApCDA) genes at 24 h and 48 h; The RNAi of ApTRE significantly down-regulated the expression of ApUAP, ApCht1, 2, 8 and ApCDA at 24 h and 48 h, and up-regulated the expression of glucose-6-phosphate isomerase (ApGPI) and Knickkopf protein (ApKNK) genes at 48 h. The RNAi of ApTRE and ApTPS not only altered the expression of chitin metabolism-related genes but also decreased the content of chitin. These results demonstrated that ApTPS and ApTRE can regulate the chitin metabolism, deepen our understanding of the biological functions, and provide a foundation for better understanding the molecular mechanism of insect metamorphosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "35632651",
+    "pmid": "35632651",
+    "pmcid": "PMC9145607",
+    "doi": "10.3390/v14050911",
+    "year": "2022",
+    "first_publication_date": "2022-04-27",
+    "journal": "Viruses",
+    "title": "Intense Innate Immune Responses and Severe Metabolic Disorders in Chicken Embryonic Visceral Tissues Caused by Infection with Highly Virulent Newcastle Disease Virus Compared to the Avirulent Virus: A Bioinformatics Analysis.",
+    "abstract": "The highly virulent Newcastle disease virus (NDV) isolates typically result in severe systemic pathological changes and high mortality in Newcastle disease (ND) illness, whereas avirulent or low-virulence NDV strains can cause subclinical disease with no morbidity and even asymptomatic infections in birds. However, understanding the host's innate immune responses to infection with either a highly virulent strain or an avirulent strain, and how this response may contribute to severe pathological damages and even mortality upon infection with the highly virulent strain, remain limited. Therefore, the differences in epigenetic and pathogenesis mechanisms between the highly virulent and avirulent strains were explored, by transcriptional profiling of chicken embryonic visceral tissues (CEVT), infected with either the highly virulent NA-1 strain or the avirulent vaccine LaSota strain using RNA-seq. In our current paper, severe systemic pathological changes and high mortality were only observed in chicken embryos infected with the highly virulent NA-1 strains, although the propagation of viruses exhibited no differences between NA-1 and LaSota. Furthermore, virulent NA-1 infection caused intense innate immune responses and severe metabolic disorders in chicken EVT at 36 h post-infection (hpi), instead of 24 hpi, based on the bioinformatics analysis results for the differentially expressed genes (DEGs) between NA-1 and LaSota groups. Notably, an acute hyperinflammatory response, characterized by upregulated inflammatory cytokines, an uncontrolled host immune defense with dysregulated innate immune response-related signaling pathways, as well as severe metabolic disorders with the reorganization of host-cell metabolism were involved in the host defense response to the CEVT infected with the highly virulent NA-1 strain compared to the avirulent vaccine LaSota strain. Taken together, these results indicate that not only the host's uncontrolled immune response itself, but also the metabolic disorders with viruses hijacking host cell metabolism, may contribute to the pathogenesis of the highly virulent strain in ovo.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "26545398",
+    "pmid": "26545398",
+    "pmcid": "PMC4762514",
+    "doi": "10.1074/mcp.m115.052381",
+    "year": "2016",
+    "first_publication_date": "2015-11-06",
+    "journal": "Molecular & cellular proteomics : MCP",
+    "title": "Integration of Metabolomics and Transcriptomics Reveals Major Metabolic Pathways and Potential Biomarker Involved in Prostate Cancer.",
+    "abstract": "Prostate cancer is a highly prevalent tumor affecting millions of men worldwide, but poor understanding of its pathogenesis has limited effective clinical management of patients. In addition to transcriptional profiling or transcriptomics, metabolomics is being increasingly utilized to discover key molecular changes underlying tumorigenesis. In this study, we integrated transcriptomics and metabolomics to analyze 25 paired human prostate cancer tissues and adjacent noncancerous tissues, followed by further validation of our findings in an additional cohort of 51 prostate cancer patients and 16 benign prostatic hyperplasia patients. We found several altered pathways aberrantly expressed at both metabolic and transcriptional levels, including cysteine and methionine metabolism, nicotinamide adenine dinucleotide metabolism, and hexosamine biosynthesis. Additionally, the metabolite sphingosine demonstrated high specificity and sensitivity for distinguishing prostate cancer from benign prostatic hyperplasia, particularly for patients with low prostate specific antigen level (0-10 ng/ml). We also found impaired sphingosine-1-phosphate receptor 2 signaling, downstream of sphingosine, representing a loss of tumor suppressor gene and a potential key oncogenic pathway for therapeutic targeting. By integrating metabolomics and transcriptomics, we have provided both a broad picture of the molecular perturbations underlying prostate cancer and a preliminary study of a novel metabolic signature, which may help to discriminate prostate cancer from normal tissue and benign prostatic hyperplasia.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GNPNAT1\" OR \"Rhizomelic dysplasia, Ain-Naz type\"",
+    "query.intr": "\"pantothenate\" OR \"pantothenic acid\" OR \"3-(2,4-dihydroxy-3,3-dimethylbutanamido)propanoic acid\" OR \"N-(2,4-dihydroxy-3,3-dimethylbutanoyl)-beta-alanine\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "8d7223ea64e24ca49e6b41fffdab5c3090466e3366c00df2a4bc534213ec4ec9",
+   "fetched_at_utc": "2026-11-20T17:55:25Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

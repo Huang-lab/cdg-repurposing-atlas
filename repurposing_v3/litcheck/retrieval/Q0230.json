@@ -1,0 +1,157 @@
+{
+ "pair_id": "Q0230",
+ "gene": "ARV1",
+ "intervention_id": "N:498",
+ "intervention_name": "5-formyl-THF",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q9H2C2",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Protein ARV1",
+   "recommended_short": [
+    "hARV1"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Developmental and epileptic encephalopathy 38"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:15640",
+  "chebi_label": "5-formyltetrahydrofolic acid",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "ARV1",
+   "Protein ARV1",
+   "hARV1"
+  ],
+  "intervention_terms": [
+   "5-formyl-THF",
+   "5-formyltetrahydrofolic acid",
+   "folinate",
+   "Leucovorin",
+   "Folinic acid",
+   "Leucovorinum",
+   "Acide folinique",
+   "N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid",
+   "5-Formyltetrahydrofolate"
+  ],
+  "condition_terms": [
+   "ARV1",
+   "Developmental and epileptic encephalopathy 38"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"ARV1\" OR \"Protein ARV1\" OR \"hARV1\") AND TITLE_ABS:(\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid\" OR \"5-Formyltetrahydrofolate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "f0e0ee5bba74bc5667378f8f384f7aa0c4fbf5eb42ef7080e033e2c3cd9ec2b4",
+   "fetched_at_utc": "2026-11-20T18:02:02Z"
+  },
+  "q2": {
+   "query": "(\"ARV1\" OR \"Protein ARV1\" OR \"hARV1\") AND (\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid\" OR \"5-Formyltetrahydrofolate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "0f1c99b1016453ac524b97d3b4be0d04a6e334eaeeb1a106caeae43d35388bce",
+   "fetched_at_utc": "2026-11-20T18:02:09Z"
+  },
+  "n_records": 2,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39273593",
+    "pmid": "39273593",
+    "pmcid": "PMC11395515",
+    "doi": "10.3390/ijms25179645",
+    "year": "2024",
+    "first_publication_date": "2024-09-06",
+    "journal": "International journal of molecular sciences",
+    "title": "High Diagnostic Yield and Clinical Utility of Next-Generation Sequencing in Children with Epilepsy and Neurodevelopmental Delays: A Retrospective Study.",
+    "abstract": "Advances in genetics led to the identification of hundreds of epilepsy-related genes, some of which are treatable with etiology-specific interventions. However, the diagnostic yield of next-generation sequencing (NGS) in unexplained epilepsy is highly variable (10-50%). We sought to determine the diagnostic yield and clinical utility of NGS in children with unexplained epilepsy that is accompanied by neurodevelopmental delays and/or is medically intractable. A 5-year retrospective review was conducted at the American University of Beirut Medical Center to identify children who underwent whole exome sequencing (WES) or whole genome sequencing (WGS). Data on patient demographics, neurodevelopment, seizures, and treatments were collected. Forty-nine children underwent NGS with an overall diagnostic rate of 68.9% (27/38 for WES, and 4/7 for WGS). Most children (42) had neurodevelopmental delays with (18) or without (24) refractory epilepsy, and only three had refractory epilepsy without delays. The diagnostic yield was 77.8% in consanguineous families (18), and 61.5% in non-consanguineous families (26); consanguinity information was not available for one family. Genetic test results led to anti-seizure medication optimization or dietary therapies in six children, with subsequent improvements in seizure control and neurodevelopmental trajectories. Not only is the diagnostic rate of NGS high in children with unexplained epilepsy and neurodevelopmental delays, but also genetic testing in this population may often lead to potentially life-altering interventions.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38485938",
+    "pmid": "38485938",
+    "pmcid": "PMC10940682",
+    "doi": "10.1038/s41392-024-01759-7",
+    "year": "2024",
+    "first_publication_date": "2024-03-15",
+    "journal": "Signal transduction and targeted therapy",
+    "title": "Protein lipidation in health and disease: molecular basis, physiological function and pathological implication.",
+    "abstract": "Posttranslational modifications increase the complexity and functional diversity of proteins in response to complex external stimuli and internal changes. Among these, protein lipidations which refer to lipid attachment to proteins are prominent, which primarily encompassing five types including S-palmitoylation, N-myristoylation, S-prenylation, glycosylphosphatidylinositol (GPI) anchor and cholesterylation. Lipid attachment to proteins plays an essential role in the regulation of protein trafficking, localisation, stability, conformation, interactions and signal transduction by enhancing hydrophobicity. Accumulating evidence from genetic, structural, and biomedical studies has consistently shown that protein lipidation is pivotal in the regulation of broad physiological functions and is inextricably linked to a variety of diseases. Decades of dedicated research have driven the development of a wide range of drugs targeting protein lipidation, and several agents have been developed and tested in preclinical and clinical studies, some of which, such as asciminib and lonafarnib are FDA-approved for therapeutic use, indicating that targeting protein lipidations represents a promising therapeutic strategy. Here, we comprehensively review the known regulatory enzymes and catalytic mechanisms of various protein lipidation types, outline the impact of protein lipidations on physiology and disease, and highlight potential therapeutic targets and clinical research progress, aiming to provide a comprehensive reference for future protein lipidation research.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "review-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"ARV1\" OR \"Developmental and epileptic encephalopathy 38\"",
+    "query.intr": "\"5-formyl-THF\" OR \"5-formyltetrahydrofolic acid\" OR \"folinate\" OR \"Leucovorin\" OR \"Folinic acid\" OR \"Leucovorinum\" OR \"Acide folinique\" OR \"5-Formyltetrahydrofolate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "c1edad0514830347d1294a9b790b9ed7a527c87b000b4dfd72b3ecf1dc21ce12",
+   "fetched_at_utc": "2026-11-20T18:02:09Z",
+   "terms_dropped": [
+    {
+     "field": "intervention",
+     "term": "N-[4-({[2-amino-5-formyl-4-oxo-3,4,5,6,7,8-hexahydropteridin-6-yl]methyl}amino)benzoyl]-L-glutamic acid",
+     "reason": "the service answered 'too complicated query'"
+    }
+   ]
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

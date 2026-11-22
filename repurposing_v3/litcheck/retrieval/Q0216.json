@@ -1,0 +1,412 @@
+{
+ "pair_id": "Q0216",
+ "gene": "GFUS",
+ "intervention_id": "N:1590",
+ "intervention_name": "α-L-fucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q13630",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "GDP-4-keto-6-deoxy-D-mannose-3,5-epimerase-4-reductase",
+    "Protein FX",
+    "Red cell NADP(H)-binding protein",
+    "Short-chain dehydrogenase/reductase family 4E member 1"
+   ],
+   "alternative_short": [],
+   "recommended": "GDP-L-fucose synthase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [
+   "SDR4E1",
+   "TSTA3"
+  ],
+  "uniprot_disorders": []
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:42548",
+  "chebi_label": "alpha-L-fucose",
+  "equivalence_group": "L-fucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "GFUS",
+   "GDP-L-fucose synthase",
+   "SDR4E1",
+   "TSTA3",
+   "GDP-4-keto-6-deoxy-D-mannose-3,5-epimerase-4-reductase",
+   "Protein FX",
+   "Red cell NADP(H)-binding protein",
+   "Short-chain dehydrogenase/reductase family 4E member 1"
+  ],
+  "intervention_terms": [
+   "α-L-fucose",
+   "L-fucose",
+   "alpha-L-fucose",
+   "alpha-L-fucopyranose",
+   "alpha-L-Fuc",
+   "alpha-L-Fucp",
+   "6-deoxy-alpha-L-galactopyranose",
+   "alpha-L-galactopyranose, 6-deoxy-"
+  ],
+  "condition_terms": [
+   "GFUS"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"GFUS\" OR \"GDP-L-fucose synthase\" OR \"SDR4E1\" OR \"TSTA3\" OR \"GDP-4-keto-6-deoxy-D-mannose-3,5-epimerase-4-reductase\" OR \"Protein FX\" OR \"Red cell NADP(H)-binding protein\" OR \"Short-chain dehydrogenase/reductase family 4E member 1\") AND TITLE_ABS:(\"α-L-fucose\" OR \"L-fucose\" OR \"alpha-L-fucose\" OR \"alpha-L-fucopyranose\" OR \"alpha-L-Fuc\" OR \"alpha-L-Fucp\" OR \"6-deoxy-alpha-L-galactopyranose\" OR \"alpha-L-galactopyranose, 6-deoxy-\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 40,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "d1b06c5e6ed5a77f688640b019fbab938bdce95bbc27feba86331e2330842e23",
+   "fetched_at_utc": "2026-11-20T18:01:12Z"
+  },
+  "q2": {
+   "status": "not_run",
+   "message": "Q1 returned 15 records, the full page of 15"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41309616",
+    "pmid": "41309616",
+    "pmcid": "PMC12660754",
+    "doi": "10.1038/s41467-025-65692-1",
+    "year": "2025",
+    "first_publication_date": "2025-11-27",
+    "journal": "Nature communications",
+    "title": "Odoribacter splanchnicus rescues aging-related intestinal P-glycoprotein damage via GDP-L-fucose secretion.",
+    "abstract": "Intestinal P-glycoprotein (P-gp/ABCB1) is a key barrier limiting xenobiotic absorption, yet its functional decline with aging is poorly understood. Here, we show that gut microbiota dysbiosis contributes to age-associated P-gp deficiency. Integrated multi-omics analyses of human cohorts and murine models identify Odoribacter splanchnicus (O. splanchnicus) as a key commensal species whose depletion impairs intestinal P-gp function. Mechanistically, O. splanchnicus encodes GDP-mannose 4, 6-dehydratase (GMDS) and GDP-L-fucose synthase (TSTA3), enabling microbial biosynthesis of GDP-L-fucose. This metabolite directly promotes phosphorylation of the eukaryotic translation initiation factor 4E (eIF4E) and activates c-Jun-driven ABCB1 expression, thereby restoring xenobiotic efflux. These findings establish a microbiota-metabolite-transporter signaling axis that maintains intestinal detoxification, suggesting that targeting either microbes or metabolites could help prevent adverse drug reactions in older adults.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42944555",
+    "pmid": "42944555",
+    "pmcid": "",
+    "doi": "10.1093/jleuko/qiag117",
+    "year": "2026",
+    "first_publication_date": "2026-10-01",
+    "journal": "Journal of leukocyte biology",
+    "title": "SOX2/TSTA3 suppresses CD8+ T-cell-mediated immune response in breast cancer by regulating programmed death ligand-1 fucosylation.",
+    "abstract": "Immune escape in breast cancer is a primary contributor to immunotherapy resistance and poor patient prognosis. Fucosylation is essential for tumor progression, but the regulatory mechanism of its key enzyme, guanosine diphosphate-L-fucose synthase (TSTA3), within the breast cancer immune microenvironment remains unexplored. This study combined bioinformatics and experimental approaches to investigate TSTA3 in breast cancer. TSTA3 expression was validated by quantitative real-time reverse transcription polymerase chain reaction and western blotting. Functional assays in a tumor-T-cell coculture system showed that TSTA3 knockdown enhanced CD8+ T-cell cytotoxicity and suppressed tumor malignancy. Mechanistically, TSTA3 fucosylated programmed death ligand-1, and this modification was confirmed by Ulex europaeus agglutinin-1 chromatography and co-immunoprecipitation. SOX2 was identified as an upstream transcription factor of TSTA3 via chromatin immunoprecipitation and dual-luciferase assays. The SOX2/TSTA3/programmed death ligand-1 axis was functionally validated in rescue experiments and in vivo tumor models. TSTA3 was highly expressed in breast cancer tumors. Its knockdown enhanced CD8+ T-cell cytotoxicity and suppressed tumor proliferation, migration, and invasion in vitro. Mechanistically, TSTA3 upregulated programmed death ligand-1 expression in a fucose-dependent manner and, partly through programmed death ligand-1, suppressed CD8+ T-cell-mediated antitumor immune responses. SOX2 directly activated TSTA3 transcription, leading to programmed death ligand-1 stabilization via fucosylation. In vivo, targeting the SOX2/TSTA3/programmed death ligand-1 axis inhibited tumor growth and boosted CD8+ T-cell activity. Collectively, this study uncovered a novel mechanism whereby SOX2 transcriptionally activated TSTA3, which fucosylated programmed death ligand-1 and, partly through programmed death ligand-1, suppressed CD8+ T-cell-mediated antitumor immune responses, providing a theoretical basis for targeting the SOX2/TSTA3/programmed death ligand-1 axis to enhance immunotherapy in breast cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "41617011",
+    "pmid": "41617011",
+    "pmcid": "",
+    "doi": "10.1016/j.ijbiomac.2026.150560",
+    "year": "2026",
+    "first_publication_date": "2026-01-29",
+    "journal": "International journal of biological macromolecules",
+    "title": "GDP-L-fucose synthase (FX protein) is a novel dual modulator of calcium oxalate kidney stone-forming processes.",
+    "abstract": "GDP-L-fucose synthase (or FX protein) has recently been identified in the urine from subjects with calcium oxalate (CaOx) kidney stones, but not in the normal urine. However, its role in kidney stone formation was unknown. We, therefore, produced and purified recombinant human FX protein and examined its stone-modulating effects using various assays compared with blank and negative controls. Crystal assays revealed that the FX protein promoted CaOx crystallization, crystal aggregation and crystal invasion through extracellular matrix (ECM). On the other hand, FX inhibited CaOx crystal growth and crystal-cell adhesion. Potential mechanisms underlying its crystal modulation were investigated. Ca2+- and Ox2--binding affinity assays demonstrated that FX effectively bound both Ca2+ and Ox2- ions. Immunofluorescence staining using a monoclonal antibody specific to the human FX protein revealed the direct binding of this protein to CaOx crystal surfaces. In conclusion, our findings indicate that the human FX protein is a novel dual CaOx stone modulator. While it promotes crystallization, aggregation and ECM invasion of CaOx crystals, it inhibits the crystal growth and adhesion to renal cells via the binding with free Ca2+ and Ox2- ions as well as the crystal surfaces.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "40837376",
+    "pmid": "40837376",
+    "pmcid": "PMC12362431",
+    "doi": "10.1021/acscatal.5c02722",
+    "year": "2025",
+    "first_publication_date": "2025-07-29",
+    "journal": "ACS catalysis",
+    "title": "Kinetic Dissection of the Reaction of Human GDP-l-Fucose Synthase.",
+    "abstract": "GDP-l-fucose is a universal sugar donor for the cellular biosynthesis of l-fucose-containing glycans. Its supply comes primarily from the reaction of GDP-l-fucose synthase (GFS), also known as GDP-4″-keto-6″-deoxy-d-mannose epimerase/reductase. GFS converts GDP-4″-keto-6″-deoxy-d-mannose by epimerization at both C-3″ and C-5″ followed by NADPH-dependent reduction of the carbonyl at C-4″. Here, we report kinetic and structural characterization of human GFS with the aim of dissecting the multistep pathway of the enzymatic reaction. Kinetic isotope effects due to [3″-2H] or [5″-2H] in GDP-4″-keto-6″-deoxy-d-mannose and [4S-2H] in NADPH were masked in the steady-state rate of the wild-type enzyme, indicating that the immediate catalytic steps were not rate-limiting for the overall reaction. An isotope effect, however, appeared with GFS variants defective in catalysis of an elementary step, when the isotope probe for that particular step was used in the reaction (C116S: C-3″ epimerization, [3″-2H]-substrate; Y143F: 4″-keto group reduction, [4S-2H]-NADPH). Evidence from steady-state and transient kinetic studies combined with reaction simulations revealed that GFS uses a random mechanism of substrate binding and product release, with the peculiarity that at saturating conditions of substrate and NADPH, the product dissociation happens from abortive GFS complexes with NADPH/GDP-l-fucose and NADP+/GDP-4″-keto-6″-deoxy-d-mannose and involves GDP-l-fucose release as the rate-determining step. GFS complex structures with NADP+ and NADP+/GDP suggest an induced-fit conformational change required to unbind the GDP moiety for dissociation from the enzyme as the molecular cause of the slow product release. Collectively, these results establish the basic kinetic framework of the GFS reaction, which is critical for understanding this important enzyme mechanistically and in its role as an inhibitor target to control glycan fucosylation in vivo.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "37986192",
+    "pmid": "37986192",
+    "pmcid": "PMC10662648",
+    "doi": "10.1186/s12935-023-03109-z",
+    "year": "2023",
+    "first_publication_date": "2023-11-20",
+    "journal": "Cancer cell international",
+    "title": "TSTA3 overexpression promotes malignant characteristics in LUSC by regulating LAMP2-mediated autophagy and tumor microenvironment.",
+    "abstract": "Background TSTA3 gene encoding GDP-L-fucose synthase has recently been proved to be closely related to the prognosis of patients with various tumors. However, its role in lung cancer is still unclear. The purpose of this study is to explore the expression level, prognostic effect, potential function and mechanism of TSTA3 in lung cancer. Methods Based on TCGA database, Kaplan-Meier and COX regression was used to analyze the relationship between TSTA3 expression and prognosis of lung cancer patients. Immunohistochemistry was used to determine the TSTA3 protein expression in lung cancer and normal tissues. The function of TSTA3 in lung squamous cell carcinoma (LUSC) cell was determined by CCK8, colony formation, transwell assay in vitro and subcutaneous xenografts in vivo. Transcriptome analysis, Lyso-Tracker Red staining and rescue experiment were used to explore the possible underlying mechanism. Results The expression of TSTA3 was significantly increased in lung cancer, especially in LUSC, and was significantly correlated with the malignant characteristics of LUSC. COX regression analysis showed that the high expression of TSTA3 was an independent prognostic factor in LUSC patients. This was also confirmed by immunohistochemical staining. Compared with the control group, the proliferation, colony formation, invasion and migration ability of LUSC cells with TSTA3 overexpression was enhanced. Similarly, the ability of cell proliferation, colony formation, invasion and migration were weakened after transient knockdown of TSTA3. In vivo experiment showed that compared with control group, TSTA3 overexpression significantly promoted the growth of tumor and shortened survival time. In addition, transcriptome sequencing analysis showed that the differentially expressed genes between TSTA3 overexpression and control group was mainly concentrated in the lysosome pathway. Further study found that TSTA3 might affect the proliferation, invasion and migration of LUSC by regulating the expression of lysosome-associated membrane protein 2 (LAMP2) in LUSC. Conclusion The expression level of TSTA3 in LUSC is significantly higher than that in normal tissues. High expression of TSTA3 is associated with poor prognosis of LUSC patients. TSTA3 may affect the proliferation, invasion and migration of LUSC by regulating LAMP2.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "34468083",
+    "pmid": "34468083",
+    "pmcid": "PMC8422078",
+    "doi": "10.15252/emmm.202114332",
+    "year": "2021",
+    "first_publication_date": "2021-09-01",
+    "journal": "EMBO molecular medicine",
+    "title": "A spoonful of L-fucose-an efficient therapy for GFUS-CDG, a new glycosylation disorder.",
+    "abstract": "Congenital disorders of glycosylation are a genetically and phenotypically heterogeneous family of diseases affecting the co- and posttranslational modification of proteins. Using exome sequencing, we detected biallelic variants in GFUS (NM_003313.4) c.[632G>A];[659C>T] (p.[Gly211Glu];[Ser220Leu]) in a patient presenting with global developmental delay, mild coarse facial features and faltering growth. GFUS encodes GDP-L-fucose synthase, the terminal enzyme in de novo synthesis of GDP-L-fucose, required for fucosylation of N- and O-glycans. We found reduced GFUS protein and decreased GDP-L-fucose levels leading to a general hypofucosylation determined in patient's glycoproteins in serum, leukocytes, thrombocytes and fibroblasts. Complementation of patient fibroblasts with wild-type GFUS cDNA restored fucosylation. Making use of the GDP-L-fucose salvage pathway, oral fucose supplementation normalized fucosylation of proteins within 4 weeks as measured in serum and leukocytes. During the follow-up of 19 months, a moderate improvement of growth was seen, as well as a clear improvement of cognitive skills as measured by the Kaufmann ABC and the Nijmegen Pediatric CDG Rating Scale. In conclusion, GFUS-CDG is a new glycosylation disorder for which oral L-fucose supplementation is promising.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "34535569",
+    "pmid": "34535569",
+    "pmcid": "PMC8453544",
+    "doi": "10.1212/nxi.0000000000001075",
+    "year": "2021",
+    "first_publication_date": "2021-09-17",
+    "journal": "Neurology(R) neuroimmunology & neuroinflammation",
+    "title": "T-Cell Specificity Influences Disease Heterogeneity in Multiple Sclerosis.",
+    "abstract": "Background and objectives Encouraged by the enormous progress that the identification of specific autoantigens added to the understanding of neurologic autoimmune diseases, we undertook here an in-depth study of T-cell specificities in the autoimmune disease multiple sclerosis (MS), for which the spectrum of responsible autoantigens is not fully defined yet. The identification of target antigens in MS is crucial for therapeutic strategies aimed to induce antigen-specific tolerance. In addition, knowledge of relevant T-cell targets can improve our understanding of disease heterogeneity, a hallmark of MS that complicates clinical management. Methods The proliferative response and interferon gamma (IFN-γ) release of CSF-infiltrating CD4+ T cells from patients with MS against several autoantigens was used to identify patients with different intrathecal T-cell specificities. Fresh CSF-infiltrating and paired circulating lymphocytes in these patients were characterized in depth by ex vivo immunophenotyping and transcriptome analysis of relevant T-cell subsets. Further examination of these patients included CSF markers of inflammation and neurodegeneration and a detailed characterization with respect to demographic, clinical, and MRI features. Results By testing CSF-infiltrating CD4+ T cells from 105 patients with MS against seven long-known myelin and five recently described GDP-l-fucose synthase peptides, we identified GDP-l-fucose synthase and myelin oligodendrocyte glycoprotein (35-55) responder patients. Immunophenotyping of CSF and paired blood samples in these patients revealed a significant expansion of an effector memory (CCR7- CD45RA-) CD27- Th1 CD4+ cell subset in GDP-l-fucose synthase responders. Subsequent transcriptome analysis of this subset demonstrated expression of Th1 and cytotoxicity-associated genes. Patients with different intrathecal T-cell specificities also differ regarding inflammation- and neurodegeneration-associated biomarkers, imaging findings, expression of HLA class II alleles, and seasonal distribution of the time of the lumbar puncture. Discussion Our observations reveal an association between autoantigen reactivity and features of disease heterogeneity that strongly supports an important role of T-cell specificity in MS pathogenesis. These data have the potential to improve patient classification in clinical practice and to guide the development of antigen-specific tolerization strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "35272619",
+    "pmid": "35272619",
+    "pmcid": "PMC8915509",
+    "doi": "10.1186/s12864-022-08421-y",
+    "year": "2022",
+    "first_publication_date": "2022-03-10",
+    "journal": "BMC genomics",
+    "title": "De novo assembly and analysis of Polygonatum cyrtonema Hua and identification of genes involved in polysaccharide and saponin biosynthesis.",
+    "abstract": "Background The investigation of molecular mechanisms involved in polysaccharides and saponin metabolism is critical for genetic engineering of Polygonatum cyrtonema Hua to raise major active ingredient content. Up to now, the transcript sequences are available for different tissues of P. cyrtonema, a wide range scanning about temporal transcript at different ages' rhizomes was still absent in P. cyrtonema. Results Transcriptome sequencing for rhizomes at different ages was performed. Sixty-two thousand six hundred thirty-five unigenes were generated by assembling transcripts from all samples. A total of 89 unigenes encoding key enzymes involved in polysaccharide biosynthesis and 56 unigenes encoding key enzymes involved in saponin biosynthesis. The content of total polysaccharide and total saponin was positively correlated with the expression patterns of mannose-6-phosphate isomerase (MPI), GDP-L-fucose synthase (TSTA3), UDP-apiose/xylose synthase (AXS), UDP-glucose 6-dehydrogenase (UGDH), Hydroxymethylglutaryl CoA synthase (HMGS), Mevalonate kinase (MVK), 2-C-methyl-D-erythritol 2,4-cyclodiphosphate synthase (ispF), (E)-4-hydroxy-3-methylbut-2-enyl-diphosphate synthase (ispG), 4-hydroxy-3-methylbut-2-enyl diphosphate reductase (ispH), Farnesyl diphosphate synthase (FPPS). Finally, a number of key genes were selected and quantitative real-time PCR were performed to validate the transcriptome analysis results. Conclusions These results create the link between polysaccharides and saponin biosynthesis and gene expression, provide insight for underlying key active substances, and reveal novel candidate genes including TFs that are worth further exploration for their functions and values.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "30305453",
+    "pmid": "30305453",
+    "pmcid": "",
+    "doi": "10.1126/scitranslmed.aat4301",
+    "year": "2018",
+    "first_publication_date": "2018-10-01",
+    "journal": "Science translational medicine",
+    "title": "GDP-l-fucose synthase is a CD4+ T cell-specific autoantigen in DRB3*02:02 patients with multiple sclerosis.",
+    "abstract": "Multiple sclerosis is an immune-mediated autoimmune disease of the central nervous system that develops in genetically susceptible individuals and likely requires environmental triggers. The autoantigens and molecular mimics triggering the autoimmune response in multiple sclerosis remain incompletely understood. By using a brain-infiltrating CD4+ T cell clone that is clonally expanded in multiple sclerosis brain lesions and a systematic approach for the identification of its target antigens, positional scanning peptide libraries in combination with biometrical analysis, we have identified guanosine diphosphate (GDP)-l-fucose synthase as an autoantigen that is recognized by cerebrospinal fluid-infiltrating CD4+ T cells from HLA-DRB3*-positive patients. Significant associations were found between reactivity to GDP-l-fucose synthase peptides and DRB3*02:02 expression, along with reactivity against an immunodominant myelin basic protein peptide. These results, coupled with the cross-recognition of homologous peptides from gut microbiota, suggest a possible role of this antigen as an inducer or driver of pathogenic autoimmune responses in multiple sclerosis.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Research Support, U.S. Gov't, Non-P.H.S.",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "36583336",
+    "pmid": "36583336",
+    "pmcid": "",
+    "doi": "10.5603/fhc.a2022.0031",
+    "year": "2022",
+    "first_publication_date": "2022-01-01",
+    "journal": "Folia histochemica et cytobiologica",
+    "title": "FUCA2 and TSTA3 expression in gastric cancer: candidate biomarkers of malignant transformation.",
+    "abstract": "Introduction Aberrant fucosylation is closely related to malignant transformation, cancer detection, and evaluation of treatment efficacy. The fucosylation process requires GDP-L-fucose, fucosyltransferases, and fucosidases. In gastric cancer (GC), fucosylation alterations were associated with tumor formation, metastasis inhibition, and multi-drug resistance. It is not clear whether tissue-specific transplantation antigen P35B (TSTA3) and alpha-L-fucosidase 2 (FUCA2) have any effect on the development of GC. Materials and methods We used immunohistochemistry to assess the expression of TSTA3 and FUCA2 in 71 gastric adenocarcinoma samples and their relationship with clinicopathological parameters. Results TSTA3 expression was associated with lower histological grade I and II (P = 0.0120) and intestinal type Lauren classification (P = 0.0120). TSTA3 immunopositivity could predict Lauren's classification. Analysis of mRNA expression in GC validation cohorts corroborates the significant TSTA3 association with histological grade observed in our study. However, no associations were found between TSTA3 staining and overall survival. FUCA2 expression was markedly increased in GC tissues compared with non-tumoral tissues (P < 0.0001) and was associated with surgical staging III and IV (P = 0.0417) and advanced histological grade tumor states (P = 0.0125). Conclusions Alterations of FUCA2 and TSAT3 immunoexpression could lay the basis for future studies using cell glycosylation as a biomarker for the planning of therapeutic strategy in primary gastric cancer.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "36326175",
+    "pmid": "36326175",
+    "pmcid": "",
+    "doi": "10.1002/bit.28279",
+    "year": "2023",
+    "first_publication_date": "2022-11-09",
+    "journal": "Biotechnology and bioengineering",
+    "title": "Spatial organization of pathway enzymes via self-assembly to improve 2'-fucosyllactose biosynthesis in engineered Escherichia coli.",
+    "abstract": "As one of the most abundant components in human milk oligosaccharides, 2'-fucosyllactose (2'-FL) possesses versatile beneficial health effects. Although most studies focused on overexpressing or fine-tuning the expression of pathway enzymes and achieved a striking increase of 2'-FL production, directly facilitating the metabolic flux toward the key intermediate GDP-l-fucose seems to be ignored. Here, multienzyme complexes consisting of sequential pathway enzymes were constructed by using specific peptide interaction motifs in recombinant Escherichia coli to achieve a higher titer of 2'-FL. Specifically, we first fine-tuned the expression level of pathway enzymes and balanced the metabolic flux toward 2'-FL synthesis. Then, two key enzymes (GDP-mannose 4,6-dehydratase and GDP- l-fucose synthase) were self-assembled into enzyme complexes in vivo via a short peptide interaction pair RIAD-RIDD (RI anchoring disruptor-RI dimer D/D domains), resulting in noticeable improvement of 2'-FL production. Next, to further strengthen the metabolic flux toward 2'-FL, three pathway enzymes were further aggregated into multienzyme assemblies by using another orthogonal protein interaction motif (Spycatcher-SpyTag or PDZ-PDZlig). Intracellular multienzyme assemblies remarkably enlarged the flux toward 2'-FL biosynthesis and showed a 2.1-fold increase of 2'-FL production compared with a strain expressing free-floating and unassembled enzymes. The optimally engineered strain EZJ23 accumulated 4.8 g/L 2'-FL in shake flask fermentation and was capable of producing 25.1 g/L 2'-FL by fed-batch cultivation. This work provides novel approaches for further improvement and large-scale production of 2'-FL and demonstrates the effectiveness of spatial assembly of pathway enzymes to improve the production of valuable products in the engineered host strain.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "35184647",
+    "pmid": "35184647",
+    "pmcid": "PMC8973719",
+    "doi": "10.1080/21655979.2022.2039485",
+    "year": "2022",
+    "first_publication_date": "2022-03-01",
+    "journal": "Bioengineered",
+    "title": "Eriodictyol suppresses the malignant progression of colorectal cancer by downregulating tissue specific transplantation antigen P35B (TSTA3) expression to restrain fucosylation.",
+    "abstract": "Eriodictyol is a natural flavonoid with many pharmacological effects, such as anti-oxidation, anti-inflammation, anti-tumor, and neuroprotection. Besides, it has been reported that flavonoids play an important role in protein glycosylation. The fucosylation structure is closely associated with processes of various tumor metastases. TSTA3 is involved in the de novo synthesis and can convert cellular GDP-D-mannose into GDP-L-fucose. It was predicted on the STITCH database that eriodictyol interacted with TSTA3. In addition, literature has confirmed that TSTA3 is upregulated in CRC and can regulate the proliferation and migration of breast cancer cells. Herein, the precise effects of eriodictyol on the clone-forming, proliferative, migratory and invasive abilities of CRC cells as well as EMT process were assessed. Moreover, the correlation among eriodictyol, TSTA3, and fucosylation in these malignant behaviors of CRC cells was evaluated, in order to elucidate the underlying mechanism. The current work discovered that eriodictyol inhibited the viability, clone-formation, proliferation, migration, invasion, and EMT of CRC cells, and that these inhibitory effects of eriodictyol on the malignant behavior of CRC cells were reversed by TSTA3 overexpression. Additionally, eriodictyol suppresses fucosylation by downregulating the TSTA3 expression. Results confirmed that fucosylation inhibitor (2-F-Fuc) inhibited clone formation, proliferation, migration, invasion, as well as EMT of CRC cells and eriodictyol treatment further reinforced the suppressing effects of 2-F-Fuc on the malignant behavior of CRC cells. We conclude that eriodictyol suppresses the clone-forming, proliferative, migrative and invasive abilities of CRC cells as well as represses the EMT process by downregulating TSTA3 expression to restrain fucosylation.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "38303005",
+    "pmid": "38303005",
+    "pmcid": "PMC10835893",
+    "doi": "10.1186/s12934-024-02312-5",
+    "year": "2024",
+    "first_publication_date": "2024-02-01",
+    "journal": "Microbial cell factories",
+    "title": "Efficient production of 2'-fucosyllactose from fructose through metabolically engineered recombinant Escherichia coli.",
+    "abstract": "Background The biosynthesis of human milk oligosaccharides (HMOs) using several microbial systems has garnered considerable interest for their value in pharmaceutics and food industries. 2'-Fucosyllactose (2'-FL), the most abundant oligosaccharide in HMOs, is usually produced using chemical synthesis with a complex and toxic process. Recombinant E. coli strains have been constructed by metabolic engineering strategies to produce 2'-FL, but the low stoichiometric yields (2'-FL/glucose or glycerol) are still far from meeting the requirements of industrial production. The sufficient carbon flux for 2'-FL biosynthesis is a major challenge. As such, it is of great significance for the construction of recombinant strains with a high stoichiometric yield. Results In the present study, we designed a 2'-FL biosynthesis pathway from fructose with a theoretical stoichiometric yield of 0.5 mol 2'-FL/mol fructose. The biosynthesis of 2'-FL involves five key enzymes: phosphomannomutase (ManB), mannose-1-phosphate guanylytransferase (ManC), GDP-D-mannose 4,6-dehydratase (Gmd), and GDP-L-fucose synthase (WcaG), and α-1,2-fucosyltransferase (FucT). Based on starting strain SG104, we constructed a series of metabolically engineered E. coli strains by deleting the key genes pfkA, pfkB and pgi, and replacing the original promoter of lacY. The co-expression systems for ManB, ManC, Gmd, WcaG, and FucT were optimized, and nine FucT enzymes were screened to improve the stoichiometric yields of 2'-FL. Furthermore, the gene gapA was regulated to further enhance 2'-FL production, and the highest stoichiometric yield (0.498 mol 2'-FL/mol fructose) was achieved by using recombinant strain RFL38 (SG104ΔpfkAΔpfkBΔpgi119-lacYΔwcaF::119-gmd-wcaG-manC-manB, 119-AGGAGGAGG-gapA, harboring plasmid P30). In the scaled-up reaction, 41.6 g/L (85.2 mM) 2'-FL was produced by a fed-batch bioconversion, corresponding to a stoichiometric yield of 0.482 mol 2'-FL/mol fructose and 0.986 mol 2'-FL/mol lactose. Conclusions The biosynthesis of 2'-FL using recombinant E. coli from fructose was optimized by metabolic engineering strategies. This is the first time to realize the biological production of 2'-FL production from fructose with high stoichiometric yields. This study also provides an important reference to obtain a suitable distribution of carbon flux between 2'-FL synthesis and glycolysis.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "31894325",
+    "pmid": "31894325",
+    "pmcid": "PMC6959459",
+    "doi": "10.3892/ijo.2019.4953",
+    "year": "2020",
+    "first_publication_date": "2019-12-24",
+    "journal": "International journal of oncology",
+    "title": "Altered expression of fucosylation pathway genes is associated with poor prognosis and tumor metastasis in non‑small cell lung cancer.",
+    "abstract": "Fucosylation is a post‑translational modification that attaches fucose residues to protein‑ or lipid‑bound oligosaccharides. Certain fucosylation pathway genes are aberrantly expressed in several types of cancer, including non‑small cell lung cancer (NSCLC), and this aberrant expression is associated with poor prognosis in patients with cancer. However, the molecular mechanism by which these fucosylation pathway genes promote tumor progression has not been well‑characterized. The present study analyzed public microarray data obtained from NSCLC samples. Multivariate analysis revealed that altered expression of fucosylation pathway genes, including fucosyltransferase 1 (FUT1), FUT2, FUT3, FUT6, FUT8 and GDP‑L‑fucose synthase (TSTA3), correlated with poor survival in patients with NSCLC. Inhibition of FUTs by 2F‑peracetyl‑fucose (2F‑PAF) suppressed transforming growth factor β (TGFβ)‑mediated Smad3 phosphorylation and nuclear translocation in NSCLC cells. In addition, wound‑healing and Transwell migration assays demonstrated that 2F‑PAF inhibited TGFβ‑induced NSCLC cell migration and invasion. Furthermore, in vivo bioluminescence imaging analysis revealed that 2F‑PAF attenuated the metastatic capacity of NSCLC cells. These results may help characterize the oncogenic role of fucosylation in NSCLC biology and highlight its potential for developing cancer therapeutics.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "22949680",
+    "pmid": "22949680",
+    "pmcid": "PMC3458340",
+    "doi": "10.1073/pnas.1202369109",
+    "year": "2012",
+    "first_publication_date": "2012-09-04",
+    "journal": "Proceedings of the National Academy of Sciences of the United States of America",
+    "title": "Rescue of Notch signaling in cells incapable of GDP-L-fucose synthesis by gap junction transfer of GDP-L-fucose in Drosophila.",
+    "abstract": "Notch (N) is a transmembrane receptor that mediates cell-cell interactions to determine many cell-fate decisions. N contains EGF-like repeats, many of which have an O-fucose glycan modification that regulates N-ligand binding. This modification requires GDP-L-fucose as a donor of fucose. The GDP-L-fucose biosynthetic pathways are well understood, including the de novo pathway, which depends on GDP-mannose 4,6 dehydratase (Gmd) and GDP-4-keto-6-deoxy-D-mannose 3,5-epimerase/4-reductase (Gmer). However, the potential for intercellularly supplied GDP-L-fucose and the molecular basis of such transportation have not been explored in depth. To address these points, we studied the genetic effects of mutating Gmd and Gmer on fucose modifications in Drosophila. We found that these mutants functioned cell-nonautonomously, and that GDP-L-fucose was supplied intercellularly through gap junctions composed of Innexin-2. GDP-L-fucose was not supplied through body fluids from different isolated organs, indicating that the intercellular distribution of GDP-L-fucose is restricted within a given organ. Moreover, the gap junction-mediated supply of GDP-L-fucose was sufficient to support the fucosylation of N-glycans and the O-fucosylation of the N EGF-like repeats. Our results indicate that intercellular delivery is a metabolic pathway for nucleotide sugars in live animals under certain circumstances.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"GFUS\"",
+    "query.intr": "\"α-L-fucose\" OR \"L-fucose\" OR \"alpha-L-fucose\" OR \"alpha-L-fucopyranose\" OR \"alpha-L-Fuc\" OR \"alpha-L-Fucp\" OR \"6-deoxy-alpha-L-galactopyranose\" OR \"alpha-L-galactopyranose, 6-deoxy-\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "d1f1e3a0aaad35ebbce1244c5265cabd3fb503b044974be9379122a0a1061666",
+   "fetched_at_utc": "2026-11-20T18:01:12Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

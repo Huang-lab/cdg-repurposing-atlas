@@ -1,0 +1,104 @@
+{
+ "pair_id": "Q0222",
+ "gene": "TGDS",
+ "intervention_id": "N:503",
+ "intervention_name": "5-hydroperoxy-15-HETE(1−)",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "O95455",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "dTDP-D-glucose 4,6-dehydratase"
+   ],
+   "alternative_short": [],
+   "recommended": "UDP-D-glucose 4,6-dehydratase",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Catel-Manzke syndrome"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:90631",
+  "chebi_label": "5-hydroperoxy-15-HETE(1-)",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "TGDS",
+   "UDP-D-glucose 4,6-dehydratase",
+   "dTDP-D-glucose 4,6-dehydratase"
+  ],
+  "intervention_terms": [
+   "5-hydroperoxy-15-HETE(1−)",
+   "5-hydroperoxy-15-HETE",
+   "5-hydroperoxy-15-HETE(1-)",
+   "(6E,8Z,11Z,13E)-5-hydroperoxy-15-hydroxyicosa-6,8,11,13-tetraenoate",
+   "5-hydroperoxy-15-hydroxy-(6E,8Z,11Z,13E)-eicosatetraenoate"
+  ],
+  "condition_terms": [
+   "TGDS",
+   "Catel-Manzke syndrome"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"TGDS\" OR \"UDP-D-glucose 4,6-dehydratase\" OR \"dTDP-D-glucose 4,6-dehydratase\") AND TITLE_ABS:(\"5-hydroperoxy-15-HETE(1−)\" OR \"5-hydroperoxy-15-HETE\" OR \"5-hydroperoxy-15-HETE(1-)\" OR \"(6E,8Z,11Z,13E)-5-hydroperoxy-15-hydroxyicosa-6,8,11,13-tetraenoate\" OR \"5-hydroperoxy-15-hydroxy-(6E,8Z,11Z,13E)-eicosatetraenoate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "9fae4cf8a24bfed3cb6f9ac1faa1a54135c894fd4c3b90295a6546292fdac476",
+   "fetched_at_utc": "2026-11-20T18:01:30Z"
+  },
+  "q2": {
+   "query": "(\"TGDS\" OR \"UDP-D-glucose 4,6-dehydratase\" OR \"dTDP-D-glucose 4,6-dehydratase\") AND (\"5-hydroperoxy-15-HETE(1−)\" OR \"5-hydroperoxy-15-HETE\" OR \"5-hydroperoxy-15-HETE(1-)\" OR \"(6E,8Z,11Z,13E)-5-hydroperoxy-15-hydroxyicosa-6,8,11,13-tetraenoate\" OR \"5-hydroperoxy-15-hydroxy-(6E,8Z,11Z,13E)-eicosatetraenoate\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "5b7534f34a0b4319be538762ea99ff4339b9609de7bd870f342444db9b87709c",
+   "fetched_at_utc": "2026-11-20T18:01:35Z"
+  },
+  "n_records": 0,
+  "records": []
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"TGDS\" OR \"Catel-Manzke syndrome\"",
+    "query.intr": "\"5-hydroperoxy-15-HETE(1−)\" OR \"5-hydroperoxy-15-HETE\" OR \"5-hydroperoxy-15-HETE(1-)\" OR \"(6E,8Z,11Z,13E)-5-hydroperoxy-15-hydroxyicosa-6,8,11,13-tetraenoate\" OR \"5-hydroperoxy-15-hydroxy-(6E,8Z,11Z,13E)-eicosatetraenoate\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "802b4d651c40ee40ba4fa390e2f4e6210eaf8cf3539722ad698382d630dfc8f0",
+   "fetched_at_utc": "2026-11-20T18:01:36Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

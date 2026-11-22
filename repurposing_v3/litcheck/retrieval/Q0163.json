@@ -1,0 +1,417 @@
+{
+ "pair_id": "Q0163",
+ "gene": "VPS53",
+ "intervention_id": "N:1023",
+ "intervention_name": "glucose",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "Q5VIR6",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [],
+   "alternative_short": [],
+   "recommended": "Vacuolar protein sorting-associated protein 53 homolog",
+   "recommended_short": []
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Pontocerebellar hypoplasia 2E"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:4167",
+  "chebi_label": "D-glucopyranose",
+  "equivalence_group": "D-glucose"
+ },
+ "terms": {
+  "gene_terms": [
+   "VPS53",
+   "Vacuolar protein sorting-associated protein 53 homolog"
+  ],
+  "intervention_terms": [
+   "glucose",
+   "D-glucose",
+   "D-glucopyranose",
+   "dextrose",
+   "Capd",
+   "D-Glcp",
+   "Clintec",
+   "Rapilose",
+   "Dextrogel",
+   "Gambrosol"
+  ],
+  "condition_terms": [
+   "VPS53",
+   "Pontocerebellar hypoplasia 2E"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"VPS53\" OR \"Vacuolar protein sorting-associated protein 53 homolog\") AND TITLE_ABS:(\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 1,
+   "n_returned": 1,
+   "message": "",
+   "cache_key": "96f79070b7b196951e939b57487e2c5404487cd5e5c9e3688d87ef71e1ca72be",
+   "fetched_at_utc": "2026-11-20T17:58:01Z"
+  },
+  "q2": {
+   "query": "(\"VPS53\" OR \"Vacuolar protein sorting-associated protein 53 homolog\") AND (\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 172,
+   "n_returned": 15,
+   "message": "",
+   "cache_key": "1f6d3c8c2bbd813ab8bd42464c7a4166a0fdffb6101ab5d8af3b1d45d1a7224f",
+   "fetched_at_utc": "2026-11-20T17:58:07Z"
+  },
+  "n_records": 15,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q1",
+    "source": "MED",
+    "id": "42967524",
+    "pmid": "42967524",
+    "pmcid": "",
+    "doi": "10.1016/j.jare.2026.10.063",
+    "year": "2026",
+    "first_publication_date": "2026-11-01",
+    "journal": "Journal of advanced research",
+    "title": "Canagliflozin ameliorates ferroptosis in diabetic podocytes by PCBP1-enriched extracellular vesicles derived from proximal tubular epithelial cells.",
+    "abstract": "Introduction Podocyte ferroptosis contributes to proteinuria in diabetic kidney disease (DKD). Canagliflozin reduces albuminuria, but the mechanism underlying podocyte protection remains unclear. Because sodium-glucose cotransporter 2 (SGLT2) is expressed predominantly in proximal tubular epithelial cells (PTECs) rather than podocytes, we hypothesized that this effect is mediated indirectly through PTEC-derived signals. Objectives To determine whether canagliflozin suppresses podocyte ferroptosis through PTEC-derived extracellular vesicles (EVs) and to define the underlying molecular mechanism. Methods A matched subset of 60 patients with DKD (CON, n = 30; CANA, n = 30) from a prospective, multicenter, randomized, open-label trial was analyzed to assess clinical associations. Mechanistic studies were performed in cultured PTECs and podocytes, db/db mice, and renal tubule-specific Foxo1-knockout mice. EV dependence was examined using GW4869. EV proteomics, luciferase reporter assays, chromatin immunoprecipitation, and RNA immunoprecipitation were used to delineate the FOXO1/VPS53-PCBP1/ACSL4 pathway. iRGD-modified PCBP1-enriched EVs were further evaluated in db/db mice. Results In cultured podocytes, canagliflozin did not directly alter ferroptosis-related changes, whereas EVs from canagliflozin-treated PTECs were protective. In PTECs, canagliflozin promoted FOXO1 nuclear translocation and VPS53 transcription, thereby increasing EV release. The improvement in renal injury and ferroptosis-related markers was attenuated in diabetic mice with renal tubule-specific Foxo1 deletion. EVs derived from canagliflozin-treated PTECs were enriched in PCBP1, which bound ACSL4 mRNA and reduced its stability in podocytes, thereby limiting lipid peroxidation and ferroptosis. iRGD-modified PCBP1-enriched EVs ameliorated renal injury and reduced ferroptosis-related changes in db/db mice. Conclusion The experimental findings support a FOXO1/VPS53-dependent PTEC-EV pathway associated with PCBP1-mediated destabilization of ACSL4 mRNA and protection against ferroptosis in cultured podocytes. These findings identify tubule-to-podocyte EV communication as a mechanism underlying canagliflozin-mediated podocyte protection and support further evaluation of PCBP1-enriched EVs as a potential EV-based therapeutic strategy for DKD.",
+    "has_abstract": true,
+    "pub_types": [
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41300378",
+    "pmid": "41300378",
+    "pmcid": "PMC12649833",
+    "doi": "10.3390/biology14111589",
+    "year": "2025",
+    "first_publication_date": "2025-11-13",
+    "journal": "Biology",
+    "title": "Integrated Multi-Omics Analysis Reveals Stage-Specific Molecular Modules Regulating Uterine Function and Fecundity in Large White Pigs Across Reproductive Lifespan.",
+    "abstract": "This study systematically explored the regulatory mechanisms of uterine function across four reproductive stages: sexual maturity sow (SMS), low-yield sow (LYS), high-yield sow (HYS), and culled sow (CS) in Large White (LW) pigs through integrated transcriptomic, proteomic, and metabolomic analyses. Twelve healthy LW sows were selected, and uterine tissues were collected for multi-omics detection. Combined with bioinformatics analysis, molecular regulatory networks were constructed. Results showed that transcriptomics identified 12 types of alternative splicing and 1243 novel genes, which were enriched in energy metabolism and signal transduction pathways. Proteomics revealed 430 differentially co-expressed proteins, indicating high protein synthesis activity in the SMS stage and extracellular inflammatory characteristics in the CS stage. Metabolomics detected numerous differential metabolites, among which XTP and DHA ethyl ester were associated with high fecundity and aging, respectively. Integrated multi-omics analysis identified hub genes such as PLA2G4A, which influence reproductive performance by regulating inflammatory and metabolic balance, and clarified stage-specific \"gene-protein-metabolite\" modules. This study provides a molecular map for understanding dynamic changes in uterine function in Large White pigs and offers a theoretical basis for optimizing reproductive lifespan and breeding strategies.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 2
+   },
+   {
+    "rank": 3,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39485829",
+    "pmid": "39485829",
+    "pmcid": "PMC11708910",
+    "doi": "10.1093/genetics/iyae178",
+    "year": "2025",
+    "first_publication_date": "2025-01-01",
+    "journal": "Genetics",
+    "title": "Leveraging a new data resource to define the response of Cryptococcus neoformans to environmental signals.",
+    "abstract": "Cryptococcus neoformans is an opportunistic fungal pathogen with a polysaccharide capsule that becomes greatly enlarged in the mammalian host and during in vitro growth under host-like conditions. To understand how individual environmental signals affect capsule size and gene expression, we grew cells in all combinations of 5 signals implicated in capsule size and systematically measured cell and capsule sizes. We also sampled these cultures over time and performed RNA-seq in quadruplicate, yielding 881 RNA-seq samples. Analysis of the resulting data sets showed that capsule induction in tissue culture medium, typically used to represent host-like conditions, requires the presence of either CO2 or exogenous cyclic AMP. Surprisingly, adding either of these pushes overall gene expression in the opposite direction from tissue culture media alone, even though both are required for capsule development. Another unexpected finding was that rich medium blocks capsule growth completely. Statistical analysis further revealed many genes whose expression is associated with capsule thickness; deletion of one of these significantly reduced capsule size. Beyond illuminating capsule induction, our massive, uniformly collected data set will be a significant resource for the research community.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 3
+   },
+   {
+    "rank": 4,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41823861",
+    "pmid": "41823861",
+    "pmcid": "PMC12984274",
+    "doi": "10.3390/biology15050434",
+    "year": "2026",
+    "first_publication_date": "2026-03-06",
+    "journal": "Biology",
+    "title": "Transcriptomic and Microbiome Analyses of Procambarus clarkii Exposed to Different Doses of 20E.",
+    "abstract": "Molting determines survival and growth in cultured crustaceans, yet its specific regulatory mechanisms remain complex. This study integrated transcriptomics and microbiome analyses to elucidate molting regulation in crayfish (Procambarus clarkii). Crayfish were injected with 20-hydroxyecdysone (20E) at 20 and 250 ng/g to simulate early premolt and middle premolt, respectively. The comprehensive upregulation of nuclear receptor family genes confirmed the reliability of the in vivo 20E injection simulation. The results showed that 20 ng/g 20E stimulation induced 13,253 unique DEGs in the epidermis, mainly enriched in protein catabolism (promoting proteolysis to degrade the old exoskeleton), and induced 137 unique DEGs in hemocytes, mainly linked to ribosomal biosynthesis, while the 250 ng/g group showed 2395 unique DEGs in the epidermis, enriched in metabolic processes and biosynthetic processes (supporting the biosynthesis of the new stratum corneum), and 99 unique DEGs in hemocytes enriched in mitochondrial pathways, concomitantly enhancing energy metabolism and antioxidant defense capabilities. Notably, 20E upregulation potentially leads to the dysbiosis of pathogens, specifically Escherichia-Shigella and Vibrio. This study elucidates key biological events in the early and middle premolt of crayfish, clarifies tissue-specific regulatory mechanisms during premolt, and provides molecular-level insights into the growth regulatory network of crustaceans.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 4
+   },
+   {
+    "rank": 5,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40560401",
+    "pmid": "40560401",
+    "pmcid": "PMC12367314",
+    "doi": "10.1091/mbc.e25-02-0084",
+    "year": "2025",
+    "first_publication_date": "2025-06-25",
+    "journal": "Molecular biology of the cell",
+    "title": "Phosphorylation of Golgin Imh1 by AMPK/Snf1 compromises Golgi compartmentalization by releasing Arl1-Imh1 axis.",
+    "abstract": "Golgins, coiled-coil proteins, are crucial for Golgi architecture and intracellular transport. Mammals have four GRIP-domain-containing Golgins, while budding yeast has a single conserved Golgin, Imh1. Imh1 is recruited to the Golgi membrane by the active small GTPase Arl1 via its GRIP domain. Despite extensive phosphorylation of Imh1 under various stress conditions observed in previous screenings, the biological significance and regulatory mechanisms of Imh1 phosphorylation remain unclear. This study reveals that Snf1, a yeast AMPK homologue, regulates the dissociation of the Arl1-Imh1 axis from the Golgi during glucose deprivation by phosphorylating Imh1 at Ser606, Ser802, and Ser804. The phosphomimetic mutant Imh1S606D,S802D,S804D mislocalizes away from the Golgi, while the phospho-deficient mutant Imh1S606A,S802A,S804A, prevents this mislocalization in an Arl1-dependent manner under glucose deprivation, indicating that this change is not due to Arl1 inactivation. We also provide evidence that AMPK/Snf1 associates with Imh1 and directly phosphorylates Imh1, resulting in conformational change. Furthermore, we demonstrate that AMPK/Snf1-regulated Imh1 phosphorylation impairs its ability to support SNARE recycling in ypt6Δ mutants and compromises Golgi homeostasis. Collectively, these findings reveal how AMPK/Snf1-mediated phosphorylation drives the disassembly of the Arl1-Imh1 axis from the Golgi in response to low-energy conditions, highlighting the critical role of Imh1 phosphorylation in regulating Golgi function.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 5
+   },
+   {
+    "rank": 6,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40524125",
+    "pmid": "40524125",
+    "pmcid": "PMC12289096",
+    "doi": "10.1007/s10815-025-03541-2",
+    "year": "2025",
+    "first_publication_date": "2025-06-17",
+    "journal": "Journal of assisted reproduction and genetics",
+    "title": "Anti-Müllerian hormone binds heat shock protein glucose-regulated protein 78 in human follicular fluid.",
+    "abstract": "Purpose Anti-Müllerian hormone (AMH) regulates key steps in folliculogenesis, yet unlike other TGF-β family members, no soluble AMH-binding proteins have been identified. We hypothesized that AMH may bind shuttling proteins in human follicular fluid (FF). Methods Discarded pooled FF was collected from women undergoing oocyte retrieval at an academic fertility center. AMH-binding soluble proteins in FF were co-immunoprecipitated with AMH, identified by mass spectrometry, and their association was validated by western blot. We characterized the spatiotemporal expression of candidate binding protein glucose-regulated protein 78 (GRP78) in the mouse ovary across the cycle by immunohistochemistry. We used enzyme-linked immunoassay (ELISA) to measure AMH and GRP78 concentrations in patient FF. We used transient transfections in Chinese hamster ovary (CHO) cells to understand the interaction between AMH and GRP78. Results Co-immunoprecipitation of AMH in FF identified multiple soluble AMH-binding candidates in the heat-shock protein family, which was confirmed by reciprocal co-immunoprecipitation. We found that GRP78, the most abundant candidate, was enriched in antral follicles of mice at estrus and was present in higher concentrations in human FF than AMH. Finally, we found that AMH overexpression increased endoplasmic reticulum stress and induced GRP78 expression in CHO cells; further ectopic overexpression of GRP78 facilitated the secretion of AMH. Conclusion This work describes AMH-binding protein candidates identified in human FF and suggests that GRP78 may chaperone AMH during secretion and remain bound in FF. Further study is warranted to understand how heat shock proteins may modulate other biological aspects of AMH and their effects on fertility.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 6
+   },
+   {
+    "rank": 7,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "40629165",
+    "pmid": "40629165",
+    "pmcid": "PMC12527907",
+    "doi": "10.1038/s41594-025-01600-x",
+    "year": "2025",
+    "first_publication_date": "2025-07-08",
+    "journal": "Nature structural & molecular biology",
+    "title": "Glycerol mediates crosstalk between metabolism and trafficking through the golgin Imh1.",
+    "abstract": "The golgins are long coiled-coil proteins involved in vesicular transport to the Golgi, a process that contributes to Golgi function and integrity. Previous studies have elucidated that their self-interaction and their interaction with small guanosine triphosphatase Arl1 are critical for their Golgi localization but other mechanisms regulating their localization are not identified. Here we report that glycerol promotes Golgi localization of Imh1, a prototypic yeast golgin. We found that various cellular conditions leading to reduced glycerol level release Imh1 from the Golgi and this release is reversed by restoring the intracellular glycerol level. Elucidating how glycerol regulates Imh1 localization, our results suggest that glycerol acts directly on Imh1 to fine-tune its conformation. Furthermore, we show that glycerol also promotes Golgi localization of a mammalian golgin. Thus, our findings reveal a previously unappreciated connection between intracellular metabolism and transport.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 7
+   },
+   {
+    "rank": 8,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39822020",
+    "pmid": "39822020",
+    "pmcid": "PMC11739831",
+    "doi": "10.1002/jimd.12833",
+    "year": "2025",
+    "first_publication_date": "2025-01-01",
+    "journal": "Journal of inherited metabolic disease",
+    "title": "Unifying biology of neurodegeneration in lysosomal storage diseases.",
+    "abstract": "There are currently at least 70 characterised lysosomal storage diseases (LSD) resultant from inherited single-gene defects. Of these, at least 30 present with central nervous system (CNS) neurodegeneration and overlapping aetiology. Substrate accumulation and dysfunctional neuronal lysosomes are common denominator, but how variants in 30 different genes converge on this central cellular phenotype is unclear. Equally unresolved is how the accumulation of a diverse spectrum of substrates in the neuronal lysosomes results in remarkably similar neurodegenerative outcomes. Conversely, how is it that many other monogenic LSDs cause only visceral disease? Lysosomal substance accumulation in LSDs with CNS neurodegeneration (nLSD) includes lipofuscinoses, mucopolysaccharidoses, sphingolipidoses and glycoproteinoses. Here, we review the latest discoveries in the fundamental biology of four classes of nLSDs, comparing and contrasting new insights into disease mechanism with emerging evidence of unifying convergence.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Review",
+     "Journal Article"
+    ],
+    "rank_in_query": 8
+   },
+   {
+    "rank": 9,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "39391719",
+    "pmid": "39391719",
+    "pmcid": "PMC11465087",
+    "doi": "10.1016/j.isci.2024.110941",
+    "year": "2024",
+    "first_publication_date": "2024-09-13",
+    "journal": "iScience",
+    "title": "Exploring temporal and sex-linked dysregulation in Alzheimer disease phosphoproteome.",
+    "abstract": "This study aims to characterize dysregulation of phosphorylation for the 5XFAD mouse model of Alzheimer disease (AD). Employing global phosphoproteome measurements, we analyze temporal (3, 6, and 9 months) and sex-dependent effects on mouse hippocampus tissue to unveil molecular signatures associated with AD initiation and progression. Our findings reveal consistent phosphorylation of known AD biomarkers APOE and GFAP in 5XFAD mice, alongside candidates BIG3, CLCN6, and STX7, suggesting their potential as biomarkers for AD pathology. In addition, we identify PDK1 as a significantly dysregulated kinase at 9 months in females, and the regulation of gap junction activity as a key pathway associated with Alzheimer disease across all time points. AD-Xplorer, the interactive browser of our dataset, enables exploration of AD-related changes in phosphorylation, protein expression, kinase activities, and pathways. AD-Xplorer aids in biomarker discovery and therapeutic target identification, emphasizing temporal and sex-specific nature of significant phosphoproteomic signatures. Available at: https://yilmazs.shinyapps.io/ADXplorer.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 9
+   },
+   {
+    "rank": 10,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "41338459",
+    "pmid": "41338459",
+    "pmcid": "PMC12796746",
+    "doi": "10.1016/j.jbc.2025.110991",
+    "year": "2026",
+    "first_publication_date": "2025-12-01",
+    "journal": "The Journal of biological chemistry",
+    "title": "Profiling the TRPV4 ankyrin repeat domain interactome and its disruption by neuromuscular disease-causing mutations.",
+    "abstract": "The ankyrin repeat is one of the most abundant protein-protein interaction motifs in eukaryotes yet occurs in only a small number of ion channels. These channels are all members of the transient receptor potential (TRP) superfamily and contain prominent ankyrin repeat domains (ARDs) in their cytoplasmic N termini. In transient receptor potential vanilloid 4 (TRPV4), the importance of this domain has been highlighted by the finding that gain-of-function neuromuscular disease-causing missense mutations cluster on the ARD surface. Little is known currently about the extent of the TRPV4-ARD interactome, nor how it may be altered by disease-causing mutations. Here, we utilized a human proteome microarray to profile the ARD interactomes of WT and mutant TRPV4. Probing of the microarray with TRPV4WT-ARD revealed 78 interactors, including proteins related to ubiquitination and small GTPase signaling, such as the ubiquitin ligase NEDD4L and the RhoGEF ARHGEF10. In parallel experiments, we also identified the deubiquitinase OTUB2 as an interactor of the proximal N terminus. Comparison of the ARD interactomes of WT and mutant TRPV4 revealed 21 interactions affected by disease-causing mutations. Strikingly, one of these interactors, ARHGEF10, is also mutated in neuromuscular disease. Cell-based studies confirmed that ARHGEF10 exhibits a reduced capacity to coimmunoprecipitate with mutant TRPV4. Furthermore, calcium imaging studies demonstrated that ARHGEF10 overexpression suppressed TRPV4WT channel activity, but that this inhibition is abrogated by disease-causing mutations. Together, these findings provide insights into the functional roles of an ion channel ARD, as well as their disruption in disease, and offer a resource for future cell-based studies.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, N.I.H., Intramural",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 10
+   },
+   {
+    "rank": 11,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37033223",
+    "pmid": "37033223",
+    "pmcid": "PMC10073682",
+    "doi": "10.3389/fendo.2023.1050049",
+    "year": "2023",
+    "first_publication_date": "2023-03-22",
+    "journal": "Frontiers in endocrinology",
+    "title": "Identification of shared genetic architecture between non-alcoholic fatty liver disease and type 2 diabetes: A genome-wide analysis.",
+    "abstract": "Background The incidence of complications of non-alcoholic fatty liver disease (NAFLD) and type 2 diabetes (T2D) has been increasing. Method In order to identify the shared genetic architecture of the two disease phenotypes of NAFLD and T2D, a European population-based GWAS summary and a cross-trait meta-analysis was used to identify significant shared genes for NAFLD and T2D. The enrichment of shared genes was then determined through the use of functional enrichment analysis to investigate the relationship between genes and phenotypes. Additionally, differential gene expression analysis was performed, significant differentially expressed genes in NAFLD and T2D were identified, genes that overlapped between those that were differentially expressed and cross-trait results were reported, and enrichment analysis was performed on the core genes that had been obtained in this way. Finally, the application of a bidirectional Mendelian randomization (MR) approach determined the causal link between NAFLD and T2D. Result A total of 115 genes were discovered to be shared between NAFLD and T2D in the GWAS analysis. The enrichment analysis of these genes showed that some were involved in the processes such as the decomposition and metabolism of lipids, phospholipids, and glycerophospholipids. Additionally, through the use of differential gene expression analysis, 15 core genes were confirmed to be linked to both T2D and NAFLD. They were correlated with carcinoma cells and inflammation. Furthermore, the bidirectional MR identified a positive causal relationship between NAFLD and T2D. Conclusion Our study determined the genetic structure shared between NAFLD and T2D, offering a new reference for the genetic pathogenesis and mechanism of NAFLD and T2D comorbidities.",
+    "has_abstract": true,
+    "pub_types": [
+     "Meta-Analysis",
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 11
+   },
+   {
+    "rank": 12,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "37610835",
+    "pmid": "37610835",
+    "pmcid": "PMC10559307",
+    "doi": "10.1091/mbc.e23-01-0019",
+    "year": "2023",
+    "first_publication_date": "2023-08-23",
+    "journal": "Molecular biology of the cell",
+    "title": "The SNARE-associated protein Sft2 functions in Imh1-mediated SNARE recycling transport upon ER stress.",
+    "abstract": "Vesicular trafficking involving SNARE proteins play a crucial role in the delivery of cargo to the target membrane. Arf-like protein 1 (Arl1) is an important regulator of the endosomal trans-Golgi network (TGN) and secretory trafficking. In yeast, ER stress-enhances Arl1 activation and Golgin Imh1 recruitment to the late-Golgi. Although Arl1 and Imh1 are critical for GARP-mediated endosomal SNARE-recycling transport in response to ER stress, their downstream effectors are unknown. Here, we report that the SNARE-associated protein Sft2 acts downstream of the Arl1-Imh1 axis to regulate SNARE recycling upon ER stress. We first demonstrated that Sft2 is required for Tlg1/Snc1 SNARE-recycling transport under tunicamycin-induced ER stress. Interestingly, we found that Imh1 regulates Tlg2 retrograde transport to the late-Golgi under ER stress, which in turn is required for Sft2 targeting to the late-Golgi. We further showed that Sft2 with 40 amino acids deleted from the N-terminus exhibits defective mediation of SNARE recycling and decreased association with Tlg1 under ER stress. Finally, we demonstrated that Sft2 is required for GARP-dependent endosome-to-Golgi transport in the absence of Rab protein Ypt6. This study highlights Sft2 as a critical downstream effector of the Arl1-Imh1 axis, mediating the endosome-to-Golgi transport of SNAREs.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 12
+   },
+   {
+    "rank": 13,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "38653092",
+    "pmid": "38653092",
+    "pmcid": "PMC11251693",
+    "doi": "10.1016/j.ymgme.2024.108476",
+    "year": "2024",
+    "first_publication_date": "2024-04-10",
+    "journal": "Molecular genetics and metabolism",
+    "title": "Clinical and biochemical footprints of congenital disorders of glycosylation: Proposed nosology.",
+    "abstract": "We have identified 200 congenital disorders of glycosylation (CDG) caused by 189 different gene defects and have proposed a classification system for CDG based on the mode of action. This classification includes 8 categories: 1. Disorders of monosaccharide synthesis and interconversion, 2. Disorders of nucleotide sugar synthesis and transport, 3. Disorders of N-linked protein glycosylation, 4. Disorders of O-linked protein glycosylation, 5. Disorders of lipid glycosylation, 6. Disorders of vesicular trafficking, 7. Disorders of multiple glycosylation pathways and 8. Disorders of glycoprotein/glycan degradation. Additionally, using information from IEMbase, we have described the clinical involvement of 19 organs and systems, as well as essential laboratory investigations for each type of CDG. Neurological, dysmorphic, skeletal, and ocular manifestations were the most prevalent, occurring in 81%, 56%, 53%, and 46% of CDG, respectively. This was followed by digestive, cardiovascular, dermatological, endocrine, and hematological symptoms (17-34%). Immunological, genitourinary, respiratory, psychiatric, and renal symptoms were less frequently reported (8-12%), with hair and dental abnormalities present in only 4-7% of CDG. The information provided in this study, including our proposed classification system for CDG, may be beneficial for healthcare providers caring for individuals with metabolic conditions associated with CDG.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Review",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 13
+   },
+   {
+    "rank": 14,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "36226807",
+    "pmid": "36226807",
+    "pmcid": "PMC9713427",
+    "doi": "10.1093/genetics/iyac152",
+    "year": "2022",
+    "first_publication_date": "2022-11-01",
+    "journal": "Genetics",
+    "title": "The GARP complex is required for filamentation in Candida albicans.",
+    "abstract": "Candida albicans is an opportunistic fungal pathogen that causes superficial infections in immunocompetent individuals, as well as life-threatening systemic disease in immunocompromised patients. A key virulence trait of this pathogen is its ability to transition between yeast and filamentous morphologies. A functional genomic screen to identify novel regulators of filamentation previously revealed VPS53 as being important for morphogenesis. Vps53 belongs to the Golgi-associated retrograde protein (GARP) complex, which mediates retrograde trafficking from the endosome to the trans-Golgi network. Here, we explored the role of the entire GARP complex in regulating morphogenesis. Deletion of any of the four genes encoding GARP complex subunits severely impaired filamentation in response to diverse filament-inducing cues, including upon internalization by macrophages. Genetic pathway analysis revealed that while hyperactivation of protein kinase A (PKA) signaling is insufficient to drive filamentation in GARP complex mutants, these strains are capable of filamentation upon overexpression of transcriptional activators or upon deletion of transcriptional repressors of hyphal morphogenesis. Finally, compromise of the GARP complex induced lipotoxicity, and pharmacological inhibition of sphingolipid biosynthesis phenocopied genetic compromise of the GARP complex by impairing filamentation. Together, this work identifies the GARP complex as an important mediator of filamentation in response to multiple inducing cues, maps genetic circuitry important for filamentation upon compromise of GARP function, and supports a model whereby GARP deficiency impairs lipid homeostasis, which is important for supporting filamentous growth in C. albicans.",
+    "has_abstract": true,
+    "pub_types": [
+     "Research Support, Non-U.S. Gov't",
+     "research-article",
+     "Journal Article",
+     "Research Support, N.I.H., Extramural"
+    ],
+    "rank_in_query": 14
+   },
+   {
+    "rank": 15,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "42928437",
+    "pmid": "42928437",
+    "pmcid": "PMC13696749",
+    "doi": "10.1002/alz.71938",
+    "year": "2026",
+    "first_publication_date": "2026-10-01",
+    "journal": "Alzheimer's & dementia : the journal of the Alzheimer's Association",
+    "title": "Neuropathologic features of cognitively defined Alzheimer's disease subgroups in the Adult Changes in Thought study.",
+    "abstract": "Background Individuals with Alzheimer's disease (AD) dementia can be subgrouped based on cognitive performance at diagnosis. We compared neuropathology across cognitively defined AD subgroups in the Adult Changes in Thought study. Methods Scores for memory, executive functioning, language, and visuospatial abilities were derived from the Cognitive Abilities Screening Instrument and a neurocognitive battery. Subgroups were defined by relative performance within domains. Standardized neuropathologic evaluation was performed post mortem. Associations were estimated using ordinal logistic regression, with odds ratios (OR) and 95% confidence intervals (CIs) comparing neuropathology between the AD subgroups and relative to individuals without dementia. Results Of 885 participants with post mortem neuropathology, 370 had AD dementia: 54% AD-no domain, 15% AD-memory, 15% AD-visuospatial, 8% AD-language, and 7% AD-executive. Among AD subgroups, associations were detected for limbic-predominant age-related transactive response DNA binding protein 43 kDa encephalopathy neuropathologic change (LATE-NC; P = 0.019) and hippocampal sclerosis (HS; P = 0.006), with highest levels in AD-language (LATE-NC OR 2.37, 95% CI 1.03-5.46 and HS OR 2.19, 95% CI 0.88-5.50) and AD-memory (LATE-NC OR 1.88, 95% CI 1.02-3.46 and HS OR 3.11, 95% CI 1.56-6.20) relative to AD-no domain, and lowest levels in AD-visuospatial. AD-visuospatial tended to have lowest estimated Alzheimer's disease neuropathologic change (ADNC) burden across AD subgroups. Relative to participants without dementia, all AD subgroups expectedly had higher ADNC burden, and several AD subgroups had higher odds of Lewy body pathology (P = 0.017) and gross infarcts (P = 0.004), with broadly similar estimates across multiple AD subgroups. Discussion Neuropathologic patterns of ADNC and co-pathologies across AD dementia subgroups suggest cognitive phenotyping may inform clinicopathologic studies of AD dementia.",
+    "has_abstract": true,
+    "pub_types": [
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 15
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"VPS53\" OR \"Pontocerebellar hypoplasia 2E\"",
+    "query.intr": "\"glucose\" OR \"D-glucose\" OR \"D-glucopyranose\" OR \"dextrose\" OR \"Capd\" OR \"D-Glcp\" OR \"Clintec\" OR \"Rapilose\" OR \"Dextrogel\" OR \"Gambrosol\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "4af1d3b3872fcf273a567b46d53cf3da7a30cec85a3194069952cc5b5349e405",
+   "fetched_at_utc": "2026-11-20T17:58:07Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}

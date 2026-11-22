@@ -1,0 +1,145 @@
+{
+ "pair_id": "Q0295",
+ "gene": "PGM1",
+ "intervention_id": "N:1516",
+ "intervention_name": "thromboxane B2",
+ "library": "L_nutr",
+ "builder": {
+  "qbuild_sha256": "b39906cd143f85834f838812728ab67653d6a2ec18ce922cd555fc1f8dd01ac0",
+  "parse_sha256": "80f663c3c43d5362edab15686b2ddaf42b02bfc27e8d531b3222e2f764d4dae9",
+  "retrieve_sha256": "e65fbca63192b29727424fc4e3769f4f832fa22bc2d9e39e0a1980ceadc2593d",
+  "synonyms_genes_sha256": "9834e351435e0c54a6d513547727e581fcda35173f93e60b1609018537e254e7",
+  "synonyms_interventions_sha256": "6f762d745c6e51ab7bbbfad3fbf88b61300da188ee7bc2cad79c3fe49dae0a26"
+ },
+ "retrieved_at_utc": "2026-11-20T18:15:27Z",
+ "gene_context": {
+  "uniprot_accession": "P36871",
+  "uniprot_match": "primary_gene_name",
+  "symbol_is_ambiguous_bare_symbol": false,
+  "protein_names": {
+   "alternative": [
+    "Glucose phosphomutase 1"
+   ],
+   "alternative_short": [],
+   "recommended": "Phosphoglucomutase-1",
+   "recommended_short": [
+    "PGM 1"
+   ]
+  },
+  "gene_synonyms": [],
+  "uniprot_disorders": [
+   "Congenital disorder of glycosylation 1T"
+  ]
+ },
+ "intervention_context": {
+  "chebi_id": "CHEBI:28728",
+  "chebi_label": "thromboxane B2",
+  "equivalence_group": ""
+ },
+ "terms": {
+  "gene_terms": [
+   "PGM1",
+   "Phosphoglucomutase-1",
+   "PGM 1",
+   "Glucose phosphomutase 1"
+  ],
+  "intervention_terms": [
+   "thromboxane B2",
+   "(5Z,13E,15S)-9alpha,11,15-trihydroxythromboxa-5,13-dien-1-oic acid"
+  ],
+  "condition_terms": [
+   "PGM1",
+   "Congenital disorder of glycosylation 1T"
+  ]
+ },
+ "europepmc": {
+  "status": "ok",
+  "q1": {
+   "query": "TITLE_ABS:(\"PGM1\" OR \"Phosphoglucomutase-1\" OR \"PGM 1\" OR \"Glucose phosphomutase 1\") AND TITLE_ABS:(\"thromboxane B2\" OR \"(5Z,13E,15S)-9alpha,11,15-trihydroxythromboxa-5,13-dien-1-oic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "69baecb0147114165890c9edd7291b187648036ec6a86d9ee91cee61c6dd759b",
+   "fetched_at_utc": "2026-11-20T18:06:26Z"
+  },
+  "q2": {
+   "query": "(\"PGM1\" OR \"Phosphoglucomutase-1\" OR \"PGM 1\" OR \"Glucose phosphomutase 1\") AND (\"thromboxane B2\" OR \"(5Z,13E,15S)-9alpha,11,15-trihydroxythromboxa-5,13-dien-1-oic acid\")",
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 2,
+   "n_returned": 2,
+   "message": "",
+   "cache_key": "6a0136d99200510f9dedd2960f74823f8a1f2657f9130ed717e9bd655432f1fb",
+   "fetched_at_utc": "2026-11-20T18:06:27Z"
+  },
+  "n_records": 2,
+  "records": [
+   {
+    "rank": 1,
+    "returned_by": "Q2",
+    "source": "MED",
+    "id": "6434013",
+    "pmid": "6434013",
+    "pmcid": "PMC1986932",
+    "doi": "10.1111/j.1476-5381.1984.tb16484.x",
+    "year": "1984",
+    "first_publication_date": "1984-08-01",
+    "journal": "British journal of pharmacology",
+    "title": "Differential effect of cyclo-oxygenase inhibition on antigen- and ionophore-induced release of slow reacting substance from fragmented guinea-pig lung.",
+    "abstract": "The nonsteroidal anti-inflammatory drugs (NSAID) indomethacin and mefenamic acid, at concentrations ranging from 3 microM to 18 microM, enhanced antigen-induced slow reacting substance of anaphylaxis (SRS-A) release from sensitized fragmented guinea-pig lung. In contrast, these agents had no effect on SRS-A release from nonsensitized guinea-pig lung induced by several concentrations of the calcium ionophore, A23187. Neither increasing preincubation time with the NSAID nor the use of sensitized tissue resulted in an enhancement of A23187-induced SRS-A release by indomethacin. NSAID did not alter histamine release by either stimulus. These results suggest that antigen and A23187 induce SRS-A release from different sources or by different mechanisms in guinea-pig lung.",
+    "has_abstract": true,
+    "pub_types": [
+     "Comparative Study",
+     "research-article",
+     "Journal Article"
+    ],
+    "rank_in_query": 1
+   },
+   {
+    "rank": 2,
+    "returned_by": "Q2",
+    "source": "PMC",
+    "id": "PMC3127552",
+    "pmid": "",
+    "pmcid": "PMC3127552",
+    "doi": "",
+    "year": "2011",
+    "first_publication_date": "2011-06-01",
+    "journal": "Haematologica",
+    "title": "16th Congress of the European Hematology Association, London, United Kingdom, June 9–12, 2011",
+    "abstract": "",
+    "has_abstract": false,
+    "pub_types": [
+     "Abstract"
+    ],
+    "rank_in_query": 2
+   }
+  ]
+ },
+ "clinicaltrials": {
+  "status": "ok",
+  "t1": {
+   "endpoint": "https://clinicaltrials.gov/api/v2/studies",
+   "params": {
+    "query.cond": "\"PGM1\" OR \"Congenital disorder of glycosylation 1T\"",
+    "query.intr": "\"thromboxane B2\" OR \"(5Z,13E,15S)-9alpha,11,15-trihydroxythromboxa-5,13-dien-1-oic acid\"",
+    "pageSize": 20,
+    "countTotal": "true",
+    "format": "json",
+    "fields": "NCTId,BriefTitle,OfficialTitle,OverallStatus,WhyStopped,StartDate,Condition,InterventionType,InterventionName,HasResults,Phase,StudyType,BriefSummary"
+   },
+   "status": "ok",
+   "http_status": 200,
+   "total_count": 0,
+   "n_returned": 0,
+   "message": "",
+   "cache_key": "5a2b0bf964c32ee15a5b7e6c617e22100acc7814a85aad5606b80118b24cd425",
+   "fetched_at_utc": "2026-11-20T18:06:27Z",
+   "terms_dropped": []
+  },
+  "n_studies": 0,
+  "studies": []
+ }
+}
