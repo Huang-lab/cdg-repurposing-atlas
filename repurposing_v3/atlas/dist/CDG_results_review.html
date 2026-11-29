@@ -194,7 +194,7 @@ body.qa #bar, body.qa #progress { display: none; } body.qa #stage { bottom: 0; }
 </style>
 </head>
 <body>
-<div id="stage">
+<div id="stage" role="main" aria-label="Slides">
 <div class="frame" data-id="cover" data-n="1" role="group" aria-label="Slide 1: CDG Treatment Hypothesis Atlas"><section id="cover" class="dark" data-transition="fade">
 <p class="eyebrow lt">Congenital disorders of glycosylation: results deck</p>
 <div class="col" style="gap:32px">
@@ -1069,7 +1069,7 @@ body.qa #bar, body.qa #progress { display: none; } body.qa #stage { bottom: 0; }
 </div>
 <div class="card f1" style="gap:14px">
 <p class="chip arch">Open</p>
-<p class="sm"><b>Safety:</b> contraindicated pairs are not pushed down.</p>
+<p class="sm"><b>Safety:</b> the nutrient ranker does not push harmful pairs down.</p>
 <p class="sm"><b>CDG benefit:</b> the test used <span style="white-space:nowrap">non-CDG</span> disorders and no novel hit has disease data.</p>
 <p class="sm"><b>Library gaps:</b> sialic acid, glucosamine and nucleoside precursors cannot be ranked.</p>
 </div>
@@ -1341,8 +1341,8 @@ body.qa #bar, body.qa #progress { display: none; } body.qa #stage { bottom: 0; }
 <p class="sm">Literature-derived statements in the project, including the SLC35A2 figures, were taken as given. New prior-art grades come from abstracts read by a model, not a curator.</p>
 <p class="sm">TxGNN was not retrained, and the darapladib counts (24 of 51 against 25 of 52) were left unreconciled.</p>
 <p class="sm">Not completed: PMM2 chaperone docking (7 of 8 papers unobtainable). Not run: the production OREVID model, ULTRA, BioPathNet, and fly or worm screens.</p>
-<p class="sm">Pathway maps are routes in a model, checked on 32 textbook routes, not against measured flux.</p>
-<p class="sm">No wet-lab test: every hit is a hypothesis. The sealed test used <span style="white-space:nowrap">non-CDG</span> disorders, and its safety criterion is not met.</p>
+<p class="sm">Pathway maps are routes in a model, checked on 32 textbook routes, not against measured flux. Version 4 of the drug lists (28 Nov 2026) is a separate explorer and is not covered here.</p>
+<p class="sm">No wet-lab test: every hit is a hypothesis. The sealed test used <span style="white-space:nowrap">non-CDG</span> disorders, and the nutrient ranker does not meet its safety criterion (the drug stacks do, without gene-specific skill).</p>
 </div>
 </div>
 <p class="src">Review date 19 Nov 2026, updated 20 Nov 2026; sizes in decimal MB</p>
@@ -1417,12 +1417,12 @@ body.qa #bar, body.qa #progress { display: none; } body.qa #stage { bottom: 0; }
 </div>
 </div>
 <div id="progress"></div>
-<div id="bar" role="toolbar" aria-label="Slide controls">
+<nav aria-label="Slide controls"><div id="bar" role="toolbar" aria-label="Slide controls">
   <button id="prev" type="button" aria-label="Previous slide">&larr;</button><span id="count">1 / 76</span><button id="next" type="button" aria-label="Next slide">&rarr;</button>
   <select id="sections" aria-label="Jump to a section"></select>
   <button id="gridbtn" type="button" title="Overview (g)">Overview</button><button id="fs" type="button" title="Full screen (f)">Full screen</button>
   <span class="sp"></span><span class="hint">Arrow keys, space, g for overview, f for full screen; print for one slide per page</span>
-</div>
+</div></nav>
 <div id="live" class="sr" style="position:absolute;left:-9999px" aria-live="polite"></div>
 <script>
 (function () {

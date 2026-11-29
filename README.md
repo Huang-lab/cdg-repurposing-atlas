@@ -2,7 +2,7 @@
 
 The CDG Treatment Hypothesis Atlas: which software finds true treatments for congenital disorders of glycosylation (CDG), tested on data it never saw, and what its top hits for 198 CDG genes are worth.
 
-- **Status:** frozen for review (results of 20 to 22 Nov 2026).
+- **Status:** frozen for review (v3 results of 20 to 22 Nov 2026; v4 results of 28 Nov 2026).
 - **Use:** non-commercial research use only; hypotheses for the bench, not medical advice (see [Terms of use](#terms-of-use)).
 - **Review page:** [`standalone_reports/index.html`](standalone_reports/index.html), a static page that `vercel.json` serves (see [Review page](#review-page)).
 - **Contact:** Huang Lab ([github.com/Huang-lab](https://github.com/Huang-lab)); please open an issue for anything wrong or unclear.
@@ -12,31 +12,44 @@ Every lead in this repository is a hypothesis for the bench, never a recommendat
 
 ## Result in one paragraph
 
-One ranker passes the sealed external test in part.
+One v3 ranker passes the sealed external test in part.
 It ranks 1,572 nutrients, cofactors and metals for a gene from public annotation plus two base-rate priors, and on sealed block B it puts the true treatment of other metabolic disorders in its top 10 for 36% of covered pairs (a popularity table: 19%, chance: 0.6%).
 It fails the safety criterion: contraindicated pairs do not rank lower than treatments.
-No flux, target, graph, docking or proteomic method was validated and no drug-side ranker passes; their top CDG results are listed with their test numbers and are best read as menus.
+In v3, no flux, target, graph, docking or proteomic method was validated and no drug-side ranker passes; their top CDG results are listed with their test numbers and are best read as menus.
+In the separate v4 pipeline (`repurposing_v4/`), the drug side is narrowed to 4,355 items taken as approved human drugs and ranked by four new engines (metabolic network, target and chaperone match, pathway suppressor, paralog and transcript change) and a combined ranker with sign limits.
+v4 was scored once on a new sealed block C of 24 non-CDG disease clusters, but block C was not blind: its labels were written before the last edits of the engines, and comments in the frozen engine code name block C genes.
+The zero-prior combined ranker put the true drug in the top 10 for 10 of 43 covered pairs (23%; chance 0.2%) and passed the secondary endpoint registered in v3 (reciprocal rank against a popularity table) but not the primary one (mean percentile rank against that table).
+All 10 hits are drugs that act directly on the disease gene's own protein or its direct partner, and block C holds no metabolic disease, so it does not test the metabolic engine that supplies 156 of the 162 mechanistic CDG leads.
+Block B was already scored in v3, so in v4 it is a regression check: the stack with popularity priors passes the same secondary endpoint there (28% in the top 10 of 99 covered pairs), and no single ranker passes on both blocks.
+The v4 nutrient ranker separates contraindicated items on block B (`p = 0.000457`, against `0.547` for v3) but is not validated, and block C holds no nutrient treatment.
+v4 gives a mechanistic drug lead for 66 of the 198 CDG genes (v3: 10), but 105 of its 162 mechanistic rows come from the M1 and M2 rules of the metabolic engine, which hit a true treatment for 1.5% of the pairs they scored on other diseases, and 90% of its 1,647 drug rows are exploratory leads from an engine with no measurable skill.
+`repurposing_v4/CHANGES_FROM_V3.md` says what changed and what can be compared; `repurposing_v4/KNOWN_DEFECTS.md` says what is limited.
+The v3 atlas provides custom pathway maps, patient case-report reviews and the stronger nutrient baseline, so the two explorers are kept separate in [`standalone_reports/`](standalone_reports/).
 Nothing has been tested prospectively, at the bench or in patients.
-The atlas tab Confidence shows how much to trust a top hit of each method, ours and the one in its own paper, and which compound of a gene to weigh first.
+The atlas tab Confidence shows how much to trust a top hit of each v3 method, ours and the one in its own paper, and which compound of a gene to weigh first.
 
 ## Start here
 
 | If you want to | Open |
 | --- | --- |
 | Look up a gene | the landing page [`standalone_reports/index.html`](standalone_reports/index.html) or the atlas tab Start here: type a gene symbol or a disorder name |
-| Review the results | the atlas [`standalone_reports/CDG_treatment_hypothesis_atlas.html`](standalone_reports/CDG_treatment_hypothesis_atlas.html) and the deck [`standalone_reports/CDG_results_review.html`](standalone_reports/CDG_results_review.html) in a browser (both work offline) |
+| Review the v3 nutrient and pathway results | the atlas [`standalone_reports/CDG_treatment_hypothesis_atlas.html`](standalone_reports/CDG_treatment_hypothesis_atlas.html) and the deck [`standalone_reports/CDG_results_review.html`](standalone_reports/CDG_results_review.html) in a browser (both work offline) |
+| Read what changed from v3 to v4 and what is limited | [`repurposing_v4/CHANGES_FROM_V3.md`](repurposing_v4/CHANGES_FROM_V3.md) and [`repurposing_v4/KNOWN_DEFECTS.md`](repurposing_v4/KNOWN_DEFECTS.md) |
+| Explore v4 approved human drug leads | the companion explorer [`standalone_reports/CDG_v4_drug_repurposing_explorer.html`](standalone_reports/CDG_v4_drug_repurposing_explorer.html) and its scorecard [`standalone_reports/cdg_v4_method_scorecard.csv`](standalone_reports/cdg_v4_method_scorecard.csv) |
 | Know how much to trust a top hit | the atlas tab Confidence, and the card "Which compound to weigh first" on every gene page |
-| Know how each method works | [`repurposing_v3/METHODS.md`](repurposing_v3/METHODS.md) |
+| Know how each method works | [`repurposing_v3/METHODS.md`](repurposing_v3/METHODS.md) and [`repurposing_v4/METHODS.md`](repurposing_v4/METHODS.md) (plain English, with a glossary) |
+| Know what each column of the v4 tables means | [`repurposing_v4/TABLES.md`](repurposing_v4/TABLES.md) |
 | Find the source and version of a method, a database or a paper | [`repurposing_v3/REFERENCES.md`](repurposing_v3/REFERENCES.md) or the atlas tab Sources |
-| See what is wrong or limited | [`repurposing_v3/KNOWN_DEFECTS.md`](repurposing_v3/KNOWN_DEFECTS.md) |
-| Check a number or a verdict | the scorer output of every method in [`repurposing_v3/benchmark/results/`](repurposing_v3/benchmark/results/) |
+| See what is wrong or limited | [`repurposing_v3/KNOWN_DEFECTS.md`](repurposing_v3/KNOWN_DEFECTS.md) and [`repurposing_v4/KNOWN_DEFECTS.md`](repurposing_v4/KNOWN_DEFECTS.md) |
+| Check a number or a verdict | the scorer output of every method in [`repurposing_v3/benchmark/results/`](repurposing_v3/benchmark/results/) and [`repurposing_v4/benchmark/results/v4_confirmatory_scorecard.csv`](repurposing_v4/benchmark/results/v4_confirmatory_scorecard.csv) |
 | Use the tables | the CSV files in [`standalone_reports/`](standalone_reports/) |
 
 ## Layout
 
 ```
-standalone_reports/   the atlas, the results deck and their tables, and the landing page that Vercel serves
-repurposing_v3/       the package: methods, frozen protocols, sealed-test results, the builder of the atlas and the deck
+standalone_reports/   the v3 atlas and deck, the separate v4 approved-drug explorer, their CSV tables, and the landing page that Vercel serves
+repurposing_v3/       the v3 package: methods, frozen protocols, sealed-test results, the builder of the atlas and the deck
+repurposing_v4/       the v4 package: approved-drug and clean-nutrient engines, frozen pre-sealed-C protocol, one-shot sealed-C scorecard, and v4 explorer builder
 scripts/, tests/      the lab's hygiene checks and the manifest tool
 ```
 
@@ -58,6 +71,10 @@ On the machine that built them the outputs are byte-identical on repeat and from
 `bash benchmark/reproduce_N1.sh <python>` rebuilds the primary ranker and compares it with its frozen hash, and `python -I benchmark/harness/verify_freeze.py methods/<method>` checks every frozen protocol.
 The scoring of a ranker on a sealed block and the other reproduction steps are listed in `repurposing_v3/README.md` (Reproduce).
 
+For v4, from the repository root: `uv venv repurposing_v4/.venv --python 3.12`, install `repurposing_v4/requirements.lock.txt` with `--require-hashes`, then run `repurposing_v4/.venv/bin/python -I -m pytest -q repurposing_v4/tests`.
+`repurposing_v4/README.md` (Reproduce) has the rebuild of the v4 explorer and tables; the rebuild is byte-identical on the machine that built them.
+`python3 scripts/update_manifest.py --check` verifies the file manifests of both packages.
+
 ## Review page
 
 `vercel.json` serves `standalone_reports/` as a static site with no build step: `/` is `index.html`, which has a gene finder, and `/atlas` and `/deck` are short links to the two pages.
@@ -77,6 +94,7 @@ The Comparative Toxicogenomics Database (CTD) asks for citation, links to its da
 - No glycosylation biochemist has read the pathway maps, tiers and explanations; a language model read samples of them (`repurposing_v3/KNOWN_DEFECTS.md` item 31).
 - The weighing order of the compounds of a gene is a reading rule that was not tested (item 49).
 - The published numbers that the Confidence tab quotes were read from the full text (TxGNN) or from abstracts, a README and documentation (the others); the platform paper of MATRIX could not be read.
+- The v4 labels that are new in v4 (including all of sealed block C) were written by hand by the authors and were not independently re-checked against their sources (`repurposing_v4/KNOWN_DEFECTS.md`).
 - Five frozen configs (`repurposing_v3/benchmark/stack_v2/config_*.json`) and one frozen script still hold the build machine's scratch path, because their hashes are frozen.
 
 ## Conventions

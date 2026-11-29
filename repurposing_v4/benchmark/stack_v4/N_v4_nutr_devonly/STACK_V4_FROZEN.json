@@ -1,0 +1,57 @@
+{
+  "config": {
+    "name": "N_v4_nutr_devonly",
+    "library_dir": "repurposing_v4/shared/library_v4",
+    "library_id_col": "therapeutic_id",
+    "equivalence_file": "equivalence_v4.csv",
+    "libraries": [
+      "L_nutr_clean_v4"
+    ],
+    "score_universe_file": "repurposing_v4/shared/library_v4/mendelian_druggable_universe_v4.txt",
+    "max_listed_per_gene": 120,
+    "dev_truth": [
+      "repurposing_v4/benchmark/truth_v4/truth_v4_dev.csv"
+    ],
+    "signed_adjacency": "repurposing_v4/shared/library_v4/signed_adjacency_v4.csv.gz",
+    "signed_adjacency_id_col": "therapeutic_id",
+    "methods": [
+      {
+        "name": "cofactors_v2_on_v4",
+        "scores": "repurposing_v4/methods/nutrients_v4/cofactors_v2_on_v4/scores_long.csv.gz",
+        "scope": "repurposing_v4/methods/nutrients_v4/cofactors_v2_on_v4/scope.json"
+      },
+      {
+        "name": "metabolic_v2_on_v4",
+        "scores": "repurposing_v4/methods/nutrients_v4/metabolic_v2_on_v4/scores_long.csv.gz",
+        "scope": "repurposing_v4/methods/nutrients_v4/metabolic_v2_on_v4/scope.json",
+        "drop_nonpositive_when_no_unlisted": true
+      }
+    ],
+    "folds": 8,
+    "prior_popularity_max_weight": 0.8,
+    "C_grid": [
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "lambda_safe_grid": [
+      1.0,
+      3.0
+    ],
+    "lambda_contra_ratio": 0.5,
+    "seed": 20261128
+  },
+  "files": {
+    "scores_long.csv.gz": "7ea581fc0d427644918c56c55e319ca127dd3799a7a2634fb56df4ff23e76ec6",
+    "scores_gene_specific.csv.gz": "8c990cf60045e26b391303ea0948844b9272787d2f1d32eeee95cd66acae2bcd",
+    "scope.json": "078b057e60f13df87f3926f79872af44ac5240177e8ab50b8e39cc885c69841b",
+    "universe_genes.txt": "72cedf8d4fe9b1f1faa882d2caa2a8dad26f0ceb1b7d68d23243a2eb086c5e08",
+    "coefficients.csv": "0305bdedee6d715d8afc3f28dab6c5251e4d2da8e89b892f16ebe15ee419b062"
+  },
+  "inputs": {
+    "cofactors_v2_on_v4": "19039c6fedf258f1c73695780dc49bc8721719be6c4edd1a8ce0443d62ef4f27",
+    "metabolic_v2_on_v4": "b08cc642c6a0513aad045764c01e81924d95f8bd3ddae9e29c67eafc2df6201b"
+  }
+}

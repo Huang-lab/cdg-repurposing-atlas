@@ -6,6 +6,7 @@
   "outputDirectory": "standalone_reports",
   "rewrites": [
     { "source": "/atlas", "destination": "/CDG_treatment_hypothesis_atlas.html" },
+    { "source": "/drugs", "destination": "/CDG_v4_drug_repurposing_explorer.html" },
     { "source": "/deck", "destination": "/CDG_results_review.html" }
   ],
   "headers": [

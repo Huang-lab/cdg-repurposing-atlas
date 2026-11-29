@@ -1,0 +1,46 @@
+{
+  "config": {
+    "library_dir": "repurposing_v3/shared/library_v2",
+    "libraries": [
+      "L_nutr"
+    ],
+    "dev_truth": [
+      "repurposing_v3/shared/truth_v2_dev.csv"
+    ],
+    "methods": [
+      {
+        "name": "cofactors_v2",
+        "scores": "repurposing_v3/methods/cofactors_v2/results/scores_long.csv.gz",
+        "scope": "repurposing_v3/methods/cofactors_v2/results/scope.json",
+        "drop_nonpositive_when_no_unlisted": true
+      }
+    ],
+    "signed_adjacency": "repurposing_v4/shared/library_v4/signed_adjacency_v4.csv.gz",
+    "signed_adjacency_id_col": "v3_id",
+    "C_grid": [
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "lambda_safe_grid": [
+      1.0,
+      3.0,
+      6.0
+    ],
+    "lambda_contra_ratio": 0.5,
+    "folds": 8,
+    "seed": 20261119
+  },
+  "files": {
+    "scores_long.csv.gz": "137e5cfe255cbf141eb8594cfc59ea7fe13b3470bede76efe9a2c759e01cafce",
+    "scores_gene_specific.csv.gz": "a727eab6c6c6354dfd349511fb4a42caadb7f75ad58252ba0447e74329ebce27",
+    "scope.json": "9b41c9346c3afd4425fcaefaf1b9d5bd4da6c4ab5f995cc53a5cbcb310028df7",
+    "universe_genes.txt": "567ef662aeebc74b3297a5188061ff93c07f45a4e5f42c307c257320c72b1abe",
+    "coefficients.csv": "8607013ed676eef2bea5ee6c598c3fe43825e439f69152a74c73b334ec078324"
+  },
+  "inputs": {
+    "cofactors_v2": "ccd0d1e16b54154f3bc52ce462925da85d9cbb3d9852ab5d037bc074a77a6eb9"
+  }
+}

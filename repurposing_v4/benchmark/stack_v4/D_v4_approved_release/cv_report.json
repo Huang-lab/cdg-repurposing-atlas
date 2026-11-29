@@ -1,0 +1,145 @@
+{
+  "best_key": "C=0.1,ls=1.0",
+  "best_cv": {
+    "C": 0.1,
+    "lambda_safe": 1.0,
+    "n_pos": 471,
+    "n_con": 149,
+    "mpr": 0.14392149980133628,
+    "mpr_cluster_balanced": 0.1489482987698102,
+    "top10": 0.2908704883227176,
+    "contra_mpr": 0.7222416569706963,
+    "safety_auc_con_gt_pos": 0.8880434317958363
+  },
+  "cv_grid": {
+    "C=0.1,ls=1.0": {
+      "C": 0.1,
+      "lambda_safe": 1.0,
+      "n_pos": 471,
+      "n_con": 149,
+      "mpr": 0.14392149980133628,
+      "mpr_cluster_balanced": 0.1489482987698102,
+      "top10": 0.2908704883227176,
+      "contra_mpr": 0.7222416569706963,
+      "safety_auc_con_gt_pos": 0.8880434317958363
+    },
+    "C=0.1,ls=3.0": {
+      "C": 0.1,
+      "lambda_safe": 3.0,
+      "n_pos": 471,
+      "n_con": 149,
+      "mpr": 0.1721202902684032,
+      "mpr_cluster_balanced": 0.16588172350630592,
+      "top10": 0.2781316348195329,
+      "contra_mpr": 0.7735827830388583,
+      "safety_auc_con_gt_pos": 0.8949899542598213
+    },
+    "C=0.3,ls=1.0": {
+      "C": 0.3,
+      "lambda_safe": 1.0,
+      "n_pos": 471,
+      "n_con": 149,
+      "mpr": 0.1506716783549182,
+      "mpr_cluster_balanced": 0.16174750549874387,
+      "top10": 0.2929936305732484,
+      "contra_mpr": 0.7542576225737601,
+      "safety_auc_con_gt_pos": 0.8940993744567464
+    },
+    "C=0.3,ls=3.0": {
+      "C": 0.3,
+      "lambda_safe": 3.0,
+      "n_pos": 471,
+      "n_con": 149,
+      "mpr": 0.210211802330825,
+      "mpr_cluster_balanced": 0.22982797330580607,
+      "top10": 0.2908704883227176,
+      "contra_mpr": 0.7736444262939304,
+      "safety_auc_con_gt_pos": 0.8836047820573106
+    },
+    "C=1.0,ls=1.0": {
+      "C": 1.0,
+      "lambda_safe": 1.0,
+      "n_pos": 471,
+      "n_con": 149,
+      "mpr": 0.16970536830789706,
+      "mpr_cluster_balanced": 0.1709877783932545,
+      "top10": 0.29723991507430997,
+      "contra_mpr": 0.7604866734987941,
+      "safety_auc_con_gt_pos": 0.8884495361860386
+    },
+    "C=1.0,ls=3.0": {
+      "C": 1.0,
+      "lambda_safe": 3.0,
+      "n_pos": 471,
+      "n_con": 149,
+      "mpr": 0.22838014727928213,
+      "mpr_cluster_balanced": 0.2521201232276844,
+      "top10": 0.2951167728237792,
+      "contra_mpr": 0.7803465892016429,
+      "safety_auc_con_gt_pos": 0.8814816398067798
+    },
+    "C=3.0,ls=1.0": {
+      "C": 3.0,
+      "lambda_safe": 1.0,
+      "n_pos": 471,
+      "n_con": 149,
+      "mpr": 0.19630631750605132,
+      "mpr_cluster_balanced": 0.214438899047453,
+      "top10": 0.2929936305732484,
+      "contra_mpr": 0.7670177763736814,
+      "safety_auc_con_gt_pos": 0.8840180110859374
+    },
+    "C=3.0,ls=3.0": {
+      "C": 3.0,
+      "lambda_safe": 3.0,
+      "n_pos": 471,
+      "n_con": 149,
+      "mpr": 0.2306836713054034,
+      "mpr_cluster_balanced": 0.25603045226019,
+      "top10": 0.2951167728237792,
+      "contra_mpr": 0.7930004083865649,
+      "safety_auc_con_gt_pos": 0.8839325154248422
+    },
+    "C=10.0,ls=1.0": {
+      "C": 10.0,
+      "lambda_safe": 1.0,
+      "n_pos": 471,
+      "n_con": 149,
+      "mpr": 0.20799481280515597,
+      "mpr_cluster_balanced": 0.22688421466733444,
+      "top10": 0.28662420382165604,
+      "contra_mpr": 0.767445426455744,
+      "safety_auc_con_gt_pos": 0.8792801265335785
+    },
+    "C=10.0,ls=3.0": {
+      "C": 10.0,
+      "lambda_safe": 3.0,
+      "n_pos": 471,
+      "n_con": 149,
+      "mpr": 0.23072121021545872,
+      "mpr_cluster_balanced": 0.2561638465946332,
+      "top10": 0.28874734607218683,
+      "contra_mpr": 0.7930712981298979,
+      "safety_auc_con_gt_pos": 0.883312671881902
+    }
+  },
+  "n_train_genes": 232,
+  "n_clusters": 150,
+  "features": [
+    "metabolic_drug_v4:excess_pos",
+    "metabolic_drug_v4:excess_neg",
+    "target_chaperone_v4:excess_pos",
+    "target_chaperone_v4:excess_neg",
+    "suppressor_drug_v4:excess_pos",
+    "suppressor_drug_v4:excess_neg",
+    "paralog_tx_v4:excess_pos",
+    "paralog_tx_v4:excess_neg",
+    "sadj:product",
+    "sadj:cofactor_transport",
+    "sadj:substrate_only",
+    "sadj:pathway_substrate",
+    "sadj:unsigned_only",
+    "prior:popularity",
+    "prior:contraindicated"
+  ]
+}

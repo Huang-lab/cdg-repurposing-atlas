@@ -12,9 +12,17 @@ import pytest
 ATLAS = Path(__file__).resolve().parent.parent
 REPO = ATLAS.parent.parent
 SITE = REPO / "standalone_reports"
+V4_ATLAS = REPO / "repurposing_v4" / "atlas_v4"
 EM_DASH = chr(0x2014)
 here = pytest.mark.skipif(not (REPO / "vercel.json").exists(), reason="the package is used without its repository")
 SERVED = ["CDG_treatment_hypothesis_atlas.html", "CDG_results_review.html", "cdg_nutrient_leads.csv", "cdg_other_methods_top_results.csv", "cdg_sources.csv", "cdg_method_confidence.csv", "cdg_compound_weights.csv"]
+SERVED_V4 = [
+    "CDG_v4_drug_repurposing_explorer.html",
+    "cdg_198_approved_drug_hypotheses_v4.csv",
+    "cdg_198_clean_nutrient_hypotheses_v4.csv",
+    "cdg_198_per_gene_summary_v4.csv",
+    "cdg_v4_method_scorecard.csv",
+]
 
 
 @here
@@ -22,6 +30,12 @@ SERVED = ["CDG_treatment_hypothesis_atlas.html", "CDG_results_review.html", "cdg
 @pytest.mark.parametrize("name", SERVED)
 def test_standalone_reports_equal_the_atlas_dist(name):
     assert (SITE / name).read_bytes() == (ATLAS / "dist" / name).read_bytes(), f"{name}: copy the file of atlas/dist to standalone_reports after a rebuild"
+
+
+@here
+@pytest.mark.parametrize("name", SERVED_V4)
+def test_standalone_v4_reports_equal_atlas_v4(name):
+    assert (SITE / name).read_bytes() == (V4_ATLAS / name).read_bytes(), f"{name}: copy the file of repurposing_v4/atlas_v4 to standalone_reports after a rebuild"
 
 
 @here
@@ -43,7 +57,7 @@ def test_landing_page_links_exist_and_its_numbers_are_the_decks_and_the_atlas():
     assert 'name="robots" content="noindex, nofollow"' in html and EM_DASH not in html
     assert not re.search(r"<script[^>]+src=|<link[^>]+href=|src=\"http", html), "the landing page needs nothing outside itself (its one script is inline)"
     local = {m for m in re.findall(r'href="((?![a-z]+:)[^"#]+)', re.sub(r"<script>.*?</script>", "", html, flags=re.S))}   # the links of the markup, not the strings of the script
-    assert set(SERVED) <= local, "the landing page links the two pages and the five tables"
+    assert set(SERVED + SERVED_V4) <= local, "the landing page links the v3 and v4 pages and tables"
     for name in local:
         assert (SITE / name).exists(), name
     deck = json.loads((ATLAS / "deck" / "deck.json").read_text(encoding="utf-8"))
@@ -64,8 +78,8 @@ def test_the_root_readme_names_files_that_exist():
 
 @here
 def test_only_the_intended_files_are_served():
-    """Everything in the site folder is public once it is deployed: the landing page, the two pages, the five tables and robots.txt, nothing else."""
-    assert sorted(p.name for p in SITE.iterdir()) == sorted(SERVED + ["index.html", "robots.txt"])
+    """Everything in the site folder is public once it is deployed: the landing page, the v3 and v4 pages and tables and robots.txt, nothing else."""
+    assert sorted(p.name for p in SITE.iterdir()) == sorted(SERVED + SERVED_V4 + ["index.html", "robots.txt"])
 
 
 @here
@@ -91,5 +105,5 @@ def test_the_atlas_opens_on_a_start_page_for_first_time_visitors():
 
 @here
 def test_the_terms_of_use_are_stated_where_a_visitor_and_a_reader_look():
-    for path in (SITE / "index.html", REPO / "README.md"):
+    for path in (SITE / "index.html", REPO / "README.md", SITE / "CDG_v4_drug_repurposing_explorer.html", REPO / "repurposing_v4" / "README.md"):
         assert "non-commercial research use only" in path.read_text(encoding="utf-8").lower(), path
