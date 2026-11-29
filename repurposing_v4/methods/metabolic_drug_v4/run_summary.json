@@ -1,0 +1,23 @@
+{
+  "method": "metabolic_drug_v4",
+  "built_utc": "2026-11-28T18:12:46Z",
+  "n_universe_genes": 20012,
+  "n_scored_pairs": 34308,
+  "n_positive_pairs": 33973,
+  "n_negative_substrate_pairs": 335,
+  "n_genes_with_positive_drug": 2566,
+  "cdg198_genes_with_positive_approved_drug": 88,
+  "cdg198_positive_rows": 290,
+  "cdg198_by_layer": {
+    "M1_humangem_substrate_reduction": 159,
+    "M3_reactome_pathway_metabolite": 47,
+    "M1_reactome_pathway_inhibitor": 38,
+    "M3_approved_product_or_cofactor": 19,
+    "M2_humangem_branch_shunt": 18,
+    "M4_cdg_gapfill_glycan_erqc": 4,
+    "M3_cdg_gapfill_intracellular_donor": 2,
+    "M2_cdg_gapfill_activator_catabolism": 2,
+    "M2_cdg_gapfill_precursor_catabolism": 1
+  },
+  "sha256_scores": "50f05b78a0e65c1202faba5a1b6222468352c1ab7d35a03bdf0764bc4cdb092b"
+}

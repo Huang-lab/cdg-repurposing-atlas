@@ -1,0 +1,33 @@
+{
+  "built_utc": "2026-11-28T00:00:00Z",
+  "non_commercial_notice": "For non-commercial research use only. Every lead is a hypothesis for bench testing and never a clinical recommendation.",
+  "counts": {
+    "cdg_total_genes": 198,
+    "cdg_genes_with_v4_approved_drug": 166,
+    "cdg_genes_with_v4_mechanistic_approved_drug": 66,
+    "cdg_genes_with_v4_exploratory_only_approved_drug": 100,
+    "cdg_genes_with_v4_clean_nutrient": 110,
+    "cdg_genes_with_any_v4_hypothesis": 180,
+    "cdg_genes_with_v3_mech_drug_lead": 10,
+    "track_a_rows": 1647,
+    "track_b_rows": 261,
+    "quarantined_biochemical_defects": 73,
+    "track_a_tier_ab_rows": 162,
+    "track_a_tier_ab_rows_from_metabolic_engine": 156,
+    "track_a_tier_ab_rows_from_m1_m2_layers": 105,
+    "track_a_rows_without_chembl_approval_record": 371,
+    "library_rows_excluded_from_cdg_tables": {
+      "stereoisomer_match_only": 96,
+      "not_a_human_medicine": 27,
+      "flagged_withdrawn_by_chembl": 138,
+      "cytotoxic_immunosuppressant_or_withdrawn_by_rule": 356
+    }
+  },
+  "sha256": {
+    "cdg_198_approved_drug_hypotheses_v4.csv": "82854461a78d05077b7800ed2b3b26e32c3435c096b8e1a95c7e58a3fd486767",
+    "cdg_198_clean_nutrient_hypotheses_v4.csv": "91776cf7381f5944a29704c064453897e00f4f4547783035173009c1e09650cc",
+    "cdg_198_per_gene_summary_v4.csv": "835a95d0eff3da2c646c4bf64b4ebe6c87e1e1bee561701f79dd3d3e5ffcbe40",
+    "cdg_v4_method_scorecard.csv": "dc122bf1192dc526f52588e0ba061ab6060b6b69e029777ff39a2647cec4a472",
+    "CDG_v4_drug_repurposing_explorer.html": "4474d8c8994a5ff4e061cba730ee7971131d286dfac5af15f998a7c8bfc7e796"
+  }
+}

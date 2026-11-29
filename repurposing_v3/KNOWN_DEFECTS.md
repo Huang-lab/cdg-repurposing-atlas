@@ -15,7 +15,9 @@ Each item says what was wrong or missing, what it affects, and what was done.
 4. Mechanism classes are unevenly covered: substrate reduction and detox are nearly invisible to the nutrient ranker (0 of 4 and 0 of 5 in the top 10 on block B).
 5. The ubiquinone items (seven CoQ-pathway genes) contribute 7 of the 32 top-10 recoveries on block B.
    The gene-specific gain survives dropping the two most influential clusters (+0.036), so the result does not rest on them, but the recall figure is higher than it would be without them.
-6. G5 (safety) is not met by any ranker: contraindicated pairs rank as high as treatments.
+6. On block B, G5 (safety) is not met by any of the three nutrient rankers (N1, N2, N3: Mann-Whitney p = 0.55, 0.15 and 0.48): contraindicated pairs rank as high as treatments.
+   The two drug stacks D1 and D2 do meet it (p = 2.4e-05 and 0.000286, 41 contraindicated pairs), although neither passes the skill gate (`stack_v2_D*_sealedB_summary.md`).
+   This item said "not met by any ranker" until 28 Nov 2026; the result files above are the evidence for the correction.
 
 7a. The stacked ranker standardises very sparse method features (the flux model lists items for a few genes only), so a tiny learned weight can become a large penalty: trained on dev only, the flux features have a slightly negative weight and push the known CDG enzyme bypasses (MPI mannose, PGM1 galactose, GFUS fucose, CAD uridine) to the bottom of 1,572 items.
     Block B's N3 avoided this only because the 33 CDG rows were in its training set.

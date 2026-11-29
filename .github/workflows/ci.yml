@@ -1,8 +1,9 @@
 name: CI
 
-# Hygiene runs on every push. The package job checks the scorer tests, every frozen-protocol hash and the file manifest.
-# The atlas job lints and tests the maintained code (the atlas and deck builder). The byte-identical rebuild of the atlas is checked by hand
-# (repurposing_v3/README.md, Reproduce), because floating-point results of the pinned environment are only guaranteed on the machine that built them.
+# Hygiene runs on every push. The package job checks the v3 scorer tests, every v3 frozen-protocol hash and the v3 file manifest.
+# The v4 job checks the v4 tests (which include the hash check of the 31 files frozen before sealed block C was scored and of the sealed truth file), the v4 file manifest and the copies of the v4 explorer and tables in standalone_reports/.
+# The atlas job lints and tests the maintained code (the atlas and deck builder). The byte-identical rebuild of the atlas and of the v4 explorer is checked by hand
+# (repurposing_v3/README.md, Reproduce; repurposing_v4/README.md, Reproduce), because floating-point results of the pinned environment are only guaranteed on the machine that built them.
 
 on:
   push:
@@ -71,11 +72,28 @@ jobs:
         working-directory: repurposing_v3
         run: python -I -m pytest -q atlas/tests
 
+  v4:
+    name: v4 package (tests, frozen hashes, manifest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: repurposing_v4/requirements.lock.txt
+      - name: Install the pinned environment of v4
+        run: python -m pip install --require-hashes -r repurposing_v4/requirements.lock.txt
+      - name: v4 tests (frozen hashes, sealed truth, scorecard, explorer and tables)
+        run: python -I -m pytest -q repurposing_v4/tests
+      - name: v4 file manifest (every file listed, every hash equal)
+        run: python scripts/update_manifest.py --check --package repurposing_v4
+
   ci-ok:
     # One status check for branch protection: red when a job failed or was cancelled.
     name: CI OK
     if: always()
-    needs: [hygiene, package, atlas]
+    needs: [hygiene, package, v4, atlas]
     runs-on: ubuntu-latest
     steps:
       - name: Check results

@@ -1,0 +1,16 @@
+feature,weight,bound_lo,bound_hi
+metabolic_drug_v4:excess_pos,0.6824836699441357,0.0,+inf
+metabolic_drug_v4:excess_neg,-5.714055899062915e-05,-inf,0.0
+target_chaperone_v4:excess_pos,0.5066416444902024,0.0,+inf
+target_chaperone_v4:excess_neg,-0.11607184247851288,-inf,0.0
+suppressor_drug_v4:excess_pos,0.07868891074311306,0.0,+inf
+suppressor_drug_v4:excess_neg,0.0,-inf,0.0
+paralog_tx_v4:excess_pos,0.025888989192097662,0.0,+inf
+paralog_tx_v4:excess_neg,0.0,-inf,0.0
+sadj:product,0.11341809256259933,0.0,+inf
+sadj:cofactor_transport,0.23097008337002584,0.0,+inf
+sadj:substrate_only,0.0,-inf,0.0
+sadj:pathway_substrate,-2.598848097555585e-05,-inf,0.0
+sadj:unsigned_only,0.04435658114586284,-0.5,0.5
+prior:popularity,0.8,0.0,0.8
+prior:contraindicated,-0.502247897063995,-inf,0.0

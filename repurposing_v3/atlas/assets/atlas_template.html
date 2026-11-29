@@ -9,7 +9,7 @@
 /*FONTS*/
 /*MAPCSS*/
 :root {
-  --bg: #F5F3EC; --panel: #FBFAF6; --panel-2: #ECE8DC; --ink: #14232F; --muted: #4A5865; --line: #D8D3C4; --accent: #1F6C8C; --accent-ink: #F5F3EC; --warn: #A9500C;
+  --bg: #F5F3EC; --panel: #FBFAF6; --panel-2: #ECE8DC; --ink: #14232F; --muted: #4A5865; --line: #D8D3C4; --accent: #1F6C8C; --accent-ink: #F5F3EC; --warn: #A24B0B;
   --soft: #D6E6EE; --weak: #E8E3D4; --tierA: #1F6C8C; --tierB: #8FB7C8; --tierC: #B9B4A5; --tierD: #E3C9A6; --tierE: #D8D3C4;
   --mp-ink: #14232F; --mp-muted: #4A5865; --mp-line: #8A94A0; --mp-warn: #A9500C; --mp-supp-bg: #1F6C8C; --mp-supp-fg: #F5F3EC; --mp-met-bg: #FBFAF6; --mp-target-bg: #D6E6EE; --mp-gene-bg: #FBEFE2; --mp-out-bg: #ECE8DC;
   --font-display: 'EB Garamond', Georgia, 'Times New Roman', serif;
@@ -503,7 +503,7 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
     if (C) ways.push(['Check how far to trust it', 'Every method was tested on treatments it never saw, and only one passed in part. This tab sets each method\'s test results beside the ones its own authors report.', 'confidence', 'Open the confidence tab']);
     var elev = ['E5', 'E4', 'E3', 'E2', 'E1', 'E0'].map(function (k) { return '<li><b>' + k + '</b> ' + esc(ELEVEL[k] || '') + '</li>'; }).join('');
     var tested = '<p>The known treatments of other, non-CDG treatable inherited disorders were hidden from every method. Each method was frozen first and then scored once, and counts as useful only if it beats a simple table of what usually works.</p>' +
-      (t10 ? '<p style="margin-top:8px">Only the nutrient and cofactor ranker did, in part: its top 10 held the true treatment for ' + Math.round(100 * t10.r) + '% of the cases it could score, against ' + Math.round(100 * t10.pop) + '% for the simple table. It has not been tested on CDG itself, and it does not rank harmful pairs below true treatments. The drug-side methods did not pass.</p>' : '') +
+      (t10 ? '<p style="margin-top:8px">Only the nutrient and cofactor ranker did, in part: its top 10 held the true treatment for ' + Math.round(100 * t10.r) + '% of the cases it could score, against ' + Math.round(100 * t10.pop) + '% for the simple table. It has not been tested on CDG itself, and it does not rank harmful pairs below true treatments (the two drug stacks do, but neither knows the gene better than chance). The drug-side methods did not pass.</p>' : '') +
       '<p class="small muted" style="margin-top:8px">' + (C ? '<a href="#/confidence">The test results of every method</a> &middot; ' : '') + '<a href="#/how">How the ranker works</a></p>';
     var onPage = '<ul class="plain"><li>The gene and its disorder: what the protein does, where it acts, how it is inherited, and links to its records (HGNC, UniProt, OMIM and others).</li>' +
       '<li>A card, Which compound to weigh first, that orders the compounds of the gene by how much weight each can bear.</li>' + (OM ? '<li>The top results of the other methods for that gene, each with its sealed-test verdict.</li>' : '') +
@@ -518,7 +518,7 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
       ['Sealed test', 'A test on treatments that the methods had never seen: they were kept from every method until it was frozen. Passing means beating a simple baseline.'],
       ['Popularity table', 'The baseline: compounds ranked by how often they treat other disorders.'],
       ['Nutrient ranker', 'The one method that passed the sealed test in part. It ranks ' + (sealed ? fmt(sealed.lib) : 'about 1,500') + ' nutrients, cofactors and minerals for a gene from public annotation.'],
-      ['Contraindicated pair', 'A compound known to harm people with that disorder. The ranker does not place these below true treatments, so read its output as a menu, not a verdict.']
+      ['Contraindicated pair', 'A compound known to harm people with that disorder. The nutrient ranker does not place these below true treatments, so read its output as a menu, not a verdict.']
     ];
     var h = '<div class="starttop"><div class="card hero"><h2>What this is</h2>' +
       '<p>Congenital disorders of glycosylation (CDG) are rare inherited conditions in which cells build the sugar chains of their proteins and lipids incorrectly. For each of ' + M.genes + ' CDG genes this atlas lists nutrients, cofactors, minerals and drugs that computer methods propose might help, says why each is listed and how it could reach the defect, and shows how much weight it can bear.</p>' +
@@ -529,6 +529,7 @@ footer.foot { color: var(--muted); font-size: 13px; padding: 18px 0 34px; border
       '<p class="small muted" style="margin-top:12px">Prior art grades the published work on the same compound and gene:</p><ul class="elevels">' + elev + '</ul></div>' +
       '<div class="stack"><div class="card"><h3>How it was tested</h3>' + tested + '</div><div class="card"><h3>What a gene page shows</h3>' + onPage + '</div></div></div>';
     h += '<div class="card"><h3>Glossary</h3><dl class="gloss">' + gloss.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></div>';
+    h += '<div class="card"><h3>Later work: the approved-drug explorer (version 4)</h3><p class="muted">A second, separate page ranks drugs that are already approved for people. It uses a smaller drug list, four newer drug methods and a new test block, and it was corrected after an independent review on 28 November 2026. Its tests are separate from the ones on this page, so do not mix their numbers. Two points from that review matter here: the two drug stacks tested in this atlas (D1 and D2) do rank harmful drugs below true treatments, although neither knows the gene better than chance, and the nutrient ranker is the one that does not.</p><a class="go" href="CDG_v4_drug_repurposing_explorer.html">Open the drug explorer</a></div>';
     h += '<div class="card"><h3>All sections</h3><ul class="guide">' + guideItems().map(function (x) { return '<li><a href="#/' + x[0] + '"><b>' + x[1] + '</b></a>: ' + x[2] + '</li>'; }).join('') + '</ul></div>';
     $('p-start').innerHTML = h;
     $('stform').addEventListener('submit', function (e) {

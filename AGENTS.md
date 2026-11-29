@@ -10,17 +10,22 @@ Add no agent as co-author unless the person who asked for the change says so.
 
 ## What is here
 
-`repurposing_v3/` is the package: the methods, their frozen protocols, the sealed-test results and the builder of the atlas and the deck (`atlas/`).
-`standalone_reports/` holds the built pages and tables, and the page that Vercel serves (`vercel.json`, `index.html`).
+`repurposing_v3/` is the v3 package: the nutrient and baseline methods, their frozen protocols, the sealed-test results and the builder of the pathway atlas and the deck (`atlas/`).
+`repurposing_v4/` is the v4 approved-human-drug and clean-nutrient package: its pre-sealed-C freeze record (`benchmark/PROTOCOL_FROZEN_V4.json`), one-shot sealed-C confirmatory scorecard (`benchmark/results/v4_confirmatory_scorecard.csv`) and companion explorer builder (`atlas_v4/`).
+`standalone_reports/` holds the built pages and tables from both packages (kept separate so the v3 pathway/literature atlas and the v4 approved-drug explorer complement each other), and the page that Vercel serves (`vercel.json`, `index.html`).
 Everything in `standalone_reports/` is public once it is deployed, so a test lists the files that may be there; put nothing else in it.
 The work is for non-commercial research use only: keep that statement on the landing page, in the footer of the atlas and in the README.
-`repurposing_v3/README.md` is the index of the package, `METHODS.md` says how every method works and `KNOWN_DEFECTS.md` lists the limits.
+`repurposing_v3/README.md` is the index of the v3 package, `METHODS.md` says how every v3 method works and `KNOWN_DEFECTS.md` lists the limits.
+The libraries and benchmark scores of v4 keep every drug; the exclusion policy of the CDG drug table (oncology and immunosuppressant classes, withdrawn, non-human and skeleton-only entries) lives in `repurposing_v4/atlas_v4/build_atlas_v4.py` and is described in `repurposing_v4/METHODS.md` section 4.
+`repurposing_v4/benchmark/harness/layer_hit_rates.py` reads only the development and block B labels; never point it at block C.
+`repurposing_v4/README.md` is the index of the v4 package, with `CHANGES_FROM_V3.md` (what changed), `METHODS.md` (how it works, in plain English), `TABLES.md` (what each column means) and `KNOWN_DEFECTS.md` (the limits).
 
 ## Frozen files: do not edit
 
-A file named by a freeze record is hash-checked: `repurposing_v3/benchmark/B_FREEZE.json`, each `methods/*/PROTOCOL_FROZEN.json` and `shared/SEALED_HASHES.txt`.
+A file named by a freeze record is hash-checked: `repurposing_v3/benchmark/B_FREEZE.json`, each `methods/*/PROTOCOL_FROZEN.json`, `shared/SEALED_HASHES.txt`, `repurposing_v4/benchmark/PROTOCOL_FROZEN_V4.json` and `repurposing_v4/shared/SEALED_C_HASHES.txt`.
 From `repurposing_v3/`, `python -I benchmark/harness/verify_freeze.py methods/<method>` must keep reporting 0 mismatches.
-Everything else under `repurposing_v3/` may be edited; run `python3 scripts/update_manifest.py` afterwards, because `MANIFEST.sha256` lists every file.
+Everything else under `repurposing_v3/` and `repurposing_v4/` may be edited; run `python3 scripts/update_manifest.py` afterwards, because each package's `MANIFEST.sha256` lists every file.
+Never re-score `sealed_C`: `repurposing_v4/benchmark/freeze_and_score_sealed_C.py` skips a block C result that exists, and the scorecard can be rewritten from the stored outputs with `--scorecard-only`.
 No line-ending conversion is allowed (`.gitattributes`): 71 files have CRLF line endings and their hashes are frozen.
 
 ## Rebuild and check
@@ -32,7 +37,18 @@ PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1795132800 PY=atlas/.venv/bin/python bash atl
 atlas/.venv/bin/python -I -m pytest -q atlas/tests
 ```
 
-From the repository root: `ruff check .`, `bash scripts/check_hygiene.sh` and `python3 scripts/update_manifest.py --check`.
+From the repository root: `ruff check .`, `bash scripts/check_hygiene.sh` (it checks tracked files only, so run it again after `git add`) and `python3 scripts/update_manifest.py --check`.
+
+For v4, from the repository root (`repurposing_v4/.venv` comes from `repurposing_v4/requirements.lock.txt`, see `repurposing_v4/README.md`):
+
+```sh
+repurposing_v4/.venv/bin/python -I -m pytest -q repurposing_v4/tests
+PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1795824000 repurposing_v4/.venv/bin/python -I repurposing_v4/atlas_v4/build_atlas_v4.py
+cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
+```
+
+After a v4 rebuild, run `python3 scripts/update_manifest.py`; a test fails when a page, a table and the data disagree.
+When a document of `repurposing_v4/` quotes a number, a test compares it with the scorecard; change the document and the scorecard together.
 `atlas/.venv` comes from `atlas/requirements.lock.txt` (`uv venv atlas/.venv --python 3.12 && uv pip install --python atlas/.venv/bin/python --require-hashes -r atlas/requirements.lock.txt`).
 After a rebuild copy the two HTML pages and the five CSV tables of `atlas/dist/` to `standalone_reports/`; a test fails when a page, a table and the data disagree.
 

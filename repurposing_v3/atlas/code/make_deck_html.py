@@ -190,16 +190,16 @@ page = f"""<!doctype html>
 <style>{viewer}</style>
 </head>
 <body>
-<div id="stage">
+<div id="stage" role="main" aria-label="Slides">
 {chr(10).join(frames)}
 </div>
 <div id="progress"></div>
-<div id="bar" role="toolbar" aria-label="Slide controls">
+<nav aria-label="Slide controls"><div id="bar" role="toolbar" aria-label="Slide controls">
   <button id="prev" type="button" aria-label="Previous slide">&larr;</button><span id="count">1 / {len(order)}</span><button id="next" type="button" aria-label="Next slide">&rarr;</button>
   <select id="sections" aria-label="Jump to a section"></select>
   <button id="gridbtn" type="button" title="Overview (g)">Overview</button><button id="fs" type="button" title="Full screen (f)">Full screen</button>
   <span class="sp"></span><span class="hint">Arrow keys, space, g for overview, f for full screen; print for one slide per page</span>
-</div>
+</div></nav>
 <div id="live" class="sr" style="position:absolute;left:-9999px" aria-live="polite"></div>
 <script>{js}</script>
 </body>
