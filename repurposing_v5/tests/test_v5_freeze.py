@@ -68,7 +68,7 @@ def test_the_freeze_needs_every_required_file_and_names_the_real_inputs():
                    "repurposing_v5/atlas_v5/ordering_v5.py", "repurposing_v4/shared/SEALED_C_HASHES.txt", "repurposing_v5/methods/metabolic_drug_v5/scores_long.csv.gz", "repurposing_v5/benchmark/freeze_and_score_sealed_D.py"):
         assert needle in paths, needle
     assert not any("__pycache__" in p or p.endswith("run_summary.json") for p in paths)
-    assert not any("sealed_D" in p.lower() for p in paths), "block D does not exist at the freeze"
+    assert not any(("/sealed_d/" in p.lower() or "truth_v5_sealed_d" in p.lower() or "sealed_d_hashes" in p.lower()) for p in paths), "block D does not exist at the freeze"
     with pytest.raises(FileNotFoundError):
         F.REQUIRED = F.REQUIRED + ("repurposing_v5/does_not_exist.txt",)
         try:
