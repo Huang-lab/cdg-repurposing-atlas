@@ -41,13 +41,14 @@ import paths_v5  # noqa: E402
 import score as frozen_scorer  # noqa: E402  (the frozen version 3 scorer: its rank table is used as it is)
 import score_v4 as frozen_scorer_v4  # noqa: E402  (its readers of the version 4 library and equivalence table)
 import stack_v5 as stack  # noqa: E402
-from io_v5 import write_csv, write_text  # noqa: E402
+from io_v5 import write_csv, write_json, write_text  # noqa: E402
 
 MARKER = HERE / "results" / "BLOCK_D_SCORED_V5.json"
 BLOCK_D_FILE = paths_v5.SEALED_D_DIR / "truth_v5_sealed_D.csv"
 BLOCK_D_RESULTS = HERE / "results" / "block_D"
 OUT_DIR = HERE / "results" / "side_analyses"
 REPORT = HERE / "results" / "SIDE_ANALYSES_V5.md"
+FINDINGS_FILE = OUT_DIR / "findings_v5.json"
 TRACKS = ("drug", "nutrient")
 SEED, DRAWS = 20261130, 10_000        # the seed and draws of the scorer
 FAMILY_MIN_PAIRS, FAMILY_RATE, FAMILY_ALPHA = 30, 0.05, 0.05
@@ -291,6 +292,45 @@ def safety_rows(track: str, ranker: stack.Ranker, results: Path = BLOCK_D_RESULT
              "clusters": result["clusters"], "safety_auc": round(result["auc"], 4), "interval_low": round(result["low"], 4), "interval_high": round(result["high"], 4)}]
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------- the numbers that the public page quotes
+def findings(frames: dict[str, pd.DataFrame], results: Path = BLOCK_D_RESULTS) -> dict:
+    """The numbers that the explorer page quotes in plain English, read from the tables above and from the scorer's summaries; nothing is computed a second time."""
+    bar = frames["bar"].set_index(["track", "measure"])
+    null, family, paired, safety = frames["null"], frames["family"], frames["paired"], frames["safety"]
+    tracks = {}
+    for track in TRACKS:
+        summary = json.loads((results / f"{track}__P1__D" / "result_summary.json").read_text(encoding="utf-8"))
+        cell = lambda measure, column: bar.loc[(track, measure), column]  # noqa: E731
+        shown, generic = "leads above the bar that are not generic metabolites (shown)", "leads above the bar that are generic metabolites (not shown in the lists)"
+        cluster_p = null[(null["track"] == track) & (null["model"] == "P1")].iloc[0]["cluster_null_p"]
+        tracks[track] = {
+            "known": int(cell("true treatments of the track on the labelled genes", "pairs")),
+            "listed": int(cell("true treatments listed by any positive rule", "true_treatments")),
+            "listed_above_bar": int(cell("true treatments listed by a rule above the bar", "true_treatments")),
+            "leads": int(cell("all leads", "pairs")), "lead_hits": int(cell("all leads", "true_treatments")),
+            "chance": float(cell("chance: share of the pairs of these genes and the whole library that are a known treatment", "hit_rate")),
+            "above_leads": int(cell("leads above the bar", "pairs")), "above_hits": int(cell("leads above the bar", "true_treatments")),
+            "shown_leads": int(cell(shown, "pairs")), "shown_hits": int(cell(shown, "true_treatments")),
+            "generic_leads": int(cell(generic, "pairs")), "generic_hits": int(cell(generic, "true_treatments")),
+            "covered": int(summary["coverage"]["positives_covered"]), "clusters": int(summary["skill"]["n_clusters"]),
+            "mean_position": round(float(summary["skill"]["mpr"]), 4), "mean_position_low": round(float(summary["skill"]["mpr_ci"][0]), 4),
+            "mean_position_high": round(float(summary["skill"]["mpr_ci"][1]), 4),
+            "p_shuffle": float(summary["skill"]["gene_shuffle"]["p"]), "p_cluster": float(cluster_p),
+        }
+    decisive = family[family["decides"].astype(bool)]
+    comparisons = [{"track": r["track"], "with_popularity_term": r["version_5_model"] == "P2", "difference": float(r["mean_difference"]), "low": float(r["interval_low"]), "high": float(r["interval_high"])}
+                   for r in paired.to_dict("records")]
+    return {
+        "block": "D",
+        "tracks": tracks,
+        "families": {"judged": int(len(decisive)), "leaving": int(decisive["leaves_main_list"].astype(bool).sum()), "min_pairs": FAMILY_MIN_PAIRS,
+                     "largest_pairs": int(decisive["scored_pairs"].max())},
+        "version_4": comparisons,
+        "safety": {r["track"]: {"auc": float(r["safety_auc"]), "low": float(r["interval_low"]), "high": float(r["interval_high"]),
+                                "true_treatments": int(r["true_treatments"]), "contraindicated": int(r["contraindicated_pairs"])} for r in safety.to_dict("records")},
+    }
+
+
 # ---------------------------------------------------------------------------------------------------------------------------------- the report
 def pct_text(value) -> str:
     return "no pairs" if value == "" else f"{100 * float(value):.1f} percent"
@@ -386,6 +426,7 @@ def run(out_dir: Path = OUT_DIR, report: Path = REPORT) -> dict[str, pd.DataFram
     names = {"family": "family_check_v5.csv", "bar": "bar_test_v5.csv", "paired": "paired_vs_v4_v5.csv", "null": "cluster_null_v5.csv", "safety": "safety_auc_v5.csv"}
     for key, name in names.items():
         write_csv(out_dir / name, frames[key])
+    write_json(out_dir / FINDINGS_FILE.name, findings(frames))
     write_text(report, report_text(frames) + "\n")
     return frames
 

@@ -49,6 +49,7 @@ FIXTURE_MARKER = "fixture_v5.json"
 TEMPLATE = HERE / "explorer_v5_template.html"
 FONTS_CSS = REPO / "repurposing_v3" / "atlas" / "assets" / "fonts_embed.css"
 OUTPUT_NAME = "CDG_v5_treatment_hypothesis_explorer.html"
+FINDINGS_FILE = HERE.parent / "benchmark" / "results" / "side_analyses" / "findings_v5.json"   # the numbers of the side analyses of block D, written by `benchmark/side_analyses_v5.py`
 EM_DASH = chr(0x2014)
 
 N_GENES = 198
@@ -727,7 +728,66 @@ def build_facts(rows: list[dict], avoid: list[dict], genes: list[dict], sources:
     }
 
 
-def build_payload(tables: Tables, built: str | None) -> dict:
+FINDINGS_TRACK_COUNTS = ("known", "listed", "listed_above_bar", "leads", "lead_hits", "above_leads", "above_hits", "shown_leads", "shown_hits", "generic_leads", "generic_hits", "covered", "clusters")
+FINDINGS_TRACK_NUMBERS = ("chance", "mean_position", "mean_position_low", "mean_position_high", "p_shuffle", "p_cluster")
+
+
+def check_findings(data) -> list[str]:
+    """Problems of the findings of the side analyses of block D: a missing key, a number that is not one, or counts that cannot be true together."""
+    problems: list[str] = []
+    if not isinstance(data, dict) or data.get("block") != "D":
+        return ["the findings must be an object for block D"]
+    for key in ("tracks", "families", "version_4", "safety"):
+        if key not in data:
+            problems.append(f"findings: {key} is missing")
+    if problems:
+        return problems
+    for track in ("drug", "nutrient"):
+        f = data["tracks"].get(track)
+        if not isinstance(f, dict):
+            problems.append(f"findings: no {track} track")
+            continue
+        for key in FINDINGS_TRACK_COUNTS:
+            if not isinstance(f.get(key), int) or isinstance(f.get(key), bool) or f[key] < 0:
+                problems.append(f"findings {track}: {key} must be a whole number of 0 or more")
+        for key in FINDINGS_TRACK_NUMBERS:
+            if not isinstance(f.get(key), (int, float)) or isinstance(f.get(key), bool) or not math.isfinite(f[key]):
+                problems.append(f"findings {track}: {key} must be a number")
+        if problems:
+            continue
+        if not (f["known"] >= f["listed"] >= f["listed_above_bar"] and f["leads"] >= f["lead_hits"] >= f["above_hits"] and f["above_leads"] >= f["above_hits"]):
+            problems.append(f"findings {track}: the counts of known treatments, leads and hits cannot be true together")
+        if f["shown_leads"] + f["generic_leads"] != f["above_leads"] or f["shown_hits"] + f["generic_hits"] != f["above_hits"]:
+            problems.append(f"findings {track}: the leads above the bar are not the shown leads plus the generic ones")
+        if f["above_leads"] > f["leads"] or f["lead_hits"] > f["leads"] or f["listed"] > f["known"]:
+            problems.append(f"findings {track}: a part is larger than its whole")
+        if not (0 <= f["p_shuffle"] <= 1 and 0 <= f["p_cluster"] <= 1 and 0 < f["chance"] < 1 and f["mean_position_low"] <= f["mean_position"] <= f["mean_position_high"]):
+            problems.append(f"findings {track}: a p value, a chance rate or an interval is out of range")
+        s = data["safety"].get(track) if isinstance(data["safety"], dict) else None
+        if not isinstance(s, dict) or not all(isinstance(s.get(k), (int, float)) for k in ("auc", "low", "high")) or not s["low"] <= s["auc"] <= s["high"]:
+            problems.append(f"findings {track}: the safety interval is missing or does not hold the estimate")
+    fam = data["families"]
+    if not isinstance(fam, dict) or not all(isinstance(fam.get(k), int) for k in ("judged", "leaving", "min_pairs", "largest_pairs")):
+        problems.append("findings: the family check needs whole numbers for judged, leaving, min_pairs and largest_pairs")
+    elif fam["min_pairs"] != PROTOCOL_FACTS["family_min_pairs"] or fam["leaving"] > fam["judged"]:
+        problems.append("findings: the family check does not follow the protocol")
+    versions = data["version_4"]
+    if not isinstance(versions, list) or not versions or not all(isinstance(v, dict) and all(k in v for k in ("track", "with_popularity_term", "difference", "low", "high")) for v in versions):
+        problems.append("findings: version_4 must list comparisons with track, with_popularity_term, difference, low and high")
+    if EM_DASH in json.dumps(data, ensure_ascii=False):
+        problems.append("findings: an em dash")
+    return problems
+
+
+def load_findings(path: Path) -> dict:
+    data = json.loads(Path(path).read_text(encoding="utf-8"))
+    problems = check_findings(data)
+    if problems:
+        raise ContractError(problems)
+    return data
+
+
+def build_payload(tables: Tables, built: str | None, findings: dict | None = None) -> dict:
     fixture = tables.fixture
     lists, avoid, genes, scorecard, sources = (tables[k] for k in FILES)
     rows = []
@@ -790,6 +850,7 @@ def build_payload(tables: Tables, built: str | None) -> dict:
         },
         "strings": strings, "genes": gene_rows, "rows": rows, "avoid": avoid_rows, "scorecard": score_rows, "sources": source_rows, "refs": refs,
         "facts": build_facts(rows, avoid_rows, gene_rows, source_rows),
+        "findings": findings,
     }
 
 
@@ -841,10 +902,10 @@ def fill(template: str, **parts: str) -> str:
     return page
 
 
-def render_page(tables: Tables, site_links: bool = False, built: str | None = None) -> str:
+def render_page(tables: Tables, site_links: bool = False, built: str | None = None, findings: dict | None = None) -> str:
     template = TEMPLATE.read_text(encoding="utf-8")
     fonts = FONTS_CSS.read_text(encoding="utf-8") if FONTS_CSS.exists() else ""
-    payload = build_payload(tables, built)
+    payload = build_payload(tables, built, findings)
     html = fill(
         template, fonts=fonts, data=embed_json(payload), title="CDG Treatment Hypothesis Explorer (v5)" + (" - fixture data" if tables.fixture else ""),
         banner=FIXTURE_BANNER_HTML if tables.fixture else "", site_links=SITE_LINKS_HTML if site_links else "",
@@ -854,10 +915,10 @@ def render_page(tables: Tables, site_links: bool = False, built: str | None = No
     return html
 
 
-def write_outputs(tables: Tables, out: Path, site_links: bool, copy_tables: bool) -> Path:
+def write_outputs(tables: Tables, out: Path, site_links: bool, copy_tables: bool, findings: dict | None = None) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     page = out / OUTPUT_NAME
-    data = render_page(tables, site_links=site_links, built=build_date()).encode("utf-8")
+    data = render_page(tables, site_links=site_links, built=build_date(), findings=findings).encode("utf-8")
     page.write_bytes(data)
     if copy_tables:
         for key, name in FILES.items():
@@ -877,6 +938,7 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--out", type=Path, default=None, help="output folder (default: explorer_v5 in the work folder)")
     ap.add_argument("--site-links", action="store_true", help="link the landing page and the progression page of the site")
     ap.add_argument("--no-copy-tables", action="store_true", help="do not copy the five tables next to the page")
+    ap.add_argument("--findings", type=Path, default=None, help="the numbers of the side analyses of block D (default for real tables: benchmark/results/side_analyses/findings_v5.json when it exists)")
     args = ap.parse_args(argv)
     out = args.out or paths_v5.work_dir() / "explorer_v5"
     try:
@@ -884,7 +946,16 @@ def main(argv: list[str] | None = None) -> int:
     except ContractError as err:
         print(err, file=sys.stderr)
         return 1
-    page = write_outputs(tables, out, args.site_links, not args.no_copy_tables)
+    findings = None
+    try:
+        if args.findings is not None:
+            findings = load_findings(args.findings)
+        elif not tables.fixture and FINDINGS_FILE.exists():
+            findings = load_findings(FINDINGS_FILE)
+    except ContractError as err:
+        print(err, file=sys.stderr)
+        return 1
+    page = write_outputs(tables, out, args.site_links, not args.no_copy_tables, findings)
     print(f"wrote {page} ({page.stat().st_size:,} bytes; {'fixture data' if tables.fixture else 'real tables'})")
     return 0
 

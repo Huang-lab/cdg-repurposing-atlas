@@ -906,3 +906,90 @@ def test_a_predicted_row_that_left_the_main_list_is_never_a_lead_and_an_evidence
     left = [r for r in rows if r["left_out"]]
     assert left and all(r["group"] == 3 and (r["safety_grade"] == "S4" or "LEAVES_MAIN_LIST" in r["safety_reasons"]) for r in left)
     assert any(r["group"] == 1 and r["safety_grade"] == "S3" and "EXCLUDED_CLASS_EVIDENCE" in r["safety_reasons"] and not r["left_out"] for r in rows)
+
+
+# ------------------------------------------------------------------------------------------------------------------------------------------------ the side analyses of block D on the tests page
+def good_findings() -> dict:
+    track = {"known": 20, "listed": 4, "listed_above_bar": 2, "leads": 50, "lead_hits": 3, "chance": 0.001, "above_leads": 10, "above_hits": 2, "shown_leads": 6, "shown_hits": 1,
+             "generic_leads": 4, "generic_hits": 1, "covered": 18, "clusters": 9, "mean_position": 0.4, "mean_position_low": 0.3, "mean_position_high": 0.5, "p_shuffle": 0.0001, "p_cluster": 0.01}
+    return {"block": "D", "tracks": {"drug": dict(track), "nutrient": dict(track)}, "families": {"judged": 5, "leaving": 0, "min_pairs": 30, "largest_pairs": 40},
+            "version_4": [{"track": "drug", "with_popularity_term": False, "difference": 0.01, "low": -0.02, "high": 0.04}],
+            "safety": {"drug": {"auc": 0.6, "low": 0.55, "high": 0.65, "true_treatments": 100, "contraindicated": 30}, "nutrient": {"auc": 0.6, "low": 0.5, "high": 0.7, "true_treatments": 80, "contraindicated": 20}}}
+
+
+def test_the_findings_of_block_d_are_checked_before_they_reach_the_page(tmp_path):
+    assert R.check_findings(good_findings()) == []
+    for mutate, needle in (
+        (lambda f: f["tracks"]["drug"].update(lead_hits=51), "cannot be true together"),
+        (lambda f: f["tracks"]["drug"].update(shown_leads=7), "shown leads plus the generic ones"),
+        (lambda f: f["tracks"]["nutrient"].update(listed=21), "cannot be true together"),
+        (lambda f: f["tracks"]["drug"].update(p_cluster=1.5), "out of range"),
+        (lambda f: f["tracks"]["drug"].update(mean_position_low=0.6), "out of range"),
+        (lambda f: f["tracks"]["drug"].pop("chance"), "chance must be a number"),
+        (lambda f: f["tracks"]["drug"].update(known=2.5), "whole number"),
+        (lambda f: f["safety"]["nutrient"].update(low=0.8), "safety interval"),
+        (lambda f: f["families"].update(min_pairs=10), "does not follow the protocol"),
+        (lambda f: f["families"].update(leaving=9), "does not follow the protocol"),
+        (lambda f: f.pop("version_4"), "version_4 is missing"),
+        (lambda f: f.update(block="C"), "must be an object for block D"),
+        (lambda f: f["version_4"][0].update(note="a " + EM_DASH + " b"), "em dash"),
+    ):
+        findings = good_findings()
+        mutate(findings)
+        problems = R.check_findings(findings)
+        assert any(needle in p for p in problems), (needle, problems)
+    bad = tmp_path / "findings.json"
+    bad.write_text(json.dumps({"block": "D"}), encoding="utf-8")
+    with pytest.raises(R.ContractError):
+        R.load_findings(bad)
+    assert R.main(["--tables", str(R.FIXTURES), "--findings", str(bad), "--out", str(tmp_path / "out")]) == 1 and not (tmp_path / "out").exists()
+
+
+def test_the_page_carries_the_findings_when_they_are_given_and_the_fixture_never_picks_up_the_real_ones(tmp_path):
+    good = tmp_path / "findings.json"
+    good.write_text(json.dumps(good_findings()), encoding="utf-8")
+    given, plain = tmp_path / "given", tmp_path / "plain"
+    assert R.main(["--tables", str(R.FIXTURES), "--findings", str(good), "--out", str(given)]) == 0
+    assert data_of(read(given / OUTPUT))["findings"] == good_findings()
+    assert R.main(["--tables", str(R.FIXTURES), "--out", str(plain)]) == 0
+    assert data_of(read(plain / OUTPUT))["findings"] is None, "a fixture page must not show the numbers of the real block D"
+
+
+def test_real_tables_pick_up_the_committed_findings_by_default(folder, tmp_path):
+    if not R.FINDINGS_FILE.exists():
+        pytest.skip("block D has not been scored")
+    real_looking_copy(folder)
+    out = tmp_path / "real"
+    assert R.main(["--tables", str(folder), "--out", str(out)]) == 0
+    assert data_of(read(out / OUTPUT))["findings"] == json.loads(read(R.FINDINGS_FILE))
+
+
+def test_the_committed_findings_are_consistent_and_the_page_data_equal_the_file(tmp_path):
+    if not R.FINDINGS_FILE.exists():
+        pytest.skip("block D has not been scored")
+    findings = json.loads(read(R.FINDINGS_FILE))
+    assert R.check_findings(findings) == []
+    out = tmp_path / "committed"
+    assert R.main(["--tables", str(ATLAS), "--out", str(out)]) == 0
+    assert data_of(read(out / OUTPUT))["findings"] == findings
+    card = {(r["track"], r["model"], r["block"]): r for r in csv_rows(ATLAS / R.FILES["scorecard"])[1]}
+    for track, f in findings["tracks"].items():
+        assert f["covered"] == int(card[(track, "P1", "D")]["covered"]) and f["mean_position"] == pytest.approx(float(card[(track, "P1", "D")]["mean_percentile_rank"]), abs=1e-4)
+        assert f["p_shuffle"] == pytest.approx(float(card[(track, "P1", "D")]["gene_shuffle_p"]), rel=1e-6)
+
+
+def test_the_findings_block_sits_inside_the_block_d_card_in_plain_words_and_with_its_limit():
+    template = read(TEMPLATE)
+    assert "What else block D showed" in template and "proves nothing" in template and "Limit: block D is small and holds metabolic diseases only" in template
+    start = template.index("function findingsBlock()")
+    block = template[start:template.index("function viewTests()", start)]
+    for word in TEMPLATE_JARGON + JARGON_V5 + ("MRR", "mpr", "cluster null", "AUC"):
+        assert word not in block, f"{word!r} in the findings block"
+    assert "<h2" not in block, "the block is part of the block D card, so the order of the cards of the page does not change"
+    assert re.search(r"if \(!d\.none && !d\.notBuilt\) h \+= findingsBlock\(\);", template), "shown only when block D was scored"
+    assert "state-grid" not in block and "class=\"state " not in block, "the QA counts the states of block D by the class state"
+    # every number in the block comes from the findings or from the protocol facts, none is typed
+    literals = [re.sub(r"<[^>]*>", " ", lit) for lit in re.findall(r"'((?:[^'\\]|\\.)*)'", block)]   # the words a reader sees, without the tags
+    typed = [n for lit in literals for n in re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.])", lit)]
+    # the level of the interval, the chance level, the 1 of "1 in 20" (the 20 is computed from the bar of the protocol) and the names of versions 4 and 5; every result is read from the findings
+    assert set(typed) <= {"95", "50", "0.5", "1", "4", "5"}, typed

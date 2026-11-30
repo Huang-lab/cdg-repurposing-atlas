@@ -232,3 +232,15 @@ def test_only_the_named_modules_name_block_d_in_code():
         for name in sorted(names):
             if name.endswith(".py") and code_names_block_d((Path(folder) / name).read_text(encoding="utf-8")):
                 assert name in MAY_NAME_BLOCK_D, f"{Path(folder, name).relative_to(V5)} names block D in code but is not one of {sorted(MAY_NAME_BLOCK_D)}"
+
+
+@needs_block_d
+def test_the_findings_that_the_public_page_quotes_are_made_from_the_committed_tables():
+    names = {"family": "family_check", "bar": "bar_test", "paired": "paired_vs_v4", "null": "cluster_null", "safety": "safety_auc"}
+    frames = {key: pd.read_csv(S.OUT_DIR / f"{name}_v5.csv", keep_default_na=False) for key, name in names.items()}
+    committed = json.loads(S.FINDINGS_FILE.read_text(encoding="utf-8"))
+    assert S.findings(frames) == committed
+    drug = committed["tracks"]["drug"]
+    assert (drug["known"], drug["listed"], drug["leads"], drug["lead_hits"], drug["shown_leads"], drug["shown_hits"]) == (25, 3, 96, 3, 4, 0)
+    assert committed["families"] == {"judged": 7, "leaving": 0, "min_pairs": 30, "largest_pairs": 57}
+    assert "—" not in json.dumps(committed, ensure_ascii=False)
