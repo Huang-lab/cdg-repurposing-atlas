@@ -1,0 +1,15 @@
+track,family,basis,scored_pairs,true_treatments,clusters,hit_rate,interval_low,interval_high,p_true_rate_at_least_5_percent,leaves_main_list,decides
+drug,direct,all rules of the family,0,0,0,,0.0,1.0,1.0,False,True
+drug,indirect,all rules of the family,33,0,4,0.0,0.0,0.1043,0.184,False,True
+drug,reduce,all rules of the family,57,2,7,0.0351,0.0097,0.1192,0.4525,False,True
+drug,supply,all rules of the family,6,1,3,0.1667,0.0301,0.5635,0.9672,False,True
+drug,direct,only rules above the bar,0,0,0,,0.0,1.0,1.0,False,False
+drug,indirect,only rules above the bar,0,0,0,,0.0,1.0,1.0,False,False
+drug,reduce,only rules above the bar,0,0,0,,0.0,1.0,1.0,False,False
+drug,supply,only rules above the bar,6,1,3,0.1667,0.0301,0.5635,0.9672,False,False
+nutrient,direct,all rules of the family,0,0,0,,0.0,1.0,1.0,False,True
+nutrient,indirect,all rules of the family,30,1,3,0.0333,0.0059,0.1667,0.5535,False,True
+nutrient,supply,all rules of the family,8,0,3,0.0,0.0,0.3244,0.6634,False,True
+nutrient,direct,only rules above the bar,0,0,0,,0.0,1.0,1.0,False,False
+nutrient,indirect,only rules above the bar,17,1,2,0.0588,0.0105,0.2698,0.7922,False,False
+nutrient,supply,only rules above the bar,8,0,3,0.0,0.0,0.3244,0.6634,False,False

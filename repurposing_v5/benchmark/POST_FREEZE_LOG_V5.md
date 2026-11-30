@@ -30,3 +30,28 @@ The file of the run, `benchmark/results/model_scorecard_blocks_C_D_v5.csv`, is n
 
 What it cannot affect: no registered model, no score, no label, no rule and no order of any list.
 Block C keeps its verdict in the verdict column ("validated on the secondary endpoint" for the first model, "validated" for the second), and the table says that block C is a regression check on labels that were used before.
+
+## Entry 2 (30 Nov 2026, after the one-shot run): reading block D after it was scored
+
+No frozen file changed.
+
+What is clarified: section 2 of the protocol names the block D builder and the scoring runner as the readers of block D, and section 7 requires side analyses on block D after the scoring (the hit rate of leads above against below the bar, the record of each rule on block D, the paired difference to version 4 and the cluster-level checks).
+Those analyses cannot be made without reading block D once it was scored.
+
+The modules that make them are `benchmark/build_release_v5.py` and `benchmark/side_analyses_v5.py`.
+They read block D only after the marker of the one-shot run exists, and they never change a model, a score or a list.
+A test (`test_only_the_named_modules_name_block_d_in_code`) lists the five modules that may name block D in code, and fails if another one does.
+
+## Entry 3 (30 Nov 2026, after the one-shot run): the family check of section 4.6
+
+No frozen file changed.
+
+What was decided: no rule family leaves the main list.
+The rule of section 4.6 needs at least 30 scored pairs on block D, a hit rate below 5 percent and a one-sided exact test that rejects a true rate of 5 percent at the level 0.05.
+The largest family on block D has 57 pairs with 2 true treatments (p 0.45), and the family with no true treatment has 33 pairs (p 0.18), so no family has enough pairs to be judged.
+The table builder and the predictions of the frozen ranker are therefore not changed by block D.
+The counts, the leads above and below the bar, the generic metabolites and the comparison with version 4 are in `benchmark/results/SIDE_ANALYSES_V5.md`, and the tables are in `benchmark/results/side_analyses/`.
+
+What stays open: the display policy of amendment 6 hides the generic metabolites, and on block D the only true treatments among the leads above the bar were generic metabolites (1 of 2 on the drug track, 1 of 11 on the nutrient track), while the leads that the lists would show had none (0 of 4 and 0 of 14).
+The numbers are too small to change a policy that was fixed before block D existed, and the policy is not changed.
+It is reported here and on the public pages.

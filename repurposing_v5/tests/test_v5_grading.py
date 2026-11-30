@@ -40,7 +40,7 @@ MACHINE_PATH_MARKERS = ("/" "Users" "/", "/" "home" "/", "C:" "\\" "Users")
 BRIEF = GRADING / "GRADER_BRIEF_V5.md"
 NOTES = GRADING / "GRADING_NOTES_V5.md"
 GRADING_FILES = [GRADING / name for name in ("GRADER_BRIEF_V5.md", "GRADING_NOTES_V5.md", "build_packets_v5.py", "schema_v5.py", "validate_grades_v5.py", "make_assignments_v5.py",
-                                             "calibration_gate_v5.py", "packets_summary_v5.csv", "selection_summary_v5.csv")] + [Path(__file__)]
+                                             "calibration_gate_v5.py", "make_kits_v5.py", "packets_summary_v5.csv", "selection_summary_v5.csv")] + [Path(__file__)]
 # Treatment compounds and words that must not be in what a grader reads (the brief): the list of the harvest tests and the words of the other side of the experiment.
 DENY_WORDS = ("mannose", "galactose", "uridine", "fucose", "manganese", "empagliflozin", "epalrestat", "acetazolamide", "zinc", "glucose", "riboflavin", "biotin", "vitamin", "citrate")
 BLIND_WORDS = ("calibrat", "sealed", "truth", "ranker", "predict", "curated", "librar", "benchmark", "harvest", "version 3", "version 4", "freeze")
@@ -1380,3 +1380,57 @@ def test_nothing_in_a_packet_comes_from_outside_the_harvest_and_the_calibration_
         source = (GRADING / name).read_text(encoding="utf-8")
         assert "import requests" not in source and "urllib" not in source and "socket" not in source, name
 
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- the kit of a grader
+import make_kits_v5 as KIT  # noqa: E402
+
+
+def fake_packets(work: Path, pass_no: int = 1, batch: str = "P1-0001") -> None:
+    folder = work / "grading" / "packets" / f"pass{pass_no}"
+    folder.mkdir(parents=True)
+    (folder / f"{batch}.txt").write_text("BATCH x\nUNITS: 0; RECORDS: 0\n", encoding="utf-8")
+    with gzip.open(folder / f"{batch}.jsonl.gz", "wt", encoding="utf-8") as handle:
+        handle.write("{}\n")
+
+
+def test_a_kit_holds_exactly_five_files_that_are_the_files_of_the_repository_and_the_packet(tmp_path):
+    fake_packets(tmp_path)
+    folder = KIT.make_kit(1, "P1-0001", tmp_path)
+    assert sorted(p.name for p in folder.iterdir()) == sorted(["GRADER_BRIEF_V5.md", "schema_v5.py", "validate_grades_v5.py", "P1-0001.txt", "P1-0001.jsonl.gz"])
+    assert KIT.check_kit(1, "P1-0001", tmp_path) == []
+    assert (folder / "GRADER_BRIEF_V5.md").read_bytes() == BRIEF.read_bytes()
+    assert KIT.output_file(1, "P1-0001", tmp_path).parent.is_dir() and not KIT.output_file(1, "P1-0001", tmp_path).exists(), "the output folder exists and the output does not"
+    KIT.make_kit(1, "P1-0001", tmp_path)   # a second run changes nothing
+    assert KIT.check_kit(1, "P1-0001", tmp_path) == []
+
+
+def test_a_kit_that_was_changed_or_has_an_extra_file_is_reported(tmp_path):
+    fake_packets(tmp_path)
+    folder = KIT.make_kit(1, "P1-0001", tmp_path)
+    (folder / "notes.txt").write_text("x", encoding="utf-8")
+    brief = folder / "GRADER_BRIEF_V5.md"
+    brief.chmod(0o644)
+    brief.write_text("changed", encoding="utf-8")
+    problems = KIT.check_kit(1, "P1-0001", tmp_path)
+    assert "extra: notes.txt" in problems and "changed: GRADER_BRIEF_V5.md" in problems and "writable: GRADER_BRIEF_V5.md" in problems
+    assert KIT.check_kit(1, "P1-0002", tmp_path) == ["no kit for P1-0002"]
+    assert KIT.main(["--pass", "1", "--check", "--work", str(tmp_path)]) == 1
+
+
+def test_a_missing_packet_stops_the_kit(tmp_path):
+    (tmp_path / "grading" / "packets" / "pass1").mkdir(parents=True)
+    with pytest.raises(FileNotFoundError):
+        KIT.make_kit(1, "P1-0009", tmp_path)
+
+
+def test_no_file_of_a_kit_names_a_calibration_pair_a_gene_of_one_or_a_lead():
+    texts = {name: (GRADING / name).read_text(encoding="utf-8") for name in KIT.SHARED_FILES}
+    for pair in CAL.CALIBRATION_PAIRS:
+        for name, text in texts.items():
+            assert pair["pair_id"] not in text, (name, pair["pair_id"])
+            assert not re.search(rf"(?<![A-Za-z0-9]){re.escape(pair['gene'])}(?![A-Za-z0-9])", text), (name, pair["gene"])
+    for name, text in texts.items():
+        assert not any(marker in text for marker in MACHINE_PATH_MARKERS), name
+        assert EM_DASH not in text, name
+    assert "calibration" not in texts["GRADER_BRIEF_V5.md"].lower() and "truth_set" not in texts["GRADER_BRIEF_V5.md"]

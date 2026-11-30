@@ -1,0 +1,23 @@
+track,measure,pairs,true_treatments,hit_rate,interval_low,interval_high,note
+drug,all leads,96,3,0.0312,0.0107,0.0879,
+drug,leads above the bar,6,1,0.1667,0.0301,0.5635,
+drug,leads below the bar,90,2,0.0222,0.0061,0.0774,
+drug,leads above the bar that are generic metabolites (not shown in the lists),2,1,0.5,0.0945,0.9055,
+drug,leads above the bar that are not generic metabolites (shown),4,0,0.0,0.0,0.4899,
+drug,"difference in hit rate, above the bar minus below the bar",96,3,0.1444,-0.0526,0.3262,cluster bootstrap; 273 of 10000 draws had an empty group
+drug,"difference in hit rate, generic minus other leads above the bar",6,1,0.5,0.0,1.0,cluster bootstrap; 1051 of 10000 draws had an empty group
+drug,true treatments of the track on the labelled genes,25,25,,,,
+drug,true treatments listed by any positive rule,25,3,0.12,,,
+drug,true treatments listed by a rule above the bar,25,1,0.04,,,
+drug,chance: share of the pairs of these genes and the whole library that are a known treatment,60970,25,0.00041,,,
+nutrient,all leads,38,1,0.0263,0.0047,0.135,
+nutrient,leads above the bar,25,1,0.04,0.0071,0.1954,
+nutrient,leads below the bar,13,0,0.0,0.0,0.2281,
+nutrient,leads above the bar that are generic metabolites (not shown in the lists),11,1,0.0909,0.0162,0.3774,
+nutrient,leads above the bar that are not generic metabolites (shown),14,0,0.0,0.0,0.2153,
+nutrient,"difference in hit rate, above the bar minus below the bar",38,1,0.04,0.0,0.0588,cluster bootstrap; 125 of 10000 draws had an empty group
+nutrient,"difference in hit rate, generic minus other leads above the bar",25,1,0.0909,0.0,0.1429,cluster bootstrap; 199 of 10000 draws had an empty group
+nutrient,true treatments of the track on the labelled genes,18,18,,,,
+nutrient,true treatments listed by any positive rule,18,1,0.0556,,,
+nutrient,true treatments listed by a rule above the bar,18,1,0.0556,,,
+nutrient,chance: share of the pairs of these genes and the whole library that are a known treatment,17765,18,0.001013,,,
