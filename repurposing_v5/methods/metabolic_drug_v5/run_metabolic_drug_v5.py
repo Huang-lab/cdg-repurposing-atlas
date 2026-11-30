@@ -39,6 +39,8 @@ sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
 from engine_common_v5 import break_ties_by_identifier, is_activator_assay, stereo_group_of  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared" / "pathway_v5"))
 from pathway_v5 import metabolism_tree_pathways  # noqa: E402
+sys.path.insert(0, str(REPO / "repurposing_v5" / "methods" / "curation_v5"))
+from rules_v5 import DEGRADATIVE_GENES, is_by_product  # noqa: E402
 
 
 def _out_dir(default: Path) -> Path:
@@ -281,6 +283,7 @@ def run() -> dict:
             "withdrawn": r.withdrawn_flag == "True",
             "cytotoxic": is_cytotoxic_atc(r.atc_codes),
             "is_vitamin_cofactor": is_vit,
+            "is_by_product": is_by_product(r.chebi_id),   # a leaving group or waste product: never a supply lead (audit of 30 Nov 2026)
             "cns_mpo": float(r.cns_mpo_5) if r.cns_mpo_5 != "" else None,
         }
         cid_to_tids[cid].append(r.therapeutic_id)
@@ -439,6 +442,12 @@ def run() -> dict:
 
     for (g, tid), flags in sorted(sadj_agg.items()):
         dm = drug_meta[tid]
+        # A leaving group or waste product (the acetate of PIGL) is no product that the gene lacks, and the enzyme of a degradative gene stores its substrate
+        # and does not lack its products. Neither gives a supply lead; a cofactor of a degradative enzyme and the negative rule below are left as they were.
+        if dm["is_by_product"]:
+            flags = {**flags, "prod": False, "ct": False}
+        elif g in DEGRADATIVE_GENES:
+            flags = {**flags, "prod": False}
         if flags["prod"] or flags["ct"]:
             sc = 3.8 if (flags["prod"] and flags["ct"]) else (3.4 if flags["ct"] else 3.0)
             record_parent_group(g, tid, sc, "M3_approved_product_or_cofactor", f"approved drug matching {'cofactor/transport' if flags['ct'] else 'product'} of {g}")
@@ -579,15 +588,16 @@ def run() -> dict:
                 if sc >= 0.08:
                     record(g, tid, sc, "M1_reactome_pathway_inhibitor", f"Reactome metabolic pathway '{pname}': inhibits co-pathway target {pg} [{dnote}]")
 
-        # 2) Same tight metabolic Reactome leaf-pathway approved metabolite/cofactor/scavenger participant
-        for pid in pws:
+        # 2) Same tight metabolic Reactome leaf-pathway approved metabolite/cofactor/scavenger participant.
+        # A supply rule: it does not apply to the enzyme of a degradative gene, whose defect stores a substrate.
+        for pid in (() if g in DEGRADATIVE_GENES else pws):
             sz = len(pw_genes[pid])
             pw_w = 1.0 / math.log2(2.0 + sz)
             for tid in sorted(pw_tids.get(pid, ())):
                 if tid not in drug_meta or tid_pw_freq[tid] > 25:
                     continue
                 dm = drug_meta[tid]
-                if dm["withdrawn"] or dm["cytotoxic"]:
+                if dm["withdrawn"] or dm["cytotoxic"] or dm["is_by_product"]:
                     continue
                 idf = 1.0 / math.log2(2.0 + tid_pw_freq[tid])
                 sc = round(3.4 * pw_w * idf, 4)

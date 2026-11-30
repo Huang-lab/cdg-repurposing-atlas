@@ -177,3 +177,47 @@ def test_the_pathway_inhibitor_rule_uses_only_pathways_under_reactome_metabolism
         assert ids_of_name[name] <= inside, f"{name} is not under Reactome Metabolism"
     # the rule for pathway metabolites keeps the wider set of version 4, so protein-modification pathways still give metabolite leads
     assert (hits["layer"] == "M3_reactome_pathway_metabolite").sum() > 0
+
+
+# ---- Faults found in the audit of the CDG lists: by-products, and the products of genes whose enzyme degrades its substrate ----
+
+def _frozen_hits() -> pd.DataFrame:
+    return pd.read_csv(V4 / "methods" / "metabolic_drug_v4" / "cdg198_hits.csv", dtype=str).fillna("")
+
+
+def test_a_leaving_group_or_waste_product_is_no_lead_for_any_gene(engine_outputs):
+    """Version 4 listed acetate for 23 genes (the acetate of PIGL is the leaving group of a deacetylation), and hydrogen peroxide and urea through pathways."""
+    sys.path.insert(0, str(V5 / "methods" / "curation_v5"))
+    import rules_v5
+    library = pd.read_csv(V4 / "shared" / "library_v4" / "L_drug_approved_v4.csv", dtype=str).fillna("")
+    by_product = {tid for tid, cell in zip(library["therapeutic_id"], library["chebi_id"]) if rules_v5.is_by_product(cell)}
+    assert (_frozen_hits()["drug_name"].str.lower() == "acetate").sum() == 23, "the fault is not the one that version 4 had"
+    scores = pd.read_csv(engine_outputs["metabolic_drug"] / "scores_long.csv.gz", dtype={"gene": str, "intervention_id": str, "layer": str})
+    supply = scores[scores["layer"].str.startswith(("M3_approved", "M3_reactome")) & (scores["score"] > 0) & scores["intervention_id"].isin(by_product)]
+    assert supply.empty, supply.head()
+    hits = pd.read_csv(engine_outputs["metabolic_drug"] / "cdg198_hits.csv", dtype=str).fillna("")
+    assert not hits["drug_name"].str.lower().isin(["acetate", "h2o2", "urea"]).any()
+    for gene in ("PIGL", "NDST1"):
+        assert "acetate" not in set(hits.loc[hits["gene"] == gene, "drug_name"].str.lower()), gene
+    # a drug that only has the word in its name is not a by-product: the ester of abiraterone is still scored
+    assert (scores["intervention_id"] == library_id("ABIRATERONE ACETATE")).any()
+
+
+def test_the_products_of_a_degradative_gene_are_no_supply_lead(engine_outputs):
+    """The enzyme of G6PC3, MAN2B2 and the other genes of the curated list degrades or trims its substrate: its defect stores the substrate and does not lack the products."""
+    sys.path.insert(0, str(V5 / "methods" / "curation_v5"))
+    import rules_v5
+    degradative = set(rules_v5.DEGRADATIVE_GENES)
+    frozen = _frozen_hits()
+    assert frozen[(frozen["gene"] == "G6PC3") & frozen["drug_name"].str.lower().str.contains("glucose")].shape[0] >= 1
+    assert frozen[(frozen["gene"] == "MAN2B2") & (frozen["drug_name"].str.lower() == "mannose")].shape[0] >= 1
+    scores = pd.read_csv(engine_outputs["metabolic_drug"] / "scores_long.csv.gz", dtype={"gene": str, "intervention_id": str, "layer": str})
+    sub = scores[scores["gene"].isin(degradative) & (scores["score"] > 0)]
+    assert not sub["layer"].str.startswith("M3_reactome").any()
+    hits = pd.read_csv(engine_outputs["metabolic_drug"] / "cdg198_hits.csv", dtype=str).fillna("")
+    mine = hits[hits["gene"].isin(degradative)]
+    assert not mine["detail"].str.contains("matching product of").any()
+    assert mine[(mine["gene"] == "G6PC3") & mine["drug_name"].str.lower().str.contains("glucose")].empty
+    assert mine[(mine["gene"] == "MAN2B2") & (mine["drug_name"].str.lower() == "mannose")].empty
+    # the other rules are not switched off for these genes: the lists of substrate reduction stay
+    assert mine["layer"].str.startswith(("M1_", "M2_")).any()

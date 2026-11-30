@@ -93,3 +93,36 @@ The ranking is unchanged: top-10 hits are 43 and 20, mean percentile rank moves 
 | --- | --- | --- | --- | --- | --- | --- |
 | Metabolic | development | 328 | 43 | 43 | 0.4232 | 0.4231 |
 | Metabolic | block B | 99 | 20 | 20 | 0.4001 | 0.4001 |
+
+## Faults of the audit of the CDG lists: by-products, and the products of degradative genes (metabolic engine)
+
+The audit of 30 Nov 2026 found acetate as a lead for 23 genes.
+Acetate is the leaving group of every deacetylation (the acetate of `PIGL`), so a gene does not lack it, and the same holds for hydrogen peroxide and urea, which the pathway rule listed for genes of the labels (24 and 8 pairs, none a true treatment).
+Separately, the enzyme of a gene such as `G6PC3`, `MAN2B2` or `PRKCSH` degrades, trims or dephosphorylates its substrate.
+Its defect stores the substrate and does not lack the products, so glucose for `G6PC3` and mannose for `MAN2B2` were rescues by the wording of the rule only.
+Two changes were made.
+The product, cofactor and pathway-participant rules skip the species that are leaving groups or waste, given by ChEBI identifier (acetate, acetic acid, hydrogen peroxide and urea; three library rows).
+The 17 genes of the curated list of degradative genes (copied unchanged from version 3 into `methods/curation_v5/rules_v5.py`, where a test compares the source text) get no product lead and no pathway-participant lead.
+A cofactor of the enzyme and the rules of substrate reduction are unchanged for those genes.
+Drugs that only have the word in their name (sodium phenylacetate, abiraterone acetate, benzoyl peroxide) are not touched, and a test checks this.
+
+The curated list was written in version 3 after reading CDG outputs, so it is a rule that was motivated by known CDG answers and is entered in `MOTIVATED_BY_TRUTH.csv` when that file is written.
+It touches only its 17 genes.
+No true treatment on the labels is lost: the 39 pairs that the pathway rule loses on labelled genes are all by-product pairs without a hit.
+The hit rate of that rule therefore rises from 12 of 132 to 12 of 93 pairs because items that were never leads are gone, and this is not a finding about the rule.
+38 CDG rows go: acetate 23, mannose 5, glucose 6 (two of them the beta form), galactose 1 and three steroids that the pathway rule paired with a degradative gene.
+Top-10 hits are unchanged on both label blocks.
+
+| Rule | Scored before | Scored after | True before | True after | CDG rows before | CDG rows after |
+| --- | --- | --- | --- | --- | --- | --- |
+| M1_humangem | 592 | 592 | 9 | 9 | 159 | 159 |
+| M1_reactome | 242 | 242 | 6 | 6 | 15 | 15 |
+| M2_humangem | 135 | 135 | 0 | 0 | 18 | 18 |
+| M3_approved | 175 | 173 | 42 | 42 | 19 | 12 |
+| M3_reactome | 132 | 93 | 12 | 12 | 47 | 16 |
+| All rules | 1,276 | 1,235 | 69 | 69 | 267 | 229 |
+
+| Engine | Labels | Covered | Top-10 hits before | Top-10 hits after | Mean percentile rank before | Mean percentile rank after | Reciprocal rank before | Reciprocal rank after |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Metabolic | development | 328 | 43 | 43 | 0.4231 | 0.4231 | 0.0592 | 0.0594 |
+| Metabolic | block B | 99 | 20 | 20 | 0.4001 | 0.4000 | 0.0987 | 0.0987 |
