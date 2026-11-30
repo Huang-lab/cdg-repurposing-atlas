@@ -221,3 +221,31 @@ def test_the_products_of_a_degradative_gene_are_no_supply_lead(engine_outputs):
     assert mine[(mine["gene"] == "MAN2B2") & (mine["drug_name"].str.lower() == "mannose")].empty
     # the other rules are not switched off for these genes: the lists of substrate reduction stay
     assert mine["layer"].str.startswith(("M1_", "M2_")).any()
+
+
+# ---- Fault 26: mechanisms were copied to rows that carry another drug's identifier ----
+
+def test_the_rows_that_borrow_another_drugs_identifier_are_found_by_a_signal_in_the_library():
+    sys.path.insert(0, str(V5 / "methods"))
+    import engine_common_v5 as common
+    library = pd.read_csv(V4 / "shared" / "library_v4" / "L_drug_approved_v4.csv", dtype=str).fillna("")
+    skeleton, borrowed = common.skeleton_only_ids(library), common.borrowed_identifier_ids(library)
+    assert len(skeleton) == 96, "the 96 rows that version 4 counts as approved only through the skeleton match"
+    assert borrowed <= skeleton and len(borrowed) == 33
+    for name in ("cytidine", "dopa", "(r)-ketorolac", "tetrahydrobiopterin"):
+        assert library_id(name) in borrowed, name
+    assert library.loc[library["name"].str.contains("D</small>-dopa"), "therapeutic_id"].iloc[0] in borrowed
+    for own_record in ("LUCERASTAT", "ARBACLOFEN", "DUVOGLUSTAT"):
+        assert library_id(own_record) in skeleton and library_id(own_record) not in borrowed, f"{own_record} has a ChEMBL record of its own and keeps it"
+    frame = pd.DataFrame({"therapeutic_id": [library_id("cytidine"), library_id("cytarabine"), library_id("LUCERASTAT")], "gene": ["A", "B", "C"]})
+    assert common.without_borrowed_records(frame, library)["gene"].tolist() == ["B", "C"]
+
+
+def test_cytidine_no_longer_inherits_the_mechanisms_of_cytarabine(engine_outputs):
+    """The audit found cytidine as a lead for TREX1 through the DNA polymerase inhibition that was recorded for cytarabine."""
+    cytidine = library_id("cytidine")
+    assert ("TREX1", cytidine) in pairs(V4 / "methods" / "metabolic_drug_v4"), "version 4 had the lead"
+    assert not any(item == cytidine for (_, item) in pairs(engine_outputs["target_chaperone"])), "cytidine has no mechanism or bioactivity record of its own"
+    assert ("TREX1", cytidine) not in pairs(engine_outputs["metabolic_drug"])
+    # a substance with a record of its own is not affected: lucerastat, a glucosylceramide synthase inhibitor, is still a lead for GLA
+    assert ("GLA", library_id("LUCERASTAT")) in pairs(engine_outputs["metabolic_drug"])

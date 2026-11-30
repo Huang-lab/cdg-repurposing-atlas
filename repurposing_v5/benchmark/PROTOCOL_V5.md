@@ -266,3 +266,13 @@ Whether a gene symbol is ambiguous (another gene or a common word uses it, for e
 These probes were retrieved without any lead.
 A symbol that is called ambiguous is searched together with its protein or disease names and never alone.
 The rule, its result for every symbol and the cases that it gets wrong are reported in `evidence/harvest/HARVEST_NOTES_V5.md`.
+
+### Amendment 3 (30 Nov 2026, before the freeze and before any version 5 result on a registered track exists)
+
+Section 4.1 lists the copying of mechanisms across stereoisomers (known defect 26 of version 4) as a fault to fix.
+The rule that the plan named, giving a mechanism record only to the rows of one stereo group, was measured on the stored tables and not used.
+It cannot tell another stereoisomer from the same drug written another way, so it would remove true mechanisms (acarbose, betaine, fluoxetine hydrochloride).
+The fix uses the signal of the library instead: a row that is approved only through the skeleton match and carries the ChEMBL identifier of a different approved drug inherits none of that drug's mechanism or bioactivity records (33 rows).
+The fix for a product that is a leaving group also covers the genes whose enzyme degrades its substrate (the curated list of version 3, 17 genes), as the plan stated.
+Their products and their pathway participants are no supply lead, and acetate, acetic acid, hydrogen peroxide and urea are never a supply lead.
+The fault list of section 4.1 is otherwise unchanged, and the measurements are in `methods/ENGINE_CHANGES_V5.md`.

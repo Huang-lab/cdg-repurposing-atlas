@@ -62,3 +62,40 @@ def break_ties_by_identifier(scores: dict[tuple[str, str], float], group_of: dic
             for rank, tid in enumerate(sorted(tids)):
                 out[(gene, tid)] = round(score - SIBLING_STEP * rank, 5)
     return out
+
+
+# ---- A row that borrows the identifier of another drug inherits none of its mechanisms (known defect 26) ----
+# Version 4 copied the ChEMBL mechanism and bioactivity records of a molecule to every library row that carries its identifier. 96 library rows are
+# "approved" only because they share the flat structure (the first block of the InChIKey) with an approved drug and have no max-phase-4 record of their own.
+# 33 of them carry the ChEMBL identifier of a different approved drug, so they received that drug's records: cytidine took those of cytarabine,
+# D-dopa those of levodopa, and the stereoisomers of tetrahydrobiopterin, retinol and vitamin D3 those of the drug they resemble.
+# The other 63 have a ChEMBL record of their own (lucerastat, arbaclofen, duvoglustat), so their records are theirs and are kept.
+# A rule on the stereo layer of the InChIKey was measured instead and not used, because it also marks the same drug written another way (ENGINE_CHANGES_V5.md).
+SKELETON_SOURCE = "chembl_approved_conn14"
+CHEMBL_RECORD_SOURCE = "chembl_approved_v4"
+
+
+def skeleton_only_ids(df_drug) -> set[str]:
+    """The library rows whose only link to an approved drug is the skeleton match (the test of `build_atlas_v4.py`, which leaves them out of the CDG tables)."""
+    out = set()
+    for tid, sources in zip(df_drug["therapeutic_id"], df_drug["sources"]):
+        tokens = {t.strip() for t in (sources or "").split(";") if t.strip()}
+        if SKELETON_SOURCE in tokens and CHEMBL_RECORD_SOURCE not in tokens:
+            out.add(tid)
+    return out
+
+
+def borrowed_identifier_ids(df_drug) -> set[str]:
+    """The skeleton-only rows that carry the ChEMBL identifier of a different approved drug (another InChIKey under the same identifier)."""
+    skeleton = skeleton_only_ids(df_drug)
+    keys_of_real: dict[str, set[str]] = defaultdict(set)
+    for tid, cid, key in zip(df_drug["therapeutic_id"], df_drug["chembl_id"], df_drug["inchikey"]):
+        if tid not in skeleton and cid:
+            keys_of_real[cid].add(key)
+    return {tid for tid, cid, key in zip(df_drug["therapeutic_id"], df_drug["chembl_id"], df_drug["inchikey"])
+            if tid in skeleton and cid in keys_of_real and key not in keys_of_real[cid]}
+
+
+def without_borrowed_records(frame, df_drug):
+    """The mechanism or bioactivity records (a table with the column `therapeutic_id`) without those of the rows that borrow another drug's identifier."""
+    return frame[~frame["therapeutic_id"].isin(borrowed_identifier_ids(df_drug))].reset_index(drop=True)

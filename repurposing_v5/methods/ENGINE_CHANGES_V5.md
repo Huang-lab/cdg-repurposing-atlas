@@ -126,3 +126,45 @@ Top-10 hits are unchanged on both label blocks.
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Metabolic | development | 328 | 43 | 43 | 0.4231 | 0.4231 | 0.0592 | 0.0594 |
 | Metabolic | block B | 99 | 20 | 20 | 0.4001 | 0.4000 | 0.0987 | 0.0987 |
+
+## Fault 26: mechanisms were copied to rows that carry another drug's identifier (all three engines)
+
+Version 4 copied the ChEMBL mechanism and bioactivity records of a molecule to every library row that carries its identifier.
+96 library rows are approved only because they share the flat structure (the first block of the InChIKey) with an approved drug, and have no max-phase-4 record of their own.
+33 of them carry the ChEMBL identifier of a different approved drug, so they received that drug's records.
+Cytidine took those of cytarabine (the lead of `TREX1` that the audit found), D-dopa those of levodopa, and the stereoisomers of tetrahydrobiopterin, retinol and vitamin D3 those of the drug they resemble.
+The other 63 have a ChEMBL record of their own (lucerastat, arbaclofen, duvoglustat) and keep it.
+The 33 rows now carry no mechanism and no bioactivity record (23 mechanism rows and 30 bioactivity rows).
+
+The plan was to give a record only to the rows of one stereo group.
+Two rules on the stereo layer of the InChIKey were measured and not used.
+Marking a row that has the flat structure of a family member of the parent in the ChEMBL cache and another stereo layer would remove 124 mechanism rows and 188 bioactivity rows.
+It also marks the same drug written another way (acarbose, betaine, fluoxetine hydrochloride).
+Adding that the name differs too leaves 57 mechanism rows and 90 bioactivity rows, but it still marks rows that are the same drug under another name in the library (for example isoprenaline and alimemazine).
+A first version of the fix that removed the records of all 96 skeleton-only rows lost one true pair on the labels (lucerastat for `GLA`, which has a record of its own), and was replaced by the rule above.
+The stored tables hold no structures, so the signal of the library itself is used, which deviates from the wording of the plan (amendment 3 of the protocol).
+
+On the labels no rule count changes except one pair of the substrate-reduction rule (no true treatment).
+In the whole universe the metabolic engine loses 144 pairs on 143 genes and 106 pairs change score or layer, the target engine loses 98 pairs on 63 genes and 14 change, and the suppressor engine loses 103 pairs on 30 genes, gains 7 and changes 121 (a drug that is no longer excluded for a mechanism it never had comes back).
+Cytidine has 91 pairs in the metabolic engine before and 34 after (the rest come from rules that need no mechanism), 32 and 0 in the target engine, and 5 and 0 in the suppressor engine.
+Top-10 hits are unchanged on both label blocks; reciprocal rank moves for the target engine on block B and the suppressor engine on the development labels, each through single items.
+
+| Rule (metabolic engine) | Scored before | Scored after | True before | True after | CDG rows before | CDG rows after |
+| --- | --- | --- | --- | --- | --- | --- |
+| M1_humangem | 592 | 591 | 9 | 9 | 159 | 158 |
+| M1_reactome | 242 | 242 | 6 | 6 | 15 | 15 |
+| M2_humangem | 135 | 135 | 0 | 0 | 18 | 18 |
+| M3_approved | 173 | 173 | 42 | 42 | 12 | 12 |
+| M3_reactome | 93 | 93 | 12 | 12 | 16 | 16 |
+| All rules | 1,235 | 1,234 | 69 | 69 | 229 | 228 |
+
+The target engine (195 scored pairs, 20 true, 2 CDG rows) and the suppressor engine (132 scored pairs, 3 true, 8 CDG rows) show the same counts before and after on the labels.
+
+| Engine | Labels | Top-10 hits before | Top-10 hits after | Mean percentile rank before | Mean percentile rank after | Reciprocal rank before | Reciprocal rank after |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Metabolic | development | 43 | 43 | 0.4231 | 0.4231 | 0.0594 | 0.0594 |
+| Metabolic | block B | 20 | 20 | 0.4000 | 0.4000 | 0.0987 | 0.0987 |
+| Target and chaperone | development | 10 | 10 | 0.4803 | 0.4803 | 0.0185 | 0.0185 |
+| Target and chaperone | block B | 7 | 7 | 0.4647 | 0.4647 | 0.0223 | 0.0307 |
+| Pathway suppressor | development | 3 | 3 | 0.4955 | 0.4955 | 0.0050 | 0.0076 |
+| Pathway suppressor | block B | 0 | 0 | 0.4951 | 0.4950 | 0.0010 | 0.0010 |

@@ -44,7 +44,7 @@ V4_LIB = V4_SHARED / "library_v4"
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared"))
 from paths_v5 import check_writable  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
-from engine_common_v5 import break_ties_by_identifier  # noqa: E402
+from engine_common_v5 import break_ties_by_identifier, without_borrowed_records  # noqa: E402
 
 
 def _out_dir(default: Path) -> Path:
@@ -202,6 +202,8 @@ def run(refresh: bool = False) -> dict:
     df_gu = pd.read_csv(V4_LIB / "gene_universe_v4.csv", dtype=str).fillna("")
     df_mech = pd.read_csv(V4_LIB / "chembl_approved_mechanisms.csv.gz", dtype=str).fillna("")
     df_act = pd.read_csv(V4_LIB / "chembl_approved_bioactivities.csv.gz", dtype=str).fillna("")
+    df_mech = without_borrowed_records(df_mech, df_drug)   # known defect 26: a row that borrows another drug's identifier inherits no record
+    df_act = without_borrowed_records(df_act, df_drug)
     df_cp = pd.read_csv(V4_LIB / "complexportal_human.csv.gz", dtype=str).fillna("")
     df_ru = pd.read_csv(V4_LIB / "reactome_uniprot_pathways.csv.gz", dtype=str).fillna("")
     df_op = pd.read_csv(V4_LIB / "omnipath_directed_human.csv.gz", dtype=str).fillna("")

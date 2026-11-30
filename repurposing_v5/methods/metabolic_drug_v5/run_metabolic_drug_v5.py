@@ -36,7 +36,7 @@ V4_LIB = REPO / "repurposing_v4" / "shared" / "library_v4"
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared"))
 from paths_v5 import check_writable  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
-from engine_common_v5 import break_ties_by_identifier, is_activator_assay, stereo_group_of  # noqa: E402
+from engine_common_v5 import break_ties_by_identifier, is_activator_assay, stereo_group_of, without_borrowed_records  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared" / "pathway_v5"))
 from pathway_v5 import metabolism_tree_pathways  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "methods" / "curation_v5"))
@@ -241,6 +241,8 @@ def run() -> dict:
     df_v3_gu = pd.read_csv(V3_LIB / "gene_universe.csv", dtype=str).fillna("")
     df_mech = pd.read_csv(V4_LIB / "chembl_approved_mechanisms.csv.gz", dtype=str).fillna("")
     df_act = pd.read_csv(V4_LIB / "chembl_approved_bioactivities.csv.gz", dtype=str).fillna("")
+    df_mech = without_borrowed_records(df_mech, df_drug)   # known defect 26: a row that borrows another drug's identifier inherits no record
+    df_act = without_borrowed_records(df_act, df_drug)
     df_sadj = pd.read_csv(V4_LIB / "signed_adjacency_v4.csv.gz", dtype=str).fillna("")
     df_ru = pd.read_csv(V4_LIB / "reactome_uniprot_pathways.csv.gz", dtype=str).fillna("")
     df_rc = pd.read_csv(V4_LIB / "reactome_chebi_pathways.csv.gz", dtype=str).fillna("")
