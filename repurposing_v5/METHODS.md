@@ -109,6 +109,37 @@ The registered test needs the verdict "validated" (or validated on the secondary
 At least 40 covered pairs in at least 25 clusters is confirmatory, 20 to 39 is low power, and fewer is inconclusive; no pairs are added afterwards.
 Block D is unseen for disease and gene, not for drug, and it holds metabolic diseases only, so it tests the supply, flux and cofactor rules and not the direct-target rules.
 
+### What block D showed
+
+Block D was built and scored once, after the freeze.
+It holds 36 labelled pairs in 15 groups of related diseases.
+The models covered 21 of them on the drug track (12 groups, a low-power test) and 16 on the nutrient track (6 groups, too few to judge).
+The primary model did not pass its registered test on either track.
+On the drug track the scorer's verdict was "not validated", and on the nutrient track it was "inconclusive for power".
+A table of well-known drugs and nutrients ranked the covered pairs better than the primary model on both tracks: most of the covered true treatments are items that are also known treatments of many other genetic diseases, and the primary model has no term for how well known an item is.
+Block C, which is not blind, passed as a regression check on the secondary endpoint.
+
+The rules listed few leads on these genes, so block D hardly tested them.
+For the genes of block D that have a known treatment, the rules listed 3 of the 25 known drug treatments and 1 of the 18 known nutrient treatments.
+The flux rules listed no lead there at all.
+A lead that a rule listed was a known treatment in 3 of 96 cases on the drug track and in 1 of 38 on the nutrient track, about 76 and 26 times as often as a random pick from the library, and most leads are still not in the database, which is not the same as not working.
+The leads that the lists show had no hit on block D (none of 4 on the drug track and none of 14 on the nutrient track), and the only hits among the leads above the bar were generic metabolites that the display rule leaves out (1 of 2 and 1 of 11).
+These numbers are too small to change a rule that was fixed before block D existed, and the rule is unchanged.
+No rule family left the main list, because no family met the rule: it needs at least 30 scored pairs, a hit rate below 1 in 20, and an exact test that rejects a true rate of 1 in 20, which takes at least 59 scored pairs with no true treatment.
+The largest family had 57 scored pairs, so staying in the list does not show that a family works.
+
+Two checks of better than chance answer differently.
+The scorer's shuffle test treats every true treatment as independent and gives p below 0.0001 on both tracks.
+When each group of related diseases counts once, the p value is 0.001 on the drug track and 0.04 on the nutrient track.
+The interval of the average position on the drug track runs from 0.34 to 0.50 and its upper end, 0.5003, is a hair above chance, which fails the skill check of the scorer.
+The primary model also does not beat the table of well-known drugs, so the verdict is not "validated".
+The safety order puts a contraindicated pair below a known treatment in 63 percent of comparisons on the drug track and 59 percent on the nutrient track (50 percent is chance), measured on the development and block B labels with groups of related diseases as the unit.
+Against the version 4 ranker on the same pairs the differences were small, and the test does not show that version 5 places true treatments better.
+
+What this means for the lists: the strength of version 5 is the evidence layer, where treatments used in patients and rescues in laboratory models come first with checked sources, and not the ranker of predicted leads.
+Every predicted row says that it is a prediction, and quotes the past record of its rule and what block D showed.
+The side analyses are in `benchmark/results/SIDE_ANALYSES_V5.md`, and every change to a frozen file after the freeze is in `benchmark/POST_FREEZE_LOG_V5.md`.
+
 ## 9 The evidence layer
 
 Evidence comes from three places.

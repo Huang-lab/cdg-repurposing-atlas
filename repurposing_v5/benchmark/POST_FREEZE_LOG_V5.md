@@ -48,10 +48,21 @@ No frozen file changed.
 
 What was decided: no rule family leaves the main list.
 The rule of section 4.6 needs at least 30 scored pairs on block D, a hit rate below 5 percent and a one-sided exact test that rejects a true rate of 5 percent at the level 0.05.
-The largest family on block D has 57 pairs with 2 true treatments (p 0.45), and the family with no true treatment has 33 pairs (p 0.18), so no family has enough pairs to be judged.
+The largest family on block D has 57 pairs with 2 true treatments (p 0.45), and the family with no true treatment has 33 pairs (p 0.18).
+The exact test needs at least 59 pairs with no true treatment to reject a true rate of 5 percent, so it could not reject that rate for any family.
 The table builder and the predictions of the frozen ranker are therefore not changed by block D.
 The counts, the leads above and below the bar, the generic metabolites and the comparison with version 4 are in `benchmark/results/SIDE_ANALYSES_V5.md`, and the tables are in `benchmark/results/side_analyses/`.
 
 What stays open: the display policy of amendment 6 hides the generic metabolites, and on block D the only true treatments among the leads above the bar were generic metabolites (1 of 2 on the drug track, 1 of 11 on the nutrient track), while the leads that the lists would show had none (0 of 4 and 0 of 14).
 The numbers are too small to change a policy that was fixed before block D existed, and the policy is not changed.
 It is reported here and on the public pages.
+
+## Entry 4 (30 Nov 2026, after the one-shot run and before any graded table existed): how the three grading passes are combined
+
+No frozen file changed.
+
+What was decided: the grading notes (`evidence/grading/GRADING_NOTES_V5.md`) say that how the passes become one table is for the owner to fix before the table is built, and the rule is fixed here and written out in `evidence/grading/MERGE_NOTES_V5.md`.
+Where two graders agree on an intervention, its direction and its type of negative evidence, the row of the first grader is taken, with the lower level when the two levels differ by 1.
+Where they disagree, the row of the third grader is taken if one of the other two sets supports it (the same intervention, direction and type of negative evidence), and a row that no other set supports becomes a mention at level E1.
+A record that no E3-or-higher claim and no negative claim sent to a second grader is taken as the first grader wrote it.
+The step grades nothing and reads no lead, no prediction and no label of any block, so it cannot reach a model, a score or a list order.
