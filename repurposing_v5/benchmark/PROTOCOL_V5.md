@@ -276,3 +276,11 @@ The fix uses the signal of the library instead: a row that is approved only thro
 The fix for a product that is a leaving group also covers the genes whose enzyme degrades its substrate (the curated list of version 3, 17 genes), as the plan stated.
 Their products and their pathway participants are no supply lead, and acetate, acetic acid, hydrogen peroxide and urea are never a supply lead.
 The fault list of section 4.1 is otherwise unchanged, and the measurements are in `methods/ENGINE_CHANGES_V5.md`.
+
+### Amendment 4 (30 Nov 2026, before the freeze and before any version 5 result on a registered track exists)
+
+Section 4.1 lists the paralog rule that treats `CPS1` as a paralog of `CAD`.
+The pair is not removed by name.
+The rule for a complex partner or a paralog no longer transfers an activator, stabiliser or opener from a paralog to a loss-of-function gene, because such a drug acts at a site that belongs to one protein.
+The rule for a complex partner and the rule for gain of function (inhibitors) are unchanged.
+This removes 13 pairs on 8 genes, among them carglumic acid for `CAD`, and loses no true treatment on the development and block B labels.

@@ -168,3 +168,25 @@ The target engine (195 scored pairs, 20 true, 2 CDG rows) and the suppressor eng
 | Target and chaperone | block B | 7 | 7 | 0.4647 | 0.4647 | 0.0223 | 0.0307 |
 | Pathway suppressor | development | 3 | 3 | 0.4955 | 0.4955 | 0.0050 | 0.0076 |
 | Pathway suppressor | block B | 0 | 0 | 0.4951 | 0.4950 | 0.0010 | 0.0010 |
+
+## Fault found in the audit: the paralog rule made carglumic acid a lead for `CAD` (target engine)
+
+The rule for the pharmacology of a complex partner or a paralog gave carglumic acid a score of 1.8 for `CAD` (the only Tier A row of version 4), because `CAD` and `CPS1` share the EC number 6.3.4.16 in UniProt.
+Carglumic acid mimics N-acetylglutamate, the activator of `CPS1` only, so it is no activator of `CAD`, whose enzyme is regulated by UTP and PRPP.
+An activator or stabiliser binds a regulatory or binding site that belongs to one protein, while the shared catalytic site is what an inhibitor binds.
+The rule therefore no longer transfers an activator, stabiliser or opener from a paralog to a loss-of-function gene.
+A complex partner keeps the rule, and so does the paralog rule for gain of function, which transfers inhibitors.
+The pair is not removed by name, and the change is general: 13 pairs on 8 genes of the whole universe go (all of the loss-of-function paralog rule, which has 257 pairs before), and one score changes.
+No true treatment on the labels is lost, and the ranking is unchanged.
+The pathway suppressor engine still lists carglumic acid for `CAD` through its rule for activators of interaction partners (score 0.229, a rule with 3 true pairs among 88 on the labels); that rule is not changed here.
+
+| Rule (target engine) | Scored before | Scored after | True before | True after | CDG rows before | CDG rows after |
+| --- | --- | --- | --- | --- | --- | --- |
+| T1_mixed | 47 | 47 | 5 | 5 | 0 | 0 |
+| T1a | 26 | 26 | 12 | 12 | 0 | 0 |
+| T1c | 35 | 35 | 1 | 1 | 1 | 1 |
+| T2 | 10 | 9 | 1 | 1 | 1 | 0 |
+| T3 | 77 | 77 | 1 | 1 | 0 | 0 |
+| All rules | 195 | 194 | 20 | 20 | 2 | 1 |
+
+Top-10 hits (10 and 7), mean percentile rank (0.4803 and 0.4647) and reciprocal rank (0.0185 and 0.0307) of the target engine on the development and block B labels are the same before and after.

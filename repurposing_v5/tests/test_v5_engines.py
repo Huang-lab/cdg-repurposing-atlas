@@ -249,3 +249,16 @@ def test_cytidine_no_longer_inherits_the_mechanisms_of_cytarabine(engine_outputs
     assert ("TREX1", cytidine) not in pairs(engine_outputs["metabolic_drug"])
     # a substance with a record of its own is not affected: lucerastat, a glucosylceramide synthase inhibitor, is still a lead for GLA
     assert ("GLA", library_id("LUCERASTAT")) in pairs(engine_outputs["metabolic_drug"])
+
+
+# ---- Fault found in the audit: the paralog rule made carglumic acid a lead for CAD ----
+
+def test_an_activator_of_a_paralog_is_no_lead_for_a_loss_of_function_gene(engine_outputs):
+    """CAD and CPS1 share an EC number, but carglumic acid mimics the activator of CPS1 only, so it is no activator of CAD."""
+    carglumic = library_id("CARGLUMIC ACID")
+    assert pairs(V4 / "methods" / "target_chaperone_v4")[("CAD", carglumic)][1] == "T2_complex_or_paralog_LoF", "version 4 had the lead"
+    now = pairs(engine_outputs["target_chaperone"])
+    assert ("CAD", carglumic) not in now
+    assert any(layer == "T2_complex_or_paralog_LoF" for _, layer in now.values()), "a complex partner keeps the rule"
+    source = script("target_chaperone").read_text(encoding="utf-8")
+    assert "if is_cpx:" in source and "an activator or stabiliser of a paralog is no lead" in source.lower()

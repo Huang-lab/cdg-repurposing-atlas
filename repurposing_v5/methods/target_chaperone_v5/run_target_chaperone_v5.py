@@ -349,7 +349,11 @@ def run() -> dict:
                 if not rec["is_single"]:
                     w_base *= 0.75
                 if gdir == "LoF" and (sign == 1 or act in ("CHAPERONE", "STABILISER", "STABILIZER", "OPENER")):
-                    record(g, tid, w_base, "T2_complex_or_paralog_LoF", f"{act} on {'complex partner' if is_cpx else 'paralog'} {partner}")
+                    # An activator or stabiliser of a paralog is no lead for a loss-of-function gene: it acts at a regulatory or binding site that is specific to
+                    # the paralog (carglumic acid mimics N-acetylglutamate, the activator of CPS1 only, so it is no activator of CAD, which shares an EC number with CPS1).
+                    # The shared catalytic site is what an inhibitor binds, so the paralog rule for gain of function is unchanged; a complex partner keeps its rule.
+                    if is_cpx:
+                        record(g, tid, w_base, "T2_complex_or_paralog_LoF", f"{act} on complex partner {partner}")
                 elif gdir == "LoF" and sign == -1 and is_chan_rec and is_cpx:
                     # Blocking an obligate complex partner of a LoF channel/receptor is also contraindicated
                     record(g, tid, -w_base * 0.7, "T1b_complex_contraindicated_LoF", f"{act} on complex partner {partner} contraindicated in LoF {g}")
