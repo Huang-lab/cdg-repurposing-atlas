@@ -18,7 +18,10 @@ Edit those two pages in `site/templates/` or in the facts of a version and run `
 Everything in `standalone_reports/` is public once it is deployed, so `site/tests/test_site.py` lists the files that may be there; put nothing else in it.
 The work is for non-commercial research use only: keep that statement on the landing page, in the footer of the atlas and in the README.
 `repurposing_v5/` is the v5 package, in progress on the branch `v5-round`: read `repurposing_v5/benchmark/PROTOCOL_V5.md` first, because it fixes the label blocks, the ranker, the build of block D and the order of the freeze before any result exists.
-Block D (`sealed_D`) is built once by `repurposing_v5/benchmark/truth_v5/build_block_D_v5.py` after the freeze and scored once; never rebuild or re-score it, and never read block C from a module that the protocol does not name.
+Block D (`sealed_D`) is built once by `repurposing_v5/benchmark/truth_v5/build_block_D_v5.py` after the freeze and scored once by `repurposing_v5/benchmark/freeze_and_score_sealed_D.py --run`, which writes the marker `benchmark/results/BLOCK_D_SCORED_V5.json`; never rebuild or re-score it, and never read block C or block D from a module that the protocol does not name (`paths_v5.MAY_READ_BLOCK_C`).
+Block C is a used, not blind, regression check for version 5; the version 4 verdicts on it stay as they are.
+In version 5 no citation is written from memory: every identifier comes from a record that a script checked (`repurposing_v4/methods/curation_v4/checked_sources_v4.csv`, the harvest and the grading pipeline), and a class rule never deletes an evidence row.
+`python -I` ignores `PYTHONHASHSEED`, so the order of every set iteration in an engine or a builder is fixed by sorting; the tests of version 5 run the engines under two seeds without `-I`.
 `repurposing_v3/README.md` is the index of the v3 package, `METHODS.md` says how every v3 method works and `KNOWN_DEFECTS.md` lists the limits.
 The libraries and benchmark scores of v4 keep every drug; the exclusion policy of the CDG drug table (oncology and immunosuppressant classes, withdrawn, non-human and skeleton-only entries) lives in `repurposing_v4/atlas_v4/build_atlas_v4.py` and is described in `repurposing_v4/METHODS.md` section 4.
 `repurposing_v4/benchmark/harness/layer_hit_rates.py` reads only the development and block B labels; never point it at block C.
@@ -26,7 +29,7 @@ The libraries and benchmark scores of v4 keep every drug; the exclusion policy o
 
 ## Frozen files: do not edit
 
-A file named by a freeze record is hash-checked: `repurposing_v3/benchmark/B_FREEZE.json`, each `methods/*/PROTOCOL_FROZEN.json`, `shared/SEALED_HASHES.txt`, `repurposing_v4/benchmark/PROTOCOL_FROZEN_V4.json` and `repurposing_v4/shared/SEALED_C_HASHES.txt`.
+A file named by a freeze record is hash-checked: `repurposing_v3/benchmark/B_FREEZE.json`, each `methods/*/PROTOCOL_FROZEN.json`, `shared/SEALED_HASHES.txt`, `repurposing_v4/benchmark/PROTOCOL_FROZEN_V4.json`, `repurposing_v4/shared/SEALED_C_HASHES.txt`, and for version 5 `repurposing_v5/benchmark/PROTOCOL_FROZEN_V5.json` and `repurposing_v5/shared/SEALED_D_HASHES.txt` once they exist.
 From `repurposing_v3/`, `python -I benchmark/harness/verify_freeze.py methods/<method>` must keep reporting 0 mismatches.
 Everything else under `repurposing_v3/` and `repurposing_v4/` may be edited; run `python3 scripts/update_manifest.py` afterwards, because each package's `MANIFEST.sha256` lists every file.
 Never re-score `sealed_C`: `repurposing_v4/benchmark/freeze_and_score_sealed_C.py` skips a block C result that exists, and the scorecard can be rewritten from the stored outputs with `--scorecard-only`.
@@ -56,6 +59,17 @@ After a v4 rebuild, run `python3 scripts/update_manifest.py`; a test fails when 
 When a document of `repurposing_v4/` quotes a number, a test compares it with the scorecard; change the document and the scorecard together.
 `atlas/.venv` comes from `atlas/requirements.lock.txt` (`uv venv atlas/.venv --python 3.12 && uv pip install --python atlas/.venv/bin/python --require-hashes -r atlas/requirements.lock.txt`).
 After a rebuild copy the two HTML pages and the five CSV tables of `atlas/dist/` to `standalone_reports/`; a test fails when a page, a table and the data disagree.
+
+For v5, from the repository root (`repurposing_v5/.venv` comes from `repurposing_v5/requirements.lock.txt`, see `repurposing_v5/README.md`):
+
+```sh
+repurposing_v5/.venv/bin/python -I -m pytest -q repurposing_v5/tests
+repurposing_v5/.venv/bin/python -I -m ruff check .
+python3 scripts/update_manifest.py --check --package repurposing_v5
+```
+
+Engines write their outputs into their own package folders; downloads and caches go to a work folder outside the repository (`CDG_V5_WORK`, default `~/.cache/cdg_v5_work`) because the manifest lists every file of a package.
+Each engine fix has its own commit, a regression test and a before-and-after table in `repurposing_v5/methods/ENGINE_CHANGES_V5.md`; every deviation from the plan is an amendment of `repurposing_v5/benchmark/PROTOCOL_V5.md`.
 
 ## Never commit
 
