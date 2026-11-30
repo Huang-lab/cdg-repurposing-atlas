@@ -116,3 +116,17 @@ def chebi_ids(cell: str) -> set[str]:
 def is_by_product(chebi_cell: str) -> bool:
     """True when a library row is a species that is a leaving group or waste (by ChEBI identifier)."""
     return bool(chebi_ids(chebi_cell) & set(BY_PRODUCT_CHEBI))
+
+
+# Genes of the donor pathway that the stored table of reaction participants cannot show (it holds no row for them), by the sugar family of the donor:
+# a regulator that has no reaction of its own. A precursor is no donor-loading lead for such a gene (protocol section 4.7).
+DONOR_REGULATOR_GENES = {
+    "GMPPA": ("mannose", "a catalytically inactive paralog that inhibits GMPPB, the enzyme that makes GDP-mannose"),
+}
+
+# Genes that lie on the route of a sugar family without a free sugar or sugar phosphate among their participants: the epimerase of nucleotide sugars of the
+# Leloir route, where loading galactose piles up UDP-galactose and where galactose and lactose are restricted (PMID 21290786, known defect 43 of version 4).
+# The epimerase of the de novo route to GDP-fucose looks the same in the table, and fucose stays open for it because the salvage route bypasses it.
+DONOR_ROUTE_SUPPLEMENT = {
+    "GALE": ("galactose", "the epimerase of the Leloir route: it turns UDP-galactose into UDP-glucose, and galactose and lactose are restricted in its deficiency"),
+}

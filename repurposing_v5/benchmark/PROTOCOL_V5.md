@@ -284,3 +284,12 @@ The pair is not removed by name.
 The rule for a complex partner or a paralog no longer transfers an activator, stabiliser or opener from a paralog to a loss-of-function gene, because such a drug acts at a site that belongs to one protein.
 The rule for a complex partner and the rule for gain of function (inhibitors) are unchanged.
 This removes 13 pairs on 8 genes, among them carglumic acid for `CAD`, and loses no true treatment on the development and block B labels.
+
+### Amendment 5 (30 Nov 2026, before the freeze and before any version 5 result on a registered track exists)
+
+Section 4.7 derives the classes of donor loading from the participants of reactions and names the EC classes 2.4, 2.7.8 and 2.8.2 for the transferases.
+The participants table of version 3 stores no EC numbers, so a transferase is a gene that uses a nucleotide sugar (UDP-, GDP-, CMP- or CDP- sugar) as a substrate, and the lead is the free sugar of that donor's family that the libraries hold, by exact name.
+The route of a precursor is read from the participants as well: a sugar phosphate of the family, or a neutral sugar that a reaction without a nucleotide-sugar substrate takes up.
+Two facts that the table cannot show are curated in `methods/curation_v5/rules_v5.py` with their reason: the epimerase of the Leloir route (`GALE`, galactose and lactose are restricted in its deficiency, PMID 21290786) and the regulator `GMPPA`, which has no reaction of its own.
+The same rule gives avoid rows for genes that are neither transporters nor transferases but lie on a route (galactose for `GALK1`, `GALM` and `GALT`, mannose for `PMM2`, fucose for `FCSK`).
+Only experimental transport reactions of the transporter table count.

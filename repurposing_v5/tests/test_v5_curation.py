@@ -70,5 +70,5 @@ def test_the_rules_that_were_written_after_seeing_cdg_answers_are_listed():
         for token in re.findall(r"[\w./]+\.(?:py|csv)", row["where"]):
             assert any((base / token).exists() for base in (V5, V5 / "methods", REPO)), f"{row['item']}: {token} does not exist"
     items = " ".join(r["item"] for r in rows).lower()
-    for needle in ("degradative", "by-product", "metabolism tree", "borrow", "paralog", "accumulation", "gap-fill"):
+    for needle in ("degradative", "by-product", "metabolism tree", "borrow", "paralog", "accumulation", "gap-fill", "donor loading"):
         assert needle in items, needle
