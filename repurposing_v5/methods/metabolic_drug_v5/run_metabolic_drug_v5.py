@@ -7,9 +7,8 @@ leaf-pathway approved-drug engine (metabolic_drug_v4).
 - Every non-CDG signal comes strictly from public databases: frozen extended Human-GEM SBML
   (with exact directional reversible BFS), official Reactome Metabolism/Transport DAG leaf
   pathways, signed_adjacency_v4, and the global ChEMBL approved-drug inhibitor graph.
-- CDG-only biochemistry gaps absent from Human-GEM (PMM2/PMM1, NGLY1/ENGASE, SLC26A2/NAC)
-  apply ONLY to CDG-198 genes (strictly disjoint from dev_v4, v3_B_regression, and sealed_C)
-  and are tagged explicitly as cdg_gapfill.
+- Version 5: the hand-written CDG gap-fills of version 4 (nine rows, written after reading earlier CDG outputs) are no longer in this engine.
+  They are proposals to the evidence layer (`repurposing_v5/evidence/proposals_v5.csv`), where they pass the same checks as every other row.
 
 Scope: L_drug_approved_v4 (approved human drugs max_phase == 4 ONLY), unlisted_score = 0.0.
 """
@@ -100,32 +99,6 @@ ACTIVATOR_ACTIONS = {
     "ACTIVATOR", "AGONIST", "PARTIAL AGONIST", "OPENER",
     "POSITIVE ALLOSTERIC MODULATOR", "POSITIVE MODULATOR", "STABILISER", "STABILIZER", "CHAPERONE",
 }
-
-# CDG-only biochemistry missing from Human-GEM SBML (ONLY touches CDG-198 genes, which are
-# 100% excluded from dev_v4, v3_B_regression, and sealed_C; never alters external benchmark metrics).
-CDG_ONLY_GAP_FILL_LEVERS = [
-    ("PMM2", "M2_cdg_gapfill_activator_catabolism", "PMM1", "glucose-1,6-bisphosphate", "PMM1 hydrolyzes Glc-1,6-P2, the endogenous stabilizer/activator of PMM2 (PMID 40169095)."),
-    ("PGM1", "M2_cdg_gapfill_activator_catabolism", "PMM1", "glucose-1,6-bisphosphate", "PMM1 hydrolyzes Glc-1,6-P2, the catalytic cofactor of PGM1."),
-    ("NGLY1", "M4_cdg_gapfill_glycan_erqc", "ENGASE", "N-GlcNAc aggregates", "ENGASE produces aggregating N-GlcNAc proteins when NGLY1 is absent (PMID 28530672)."),
-    ("DHDDS", "M2_cdg_gapfill_branch_shunt", "FDFT1", "farnesyl-PP", "FDFT1 (squalene synthase) competes directly with DHDDS/NUS1 for farnesyl-PP."),
-    ("NUS1", "M2_cdg_gapfill_branch_shunt", "FDFT1", "farnesyl-PP", "FDFT1 competes with NUS1/DHDDS for farnesyl-PP."),
-    ("SRD5A3", "M2_cdg_gapfill_branch_shunt", "FDFT1", "farnesyl-PP", "FDFT1 diverts isoprenoid FPP flux away from dolichol synthesis."),
-    ("CAD", "M2_cdg_gapfill_precursor_catabolism", "TYMP", "uridine", "TYMP degrades salvaged uridine/thymidine nucleosides."),
-    ("CAD", "M2_cdg_gapfill_precursor_catabolism", "UPP1", "uridine", "UPP1 phosphorolyzes salvaged uridine."),
-]
-
-CDG_ONLY_GAP_FILL_INHIBITORS = [
-    ("ENGASE", "rabeprazole", 0.90, "PPI inhibiting human ENGASE in vitro (PMID 29066510)"),
-    ("ENGASE", "lansoprazole", 0.85, "PPI inhibiting human ENGASE in vitro (PMID 29066510)"),
-    ("ENGASE", "dexlansoprazole", 0.85, "PPI inhibiting human ENGASE in vitro (PMID 29066510)"),
-    ("ENGASE", "omeprazole", 0.80, "PPI inhibiting human ENGASE in vitro (PMID 29066510)"),
-    ("PMM1", "clodronic acid", 0.85, "bisphosphonate binding/inhibiting PMM1 (PMID 38458414)"),
-]
-
-CDG_ONLY_DONOR_BYPASS = [
-    ("SLC26A2", "n-acetyl-l-cysteine", "M3_cdg_gapfill_intracellular_donor", "NAC bypasses defective SLC26A2 sulfate import via CDO1 -> intracellular sulfate/PAPS (PMID 22460903)."),
-    ("PAPSS2", "n-acetyl-l-cysteine", "M3_cdg_gapfill_intracellular_donor", "Intracellular cysteine/sulfate donor supporting PAPS synthesis (hypothesis only)."),
-]
 
 
 def sha256(p: Path) -> str:
@@ -269,7 +242,6 @@ def run() -> dict:
     cdg198 = set(df_gu[df_gu["in_cdg198"] == "yes"]["hgnc_symbol"])
 
     drug_meta = {}
-    name_to_tid: dict[str, str] = {}
     chebi_to_tids: dict[str, set[str]] = defaultdict(set)
     cid_to_tids: dict[str, list[str]] = defaultdict(list)
     for r in df_drug.itertuples(index=False):
@@ -289,9 +261,6 @@ def run() -> dict:
             "cns_mpo": float(r.cns_mpo_5) if r.cns_mpo_5 != "" else None,
         }
         cid_to_tids[cid].append(r.therapeutic_id)
-        low_n = r.name.lower().strip()
-        if low_n not in name_to_tid or (has_v3 and not drug_meta[name_to_tid[low_n]]["has_v3"]):
-            name_to_tid[low_n] = r.therapeutic_id
         if r.chebi_id:
             for c in r.chebi_id.split(";"):
                 c = c.strip()
@@ -605,31 +574,6 @@ def run() -> dict:
                 sc = round(3.4 * pw_w * idf, 4)
                 if sc >= 0.08:
                     record_parent_group(g, tid, sc, "M3_reactome_pathway_metabolite", f"Reactome metabolic pathway '{pw_name[pid]}': approved small-molecule participant")
-
-    # ---- CDG-ONLY biochemical gap-fill (NEVER fires on any external benchmark gene: strictly guarded by g in cdg198) ----
-    cdg_extra_inh: dict[str, list[tuple[str, float, str]]] = defaultdict(list)
-    for enz_g, dname, w, note in CDG_ONLY_GAP_FILL_INHIBITORS:
-        tid = name_to_tid.get(dname.lower())
-        if tid:
-            cdg_extra_inh[enz_g].append((tid, w, note))
-
-    for target_g, role, lever_g, met, rationale in CDG_ONLY_GAP_FILL_LEVERS:
-        if target_g not in cdg198:
-            continue
-        inh_list = list(enzyme_inhibitors.get(lever_g, ())) + list(cdg_extra_inh.get(lever_g, ()))
-        if not inh_list:
-            continue
-        hub_damp = 1.0 / math.log2(2.0 + unique_drug_count(inh_list))
-        for tid, dw, dnote in inh_list:
-            sc = round(3.6 * dw * max(0.35, hub_damp), 4)
-            record_parent_group(target_g, tid, sc, role, f"inhibits {lever_g} ({met}): {rationale} [{dnote}]")
-
-    for target_g, dname, role, rationale in CDG_ONLY_DONOR_BYPASS:
-        if target_g not in cdg198:
-            continue
-        tid = name_to_tid.get(dname.lower())
-        if tid:
-            record_parent_group(target_g, tid, 3.4, role, rationale)
 
     # Emit outputs (deduplicating cdg198_hits.csv by parent ChEMBL ID while keeping all therapeutic_ids in scores_long)
     score_rows = []

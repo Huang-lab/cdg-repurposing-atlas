@@ -262,3 +262,32 @@ def test_an_activator_of_a_paralog_is_no_lead_for_a_loss_of_function_gene(engine
     assert any(layer == "T2_complex_or_paralog_LoF" for _, layer in now.values()), "a complex partner keeps the rule"
     source = script("target_chaperone").read_text(encoding="utf-8")
     assert "if is_cpx:" in source and "an activator or stabiliser of a paralog is no lead" in source.lower()
+
+
+# ---- The hand-written CDG gap-fills leave the engine and become proposals to the evidence layer ----
+
+def test_the_hand_written_gap_fills_are_not_in_the_engine_and_are_proposals_with_checked_sources(engine_outputs):
+    import csv
+    source = script("metabolic_drug").read_text(encoding="utf-8")
+    assert "CDG_ONLY" not in source and "gapfill" not in source, "a hand-written gap-fill is back in the engine"
+    scores = pd.read_csv(engine_outputs["metabolic_drug"] / "scores_long.csv.gz", dtype=str)
+    assert not scores["layer"].str.contains("gapfill").any()
+    frozen = _frozen_hits()
+    gap = frozen[frozen["layer"].str.contains("gapfill")]
+    assert len(gap) == 9, "version 4 wrote nine such rows"
+    now = pd.read_csv(engine_outputs["metabolic_drug"] / "cdg198_hits.csv", dtype=str).fillna("")
+    assert len(now) <= len(frozen) - 9, "the nine gap-fill rows are gone (the other documented changes remove more)"
+    for gene, drug in zip(gap["gene"], gap["drug_name"]):
+        assert not ((now["gene"] == gene) & (now["drug_name"] == drug) & now["layer"].str.contains("cdg_")).any()
+    with open(V5 / "evidence" / "proposals_v5.csv", encoding="utf-8", newline="") as handle:
+        proposals = list(csv.DictReader(handle))
+    assert len(proposals) == 13
+    proposed = {(r["gene"], r["item"].lower()) for r in proposals}
+    for gene, drug in zip(gap["gene"], gap["drug_name"]):
+        assert (gene, drug.lower()) in proposed, (gene, drug)
+    checked = {r["id"] for r in csv.DictReader(open(V4 / "methods" / "curation_v4" / "checked_sources_v4.csv", encoding="utf-8", newline=""))}
+    retired = {"23887874", "32040548", "22460903", "28530672", "29066510"}
+    for row in proposals:
+        for pmid in filter(None, row["checked_sources"].split(";")):
+            assert pmid in checked and pmid not in retired, (row["gene"], pmid)
+        assert "—" not in "".join(row.values())

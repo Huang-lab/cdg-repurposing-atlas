@@ -190,3 +190,21 @@ The pathway suppressor engine still lists carglumic acid for `CAD` through its r
 | All rules | 195 | 194 | 20 | 20 | 2 | 1 |
 
 Top-10 hits (10 and 7), mean percentile rank (0.4803 and 0.4647) and reciprocal rank (0.0185 and 0.0307) of the target engine on the development and block B labels are the same before and after.
+
+## The hand-written CDG gap-fills leave the metabolic engine
+
+Version 4 added nine CDG rows by hand to the metabolic engine, after reading earlier CDG outputs: clodronic acid for `PMM2` and `PGM1` through the enzyme PMM1, four proton pump inhibitors for `NGLY1` through ENGASE, N-acetyl-L-cysteine for `SLC26A2` and `PAPSS2`, and tipiracil for `CAD`.
+They fired for the CDG genes only, so no benchmark tested them, and their scores were fixed numbers and not measurements.
+They no longer sit in the engine.
+The thirteen ideas (the nine rows, and four levers that found no approved drug) are rows of `evidence/proposals_v5.csv`, with the source that was checked against its abstract on 30 Nov 2026 where there is one.
+The evidence layer treats them like every other row: a proposal reaches a list only through a record that passes the checks of the protocol (section 8), and a proposal without a record stays out.
+15 pairs of the engine go (the nine rows and the other forms of the same drugs), the label counts are unchanged because the rules fired for CDG genes only, and the 228 CDG rows become 219.
+
+| Rule | Scored before | Scored after | True before | True after | CDG rows before | CDG rows after |
+| --- | --- | --- | --- | --- | --- | --- |
+| M1_humangem | 591 | 591 | 9 | 9 | 158 | 158 |
+| M1_reactome | 242 | 242 | 6 | 6 | 15 | 15 |
+| M2_humangem | 135 | 135 | 0 | 0 | 18 | 18 |
+| M3_approved | 173 | 173 | 42 | 42 | 12 | 12 |
+| M3_reactome | 93 | 93 | 12 | 12 | 16 | 16 |
+| All rules | 1,234 | 1,234 | 69 | 69 | 228 | 219 |
