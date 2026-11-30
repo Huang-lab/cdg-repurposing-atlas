@@ -66,3 +66,16 @@ Where two graders agree on an intervention, its direction and its type of negati
 Where they disagree, the row of the third grader is taken if one of the other two sets supports it (the same intervention, direction and type of negative evidence), and a row that no other set supports becomes a mention at level E1.
 A record that no E3-or-higher claim and no negative claim sent to a second grader is taken as the first grader wrote it.
 The step grades nothing and reads no lead, no prediction and no label of any block, so it cannot reach a model, a score or a list order.
+
+## Entry 5 (30 Nov 2026, after the one-shot run): the check of cited records also reads the graded harvest
+
+File: `repurposing_v5/evidence/verify_cited_records_v5.py`.
+
+What changed: the script that checks every cited record row by row (the identifier resolves, the record is not retracted, its title or abstract names the gene or a name of its disorder) now also reads `evidence/evidence_graded_v5.csv.gz` when that file exists.
+Without the change every citation of a graded row would show "not yet checked" in the sources table.
+
+Why: the graded rows were made after the freeze and cite records that the earlier files do not hold.
+The check is the same one that the version 3 and curated rows get, and only identifiers go out, with the generic client name.
+
+What it cannot affect: no registered model, no score, no label, no rule and no order of any list.
+It does not change a row; it only decides which cited records the builder may keep in a row, as it does for every other source.

@@ -2,7 +2,7 @@
 """Check by script every PubMed record and trial that the evidence of earlier rounds cites, so that no citation reaches a table unchecked.
 
 Version 4 printed five wrong PubMed identifiers that were never looked up (known defect 40 of version 4). For each identifier cited by the consolidated records of
-version 3 and by the curated additions, this script asks the record itself and stores what it says:
+version 3, by the curated additions and by the graded harvest (when `merge_graded_v5.py` has written it), this script asks the record itself and stores what it says:
 - `not found`: PubMed or the trial registry has no such record;
 - `retracted`: the record is a retraction or is itself retracted;
 - `title mismatch`: the record exists but its title and abstract name neither the gene of the pair nor any name of its disorder (the failure mode of version 4);
@@ -41,6 +41,7 @@ from io_v5 import write_csv  # noqa: E402
 
 CONSOLIDATED = HERE / "evidence_v3_consolidated_v5.csv.gz"
 CURATED = HERE / "curated_additions_v5.csv"
+GRADED = HERE / "evidence_graded_v5.csv.gz"      # the graded harvest, when the merge of the blind grading passes has written it
 TERM_TABLES = HERE / "harvest" / "term_tables_v5.csv"
 AMBIGUOUS_SYMBOLS = HERE / "harvest" / "ambiguous_symbols_v5.csv"
 OUT_RECORDS = HERE / "cited_records_v5.csv.gz"
@@ -57,15 +58,20 @@ NCT = re.compile(r"^(?:NCT:)?(NCT\d{8})$")
 
 
 def read_cited_pairs() -> list[dict]:
-    """Every (gene, intervention names, record identifier) that the consolidated records and the curated additions cite."""
+    """Every (gene, intervention names, record identifier) that the consolidated records, the curated additions and the graded harvest cite."""
     frames = [pd.read_csv(CONSOLIDATED, dtype=str).fillna("")]
+    labels = ["consolidated"]
     if CURATED.exists():
         frames.append(pd.read_csv(CURATED, dtype=str).fillna(""))
+        labels.append("curated")
+    if GRADED.exists():
+        frames.append(pd.read_csv(GRADED, dtype=str).fillna(""))
+        labels.append("graded")
     out = []
     for number, frame in enumerate(frames):
         for position, row in enumerate(frame.to_dict("records")):
             names = [row.get("intervention_as_written", ""), row.get("library_name", "")] + str(row.get("combination_components", "")).split(";")
-            row_id = row.get("consolidated_row_id") or f"{('consolidated', 'curated')[number]}:{position + 1}"
+            row_id = row.get("consolidated_row_id") or f"{labels[number]}:{position + 1}"
             for ident in str(row.get("record_ids", "")).split(";"):
                 ident = ident.strip()
                 if ident:

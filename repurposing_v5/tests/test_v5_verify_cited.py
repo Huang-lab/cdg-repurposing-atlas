@@ -81,5 +81,23 @@ def test_the_committed_tables_exist_and_cite_nothing_that_the_consolidation_does
     assert set(records["check_result"]) <= {"checked", "title mismatch", "not found", "retracted", "not yet checked"}
     assert set(rows["record_id"]) <= set(records["record_id"])
     cons = pd.read_csv(V5 / "evidence" / "evidence_v3_consolidated_v5.csv.gz", dtype=str).fillna("")
-    assert set(rows["row_id"]) <= set(cons["consolidated_row_id"]) | {r for r in rows["row_id"] if r.startswith("curated:")}
+    graded_file = V5 / "evidence" / "evidence_graded_v5.csv.gz"
+    graded = set(pd.read_csv(graded_file, dtype=str).fillna("")["consolidated_row_id"]) if graded_file.exists() else set()
+    assert set(rows["row_id"]) <= set(cons["consolidated_row_id"]) | graded | {r for r in rows["row_id"] if r.startswith("curated:")}
     assert "—" not in records.to_csv()
+
+
+def test_the_graded_harvest_is_checked_row_by_row_like_the_other_citations_when_it_exists(tmp_path, monkeypatch):
+    import gzip
+    graded = tmp_path / "evidence_graded_v5.csv.gz"
+    header = "consolidated_row_id,gene,intervention_as_written,library_name,combination_components,record_ids\n"
+    with gzip.open(graded, "wt", encoding="utf-8") as handle:
+        handle.write(header + "graded:P1-0001:ABC1:ABC1-CDG:PMID:111:1,ABC1,olverate,,,PMID:111\n" + "graded:P1-0001:ABC1:ABC1-CDG:NCT01234567:2,ABC1,olverate,,,NCT01234567\n")
+    monkeypatch.setattr(V, "GRADED", tmp_path / "missing.csv.gz")
+    before = V.read_cited_pairs()
+    assert not [p for p in before if p["row_id"].startswith("graded:")], "without the graded file nothing changes"
+    monkeypatch.setattr(V, "GRADED", graded)
+    after = V.read_cited_pairs()
+    added = [p for p in after if p["row_id"].startswith("graded:")]
+    assert len(after) == len(before) + 2 and {(p["gene"], p["ident"]) for p in added} == {("ABC1", "PMID:111"), ("ABC1", "NCT01234567")}
+    assert all(p["names"] == ["olverate"] for p in added)
