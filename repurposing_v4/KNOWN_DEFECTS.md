@@ -237,3 +237,33 @@ No row, rank, score, tier, count, frozen file or benchmark result changed.
 6. The two READMEs no longer call the magnesium lead notable, and the root README lists the unchecked sources among its known gaps.
 7. The landing page and the progression page are now built by `site/build_site.py` from templates and one facts file per version, so that a new version does not edit an older package; no served byte changed.
    Six tests moved with their assertions from `repurposing_v3/atlas/tests/test_repository.py` to `site/tests/test_site.py`, and the builder is checked by a seventh.
+
+## Findings of the version 5 round (30 Nov 2026)
+
+These items were measured while version 5 re-issued the three engines (`repurposing_v5/methods/ENGINE_CHANGES_V5.md` has the tables).
+Nothing in version 4 was changed: the frozen engines, scores and labels stay as they are.
+
+46. The frozen metabolic engine does not reproduce itself (re-derived).
+    Under every hash seed tested, a rerun gave a different score for 35 pairs of one drug (ubenimex) than the stored file, and its hits file differed under some seeds.
+    The cause is item 22: nine places iterate over sets.
+    Sorting them gives the stored scores byte for byte, so the stored file is what a fixed order gives, and the documented commands (item 45) did not guarantee it.
+47. The tie-break by membership of the version 3 library favoured true treatments (item 14, re-derived).
+    74% of the library rows are version 3 forms, and so are 96% of the labelled forms of drugs that have several library forms (180 of 187).
+    Breaking ties by identifier changes no top-10 count and lowers the reciprocal rank (metabolic engine 0.0749 to 0.0592 on the development labels and 0.1123 to 0.0987 on block B).
+    The audit's estimate that the top-10 hits of the metabolic and target engines on block B would fall from 20 to 18 and from 7 to 5 was not confirmed.
+48. The text test that read an antagonist as an activator (item 25) is nearly inert.
+    169 of the 262 wrongly read bioactivity records lie above the engines' thresholds.
+    The metabolic output does not change, and the target engine gains 35 pairs and loses 19, all in the rule for signed downstream cascades, which has 1 true treatment in 77 pairs on the labels.
+49. Mechanisms were copied to library rows that carry another drug's identifier (item 26, re-derived).
+    96 rows are approved only through the skeleton match, and 33 of them carry the ChEMBL identifier of a different approved drug: cytidine took the mechanisms of cytarabine and D-dopa those of levodopa.
+    A rule on the stereo layer of the InChIKey would also remove the same drug written another way (acarbose, betaine, fluoxetine hydrochloride), so it was not used.
+50. The Reactome root that item 27 names brings the vesicle trafficking of the N-glycosylation pathway into the metabolic set.
+    The set has 460 pathways, 336 of them under Metabolism; restricting the pathway-inhibitor rule to Metabolism removes 2,668 pairs and 23 CDG rows, among them perampanel and topiramate for `GOSR2`, `SEC23A` and `STX5`.
+    Version 4 stored the flag from Reactome release 98, which the pinned table of version 5 reproduces exactly.
+51. By-products and the products of degradative genes were listed as leads.
+    Acetate was a lead for 23 genes (the leaving group of every deacetylation), hydrogen peroxide and urea were listed for genes of the labels, and glucose for `G6PC3` and mannose for `MAN2B2` were rescues for genes whose enzyme degrades its substrate.
+    The mapped cofactor inputs of the nutrient track carry the same faults (71 rows).
+52. The paralog rule made carglumic acid a lead for `CAD` (the only Tier A row, item 30) because `CAD` and `CPS1` share an EC number; the drug mimics the activator of `CPS1` only.
+    Version 5 no longer transfers an activator from a paralog (13 pairs on 8 genes).
+53. The hand-written CDG gap-fills (item 32) are nine rows and thirteen ideas, written after reading earlier CDG outputs and tested by no benchmark.
+    Version 5 turns them into proposals to the evidence layer (`repurposing_v5/evidence/proposals_v5.csv`).
