@@ -38,7 +38,7 @@ One row per gene, disease form and intervention.
 | `library_id` | Identifier in the version 4 libraries, or the item's own identifier if it is not in them. |
 | `approval_status` | `approved for humans (ChEMBL phase 4)`, `approved somewhere, not confirmed`, `dietary supplement`, `investigational` or `not a medicine`. |
 | `evidence_level` | `E0` to `E5` of the rubric of the literature check; empty for group 3. |
-| `study_design` | `guideline or consensus`, `trial with results`, `cohort of 5 or more`, `case report or small series`, `patient cells or disease model`, `mechanism only`, `review or hypothesis` or `none`. |
+| `study_design` | `guideline or consensus`, `trial with results`, `cohort of 5 or more`, `case report or small series`, `trial without results` (a registered interventional trial with no reported results, E4 in the rubric), `patient cells or disease model`, `mechanism only`, `review or hypothesis` or `none`. |
 | `direction` | `benefit`, `no benefit`, `harm`, `mixed` or `not stated`. |
 | `outcome_kind` | `clinical`, `biochemical`, `cellular` or `none`. |
 | `number_treated` | Number of patients treated, where a record states it. |

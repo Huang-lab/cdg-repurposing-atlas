@@ -48,5 +48,7 @@ def test_only_a_predicted_row_with_a_boxed_warning_and_a_matching_organ_flag_lea
 
 
 def test_the_design_words_are_those_of_the_consolidation_and_the_rubric():
-    assert O.DESIGN_STRENGTH[0] == "guideline or consensus" and O.DESIGN_STRENGTH[-1] == "none" and len(set(O.DESIGN_STRENGTH)) == 8
+    assert O.DESIGN_STRENGTH[0] == "guideline or consensus" and O.DESIGN_STRENGTH[-1] == "none" and len(set(O.DESIGN_STRENGTH)) == 9
     assert O.design_rank("trial with results") < O.design_rank("cohort of 5 or more") < O.design_rank("mechanism only") < O.design_rank("unknown design")
+    assert O.design_rank("case report or small series") < O.design_rank("trial without results") < O.design_rank("patient cells or disease model"), \
+        "a registered trial without results is E4 like a case report, and is weaker than one with reported outcomes"

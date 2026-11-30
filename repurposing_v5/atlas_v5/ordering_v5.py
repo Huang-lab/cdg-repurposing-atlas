@@ -16,7 +16,7 @@ from __future__ import annotations
 
 # strongest first; the words are those of the consolidation of the version 3 records and of the rubric of the literature check
 DESIGN_STRENGTH = (
-    "guideline or consensus", "trial with results", "cohort of 5 or more", "case report or small series", "patient cells or disease model",
+    "guideline or consensus", "trial with results", "cohort of 5 or more", "case report or small series", "trial without results", "patient cells or disease model",
     "mechanism only", "review or hypothesis", "none",
 )
 GRADE_RANK = {"S1": 0, "S2": 1, "S3": 2, "S4": 3, "": 4}   # a row with no grade sorts last, because a missing grade is caution and never "no warning"
