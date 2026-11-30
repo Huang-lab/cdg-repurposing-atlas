@@ -170,3 +170,23 @@ def test_the_training_labels_never_name_a_sealed_block():
     with pytest.raises(AssertionError):
         S.TrainingLabels("drug", paths=(V5.parent / "repurposing_v4" / "benchmark" / "truth_v4" / "sealed_C" / "truth_v4_sealed_C.csv",))
     assert S.wilson(0, 0) == (0.0, 1.0) and S.wilson(5, 10)[0] < 0.5 < S.wilson(5, 10)[1]
+
+
+def test_by_products_and_the_supply_leads_of_degradative_genes_are_excluded_in_both_tracks(table):
+    sys.path.insert(0, str(V5 / "methods" / "curation_v5"))
+    import rules_v5
+    for track in ("drug", "nutrient"):
+        pairs = S.load_rule_pairs(track, table)
+        library = pd.read_csv(S.LIBRARY[track], dtype=str).fillna("")
+        by_product = {t for t, c in zip(library["therapeutic_id"], library["chebi_id"]) if rules_v5.is_by_product(c)}
+        supply = pairs["rule"].map(lambda r: table.family(r) == "supply")
+        assert not (supply & pairs["item"].isin(by_product)).any(), f"{track}: a by-product is a supply lead"
+        assert not (supply & pairs["gene"].isin(rules_v5.DEGRADATIVE_GENES)).any(), f"{track}: a degradative gene has a supply lead"
+    nutrient = S.load_rule_pairs("nutrient", table)
+    nutrients = pd.read_csv(S.LIBRARY["nutrient"], dtype=str)
+    acetate = set(nutrients.loc[nutrients["name"] == "acetate", "therapeutic_id"])
+    assert acetate, "the library holds acetate"
+    assert not (nutrient["item"].isin(acetate) & nutrient["rule"].map(lambda r: table.family(r) == "supply")).any(), "acetate is no supply lead"
+    # the engines carry the same fix, so the exclusion removes nothing from the drug track
+    frame = S._engine_rows(table, "drug")
+    assert len(S.apply_exclusions(frame, "drug", table)) == len(frame)

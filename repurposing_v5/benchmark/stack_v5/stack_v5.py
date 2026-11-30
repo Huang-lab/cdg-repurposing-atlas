@@ -26,6 +26,10 @@ import pandas as pd
 
 HERE = Path(__file__).resolve().parent
 REPO = HERE.parents[2]
+import sys  # noqa: E402
+
+sys.path.insert(0, str(REPO / "repurposing_v5" / "methods" / "curation_v5"))
+from rules_v5 import DEGRADATIVE_GENES, is_by_product  # noqa: E402
 V4 = REPO / "repurposing_v4"
 V5 = REPO / "repurposing_v5"
 LIBRARY = {"drug": V4 / "shared" / "library_v4" / "L_drug_approved_v4.csv", "nutrient": V4 / "shared" / "library_v4" / "L_nutr_clean_v4.csv"}
@@ -125,7 +129,18 @@ def load_rule_pairs(track: str, table: RuleTable | None = None) -> pd.DataFrame:
         frame = pd.concat([frame, _cofactor_rows(table)], ignore_index=True)
     unknown = set(frame["rule"]) - set(table.rules)
     assert not unknown, f"rules that the table does not list: {sorted(unknown)}"
-    return frame.groupby(["gene", "item", "rule"], as_index=False)["score"].max()
+    return apply_exclusions(frame, track, table).groupby(["gene", "item", "rule"], as_index=False)["score"].max()
+
+
+def apply_exclusions(frame: pd.DataFrame, track: str, table: RuleTable) -> pd.DataFrame:
+    """The two facts of the audit of the CDG lists, applied to both tracks so that what block D tests is what the lists show (the drug engines already apply them):
+    a leaving group or waste product is never a supply lead, and a gene whose enzyme degrades its substrate has no supply lead (known faults of version 4, see
+    `methods/ENGINE_CHANGES_V5.md`). The cofactor and flux inputs of the nutrient track are mapped from version 3 and carry neither fix."""
+    library = pd.read_csv(LIBRARY[track], dtype=str).fillna("")
+    by_product = {tid for tid, cell in zip(library["therapeutic_id"], library["chebi_id"]) if is_by_product(cell)}
+    supply = frame["rule"].map(lambda r: table.family(r) == "supply")
+    drop = (supply & frame["item"].isin(by_product)) | (supply & frame["gene"].isin(DEGRADATIVE_GENES))
+    return frame[~drop]
 
 
 # ---------------------------------------------------------------- the labels and the counts
