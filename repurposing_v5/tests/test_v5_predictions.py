@@ -50,3 +50,21 @@ def test_transporter_donor_loading_reaches_the_table_and_the_known_by_products_d
     degradative = d[d["gene"].isin(["G6PC3", "MAN2B2"]) & (d["rules_that_fire"] != "")]
     for rules in degradative["rules_that_fire"]:
         assert all(table.family(r) != "supply" for r in rules.split(";")), rules
+
+
+def test_generic_metabolites_are_flagged_by_their_breadth_above_the_bar_and_the_donor_rows_never_are():
+    d = committed()
+    assert P.GENERIC_BREADTH == 100
+    breadth = d["above_the_bar_breadth"].astype(int)
+    generic = d["generic_metabolite"] == "True"
+    assert (generic == (breadth > P.GENERIC_BREADTH)).all(), "the flag is the breadth rule and nothing else"
+    flagged = set(d.loc[generic, "name"].str.lower())
+    for name in ("nicotinamide", "nicotinate", "nad+", "nadph", "coa", "glucose"):
+        assert name in flagged, name
+    donor = d[d["donor_loading"] == "True"]
+    assert (donor["generic_metabolite"] == "False").all() and (donor["above_the_bar_breadth"] == "0").all()
+    shown = d[(d["above_the_bar"] == "True") & (d["negative_rule"] == "") & ~generic]
+    assert 0 < shown["gene"].nunique() < d[d["above_the_bar"] == "True"]["gene"].nunique(), "the policy removes rows and leaves some"
+    assert not (shown["name"].str.lower().isin(["glucose", "alpha-d-glucose", "nicotinamide", "nicotinate"])).any()
+    # the K1 score of a flagged row is the score of the model that block D tests: the policy changes the display only
+    assert (d.loc[generic & (d["donor_loading"] != "True"), "k1_score"].astype(float) != 0).any()

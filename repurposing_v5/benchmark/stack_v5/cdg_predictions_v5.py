@@ -27,8 +27,14 @@ from io_v5 import write_csv  # noqa: E402
 
 CDG_GENES = REPO / "repurposing_v3" / "shared" / "cdg_gene_universe_v2.csv"
 DONOR_PAIRS = REPO / "repurposing_v5" / "methods" / "donor_augmentation_v5" / "donor_pairs_v5.csv"
+# A generic metabolite is an item that is above the bar for more than this many genes of the 20,012-gene universe (0.5 percent): glucose, nicotinamide and the
+# nicotinamide and flavin nucleotides take part in so many reactions and pathways that rules with a good record list them for hundreds of genes, and the record of a
+# rule says nothing about them. It is a display policy for predicted rows only and not part of the model that block D tests: the K1 score is unchanged, the row
+# stays in this table with its flag, and an evidence row for the same pair is never touched. Evidence of the harvest and of the curated records is what can show such
+# an item for a gene.
+GENERIC_BREADTH = 100
 COLUMNS = ["gene", "track", "parent", "therapeutic_id", "name", "k1_score", "best_rule", "best_record", "best_rule_tested", "above_the_bar", "rules_that_fire",
-           "rules_above_the_bar", "negative_rule", "donor_loading"]
+           "rules_above_the_bar", "negative_rule", "donor_loading", "above_the_bar_breadth", "generic_metabolite"]
 
 
 def representative(library: pd.DataFrame, parent: dict[str, str]) -> dict[str, tuple[str, str]]:
@@ -43,6 +49,9 @@ def predictions_for_track(track: str, genes: list[str]) -> pd.DataFrame:
     ranker = stack.Ranker(track)
     library = pd.read_csv(stack.LIBRARY[track], dtype=str).fillna("")
     rep = representative(library, ranker.library.parent)
+    all_records = stack.records(ranker.counts, ranker.table, track)
+    passing = {rule for rule, value in all_records.items() if stack.above_the_bar(value)}
+    breadth = ranker.pairs[ranker.pairs["rule"].isin(passing)].groupby("parent")["gene"].nunique().to_dict()   # over the whole universe, not only the CDG genes
     rows = []
     for gene in genes:
         sub = ranker._by_gene.get(gene)
@@ -65,6 +74,8 @@ def predictions_for_track(track: str, genes: list[str]) -> pd.DataFrame:
                 "best_rule": best, "best_record": round(rec[best]["p"], 6) if best else "", "best_rule_tested": bool(best and rec[best]["tested"]),
                 "above_the_bar": bool(above), "rules_that_fire": ";".join(sorted(positive)), "rules_above_the_bar": ";".join(sorted(above)),
                 "negative_rule": ";".join(sorted(set(entry["negative"]))), "donor_loading": False,
+                "above_the_bar_breadth": int(breadth.get(parent, 0)),
+                "generic_metabolite": bool(breadth.get(parent, 0) > GENERIC_BREADTH),
             })
     return pd.DataFrame(rows, columns=COLUMNS)
 
@@ -78,7 +89,7 @@ def donor_rows(genes: set[str]) -> pd.DataFrame:
         track = "drug" if library == "drug" else "nutrient"
         rows.append({"gene": gene, "track": track, "parent": tid, "therapeutic_id": tid, "name": name, "k1_score": 0.0, "best_rule": "DONOR_LOADING_TRANSPORTER",
                      "best_record": "", "best_rule_tested": False, "above_the_bar": True, "rules_that_fire": "DONOR_LOADING_TRANSPORTER",
-                     "rules_above_the_bar": "DONOR_LOADING_TRANSPORTER", "negative_rule": "", "donor_loading": True})
+                     "rules_above_the_bar": "DONOR_LOADING_TRANSPORTER", "negative_rule": "", "donor_loading": True, "above_the_bar_breadth": 0, "generic_metabolite": False})
     return pd.DataFrame(rows, columns=COLUMNS)
 
 
@@ -93,7 +104,9 @@ def main() -> None:
     frame = build()
     write_csv(HERE / "cdg_predictions_v5.csv", frame)
     lead = frame[frame["above_the_bar"] & (frame["negative_rule"] == "")]
-    print(f"{len(frame)} rows; above the bar and without a negative rule: {len(lead)} rows on {lead['gene'].nunique()} genes")
+    shown = lead[~lead["generic_metabolite"]]
+    print(f"{len(frame)} rows; above the bar and without a negative rule: {len(lead)} rows on {lead['gene'].nunique()} genes; "
+          f"not generic metabolites: {len(shown)} rows on {shown['gene'].nunique()} genes")
     print(lead.groupby("track")["gene"].nunique().to_dict(), "genes with a predicted lead per track")
 
 

@@ -293,3 +293,13 @@ The route of a precursor is read from the participants as well: a sugar phosphat
 Two facts that the table cannot show are curated in `methods/curation_v5/rules_v5.py` with their reason: the epimerase of the Leloir route (`GALE`, galactose and lactose are restricted in its deficiency, PMID 21290786) and the regulator `GMPPA`, which has no reaction of its own.
 The same rule gives avoid rows for genes that are neither transporters nor transferases but lie on a route (galactose for `GALK1`, `GALM` and `GALT`, mannose for `PMM2`, fucose for `FCSK`).
 Only experimental transport reactions of the transporter table count.
+
+### Amendment 6 (30 Nov 2026, before the freeze and before any version 5 result on a registered track exists)
+
+The bar of section 4.6 works on the record of a rule, and the record of a rule says nothing about a single item.
+Rules with a good record list a few items for hundreds of genes: glucose, nicotinamide, nicotinate, the nicotinamide and flavin nucleotides, coenzyme A and some metal salts.
+A display policy is added for predicted rows only, and it is not part of any model that block D tests.
+An item that is above the bar for more than 100 genes of the 20,012-gene universe (0.5 percent) in its track is flagged `generic_metabolite` in `benchmark/stack_v5/cdg_predictions_v5.csv`, and a flagged item is not shown as a predicted lead.
+The K1 score of a flagged row is unchanged, the row stays in the table, and an evidence row for the same item and gene is never touched.
+The cut was chosen from the distribution of breadth before any record on block D was seen: it flags 5 items of the drug track and 16 of the nutrient track.
+The hit rate of flagged against other leads on block D is reported as a side analysis.
