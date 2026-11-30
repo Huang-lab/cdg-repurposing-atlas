@@ -202,3 +202,42 @@ def test_a_source_can_be_left_out_for_the_registered_leave_one_engine_out_models
     assert len(without.pairs) < len(full.pairs) and set(full.pairs["rule"]) - set(without.pairs["rule"]) == {"S0", "S1", "S3"}
     with pytest.raises(AssertionError):
         S.Ranker("drug", exclude_sources=("cofactors_v5",))
+
+
+@pytest.mark.parametrize("track", ["drug", "nutrient"])
+def test_the_records_of_a_training_gene_equal_an_independent_recount_without_its_cluster(track):
+    """Brute force: recount every rule from the pairs and the labels with plain pandas, leaving out the cluster of a gene, and compare with `records_for`."""
+    ranker = S.Ranker(track)
+    table = ranker.table
+    labels = ranker.labels
+    pairs = ranker.pairs[ranker.pairs["gene"].isin(labels.genes)].copy()
+    pairs["cluster"] = pairs["gene"].map(labels.cluster_of)
+    pairs["hit"] = [labels.kind.get((g, p)) == "positive" for g, p in zip(pairs["gene"], pairs["parent"])]
+    positive = set(table.positive_rules(track))
+    genes = sorted(labels.genes)
+    for gene in genes[:: max(1, len(genes) // 6)][:6]:
+        own = labels.cluster_of[gene]
+        kept = pairs[(pairs["cluster"] != own) & pairs["rule"].isin(positive)]
+        rec = ranker.records_for(gene)
+        by_family: dict[str, tuple[int, int]] = {}
+        stats = {}
+        for rule in positive:
+            sub = kept[kept["rule"] == rule]
+            n, h, k = len(sub), int(sub["hit"].sum()), sub["cluster"].nunique()
+            stats[rule] = (n, h, k)
+            fn, fh = by_family.get(table.family(rule), (0, 0))
+            by_family[table.family(rule)] = (fn + n, fh + h)
+        for rule in positive:
+            n, h, k = stats[rule]
+            fn, fh = by_family[table.family(rule)]
+            q = fh / fn if fn else 0.0
+            tested = n >= 20 and k >= 8
+            expected = (h + 10 * q) / (n + 10) if tested else q
+            assert abs(rec[rule]["p"] - expected) < 1e-12 and rec[rule]["tested"] == tested and rec[rule]["n"] == n and rec[rule]["h"] == h, (gene, rule)
+        # and the score of an item of this gene is built only from these records
+        scores = ranker.rank_gene(gene)
+        for parent, value in list(scores.items())[:10]:
+            if value > 0:
+                fired = ranker._by_gene[gene]
+                fired = fired[(fired["parent"] == parent) & fired["rule"].isin(positive)]
+                assert value <= max(rec[r]["p"] for r in fired["rule"]) + table.order_weight + 1e-12
