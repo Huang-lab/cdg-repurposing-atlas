@@ -1,11 +1,11 @@
 {
   "block_d": {
     "limit": "Block D holds metabolic diseases only and is unseen for disease and gene, not for drug.",
-    "scored": false,
-    "state": "block D not scored yet",
-    "statement": "block D not scored yet"
+    "scored": true,
+    "state": "scored",
+    "statement": "Block D is scored."
   },
-  "built_utc": null,
+  "built_utc": "2026-11-28T00:00:00Z",
   "counts": {
     "avoid_rows": {
       "limit": "Pairs that were tried and did not help, may harm, or must be restricted, from the evidence tables and from the donor-loading rules; absence of a pair does not make a treatment safe.",
@@ -349,7 +349,7 @@
         "cdg_198_treatment_hypotheses_v5.csv": 46,
         "cdg_198_tried_or_avoid_v5.csv": 24,
         "cdg_v5_evidence_sources.csv": 57,
-        "cdg_v5_method_scorecard.csv": 0
+        "cdg_v5_method_scorecard.csv": 22
       }
     },
     "rows_whose_records_all_fail_the_check": {
@@ -417,7 +417,7 @@
     },
     "cdg_198_treatment_hypotheses_v5.csv": {
       "rows": 46,
-      "sha256": "7cb169f86d8afdc076a75532b4f30327e1004b3a3c74d2190879880004be8933"
+      "sha256": "bacb78e834d0882dad4a2a2b2e297f98042c291b72b5bc80d86a400040313e70"
     },
     "cdg_198_tried_or_avoid_v5.csv": {
       "rows": 24,
@@ -428,8 +428,8 @@
       "sha256": "cc4f61a3705797d0e79eb8c5b83eff67c720ed61a49ffa384d88a4cbcf6db18a"
     },
     "cdg_v5_method_scorecard.csv": {
-      "rows": 0,
-      "sha256": "3b7f70f58ccc4579282f0236785bca17637009ba975d26911fec77c1d90717ef"
+      "rows": 22,
+      "sha256": "90ecab173a0ed67c2f8542106195821f9abddb280903e99a71e31187b08b2ec2"
     }
   },
   "version": "5"

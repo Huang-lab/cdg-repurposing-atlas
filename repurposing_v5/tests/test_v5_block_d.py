@@ -1514,6 +1514,22 @@ def test_the_fixture_holds_no_ddiem_data_row_and_only_fabricated_names():
 
 
 def test_these_tests_wrote_no_block_d_file_and_no_hash_record():
-    assert not paths_v5.SEALED_D_DIR.exists() or not any(paths_v5.SEALED_D_DIR.iterdir())
-    assert not (V5 / "shared" / "SEALED_D_HASHES.txt").exists() and not (TRUTH / "sealed_D").exists()
-    assert not any(TRUTH.glob("truth_v5_sealed_D*")) and not any(TRUTH.glob("block_D_report*"))
+    """Stage-aware. Before the one-shot run nothing exists. After it, the folder holds exactly the three files that the run wrote, and the hash record, the marker and the report agree on them."""
+    marker_path = V5 / "benchmark" / "results" / "BLOCK_D_SCORED_V5.json"
+    hash_record = V5 / "shared" / "SEALED_D_HASHES.txt"
+    sealed = paths_v5.SEALED_D_DIR
+    assert not any(TRUTH.glob("truth_v5_sealed_D*")) and not any(TRUTH.glob("block_D_report*")), "no block D file ever sits beside the builder"
+    if not marker_path.exists():
+        assert not sealed.exists() or not any(sealed.iterdir())
+        assert not hash_record.exists() and not (TRUTH / "sealed_D").exists()
+        return
+    names = sorted(p.name for p in sealed.iterdir())
+    assert names == ["block_D_report_v5.json", "truth_v5_sealed_D.csv", "truth_v5_sealed_D_avoid_exploratory.csv"], "the tests added or removed a file of the sealed folder"
+    marker = json.loads(marker_path.read_text(encoding="utf-8"))
+    report = json.loads((sealed / "block_D_report_v5.json").read_text(encoding="utf-8"))
+    truth_sha = hashlib.sha256((sealed / "truth_v5_sealed_D.csv").read_bytes()).hexdigest()
+    avoid_sha = hashlib.sha256((sealed / "truth_v5_sealed_D_avoid_exploratory.csv").read_bytes()).hexdigest()
+    recorded = [line.split()[0] for line in hash_record.read_text(encoding="utf-8").splitlines() if line and not line.startswith("#")]
+    assert recorded == [truth_sha], "the hash record does not match the block D file"
+    assert marker["block_D_sha256"] == truth_sha == report["output"]["truth_sha256"], "marker, report and file disagree"
+    assert avoid_sha == report["output"]["avoid_sha256"], "the exploratory avoid file changed after the run"

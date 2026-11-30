@@ -38,17 +38,24 @@ def _percent(value: float) -> str:
     return f"{100 * value:.0f}"
 
 
+def _lead(n: int) -> tuple[str, str]:
+    """The noun and the verb for a count of leads: "1 lead ... was", "20 leads ... were"."""
+    return ("lead", "was") if n == 1 else ("leads", "were")
+
+
 def sentence(row: dict) -> str:
     """The plain-English sentence of a rule, with its limit."""
     n, h = int(row["pairs_training"]), int(row["hits_training"])
     if n == 0:
         return "This rule listed no lead on the genes of the labels used to build the method, so it has no record; its place rests on the record of its family."
-    text = (f"For other genetic diseases with a known treatment, {h} of {n} leads found by this rule were a known treatment "
+    noun, verb = _lead(n)
+    text = (f"For other genetic diseases with a known treatment, {h} of {n} {noun} found by this rule {verb} a known treatment "
             f"({_percent(h / n)} percent, 95 percent interval {_percent(row['low_training'])} to {_percent(row['high_training'])}); "
             "this is the rule's past record, not the chance that this lead works in CDG.")
     nb = int(row["pairs_blind"])
     if nb:
-        text += (f" On diseases that the method had never seen, {int(row['hits_blind'])} of {nb} leads were a known treatment "
+        noun_b, verb_b = _lead(nb)
+        text += (f" On diseases that the method had never seen, {int(row['hits_blind'])} of {nb} {noun_b} {verb_b} a known treatment "
                  f"({_percent(int(row['hits_blind']) / nb)} percent, 95 percent interval {_percent(row['low_blind'])} to {_percent(row['high_blind'])}).")
     return text
 

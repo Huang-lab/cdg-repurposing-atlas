@@ -28,6 +28,9 @@ def test_the_sentence_says_what_limits_the_number():
     assert "On diseases that the method had never seen, 3 of 20 leads were a known treatment (15 percent, 95 percent interval 5 to 36)" in R.sentence(row)
     assert "no record" in R.sentence({**row, "pairs_training": 0, "hits_training": 0})
     assert "—" not in R.sentence(row)
+    single = R.sentence({**row, "pairs_training": 1, "hits_training": 0, "pairs_blind": 1, "hits_blind": 0, "low_blind": 0.0, "high_blind": 0.79})
+    assert "0 of 1 lead found by this rule was a known treatment" in single and "0 of 1 lead was a known treatment" in single, "one lead takes the singular"
+    assert "1 leads" not in single and "1 lead were" not in single
 
 
 @pytest.mark.parametrize("track", ["drug", "nutrient"])

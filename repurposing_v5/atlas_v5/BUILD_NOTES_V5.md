@@ -11,7 +11,7 @@ Group 1 has 13 rows, group 2 has 10, group 3 has 23 and the symptom block has 0.
 The tried-or-avoid table has 24 rows (2 conflicting evidence; 15 documented mechanistic reason; 4 futility in a controlled trial; 3 harm).
 170 genes have no row in any group and 185 genes have no predicted lead that meets the bar.
 The sources table lists 57 records: 55 checked, 2 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
-Block D is not scored yet, so the scorecard holds its header and no row.
+Block D is scored and the scorecard holds the scorer output.
 The graded harvest does not exist yet, so only the curated records of version 3 are used.
 
 ## Choices where the spec or an input is silent

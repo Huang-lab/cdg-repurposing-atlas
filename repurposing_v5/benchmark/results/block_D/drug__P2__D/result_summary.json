@@ -1,0 +1,247 @@
+{
+  "n_library": 4355,
+  "n_universe_genes": 20012,
+  "seed": 20261130,
+  "nboot": 10000,
+  "nperm": 10000,
+  "coverage": {
+    "positives_total": 36,
+    "positives_covered": 21,
+    "fraction": 0.5833333333333334,
+    "uncovered_reasons": {
+      "intervention_outside_method_library": 11,
+      "gene_outside_method_universe": 4
+    },
+    "by_class": {
+      "ddiem_activity_modification": {
+        "total": 21,
+        "covered": 9
+      },
+      "ddiem_functional_complementation": {
+        "total": 14,
+        "covered": 12
+      },
+      "ddiem_metabolite_replacement": {
+        "total": 1,
+        "covered": 0
+      }
+    },
+    "strict_only": {
+      "total": 0,
+      "covered": 0
+    }
+  },
+  "skill": {
+    "n_covered_positives": 21,
+    "n_genes": 12,
+    "n_clusters": 12,
+    "mpr": 0.23519763818271275,
+    "mpr_ci": [
+      0.15325660160734786,
+      0.35214710103329505
+    ],
+    "mpr_cluster_balanced": 0.2688935132032147,
+    "auc_equivalent": 0.7648023618172872,
+    "gene_shuffle": {
+      "p": 9.999000099990002e-05,
+      "null_mean": 0.28269116560056856,
+      "null_ci": [
+        0.25971789404625223,
+        0.28572522005357825
+      ]
+    },
+    "topk": {
+      "1": {
+        "recall": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "expected_random": 0.0002296211251435132,
+        "fold": 0.0
+      },
+      "5": {
+        "recall": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "expected_random": 0.001148105625717566,
+        "fold": 0.0
+      },
+      "10": {
+        "recall": 0.047619047619047616,
+        "ci": [
+          0.0,
+          0.125
+        ],
+        "expected_random": 0.002296211251435132,
+        "fold": 20.738095238095237
+      },
+      "25": {
+        "recall": 0.19047619047619047,
+        "ci": [
+          0.041666666666666664,
+          0.4166666666666667
+        ],
+        "expected_random": 0.0057405281285878304,
+        "fold": 33.18095238095238
+      },
+      "100": {
+        "recall": 0.2857142857142857,
+        "ci": [
+          0.1111111111111111,
+          0.5
+        ],
+        "expected_random": 0.022962112514351322,
+        "fold": 12.442857142857141
+      }
+    },
+    "gain_jackknife_min": 0.026244650871516534,
+    "gain_jackknife_cluster": "D5_CL159",
+    "gain_drop_top2_clusters": 0.0009908934349232767,
+    "top2_gain_clusters": [
+      "D5_CL068",
+      "D5_CL159"
+    ],
+    "gain_exact_expectation": 0.04740135486404143,
+    "mrr": 0.021236188561983876,
+    "gain_vs_gene_shuffle_null": 0.04749352741785581
+  },
+  "baselines": {
+    "popularity": {
+      "baseline_mpr": 0.2757367011098354,
+      "mean_diff": -0.04053906292712265,
+      "diff_ci": [
+        -0.11446093707287738,
+        0.00978076649718439
+      ],
+      "p_better": 0.10888911108889111
+    },
+    "adjacency": {
+      "baseline_mpr": 0.5002186867858509,
+      "mean_diff": -0.2650210486031382,
+      "diff_ci": [
+        -0.34570146064549057,
+        -0.14816274397244547
+      ],
+      "p_better": 0.00019998000199980003
+    }
+  },
+  "secondary": {
+    "popularity": {
+      "baseline_mrr": 0.02921798245952004,
+      "mrr": {
+        "mean_diff": -0.007981793897536161,
+        "diff_ci": [
+          -0.02479379631140898,
+          0.011346417083864586
+        ],
+        "p_better": 0.7808219178082192
+      },
+      "top10": {
+        "mean_diff": -0.047619047619047616,
+        "diff_ci": [
+          -0.19047619047619047,
+          0.0
+        ],
+        "p_better": 1.0
+      },
+      "top25": {
+        "mean_diff": 0.09523809523809523,
+        "diff_ci": [
+          0.0,
+          0.2777777777777778
+        ],
+        "p_better": 0.1090890910908909
+      },
+      "G3b_beats": false
+    },
+    "adjacency": {
+      "baseline_mrr": 0.0004589362708433007,
+      "mrr": {
+        "mean_diff": 0.020777252291140573,
+        "diff_ci": [
+          0.006612108185894194,
+          0.038478939680661406
+        ],
+        "p_better": 9.999000099990002e-05
+      },
+      "top10": {
+        "mean_diff": 0.047619047619047616,
+        "diff_ci": [
+          0.0,
+          0.125
+        ],
+        "p_better": 0.3451654834516548
+      },
+      "top25": {
+        "mean_diff": 0.19047619047619047,
+        "diff_ci": [
+          0.047619047619047616,
+          0.4
+        ],
+        "p_better": 0.0066993300669933005
+      },
+      "G3b_beats": false
+    }
+  },
+  "by_class": {
+    "ddiem_activity_modification": {
+      "n": 9,
+      "mpr": 0.2475443296338819,
+      "top10": 0.1111111111111111
+    },
+    "ddiem_functional_complementation": {
+      "n": 12,
+      "mpr": 0.225937619594336,
+      "top10": 0.0
+    }
+  },
+  "by_library": {
+    "T4": {
+      "n": 21,
+      "mpr": 0.23519763818271275,
+      "top10": 0.047619047619047616
+    }
+  },
+  "contraindicated": {
+    "n_covered": 0,
+    "assessable": false
+  },
+  "gate": {
+    "G1_power": true,
+    "G2_skill": false,
+    "G3_beats_baselines": false,
+    "G3_adjacency": true,
+    "G3_popularity": false,
+    "G3b_mrr_vs_popularity": false,
+    "G4_enrichment": true,
+    "G5_safety": null,
+    "min_covered": 20,
+    "min_gain": 0.02,
+    "verdict": "not validated"
+  },
+  "label": "drug__P2__D",
+  "inputs": {
+    "scores": "repurposing_v5/benchmark/results/block_D/drug__P2__D/scores_long.csv.gz",
+    "scope": {
+      "genes_file": "universe_genes.txt",
+      "libraries": [
+        "L_drug_approved_v4"
+      ],
+      "mechanism_classes": [
+        "other",
+        "chaperone_or_stabilizer",
+        "substrate_reduction_or_blocking",
+        "product_replacement_or_bypass",
+        "cofactor_or_vitamin_responsive"
+      ],
+      "notes": "Ranker K1 of version 5: the best past record of the rules that point at the item; no fitted weight.",
+      "unlisted_score": 0.0
+    },
+    "truth": [
+      "repurposing_v5/benchmark/truth_v5/sealed_D/truth_v5_sealed_D.csv"
+    ]
+  }
+}

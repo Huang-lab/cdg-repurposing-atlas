@@ -1264,7 +1264,8 @@ def load_scorecard(path: Path = SCORECARD_FILE, marker: Path = BLOCK_D_MARKER) -
         out = pd.DataFrame({
             "track": frame["track"], "model": frame["model"], "block": frame["block"], "block_role": frame["block"].map(BLOCK_ROLES), "covered": frame["covered"], "top10_hits": frame["top10_hits"],
             "mean_percentile_rank": frame["mean_percentile_rank"] if "mean_percentile_rank" in frame else frame["mpr"], "reciprocal_rank": frame["reciprocal_rank"] if "reciprocal_rank" in frame else frame["mrr"],
-            "verdict": frame["verdict"], "gene_shuffle_p": frame["gene_shuffle_p"], "power_class": frame["power_class"], "registered_test_passed": frame["registered_test_passed"]})
+            "verdict": frame["verdict"], "gene_shuffle_p": frame["gene_shuffle_p"], "power_class": frame["power_class"],
+            "registered_test_passed": frame["registered_test_passed"].where(frame["block"] == "D", "")})   # the registered test is defined on the blind block only (protocol section 7)
         return out[SCORECARD_COLUMNS].reset_index(drop=True)
     if Path(marker).exists() and json.loads(Path(marker).read_text(encoding="utf-8")).get("result") == COULD_NOT_BE_BUILT:
         return pd.DataFrame([{**{c: "" for c in SCORECARD_COLUMNS}, "track": t, "model": "P1", "block": "D", "block_role": "blind", "verdict": COULD_NOT_BE_BUILT} for t in ("drug", "nutrient")],

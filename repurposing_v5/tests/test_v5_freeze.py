@@ -68,13 +68,37 @@ def test_the_freeze_needs_every_required_file_and_names_the_real_inputs():
                    "repurposing_v5/atlas_v5/ordering_v5.py", "repurposing_v4/shared/SEALED_C_HASHES.txt", "repurposing_v5/methods/metabolic_drug_v5/scores_long.csv.gz", "repurposing_v5/benchmark/freeze_and_score_sealed_D.py"):
         assert needle in paths, needle
     assert not any("__pycache__" in p or p.endswith("run_summary.json") for p in paths)
-    assert not any(("/sealed_d/" in p.lower() or "truth_v5_sealed_d" in p.lower() or "sealed_d_hashes" in p.lower()) for p in paths), "block D does not exist at the freeze"
+    needles = ("/sealed_d/", "truth_v5_sealed_d", "sealed_d_hashes", "block_d_report", "/block_d/")
+    record = REPO / "repurposing_v5" / "benchmark" / "PROTOCOL_FROZEN_V5.json"
+    if record.exists():   # the record of the freeze names no block D file, at any stage
+        recorded = json.loads(record.read_text(encoding="utf-8"))["files"]
+        assert recorded and not any(n in p.lower() for p in recorded for n in needles), "block D does not exist at the freeze (the record)"
+    if not (REPO / "repurposing_v5" / "benchmark" / "results" / "BLOCK_D_SCORED_V5.json").exists():   # after the run the live folders hold block D, and a second freeze is refused by the marker
+        assert not any(n in p.lower() for p in paths for n in needles), "block D does not exist at the freeze"
     with pytest.raises(FileNotFoundError):
         F.REQUIRED = F.REQUIRED + ("repurposing_v5/does_not_exist.txt",)
         try:
             F.artifact_paths()
         finally:
             F.REQUIRED = F.REQUIRED[:-1]
+
+
+SOFT_AFTER_THE_FREEZE = (   # how the public tables are written, the evidence layer and the safety layer: no registered model reads them
+    "repurposing_v5/atlas_v5/build_atlas_v5.py", "repurposing_v5/atlas_v5/TABLES_SPEC_V5.md", "repurposing_v5/evidence/", "repurposing_v5/shared/safety_v5/")
+
+
+def test_a_frozen_file_changes_after_the_freeze_only_if_it_is_a_presentation_or_evidence_file_and_the_log_names_it():
+    """Everything that defines a model, a score, a label, a rule, an engine output, a group, an order or the test is as the freeze recorded it; the other files may change with an entry in the log."""
+    record = json.loads((REPO / "repurposing_v5" / "benchmark" / "PROTOCOL_FROZEN_V5.json").read_text(encoding="utf-8"))["files"]
+    log = (REPO / "repurposing_v5" / "benchmark" / "POST_FREEZE_LOG_V5.md").read_text(encoding="utf-8")
+    changed = sorted(p for p, digest in record.items() if not (REPO / p).is_file() or F.sha256_file(REPO / p) != digest)
+    for path in changed:
+        assert path.startswith(SOFT_AFTER_THE_FREEZE), f"{path} defines a model, a score, a group, an order or the test and may not change after the freeze"
+        assert path in log, f"{path} changed after the freeze and POST_FREEZE_LOG_V5.md does not name it"
+    for path in ("repurposing_v5/atlas_v5/groups_v5.py", "repurposing_v5/atlas_v5/ordering_v5.py", "repurposing_v5/benchmark/PROTOCOL_V5.md", "repurposing_v5/benchmark/stack_v5/rules_v5.json",
+                 "repurposing_v5/benchmark/stack_v5/stack_v5.py", "repurposing_v5/benchmark/freeze_and_score_sealed_D.py", "repurposing_v5/benchmark/stack_v5/cdg_predictions_v5.csv"):
+        assert path in record and path not in changed, path
+    assert "\u2014" not in log, "no em dash"
 
 
 def test_the_run_refuses_without_a_record_after_a_change_in_a_dirty_tree_and_a_second_time(tmp_path, monkeypatch):

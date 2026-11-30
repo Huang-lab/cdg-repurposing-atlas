@@ -1,0 +1,180 @@
+{
+  "builder_sha256": "c1b41beeebe4b523c4ec1f019baed59011624876b7579989b617418bc4476f48",
+  "clusters": {
+    "clusters": 161,
+    "clusters_with_a_complex_shared_with_a_gene_of_another_block": 1,
+    "genes": 196
+  },
+  "exclusions": {
+    "diseases": 338,
+    "diseases_kept_with_a_gene": 195,
+    "diseases_left_out": 143,
+    "diseases_with_no_gene": 0,
+    "left_out_by_reason": {
+      "gene_in_cdg198": 53,
+      "gene_in_dev_v4": 58,
+      "gene_in_sealed_C": 2,
+      "gene_in_v3_B_regression": 24,
+      "omim_number": 10
+    }
+  },
+  "output": {
+    "avoid_file": "truth_v5_sealed_D_avoid_exploratory.csv",
+    "avoid_rows": 0,
+    "avoid_sha256": "f6f5dbbfe888683273b2ca495272d2b066023b3748de2ae4083f80b7f01a6bf5",
+    "truth_file": "truth_v5_sealed_D.csv",
+    "truth_rows": 36,
+    "truth_sha256": "b5760c141bc4d361b7bec71f2af5b6670f1658998112f45984d60715067fd401"
+  },
+  "pairs": {
+    "clusters": 15,
+    "exploratory_avoid_rows": 0,
+    "genes": 25,
+    "no_benefit": 0,
+    "pairs_dropped_because_procedures_disagree": 0,
+    "positive_clusters": 15,
+    "positive_strict": 0,
+    "positive_weak": 36,
+    "positives_in_the_drug_library": 25,
+    "positives_in_the_nutrient_library": 18,
+    "rows": 36
+  },
+  "pin": {
+    "commit": "ab6845d2e53c229a565d9c8b31e72367cb2b5e73",
+    "git_blob_sha1": "bf71d119fc2cd7eaf66f8c5ef386a9076dccf883",
+    "path": "data/ddiem-data.2021-07-04.rdf",
+    "size": 2219471
+  },
+  "procedures": {
+    "class_not_eligible": 67,
+    "combination_procedures_name_no_drug_and_are_not_units": 229,
+    "disease_left_out": 382,
+    "effect_and_failure": 1,
+    "names_no_disease": 598,
+    "no_effect_and_no_failure_recorded": 3,
+    "not_clinical": 152,
+    "positive": 42,
+    "procedures_naming_a_drug": 1475,
+    "symptomatic_not_counted": 230
+  },
+  "schema": 1,
+  "status": "built",
+  "structure": {
+    "class_counts": {
+      "DDIEM_0000004 (direct complementation of a genetically defective protein)": 51,
+      "DDIEM_0000006 (compensatory complementation of a genetically defective protein)": 2,
+      "DDIEM_0000008 (dietary regime modification)": 21,
+      "DDIEM_0000009 (dietary exclusion)": 14,
+      "DDIEM_0000010 (dietary supplementation)": 37,
+      "DDIEM_0000011 (metabolite replacement)": 153,
+      "DDIEM_0000012 (activity modification of a genetically defective protein)": 81,
+      "DDIEM_0000013 (symptomatic therapeutic procedure)": 617,
+      "DDIEM_0000015 (functional complementation of a genetically defective protein by inhibition)": 65,
+      "DDIEM_0000016 (functional complementation of a genetically defective protein by stimulation)": 22,
+      "DDIEM_0000017 (activity modification of a genetically defective protein by epigenetic manipulation)": 1,
+      "DDIEM_0000018 (activity modification of a genetically defective protein by genome editing)": 2,
+      "DDIEM_0000019 (activity modification of a genetically defective protein by transcriptional or translational modification)": 33,
+      "DDIEM_0000020 (direct complementation of a genetically defective protein by gene therapy)": 53,
+      "DDIEM_0000021 (functional complementation of a genetically defective protein)": 311,
+      "DDIEM_0000022 (procedure to mitigate dominant effects of a genetically abnormal protein)": 12
+    },
+    "counts": {
+      "combination_procedures": 229,
+      "combination_procedures_naming_a_disease": 229,
+      "diseases": 338,
+      "diseases_with_a_gene": 338,
+      "drugs": 643,
+      "drugs_with_a_chebi_identifier": 11,
+      "drugs_with_a_dc_identifier": 487,
+      "drugs_with_a_drugbank_identifier": 419,
+      "drugs_with_a_pubchem_identifier": 18,
+      "drugs_with_a_recognised_identifier": 448,
+      "drugs_with_any_identifier": 487,
+      "evidence_nodes": 11,
+      "genes": 338,
+      "nodes_with_no_schema_type": 36,
+      "phenotypes": 1615,
+      "procedures": 1475,
+      "procedures_classed_clinical": 205,
+      "procedures_naming_a_disease": 877,
+      "procedures_naming_a_drug": 1475,
+      "procedures_naming_a_drug_and_a_disease": 877,
+      "procedures_with_an_unlisted_evidence_class": 546,
+      "proteins_or_enzymes": 314,
+      "shape_violations": 0,
+      "triples": 30691,
+      "unlisted_evidence_classes": 5
+    },
+    "criteria": [
+      {
+        "name": "diseases",
+        "passed": true,
+        "threshold": "at least 150",
+        "value": 338
+      },
+      {
+        "name": "drugs",
+        "passed": true,
+        "threshold": "at least 200",
+        "value": 643
+      },
+      {
+        "name": "procedures_naming_a_drug",
+        "passed": true,
+        "threshold": "at least 300",
+        "value": 1475
+      },
+      {
+        "name": "drugs_with_any_identifier",
+        "passed": true,
+        "threshold": "at least 50% of the drugs",
+        "value": 487
+      },
+      {
+        "name": "shape_violations",
+        "passed": true,
+        "threshold": "at most 0",
+        "value": 0
+      },
+      {
+        "name": "procedures_classed_clinical",
+        "passed": true,
+        "threshold": "at least 50",
+        "value": 205
+      }
+    ],
+    "evidence_counts": {
+      "ECO:0000179 on an evidence record": 1,
+      "ECO:0000269 on an evidence record": 1,
+      "ECO:0000302 on an evidence record": 1,
+      "ECO:0000305 on an evidence record": 1,
+      "ECO:0000352 on an evidence record": 1,
+      "ECO:0001565 on an evidence record": 1,
+      "ECO:0005542 on an evidence record": 1,
+      "ECO:0007121 on an evidence record": 1,
+      "ECO:0007764 on an evidence record": 1
+    },
+    "parse_error": false,
+    "passed": true,
+    "violations": {}
+  },
+  "units": {
+    "drugs_by_mapping": {
+      "mapped_by_drugbank": 24,
+      "mapped_by_name": 1,
+      "unmapped_identifier_ambiguous": 1,
+      "unmapped_identifier_not_in_library_and_no_name_match": 7,
+      "unmapped_no_identifier_and_no_name_match": 5
+    },
+    "units_by_outcome": {
+      "positive": 64
+    },
+    "units_by_outcome_and_mapping": {
+      "positive|mapped_by_drugbank": 38,
+      "positive|mapped_by_name": 1,
+      "positive|unmapped_identifier_ambiguous": 11,
+      "positive|unmapped_identifier_not_in_library_and_no_name_match": 8,
+      "positive|unmapped_no_identifier_and_no_name_match": 6
+    }
+  }
+}
