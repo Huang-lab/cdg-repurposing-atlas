@@ -73,13 +73,13 @@ REQUIRED = (
     "repurposing_v4/benchmark/stack_v4/N_v4_nutr_devonly/scores_long.csv.gz", "repurposing_v4/benchmark/stack_v4/N_v4_nutr_devonly/scores_gene_specific.csv.gz",
     "repurposing_v5/evidence/harvest/queries_v5.csv", "repurposing_v5/evidence/harvest/harvest_index_v5.csv.gz", "repurposing_v5/evidence/harvest/harvest_mentions_v5.csv.gz",
 )
-OPTIONAL_FOLDERS = (   # every file below, except caches, when the folder exists
-    "repurposing_v5/benchmark/truth_v5/fixtures", "repurposing_v5/benchmark/results/rivals", "repurposing_v5/shared/safety_v5", "repurposing_v5/methods/flux_v5",
-    "repurposing_v5/evidence/litcheck/code",
+OPTIONAL_FOLDERS = (   # every file below, except caches, when the folder exists (block D itself does not exist at the freeze, and the test checks it)
+    "repurposing_v5/benchmark/truth_v5", "repurposing_v5/benchmark/results/rivals", "repurposing_v5/shared/safety_v5", "repurposing_v5/methods/flux_v5",
+    "repurposing_v5/evidence/litcheck/code", "repurposing_v5/evidence/grading",
 )
 OPTIONAL_FILES = (
-    "repurposing_v5/benchmark/stack_v5/rivals_v5.py", "repurposing_v5/benchmark/stack_v5/compare_rivals_v5.py", "repurposing_v5/benchmark/truth_v5/BUILDER_NOTES_V5.md",
-    "repurposing_v5/benchmark/truth_v5/build_drugbank_bridge_v5.py", "repurposing_v5/evidence/proposals_v5.csv",
+    "repurposing_v5/benchmark/stack_v5/rivals_v5.py", "repurposing_v5/benchmark/stack_v5/compare_rivals_v5.py", "repurposing_v5/evidence/proposals_v5.csv",
+    "repurposing_v5/evidence/consolidate_v3_records_v5.py", "repurposing_v5/evidence/evidence_v3_consolidated_v5.csv.gz",
 )
 SKIP_PARTS = {"__pycache__", ".pytest_cache", ".ruff_cache", ".venv"}
 SKIP_NAMES = {"run_summary.json"}   # engine summaries carry a time stamp; the scores and tables above are what is frozen

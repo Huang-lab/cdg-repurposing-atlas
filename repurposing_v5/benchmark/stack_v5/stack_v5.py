@@ -165,9 +165,10 @@ class TrackLibrary:
 class TrainingLabels:
     """The labels of the development and block B files that belong to a track: the genes, their clusters, and the true treatments and contraindications."""
 
-    def __init__(self, track: str, library: TrackLibrary | None = None, paths: tuple[Path, ...] = TRAINING_TRUTH):
+    def __init__(self, track: str, library: TrackLibrary | None = None, paths: tuple[Path, ...] = TRAINING_TRUTH, allow_sealed: bool = False):
+        """`allow_sealed` exists for the release builder only, which counts the blocks after they were scored; a ranker never passes it."""
         for path in paths:
-            assert "sealed" not in str(path).lower(), "block C and block D are not training labels"
+            assert allow_sealed or "sealed" not in str(path).lower(), "block C and block D are not training labels"
         library = library or TrackLibrary(track)
         rows = pd.concat([pd.read_csv(p, dtype=str).fillna("") for p in paths], ignore_index=True)
         rows = rows[rows["therapeutic_id"].isin(library.parent)]
