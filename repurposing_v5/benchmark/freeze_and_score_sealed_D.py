@@ -53,7 +53,7 @@ REQUIRED = (
     "repurposing_v5/benchmark/freeze_and_score_sealed_D.py", "repurposing_v5/benchmark/harness/run_scorer_v5.py",
     "repurposing_v5/benchmark/stack_v5/rules_v5.json", "repurposing_v5/benchmark/stack_v5/stack_v5.py", "repurposing_v5/benchmark/stack_v5/registered_models_v5.py",
     "repurposing_v5/benchmark/stack_v5/cdg_predictions_v5.py", "repurposing_v5/benchmark/stack_v5/cdg_predictions_v5.csv", "repurposing_v5/benchmark/stack_v5/build_rule_table_v5.py",
-    "repurposing_v5/atlas_v5/ordering_v5.py", "repurposing_v5/atlas_v5/groups_v5.py", "repurposing_v5/atlas_v5/TABLES_SPEC_V5.md",
+    "repurposing_v5/atlas_v5/ordering_v5.py", "repurposing_v5/atlas_v5/groups_v5.py", "repurposing_v5/atlas_v5/TABLES_SPEC_V5.md", "repurposing_v5/atlas_v5/build_atlas_v5.py",
     "repurposing_v5/methods/engine_common_v5.py", "repurposing_v5/methods/curation_v5/rules_v5.py", "repurposing_v5/methods/MOTIVATED_BY_TRUTH.csv",
     "repurposing_v5/methods/metabolic_drug_v5/run_metabolic_drug_v5.py", "repurposing_v5/methods/metabolic_drug_v5/scores_long.csv.gz",
     "repurposing_v5/methods/metabolic_drug_v5/layer_scores_long.csv.gz", "repurposing_v5/methods/metabolic_drug_v5/universe_genes.txt", "repurposing_v5/methods/metabolic_drug_v5/scope.json",
@@ -79,7 +79,9 @@ OPTIONAL_FOLDERS = (   # every file below, except caches, when the folder exists
 )
 OPTIONAL_FILES = (
     "repurposing_v5/benchmark/stack_v5/rivals_v5.py", "repurposing_v5/benchmark/stack_v5/compare_rivals_v5.py", "repurposing_v5/evidence/proposals_v5.csv",
-    "repurposing_v5/evidence/consolidate_v3_records_v5.py", "repurposing_v5/evidence/evidence_v3_consolidated_v5.csv.gz",
+    "repurposing_v5/evidence/consolidate_v3_records_v5.py", "repurposing_v5/evidence/evidence_v3_consolidated_v5.csv.gz", "repurposing_v5/evidence/curated_additions_v5.csv",
+    "repurposing_v5/evidence/checked_sources_v5.csv", "repurposing_v5/evidence/verify_cited_records_v5.py", "repurposing_v5/evidence/disorder_synonyms_v5.csv",
+    "repurposing_v5/evidence/cited_records_v5.csv.gz", "repurposing_v5/evidence/cited_rows_check_v5.csv.gz", "repurposing_v4/methods/curation_v4/checked_sources_v4.csv",
 )
 SKIP_PARTS = {"__pycache__", ".pytest_cache", ".ruff_cache", ".venv"}
 SKIP_NAMES = {"run_summary.json"}   # engine summaries carry a time stamp; the scores and tables above are what is frozen

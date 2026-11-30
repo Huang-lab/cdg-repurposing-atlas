@@ -311,3 +311,14 @@ An export made with the OWL API adds the type `owl:NamedIndividual` to every ind
 The builder therefore tolerates exactly that one extra type, and any other extra type is still a shape violation that stops the run.
 The ECO class of a procedure is read from the types of the procedure, from the types of its evidence nodes and from an exact ECO identifier in an evidence node, because the shape file has no slot for it.
 Both choices are written in `benchmark/truth_v5/BUILDER_NOTES_V5.md`, which also lists the other reading choices of the builder.
+
+### Amendment 8 (30 Nov 2026, before the freeze and before any version 5 result on a registered track exists)
+
+Five choices about the evidence layer and the tables are written down here, because they decide what a reader sees.
+The check of a cited record (section 8.2) is made row by row by `evidence/verify_cited_records_v5.py`: the identifier resolves, the record is not retracted, and its title or abstract names the gene or a name of its disorder.
+The records of earlier rounds carry no expected title, so the title similarity of section 8.2 is replaced for them by this test; a symbol with other meanings counts only together with a word of the protein name, and a short supplement lists the names of the disorders of `SLC35C1`, `PGM1` and `MAGT1` that the gene catalog lacks.
+A record that fails the check for a row stays in that row with a visible flag, and is never called checked.
+A registered trial without reported results is a ninth study design (E4 in the rubric); it belongs to no group, because group 1 needs a benefit that is reported.
+Predicted leads that are hormones (an ATC code of the sex hormones, the pituitary, corticosteroid or thyroid groups, or a steroid hormone name) are not shown, in both tracks, because they are not supplements and their effects reach far beyond the gene; evidence rows are never touched.
+The five sources that were read against their abstracts on 30 Nov 2026 for the tried-or-avoid pairs of `MAGT1` magnesium and of galactose and lactose in the galactosemias are written as curated additions in `evidence/curated_additions_v5.csv`.
+Until a run exists the scorecard file has no rows, and the explorer then says that block D was not scored.
