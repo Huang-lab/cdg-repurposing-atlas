@@ -143,6 +143,11 @@ def apply_exclusions(frame: pd.DataFrame, track: str, table: RuleTable) -> pd.Da
     return frame[~drop]
 
 
+def sources_of(table: RuleTable, track: str) -> list[str]:
+    """The sources (engine folders, or the cofactor table) whose rules a track uses, in a fixed order."""
+    return sorted({r["source"] for r in table.track_rules(track)})
+
+
 # ---------------------------------------------------------------- the labels and the counts
 
 class TrackLibrary:
@@ -250,12 +255,18 @@ def wilson(h: int, n: int, z: float = 1.96) -> tuple[float, float]:
 class Ranker:
     """K1 and P2 for one track, from the rule pairs and the training labels."""
 
-    def __init__(self, track: str, table: RuleTable | None = None):
+    def __init__(self, track: str, table: RuleTable | None = None, exclude_sources: tuple[str, ...] = ()):
+        """`exclude_sources` leaves out every rule of the named sources (an engine folder, for the registered leave-one-engine-out models)."""
         self.track = track
         self.table = table or RuleTable()
         self.library = TrackLibrary(track)
         self.labels = TrainingLabels(track, self.library)
-        self.pairs = parent_pairs(load_rule_pairs(track, self.table), self.library)
+        pairs = load_rule_pairs(track, self.table)
+        if exclude_sources:
+            unknown = set(exclude_sources) - set(sources_of(self.table, track))
+            assert not unknown, f"sources that the track does not have: {sorted(unknown)}"
+            pairs = pairs[~pairs["rule"].map(lambda r: self.table.rules[r]["source"] in exclude_sources)]
+        self.pairs = parent_pairs(pairs, self.library)
         self.counts = RuleCounts(self.pairs, self.labels)
         self._records: dict[str | None, dict[str, dict]] = {}
         by_gene = {gene: sub for gene, sub in self.pairs.groupby("gene")}

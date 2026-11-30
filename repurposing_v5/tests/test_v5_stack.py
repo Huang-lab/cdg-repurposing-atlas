@@ -190,3 +190,15 @@ def test_by_products_and_the_supply_leads_of_degradative_genes_are_excluded_in_b
     # the engines carry the same fix, so the exclusion removes nothing from the drug track
     frame = S._engine_rows(table, "drug")
     assert len(S.apply_exclusions(frame, "drug", table)) == len(frame)
+
+
+def test_a_source_can_be_left_out_for_the_registered_leave_one_engine_out_models():
+    full = S.Ranker("drug")
+    sources = S.sources_of(full.table, "drug")
+    assert sources == ["flux_v5/flux_accumulation", "metabolic_drug_v5", "suppressor_drug_v5", "target_chaperone_v5"]
+    assert S.sources_of(full.table, "nutrient") == ["cofactors_v5", "flux_v5/flux_bypass"]
+    without = S.Ranker("drug", exclude_sources=("suppressor_drug_v5",))
+    assert not any(full.table.rules[r]["source"] == "suppressor_drug_v5" for r in set(without.pairs["rule"]))
+    assert len(without.pairs) < len(full.pairs) and set(full.pairs["rule"]) - set(without.pairs["rule"]) == {"S0", "S1", "S3"}
+    with pytest.raises(AssertionError):
+        S.Ranker("drug", exclude_sources=("cofactors_v5",))
