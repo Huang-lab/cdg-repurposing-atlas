@@ -65,7 +65,7 @@ def test_the_freeze_needs_every_required_file_and_names_the_real_inputs():
     paths = F.artifact_paths()
     assert len(paths) > 60 and len(paths) == len(set(paths))
     for needle in ("repurposing_v5/benchmark/PROTOCOL_V5.md", "repurposing_v5/benchmark/stack_v5/rules_v5.json", "repurposing_v5/benchmark/stack_v5/registered_models_v5.py",
-                   "repurposing_v4/shared/SEALED_C_HASHES.txt", "repurposing_v5/methods/metabolic_drug_v5/scores_long.csv.gz", "repurposing_v5/benchmark/freeze_and_score_sealed_D.py"):
+                   "repurposing_v5/atlas_v5/ordering_v5.py", "repurposing_v4/shared/SEALED_C_HASHES.txt", "repurposing_v5/methods/metabolic_drug_v5/scores_long.csv.gz", "repurposing_v5/benchmark/freeze_and_score_sealed_D.py"):
         assert needle in paths, needle
     assert not any("__pycache__" in p or p.endswith("run_summary.json") for p in paths)
     assert not any("sealed_D" in p.lower() for p in paths), "block D does not exist at the freeze"
