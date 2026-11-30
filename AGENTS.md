@@ -17,6 +17,8 @@ Add no agent as co-author unless the person who asked for the change says so.
 Edit those two pages in `site/templates/` or in the facts of a version and run `python3 -I site/build_site.py`; never edit them by hand in `standalone_reports/`, and a new version adds its facts file and does not edit an older package.
 Everything in `standalone_reports/` is public once it is deployed, so `site/tests/test_site.py` lists the files that may be there; put nothing else in it.
 The work is for non-commercial research use only: keep that statement on the landing page, in the footer of the atlas and in the README.
+`repurposing_v5/` is the v5 package, in progress on the branch `v5-round`: read `repurposing_v5/benchmark/PROTOCOL_V5.md` first, because it fixes the label blocks, the ranker, the build of block D and the order of the freeze before any result exists.
+Block D (`sealed_D`) is built once by `repurposing_v5/benchmark/truth_v5/build_block_D_v5.py` after the freeze and scored once; never rebuild or re-score it, and never read block C from a module that the protocol does not name.
 `repurposing_v3/README.md` is the index of the v3 package, `METHODS.md` says how every v3 method works and `KNOWN_DEFECTS.md` lists the limits.
 The libraries and benchmark scores of v4 keep every drug; the exclusion policy of the CDG drug table (oncology and immunosuppressant classes, withdrawn, non-human and skeleton-only entries) lives in `repurposing_v4/atlas_v4/build_atlas_v4.py` and is described in `repurposing_v4/METHODS.md` section 4.
 `repurposing_v4/benchmark/harness/layer_hit_rates.py` reads only the development and block B labels; never point it at block C.
