@@ -1,7 +1,7 @@
 # What the columns of the v4 tables mean
 
 These tables and standalone web pages are built by `atlas_v4/build_atlas_v4.py` and are public through `standalone_reports/`.
-The explorer `CDG_v4_drug_repurposing_explorer.html` shows the latest version only, and `CDG_progression.html` is the separate page for version history, v3 comparisons, and audit corrections.
+The explorer `CDG_v4_drug_repurposing_explorer.html` shows the latest version only, and `CDG_progression.html` is the separate page for version history, v3 comparisons, and audit corrections (built by `site/build_site.py`, not by `atlas_v4/`).
 This work is for non-commercial research use only.
 Every row is a computational hypothesis for the bench and never a recommendation or medical advice.
 `METHODS.md` explains how the scores and tiers are made; this file says what each column holds and how far to trust it.
@@ -108,4 +108,5 @@ The Download CSV button exports the scorecard on the Performance tab, Track B cl
 ## `CDG_progression.html`
 
 A separate offline page dedicated to project progression and version history so the main explorer stays focused on the latest version.
+It belongs to no single version: `site/build_site.py` builds it from `site/templates/progression_template.html` and the facts file `atlas_v4/site_facts_v4.json`.
 It holds the project timeline from Stage 1 to version 4, a side-by-side comparison of version 3 and version 4, what improved versus what was lost, interactive Block B comparison charts (v4 against v3), the full audit and corrections log (28 to 29 Nov 2026), and links to the archived version 3 atlas, deck, and tables.

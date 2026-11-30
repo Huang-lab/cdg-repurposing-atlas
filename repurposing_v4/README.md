@@ -11,7 +11,7 @@ Every ranked drug or nutrient is a computational hypothesis for bench evaluation
 - How every part works, in plain English, with a glossary: [`METHODS.md`](METHODS.md).
 - What is wrong, missing or limited: [`KNOWN_DEFECTS.md`](KNOWN_DEFECTS.md).
 - What every column of the public tables means: [`TABLES.md`](TABLES.md).
-- The explorer, the separate progression page, and the four latest tables built from this folder: `../standalone_reports/CDG_v4_drug_repurposing_explorer.html`, `../standalone_reports/CDG_progression.html`, and the four `cdg_*v4*.csv` tables next to them.
+- The explorer and the four latest tables built from this folder (`../standalone_reports/CDG_v4_drug_repurposing_explorer.html` and the four `cdg_*v4*.csv` tables next to it), and the separate progression page (`../standalone_reports/CDG_progression.html`), which `../site/build_site.py` builds from this folder's `atlas_v4/site_facts_v4.json`.
 
 ## The question
 
@@ -70,8 +70,8 @@ Where v3 and v4 numbers sit side by side, they are not like for like: the librar
 ## Folder layout
 
 - [`METHODS.md`](METHODS.md), [`CHANGES_FROM_V3.md`](CHANGES_FROM_V3.md), [`KNOWN_DEFECTS.md`](KNOWN_DEFECTS.md), [`TABLES.md`](TABLES.md): the documents.
-- [`atlas_v4/`](atlas_v4/): the builder of the explorer, progression page, and tables (`build_atlas_v4.py`), the HTML templates (`explorer_v4_template.html` and `progression_template.html`), the checksum record (`ATLAS_V4_MANIFEST.json`), the built explorer, the built progression page, and the four tables.
-  Copies of both built pages and all four tables are kept byte for byte in [`../standalone_reports/`](../standalone_reports/), and a test fails when they differ.
+- [`atlas_v4/`](atlas_v4/): the builder of the explorer and the tables (`build_atlas_v4.py`), the explorer template (`explorer_v4_template.html`), the checksum record (`ATLAS_V4_MANIFEST.json`), the facts for the progression page (`site_facts_v4.json`), the built explorer, and the four tables.
+  Copies of the built explorer and all four tables are kept byte for byte in [`../standalone_reports/`](../standalone_reports/), and a test fails when they differ.
 - [`benchmark/`](benchmark/): the freeze record written before block C was scored (`PROTOCOL_FROZEN_V4.json`), the one-shot runner (`freeze_and_score_sealed_C.py`), the scorer (`harness/score_v4.py`, a thin wrapper of the frozen v3 scorer), the hit rate of every engine rule on the development and block B labels (`harness/layer_hit_rates.py`, never reads block C), every scorer output and the scorecard (`results/`), the combined rankers and their fitted weights (`stack_v4/`) and the test labels (`truth_v4/`).
   Inside `stack_v4/`, the `*_devonly` folders are the rankers frozen before block C was scored, the `*_release` folders are refits on all non-CDG labels that were made after scoring and are used only for the CDG tables, and `N1_v4_devonly` and `N3_v4_devonly` are checks that the sign constraints of the new ranker remove a v3 defect.
 - [`methods/`](methods/): one folder per engine (`metabolic_drug_v4/`, `target_chaperone_v4/`, `suppressor_drug_v4/`, `paralog_tx_v4/`), the nutrient inputs taken from v3 (`nutrients_v4/`), the allele and protein architecture of the 198 genes (`allele_strata_v4/`) and the hand-written biochemical rules (`curation_v4/biochemical_rules_v4.py`).
@@ -99,11 +99,12 @@ repurposing_v4/.venv/bin/ruff check .
 python3 scripts/update_manifest.py --check
 ```
 
-To rebuild the explorer, progression page, and four tables and copy them to `standalone_reports/`:
+To rebuild the explorer and the four tables, copy them to `standalone_reports/`, and rebuild the two pages of the site folder:
 
 ```sh
 PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1795824000 repurposing_v4/.venv/bin/python -I repurposing_v4/atlas_v4/build_atlas_v4.py
-cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/CDG_progression.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
+cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
+python3 -I site/build_site.py
 ```
 
 `SOURCE_DATE_EPOCH=1795824000` is 28 Nov 2026, the day v4 was built; the rebuild is byte-identical on repeat on the machine that built it.

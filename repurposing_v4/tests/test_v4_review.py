@@ -277,7 +277,7 @@ def test_every_paper_and_trial_named_on_the_public_pages_was_checked_and_the_ret
     known = set(checked["id"])
     shown = [
         ATLAS / "cdg_198_approved_drug_hypotheses_v4.csv", ATLAS / "cdg_198_clean_nutrient_hypotheses_v4.csv",
-        ATLAS / "CDG_v4_drug_repurposing_explorer.html", ATLAS / "CDG_progression.html",
+        ATLAS / "CDG_v4_drug_repurposing_explorer.html", REPO / "site" / "templates" / "progression_template.html",
         SITE / "cdg_198_approved_drug_hypotheses_v4.csv", SITE / "cdg_198_clean_nutrient_hypotheses_v4.csv",
         SITE / "CDG_v4_drug_repurposing_explorer.html", SITE / "CDG_progression.html", SITE / "index.html", ATLAS / "build_atlas_v4.py",
     ]

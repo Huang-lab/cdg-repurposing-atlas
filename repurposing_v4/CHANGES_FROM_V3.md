@@ -86,6 +86,6 @@ These are listed so a reader can judge how much each one could have inflated a n
 - Combined ranker: `benchmark/stack_v4/stack_v4.py` and the `config_*.json` files next to it.
 - Test labels and the split: `benchmark/truth_v4/build_truth_v4.py` and `split_report_v4.json`.
 - Freeze and one-shot scoring: `benchmark/freeze_and_score_sealed_C.py` and `benchmark/PROTOCOL_FROZEN_V4.json`.
-- CDG tables, explorer, and progression page: `atlas_v4/build_atlas_v4.py`, with templates `atlas_v4/explorer_v4_template.html` and `atlas_v4/progression_template.html`.
+- CDG tables and explorer: `atlas_v4/build_atlas_v4.py`, with the template `atlas_v4/explorer_v4_template.html`; the progression page: `site/build_site.py`, with `site/templates/progression_template.html` and the facts file `atlas_v4/site_facts_v4.json`.
 - Public pages: `standalone_reports/index.html` (latest version), `standalone_reports/CDG_v4_drug_repurposing_explorer.html`, and `standalone_reports/CDG_progression.html`; the archived v3 atlas and deck are built from `repurposing_v3/atlas/assets/atlas_template.html` and `repurposing_v3/atlas/deck/slides/` (`repurposing_v3/atlas/run_atlas.sh` rebuilds them).
 - Tests of the public pages: `tests/test_v4_public_pages.py`.

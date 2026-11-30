@@ -147,7 +147,7 @@ def test_atlas_v4_safety_curation_dedup_and_offline_html_hygiene():
 
     # Offline HTML explorer & progression page hygiene + standalone_reports sync checks
     for html_name in ("CDG_v4_drug_repurposing_explorer.html", "CDG_progression.html"):
-        html_p = V4_ATLAS / html_name
+        html_p = (V4_ATLAS if html_name.startswith("CDG_v4_") else REPO / "standalone_reports") / html_name   # the progression page is built by site/build_site.py
         assert html_p.stat().st_size < 5 * 1024 * 1024
         html = html_p.read_text(encoding="utf-8")
         assert "Non-Commercial Research Use Only" in html

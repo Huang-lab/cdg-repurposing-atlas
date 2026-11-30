@@ -2,6 +2,7 @@ name: CI
 
 # Hygiene runs on every push. The package job checks the v3 scorer tests, every v3 frozen-protocol hash and the v3 file manifest.
 # The v4 job checks the v4 tests (which include the hash check of the 31 files frozen before sealed block C was scored and of the sealed truth file), the v4 file manifest and the copies of the v4 explorer and tables in standalone_reports/.
+# The site job checks that the two pages of the site folder that belong to no single version equal their templates and facts, and the tests of what is served.
 # The atlas job lints and tests the maintained code (the atlas and deck builder). The byte-identical rebuild of the atlas and of the v4 explorer is checked by hand
 # (repurposing_v3/README.md, Reproduce; repurposing_v4/README.md, Reproduce), because floating-point results of the pinned environment are only guaranteed on the machine that built them.
 
@@ -89,11 +90,28 @@ jobs:
       - name: v4 file manifest (every file listed, every hash equal)
         run: python scripts/update_manifest.py --check --package repurposing_v4
 
+  site:
+    name: site pages (build, served files)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: repurposing_v4/requirements.lock.txt
+      - name: Install the pinned environment of v4 (pytest)
+        run: python -m pip install --require-hashes -r repurposing_v4/requirements.lock.txt
+      - name: The landing page and the progression page equal their templates and facts
+        run: python -I site/build_site.py --check
+      - name: Site tests (served files, Vercel configuration, landing and progression pages)
+        run: python -I -m pytest -q site/tests
+
   ci-ok:
     # One status check for branch protection: red when a job failed or was cancelled.
     name: CI OK
     if: always()
-    needs: [hygiene, package, v4, atlas]
+    needs: [hygiene, package, v4, site, atlas]
     runs-on: ubuntu-latest
     steps:
       - name: Check results

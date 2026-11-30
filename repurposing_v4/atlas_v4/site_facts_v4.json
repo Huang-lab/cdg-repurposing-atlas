@@ -1,0 +1,1752 @@
+{
+ "version": "v4",
+ "progression_payload": {
+  "blockB": [
+   {
+    "key": "v4_D_dev_B",
+    "name": "Combined drug score (with fame boost)",
+    "short": "Drugs (combined)",
+    "ver": "v4",
+    "track": "drug",
+    "split_label": "Block B",
+    "lib": 4355,
+    "covered": 99,
+    "total": 155,
+    "n_genes": 43,
+    "n_clusters": 39,
+    "mpr": 0.1443,
+    "mpr_ci": [
+     0.0778,
+     0.2111
+    ],
+    "null_mpr": 0.1867,
+    "gain": 0.04241,
+    "jack": 0.0287,
+    "top2": 0.01876,
+    "mrr": 0.2046,
+    "topk": {
+     "1": {
+      "r": 0.1414,
+      "lo": 0.0814,
+      "hi": 0.2159,
+      "pop": 0.0404,
+      "ch": 0.00023,
+      "fold": 615.9,
+      "n": 14
+     },
+     "5": {
+      "r": 0.2525,
+      "lo": 0.1443,
+      "hi": 0.3684,
+      "pop": 0.1313,
+      "ch": 0.001148,
+      "fold": 219.9,
+      "n": 25
+     },
+     "10": {
+      "r": 0.2828,
+      "lo": 0.1538,
+      "hi": 0.4318,
+      "pop": 0.1616,
+      "ch": 0.002296,
+      "fold": 123.2,
+      "n": 28
+     },
+     "25": {
+      "r": 0.404,
+      "lo": 0.2532,
+      "hi": 0.567,
+      "pop": 0.303,
+      "ch": 0.005741,
+      "fold": 70.4,
+      "n": 40
+     },
+     "100": {
+      "r": 0.5859,
+      "lo": 0.4362,
+      "hi": 0.7475,
+      "pop": 0.4444,
+      "ch": 0.022962,
+      "fold": 25.5,
+      "n": 58
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.3256,
+      "p": 0.093,
+      "n": 14
+     },
+     "5": {
+      "s": 0.4419,
+      "p": 0.2326,
+      "n": 19
+     },
+     "10": {
+      "s": 0.4651,
+      "p": 0.3023,
+      "n": 20
+     },
+     "25": {
+      "s": 0.6047,
+      "p": 0.4419,
+      "n": 26
+     },
+     "100": {
+      "s": 0.6977,
+      "p": 0.5116,
+      "n": 30
+     }
+    },
+    "by_class": {
+     "chaperone_or_stabilizer": {
+      "n": 4,
+      "mpr": 0.0241,
+      "top10": 0.0
+     },
+     "cofactor_or_vitamin_responsive": {
+      "n": 13,
+      "mpr": 0.0786,
+      "top10": 0.6154
+     },
+     "detox_or_scavenger": {
+      "n": 15,
+      "mpr": 0.1388,
+      "top10": 0.4
+     },
+     "other": {
+      "n": 22,
+      "mpr": 0.3049,
+      "top10": 0.0455
+     },
+     "product_replacement_or_bypass": {
+      "n": 24,
+      "mpr": 0.0083,
+      "top10": 0.3333
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 17,
+      "mpr": 0.244,
+      "top10": 0.1765
+     },
+     "transport_or_uptake_support": {
+      "n": 4,
+      "mpr": 0.0079,
+      "top10": 0.5
+     }
+    },
+    "contra": {
+     "n": 48,
+     "mean_pct": 0.5994,
+     "top10pct": 0.2083,
+     "p": 9.220748682522188e-11
+    },
+    "gates": {
+     "G1": true,
+     "G2": true,
+     "G3_adj": true,
+     "G3_pop": false,
+     "G3b_mrr": true,
+     "G4": true,
+     "G5": true
+    },
+    "verdict": "validated on the secondary endpoint (MRR against popularity)"
+   },
+   {
+    "key": "v4_D_gs_B",
+    "name": "Combined drug score (gene-specific only)",
+    "short": "Drugs (gene-specific)",
+    "ver": "v4",
+    "track": "drug",
+    "split_label": "Block B",
+    "lib": 4355,
+    "covered": 99,
+    "total": 155,
+    "n_genes": 43,
+    "n_clusters": 39,
+    "mpr": 0.3774,
+    "mpr_ci": [
+     0.2977,
+     0.4323
+    ],
+    "null_mpr": 0.4923,
+    "gain": 0.11486,
+    "jack": 0.10281,
+    "top2": 0.09428,
+    "mrr": 0.1381,
+    "topk": {
+     "1": {
+      "r": 0.0606,
+      "lo": 0.0187,
+      "hi": 0.1268,
+      "pop": 0.0404,
+      "ch": 0.00023,
+      "fold": 263.9,
+      "n": 6
+     },
+     "5": {
+      "r": 0.202,
+      "lo": 0.1172,
+      "hi": 0.32,
+      "pop": 0.1313,
+      "ch": 0.001148,
+      "fold": 176.0,
+      "n": 20
+     },
+     "10": {
+      "r": 0.2424,
+      "lo": 0.1429,
+      "hi": 0.3846,
+      "pop": 0.1616,
+      "ch": 0.002296,
+      "fold": 105.6,
+      "n": 24
+     },
+     "25": {
+      "r": 0.2626,
+      "lo": 0.1575,
+      "hi": 0.4203,
+      "pop": 0.303,
+      "ch": 0.005741,
+      "fold": 45.7,
+      "n": 26
+     },
+     "100": {
+      "r": 0.2626,
+      "lo": 0.1565,
+      "hi": 0.4198,
+      "pop": 0.4444,
+      "ch": 0.022962,
+      "fold": 11.4,
+      "n": 26
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.1395,
+      "p": 0.093,
+      "n": 6
+     },
+     "5": {
+      "s": 0.3953,
+      "p": 0.2326,
+      "n": 17
+     },
+     "10": {
+      "s": 0.4419,
+      "p": 0.3023,
+      "n": 19
+     },
+     "25": {
+      "s": 0.4651,
+      "p": 0.4419,
+      "n": 20
+     },
+     "100": {
+      "s": 0.4651,
+      "p": 0.5116,
+      "n": 20
+     }
+    },
+    "by_class": {
+     "chaperone_or_stabilizer": {
+      "n": 4,
+      "mpr": 0.0015,
+      "top10": 0.75
+     },
+     "cofactor_or_vitamin_responsive": {
+      "n": 13,
+      "mpr": 0.1939,
+      "top10": 0.6154
+     },
+     "detox_or_scavenger": {
+      "n": 15,
+      "mpr": 0.5048,
+      "top10": 0.0
+     },
+     "other": {
+      "n": 22,
+      "mpr": 0.5049,
+      "top10": 0.0
+     },
+     "product_replacement_or_bypass": {
+      "n": 24,
+      "mpr": 0.3785,
+      "top10": 0.25
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 17,
+      "mpr": 0.3562,
+      "top10": 0.2941
+     },
+     "transport_or_uptake_support": {
+      "n": 4,
+      "mpr": 0.2541,
+      "top10": 0.5
+     }
+    },
+    "contra": {
+     "n": 48,
+     "mean_pct": 0.4633,
+     "top10pct": 0.1042,
+     "p": 0.02114910953340368
+    },
+    "gates": {
+     "G1": true,
+     "G2": true,
+     "G3_adj": true,
+     "G3_pop": false,
+     "G3b_mrr": false,
+     "G4": true,
+     "G5": true
+    },
+    "verdict": "partly validated"
+   },
+   {
+    "key": "v4_MD_B",
+    "name": "Metabolic method",
+    "short": "Metabolic method",
+    "ver": "v4",
+    "track": "drug",
+    "split_label": "Block B",
+    "lib": 4355,
+    "covered": 99,
+    "total": 155,
+    "n_genes": 43,
+    "n_clusters": 39,
+    "mpr": 0.4001,
+    "mpr_ci": [
+     0.3365,
+     0.4432
+    ],
+    "null_mpr": 0.4934,
+    "gain": 0.09329,
+    "jack": 0.08489,
+    "top2": 0.07638,
+    "mrr": 0.1123,
+    "topk": {
+     "1": {
+      "r": 0.0505,
+      "lo": 0.011,
+      "hi": 0.1096,
+      "pop": 0.0404,
+      "ch": 0.00023,
+      "fold": 219.9,
+      "n": 5
+     },
+     "5": {
+      "r": 0.1818,
+      "lo": 0.1024,
+      "hi": 0.2927,
+      "pop": 0.1313,
+      "ch": 0.001148,
+      "fold": 158.4,
+      "n": 18
+     },
+     "10": {
+      "r": 0.202,
+      "lo": 0.1138,
+      "hi": 0.3226,
+      "pop": 0.1616,
+      "ch": 0.002296,
+      "fold": 88.0,
+      "n": 20
+     },
+     "25": {
+      "r": 0.202,
+      "lo": 0.1167,
+      "hi": 0.3253,
+      "pop": 0.303,
+      "ch": 0.005741,
+      "fold": 35.2,
+      "n": 20
+     },
+     "100": {
+      "r": 0.202,
+      "lo": 0.1161,
+      "hi": 0.3284,
+      "pop": 0.4444,
+      "ch": 0.022962,
+      "fold": 8.8,
+      "n": 20
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.1163,
+      "p": 0.093,
+      "n": 5
+     },
+     "5": {
+      "s": 0.3721,
+      "p": 0.2326,
+      "n": 16
+     },
+     "10": {
+      "s": 0.3953,
+      "p": 0.3023,
+      "n": 17
+     },
+     "25": {
+      "s": 0.3953,
+      "p": 0.4419,
+      "n": 17
+     },
+     "100": {
+      "s": 0.3953,
+      "p": 0.5116,
+      "n": 17
+     }
+    },
+    "by_class": {
+     "chaperone_or_stabilizer": {
+      "n": 4,
+      "mpr": 0.5002,
+      "top10": 0.0
+     },
+     "cofactor_or_vitamin_responsive": {
+      "n": 13,
+      "mpr": 0.1928,
+      "top10": 0.6154
+     },
+     "detox_or_scavenger": {
+      "n": 15,
+      "mpr": 0.5012,
+      "top10": 0.0
+     },
+     "other": {
+      "n": 22,
+      "mpr": 0.5011,
+      "top10": 0.0
+     },
+     "product_replacement_or_bypass": {
+      "n": 24,
+      "mpr": 0.3762,
+      "top10": 0.25
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 17,
+      "mpr": 0.3836,
+      "top10": 0.2353
+     },
+     "transport_or_uptake_support": {
+      "n": 4,
+      "mpr": 0.2522,
+      "top10": 0.5
+     }
+    },
+    "contra": {
+     "n": 48,
+     "mean_pct": 0.4807,
+     "top10pct": 0.0417,
+     "p": 0.007132963631505047
+    },
+    "gates": {
+     "G1": true,
+     "G2": true,
+     "G3_adj": true,
+     "G3_pop": false,
+     "G3b_mrr": false,
+     "G4": true,
+     "G5": true
+    },
+    "verdict": "partly validated"
+   },
+   {
+    "key": "v4_TC_B",
+    "name": "Target and chaperone method",
+    "short": "Target and chaperone",
+    "ver": "v4",
+    "track": "drug",
+    "split_label": "Block B",
+    "lib": 4355,
+    "covered": 99,
+    "total": 155,
+    "n_genes": 43,
+    "n_clusters": 39,
+    "mpr": 0.4647,
+    "mpr_ci": [
+     0.414,
+     0.5
+    ],
+    "null_mpr": 0.4993,
+    "gain": 0.03466,
+    "jack": 0.02016,
+    "top2": 0.00997,
+    "mrr": 0.0338,
+    "topk": {
+     "1": {
+      "r": 0.0101,
+      "lo": 0.0,
+      "hi": 0.0357,
+      "pop": 0.0404,
+      "ch": 0.00023,
+      "fold": 44.0,
+      "n": 1
+     },
+     "5": {
+      "r": 0.0303,
+      "lo": 0.0,
+      "hi": 0.0875,
+      "pop": 0.1313,
+      "ch": 0.001148,
+      "fold": 26.4,
+      "n": 3
+     },
+     "10": {
+      "r": 0.0707,
+      "lo": 0.0153,
+      "hi": 0.1562,
+      "pop": 0.1616,
+      "ch": 0.002296,
+      "fold": 30.8,
+      "n": 7
+     },
+     "25": {
+      "r": 0.0808,
+      "lo": 0.0163,
+      "hi": 0.1846,
+      "pop": 0.303,
+      "ch": 0.005741,
+      "fold": 14.1,
+      "n": 8
+     },
+     "100": {
+      "r": 0.0808,
+      "lo": 0.0169,
+      "hi": 0.1827,
+      "pop": 0.4444,
+      "ch": 0.022962,
+      "fold": 3.5,
+      "n": 8
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.0233,
+      "p": 0.093,
+      "n": 1
+     },
+     "5": {
+      "s": 0.0465,
+      "p": 0.2326,
+      "n": 2
+     },
+     "10": {
+      "s": 0.1163,
+      "p": 0.3023,
+      "n": 5
+     },
+     "25": {
+      "s": 0.1163,
+      "p": 0.4419,
+      "n": 5
+     },
+     "100": {
+      "s": 0.1163,
+      "p": 0.5116,
+      "n": 5
+     }
+    },
+    "by_class": {
+     "chaperone_or_stabilizer": {
+      "n": 4,
+      "mpr": 0.0012,
+      "top10": 0.75
+     },
+     "cofactor_or_vitamin_responsive": {
+      "n": 13,
+      "mpr": 0.4232,
+      "top10": 0.1538
+     },
+     "detox_or_scavenger": {
+      "n": 15,
+      "mpr": 0.5,
+      "top10": 0.0
+     },
+     "other": {
+      "n": 22,
+      "mpr": 0.5,
+      "top10": 0.0
+     },
+     "product_replacement_or_bypass": {
+      "n": 24,
+      "mpr": 0.4999,
+      "top10": 0.0
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 17,
+      "mpr": 0.4707,
+      "top10": 0.1176
+     },
+     "transport_or_uptake_support": {
+      "n": 4,
+      "mpr": 0.4999,
+      "top10": 0.0
+     }
+    },
+    "contra": {
+     "n": 48,
+     "mean_pct": 0.5104,
+     "top10pct": 0.0,
+     "p": 0.04176227065281271
+    },
+    "gates": {
+     "G1": true,
+     "G2": false,
+     "G3_adj": false,
+     "G3_pop": false,
+     "G3b_mrr": false,
+     "G4": true,
+     "G5": true
+    },
+    "verdict": "not validated"
+   },
+   {
+    "key": "v3_D2_B",
+    "name": "v3 drug stack D2 (with MATRIX scores)",
+    "short": "v3 drug stack D2",
+    "ver": "v3",
+    "track": "drug",
+    "split_label": "Block B",
+    "lib": 11155,
+    "covered": 61,
+    "total": 157,
+    "n_genes": 31,
+    "n_clusters": 27,
+    "mpr": 0.0621,
+    "mpr_ci": [
+     0.0167,
+     0.1077
+    ],
+    "null_mpr": 0.0677,
+    "gain": 0.00563,
+    "jack": 0.00274,
+    "top2": 0.00118,
+    "mrr": 0.1037,
+    "topk": {
+     "1": {
+      "r": 0.0656,
+      "lo": 0.0,
+      "hi": 0.1458,
+      "pop": 0.0492,
+      "ch": 9e-05,
+      "fold": 731.5,
+      "n": 4
+     },
+     "5": {
+      "r": 0.1148,
+      "lo": 0.0172,
+      "hi": 0.2456,
+      "pop": 0.0984,
+      "ch": 0.000448,
+      "fold": 256.0,
+      "n": 7
+     },
+     "10": {
+      "r": 0.1639,
+      "lo": 0.0588,
+      "hi": 0.2923,
+      "pop": 0.0984,
+      "ch": 0.000896,
+      "fold": 182.9,
+      "n": 10
+     },
+     "25": {
+      "r": 0.3115,
+      "lo": 0.1644,
+      "hi": 0.4915,
+      "pop": 0.0984,
+      "ch": 0.002241,
+      "fold": 139.0,
+      "n": 19
+     },
+     "100": {
+      "r": 0.4918,
+      "lo": 0.303,
+      "hi": 0.68,
+      "pop": 0.3279,
+      "ch": 0.008965,
+      "fold": 54.9,
+      "n": 30
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.129,
+      "p": 0.0968,
+      "n": 4
+     },
+     "5": {
+      "s": 0.1613,
+      "p": 0.129,
+      "n": 5
+     },
+     "10": {
+      "s": 0.2581,
+      "p": 0.129,
+      "n": 8
+     },
+     "25": {
+      "s": 0.4839,
+      "p": 0.129,
+      "n": 15
+     },
+     "100": {
+      "s": 0.6452,
+      "p": 0.5161,
+      "n": 20
+     }
+    },
+    "by_class": {
+     "chaperone_or_stabilizer": {
+      "n": 5,
+      "mpr": 0.0296,
+      "top10": 0.2
+     },
+     "cofactor_or_vitamin_responsive": {
+      "n": 2,
+      "mpr": 0.0937,
+      "top10": 0.0
+     },
+     "detox_or_scavenger": {
+      "n": 9,
+      "mpr": 0.1402,
+      "top10": 0.5556
+     },
+     "other": {
+      "n": 19,
+      "mpr": 0.0649,
+      "top10": 0.1053
+     },
+     "product_replacement_or_bypass": {
+      "n": 8,
+      "mpr": 0.0083,
+      "top10": 0.125
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 17,
+      "mpr": 0.0517,
+      "top10": 0.0588
+     },
+     "transport_or_uptake_support": {
+      "n": 1,
+      "mpr": 0.0095,
+      "top10": 0.0
+     }
+    },
+    "contra": {
+     "n": 41,
+     "mean_pct": 0.0681,
+     "top10pct": 0.5366,
+     "p": 0.0002862749561991354
+    },
+    "gates": {
+     "G1": true,
+     "G2": false,
+     "G3_adj": true,
+     "G3_pop": true,
+     "G3b_mrr": true,
+     "G4": true,
+     "G5": true
+    },
+    "verdict": "not validated"
+   },
+   {
+    "key": "v3_D1_B",
+    "name": "v3 drug stack D1 (without MATRIX scores)",
+    "short": "v3 drug stack D1",
+    "ver": "v3",
+    "track": "drug",
+    "split_label": "Block B",
+    "lib": 11155,
+    "covered": 61,
+    "total": 157,
+    "n_genes": 31,
+    "n_clusters": 27,
+    "mpr": 0.3121,
+    "mpr_ci": [
+     0.2007,
+     0.4062
+    ],
+    "null_mpr": 0.3336,
+    "gain": 0.02151,
+    "jack": 0.00327,
+    "top2": 0.00161,
+    "mrr": 0.0938,
+    "topk": {
+     "1": {
+      "r": 0.0656,
+      "lo": 0.0,
+      "hi": 0.1458,
+      "pop": 0.0492,
+      "ch": 9e-05,
+      "fold": 731.5,
+      "n": 4
+     },
+     "5": {
+      "r": 0.1148,
+      "lo": 0.0172,
+      "hi": 0.2456,
+      "pop": 0.0984,
+      "ch": 0.000448,
+      "fold": 256.0,
+      "n": 7
+     },
+     "10": {
+      "r": 0.1311,
+      "lo": 0.0294,
+      "hi": 0.2653,
+      "pop": 0.0984,
+      "ch": 0.000896,
+      "fold": 146.3,
+      "n": 8
+     },
+     "25": {
+      "r": 0.1311,
+      "lo": 0.0294,
+      "hi": 0.2715,
+      "pop": 0.0984,
+      "ch": 0.002241,
+      "fold": 58.5,
+      "n": 8
+     },
+     "100": {
+      "r": 0.3934,
+      "lo": 0.2338,
+      "hi": 0.5769,
+      "pop": 0.3279,
+      "ch": 0.008965,
+      "fold": 43.9,
+      "n": 24
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.129,
+      "p": 0.0968,
+      "n": 4
+     },
+     "5": {
+      "s": 0.1613,
+      "p": 0.129,
+      "n": 5
+     },
+     "10": {
+      "s": 0.1935,
+      "p": 0.129,
+      "n": 6
+     },
+     "25": {
+      "s": 0.1935,
+      "p": 0.129,
+      "n": 6
+     },
+     "100": {
+      "s": 0.5806,
+      "p": 0.5161,
+      "n": 18
+     }
+    },
+    "by_class": {
+     "chaperone_or_stabilizer": {
+      "n": 5,
+      "mpr": 0.1157,
+      "top10": 0.2
+     },
+     "cofactor_or_vitamin_responsive": {
+      "n": 2,
+      "mpr": 0.3181,
+      "top10": 0.0
+     },
+     "detox_or_scavenger": {
+      "n": 9,
+      "mpr": 0.2522,
+      "top10": 0.5556
+     },
+     "other": {
+      "n": 19,
+      "mpr": 0.3923,
+      "top10": 0.0
+     },
+     "product_replacement_or_bypass": {
+      "n": 8,
+      "mpr": 0.4257,
+      "top10": 0.125
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 17,
+      "mpr": 0.2427,
+      "top10": 0.0588
+     },
+     "transport_or_uptake_support": {
+      "n": 1,
+      "mpr": 0.5672,
+      "top10": 0.0
+     }
+    },
+    "contra": {
+     "n": 41,
+     "mean_pct": 0.5259,
+     "top10pct": 0.0732,
+     "p": 2.436055784277904e-05
+    },
+    "gates": {
+     "G1": true,
+     "G2": false,
+     "G3_adj": true,
+     "G3_pop": false,
+     "G3b_mrr": false,
+     "G4": true,
+     "G5": true
+    },
+    "verdict": "not validated"
+   },
+   {
+    "key": "v4_N_dev_B",
+    "name": "Combined nutrient score (with fame boost)",
+    "short": "Nutrients (combined)",
+    "ver": "v4",
+    "track": "nutr",
+    "split_label": "Block B",
+    "lib": 1045,
+    "covered": 90,
+    "total": 155,
+    "n_genes": 45,
+    "n_clusters": 33,
+    "mpr": 0.1262,
+    "mpr_ci": [
+     0.0721,
+     0.198
+    ],
+    "null_mpr": 0.1465,
+    "gain": 0.02035,
+    "jack": 0.01452,
+    "top2": 0.00897,
+    "mrr": 0.3216,
+    "topk": {
+     "1": {
+      "r": 0.2333,
+      "lo": 0.1522,
+      "hi": 0.3222,
+      "pop": 0.0444,
+      "ch": 0.000957,
+      "fold": 243.8,
+      "n": 21
+     },
+     "5": {
+      "r": 0.3778,
+      "lo": 0.2353,
+      "hi": 0.5253,
+      "pop": 0.1222,
+      "ch": 0.004785,
+      "fold": 79.0,
+      "n": 34
+     },
+     "10": {
+      "r": 0.4333,
+      "lo": 0.275,
+      "hi": 0.5714,
+      "pop": 0.2444,
+      "ch": 0.009569,
+      "fold": 45.3,
+      "n": 39
+     },
+     "25": {
+      "r": 0.5333,
+      "lo": 0.3889,
+      "hi": 0.6667,
+      "pop": 0.3111,
+      "ch": 0.023923,
+      "fold": 22.3,
+      "n": 48
+     },
+     "100": {
+      "r": 0.8333,
+      "lo": 0.7529,
+      "hi": 0.908,
+      "pop": 0.8,
+      "ch": 0.095694,
+      "fold": 8.7,
+      "n": 75
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.4667,
+      "p": 0.0889,
+      "n": 21
+     },
+     "5": {
+      "s": 0.6667,
+      "p": 0.1778,
+      "n": 30
+     },
+     "10": {
+      "s": 0.7111,
+      "p": 0.3333,
+      "n": 32
+     },
+     "25": {
+      "s": 0.7778,
+      "p": 0.4444,
+      "n": 35
+     },
+     "100": {
+      "s": 0.9556,
+      "p": 0.8889,
+      "n": 43
+     }
+    },
+    "by_class": {
+     "cofactor_or_vitamin_responsive": {
+      "n": 20,
+      "mpr": 0.0651,
+      "top10": 0.45
+     },
+     "detox_or_scavenger": {
+      "n": 5,
+      "mpr": 0.2122,
+      "top10": 0.6
+     },
+     "other": {
+      "n": 11,
+      "mpr": 0.1678,
+      "top10": 0.0909
+     },
+     "product_replacement_or_bypass": {
+      "n": 47,
+      "mpr": 0.1075,
+      "top10": 0.5106
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 4,
+      "mpr": 0.5161,
+      "top10": 0.0
+     },
+     "transport_or_uptake_support": {
+      "n": 3,
+      "mpr": 0.0107,
+      "top10": 0.6667
+     }
+    },
+    "contra": {
+     "n": 21,
+     "mean_pct": 0.2427,
+     "top10pct": 0.6667,
+     "p": 0.0004569693860531742
+    },
+    "gates": {
+     "G1": true,
+     "G2": false,
+     "G3_adj": true,
+     "G3_pop": false,
+     "G3b_mrr": true,
+     "G4": true,
+     "G5": true
+    },
+    "verdict": "not validated"
+   },
+   {
+    "key": "v4_N_gs_B",
+    "name": "Combined nutrient score (gene-specific only)",
+    "short": "Nutrients (gene-specific)",
+    "ver": "v4",
+    "track": "nutr",
+    "split_label": "Block B",
+    "lib": 1045,
+    "covered": 90,
+    "total": 155,
+    "n_genes": 45,
+    "n_clusters": 33,
+    "mpr": 0.3198,
+    "mpr_ci": [
+     0.2395,
+     0.3925
+    ],
+    "null_mpr": 0.4827,
+    "gain": 0.16291,
+    "jack": 0.1321,
+    "top2": 0.13052,
+    "mrr": 0.1702,
+    "topk": {
+     "1": {
+      "r": 0.0444,
+      "lo": 0.009,
+      "hi": 0.1077,
+      "pop": 0.0444,
+      "ch": 0.000957,
+      "fold": 46.4,
+      "n": 4
+     },
+     "5": {
+      "r": 0.2778,
+      "lo": 0.1467,
+      "hi": 0.4214,
+      "pop": 0.1222,
+      "ch": 0.004785,
+      "fold": 58.1,
+      "n": 25
+     },
+     "10": {
+      "r": 0.3778,
+      "lo": 0.2381,
+      "hi": 0.5349,
+      "pop": 0.2444,
+      "ch": 0.009569,
+      "fold": 39.5,
+      "n": 34
+     },
+     "25": {
+      "r": 0.3778,
+      "lo": 0.2394,
+      "hi": 0.5395,
+      "pop": 0.3111,
+      "ch": 0.023923,
+      "fold": 15.8,
+      "n": 34
+     },
+     "100": {
+      "r": 0.3778,
+      "lo": 0.2381,
+      "hi": 0.5333,
+      "pop": 0.8,
+      "ch": 0.095694,
+      "fold": 3.9,
+      "n": 34
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.0889,
+      "p": 0.0889,
+      "n": 4
+     },
+     "5": {
+      "s": 0.5333,
+      "p": 0.1778,
+      "n": 24
+     },
+     "10": {
+      "s": 0.6889,
+      "p": 0.3333,
+      "n": 31
+     },
+     "25": {
+      "s": 0.6889,
+      "p": 0.4444,
+      "n": 31
+     },
+     "100": {
+      "s": 0.6889,
+      "p": 0.8889,
+      "n": 31
+     }
+    },
+    "by_class": {
+     "cofactor_or_vitamin_responsive": {
+      "n": 20,
+      "mpr": 0.2278,
+      "top10": 0.55
+     },
+     "detox_or_scavenger": {
+      "n": 5,
+      "mpr": 0.5027,
+      "top10": 0.0
+     },
+     "other": {
+      "n": 11,
+      "mpr": 0.5073,
+      "top10": 0.0909
+     },
+     "product_replacement_or_bypass": {
+      "n": 47,
+      "mpr": 0.2896,
+      "top10": 0.4255
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 4,
+      "mpr": 0.5023,
+      "top10": 0.0
+     },
+     "transport_or_uptake_support": {
+      "n": 3,
+      "mpr": 0.1708,
+      "top10": 0.6667
+     }
+    },
+    "contra": {
+     "n": 21,
+     "mean_pct": 0.4565,
+     "top10pct": 0.2381,
+     "p": 0.009073685338033825
+    },
+    "gates": {
+     "G1": true,
+     "G2": true,
+     "G3_adj": true,
+     "G3_pop": false,
+     "G3b_mrr": false,
+     "G4": true,
+     "G5": true
+    },
+    "verdict": "partly validated"
+   },
+   {
+    "key": "v3_N1_B",
+    "name": "v3 nutrient ranker N1",
+    "short": "v3 nutrient ranker N1",
+    "ver": "v3",
+    "track": "nutr",
+    "split_label": "Block B",
+    "lib": 1572,
+    "covered": 88,
+    "total": 157,
+    "n_genes": 44,
+    "n_clusters": 33,
+    "mpr": 0.1153,
+    "mpr_ci": [
+     0.0633,
+     0.1758
+    ],
+    "null_mpr": 0.2036,
+    "gain": 0.08837,
+    "jack": 0.04485,
+    "top2": 0.03633,
+    "mrr": 0.1951,
+    "topk": {
+     "1": {
+      "r": 0.0795,
+      "lo": 0.0283,
+      "hi": 0.1605,
+      "pop": 0.0,
+      "ch": 0.000636,
+      "fold": 125.0,
+      "n": 7
+     },
+     "5": {
+      "r": 0.2727,
+      "lo": 0.1818,
+      "hi": 0.3889,
+      "pop": 0.0568,
+      "ch": 0.003181,
+      "fold": 85.7,
+      "n": 24
+     },
+     "10": {
+      "r": 0.3636,
+      "lo": 0.2442,
+      "hi": 0.494,
+      "pop": 0.1932,
+      "ch": 0.006361,
+      "fold": 57.2,
+      "n": 32
+     },
+     "25": {
+      "r": 0.5227,
+      "lo": 0.3733,
+      "hi": 0.6719,
+      "pop": 0.2727,
+      "ch": 0.015903,
+      "fold": 32.9,
+      "n": 46
+     },
+     "100": {
+      "r": 0.7955,
+      "lo": 0.68,
+      "hi": 0.9,
+      "pop": 0.5568,
+      "ch": 0.063613,
+      "fold": 12.5,
+      "n": 70
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.1591,
+      "p": 0.0,
+      "n": 7
+     },
+     "5": {
+      "s": 0.5227,
+      "p": 0.1136,
+      "n": 23
+     },
+     "10": {
+      "s": 0.6818,
+      "p": 0.2955,
+      "n": 30
+     },
+     "25": {
+      "s": 0.8182,
+      "p": 0.4318,
+      "n": 36
+     },
+     "100": {
+      "s": 0.9545,
+      "p": 0.6364,
+      "n": 42
+     }
+    },
+    "by_class": {
+     "cofactor_or_vitamin_responsive": {
+      "n": 19,
+      "mpr": 0.0655,
+      "top10": 0.4211
+     },
+     "detox_or_scavenger": {
+      "n": 5,
+      "mpr": 0.2125,
+      "top10": 0.0
+     },
+     "other": {
+      "n": 11,
+      "mpr": 0.2437,
+      "top10": 0.1818
+     },
+     "product_replacement_or_bypass": {
+      "n": 46,
+      "mpr": 0.077,
+      "top10": 0.4565
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 4,
+      "mpr": 0.2716,
+      "top10": 0.0
+     },
+     "transport_or_uptake_support": {
+      "n": 3,
+      "mpr": 0.1766,
+      "top10": 0.3333
+     }
+    },
+    "contra": {
+     "n": 21,
+     "mean_pct": 0.1302,
+     "top10pct": 0.7619,
+     "p": 0.5474351434359392
+    },
+    "gates": {
+     "G1": true,
+     "G2": true,
+     "G3_adj": true,
+     "G3_pop": true,
+     "G3b_mrr": true,
+     "G4": true,
+     "G5": false
+    },
+    "verdict": "partly validated"
+   }
+  ],
+  "sealedC": [
+   {
+    "key": "v4_TC_C",
+    "name": "Target and chaperone method",
+    "short": "Target and chaperone",
+    "ver": "v4",
+    "track": "drug",
+    "split_label": "Block C",
+    "lib": 4355,
+    "covered": 44,
+    "total": 44,
+    "n_genes": 29,
+    "n_clusters": 23,
+    "mpr": 0.3297,
+    "mpr_ci": [
+     0.2345,
+     0.4159
+    ],
+    "null_mpr": 0.4977,
+    "gain": 0.16793,
+    "jack": 0.13463,
+    "top2": 0.11635,
+    "mrr": 0.1406,
+    "topk": {
+     "1": {
+      "r": 0.0455,
+      "lo": 0.0,
+      "hi": 0.1163,
+      "pop": 0.0,
+      "ch": 0.00023,
+      "fold": 198.0,
+      "n": 2
+     },
+     "5": {
+      "r": 0.1818,
+      "lo": 0.0426,
+      "hi": 0.3617,
+      "pop": 0.0,
+      "ch": 0.001148,
+      "fold": 158.4,
+      "n": 8
+     },
+     "10": {
+      "r": 0.25,
+      "lo": 0.0889,
+      "hi": 0.4255,
+      "pop": 0.0,
+      "ch": 0.002296,
+      "fold": 108.9,
+      "n": 11
+     },
+     "25": {
+      "r": 0.2727,
+      "lo": 0.1111,
+      "hi": 0.45,
+      "pop": 0.0,
+      "ch": 0.005741,
+      "fold": 47.5,
+      "n": 12
+     },
+     "100": {
+      "r": 0.3409,
+      "lo": 0.1667,
+      "hi": 0.5319,
+      "pop": 0.0455,
+      "ch": 0.022962,
+      "fold": 14.8,
+      "n": 15
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.069,
+      "p": 0.0,
+      "n": 2
+     },
+     "5": {
+      "s": 0.2069,
+      "p": 0.0,
+      "n": 6
+     },
+     "10": {
+      "s": 0.3103,
+      "p": 0.0,
+      "n": 9
+     },
+     "25": {
+      "s": 0.3448,
+      "p": 0.0,
+      "n": 10
+     },
+     "100": {
+      "s": 0.4138,
+      "p": 0.069,
+      "n": 12
+     }
+    },
+    "by_class": {
+     "chaperone_or_stabilizer": {
+      "n": 2,
+      "mpr": 0.0001,
+      "top10": 1.0
+     },
+     "other": {
+      "n": 19,
+      "mpr": 0.4721,
+      "top10": 0.0
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 23,
+      "mpr": 0.2408,
+      "top10": 0.3913
+     }
+    },
+    "contra": {
+     "n": 12,
+     "mean_pct": 0.6662,
+     "top10pct": 0.0833,
+     "p": 0.0008500315869783958
+    },
+    "gates": {
+     "G1": true,
+     "G2": true,
+     "G3_adj": true,
+     "G3_pop": false,
+     "G3b_mrr": true,
+     "G4": true,
+     "G5": true
+    },
+    "verdict": "validated on the secondary endpoint (MRR against popularity)"
+   },
+   {
+    "key": "v4_D_gs_C",
+    "name": "Combined drug score (gene-specific only)",
+    "short": "Drugs (gene-specific)",
+    "ver": "v4",
+    "track": "drug",
+    "split_label": "Block C",
+    "lib": 4355,
+    "covered": 43,
+    "total": 44,
+    "n_genes": 28,
+    "n_clusters": 22,
+    "mpr": 0.3163,
+    "mpr_ci": [
+     0.2225,
+     0.4022
+    ],
+    "null_mpr": 0.4953,
+    "gain": 0.17896,
+    "jack": 0.14672,
+    "top2": 0.12852,
+    "mrr": 0.1084,
+    "topk": {
+     "1": {
+      "r": 0.0233,
+      "lo": 0.0,
+      "hi": 0.0769,
+      "pop": 0.0,
+      "ch": 0.00023,
+      "fold": 101.3,
+      "n": 1
+     },
+     "5": {
+      "r": 0.1163,
+      "lo": 0.0,
+      "hi": 0.3043,
+      "pop": 0.0,
+      "ch": 0.001148,
+      "fold": 101.3,
+      "n": 5
+     },
+     "10": {
+      "r": 0.2326,
+      "lo": 0.0732,
+      "hi": 0.4167,
+      "pop": 0.0,
+      "ch": 0.002296,
+      "fold": 101.3,
+      "n": 10
+     },
+     "25": {
+      "r": 0.3023,
+      "lo": 0.1429,
+      "hi": 0.4857,
+      "pop": 0.0,
+      "ch": 0.005741,
+      "fold": 52.7,
+      "n": 13
+     },
+     "100": {
+      "r": 0.3721,
+      "lo": 0.2,
+      "hi": 0.561,
+      "pop": 0.0465,
+      "ch": 0.022962,
+      "fold": 16.2,
+      "n": 16
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.0357,
+      "p": 0.0,
+      "n": 1
+     },
+     "5": {
+      "s": 0.1071,
+      "p": 0.0,
+      "n": 3
+     },
+     "10": {
+      "s": 0.2857,
+      "p": 0.0,
+      "n": 8
+     },
+     "25": {
+      "s": 0.3929,
+      "p": 0.0,
+      "n": 11
+     },
+     "100": {
+      "s": 0.4643,
+      "p": 0.0714,
+      "n": 13
+     }
+    },
+    "by_class": {
+     "chaperone_or_stabilizer": {
+      "n": 2,
+      "mpr": 0.0014,
+      "top10": 0.5
+     },
+     "other": {
+      "n": 18,
+      "mpr": 0.4732,
+      "top10": 0.0
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 23,
+      "mpr": 0.221,
+      "top10": 0.3913
+     }
+    },
+    "contra": {
+     "n": 12,
+     "mean_pct": 0.6678,
+     "top10pct": 0.0833,
+     "p": 0.0007050548929128889
+    },
+    "gates": {
+     "G1": true,
+     "G2": true,
+     "G3_adj": true,
+     "G3_pop": false,
+     "G3b_mrr": true,
+     "G4": true,
+     "G5": true
+    },
+    "verdict": "validated on the secondary endpoint (MRR against popularity)"
+   },
+   {
+    "key": "v4_D_dev_C",
+    "name": "Combined drug score (with fame boost)",
+    "short": "Drugs (combined)",
+    "ver": "v4",
+    "track": "drug",
+    "split_label": "Block C",
+    "lib": 4355,
+    "covered": 43,
+    "total": 44,
+    "n_genes": 28,
+    "n_clusters": 22,
+    "mpr": 0.2794,
+    "mpr_ci": [
+     0.1895,
+     0.3673
+    ],
+    "null_mpr": 0.3728,
+    "gain": 0.09348,
+    "jack": 0.07548,
+    "top2": 0.05673,
+    "mrr": 0.0125,
+    "topk": {
+     "1": {
+      "r": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "pop": 0.0,
+      "ch": 0.00023,
+      "fold": 0.0,
+      "n": 0
+     },
+     "5": {
+      "r": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "pop": 0.0,
+      "ch": 0.001148,
+      "fold": 0.0,
+      "n": 0
+     },
+     "10": {
+      "r": 0.0,
+      "lo": 0.0,
+      "hi": 0.0,
+      "pop": 0.0,
+      "ch": 0.002296,
+      "fold": 0.0,
+      "n": 0
+     },
+     "25": {
+      "r": 0.1163,
+      "lo": 0.0,
+      "hi": 0.25,
+      "pop": 0.0,
+      "ch": 0.005741,
+      "fold": 20.3,
+      "n": 5
+     },
+     "100": {
+      "r": 0.3256,
+      "lo": 0.1458,
+      "hi": 0.525,
+      "pop": 0.0465,
+      "ch": 0.022962,
+      "fold": 14.2,
+      "n": 14
+     }
+    },
+    "gene_topk": {
+     "1": {
+      "s": 0.0,
+      "p": 0.0,
+      "n": 0
+     },
+     "5": {
+      "s": 0.0,
+      "p": 0.0,
+      "n": 0
+     },
+     "10": {
+      "s": 0.0,
+      "p": 0.0,
+      "n": 0
+     },
+     "25": {
+      "s": 0.1429,
+      "p": 0.0,
+      "n": 4
+     },
+     "100": {
+      "s": 0.3929,
+      "p": 0.0714,
+      "n": 11
+     }
+    },
+    "by_class": {
+     "chaperone_or_stabilizer": {
+      "n": 2,
+      "mpr": 0.024,
+      "top10": 0.0
+     },
+     "other": {
+      "n": 18,
+      "mpr": 0.3708,
+      "top10": 0.0
+     },
+     "substrate_reduction_or_blocking": {
+      "n": 23,
+      "mpr": 0.23,
+      "top10": 0.0
+     }
+    },
+    "contra": {
+     "n": 12,
+     "mean_pct": 0.6314,
+     "top10pct": 0.1667,
+     "p": 0.0005403993065235345
+    },
+    "gates": {
+     "G1": true,
+     "G2": true,
+     "G3_adj": true,
+     "G3_pop": true,
+     "G3b_mrr": false,
+     "G4": false,
+     "G5": true
+    },
+    "verdict": "partly validated"
+   }
+  ],
+  "v3": {
+   "slides": 76,
+   "genes": 198,
+   "mech_drug_genes": 10,
+   "n1_top10_pct": 36,
+   "n1_pop_pct": 19
+  },
+  "v4": {
+   "rows": 1626,
+   "track_b_rows": 218,
+   "tier_ab_rows": 142,
+   "ab_from_m1m2": 85,
+   "genes_mech": 66,
+   "genes_any_drug": 166,
+   "genes_nutr": 110,
+   "quarantined": 73,
+   "excluded_total": 641
+  }
+ }
+}

@@ -21,7 +21,7 @@ SITE = REPO / "standalone_reports"
 EXPLORER = SITE / "CDG_v4_drug_repurposing_explorer.html"
 TEMPLATE = ATLAS / "explorer_v4_template.html"
 PROGRESSION = SITE / "CDG_progression.html"
-PROG_TEMPLATE = ATLAS / "progression_template.html"
+PROG_TEMPLATE = REPO / "site" / "templates" / "progression_template.html"   # the page belongs to no single version: site/build_site.py builds it
 
 sys.path.insert(0, str(V4 / "benchmark" / "harness"))
 import layer_hit_rates as lhr  # noqa: E402

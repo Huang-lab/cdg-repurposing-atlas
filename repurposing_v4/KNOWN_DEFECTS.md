@@ -235,3 +235,5 @@ No row, rank, score, tier, count, frozen file or benchmark result changed.
 4. The explorer lists magnesium for `MAGT1` and the galactose and lactose rows on its watchlist of questionable leads, and no longer lists magnesium among its notable leads.
 5. `methods/curation_v4/checked_sources_v4.csv` lists the 14 sources that were checked, and `tests/test_v4_review.py` gained three tests: every identifier on the public files is on that list, the corrected sentences replace the engine text in every row that carried a retired identifier, and the rows that a trial or dietary advice argues against say so.
 6. The two READMEs no longer call the magnesium lead notable, and the root README lists the unchecked sources among its known gaps.
+7. The landing page and the progression page are now built by `site/build_site.py` from templates and one facts file per version, so that a new version does not edit an older package; no served byte changed.
+   Six tests moved with their assertions from `repurposing_v3/atlas/tests/test_repository.py` to `site/tests/test_site.py`, and the builder is checked by a seventh.

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the final repurposing_v4 per-gene CDG-198 deliverables, standalone offline HTML explorer, and separate progression page.
+"""Build the final repurposing_v4 per-gene CDG-198 deliverables, the standalone offline HTML explorer, and the facts of the progression page.
 
 Outputs under repurposing_v4/atlas_v4/:
 1. cdg_198_approved_drug_hypotheses_v4.csv   (Track A: approved human drugs per CDG gene after atlas exclusions)
@@ -7,8 +7,9 @@ Outputs under repurposing_v4/atlas_v4/:
 3. cdg_198_per_gene_summary_v4.csv           (1 row per CDG gene = 198 rows, per-gene summary)
 4. cdg_v4_method_scorecard.csv               (honest dev_v4 / v3_B_regression / one-shot sealed_C scorecard)
 5. CDG_v4_drug_repurposing_explorer.html     (standalone offline interactive explorer, latest version only, non-commercial use only)
-6. CDG_progression.html                      (standalone offline progression page: project timeline, v3-to-v4 comparison, audit corrections, earlier archive)
-7. ATLAS_V4_MANIFEST.json                    (counts & SHA-256 checksums)
+6. site_facts_v4.json                        (the facts of this version for the progression page; site/build_site.py merges them into the page,
+                                              so the page belongs to no single version and is not built here)
+7. ATLAS_V4_MANIFEST.json                    (counts & SHA-256 checksums of the files that are served as they are)
 
 Strictly research hypotheses for bench testing only; never clinical advice.
 """
@@ -799,13 +800,7 @@ def build() -> dict:
         OUT_DIR / "CDG_v4_drug_repurposing_explorer.html",
     )
 
-    build_html_progression(
-        df_sum,
-        v4_block_b,
-        v4_sealed_c,
-        facts,
-        OUT_DIR / "CDG_progression.html",
-    )
+    write_site_facts(df_sum, v4_block_b, v4_sealed_c, facts, OUT_DIR / "site_facts_v4.json")
 
     files = [
         "cdg_198_approved_drug_hypotheses_v4.csv",
@@ -813,7 +808,6 @@ def build() -> dict:
         "cdg_198_per_gene_summary_v4.csv",
         "cdg_v4_method_scorecard.csv",
         "CDG_v4_drug_repurposing_explorer.html",
-        "CDG_progression.html",
     ]
     manifest = {
         "built_utc": build_utc_iso(),
@@ -1277,16 +1271,17 @@ def load_progression_payload(
     }
 
 
-def build_html_progression(
+def write_site_facts(
     df_sum: pd.DataFrame,
     v4_block_b: list[dict],
     v4_sealed_c: list[dict],
     facts: dict,
     out_path: Path,
 ) -> None:
-    """Render the self-contained offline Progression page (timeline, v3-to-v4 comparison, audit log, earlier archive)."""
+    """Write the facts of this version that the progression page shows (v3-to-v4 comparison, counts); site/build_site.py renders the page."""
     payload = load_progression_payload(df_sum, v4_block_b, v4_sealed_c, facts)
-    render_html("progression_template.html", payload, out_path)
+    record = {"version": "v4", "progression_payload": payload}
+    out_path.write_text(json.dumps(record, indent=1) + "\n", encoding="utf-8")
 
 
 def build_html_explorer(

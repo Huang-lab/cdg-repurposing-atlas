@@ -11,9 +11,11 @@ Add no agent as co-author unless the person who asked for the change says so.
 ## What is here
 
 `repurposing_v3/` is the v3 package: the nutrient and baseline methods, their frozen protocols, the sealed-test results and the builder of the pathway atlas and the deck (`atlas/`).
-`repurposing_v4/` is the v4 approved-human-drug and clean-nutrient package: its pre-sealed-C freeze record (`benchmark/PROTOCOL_FROZEN_V4.json`), one-shot sealed-C confirmatory scorecard (`benchmark/results/v4_confirmatory_scorecard.csv`), latest explorer builder (`atlas_v4/`), and separate progression page (`CDG_progression.html`).
+`repurposing_v4/` is the v4 approved-human-drug and clean-nutrient package: its pre-sealed-C freeze record (`benchmark/PROTOCOL_FROZEN_V4.json`), one-shot sealed-C confirmatory scorecard (`benchmark/results/v4_confirmatory_scorecard.csv`), latest explorer builder (`atlas_v4/`), and the facts file that the site builder merges into the progression page (`atlas_v4/site_facts_v4.json`).
 `standalone_reports/` holds the public landing page (`index.html`, latest version only), the v4 explorer and four v4 CSV tables, the separate progression page (`CDG_progression.html`, `/progression`), the archived v3 atlas/deck/CSVs linked from the progression page, and `robots.txt`.
-Everything in `standalone_reports/` is public once it is deployed, so a test lists the files that may be there; put nothing else in it.
+`site/` builds the two pages that belong to no single version, the landing page (`index.html`) and the progression page (`CDG_progression.html`), from its templates and one facts file per version.
+Edit those two pages in `site/templates/` or in the facts of a version and run `python3 -I site/build_site.py`; never edit them by hand in `standalone_reports/`, and a new version adds its facts file and does not edit an older package.
+Everything in `standalone_reports/` is public once it is deployed, so `site/tests/test_site.py` lists the files that may be there; put nothing else in it.
 The work is for non-commercial research use only: keep that statement on the landing page, in the footer of the atlas and in the README.
 `repurposing_v3/README.md` is the index of the v3 package, `METHODS.md` says how every v3 method works and `KNOWN_DEFECTS.md` lists the limits.
 The libraries and benchmark scores of v4 keep every drug; the exclusion policy of the CDG drug table (oncology and immunosuppressant classes, withdrawn, non-human and skeleton-only entries) lives in `repurposing_v4/atlas_v4/build_atlas_v4.py` and is described in `repurposing_v4/METHODS.md` section 4.
@@ -42,12 +44,13 @@ From the repository root: `ruff check .`, `bash scripts/check_hygiene.sh` (it ch
 For v4, from the repository root (`repurposing_v4/.venv` comes from `repurposing_v4/requirements.lock.txt`, see `repurposing_v4/README.md`):
 
 ```sh
-repurposing_v4/.venv/bin/python -I -m pytest -q repurposing_v4/tests
+repurposing_v4/.venv/bin/python -I -m pytest -q repurposing_v4/tests site/tests
 PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1795824000 repurposing_v4/.venv/bin/python -I repurposing_v4/atlas_v4/build_atlas_v4.py
-cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/CDG_progression.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
+cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
+python3 -I site/build_site.py
 ```
 
-After a v4 rebuild, run `python3 scripts/update_manifest.py`; a test fails when a page, a table and the data disagree.
+After a v4 rebuild, run `python3 scripts/update_manifest.py`; a test fails when a page, a table and the data disagree, and `python3 -I site/build_site.py --check` says whether the two site pages are up to date.
 When a document of `repurposing_v4/` quotes a number, a test compares it with the scorecard; change the document and the scorecard together.
 `atlas/.venv` comes from `atlas/requirements.lock.txt` (`uv venv atlas/.venv --python 3.12 && uv pip install --python atlas/.venv/bin/python --require-hashes -r atlas/requirements.lock.txt`).
 After a rebuild copy the two HTML pages and the five CSV tables of `atlas/dist/` to `standalone_reports/`; a test fails when a page, a table and the data disagree.

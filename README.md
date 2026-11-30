@@ -55,8 +55,9 @@ All numbers come from [`repurposing_v4/benchmark/results/v4_confirmatory_scoreca
 ## Layout
 
 ```
-standalone_reports/   landing page (latest version), v4 explorer, separate progression page, latest CSV tables, and archived v3 pages
-repurposing_v4/       latest package: approved-drug and clean-nutrient engines, frozen protocol, scorecard, explorer and progression builder
+standalone_reports/   what is served: landing page, v4 explorer, progression page, latest CSV tables, and archived v3 pages
+site/                 builder and tests of the pages that belong to no single version (landing page and progression page)
+repurposing_v4/       latest package: approved-drug and clean-nutrient engines, frozen protocol, scorecard, explorer builder
 repurposing_v3/       archived earlier package kept intact so all frozen hashes, shared inputs, and v3 verdicts remain reproducible
 scripts/, tests/      hygiene checks, secret-pattern tests, and manifest verification tool
 ```
@@ -71,8 +72,9 @@ For the latest package (v4), from the repository root with its hash-locked envir
 uv venv repurposing_v4/.venv --python 3.12
 uv pip install --python repurposing_v4/.venv/bin/python --require-hashes -r repurposing_v4/requirements.lock.txt
 PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1795824000 repurposing_v4/.venv/bin/python -I repurposing_v4/atlas_v4/build_atlas_v4.py
-cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/CDG_progression.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
-repurposing_v4/.venv/bin/python -I -m pytest -q repurposing_v4/tests
+cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
+python3 -I site/build_site.py
+repurposing_v4/.venv/bin/python -I -m pytest -q repurposing_v4/tests site/tests
 python3 scripts/update_manifest.py --check
 ```
 
