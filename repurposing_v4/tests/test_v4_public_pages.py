@@ -20,6 +20,8 @@ ATLAS = V4 / "atlas_v4"
 SITE = REPO / "standalone_reports"
 EXPLORER = SITE / "CDG_v4_drug_repurposing_explorer.html"
 TEMPLATE = ATLAS / "explorer_v4_template.html"
+PROGRESSION = SITE / "CDG_progression.html"
+PROG_TEMPLATE = ATLAS / "progression_template.html"
 
 sys.path.insert(0, str(V4 / "benchmark" / "harness"))
 import layer_hit_rates as lhr  # noqa: E402
@@ -35,6 +37,12 @@ def payload() -> dict:
     return json.loads(m.group(1))
 
 
+def prog_payload() -> dict:
+    m = re.search(r'<script id="progdata" type="application/json">(.*?)</script>', read(PROGRESSION), re.S)
+    assert m, "the progression page carries no data block"
+    return json.loads(m.group(1))
+
+
 def visible_text(html: str) -> str:
     """The words a reader sees: scripts, styles and tags removed."""
     html = re.sub(r"<(script|style)\b.*?</\1>", " ", html, flags=re.S | re.I)
@@ -43,8 +51,10 @@ def visible_text(html: str) -> str:
 
 
 def test_the_facts_quoted_by_the_explorer_are_recomputed_from_the_published_tables():
-    f = payload()["facts"]
+    data = payload()
+    f = data["facts"]
     a = pd.read_csv(ATLAS / "cdg_198_approved_drug_hypotheses_v4.csv", dtype=str).fillna("")
+    nutr_df = pd.read_csv(ATLAS / "cdg_198_clean_nutrient_hypotheses_v4.csv", dtype=str).fillna("")
     s = pd.read_csv(ATLAS / "cdg_198_per_gene_summary_v4.csv", dtype=str).fillna("")
     manifest = json.loads(read(ATLAS / "ATLAS_V4_MANIFEST.json"))["counts"]
     tier = a["evidence_tier"].str[:6]
@@ -53,6 +63,7 @@ def test_the_facts_quoted_by_the_explorer_are_recomputed_from_the_published_tabl
     drugs = s["v4_total_approved_drugs"].astype(int)
     nutr = s["v4_clean_nutrients"].astype(int)
     assert f["rows"] == len(a) == manifest["track_a_rows"]
+    assert f["track_b_rows"] == len(nutr_df) == manifest["track_b_rows"]
     assert (f["tier_a"], f["tier_b"], f["tier_c"]) == tuple(int((tier == t).sum()) for t in ("Tier_A", "Tier_B", "Tier_C"))
     assert f["tier_a"] + f["tier_b"] == manifest["track_a_tier_ab_rows"]
     assert f["ab_from_metabolic"] == int((strong["primary_engine"] == "metabolic_drug_v4").sum()) == manifest["track_a_tier_ab_rows_from_metabolic_engine"]
@@ -60,12 +71,27 @@ def test_the_facts_quoted_by_the_explorer_are_recomputed_from_the_published_tabl
     assert f["unconfirmed"] == int((a["approval_basis"] != "chembl_35_max_phase_4").sum()) == manifest["track_a_rows_without_chembl_approval_record"]
     assert f["genes_any_drug"] == int((drugs > 0).sum()) and f["genes_nutr"] == int((nutr > 0).sum())
     assert f["genes_mech"] == int((s["v4_mechanistic_approved_drugs"].astype(int) > 0).sum())
+    assert f["genes_only_c"] == manifest["cdg_genes_with_v4_exploratory_only_approved_drug"]
+    assert f["genes_any_lead"] == manifest["cdg_genes_with_any_v4_hypothesis"]
     assert f["genes_no_drug"] == int((drugs == 0).sum()) and f["genes_no_lead"] == int(((drugs == 0) & (nutr == 0)).sum())
     assert f["quarantined"] == manifest["quarantined_biochemical_defects"]
     assert f["excluded"] == manifest["library_rows_excluded_from_cdg_tables"] and f["excluded_total"] == sum(f["excluded"].values())
     hits = pd.read_csv(V4 / "methods" / "target_chaperone_v4" / "cdg198_hits.csv", dtype=str)
     assert f["target_method_genes"] == hits["gene"].nunique()
     assert len(s) == 198
+    # Key results block matches verified Block C hits and 198-gene coverage
+    kr = data["keyResults"]
+    assert len(kr["blockC_hits"]) == 10 and kr["blockC_covered"] == 43 and kr["blockC_ties_over_1000"] == 27
+    assert sum(x["total"] for x in kr["arch_breakdown"]) == 198
+    assert len(kr["uncovered_drug_genes"]) == f["genes_no_drug"] == 32
+    assert len(kr["uncovered_any_genes"]) == f["genes_no_lead"] == 18
+    assert len(kr["highlights_drug"]) >= 8 and len(kr["highlights_nutr"]) >= 8 and len(kr["watchlist"]) >= 4
+    assert any(x["gene"] == "CAD" and x["nutrient"].lower() == "uridine" for x in kr["highlights_nutr"])
+    # Latest-version-only explorer carries only v4 benchmark rows; v3 comparison lives on the Progression page
+    assert all(m["ver"] == "v4" for m in data["bench"]["blockB"] + data["bench"]["sealedC"])
+    prog = prog_payload()
+    assert any(m["ver"] == "v3" for m in prog["blockB"]) and any(m["ver"] == "v4" for m in prog["blockB"])
+    assert prog["v4"]["rows"] == len(a) and prog["v4"]["track_b_rows"] == len(nutr_df)
 
 
 def test_the_layer_table_of_the_explorer_is_the_stored_hit_rate_table():
@@ -93,22 +119,31 @@ def test_the_library_numbers_in_the_page_text_match_the_library_file():
 
 def test_the_pages_carry_what_changed_what_was_corrected_and_what_is_still_wrong():
     template = read(TEMPLATE)
-    for heading in ("How far to trust this page", "What changed from v3 to v4", "What we corrected on 28 November 2026",
+    for heading in ("How far to trust this page", "Key results in plain English",
                     "Known problems and limits", "How often each rule found a true treatment",
-                    "What the CDG lists leave out, and why", "Words used on this page"):
+                    "What the CDG lists leave out, and why", "Words used on this page",
+                    "CDG_progression.html"):
         assert heading in template, heading
     for label in ("Passed all checks", "Partial pass", "Some checks passed", "Did not pass", "Too few cases", "Approval not confirmed"):
         assert label in template, label
+    prog = read(PROG_TEMPLATE)
+    for heading in ("Project Progression", "What changed from Version 3 to Version 4",
+                    "28 November 2026", "29 November 2026", "Earlier version archive"):
+        assert heading in prog, heading
     index = read(SITE / "index.html")
-    assert 'id="changed"' in index and "What changed on 28 November 2026" in index
-    assert 'href="#changed"' in index and "CDG_v4_drug_repurposing_explorer.html#/methods" in index
-    # the version 3 pages say that a later explorer exists and which of their safety statements holds for which ranker
+    assert "CDG_progression.html" in index
+    assert "CDG_v4_drug_repurposing_explorer.html#/results" in index
+    assert "CDG_v4_drug_repurposing_explorer.html#/methods" in index
+    # landing page focuses strictly on the latest version (archived v3 links live on CDG_progression.html)
+    assert "CDG_treatment_hypothesis_atlas.html" not in index
+    assert "CDG_results_review.html" not in index
+    # the archived version 3 pages say that a later explorer exists and which of their safety statements holds for which ranker
     atlas = read(SITE / "CDG_treatment_hypothesis_atlas.html")
     deck = read(SITE / "CDG_results_review.html")
     assert "CDG_v4_drug_repurposing_explorer.html" in atlas and "Open the drug explorer" in atlas
     assert "the nutrient ranker does not push harmful pairs down" in deck
     assert "Version 4 of the drug lists (28 Nov 2026) is a separate explorer" in deck
-    assert (SITE / "CDG_v4_drug_repurposing_explorer.html").exists()
+    assert EXPLORER.exists() and PROGRESSION.exists()
 
 
 def test_the_visible_text_of_the_landing_page_uses_plain_words():
@@ -121,13 +156,15 @@ def test_the_visible_text_of_the_landing_page_uses_plain_words():
 
 def test_the_explorer_template_uses_plain_words_where_a_reader_sees_them():
     template = read(TEMPLATE)
-    for jargon in ("Mann-Whitney", "Separates harmful pairs", "Unsafe", "validated on held-out Block B", "recall@", "Recall@"):
-        assert jargon not in template, jargon
+    prog = read(PROG_TEMPLATE)
+    for page in (template, prog):
+        for jargon in ("Mann-Whitney", "Separates harmful pairs", "Unsafe", "validated on held-out Block B", "recall@", "Recall@"):
+            assert jargon not in page, jargon
+        assert chr(0x2014) not in page
     # the scorer verdicts keep their original words only inside tooltips and the table of the raw scorecard
     assert "Scorer verdict: not validated." in template
-    assert chr(0x2014) not in template
     # every tab opens with a plain lede or card, so none of them starts with a bare table of numbers
-    for tab in ("p-overview", "p-genes", "p-bench", "p-methods"):
+    for tab in ("p-overview", "p-results", "p-genes", "p-bench", "p-methods"):
         assert f'id="{tab}"' in template, tab
 
 
@@ -176,9 +213,13 @@ def test_colour_tokens_keep_the_text_contrast_of_wcag_aa():
     for tokens in dark:
         for background in tokens:
             assert _contrast("#EDEAE0", background) >= 4.5, background
-    warn = re.search(r"--warn: (#[0-9A-Fa-f]{6});", template)
-    panel = re.search(r"--panel: (#[0-9A-Fa-f]{6});", template)
-    assert warn and panel and _contrast(warn.group(1), panel.group(1)) >= 4.5
+    for path in (TEMPLATE, PROG_TEMPLATE):
+        txt = read(path)
+        warn = re.search(r"--warn: (#[0-9A-Fa-f]{6});", txt)
+        panel = re.search(r"--panel: (#[0-9A-Fa-f]{6});", txt)
+        assert warn and panel and _contrast(warn.group(1), panel.group(1)) >= 4.5, path.name
+        ok_pairs = re.findall(r"--ok-bg: (#[0-9A-Fa-f]{6}); --ok-fg: (#[0-9A-Fa-f]{6});", txt)
+        assert len(ok_pairs) == 3 and all(_contrast(fg, bg) >= 4.5 for bg, fg in ok_pairs), path.name
     atlas = read(REPO / "repurposing_v3" / "atlas" / "assets" / "atlas_template.html")
     light = re.search(r"--bg: (#[0-9A-Fa-f]{6}); --panel: (#[0-9A-Fa-f]{6}); --panel-2: (#[0-9A-Fa-f]{6});.*?--warn: (#[0-9A-Fa-f]{6});", atlas)
     assert light, "the light palette of the atlas moved"

@@ -11,7 +11,7 @@ Every ranked drug or nutrient is a computational hypothesis for bench evaluation
 - How every part works, in plain English, with a glossary: [`METHODS.md`](METHODS.md).
 - What is wrong, missing or limited: [`KNOWN_DEFECTS.md`](KNOWN_DEFECTS.md).
 - What every column of the public tables means: [`TABLES.md`](TABLES.md).
-- The explorer and the tables, built from this folder: `../standalone_reports/CDG_v4_drug_repurposing_explorer.html` and the four `cdg_*.csv` tables next to it (the files whose names contain `_v4`).
+- The explorer, the separate progression page, and the four latest tables built from this folder: `../standalone_reports/CDG_v4_drug_repurposing_explorer.html`, `../standalone_reports/CDG_progression.html`, and the four `cdg_*v4*.csv` tables next to them.
 
 ## The question
 
@@ -36,8 +36,8 @@ Each says what limits it.
    The registered gate therefore calls it "validated on the secondary endpoint", which is a partial pass.
 2. **The pass on block C is carried by direct drug-target matching, which hardly fires on CDG genes.**
    All 10 top-10 hits are drugs that act on the protein of the disease gene or on the signalling partner it controls (for example amiloride and triamterene for the sodium channel genes `SCNN1B` and `SCNN1G`, alpelisib for `PIK3CA`, ruxolitinib for `STAT1`).
-   The target-matching engine alone does as well (25.0% in the top 10), and it supplies 2 of the 162 mechanistic CDG leads.
-   The metabolic engine supplies 156 of them and has no measurable skill on block C (gene-specific gain -0.002, `p = 0.72`), because block C holds no metabolic disease.
+   The target-matching engine alone does as well (25.0% in the top 10), and it supplies 2 of the 142 mechanistic CDG leads.
+   The metabolic engine supplies 135 of them and has no measurable skill on block C (gene-specific gain -0.002, `p = 0.72`), because block C holds no metabolic disease.
    For 27 of the 43 covered pairs (63%) the zero-prior score tied the true drug with more than 1,000 other drugs, which means it had no signal for that gene and drug.
 3. **Block B is a regression check, not an unseen test.**
    v3 already scored block B once, and the v4 design was made after those results were known.
@@ -51,13 +51,14 @@ Each says what limits it.
    Its verdict is still "not validated": it ties popularity on mean percentile rank (`p = 0.575`) and its gene-specific gain (+0.020) falls to +0.009 once the two most influential clusters are dropped.
    Block C contains no nutrient treatment, so the nutrient stack was not tested on unseen data at all.
 6. **What the CDG tables hold.**
-   Of the 198 CDG genes, 166 have at least one approved-drug lead and 66 have a mechanistic (Tier A or B) lead; v3 had a mechanistic drug lead for 10 genes.
-   The 1,647 drug rows hold 162 mechanistic rows (1 Tier A, 161 Tier B) and 1,485 Tier C rows (90%).
+   Of the 198 CDG genes, 180 have at least one drug or nutrient lead, 166 have at least one approved-drug lead, and 66 have a mechanistic (Tier A or B) lead; v3 had a mechanistic drug lead for 10 genes.
+   The 1,626 drug rows hold 142 mechanistic rows (1 Tier A, 141 Tier B) and 1,484 Tier C rows (91%).
    Tier C leads come from the paralog and transcript engine, which has no measurable skill on the two later tests (gene-shuffle `p = 0.098` on block C and `p = 0.99` on block B) and a gain of only +0.005 on development data, far below the 0.02 floor of the gate; 100 genes have nothing else.
-   105 of the 162 mechanistic rows come from the M1 and M2 rules of the metabolic engine ("upstream inhibitor" and "branch shunt": they inhibit an enzyme next to the missing step).
-   On the development and block B genes those rules hit a true treatment for 1.5% of the pairs they scored (15 of 997), against 17.6% (54 of 307) for the product and cofactor rules.
-   371 rows (23%) name a drug whose approval comes from the v3 library or the Drug Repurposing Hub and is not confirmed by a ChEMBL 35 record, and the column `approval_basis` says so.
-   110 genes have a clean nutrient lead.
+   85 of the 142 mechanistic rows come from the M1 and M2 rules of the metabolic engine ("upstream inhibitor" and "branch shunt": they inhibit an enzyme next to the missing step).
+   On the development and block B genes those rules hit a true treatment for 1.5% of the pairs they scored (15 of 997), against 17.6% (54 of 307) for the product and cofactor rules (42 rows).
+   375 rows (23%) name a drug whose approval comes from the v3 library or the Drug Repurposing Hub and is not confirmed by a ChEMBL 35 record, and the column `approval_basis` says so.
+   110 genes have a clean supplementable nutrient lead (218 rows, after removing non-supplementable endogenous intermediates, ammonia, and duplicate salt forms).
+   Notable mechanistic hypotheses include clodronic acid for `PMM2` and `PGM1`, rabeprazole for `NGLY1`, N-acetyl-L-cysteine for `SLC26A2` and `PAPSS2`, magnesium sulfate for `MAGT1`, lonafarnib for `DHDDS` and `NUS1`, eliglustat and miglustat for `A4GALT`, and nicotinamide or nicotinate for five NAD-dependent enzymes; questionable leads (such as lithium carbonate on seven GPI-anchor genes and perampanel on three trafficking genes) are flagged openly in the explorer's Key results tab and `KNOWN_DEFECTS.md`.
 7. **What none of this shows.**
    A good score on other diseases does not show that a drug helps in CDG.
    Nothing has been tested at the bench or in patients.
@@ -69,8 +70,8 @@ Where v3 and v4 numbers sit side by side, they are not like for like: the librar
 ## Folder layout
 
 - [`METHODS.md`](METHODS.md), [`CHANGES_FROM_V3.md`](CHANGES_FROM_V3.md), [`KNOWN_DEFECTS.md`](KNOWN_DEFECTS.md), [`TABLES.md`](TABLES.md): the documents.
-- [`atlas_v4/`](atlas_v4/): the builder of the explorer and tables (`build_atlas_v4.py`), the HTML template (`explorer_v4_template.html`), the checksum record (`ATLAS_V4_MANIFEST.json`), the built explorer and the four tables.
-  Copies of the built explorer and four tables are kept byte for byte in [`../standalone_reports/`](../standalone_reports/), and a test fails when they differ.
+- [`atlas_v4/`](atlas_v4/): the builder of the explorer, progression page, and tables (`build_atlas_v4.py`), the HTML templates (`explorer_v4_template.html` and `progression_template.html`), the checksum record (`ATLAS_V4_MANIFEST.json`), the built explorer, the built progression page, and the four tables.
+  Copies of both built pages and all four tables are kept byte for byte in [`../standalone_reports/`](../standalone_reports/), and a test fails when they differ.
 - [`benchmark/`](benchmark/): the freeze record written before block C was scored (`PROTOCOL_FROZEN_V4.json`), the one-shot runner (`freeze_and_score_sealed_C.py`), the scorer (`harness/score_v4.py`, a thin wrapper of the frozen v3 scorer), the hit rate of every engine rule on the development and block B labels (`harness/layer_hit_rates.py`, never reads block C), every scorer output and the scorecard (`results/`), the combined rankers and their fitted weights (`stack_v4/`) and the test labels (`truth_v4/`).
   Inside `stack_v4/`, the `*_devonly` folders are the rankers frozen before block C was scored, the `*_release` folders are refits on all non-CDG labels that were made after scoring and are used only for the CDG tables, and `N1_v4_devonly` and `N3_v4_devonly` are checks that the sign constraints of the new ranker remove a v3 defect.
 - [`methods/`](methods/): one folder per engine (`metabolic_drug_v4/`, `target_chaperone_v4/`, `suppressor_drug_v4/`, `paralog_tx_v4/`), the nutrient inputs taken from v3 (`nutrients_v4/`), the allele and protein architecture of the 198 genes (`allele_strata_v4/`) and the hand-written biochemical rules (`curation_v4/biochemical_rules_v4.py`).
@@ -98,11 +99,11 @@ repurposing_v4/.venv/bin/ruff check .
 python3 scripts/update_manifest.py --check
 ```
 
-To rebuild the explorer and the four tables and copy them to `standalone_reports/`:
+To rebuild the explorer, progression page, and four tables and copy them to `standalone_reports/`:
 
 ```sh
 PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1795824000 repurposing_v4/.venv/bin/python -I repurposing_v4/atlas_v4/build_atlas_v4.py
-cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
+cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/CDG_progression.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
 ```
 
 `SOURCE_DATE_EPOCH=1795824000` is 28 Nov 2026, the day v4 was built; the rebuild is byte-identical on repeat on the machine that built it.

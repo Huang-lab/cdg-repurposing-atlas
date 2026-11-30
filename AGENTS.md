@@ -11,8 +11,8 @@ Add no agent as co-author unless the person who asked for the change says so.
 ## What is here
 
 `repurposing_v3/` is the v3 package: the nutrient and baseline methods, their frozen protocols, the sealed-test results and the builder of the pathway atlas and the deck (`atlas/`).
-`repurposing_v4/` is the v4 approved-human-drug and clean-nutrient package: its pre-sealed-C freeze record (`benchmark/PROTOCOL_FROZEN_V4.json`), one-shot sealed-C confirmatory scorecard (`benchmark/results/v4_confirmatory_scorecard.csv`) and companion explorer builder (`atlas_v4/`).
-`standalone_reports/` holds the built pages and tables from both packages (kept separate so the v3 pathway/literature atlas and the v4 approved-drug explorer complement each other), and the page that Vercel serves (`vercel.json`, `index.html`).
+`repurposing_v4/` is the v4 approved-human-drug and clean-nutrient package: its pre-sealed-C freeze record (`benchmark/PROTOCOL_FROZEN_V4.json`), one-shot sealed-C confirmatory scorecard (`benchmark/results/v4_confirmatory_scorecard.csv`), latest explorer builder (`atlas_v4/`), and separate progression page (`CDG_progression.html`).
+`standalone_reports/` holds the public landing page (`index.html`, latest version only), the v4 explorer and four v4 CSV tables, the separate progression page (`CDG_progression.html`, `/progression`), the archived v3 atlas/deck/CSVs linked from the progression page, and `robots.txt`.
 Everything in `standalone_reports/` is public once it is deployed, so a test lists the files that may be there; put nothing else in it.
 The work is for non-commercial research use only: keep that statement on the landing page, in the footer of the atlas and in the README.
 `repurposing_v3/README.md` is the index of the v3 package, `METHODS.md` says how every v3 method works and `KNOWN_DEFECTS.md` lists the limits.
@@ -44,7 +44,7 @@ For v4, from the repository root (`repurposing_v4/.venv` comes from `repurposing
 ```sh
 repurposing_v4/.venv/bin/python -I -m pytest -q repurposing_v4/tests
 PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1795824000 repurposing_v4/.venv/bin/python -I repurposing_v4/atlas_v4/build_atlas_v4.py
-cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
+cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/CDG_progression.html repurposing_v4/atlas_v4/cdg_*.csv standalone_reports/
 ```
 
 After a v4 rebuild, run `python3 scripts/update_manifest.py`; a test fails when a page, a table and the data disagree.

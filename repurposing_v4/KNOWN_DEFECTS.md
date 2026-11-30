@@ -24,7 +24,7 @@ This work is for non-commercial research use only, and every lead is a hypothesi
    The gene-specific gain survives leaving out one cluster (+0.147) and dropping the two most influential (+0.129), so the skill signal does not rest on one cluster, but the recall figure is imprecise.
 4. Block C holds no metabolic disease and no nutrient treatment.
    Its only metabolic enzyme gene is `G6PD`, which has contraindicated pairs but no true treatment.
-   The metabolic engine, which supplies 156 of the 162 mechanistic CDG leads, therefore has no unseen test (gain -0.002, `p = 0.72` on block C), and the nutrient stacks cover 0 pairs on block C.
+   The metabolic engine, which supplies 135 of the 142 mechanistic CDG leads, therefore has no unseen test (gain -0.002, `p = 0.72` on block C), and the nutrient stacks cover 0 pairs on block C.
 5. Block C is unseen for disease and gene, not for drug.
    12 of its 44 true drugs are a true drug for another disease in the development labels, and 5 of its 12 contraindicated pairs name a drug that is contraindicated for another disease there (carbamazepine, phenytoin, sotalol, dofetilide, sulfamethoxazole).
    A drug-level prior learned on development data can therefore carry over to block C; the zero-prior score does not use those priors.
@@ -84,7 +84,7 @@ This work is for non-commercial research use only, and every lead is a hypothesi
     Of its 4,375 rows, 3,321 carry a ChEMBL 35 `max_phase = 4` record, 958 come from the v3 library or the Drug Repurposing Hub without a ChEMBL confirmation, and 96 are "approved" only because they share the chemical skeleton with an approved drug (lucerastat, dexsotalol, D-dopa, mannose and others; the stereochemistry check promised in the code comment is missing).
     The 958 include old human drugs, veterinary drugs (selamectin, lasalocid, enrofloxacin), pesticides (chlorpyrifos, dichlorvos) and research reagents (NECA, cerulenin, trolox).
     The 4,355 ranked items are 3,164 distinct drugs, so the fold over chance of every drug result is about 1.38 times higher than counting each drug once.
-    The benchmark scores use the whole library; the CDG tables leave out the 96 skeleton-only rows and 27 clearly non-human entries, and mark the other rows without a ChEMBL record in the column `approval_basis` (371 rows).
+    The benchmark scores use the whole library; the CDG tables leave out the 96 skeleton-only rows, 27 clearly non-human entries, 7 topical antiseptics and insecticides, 138 ChEMBL-flagged withdrawn rows, and 373 cytotoxic, immunosuppressant, uncoded-oncology, or unflagged withdrawn rows (641 excluded in all), and mark the other rows without a ChEMBL record in the column `approval_basis` (375 rows).
     "Approved" still means approved somewhere, for something, at some time: 1,444 of 4,375 rows have no recorded first-approval year, 70 rows are flagged as withdrawn in the library, and a lead needs a check that the product exists for humans today.
 22. The libraries and tables were built on 28 Nov 2026 from live services (ChEMBL, UniProt, Reactome, STRING, OmniPath, ComplexPortal, HGNC, SigCom LINCS, Enrichr) and stored as caches.
     Rebuilding from scratch needs the internet and can give different results, because those services change.
@@ -102,33 +102,33 @@ This work is for non-commercial research use only, and every lead is a hypothesi
 
 ## Methods and CDG tables
 
-28. 90% of the drug rows (1,485 of 1,647) are Tier C leads from the paralog and transcript engine, which has no measurable skill on block B (`p = 0.99`) or block C (`p = 0.098`) and a gain of +0.005 on development data.
+28. 91% of the drug rows (1,484 of 1,626) are Tier C leads from the paralog and transcript engine, which has no measurable skill on block B (`p = 0.99`) or block C (`p = 0.098`) and a gain of +0.005 on development data.
     100 genes have only Tier C leads.
     The combined score of Tier C rows is almost constant (0.0256 to 0.0259), so their order inside a gene comes from the strongest raw engine score and then the name, and carries almost no information.
 29. The mechanistic leads rest on one engine, and mostly on its weakest rules (re-derived).
-    156 of the 162 Tier A and B rows have the metabolic engine as primary source; only one row is Tier A.
-    105 of the 162 come from the M1 and M2 rules ("upstream inhibitor" and "branch shunt"), which hit a true treatment for 1.5% of the pairs they scored on the development and block B genes (15 of 997), against 17.6% (54 of 307) for the product, cofactor and pathway-metabolite rules (`layer_hit_rates_dev_and_B.csv`).
+    135 of the 142 Tier A and B rows have the metabolic engine as primary source; only one row is Tier A.
+    85 of the 142 come from the M1 and M2 rules ("upstream inhibitor" and "branch shunt"), which hit a true treatment for 1.5% of the pairs they scored on the development and block B genes (15 of 997), against 17.6% (54 of 307) for the product, cofactor and pathway-metabolite rules (`layer_hit_rates_dev_and_B.csv`).
     Half of the 66 first leads of the mechanistic genes (33) come from M1 or M2.
     The M1 rules assume that a substrate that piles up is the problem; in a biosynthetic loss-of-function gene they can lower a precursor that the pathway needs.
     The rows carry a caveat with the hit rate, and `primary_layer_hit_rate` is a column of the table.
 30. Questionable leads remain in the table (audit, the rows re-derived; the pharmacology needs a glycosylation biochemist):
-    lithium is the first lead of six GPI-anchor genes (`PIGA`, `PIGC`, `PIGH`, `PIGP`, `PIGQ`, `PIGY`) through inositol monophosphatase, and inositol is needed for the GPI anchor;
+    lithium carbonate is listed for seven GPI-anchor genes (`PIGA`, `PIGC`, `PIGH`, `PIGL`, `PIGP`, `PIGQ`, `PIGY`; first lead on six) through inositol monophosphatase, and inositol is needed for the GPI anchor;
     perampanel is the first lead of `GOSR2`, `SEC23A` and `STX5`;
     eliglustat, a glucosylceramide synthase inhibitor, is the first lead of nine genes of which several are not glycosphingolipid genes (`B3GLCT`, `B4GALT7`, `POMGNT1`, `ST3GAL3`);
     metformin is the first lead of `ALDOB`, `GFPT1` and `MPI`;
     abiraterone is still listed for `ALDOB` through `CYP17A1`;
-    hexachlorophene, a topical antiseptic that is neurotoxic when absorbed, is a Tier C lead for 14 genes;
     carglumic acid for `CAD` is the only Tier A row, and it rests on a rule that treats `CPS1` as a paralog of `CAD`, which does not make carglumic acid an activator of `CAD`.
+    (Hexachlorophene, previously a Tier C lead on 14 genes, was removed on 29 Nov 2026 under the topical antiseptic and insecticide exclusion rule.)
 31. The lists are cut: at most 15 drugs and 12 nutrients per gene.
     85 of the 166 genes with a drug lead reach the cap of 15, so lower-ranked hits are not in the table.
-32. The hand-written CDG gap-fills (clodronic acid for `PMM2`, rabeprazole for `NGLY1`, N-acetyl-L-cysteine for `SLC26A2`, magnesium sulfate for `MAGT1`) and the 73 quarantined rows were written after reading earlier CDG outputs.
+32. The hand-written CDG gap-fills (clodronic acid for `PMM2` and `PGM1`, rabeprazole and proton-pump inhibitors for `NGLY1`, N-acetyl-L-cysteine for `SLC26A2` and `PAPSS2`, magnesium sulfate for `MAGT1`) and the 73 quarantined rows were written after reading earlier CDG outputs.
     They affect only CDG genes and no benchmark tests them.
     The `MAGT1` record is a Tier B first lead with a combined score of 0, because it is added at a fixed value.
 33. The tiers of the two tracks mean different things.
     In Track A a tier counts how many mechanistic sources found the lead; in Track B a tier is a cut-off of 0.45 on the zero-prior score.
-34. Within a tier, ties of the zero-prior score are broken by the strongest raw engine score and then alphabetically, so equal leads can sit in an arbitrary order; the overall priority score (with priors) is shown but does not order the table.
-35. A boxed warning is a flag and not a removal rule: 318 of the 1,647 drug rows carry `black_box_warning = True`.
-36. Track B holds some endogenous intermediates that nobody gives as a supplement (about 40 rows with NAD+, NADPH, coenzyme A, AMP, DHAP, PRPP; audit, not re-derived), because the filter removes only water, phosphate, nickel and cobalt.
+34. Within a tier, ties of the zero-prior score are broken by the strongest raw engine score, preferring non-atom formulations, and then alphabetically, so equal leads can sit in an arbitrary order; the overall priority score (with priors) is shown but does not order the table.
+35. A boxed warning is a flag and not a removal rule: 319 of the 1,626 drug rows carry `black_box_warning = True`.
+36. Track B previously held 41 rows of non-supplementable endogenous intermediates (`NAD+`, `NADH`, `NADP+`, `NADPH`, `AMP`, `CoA`, `DHAP`, `PRPP`, sugar phosphates) plus `NH3`; on 29 Nov 2026 those were removed from the CDG nutrient table (leaving 218 clean supplementable rows across 110 genes, while keeping supplementable precursors such as nicotinamide, nicotinate, and pantothenate).
 37. The bench assays are suggestions from a short list keyed by protein class and disease category.
     No glycosylation biochemist has read them.
 38. No rank implies a dose, an exposure or a route.
@@ -182,3 +182,16 @@ These are listed so a reader of an earlier copy knows what changed.
     In the explorer the "Level 3" and tier B badges in dark mode (3.95:1), the subtext of the selected gene on a phone (3.88:1) and a sidebar that was a landmark inside another landmark were fixed.
     In the version 3 pages the bold first words of the banner of the atlas (4.46:1) were darkened, and the deck now has a main region and a navigation region around its controls.
     The scan now finds nothing on the landing page, the explorer, the atlas start page and the two edited slides, in light and dark mode at 1440 and 390 px.
+
+## Corrections made on 29 Nov 2026
+
+These fixes cleaned remaining table-builder hygiene defects and streamlined the public site to show only the latest version (v4) with progression on its own page.
+No frozen file or benchmark score changed.
+
+1. **False unconfirmed-approval split fixed:** `build_atlas_drug_groups()` previously split identical-name RepurposingHub and ChEMBL 35 records of the same drug whenever their drawn stereocenters differed, falsely tagging `acarbose` (8 mechanistic rows) and `saxagliptin` (1 row) as unconfirmed and non-oral.
+   It now splits a ChEMBL ID by stereo block only when rows also carry distinct stereochemical names, preserving every true epimer split (`cytarabine` versus `cytidine`, `levodopa` versus `D-dopa`, `glucose`/`galactose`/`mannose`) while confirming `acarbose` and `saxagliptin`.
+2. **Salt and elemental duplicates removed:** added atlas-level deduplication for `carbonate`, `bicarbonate`, `atom`, and pure mineral salts so `LITHIUM CARBONATE` and `LITHIUM CITRATE ANHYDROUS` collapse to one row across seven GPI-anchor genes and `calcium atom` collapses with `calcium gluconate` or `calcium citrate` on `TMEM165`.
+3. **Additional Track A exclusions:** removed 10 unflagged withdrawn drugs (`tolrestat`, `benziodarone`, `prenylamine`, `nitrefazole`, `rofecoxib`, `alpidem`, `bepridil`, `buflomedil`, `indoprofen`, `floctafenine`), 4 uncoded oncology drugs or fixed-dose oncology combination agents (`forodesine`, `gimeracil`, `tipiracil`, `cedazuridine`), and 7 topical antiseptics or pyrethroid insecticides (`hexachlorophene`, `permethrin`, `phenothrin`, `benzyl benzoate`, `triclosan`, `parachlorophenol`, `phenol`).
+   Excluded library rows rose from 617 to 641, Track A rows fell from 1,647 to 1,626 (142 mechanistic rows across 66 genes, 1,484 Tier C rows across 100 Tier-C-only genes, 375 unconfirmed rows).
+4. **Track B endogenous intermediates and ammonia removed:** filtered `NH3` and 41 non-supplementable endogenous phosphorylated or nucleotide intermediates (`NAD+`, `NADH`, `NADP+`, `NADPH`, `AMP`, `CoA`, `DHAP`, `PRPP`, sugar phosphates) from the CDG nutrient table, reducing Track B from 261 to 218 clean supplementable rows across the same 110 genes.
+5. **Plain-English polish, Key Results tab, and separate Progression page:** fixed the broken caveat sentence split on `vs.` in the `NGLY1` rabeprazole card, rewrote `allele_stratum`, `recommended_bench_assay`, and Track B role labels in plain English, enabled nutrient CSV download from the explorer, added a dedicated Key Results tab documenting all headline findings and the questionable-lead watchlist, focused `index.html` and `CDG_v4_drug_repurposing_explorer.html` strictly on the latest version (v4), and moved all version history, v3-to-v4 comparison charts, audit logs, and archived v3 links to the separate page `CDG_progression.html` (`/progression`).

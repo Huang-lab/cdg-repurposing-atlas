@@ -89,12 +89,15 @@ def test_atlas_v4_safety_curation_dedup_and_offline_html_hygiene():
     assert not (set(df_a["therapeutic_id"]) & banned_tids), "Cytotoxic or withdrawn drug leaked into Track A atlas"
     assert not df_a["drug_name"].str.contains("<small>", regex=False).any(), "Raw HTML tag in drug_name"
 
-    # Regression checks for Phase 4 Code Review Critical #1 & #2 (withdrawn/cytotoxic/salt duplicates/boxed warning)
+    # Regression checks for Phase 4 Code Review Critical #1 & #2 and 29 Nov 2026 hygiene pass (withdrawn/cytotoxic/oncology/topical/salt duplicates)
     names_a = set(df_a["drug_name"].str.lower())
     for bad in ("perhexiline", "pergolide", "remoxipride", "levamisole", "dexfenfluramine", "trovafloxacin",
                 "cerivastatin", "carmofur", "amsacrine", "mitotane", "azaribine", "astemizole", "valdecoxib",
-                "terfenadine", "rimonabant", "pemoline"):
-        assert bad not in names_a, f"Withdrawn/cytotoxic drug {bad} leaked into Track A atlas"
+                "terfenadine", "rimonabant", "pemoline", "tolrestat", "benziodarone", "prenylamine",
+                "nitrefazole", "rofecoxib", "alpidem", "bepridil", "buflomedil", "indoprofen", "floctafenine",
+                "forodesine", "gimeracil", "tipiracil", "cedazuridine", "hexachlorophene", "permethrin",
+                "phenothrin", "benzyl benzoate", "triclosan", "parachlorophenol", "phenol"):
+        assert bad not in names_a, f"Withdrawn/cytotoxic/non-systemic drug {bad} leaked into Track A atlas"
 
     # Zero duplicate chembl_id per gene in Track A (fixes MIGALASTAT + migalastat hydrochloride)
     assert not df_a.duplicated(["gene", "chembl_id"]).any(), "Salt duplicate chembl_id found on same gene in Track A"
@@ -128,7 +131,7 @@ def test_atlas_v4_safety_curation_dedup_and_offline_html_hygiene():
     assert ("CAD", "uridine") in pairs_b, "CAD + uridine crowded out of Track B"
 
     nutr_names_low = set(df_b["nutrient_name"].str.lower())
-    for bad_n in ("h2o", "pi", "nickel atom", "cobalt atom"):
+    for bad_n in ("h2o", "pi", "nh3", "nickel atom", "cobalt atom", "nad+", "nadh", "nadp+", "nadph", "amp", "coa", "dhap", "prpp", "glucose-1-phosphate", "glucose-1,6-bisphosphate", "fructose-1,6-bisphosphate", "lactose-6-phosphate"):
         assert bad_n not in nutr_names_low, f"Non-supplementable item {bad_n} leaked into Track B"
 
     # Regression check for High #6 (no Tier A double-counting on gapfill single-engine leads)
@@ -142,16 +145,17 @@ def test_atlas_v4_safety_curation_dedup_and_offline_html_hygiene():
         if len(zn_b):
             assert zn_b["evidence_tier"].str.startswith("Tier_C").all()
 
-    # Offline HTML explorer & standalone_reports sync checks
-    html_p = V4_ATLAS / "CDG_v4_drug_repurposing_explorer.html"
-    assert html_p.stat().st_size < 5 * 1024 * 1024
-    html = html_p.read_text(encoding="utf-8")
-    assert "Non-Commercial Research Use Only" in html
-    assert 'name="robots" content="noindex, nofollow"' in html
-    assert "applyHash" in html
-    assert "http://" not in html and "https://" not in html
-    assert "\u2014" not in html
-    assert ("/" + "Users/") not in html and ("/" + "home/") not in html
+    # Offline HTML explorer & progression page hygiene + standalone_reports sync checks
+    for html_name in ("CDG_v4_drug_repurposing_explorer.html", "CDG_progression.html"):
+        html_p = V4_ATLAS / html_name
+        assert html_p.stat().st_size < 5 * 1024 * 1024
+        html = html_p.read_text(encoding="utf-8")
+        assert "Non-Commercial Research Use Only" in html
+        assert 'name="robots" content="noindex, nofollow"' in html
+        assert "http://" not in html and "https://" not in html
+        assert "\u2014" not in html
+        assert ("/" + "Users/") not in html and ("/" + "home/") not in html
+    assert "applyHash" in (V4_ATLAS / "CDG_v4_drug_repurposing_explorer.html").read_text(encoding="utf-8")
     assert not (V4 / "repurposing_v4").exists(), "Accidental nested repurposing_v4/repurposing_v4 directory exists"
 
     site_dir = REPO / "standalone_reports"

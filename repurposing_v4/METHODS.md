@@ -151,17 +151,19 @@ The libraries and the benchmark scores are frozen and keep every drug.
 The CDG tables apply an exclusion policy when they are built (`atlas_v4/build_atlas_v4.py` and `shared/drug_safety_v4.py`), at the level of the whole salt family of a drug.
 A drug is left out of the CDG tables when:
 
-- it has any ATC code of the oncology class (`L01`, every subclass) or of the immunosuppressant class (`L04A`), or it has no ATC code but is cytotoxic or immunosuppressant by name (cyclosporin, tacrolimus, tioguanine, aclarubicin, pirarubicin, actinomycin, and the names of `drug_safety_v4.py`);
+- it has any ATC code of the oncology class (`L01`, every subclass) or of the immunosuppressant class (`L04A`), or it has no ATC `L01` code but is cytotoxic, immunosuppressant, or a fixed-dose oncology combination component by name (cyclosporin, tacrolimus, tioguanine, aclarubicin, pirarubicin, actinomycin, forodesine, gimeracil, tipiracil, cedazuridine, and the names of `drug_safety_v4.py`);
 - it is a poison, or ChEMBL flags it as withdrawn;
-- it is withdrawn from the market without a ChEMBL flag (benfluorex, clobutinol, suprofen, ranitidine, diethylstilbestrol, tetramisole and a few older names);
+- it is withdrawn worldwide for severe toxicity without a ChEMBL flag (benfluorex, clobutinol, suprofen, ranitidine, diethylstilbestrol, tetramisole, tolrestat, benziodarone, prenylamine, nitrefazole, rofecoxib, alpidem, bepridil, buflomedil, indoprofen, floctafenine);
 - it is a veterinary drug, a pesticide or a research reagent that came in through the v3 library (27 library rows, for example selamectin, lasalocid, chlorpyrifos, NECA);
+- it is a neurotoxic topical antiseptic or topical pyrethroid insecticide/scabicide rather than a systemic human therapy (7 library rows: hexachlorophene, permethrin, phenothrin, benzyl benzoate, triclosan, parachlorophenol, phenol);
 - it is "approved" only through the chemical-skeleton match of section 1 (96 library rows).
 
-Together the rules leave out 617 of the 4,375 library rows (`ATLAS_V4_MANIFEST.json` gives the count of each reason).
+Together the rules leave out 641 of the 4,375 library rows (`ATLAS_V4_MANIFEST.json` gives the count of each reason).
 Until 28 Nov 2026 only ATC `L01A` to `L01D` and two `L01XX` codes were removed, although this document said `L01` and `L04A`: the old table held 149 rows of such drugs (imatinib, sorafenib, lapatinib, vemurafenib, azathioprine, sirolimus and others), 25 of them as the first lead of a gene.
 The ATC rule also removes a drug that carries an oncology or immunology code as a second use (celecoxib, eflornithine, 5-aminolevulinate).
-Stereoisomers that share a chemical skeleton are kept in separate groups so that a toxic antimetabolite does not erase the natural nucleoside (cytarabine against cytidine).
-A boxed warning is not a reason to remove a drug; it is flagged in the tables (`black_box_warning`, 318 rows) and in the caveat text.
+Stereoisomers that share a chemical skeleton and carry different drug names are kept in separate groups so that a toxic antimetabolite does not erase the natural nucleoside (cytarabine against cytidine), while identical-name RepurposingHub and ChEMBL encoding variants of the same drug (such as acarbose and saxagliptin) are reunited so they keep their ChEMBL 35 approval confirmation.
+Within each gene, salt and elemental forms (including carbonates and pure mineral salts such as lithium carbonate/citrate and calcium atom/gluconate) are deduplicated to one representative row.
+A boxed warning is not a reason to remove a drug; it is flagged in the tables (`black_box_warning`, 319 rows) and in the caveat text.
 
 The biochemical rules (`methods/curation_v4/biochemical_rules_v4.py`) are written by hand.
 They quarantine candidate rows that an audit of CDG outputs found biochemically wrong: 73 rows in the current build (the count is of rows, not of distinct pairs).
@@ -247,11 +249,11 @@ The builder (`atlas_v4/build_atlas_v4.py`) turns the release scores for the 198 
   At most 15 drugs are kept per gene.
   The zero-prior score of Tier C rows is almost constant (0.0256 to 0.0259), so their order inside a gene comes from the raw engine score and then the name.
   Two columns say how far to trust a row:
-  `approval_basis` is `chembl_35_max_phase_4` when a ChEMBL 35 record confirms the approval and `v3_library_or_repurposing_hub` otherwise (371 rows, with a caveat);
+  `approval_basis` is `chembl_35_max_phase_4` when a ChEMBL 35 record confirms the approval (1,251 rows) and `v3_library_or_repurposing_hub` otherwise (375 rows, with a caveat);
   `primary_layer_hit_rate` is the share of pairs that the rule behind the lead hit a true treatment on the development and block B genes (section 2.1), empty for the hand-written CDG records.
   Rows that come from an M1 or M2 rule carry a caveat with that rate.
   The text of the rationale is cut at about 280 characters at a word boundary, and "..." marks a cut.
-- **Track B (nutrients).** For each gene it takes every nutrient with a positive zero-prior score and the curated records, removes non-supplements (water, phosphate, nickel and cobalt atoms), merges anomers, hydrates and salts so that a hydrate does not crowd out the main form, and keeps at most 12 per gene.
+- **Track B (nutrients).** For each gene it takes every nutrient with a positive zero-prior score and the curated records, removes non-supplements (water, phosphate, ammonia, nickel, cobalt, and endogenous phosphorylated or nucleotide cofactors such as NAD/NADP, AMP, CoA, DHAP, PRPP, and sugar phosphates while keeping supplementable precursors such as nicotinamide), merges anomers, hydrates, and mineral salts so duplicates do not crowd out distinct nutrients, and keeps at most 12 per gene.
   The Track B tiers are not the Track A tiers: Tier A is a zero-prior score of 0.45 or more, Tier B is below that, and Tier C is a structural metal capped by a rule.
 - **Per-gene summary.** One row per CDG gene with the counts of v3 and v4 leads, the top lead of each track, the protein architecture, the number of known disease missense variants and a suggested bench assay.
   The bench assay is chosen from the protein class and, for GPI anchor and dolichol disorders, from the disease category.
@@ -281,11 +283,11 @@ How to read it:
   Their top-10 hits are direct drug-target matches: ezogabine for `KCNQ2`, amiloride and triamterene for `SCNN1B` and `SCNN1G`, alpelisib for `PIK3CA`, leniolisib for `PIK3CD` and `PIK3R1`, ruxolitinib for `STAT1`, everolimus for `TSC1`.
   For 27 of the 43 covered pairs (63%) the zero-prior score tied the true drug with more than 1,000 other drugs, which means it had no signal.
 - The full stack with priors beats the popularity table on mean percentile rank on block C (0.279 against 0.373) but ranks none of the true drugs in the top 10, so it fails the enrichment gate.
-- The metabolic engine is the one that produces 156 of the 162 mechanistic CDG leads.
+- The metabolic engine is the one that produces 135 of the 142 mechanistic CDG leads.
   It has partial validation on block B, which is spent, and none on block C, which holds no metabolic disease.
   No unseen test supports the engine that produces most of the CDG leads.
-  Inside the engine, 105 of the 162 mechanistic rows come from the M1 and M2 rules (hit rate 1.5% on the development and block B genes) and 42 from the Reactome-metabolite and approved product or cofactor rules (17.6%).
-- The paralog and transcript engine produces 1,485 of the 1,647 drug rows (Tier C) and has no measurable skill on either block.
+  Inside the engine, 85 of the 142 mechanistic rows come from the M1 and M2 rules (hit rate 1.5% on the development and block B genes) and 42 from the Reactome-metabolite and approved product or cofactor rules (17.6%).
+- The paralog and transcript engine produces 1,484 of the 1,626 drug rows (Tier C) and has no measurable skill on either block.
 - Track B nutrients: on block B the nutrient stack `N_v4_nutr_devonly` covers 90 of 155 pairs, has top-10 recall of 43.3% and separates contraindicated pairs (p = 0.000457, 21 pairs), but its gene-specific gain of +0.020 falls to +0.009 after dropping two clusters and it ties the popularity table (0.126 against 0.123), so its verdict is "not validated".
   Block C holds no nutrient treatment, so the nutrient stacks have no unseen test.
 - Safety separation passes for the combined stacks on both blocks (p = 0.000705 for the zero-prior stack on block C with 12 pairs, p = 9.2e-11 for the stack with priors on block B with 48 pairs).

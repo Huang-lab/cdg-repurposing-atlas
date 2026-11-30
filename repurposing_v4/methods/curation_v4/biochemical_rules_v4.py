@@ -130,7 +130,7 @@ CURATED_MECHANISTIC_ADDITIONS: list[dict] = [
             "In NGLY1 deficiency, cytosolic ENGASE cleaves misfolded N-glycoproteins into aggregating N-GlcNAc proteins; "
             "genetic Engase deletion rescues lethality in Ngly1-/- mice (PMID 28530672) and proton-pump inhibitors including rabeprazole inhibit human ENGASE in vitro (PMID 29066510)."
         ),
-        "caveat": "Preclinical biochemical/cellular ENGASE inhibition; unbound CNS exposure vs. ENGASE IC50 and human clinical efficacy in NGLY1-CDG are unestablished.",
+        "caveat": "Preclinical biochemical/cellular ENGASE inhibition; unbound brain drug levels versus ENGASE IC50 and human clinical efficacy in NGLY1-CDG are unestablished.",
     },
     {
         "gene": "PMM2",
