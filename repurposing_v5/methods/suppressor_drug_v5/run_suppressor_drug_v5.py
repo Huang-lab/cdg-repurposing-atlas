@@ -43,6 +43,8 @@ V4_SHARED = REPO / "repurposing_v4" / "shared"
 V4_LIB = V4_SHARED / "library_v4"
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared"))
 from paths_v5 import check_writable  # noqa: E402
+sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
+from engine_common_v5 import break_ties_by_identifier  # noqa: E402
 
 
 def _out_dir(default: Path) -> Path:
@@ -516,10 +518,9 @@ def run(refresh: bool = False) -> dict:
         n_genes_scored += 1
         top_gkeys = sorted(cand_by_gkey.items(), key=lambda kv: (-kv[1][0], kv[0]))[:30]
         for gkey, (sc, layer, detail) in top_gkeys:
-            tids_sorted = sorted(gkey_to_tids[gkey], key=lambda t: (0 if drug_meta[t]["has_v3"] else 1, len(drug_meta[t]["name"]), t))
-            for idx_t, tid in enumerate(tids_sorted):
-                sc_t = sc if idx_t == 0 else round(sc * 0.999, 5)
-                score_rows.append({"gene": g, "intervention_id": tid, "score": sc_t, "layer": layer})
+            tids_sorted = sorted(gkey_to_tids[gkey])   # forms of one drug: every form gets the same score, ties are broken by identifier below (known defect 14)
+            for tid in tids_sorted:
+                score_rows.append({"gene": g, "intervention_id": tid, "score": sc, "layer": layer})
             if g in cdg198:
                 tid0 = tids_sorted[0]
                 dm = drug_meta[tid0]
@@ -536,6 +537,9 @@ def run(refresh: bool = False) -> dict:
                     "detail": detail,
                 })
 
+    tied_by_id = break_ties_by_identifier({(r["gene"], r["intervention_id"]): r["score"] for r in score_rows}, {t: m["group_key"] for t, m in drug_meta.items()})
+    for r in score_rows:
+        r["score"] = tied_by_id[(r["gene"], r["intervention_id"])]
     df_scores = pd.DataFrame(score_rows)
     df_scores.to_csv(OUT_DIR / "scores_long.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     (OUT_DIR / "universe_genes.txt").write_text("\n".join(universe_genes) + "\n", encoding="utf-8")

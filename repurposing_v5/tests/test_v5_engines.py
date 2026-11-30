@@ -111,6 +111,42 @@ def test_a_bioactivity_antagonist_is_no_longer_dropped_from_the_target_engine(en
     assert now[("ABL1", drug)][1] == "T3_signed_downstream_cascade"
 
 
+# ---- Fault 14: ties between forms of one drug were broken in favour of forms that are in the version 3 library ----
+
+def test_the_tie_break_between_forms_of_one_drug_is_by_identifier():
+    sys.path.insert(0, str(V5 / "methods"))
+    import engine_common_v5 as common
+    group_of = {"T4:00003": "A", "T4:00001": "A", "T4:00002": "A", "T4:00009": "B"}
+    scores = {("G", "T4:00003"): 0.5, ("G", "T4:00001"): 0.5, ("G", "T4:00002"): 0.5, ("G", "T4:00009"): 0.5, ("H", "T4:00001"): 0.4, ("H", "T4:00002"): 0.3}
+    out = common.break_ties_by_identifier(scores, group_of)
+    assert out[("G", "T4:00001")] == 0.5 and out[("G", "T4:00002")] == 0.49999 and out[("G", "T4:00003")] == 0.49998
+    assert out[("G", "T4:00009")] == 0.5, "another drug is not touched"
+    assert out[("H", "T4:00001")] == 0.4 and out[("H", "T4:00002")] == 0.3, "forms with different scores keep them"
+
+
+@pytest.mark.parametrize("engine", sorted(ENGINES))
+def test_forms_of_one_drug_differ_only_by_identifier_order_and_never_by_version_3_membership(engine, engine_outputs):
+    sys.path.insert(0, str(V5 / "methods"))
+    import engine_common_v5 as common
+    library = pd.read_csv(V4 / "shared" / "library_v4" / "L_drug_approved_v4.csv", dtype=str).fillna("")
+    group_of = common.stereo_group_of(library)
+    frame = pd.read_csv(engine_outputs[engine] / "scores_long.csv.gz", dtype={"gene": str, "intervention_id": str, "layer": str})
+    frame["group"] = frame["intervention_id"].map(group_of)
+    checked = 0
+    for (_gene, _group), sub in frame.groupby(["gene", "group"]):
+        # forms that differ for another reason (for example a withdrawn flag that scales one salt) are not tied and are left alone
+        if len(sub) < 2 or sub["layer"].nunique() != 1 or sub["score"].max() - sub["score"].min() > (len(sub) - 1) * common.SIBLING_STEP + 1e-9:
+            continue
+        ordered = sub.sort_values("intervention_id")["score"].tolist()
+        for rank, score in enumerate(ordered):
+            assert abs(score - (ordered[0] - rank * common.SIBLING_STEP)) < 1e-9, (engine, _gene, _group, ordered)
+        checked += 1
+    assert checked > 100, f"{engine}: the invariant was checked on {checked} groups only"
+    source = script(engine).read_text(encoding="utf-8")
+    assert "0.999" not in source and "0.998" not in source, "a factor that favours forms of the version 3 library is back"
+    assert not any("has_v3" in line and ("score" in line or "sc " in line) for line in source.splitlines() if not line.lstrip().startswith("#"))
+
+
 def test_an_engine_refuses_to_write_outside_the_package_or_its_work_folder(tmp_path):
     elsewhere = tmp_path / "not_the_work_folder"
     env = {**os.environ, "CDG_V5_WORK": str(tmp_path / "work")}

@@ -27,7 +27,7 @@ V4_BP = REPO / "repurposing_v4" / "methods" / "allele_strata_v4"
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared"))
 from paths_v5 import check_writable  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
-from engine_common_v5 import is_activator_assay, is_inhibitor_assay  # noqa: E402
+from engine_common_v5 import break_ties_by_identifier, is_activator_assay, is_inhibitor_assay, stereo_group_of  # noqa: E402
 
 
 def _out_dir(default: Path) -> Path:
@@ -233,10 +233,6 @@ def run() -> dict:
     pair_best: dict[tuple[str, str], tuple[float, str, str]] = {}
 
     def record(gene: str, tid: str, score: float, layer: str, detail: str) -> None:
-        # Sign-preserving multiplicative tie-break favoring canonical free-base entries (has_v3) over salt duplicates
-        dm = drug_meta.get(tid)
-        if dm is not None and not dm["has_v3"] and score != 0:
-            score = round(score * 0.999, 5)
         key = (gene, tid)
         prev = pair_best.get(key)
         if prev is None:
@@ -422,7 +418,9 @@ def run() -> dict:
     # Emit scores_long.csv.gz (only non-zero entries; unlisted_score = 0.0) and deduplicated CDG-198 hits.csv
     score_rows = []
     cdg_best_parent: dict[tuple[str, str], dict] = {}
-    for (g, tid), (sc, layer, detail) in sorted(pair_best.items()):
+    tied_by_id = break_ties_by_identifier({k: v[0] for k, v in pair_best.items()}, stereo_group_of(df_drug))   # ties among forms of one drug, by identifier (known defect 14)
+    for (g, tid), (_sc0, layer, detail) in sorted(pair_best.items()):
+        sc = tied_by_id[(g, tid)]
         if abs(sc) < 1e-6:
             continue
         score_rows.append({"gene": g, "intervention_id": tid, "score": round(sc, 5), "layer": layer})
@@ -440,7 +438,7 @@ def run() -> dict:
                 "cns_mpo_5": "" if dm["cns_mpo"] is None else dm["cns_mpo"],
                 "black_box_warning": dm["black_box"],
                 "detail": detail,
-                "_pref": (1 if dm["has_v3"] else 0, -len(dm["name"])),
+                "_pref": (-len(dm["name"]), -int(tid.split(":")[1])),
             }
             prev_d = cdg_best_parent.get(pkey)
             if prev_d is None or (row_d["score"], row_d["_pref"]) > (prev_d["score"], prev_d["_pref"]):

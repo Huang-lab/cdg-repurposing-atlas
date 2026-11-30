@@ -40,3 +40,27 @@ The target engine gains 35 pairs and loses 19, and 810 scores shift, all in the 
 | T2 | 10 | 10 | 1 | 1 | 1 | 1 |
 | T3 | 77 | 77 | 1 | 1 | 0 | 0 |
 | All rules | 195 | 195 | 20 | 20 | 2 | 2 |
+
+## Fault 14: ties between forms of one drug were broken in favour of version 3 forms (all three engines)
+
+Version 4 multiplied the score of a drug form that is not in the version 3 library by 0.999 (metabolic and target engines), gave the siblings of the matched form 0.998 times its score (metabolic engine), and listed the version 3 form first (suppressor engine).
+The comment in the code says that the aim was to prefer the free base over its salts.
+But 74% of the library rows are version 3 forms, and 96% of the labelled forms of drugs that have several library forms are (180 of 187), so ties were broken in favour of true treatments.
+Breaking ties by identifier has no relation to the labels: the labelled form has the lowest identifier of its drug in only 24% of those cases, about what chance gives, and the lowest identifier is a version 3 form in 46% of the mixed groups.
+Every form of a drug now gets the same score, and forms that carry the same score for a gene are ordered by identifier once, at output time, in `engine_common_v5.break_ties_by_identifier` (each next form is 0.00001 lower).
+The representative form of a drug in the CDG hits files is the one with the shortest name and then the lowest identifier.
+
+The rule counts do not change, because they collapse forms by parent drug.
+The ranking does, and it is measured here with the frozen scorer on the development and block B labels (200 resamples, since only the counts and the ranks matter).
+Top-10 hits are unchanged in every engine; mean percentile rank is unchanged; reciprocal rank falls, because the labelled form no longer always comes first among its salts.
+
+| Engine | Labels | Covered | Top-10 hits before | Top-10 hits after | Reciprocal rank before | Reciprocal rank after |
+| --- | --- | --- | --- | --- | --- | --- |
+| Metabolic | development | 328 | 43 | 43 | 0.0749 | 0.0592 |
+| Metabolic | block B | 99 | 20 | 20 | 0.1123 | 0.0987 |
+| Target and chaperone | development | 328 | 10 | 10 | 0.0200 | 0.0185 |
+| Target and chaperone | block B | 99 | 7 | 7 | 0.0338 | 0.0223 |
+| Pathway suppressor | development | 328 | 3 | 3 | 0.0050 | 0.0050 |
+| Pathway suppressor | block B | 99 | 0 | 0 | 0.0010 | 0.0010 |
+
+The audit of version 4 estimated that the top-10 hits of the target engine would fall from 7 to 5 on block B and those of the metabolic engine from 20 to 18, by dividing the factor out of the stored scores; a full rerun without the factor shows no such fall, and a fall in reciprocal rank instead.

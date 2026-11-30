@@ -36,7 +36,7 @@ V4_LIB = REPO / "repurposing_v4" / "shared" / "library_v4"
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared"))
 from paths_v5 import check_writable  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
-from engine_common_v5 import is_activator_assay  # noqa: E402
+from engine_common_v5 import break_ties_by_identifier, is_activator_assay, stereo_group_of  # noqa: E402
 
 
 def _out_dir(default: Path) -> Path:
@@ -370,9 +370,6 @@ def run() -> dict:
     pair_best: dict[tuple[str, str], tuple[float, str, str]] = {}
 
     def record(gene: str, tid: str, score: float, layer: str, detail: str) -> None:
-        dm = drug_meta.get(tid)
-        if dm is not None and not dm["has_v3"] and score != 0:
-            score = round(score * 0.999, 5)
         key = (gene, tid)
         if score > 0 and key in blocked_sub_pairs and not layer.startswith("M3_approved_product"):
             return
@@ -411,7 +408,7 @@ def run() -> dict:
         for sib in cid_to_tids.get(cid, [tid]):
             if sib != tid and is_stereoisomer_conflict(ik_src, drug_meta[sib]["inchikey"]):
                 continue
-            sib_sc = score if sib == tid else round(score * 0.998, 5)
+            sib_sc = score   # every form of the drug gets the same score; ties are broken by identifier at output time (known defect 14)
             if sib_sc < 0 and layer.startswith("M3_contra"):
                 blocked_sub_pairs.add((gene, sib))
             record(gene, sib, sib_sc, layer, detail)
@@ -618,7 +615,9 @@ def run() -> dict:
     # Emit outputs (deduplicating cdg198_hits.csv by parent ChEMBL ID while keeping all therapeutic_ids in scores_long)
     score_rows = []
     cdg_best_parent: dict[tuple[str, str], dict] = {}
-    for (g, tid), (sc, layer, detail) in sorted(pair_best.items()):
+    tied_by_id = break_ties_by_identifier({k: v[0] for k, v in pair_best.items()}, stereo_group_of(df_drug))
+    for (g, tid), (_sc0, layer, detail) in sorted(pair_best.items()):
+        sc = tied_by_id[(g, tid)]
         if abs(sc) < 1e-6:
             continue
         score_rows.append({"gene": g, "intervention_id": tid, "score": round(sc, 5), "layer": layer})
@@ -635,7 +634,7 @@ def run() -> dict:
                 "oral": dm["oral"],
                 "cns_mpo_5": "" if dm["cns_mpo"] is None else dm["cns_mpo"],
                 "detail": detail,
-                "_pref": (1 if dm["has_v3"] else 0, -len(dm["name"])),
+                "_pref": (-len(dm["name"]), -int(tid.split(":")[1])),
             }
             prev_d = cdg_best_parent.get(pkey)
             if prev_d is None or (row_d["score"], row_d["_pref"]) > (prev_d["score"], prev_d["_pref"]):
