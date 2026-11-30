@@ -68,3 +68,30 @@ def test_generic_metabolites_are_flagged_by_their_breadth_above_the_bar_and_the_
     assert not (shown["name"].str.lower().isin(["glucose", "alpha-d-glucose", "nicotinamide", "nicotinate"])).any()
     # the K1 score of a flagged row is the score of the model that block D tests: the policy changes the display only
     assert (d.loc[generic & (d["donor_loading"] != "True"), "k1_score"].astype(float) != 0).any()
+
+
+def _digest_under_seed(code: str, seed: str) -> str:
+    import os
+    import subprocess
+
+    env = {**os.environ, "PYTHONHASHSEED": seed}
+    done = subprocess.run([sys.executable, "-s", "-c", code], env=env, capture_output=True, text=True, cwd=V5.parent)
+    assert done.returncode == 0, done.stderr[-600:]
+    return done.stdout.strip().splitlines()[-1]
+
+
+def test_the_predictions_and_the_model_scores_do_not_depend_on_the_hash_seed():
+    """Known defect 22 of version 4: iterating sets gave other output under another seed. Run without -I, which would ignore the seed."""
+    stack = str(V5 / "benchmark" / "stack_v5")
+    table = (
+        f"import sys, hashlib; sys.path.insert(0, {stack!r}); sys.path.insert(0, {str(V5 / 'shared')!r}); import cdg_predictions_v5 as P; "
+        "print(hashlib.sha256(P.build().to_csv(index=False, lineterminator='\\n').encode()).hexdigest())"
+    )
+    scores = (
+        f"import sys, hashlib; sys.path.insert(0, {stack!r}); sys.path.insert(0, {str(V5 / 'shared')!r}); import stack_v5 as S; "
+        "r = S.Ranker('nutrient'); genes = sorted(r.labels.genes)[:60]; "
+        "print(hashlib.sha256(r.scores_for(genes, popularity=True).to_csv(index=False, lineterminator='\\n').encode()).hexdigest())"
+    )
+    committed_digest = __import__("hashlib").sha256((V5 / "benchmark" / "stack_v5" / "cdg_predictions_v5.csv").read_bytes()).hexdigest()
+    assert _digest_under_seed(table, "1") == _digest_under_seed(table, "29") == committed_digest
+    assert _digest_under_seed(scores, "1") == _digest_under_seed(scores, "29")
