@@ -1,0 +1,1307 @@
+"""The public tables of version 5: the contract of the spec, determinism, the known answers, the safety grades and the loader of the graded harvest.
+
+The committed tables are checked against `TABLES_SPEC_V5.md` and against the explorer; the known answers are those of the brief of the builder (curated treatments in group 1 or 2,
+no tried-or-avoid pair in a main list, no by-product, waste or non-absorbed item, no evidence across forms); small synthetic tables test every choice of the builder where the real data
+do not reach it.
+
+Run from the repository root: repurposing_v5/.venv/bin/python -I -m pytest -q repurposing_v5/tests
+"""
+from __future__ import annotations
+
+import datetime as dt
+import hashlib
+import json
+import os
+import re
+import subprocess
+import sys
+from collections import Counter
+from dataclasses import replace
+from pathlib import Path
+
+import pandas as pd
+import pytest
+
+V5 = Path(__file__).resolve().parents[1]
+REPO = V5.parent
+ATLAS = V5 / "atlas_v5"
+sys.path.insert(0, str(ATLAS))
+sys.path.insert(0, str(V5 / "shared"))
+import build_atlas_v5 as B  # noqa: E402  (it puts the other folders of the package on the path)
+import consolidate_v3_records_v5 as C  # noqa: E402
+import grade_v5  # noqa: E402
+import groups_v5 as G  # noqa: E402
+import io_v5  # noqa: E402
+import ordering_v5 as O  # noqa: E402
+import render_explorer_v5 as R  # noqa: E402
+import rules_v5 as curated  # noqa: E402
+
+SPEC = ATLAS / "TABLES_SPEC_V5.md"
+TRUTH = REPO / "repurposing_v3" / "shared" / "truth_set.csv"
+ADDITIONS = V5 / "evidence" / "curated_additions_v5.csv"
+N_CONSOLIDATED, N_ADDITIONS = 436, 8
+EM_DASH = chr(0x2014)
+TABLE_KEYS = {"lists": B.LISTS_FILE, "avoid": B.AVOID_FILE, "genes": B.GENES_FILE, "scorecard": B.SCORECARD_OUT, "sources": B.SOURCES_FILE}
+SPEC_HEADINGS = {"lists": B.LISTS_FILE, "avoid": B.AVOID_FILE, "genes": B.GENES_FILE, "scorecard": B.SCORECARD_OUT, "sources": "cdg_v5_evidence_sources.csv"}
+
+
+def read_table(name: str) -> pd.DataFrame:
+    return pd.read_csv(ATLAS / name, dtype=str, keep_default_na=False)
+
+
+@pytest.fixture(scope="module")
+def tables() -> dict[str, pd.DataFrame]:
+    return {key: read_table(name) for key, name in TABLE_KEYS.items()}
+
+
+@pytest.fixture(scope="module")
+def facts() -> dict:
+    return json.loads((ATLAS / B.FACTS_FILE).read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def ctx() -> B.Context:
+    return B.load_context()
+
+
+@pytest.fixture(scope="module")
+def built(ctx) -> tuple[B.Result, pd.DataFrame]:
+    evidence, used = B.load_evidence(B.CONSOLIDATED, B.GRADED)
+    return B.build_tables(ctx, evidence, used), evidence
+
+
+def spec_rows() -> dict[str, list[tuple[list[str], str]]]:
+    """For each table of the spec: its rows as (the columns named in the first cell, the meaning cell)."""
+    out: dict[str, list] = {}
+    current = None
+    for line in SPEC.read_text(encoding="utf-8").splitlines():
+        heading = re.match(r"^## `([^`]+)`", line)
+        if heading:
+            current = heading.group(1)
+            out[current] = []
+        elif line.startswith("## "):
+            current = None
+        elif current and line.startswith("| `"):
+            cells = [c.strip() for c in line.strip().strip("|").split("|")]
+            out[current].append((re.findall(r"`([^`]+)`", cells[0]), cells[1]))
+    return out
+
+
+def spec_columns(key: str) -> list[str]:
+    return [c for columns, _ in spec_rows()[SPEC_HEADINGS[key]] for c in columns]
+
+
+def spec_words(key: str, column: str) -> list[str]:
+    """The words that the spec gives for a column: the quoted words of its meaning cell."""
+    for columns, meaning in spec_rows()[SPEC_HEADINGS[key]]:
+        if column in columns:
+            return re.findall(r"`([^`]+)`", meaning)
+    raise AssertionError(f"{column} is not in the spec of {key}")
+
+
+def digest(path: Path) -> str:
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- the contract
+def test_the_columns_of_every_table_are_those_of_the_spec_in_its_order(tables):
+    for key in TABLE_KEYS:
+        assert list(tables[key].columns) == spec_columns(key), key
+    assert B.LISTS_COLUMNS == spec_columns("lists") and B.AVOID_COLUMNS == spec_columns("avoid") and B.GENES_COLUMNS == spec_columns("genes")
+    assert B.SCORECARD_COLUMNS == spec_columns("scorecard") and B.SOURCES_COLUMNS == spec_columns("sources")
+
+
+def test_the_columns_and_words_are_those_of_the_explorer():
+    for key, name in TABLE_KEYS.items():
+        assert spec_columns(key) == R.COLUMNS[key] and R.FILES[key] == name, "the explorer loads the files under the names of this builder"
+    assert B.HYPOTHESIS == R.HYPOTHESIS and B.NON_COMMERCIAL == R.NON_COMMERCIAL and B.MAX_QUOTE_WORDS == R.MAX_QUOTE_WORDS and B.TABLE_FILES == tuple(TABLE_KEYS.values())
+    assert tuple(B.INHERITANCE_WORDS.values()) == R.ENUMS["lists"]["inheritance"]
+    assert (B.APPROVAL_PHASE4, B.APPROVAL_UNCONFIRMED, B.APPROVAL_SUPPLEMENT, B.APPROVAL_INVESTIGATIONAL, B.APPROVAL_NOT_MEDICINE) == R.ENUMS["lists"]["approval_status"]
+    assert set(B.KIND_WORDS) == set(R.ENUMS["lists"]["intervention_kind"]) and set(B.REASON_PRECEDENCE) <= set(R.ENUMS["avoid"]["reason_type"])
+    assert (B.BASIS_GRADED, B.BASIS_CURATED, B.BASIS_UNCONFIRMED, B.BASIS_BOTH) == R.ENUMS["lists"]["evidence_basis"]
+    assert set(B.CHECK_WORDS) == set(R.ENUMS["sources"]["check_result"])
+
+
+def test_every_enumerated_value_is_one_of_the_words_of_the_spec(tables):
+    lists, avoid, scorecard, sources = tables["lists"], tables["avoid"], tables["scorecard"], tables["sources"]
+    for column in ("inheritance", "intervention_kind", "approval_status", "study_design", "direction", "outcome_kind", "scope", "evidence_basis", "rule_family", "rule_tested", "safety_grade"):
+        used = set(lists[column]) - {""}
+        assert used <= set(spec_words("lists", column)), (column, sorted(used - set(spec_words("lists", column))))
+    assert spec_words("lists", "evidence_level") == ["E0", "E5"] and set(lists["evidence_level"]) - {""} <= {f"E{n}" for n in range(6)}
+    assert set(lists["group"]) <= {"1", "2", "3", "4"} and set(lists["conflicting_evidence"]) <= {"True", "False"}
+    assert set(avoid["reason_type"]) <= set(spec_words("avoid", "reason_type"))
+    assert set(sources["record_type"]) <= set(spec_words("sources", "record_type"))
+    assert set(sources["check_result"]) <= set(spec_words("sources", "check_result")) and B.CHECK_NOT_YET in spec_words("sources", "check_result"), "the fifth word of the spec: a record that no script checked"
+    assert set(scorecard["block_role"]) <= set(spec_words("scorecard", "block_role")) and set(scorecard["power_class"]) - {""} <= set(spec_words("scorecard", "power_class"))
+    for column in ("evidence_level", "study_design", "direction", "outcome_kind", "scope", "evidence_basis"):
+        assert (lists[lists["group"].isin(["1", "2", "4"])][column] != "").all(), f"a row of group 1, 2 or 4 says what its evidence is: {column}"
+    assert (lists[lists["group"] == "3"]["evidence_level"] == "").all()
+
+
+def test_every_row_says_it_is_a_hypothesis_and_carries_the_approval_status_and_the_cdg_status(tables):
+    lists = tables["lists"]
+    assert (lists["hypothesis_statement"] == "A hypothesis for laboratory testing, not a recommendation.").all()
+    assert (lists["approval_status"] != "").all() and (lists["cdg_status_of_gene"] != "").all() and set(lists["cdg_status_of_gene"]) <= {"established", "candidate"}
+    assert (lists["group_label"] != "").all() and len(lists) == len(lists.drop_duplicates(["gene", "disease_form", "intervention"])), "one row per gene, form and intervention"
+    assert lists.groupby("group")["group_label"].nunique().max() == 1
+
+
+def test_no_text_of_any_table_holds_an_em_dash_or_stray_blanks_and_every_file_is_small(tables, facts):
+    for key, frame in tables.items():
+        for column in frame.columns:
+            assert not frame[column].str.contains(EM_DASH).any(), (key, column)
+            assert (frame[column] == frame[column].str.strip()).all() and not frame[column].str.contains("\n").any(), (key, column)
+    assert EM_DASH not in json.dumps(facts, ensure_ascii=False) and EM_DASH not in (ATLAS / B.NOTES_FILE).read_text(encoding="utf-8")
+    for name in (*TABLE_KEYS.values(), B.FACTS_FILE, B.NOTES_FILE):
+        data = (ATLAS / name).read_bytes()
+        assert b"\r" not in data and not data.startswith(b"\xef\xbb\xbf") and len(data) < io_v5.MAX_COMMITTED_BYTES, name
+
+
+def test_the_sources_table_is_named_as_in_the_spec_and_the_explorer():
+    assert (ATLAS / "cdg_v5_evidence_sources.csv").exists() and not (ATLAS / "cdg_v5_evidence_sources_v5.csv").exists()
+    assert B.SOURCES_FILE == R.FILES["sources"] == SPEC_HEADINGS["sources"]
+
+
+def test_the_explorer_accepts_the_committed_tables_as_they_are_and_renders_them(tables, tmp_path):
+    """The explorer renderer checks every column, word, rank, count and cited record; it needs no mapping of any word, and it accepts a scorecard that has its header and no row."""
+    loaded = R.load_tables(ATLAS)
+    assert {key: len(t.rows) for key, t in loaded.tables.items()} == {key: len(tables[key]) for key in TABLE_KEYS}
+    assert not loaded.fixture
+    assert set(R.ENUMS["sources"]["check_result"]) == {"checked", "title mismatch", "not found", "retracted", "not yet checked"}
+    out = tmp_path / "page"
+    assert R.main(["--tables", str(ATLAS), "--out", str(out)]) == 0
+    data = json.loads(re.search(r'<script id="v5data" type="application/json">(.*?)</script>', (out / R.OUTPUT_NAME).read_text(encoding="utf-8"), re.S).group(1))
+    assert data["meta"]["fixture"] is False and len(data["rows"]) == len(tables["lists"]) and len(data["sources"]) == len(tables["sources"])
+    assert len(data["scorecard"]) == len(tables["scorecard"])
+
+
+def test_the_scorecard_has_its_header_and_no_row_until_the_scorer_has_run_and_the_scorer_output_after(tables):
+    card = tables["scorecard"]
+    if B.SCORECARD_FILE.exists():
+        assert card.equals(B.load_scorecard().astype(str).reset_index(drop=True)), "after the one-shot run the scorecard is its output"
+        return
+    assert len(card) == 0 and list(card.columns) == B.SCORECARD_COLUMNS
+    assert (ATLAS / B.SCORECARD_OUT).read_bytes() == (",".join(B.SCORECARD_COLUMNS) + "\n").encode("utf-8"), "the header and nothing else"
+    assert "no row" in SPEC.read_text(encoding="utf-8") and B.block_d_state(card) == B.NOT_SCORED_YET
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- units, groups and order
+def test_the_units_are_the_209_forms_of_the_198_genes_with_the_inheritance_and_the_status_of_the_catalog(ctx, tables):
+    units = ctx.units
+    assert len(units) == 209 and len({u.gene for u in units}) == 198 and len({u.form for u in units}) == 209
+    assert Counter(u.cls for u in units) == {"recessive": 133, "dominant": 13, "X-linked": 9, "not_resolved": 54}, "the counts of the consolidation notes"
+    genes = tables["genes"]
+    assert len(genes) == 198 and genes["gene"].is_unique and list(genes["gene"]) == sorted(genes["gene"])
+    assert dict(Counter(genes["cdg_status_of_gene"])) == {"established": 118, "candidate": 80}
+    assert sum(len(f.split(";")) for f in genes["disease_forms"]) == 209
+
+
+def test_every_form_in_a_table_is_a_form_of_the_catalog_and_the_inheritance_follows_it(ctx, tables):
+    by_form = {(u.gene, u.form): u for u in ctx.units}
+    for frame in (tables["lists"], tables["avoid"]):
+        for gene, form in zip(frame["gene"], frame["disease_form"]):
+            assert (gene, form) in by_form, (gene, form)
+    for r in tables["lists"].to_dict("records"):
+        unit = by_form[(r["gene"], r["disease_form"])]
+        assert r["inheritance"] == unit.inheritance and r["cdg_status_of_gene"] == unit.status
+
+
+def test_the_ranks_run_from_one_and_the_order_is_that_of_the_ordering_module(tables):
+    lists = tables["lists"]
+    for (gene, form), part in lists.groupby(["gene", "disease_form"]):
+        keyed = [{"group": int(r["group"]), "evidence_level": int(r["evidence_level"][1:] or 0), "design": r["study_design"] if r["group"] != "3" else "none", "k1_score": float(r["k1_score"] or 0),
+                  "name": r["intervention"], "safety_grade": r["safety_grade"], "boxed_warning": False, "organ_match": False, "rank": r["rank_in_group"]} for r in part.to_dict("records")]
+        assert [k["rank"] for k in O.order_list(keyed)] == [k["rank"] for k in keyed], (gene, form)
+        for group, sub in part.groupby("group"):
+            assert sorted(sub["rank_in_group"].astype(int)) == list(range(1, len(sub) + 1)), (gene, form, group)
+
+
+def test_a_predicted_row_never_sits_above_an_evidence_row_and_the_symptom_block_is_apart(tables):
+    lists = tables["lists"]
+    for _, part in lists.groupby(["gene", "disease_form"]):
+        assert list(part["group"]) == sorted(part["group"]), "groups 1, 2 and 3 in order, and the symptom block last"
+    assert (lists[lists["group"] == "4"]["scope"] == B.SYMPTOM).all() and not (lists[lists["group"].isin(["1", "2", "3"])]["scope"] == B.SYMPTOM).any()
+    assert (lists[lists["group"].isin(["1", "2"])]["scope"] == B.CAUSE).all()
+
+
+def test_group_3_rows_carry_their_rule_its_record_the_score_and_the_donor_note(tables, ctx):
+    group3 = tables["lists"][tables["lists"]["group"] == "3"]
+    assert len(group3) > 0
+    for r in group3.to_dict("records"):
+        assert r["rule"] and r["rule_family"] in ("supply", "reduce", "direct", "indirect", "donor loading") and r["k1_score"] != ""
+        if r["rule_family"] == "donor loading":
+            assert r["donor_loading_note"] == B.DONOR_NOTE and r["rule_track_record"] == "" and r["rule_tested"] == "untested" and r["rule"] == B.DONOR_RULE_NAME
+        else:
+            assert r["rule_tested"] == "tested", "a lead above the bar comes from a tested rule"
+            assert "not the chance that this lead works in CDG" in r["rule_track_record"] and r["donor_loading_note"] == ""
+            assert ctx.rule_table.family(r["rule"]) == r["rule_family"]
+        assert "Predictions are made for the gene as a whole" in r["caveats"]
+
+
+def test_groups_1_2_and_4_and_the_evidence_avoid_pairs_are_those_of_the_pure_function_of_the_groups_module(built, ctx):
+    result, evidence = built
+    rows, _ = B.prepare_rows(evidence, ctx.units, ctx.catalog)
+    out = G.assign(rows)
+    expected = {1: out["group1"], 2: out["group2"], 4: out["block4"]}
+    for group, entries in expected.items():
+        assert {(p["gene"], p["form"], p["key"]) for p in result.pairs if p["group"] == group} == {(e["gene"], e["form"], e["intervention_key"]) for e in entries}, group
+        table = result.lists[result.lists["group"] == str(group)]
+        assert len(table) == len(entries)
+        for e in entries:
+            row = table[(table["gene"] == e["gene"]) & (table["disease_form"] == e["form"])]
+            assert f"E{e['e_level']}" in set(row["evidence_level"]) and e["design"] in set(row["study_design"])
+            assert set(B.split_cell(e["record_ids"])) <= {t for cell in row["evidence_records"] for t in B.split_cell(cell)}
+    keys = {(a["gene"], a["form"], a["intervention_key"]) for a in out["avoid"]}
+    in_table = {(g, f, ctx.catalog.key_of(i)) for g, f, i in zip(result.avoid["gene"], result.avoid["disease_form"], result.avoid["library_id"])}
+    assert len(out["avoid"]) > 0 and all(any(k[:2] == t[:2] and (k[2] == t[2] or k[2].startswith(("name:", "combo:", "EQ4:"))) for t in in_table) for k in keys)
+
+
+def test_the_donor_loading_rows_of_the_predictions_are_the_shown_pairs_of_the_donor_module(ctx):
+    predicted = ctx.predictions[ctx.predictions["donor_loading"] == "True"]
+    donor = ctx.donor_pairs[ctx.donor_pairs["shown_in_main_list"] == "True"]
+    assert set(zip(predicted["gene"], predicted["therapeutic_id"])) == set(zip(donor["gene"], donor["therapeutic_id"])) and len(predicted) > 0
+    assert (donor["status"] == "candidate").all() and (donor["class"] == "transporter").all()
+
+
+def test_group_3_holds_only_leads_that_the_ranker_shows_and_donor_loading_of_transporters(tables, ctx):
+    shown = B.shown_predictions(ctx.predictions)
+    allowed = {(r["gene"], r["therapeutic_id"]) for r in shown.to_dict("records")}
+    for r in tables["lists"][tables["lists"]["group"] == "3"].to_dict("records"):
+        assert (r["gene"], r["library_id"]) in allowed, (r["gene"], r["intervention"])
+    assert shown[shown["donor_loading"] == "True"]["gene"].isin(["SLC35A2", "SLC35A3", "SLC35C1", "SLC35D1"]).all(), "only transporters"
+    assert ((shown["above_the_bar"] == "True") & (shown["negative_rule"] == "") & (shown["generic_metabolite"] == "False")).all()
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- the known answers
+KNOWN = {
+    "T01": ("MPI", "MPI-CDG", "mannose"), "T02": ("PGM1", "PGM1-CDG", "D-galactose"), "T03": ("SLC35A2", "SLC35A2-CDG", "D-galactose"), "T04": ("SLC35C1", "SLC35C1-CDG", "L-fucose"),
+    "T05": ("GFUS", "GFUS-CDG", "L-fucose"), "T06": ("SLC39A8", "SLC39A8-CDG", "manganese"), "T07": ("TMEM165", "TMEM165-CDG", "manganese plus D-galactose"),
+    "T08": ("CAD", "CAD-CDG", "uridine"), "T09": ("G6PC3", "G6PC3-CDG", "empagliflozin"), "T10": ("SLC37A4", "SLC37A4-CDG(ar)", "empagliflozin"),
+    "T11": ("PIGM", "PIGM-CDG", "sodium phenylbutyrate"), "T12": ("DHDDS", "DHDDS-CDG(ad)", "miglustat"),
+}
+
+
+def test_the_twelve_curated_positive_strict_treatments_are_in_group_1_or_2_at_rank_3_or_better(tables):
+    truth = pd.read_csv(TRUTH, dtype=str, keep_default_na=False).set_index("truth_id")
+    assert [t for t in truth.index if truth.loc[t, "label"] == "positive_strict"] == list(KNOWN), "the twelve of the brief are the positive_strict rows"
+    lists = tables["lists"]
+    problems = []
+    for truth_id, (gene, form, name) in KNOWN.items():
+        assert truth.loc[truth_id, "gene"] == gene
+        part = lists[(lists["gene"] == gene) & (lists["disease_form"] == form) & (lists["group"].isin(["1", "2"]))]
+        hit = part[part["intervention"].str.casefold() == name.casefold()]
+        if hit.empty:
+            problems.append(f"{truth_id} {name} for {gene} {form} is in no evidence group; the groups of that form hold {sorted(part['intervention'])}")
+        elif int(hit.iloc[0]["rank_in_group"]) > 3:
+            problems.append(f"{truth_id} {name} for {gene} {form} has rank {hit.iloc[0]['rank_in_group']}")
+    assert not problems, "; ".join(problems)
+
+
+SEEDS = {"PMM2": ("epalrestat", "mannose"), "EXT1": ("palovarotene",), "EXT2": ("palovarotene",), "MAGT1": ("magnesium",), "GALT": ("galactose", "lactose"), "GALK1": ("galactose", "lactose"),
+         "GALE": ("galactose", "lactose"), "GALM": ("galactose", "lactose"), "FCSK": ("fucose",)}
+SEED_WORDS = {"mannose": ["mannose"], "galactose": ["galactose"], "lactose": ["lactose"], "fucose": ["fucose", "6-deoxy-l-galactose"], "epalrestat": ["epalrestat"], "palovarotene": ["palovarotene"],
+              "magnesium": ["magnesium"]}
+# the seeds that an input names: the evidence tables, the curated additions of version 5 and the donor module. Lactose for GALK1 is named by no input of this builder; it reaches the
+# tried-or-avoid table only through the graded harvest.
+SEEDS_WITH_A_SOURCE = {("PMM2", "epalrestat"), ("PMM2", "mannose"), ("EXT1", "palovarotene"), ("EXT2", "palovarotene"), ("GALT", "galactose"), ("GALK1", "galactose"), ("GALE", "galactose"),
+                       ("GALM", "galactose"), ("GALE", "lactose"), ("FCSK", "fucose"), ("MAGT1", "magnesium"), ("GALT", "lactose"), ("GALM", "lactose")}
+
+
+def test_no_seed_of_the_tried_or_avoid_table_is_in_a_main_list(tables):
+    lists, avoid = tables["lists"], tables["avoid"]
+    for gene, items in SEEDS.items():
+        names = [n.casefold() for n in lists[lists["gene"] == gene]["intervention"]]
+        for item in items:
+            assert not any(w in n for n in names for w in SEED_WORDS[item]), (gene, item, names)
+    for gene, item in sorted(SEEDS_WITH_A_SOURCE):
+        names = [n.casefold() for n in avoid[avoid["gene"] == gene]["intervention"]]
+        assert any(w in n for n in names for w in SEED_WORDS[item]), f"{item} for {gene} is not in the tried-or-avoid table although an input names it"
+
+
+def test_no_row_has_a_substrate_lowering_rule_as_its_only_support(tables, ctx):
+    lowering = {"M1_humangem", "M1_reactome", "M2_humangem", "FA_lever"}
+    assert {r for r, v in ctx.rule_table.rules.items() if v["family"] == "reduce"} >= lowering
+    lists = tables["lists"]
+    group3 = lists[lists["group"] == "3"]
+    assert not set(group3["rule"]) & lowering and "reduce" not in set(group3["rule_family"])
+    for r in B.shown_predictions(ctx.predictions).to_dict("records"):
+        if r["donor_loading"] != "True":
+            assert not (set(r["rules_above_the_bar"].split(";")) - {""}) <= lowering, r
+    universe = pd.read_csv(B.UNIVERSE, dtype=str, keep_default_na=False, usecols=["gene", "categories"])
+    gpi = set(universe[universe["categories"].str.lower().str.contains("glycosylphosphatidylinositol")]["gene"])
+    assert len(gpi) == 25 and not lists[lists["gene"].isin(gpi)]["intervention"].str.casefold().str.contains("lithium").any(), "lithium for the GPI-anchor genes cannot appear"
+    mpi = " ".join(lists[lists["gene"] == "MPI"]["intervention"]).casefold()
+    assert "metformin" not in mpi and "acarbose" not in mpi
+
+
+def test_no_by_product_waste_or_non_absorbed_item_is_in_a_main_list_and_no_product_row_for_a_degradative_gene(tables, ctx):
+    lists = tables["lists"]
+    catalog = ctx.catalog
+    waste = {k.casefold() for k in curated.TOXIC_OR_WASTE} | {k.casefold() for k in curated.NOT_ABSORBED}
+    for r in lists.to_dict("records"):
+        assert r["intervention"].casefold() not in waste, (r["gene"], r["intervention"])
+        for tid in r["library_id"].split("+"):
+            chebi = catalog.drug_chebi.get(tid) or catalog.nutrient_chebi.get(tid, "")
+            assert not curated.is_by_product(chebi) and (catalog.library_name(tid) or "x").casefold() not in waste, (r["gene"], r["intervention"])
+    names = lists["intervention"].str.casefold()
+    assert not names.str.contains("acetate|acetic acid|hydrogen peroxide|^urea$").any(), "no leaving group or waste anywhere"
+    assert not ((lists["gene"] == "G6PC3") & names.str.contains("glucose")).any() and not ((lists["gene"] == "MAN2B2") & names.str.contains("mannose")).any()
+    degradative = lists[(lists["gene"].isin(curated.DEGRADATIVE_GENES)) & (lists["group"] == "3")]
+    assert "supply" not in set(degradative["rule_family"]), "no product row for a gene whose enzyme degrades its substrate"
+
+
+def test_a_non_absorbed_item_is_not_a_lead_but_stays_in_the_tried_or_avoid_table_where_the_evidence_names_it(tables):
+    avoid = tables["avoid"]
+    lactose = avoid[(avoid["gene"] == "GALE") & (avoid["intervention"] == "lactose")]
+    assert len(lactose) == 1 and lactose.iloc[0]["reason_type"] == "harm" and "PMID:21290786" in lactose.iloc[0]["evidence_records"]
+
+
+def test_no_evidence_crosses_forms(tables, built, ctx):
+    result, evidence = built
+    spots = tables["lists"][(tables["lists"]["gene"] == "SLC37A4") & (tables["lists"]["intervention"] == "empagliflozin")]
+    assert list(spots["disease_form"]) == ["SLC37A4-CDG(ar)"], "empagliflozin only under the recessive form of SLC37A4"
+    by_row = {r["consolidated_row_id"]: r for r in evidence.to_dict("records")}
+    cls_of = {u.form: u.cls for u in ctx.units}
+    forms_of = Counter(u.gene for u in ctx.units)
+    rows, _ = B.prepare_rows(evidence, ctx.units, ctx.catalog)
+    for r in rows:
+        source = by_row[r["row_id"]]
+        if source["form_label"]:
+            assert r["form"] == source["form_label"], "a row that names its form attaches to that form only"
+        elif forms_of[r["gene"]] > 1 and source["form"] in ("recessive", "dominant", "X-linked") and r["form_caveat"] == "":
+            assert cls_of[r["form"]] == source["form"], "a row that names a class attaches to the form of that class"
+    for pair in result.pairs:
+        for row_id in pair["rows"]:
+            assert not by_row[row_id]["form_label"] or by_row[row_id]["form_label"] == pair["form"], (pair["gene"], pair["form"], row_id)
+
+
+def test_a_form_without_a_name_in_the_source_gets_the_evidence_with_a_caveat_and_never_the_other_form_without_one():
+    forms = [B.Unit("G", "G-CDG(ad)", "dominant", "established"), B.Unit("G", "G-CDG(ar)", "recessive", "established")]
+    base = {"form_label": "", "form": ""}
+    assert B.target_forms({**base, "form": "recessive"}, forms) == ([forms[1]], "")
+    assert B.target_forms({**base, "form": "dominant"}, forms) == ([forms[0]], "")
+    assert B.target_forms({**base, "form": "not_resolved"}, forms) == (forms, "form_unresolved")
+    assert B.target_forms({**base, "form": "X-linked"}, forms) == (forms, "form_unmatched")
+    assert B.target_forms({"form_label": "G-CDG(ar)", "form": "not_resolved"}, forms) == ([forms[1]], ""), "a form named by its label wins"
+    assert B.target_forms({**base, "form": "G-CDG(ad)"}, forms) == ([forms[0]], ""), "a label written in the form column is a label"
+    one = [B.Unit("H", "H-CDG", "not_resolved", "candidate")]
+    assert B.target_forms({**base, "form": "not_resolved"}, one) == (one, ""), "a gene with one form needs no caveat about which form"
+    assert B.target_forms({**base, "form": "dominant"}, one) == (one, "form_unmatched")
+    two_recessive = [B.Unit("K", "K-CDG(1)", "recessive", "candidate"), B.Unit("K", "K-CDG(2)", "recessive", "candidate")]
+    assert B.target_forms({**base, "form": "recessive"}, two_recessive) == (two_recessive, "form_ambiguous")
+
+
+def test_every_cited_record_is_in_the_sources_table_with_the_result_of_its_check_and_every_quote_is_short(tables, ctx):
+    lists, avoid, sources = tables["lists"], tables["avoid"], tables["sources"]
+    checked = B.load_checked_sources()
+    cited = {t for frame in (lists, avoid) for cell in frame["evidence_records"] for t in B.split_cell(cell)}
+    listed = {f"{t}:{i}": (res, y, title) for i, t, res, y, title in zip(sources["record_id"], sources["record_type"], sources["check_result"], sources["year"], sources["title"])}
+    assert cited == set(listed), "the sources table lists every record that a table cites and nothing else"
+    for token, (result, year, title) in listed.items():
+        kind, ident = token.split(":", 1)
+        assert re.fullmatch(r"PMID:[1-9][0-9]{0,8}|NCT:NCT[0-9]{8}", token), token
+        assert result in B.CHECK_WORDS, token
+        found = ctx.verification.records.get(token, {})
+        assert title == (found.get("title") or checked.get((kind, ident), ("", ""))[1]) and year == (found.get("year") or checked.get((kind, ident), ("", ""))[0]), "the file first, the lists second"
+        if (kind, ident) not in checked and token not in ctx.verification.records:
+            assert result == B.CHECK_NOT_YET and title == "" and year == "", token
+    assert not ({"PMID:" + i for i in C.RETIRED_PMIDS} & cited), "a retired identifier is never cited"
+    for frame in (lists, avoid):
+        assert frame["evidence_quote"].map(lambda q: len(q.split())).max() <= 25
+    count = {t: sum(1 for frame in (lists, avoid) for cell in frame["evidence_records"] if t in B.split_cell(cell)) for t in cited}
+    assert all(int(n) == count[f"{t}:{i}"] for i, t, n in zip(sources["record_id"], sources["record_type"], sources["rows_citing"])), "rows_citing counts the rows of both tables"
+    assert (sources["check_result"] == "checked").sum() >= 1, "the GeneReviews chapter of the epimerase deficiency is cited and was checked"
+
+
+def test_the_sources_table_follows_the_verification_files_and_the_checked_lists_and_only_a_checked_record_is_checked(built):
+    result, _ = built
+    checked = B.load_checked_sources()
+    file_rows = pd.read_csv(B.CITED_ROWS, dtype=str, keep_default_na=False)
+    verdict = {(r, t): v for r, t, v in zip(file_rows["row_id"], file_rows["record_id"], file_rows["check_result"])}
+    for rec in result.sources.to_dict("records"):
+        token = f"{rec['record_type']}:{rec['record_id']}"
+        seen = {verdict[(r, token)] for r in result.citations.rows[token] if (r, token) in verdict}
+        listed = (rec["record_type"], rec["record_id"]) in checked
+        expected = ("retracted" if "retracted" in seen else "not found" if "not found" in seen else "checked" if "checked" in seen or listed
+                    else "title mismatch" if "title mismatch" in seen else B.CHECK_NOT_YET)
+        assert rec["check_result"] == expected, token
+        if rec["check_result"] == "checked":
+            assert "checked" in seen or listed, f"{token} is shown as checked, but no script passed it for a shown row and no list has it"
+    assert len(result.sources) > 0 and set(result.sources["check_result"]) <= set(B.CHECK_WORDS)
+
+
+def test_the_verification_file_has_every_cited_record_of_every_row_of_the_evidence_tables_under_the_identifier_of_the_builder():
+    """The builder and the verification script give a row the same identifier; a row that the script has not seen would show its records as not yet checked."""
+    evidence, _ = B.load_evidence(B.CONSOLIDATED, None)
+    verification = B.load_verification()
+    missing = [(row_id, token) for row_id, cell in zip(evidence["consolidated_row_id"], evidence["record_ids"]) for token in B.typed_record_ids(cell)[0] if (row_id, token) not in verification.rows]
+    assert not missing, f"run evidence/verify_cited_records_v5.py again: {missing[:5]}"
+    assert {r for r, _ in verification.rows} >= {f"curated:{n}" for n in range(1, N_ADDITIONS + 1)}, "the curated additions are in the file under their own identifiers"
+    assert {t for _, t in verification.rows if t.startswith(("PMID:", "NCT:"))} <= set(verification.records)
+    assert set(verification.rows.values()) <= set(B.CHECK_WORDS)
+
+
+def verified(ctx, rows: list[dict], records: dict | None = None, checks: dict | None = None, checked: dict | None = None) -> B.Result:
+    """A synthetic build with a verification of its own: `checks` maps (row identifier, typed record) to the result for that row."""
+    return build_from(replace(ctx, verification=B.Verification(records=records or {}, rows=checks or {}), checked=ctx.checked if checked is None else checked), rows)
+
+
+def test_a_record_that_fails_the_script_check_stays_in_its_row_which_says_so_and_a_flagged_record_is_never_called_checked(ctx):
+    rows = [
+        ev("A1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", record_ids="111;222"),
+        ev("B1", "PGM1", "metformin", library_id="T4:12723", form_label="PGM1-CDG", form="recessive", design="patient cells or disease model", e_level_derived="E3", outcome_kind="cellular", record_ids="333;444"),
+        ev("C1", "CAD", "pyridostigmine", library_id="T4:09562", form_label="CAD-CDG", form="recessive", record_ids="555;666"),
+        ev("D1", "ALG14", "albuterol", library_id="T4:06882", form_label="ALG14-CDG", form="recessive", record_ids="777"),
+        ev("D2", "ALG2", "albuterol", library_id="T4:06882", form_label="ALG2-CDG", form="recessive", record_ids="777"),
+        ev("F1", "GALK1", "magnesium", unmapped_id="name:magnesium", item_key="name:magnesium", form_label="GALK1-CDG", form="not_resolved", design="trial with results", direction="no benefit",
+           negative_evidence_type="futility in a controlled trial", record_ids="888")]
+    checks = {("A1", "PMID:111"): "title mismatch", ("A1", "PMID:222"): "checked", ("B1", "PMID:333"): "title mismatch", ("B1", "PMID:444"): "not found", ("C1", "PMID:555"): "retracted",
+              ("D1", "PMID:777"): "title mismatch", ("D2", "PMID:777"): "checked", ("F1", "PMID:888"): "title mismatch"}
+    result = verified(ctx, rows, checks=checks)
+    flagged, missing, retracted, failed, unchecked = (B.CAVEATS[k] for k in ("flagged_record", "record_not_found", "record_retracted", "records_failed", "unchecked_records"))
+    assert flagged == "A record that an earlier round cited for this item does not name this gene or its disorder in its title or abstract (a script check); it may use another name."
+    one = table_row(result, "MPI", "MPI-CDG", "empagliflozin")
+    assert one["group"] == "1" and one["evidence_records"] == "PMID:111;PMID:222", "the flagged record stays in the row"
+    assert flagged in one["caveats"] and failed not in one["caveats"] and one["evidence_basis"] == B.BASIS_CURATED
+    assert f"{flagged} Records flagged: PMID:111." in one["caveats"], "the sentence names the record that failed for this row, not the one that passed"
+    allfail = table_row(result, "PGM1", "PGM1-CDG", "metformin")
+    assert allfail["group"] == "2" and allfail["evidence_records"] == "PMID:333;PMID:444", "a row whose records all fail keeps its place and its records"
+    assert flagged in allfail["caveats"] and missing in allfail["caveats"] and failed in allfail["caveats"] and allfail["evidence_basis"] == B.BASIS_UNCONFIRMED, "and says so in its caveats and in its basis"
+    assert "Records flagged: PMID:333." in allfail["caveats"] and f"{missing} Records not found: PMID:444." in allfail["caveats"]
+    mixed = table_row(result, "CAD", "CAD-CDG", "pyridostigmine")
+    assert retracted in mixed["caveats"] and unchecked in mixed["caveats"] and failed not in mixed["caveats"] and mixed["evidence_basis"] == B.BASIS_CURATED, "a record that nothing checked has not failed"
+    assert f"{retracted} Records retracted: PMID:555." in mixed["caveats"] and "PMID:666" not in mixed["caveats"]
+    same_record = table_row(result, "ALG14", "ALG14-CDG", "albuterol"), table_row(result, "ALG2", "ALG2-CDG", "albuterol")
+    assert flagged in same_record[0]["caveats"] and flagged not in same_record[1]["caveats"], "one record, flagged for one gene and passed for another"
+    assert "Records flagged: PMID:777." in same_record[0]["caveats"] and "Records flagged" not in same_record[1]["caveats"]
+    assert same_record[0]["evidence_basis"] == B.BASIS_UNCONFIRMED and same_record[1]["evidence_basis"] == B.BASIS_CURATED, "the row whose only record fails says so in its basis"
+    avoid = result.avoid[(result.avoid["gene"] == "GALK1") & (result.avoid["intervention"] == "magnesium")].iloc[0]
+    assert avoid["evidence_records"] == "PMID:888" and flagged in avoid["note"] and avoid["note"].startswith("A clinical trial of magnesium in GALK1-CDG found no benefit."), "an avoid row says so in its note"
+    assert avoid["note"].endswith(f"{flagged} Records flagged: PMID:888.")
+    states = dict(zip(result.sources["record_id"], result.sources["check_result"]))
+    assert states == {"111": "title mismatch", "222": "checked", "333": "title mismatch", "444": "not found", "555": "retracted", "666": B.CHECK_NOT_YET, "777": "checked", "888": "title mismatch"}, (
+        "checked only when a shown row passes, and a flagged record is never called checked")
+    counts = result.facts["counts"]
+    assert counts["record_checks"]["value"] == {"records_checked": 2, "records_flagged": 3, "records_not_found": 1, "records_retracted": 1, "records_not_yet_checked": 1, "rows_with_a_flagged_record": 4}
+    assert counts["rows_whose_records_all_fail_the_check"]["value"] == ["ALG14|ALG14-CDG|albuterol", "PGM1|PGM1-CDG|metformin"] and counts["record_checks"]["limit"]
+
+
+def test_the_manual_lists_count_as_checked_for_a_record_but_never_for_a_retracted_or_missing_one_and_the_row_keeps_the_flag_of_the_script(ctx):
+    rows = [ev("L1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", record_ids="111;222;333"),
+            ev("L2", "PGM1", "metformin", library_id="T4:12723", form_label="PGM1-CDG", form="recessive", record_ids="444")]
+    checked = {("PMID", "111"): ("2001", "A title of the list"), ("PMID", "222"): ("2002", "Another title of the list"), ("PMID", "333"): ("2003", "A third title"), ("PMID", "999"): ("2009", "Never cited")}
+    records = {"PMID:111": {"title": "A title of the file", "year": "2010", "check_result": "title mismatch"}, "PMID:333": {"title": "", "year": "", "check_result": "not found"}}
+    checks = {("L1", "PMID:111"): "title mismatch", ("L1", "PMID:333"): "not found", ("L2", "PMID:444"): "title mismatch"}
+    result = verified(ctx, rows, records=records, checks=checks, checked=checked)
+    sources = result.sources.set_index("record_id")
+    assert sources.loc["111", "check_result"] == "checked", "a record on a checked list counts as checked, although the script flags it for its only row"
+    assert B.CAVEATS["flagged_record"] in table_row(result, "MPI", "MPI-CDG", "empagliflozin")["caveats"], "and the row still says that the script flagged a record"
+    assert "Records flagged: PMID:111." in table_row(result, "MPI", "MPI-CDG", "empagliflozin")["caveats"] and "Records not found: PMID:333." in table_row(result, "MPI", "MPI-CDG", "empagliflozin")["caveats"]
+    assert sources.loc["333", "check_result"] == "not found" and sources.loc["444", "check_result"] == "title mismatch", "a missing record is never rescued by a list; a flagged one that is on no list is flagged"
+    assert sources.loc["222", "check_result"] == "checked", "on a list and not seen by the script"
+    assert (sources.loc["111", "title"], sources.loc["111", "year"]) == ("A title of the file", "2010"), "the title and year of the file come first"
+    assert (sources.loc["222", "title"], sources.loc["222", "year"]) == ("Another title of the list", "2002"), "and those of the lists second"
+    assert (sources.loc["333", "title"], sources.loc["333", "year"]) == ("A third title", "2003"), "an empty title of the file is filled from the list"
+    assert (sources.loc["444", "title"], sources.loc["444", "year"]) == ("", ""), "a record in neither has no title"
+    assert "999" not in sources.index, "a record on a list that no row cites is not a row of the table"
+    assert B.record_state("PMID:5", "", {}, ["title mismatch", "checked", None]) == "checked" and B.record_state("PMID:5", "", {}, ["title mismatch", None]) == "title mismatch"
+    assert B.record_state("PMID:5", "", {}, ["retracted", "checked"]) == "retracted" and B.record_state("PMID:5", "", {("PMID", "5"): ("", "")}, ["not found"]) == "not found"
+    assert B.row_state("PMID:5", ["title mismatch"], "checked", {("PMID", "5"): ("", "")}) == "title mismatch", "the script knows the gene: its verdict wins over a mark or a list that goes by the identifier"
+    assert B.row_state("PMID:5", [None], "checked", {}) == "checked" and B.row_state("PMID:5", [], "", {("PMID", "5"): ("", "")}) == "checked" and B.row_state("PMID:5", [], "", {}) == B.CHECK_NOT_YET
+
+
+def test_the_verification_files_are_read_with_their_titles_years_and_results_and_a_word_outside_the_spec_is_refused(tmp_path):
+    records, rows = tmp_path / "records.csv", tmp_path / "rows.csv"
+    pd.DataFrame([{"record_id": "PMID:1", "title": "A <i>title</i>\u2014with a dash", "year": "2003.0", "check_result": "checked"},
+                  {"record_id": "NCT:NCT01234567", "title": "", "year": "", "check_result": "not found"}]).to_csv(records, index=False)
+    pd.DataFrame([{"row_id": "r1", "record_id": "PMID:1", "check_result": "checked"}]).to_csv(rows, index=False)
+    out = B.load_verification(records, rows)
+    assert out.records["PMID:1"] == {"title": "A title-with a dash", "year": "2003", "check_result": "checked"} and out.records["NCT:NCT01234567"]["year"] == "" and out.rows == {("r1", "PMID:1"): "checked"}
+    assert B.load_verification(tmp_path / "none.csv", tmp_path / "none2.csv").records == {} and B.year_text("1999") == "1999" and B.year_text("abc") == ""
+    pd.DataFrame([{"row_id": "r1", "record_id": "PMID:1", "check_result": "fine"}]).to_csv(rows, index=False)
+    with pytest.raises(ValueError, match="not words of the spec"):
+        B.load_verification(records, rows)
+
+
+def test_the_facts_count_the_records_by_result_and_the_rows_with_a_flagged_record(tables, facts):
+    lists, avoid, sources = tables["lists"], tables["avoid"], tables["sources"]
+    c = {k: v["value"] for k, v in facts["counts"].items()}
+    flagged = B.CAVEATS["flagged_record"]
+    assert c["record_checks"] == {"records_checked": int((sources["check_result"] == "checked").sum()), "records_flagged": int((sources["check_result"] == "title mismatch").sum()),
+                                  "records_not_found": int((sources["check_result"] == "not found").sum()), "records_retracted": int((sources["check_result"] == "retracted").sum()),
+                                  "records_not_yet_checked": int((sources["check_result"] == B.CHECK_NOT_YET).sum()),
+                                  "rows_with_a_flagged_record": int(lists["caveats"].str.contains(flagged, regex=False).sum() + avoid["note"].str.contains(flagged, regex=False).sum())}
+    assert sum(v for k, v in c["record_checks"].items() if k.startswith("records_")) == len(sources) == c["sources_cited"]
+    failing = lists[lists["evidence_basis"] == B.BASIS_UNCONFIRMED]
+    assert c["rows_whose_records_all_fail_the_check"] == sorted(f"{g}|{f}|{i}" for g, f, i in zip(failing["gene"], failing["disease_form"], failing["intervention"]))
+    for r in failing.to_dict("records"):
+        assert B.CAVEATS["records_failed"] in r["caveats"] and r["group"] in ("1", "2", "4"), "a row that says so in its basis says so in its caveats and keeps its group"
+
+
+def test_every_committed_row_with_the_flagged_sentence_cites_a_record_that_the_script_flagged_for_its_gene(tables):
+    file_rows = pd.read_csv(B.CITED_ROWS, dtype=str, keep_default_na=False)
+    flagged_pairs = {(g, t) for g, t, v in zip(file_rows["gene"], file_rows["record_id"], file_rows["check_result"]) if v == "title mismatch"}
+    sentence = B.CAVEATS["flagged_record"]
+    lists, avoid = tables["lists"], tables["avoid"]
+    carried = [(r["gene"], r["intervention"], B.split_cell(r["evidence_records"])) for r in lists.to_dict("records") if sentence in r["caveats"]]
+    carried += [(r["gene"], r["intervention"], B.split_cell(r["evidence_records"])) for r in avoid.to_dict("records") if sentence in r["note"]]
+    for gene, name, tokens in carried:
+        assert any((gene, t) in flagged_pairs for t in tokens), (gene, name)
+    for r in lists.to_dict("records") + avoid.to_dict("records"):
+        text = r.get("caveats", r.get("note", ""))
+        named = re.findall(r"Records flagged: ([^.]*)\.", text)
+        assert bool(named) == (sentence in text), (r["gene"], r["intervention"], "the sentence and the list of records come together")
+        for ids in named:
+            assert all(t in B.split_cell(r["evidence_records"]) and (r["gene"], t) in flagged_pairs for t in ids.split(", ")), (r["gene"], r["intervention"], ids)
+    for r in lists[lists["group"] == "3"].to_dict("records"):
+        assert r["evidence_records"] == "" and sentence not in r["caveats"], "a predicted row cites no record and has no sentence about one"
+
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- safety
+def test_every_row_has_a_safety_grade_with_its_sentence_every_metal_its_hazard_and_every_boxed_warning_drug_s3(tables, ctx):
+    lists = tables["lists"]
+    sentences, nutrients, drugs = ctx.safety.tables.sentences, ctx.safety.tables.nutrients, ctx.safety.tables.drugs
+    assert set(lists["safety_grade"]) <= {"S1", "S2", "S3"}, "an S4 row is a predicted row that left the main list, and it is not a row of the table"
+    for r in lists.to_dict("records"):
+        assert r["safety_grade"] and r["safety_sentences"] and r["label_ids"]
+        reasons = B.split_cell(r["safety_reasons"])
+        assert reasons or r["safety_grade"] in ("S1", "S2"), "a caution names its reasons"
+        for code in reasons:
+            assert code == B.NOT_GRADED_CODE or sentences[code] in r["safety_sentences"]
+        if B.NOT_GRADED_CODE in reasons:
+            assert B.NOT_GRADED_SENTENCE in r["safety_sentences"] and r["safety_grade"] == "S3"
+        for tid in r["library_id"].split("+"):
+            if tid in nutrients and nutrients[tid].is_metal:
+                hazard = [sentences[f"NUTRIENT_HAZARD:{k}"] for k in nutrients[tid].hazard_keys] or [sentences["METAL_NO_NOTE"]]
+                assert all(h in r["safety_sentences"] for h in hazard), (r["gene"], r["intervention"], tid)
+            record = drugs.get(tid)
+            if record is not None and r["intervention_kind"] == "approved drug" and (record.chembl_boxed or "BOXED_WARNING_LABEL" in record.label_flags or record.boxed_other_label):
+                assert r["safety_grade"] == "S3" and any(c.startswith("BOXED_WARNING") for c in reasons), (r["gene"], r["intervention"])
+    assert (lists["safety_grade"] == "S3").any() and (lists["safety_grade"] == "S2").any()
+
+
+def test_the_grade_of_a_row_is_the_grade_of_the_safety_layer_for_the_track_of_its_item_or_more_cautious(tables, ctx):
+    lists = tables["lists"]
+    drugs, nutrients = ctx.safety.tables.drugs, ctx.safety.tables.nutrients
+    checked = 0
+    for r in lists.to_dict("records"):
+        tid = r["library_id"]
+        if "+" in tid or not tid.startswith("T4:") or tid in ctx.catalog.group_of:
+            continue
+        if tid not in drugs and tid not in nutrients:
+            assert r["safety_reasons"] == B.NOT_GRADED_CODE, (r["gene"], r["intervention"])
+            continue
+        preferred = {"approved drug": "drug", "nutrient": "nutrient"}.get(r["intervention_kind"])
+        if (preferred == "drug" and tid in drugs) or (preferred == "nutrient" and tid in nutrients):
+            track = preferred
+        else:
+            track = None if (tid in drugs and tid in nutrients) else ("drug" if tid in drugs else "nutrient")
+        group = "symptom" if r["group"] == "4" else int(r["group"])
+        g = grade_v5.grade(tid, r["gene"], r["disease_form"], group, "predicted" if r["group"] == "3" else "evidence", track=track, tables=ctx.safety.tables)
+        assert r["safety_grade"] >= g.grade and set(g.reasons) <= set(B.split_cell(r["safety_reasons"])), (r["gene"], r["intervention"])
+        checked += 1
+    assert checked > 20
+
+
+def test_a_grade_never_removes_or_reorders_an_evidence_row_and_a_class_rule_keeps_an_excluded_item_as_evidence(ctx):
+    drugs, nutrients = ctx.safety.tables.drugs, ctx.safety.tables.nutrients
+    excluded = next(t for t, d in sorted(drugs.items()) if d.excluded_reasons and ctx.catalog.in_drug(t))
+    s1 = next(t for t, n in sorted(nutrients.items()) if not n.excluded_reasons and not n.is_metal and grade_v5.grade(t, "MPI", "MPI-CDG", 1, "evidence", track="nutrient", tables=ctx.safety.tables).grade == "S1")
+    s3 = "T4:02088"       # uridine: no intake reference, so a caution
+    rows = [ev("E1", "MPI", ctx.catalog.library_name(s1) or "x", library_id=s1, form_label="MPI-CDG", form="recessive", kind="nutrient"),
+            ev("E2", "MPI", "uridine", library_id=s3, form_label="MPI-CDG", form="recessive", kind="nutrient"),
+            ev("E3", "MPI", ctx.catalog.library_name(excluded), library_id=excluded, form_label="MPI-CDG", form="recessive", kind="approved drug")]
+    result = build_from(ctx, rows)
+    mpi = result.lists[(result.lists["gene"] == "MPI") & (result.lists["group"] == "1")]
+    assert len(mpi) == 3, "no evidence row is removed by a grade or by a class rule"
+    by_name = {r["library_id"]: r for r in mpi.to_dict("records")}
+    assert by_name[s1]["safety_grade"] == "S1" and by_name[s3]["safety_grade"] == "S3"
+    names = [r["intervention"].casefold() for r in mpi.to_dict("records")]
+    assert names == sorted(names), "the same level and design: the order is the name, whatever the grade"
+    assert by_name[excluded]["safety_grade"] == "S3" and "EXCLUDED_CLASS_EVIDENCE" in by_name[excluded]["safety_reasons"]
+    assert not (result.lists["safety_grade"] == "S4").any()
+
+
+def test_a_predicted_row_that_leaves_the_main_list_is_counted_and_is_not_a_row(built, ctx, monkeypatch):
+    result, _ = built
+    stages = result.facts["counts"]["predicted_stages"]["value"]
+    left = result.facts["counts"]["predicted_left_out_of_main_list"]["value"]
+    assert len(left) == stages.get("left the main list: boxed warning with a matching organ", 0) + stages.get("left the main list: excluded class (S4)", 0)
+    assert left == [], "the one lead that used to leave the main list, progesterone for SRD5A3, is a hormone and is now excluded before it is graded"
+    kept = len(result.lists[result.lists["group"] == "3"])
+    removed = sum(n for key, n in stages.items() if key.startswith(("dropped", "collapsed", "left the main list")))
+    assert stages["candidates (gene, form, track, item)"] - removed == kept, "every candidate is a row or has a reason for leaving"
+    assert not result.lists["safety_reasons"].str.contains("LEAVES_MAIN_LIST").any()
+    # the mechanism itself, with the hormone exclusion switched off: that lead has a boxed warning and a label warning for an organ of the condition, so it is graded out of the main list
+    monkeypatch.setattr(curated, "is_hormone", lambda names, codes: False)
+    accounting: Counter = Counter()
+    gone: list = []
+    items = B.predicted_group_rows(ctx, B.predicted_candidates(ctx, accounting), [], set(), accounting, gone)
+    assert [(e["gene"], e["item"], e["reason"]) for e in gone] == [("SRD5A3", "progesterone", "boxed warning with a matching organ")]
+    assert any(code.startswith("BOXED_WARNING") for code in gone[0]["codes"]) and accounting["left the main list: boxed warning with a matching organ"] == 1
+    assert "progesterone" not in {i["row"]["intervention"] for i in items} and "testosterone" in {i["row"]["intervention"] for i in items}
+    assert accounting["candidates (gene, form, track, item)"] - sum(n for key, n in accounting.items() if key.startswith(("dropped", "collapsed", "left the main list"))) == len(items)
+
+
+
+def test_nothing_is_repeated_between_groups_or_between_a_group_and_the_avoid_table(tables):
+    lists, avoid = tables["lists"], tables["avoid"]
+    assert not set(zip(lists["gene"], lists["disease_form"], lists["intervention"])) & set(zip(avoid["gene"], avoid["disease_form"], avoid["intervention"]))
+    assert len(avoid) == len(avoid.drop_duplicates(["gene", "disease_form", "intervention"]))
+    evidence, group3 = lists[lists["group"].isin(["1", "2", "4"])], lists[lists["group"] == "3"]
+    assert not set(zip(evidence["gene"], evidence["disease_form"], evidence["library_id"])) & set(zip(group3["gene"], group3["disease_form"], group3["library_id"]))
+
+
+def test_a_donor_disqualified_pair_is_an_avoid_row_with_its_own_note_and_never_a_predicted_lead(tables, ctx):
+    avoid, lists = tables["avoid"], tables["lists"]
+    disqualified = ctx.donor_pairs[ctx.donor_pairs["status"] == "disqualified"]
+    assert len(disqualified) > 0
+    keys = {(r["gene"], r["form"], ctx.catalog.key_of(r["therapeutic_id"])) for r in disqualified.to_dict("records")}
+    in_avoid = {(g, f, ctx.catalog.key_of(i)) for g, f, i in zip(avoid["gene"], avoid["disease_form"], avoid["library_id"])}
+    assert keys <= in_avoid
+    group3 = lists[lists["group"] == "3"]
+    assert not {(g, f, ctx.catalog.key_of(i)) for g, f, i in zip(group3["gene"], group3["disease_form"], group3["library_id"])} & in_avoid
+    for r in disqualified[disqualified["reasons"] == "dominant_or_gain_of_function"].to_dict("records"):
+        row = avoid[(avoid["gene"] == r["gene"]) & (avoid["disease_form"] == r["form"]) & (avoid["library_id"] == r["therapeutic_id"])]
+        assert len(row) == 1 and "dominant or gain-of-function" in row.iloc[0]["note"] and row.iloc[0]["reason_type"] == "documented mechanistic reason"
+    for r in disqualified[disqualified["reasons"] == "regulator_of_donor_pathway"].to_dict("records"):
+        row = avoid[(avoid["gene"] == r["gene"]) & (avoid["disease_form"] == r["form"])]
+        assert curated.DONOR_REGULATOR_GENES[r["gene"]][1] in " ".join(row["note"])
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- facts, notes and the other tables
+def test_the_counts_of_the_facts_file_are_the_counts_of_the_tables(tables, facts):
+    lists, avoid, genes, sources = tables["lists"], tables["avoid"], tables["genes"], tables["sources"]
+    c = {k: v["value"] for k, v in facts["counts"].items()}
+    assert all(v["limit"] and EM_DASH not in v["limit"] for v in facts["counts"].values()), "every count says what limits it"
+    assert c["genes"] == len(genes) == 198 and c["forms"] == 209
+    assert c["rows_by_group"] == {g: int((lists["group"] == g).sum()) for g in "1234"}
+    assert c["genes_by_group"] == {g: lists[lists["group"] == g]["gene"].nunique() for g in "1234"}
+    assert c["forms_by_group"] == {g: len(lists[lists["group"] == g][["gene", "disease_form"]].drop_duplicates()) for g in "1234"}
+    assert c["genes_without_any_row"] == 198 - lists["gene"].nunique() and c["genes_without_group3"] == 198 - lists[lists["group"] == "3"]["gene"].nunique()
+    assert c["forms_without_any_row"] == 209 - len(lists[["gene", "disease_form"]].drop_duplicates())
+    assert c["genes_group2_without_group1"] == len(set(lists[lists["group"] == "2"]["gene"]) - set(lists[lists["group"] == "1"]["gene"]))
+    assert c["avoid_rows"] == len(avoid) and c["avoid_rows_by_reason"] == avoid["reason_type"].value_counts().to_dict() and c["genes_with_avoid_rows"] == avoid["gene"].nunique()
+    assert c["safety_grades_by_group"] == {g: lists[lists["group"] == g]["safety_grade"].value_counts().to_dict() for g in "1234"}
+    assert c["group3_by_rule_family"] == lists[lists["group"] == "3"]["rule_family"].value_counts().to_dict()
+    assert c["group3_donor_loading_rows"] == int((lists["rule_family"] == "donor loading").sum()) and c["sources_cited"] == len(sources)
+    assert c["sources_by_check_result"] == sources["check_result"].value_counts().to_dict()
+    assert c["rows_by_table"] == {name: len(tables[key]) for key, name in TABLE_KEYS.items()}
+    assert c["genes_by_status"] == genes["cdg_status_of_gene"].value_counts().to_dict()
+    for name, entry in facts["tables"].items():
+        assert entry["rows"] == len(read_table(name)) and entry["sha256"] == digest(ATLAS / name), name
+    assert facts["version"] == "5" and facts["non_commercial_notice"] == B.NON_COMMERCIAL and facts["hypothesis_statement"] == B.HYPOTHESIS
+    assert facts["built_utc"] is None or re.fullmatch(r"\d{4}-\d\d-\d\dT\d\d:\d\d:\d\dZ", facts["built_utc"]), "the only time stamp is the one that SOURCE_DATE_EPOCH sets"
+    assert [s["name"] for s in facts["evidence_sources_used"]] == [B.CONSOLIDATED.name, B.CURATED_ADDITIONS.name] + ([B.GRADED.name] if B.GRADED.exists() else [])
+    assert facts["evidence_sources_used"][0]["sha256"] == digest(B.CONSOLIDATED) and facts["evidence_sources_used"][1]["sha256"] == digest(ADDITIONS) and facts["graded_harvest"]["used"] is B.GRADED.exists()
+    assert [s["rows"] for s in facts["evidence_sources_used"][:2]] == [N_CONSOLIDATED, N_ADDITIONS] and c["evidence_rows_read"] == N_CONSOLIDATED + N_ADDITIONS + (len(pd.read_csv(B.GRADED)) if B.GRADED.exists() else 0)
+    assert facts["block_d"]["scored"] is B.SCORECARD_FILE.exists() and (B.SCORECARD_FILE.exists() or facts["block_d"]["state"] == B.NOT_SCORED_YET)
+
+
+def test_the_per_gene_summary_agrees_with_the_lists_and_says_what_it_found(tables):
+    lists, avoid, genes = tables["lists"], tables["avoid"], tables["genes"]
+    for r in genes.to_dict("records"):
+        mine = lists[lists["gene"] == r["gene"]]
+        for column, group in (("n_group1", "1"), ("n_group2", "2"), ("n_group3", "3"), ("n_symptom", "4")):
+            assert int(r[column]) == int((mine["group"] == group).sum()), (r["gene"], column)
+        assert int(r["n_avoid"]) == int((avoid["gene"] == r["gene"]).sum())
+        for column, group in (("first_group1", "1"), ("first_group2", "2"), ("first_group3", "3")):
+            names = set(mine[mine["group"] == group]["intervention"])
+            assert (r[column] in names) if names else r[column] == ""
+        key = "group1" if int(r["n_group1"]) else "group2" if int(r["n_group2"]) else "group3" if int(r["n_group3"]) else "symptom" if int(r["n_symptom"]) else "none"
+        assert r["status_statement"].startswith(B.STATUS_STATEMENTS[key])
+        assert r["status_statement"].endswith(B.AVOID_SUFFIX) == (int(r["n_avoid"]) > 0)
+        assert r["disease_forms"].split(";") == sorted(r["disease_forms"].split(";"))
+
+
+def test_every_sentence_of_a_row_comes_from_a_fixed_table_or_template(tables, ctx):
+    """No sentence is written per row: what is left of a caveat, a note or a safety sentence after the fixed sentences are taken out is nothing."""
+    fixed = [v for v in B.CAVEATS.values() if "{" not in v] + list(B.NEGATIVE_NOTES.values()) + [B.DONOR_NOTE, B.NOT_GRADED_SENTENCE]
+    fixed += [note for note, _ in curated.GENE_ITEM_NOTES.values()] + list(curated.UPTAKE_NOTES.values()) + [n for n in ctx.donor_pairs["note"] if n]
+    patterns = [re.escape(B.CAVEATS["regrade"]).replace(r"\{reasons\}", r"[^)]*"), re.escape(B.CAVEATS["donor_override"]).replace(r"\{note\}", r".*")]
+    patterns += [re.escape(listing).replace(r"\{ids\}", r"(?:PMID|NCT):[A-Za-z0-9]+(?:, (?:PMID|NCT):[A-Za-z0-9]+)*") for _, _, listing in B.RECORD_SENTENCES]
+    known = sorted(set(ctx.safety.tables.sentences.values()) | {B.NOT_GRADED_SENTENCE}, key=len, reverse=True)
+    for r in tables["lists"].to_dict("records"):
+        rest = r["caveats"]
+        for sentence in sorted(fixed, key=len, reverse=True):
+            rest = rest.replace(sentence, "")
+        for pattern in patterns:
+            rest = re.sub(pattern, "", rest)
+        assert rest.strip() == "", (r["gene"], r["intervention"], rest)
+        rest = r["negative_note"]
+        for sentence in B.NEGATIVE_NOTES.values():
+            rest = rest.replace(sentence, "")
+        assert rest.strip() == ""
+        rest = r["safety_sentences"]
+        for sentence in known:
+            rest = rest.replace(sentence, "")
+        assert rest.strip() == "", (r["gene"], r["intervention"], rest)
+        if r["group"] == "3" and r["rule_family"] != "donor loading":
+            assert r["rule_track_record"] == ctx.rule_sentences[("drug" if r["intervention_kind"] == "approved drug" else "nutrient", r["rule"])]
+    for r in tables["avoid"].to_dict("records"):
+        assert r["note"][:1].isupper() and r["reason_type"] in B.REASON_PRECEDENCE, r["note"]
+        assert "{" not in r["note"] and "}" not in r["note"]
+
+
+def test_the_notes_follow_the_house_style_and_say_what_was_chosen():
+    text = (ATLAS / B.NOTES_FILE).read_text(encoding="utf-8")
+    assert B.NON_COMMERCIAL in text and EM_DASH not in text
+    for line in text.splitlines():
+        if not line.strip() or line.lstrip().startswith("#"):
+            continue
+        body = re.sub(r"^\s*(?:[-*]|\d+\.)\s+", "", line)
+        body = re.sub(r"`[^`]*`", "x", body)
+        assert not re.search(r"[a-z)%0-9][.!?] [A-Z](?:[a-z]| )", body), f"two sentences on one line: {line[:100]}"
+    assert "cdg_v5_evidence_sources.csv" in text and "not yet checked" in text and "holds its header and no row" in text
+    rows = json.loads((ATLAS / B.FACTS_FILE).read_text(encoding="utf-8"))["counts"]["rows_by_group"]["value"]
+    assert f"Group 1 has {rows['1']} rows, group 2 has {rows['2']}, group 3 has {rows['3']} and the symptom block has {rows['4']}." in text
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- determinism
+def run_builder(out: Path, env_extra: dict, isolated: bool) -> None:
+    env = {**{k: v for k, v in os.environ.items() if k not in ("PYTHONHASHSEED", "SOURCE_DATE_EPOCH")}, "CDG_V5_WORK": str(out.parent), **env_extra}
+    command = [sys.executable, "-I" if isolated else "-s", str(ATLAS / "build_atlas_v5.py"), "--out", str(out)]
+    done = subprocess.run(command, env=env, capture_output=True, text=True, cwd=REPO)
+    assert done.returncode == 0, done.stderr[-800:]
+
+
+def facts_without_the_stamp(path: Path) -> dict:
+    return {**json.loads(path.read_text(encoding="utf-8")), "built_utc": None}
+
+
+def test_the_committed_files_are_what_the_builder_writes_under_any_hash_seed(tmp_path):
+    names = (*TABLE_KEYS.values(), B.NOTES_FILE)
+    runs = []
+    for number, (seed, isolated) in enumerate((("1", False), ("2", False), ("", True))):
+        out = tmp_path / f"run{number}"
+        run_builder(out, {"PYTHONHASHSEED": seed} if seed else {}, isolated)
+        runs.append({name: digest(out / name) for name in (*names, B.FACTS_FILE)})
+    assert runs[0] == runs[1] == runs[2], "two hash seeds, with and without -I, give the same bytes"
+    assert {k: v for k, v in runs[0].items() if k != B.FACTS_FILE} == {name: digest(ATLAS / name) for name in names}, "the committed files are the output of the builder"
+    assert facts_without_the_stamp(tmp_path / "run0" / B.FACTS_FILE) == facts_without_the_stamp(ATLAS / B.FACTS_FILE), "and so are the committed facts, but for the time stamp"
+    assert json.loads((tmp_path / "run0" / B.FACTS_FILE).read_text(encoding="utf-8"))["built_utc"] is None, "without SOURCE_DATE_EPOCH there is no time stamp, so the bytes do not depend on the clock"
+
+
+def test_the_time_stamp_is_the_only_thing_that_source_date_epoch_changes(tmp_path):
+    epoch = 1795824000
+    run_builder(tmp_path / "a", {"SOURCE_DATE_EPOCH": str(epoch)}, True)
+    run_builder(tmp_path / "b", {"SOURCE_DATE_EPOCH": str(epoch)}, True)
+    for name in (*TABLE_KEYS.values(), B.NOTES_FILE):
+        assert digest(tmp_path / "a" / name) == digest(ATLAS / name) == digest(tmp_path / "b" / name), name
+    stamped = json.loads((tmp_path / "a" / B.FACTS_FILE).read_text(encoding="utf-8"))
+    assert stamped["built_utc"] == dt.datetime.fromtimestamp(epoch, tz=dt.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ") and digest(tmp_path / "a" / B.FACTS_FILE) == digest(tmp_path / "b" / B.FACTS_FILE)
+    stamped["built_utc"] = None
+    assert stamped == facts_without_the_stamp(ATLAS / B.FACTS_FILE)
+
+
+def test_importing_the_builder_changes_nothing_in_versions_3_and_4():
+    def snapshot() -> dict:
+        return {str(p): p.stat().st_mtime_ns for root in (REPO / "repurposing_v3", REPO / "repurposing_v4") for p in root.rglob("*") if p.is_file() and ".venv" not in p.parts}
+    before = snapshot()
+    env = {k: v for k, v in os.environ.items() if k not in ("PYTHONHASHSEED", "PYTHONDONTWRITEBYTECODE")}
+    code = f"import sys; sys.path.insert(0, {str(ATLAS)!r}); import build_atlas_v5; print(len(build_atlas_v5.LISTS_COLUMNS))"
+    done = subprocess.run([sys.executable, "-I", "-c", code], env=env, capture_output=True, text=True, cwd=REPO)
+    assert done.returncode == 0 and done.stdout.strip() == "36", done.stderr[-500:]
+    after = snapshot()
+    assert before == after, sorted(set(after) ^ set(before))[:5] or [p for p in before if before[p] != after[p]][:5]
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- the choices of the builder, on small synthetic tables
+def synthetic(rows: list[dict], basis: str = B.BASIS_CURATED) -> pd.DataFrame:
+    frame = pd.DataFrame([{**{c: "" for c in C.COLUMNS}, **r} for r in rows], columns=list(C.COLUMNS))
+    frame["evidence_basis_of_row"] = basis
+    return frame
+
+
+def ev(row_id: str, gene: str, item: str, **kw) -> dict:
+    base = {"consolidated_row_id": row_id, "gene": gene, "intervention_as_written": item, "design": "case report or small series", "direction": "benefit", "scope": "cause", "kind": "approved drug",
+            "negative_evidence_type": "none", "e_level_derived": "E4", "outcome_kind": "clinical", "from_curated_truth_set": "False", "matches_curated_truth_pair": "False", "needs_regrade": "False"}
+    return {**base, **kw}
+
+
+def build_from(ctx, rows: list[dict], basis: str = B.BASIS_CURATED, graded_rows: list[dict] | None = None) -> B.Result:
+    frames = [synthetic(rows, basis)] + ([synthetic(graded_rows, B.BASIS_GRADED)] if graded_rows else [])
+    used = [{"name": "synthetic", "path": "synthetic", "basis": basis, "rows": len(rows), "sha256": ""}]
+    return B.build_tables(ctx, pd.concat(frames, ignore_index=True), used, scorecard=B.load_scorecard(path=Path("no_such_file"), marker=Path("no_such_marker")))
+
+
+def table_row(result: B.Result, gene: str, form: str, name: str, group: str | None = None) -> dict | None:
+    part = result.lists[(result.lists["gene"] == gene) & (result.lists["disease_form"] == form) & (result.lists["intervention"] == name)]
+    if group:
+        part = part[part["group"] == group]
+    return part.iloc[0].to_dict() if len(part) else None
+
+
+def test_evidence_of_one_form_never_appears_under_the_other_form_of_the_gene(ctx):
+    forms = {u.form for u in ctx.units if u.gene == "ALG8"}
+    assert forms == {"ALG8-CDG(ar)", "ALG8-CDG(ad)"}
+    result = build_from(ctx, [
+        ev("S1", "ALG8", "empagliflozin", library_id="T4:07432", form="recessive", form_label="ALG8-CDG(ar)", record_ids="12345678", library_track="drug"),
+        ev("S2", "ALG8", "metformin", library_id="T4:12723", form="dominant", form_label=""),
+        ev("S3", "ALG8", "pyridostigmine", library_id="T4:09562", form="not_resolved", form_label="")])
+    assert table_row(result, "ALG8", "ALG8-CDG(ar)", "empagliflozin") and not table_row(result, "ALG8", "ALG8-CDG(ad)", "empagliflozin")
+    assert table_row(result, "ALG8", "ALG8-CDG(ad)", "metformin") and not table_row(result, "ALG8", "ALG8-CDG(ar)", "metformin"), "a class without a label goes to the form of that class"
+    both = [table_row(result, "ALG8", f, "pyridostigmine") for f in sorted(forms)]
+    assert all(both) and all(B.CAVEATS["form_unresolved"] in r["caveats"] for r in both), "a row that names no form goes to every form, with the caveat"
+    assert B.CAVEATS["form_unresolved"] not in table_row(result, "ALG8", "ALG8-CDG(ar)", "empagliflozin")["caveats"]
+
+
+def test_a_gene_with_one_form_takes_evidence_with_an_unresolved_or_a_mismatched_class_and_says_so_only_for_a_mismatch(ctx):
+    result = build_from(ctx, [ev("S1", "MPI", "empagliflozin", library_id="T4:07432", form="not_resolved", form_label=""), ev("S2", "MPI", "metformin", library_id="T4:12723", form="dominant", form_label="")])
+    assert B.CAVEATS["form_unresolved"] not in table_row(result, "MPI", "MPI-CDG", "empagliflozin")["caveats"]
+    assert B.CAVEATS["form_unmatched"] in table_row(result, "MPI", "MPI-CDG", "metformin")["caveats"]
+
+
+def test_an_open_scope_is_read_from_the_pair_or_from_the_model_and_a_patient_row_with_none_reaches_no_group(ctx):
+    rows = [
+        ev("A1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", scope="cause", record_ids="11111111"),
+        ev("A2", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", scope="", design="cohort of 5 or more", e_level_derived="E5", record_ids="22222222"),
+        ev("B1", "PGM1", "metformin", library_id="T4:12723", form_label="PGM1-CDG", form="recessive", scope="", design="patient cells or disease model", e_level_derived="E3", outcome_kind="cellular"),
+        ev("C1", "CAD", "pyridostigmine", library_id="T4:09562", form_label="CAD-CDG", form="recessive", scope="", record_ids="33333333"),
+        ev("D1", "GALE", "albuterol", library_id="T4:06882", form_label="GALE-CDG", form="not_resolved", scope="symptom", design="", e_level_derived="")]
+    result = build_from(ctx, rows)
+    inherited = table_row(result, "MPI", "MPI-CDG", "empagliflozin")
+    assert inherited["group"] == "1" and inherited["evidence_level"] == "E5" and inherited["study_design"] == "cohort of 5 or more" and inherited["evidence_records"] == "PMID:11111111;PMID:22222222"
+    model = table_row(result, "PGM1", "PGM1-CDG", "metformin")
+    assert model["group"] == "2" and model["scope"] == B.CAUSE and B.CAVEATS["scope_model_read"] in model["caveats"]
+    assert result.lists[result.lists["gene"].isin(["CAD", "GALE"]) & result.lists["group"].isin(["1", "2", "4"])].empty, "no evidence group holds them"
+    unplaced = result.facts["counts"]["evidence_pairs_not_placed"]["value"]
+    assert any(t.startswith("CAD|CAD-CDG|") for t in unplaced["patient evidence with an open scope"]) and any(t.startswith("GALE|GALE-CDG|") for t in unplaced["symptom evidence with no study design"])
+
+
+def test_a_symptom_treatment_in_genotyped_patients_is_a_separate_block_that_comes_last_and_is_graded_as_a_symptom_row(ctx):
+    result = build_from(ctx, [ev("S1", "GFPT1", "pyridostigmine", library_id="T4:09562", form_label="GFPT1-CDG", form="recessive", scope="symptom", record_ids="31415926"),
+                              ev("S2", "ALG14", "albuterol", library_id="T4:06882", form_label="ALG14-CDG", form="recessive", scope="symptom")])
+    row = table_row(result, "GFPT1", "GFPT1-CDG", "pyridostigmine")
+    assert row["group"] == "4" and row["scope"] == B.SYMPTOM and row["group_label"] == B.GROUP_LABELS[4] and row["evidence_level"] == "E4" and row["rank_in_group"] == "1"
+    gfpt1 = result.lists[(result.lists["gene"] == "GFPT1") & (result.lists["disease_form"] == "GFPT1-CDG")]
+    assert list(gfpt1["group"]) == sorted(gfpt1["group"]) and gfpt1.iloc[-1]["group"] == "4" and (gfpt1["group"] == "3").any(), "the block comes after the predicted leads and is never mixed into them"
+    expected = grade_v5.grade("T4:09562", "GFPT1", "GFPT1-CDG", "symptom", "evidence", track="drug", tables=ctx.safety.tables)
+    assert row["safety_grade"] == expected.grade and set(expected.reasons) <= set(B.split_cell(row["safety_reasons"]))
+    genes = result.genes.set_index("gene")
+    assert genes.loc["ALG14", "n_symptom"] == "1" and genes.loc["ALG14", "status_statement"] == B.STATUS_STATEMENTS["symptom"]
+    assert genes.loc["GFPT1", "n_symptom"] == "1" and genes.loc["GFPT1", "status_statement"].startswith(B.STATUS_STATEMENTS["group3"]), "the symptom block never counts as a treatment of the cause"
+    assert genes.loc["ALG14", "first_group1"] == genes.loc["ALG14", "first_group2"] == genes.loc["ALG14", "first_group3"] == ""
+
+
+def test_evidence_that_the_groups_module_leaves_out_is_listed_in_the_facts_by_its_reason(ctx):
+    result = build_from(ctx, [
+        ev("M1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", direction="mixed", scope=""),
+        ev("N1", "PGM1", "metformin", library_id="T4:12723", form_label="PGM1-CDG", form="recessive", direction="no benefit", design="trial with results"),
+        ev("R1", "CAD", "pyridostigmine", library_id="T4:09562", form_label="CAD-CDG", form="recessive", design="trial without results", direction="not stated", scope="", e_level_derived="E4")])
+    unplaced = result.facts["counts"]["evidence_pairs_not_placed"]["value"]
+    assert list(unplaced) == sorted(B.NOT_PLACED_KINDS, key=list(unplaced).index) and set(unplaced) == set(B.NOT_PLACED_KINDS)
+    no_benefit = unplaced["no-benefit evidence without a typed negative reason"]
+    assert any(t.startswith("PGM1|PGM1-CDG|") for t in no_benefit) and not any(t.startswith("MPI|") for t in no_benefit), "mixed counts as benefit and is not listed as no benefit"
+    assert any(t.startswith("MPI|MPI-CDG|") for t in unplaced["patient evidence with an open scope"]), "a mixed patient row waits for its scope like a benefit row"
+    assert any(t.startswith("CAD|CAD-CDG|") for t in unplaced["registered trial without results"])
+    assert result.lists[result.lists["gene"].isin(["MPI", "PGM1", "CAD"]) & result.lists["group"].isin(["1", "2", "4"])].empty
+
+
+def test_a_mixed_direction_earns_its_group_with_a_note_and_the_negative_type_conflicting_is_an_avoid_row_in_no_group(ctx):
+    result = build_from(ctx, [
+        ev("X1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", direction="mixed", record_ids="11111111"),
+        ev("X2", "PGM1", "metformin", library_id="T4:12723", form_label="PGM1-CDG", form="recessive", direction="mixed", record_ids="22222222"),
+        ev("X3", "PGM1", "metformin", library_id="T4:12723", form_label="PGM1-CDG", form="recessive", direction="benefit", record_ids="33333333"),
+        ev("X4", "CAD", "pyridostigmine", library_id="T4:09562", form_label="CAD-CDG", form="recessive", direction="mixed", negative_evidence_type="conflicting", record_ids="44444444"),
+        ev("X5", "ALG14", "albuterol", library_id="T4:06882", form_label="ALG14-CDG", form="recessive", design="patient cells or disease model", direction="mixed", e_level_derived="E3", outcome_kind="cellular"),
+        ev("X6", "GALE", "albuterol", library_id="T4:06882", form_label="GALE-CDG", form="not_resolved", direction="benefit", negative_evidence_type="conflicting", record_ids="55555555")])
+    note = B.NEGATIVE_NOTES["mixed results"]
+    only_mixed = table_row(result, "MPI", "MPI-CDG", "empagliflozin")
+    assert only_mixed["group"] == "1" and only_mixed["direction"] == "mixed" and only_mixed["negative_note"] == note and only_mixed["conflicting_evidence"] == "False"
+    partly = table_row(result, "PGM1", "PGM1-CDG", "metformin")
+    assert partly["group"] == "1" and partly["direction"] == "benefit" and partly["negative_note"] == note and partly["evidence_records"] == "PMID:22222222;PMID:33333333"
+    model = table_row(result, "ALG14", "ALG14-CDG", "albuterol")
+    assert model["group"] == "2" and model["direction"] == "mixed" and model["negative_note"] == note
+    for gene, item in (("CAD", "pyridostigmine"), ("GALE", "albuterol")):
+        conflict = result.avoid[(result.avoid["gene"] == gene) & (result.avoid["intervention"] == item)]
+        assert list(conflict["reason_type"]) == ["conflicting evidence"] and conflict.iloc[0]["note"].startswith("Sources disagree about"), gene
+        assert result.lists[(result.lists["gene"] == gene) & (result.lists["intervention"] == item) & result.lists["group"].isin(["1", "2", "4"])].empty, "a conflict is in no group"
+    assert list(result.avoid[result.avoid["gene"] == "CAD"]["evidence_records"]) == ["PMID:44444444"]
+    assert B.NEGATIVE_NOTES["mixed results"] in B.NEGATIVE_NOTES.values() and EM_DASH not in note
+
+
+def test_an_avoid_row_cites_the_records_of_the_rows_of_its_pair_that_found_no_benefit_or_harm(ctx):
+    result = build_from(ctx, [
+        ev("F1", "MAGT1", "magnesium", unmapped_id="name:magnesium", item_key="name:magnesium", form_label="MAGT1-CDG", form="X-linked", kind="nutrient", design="trial with results", direction="no benefit",
+           negative_evidence_type="futility in a controlled trial", record_ids="55555555;NCT01234567"),
+        ev("F2", "MAGT1", "magnesium", unmapped_id="name:magnesium", item_key="name:magnesium", form_label="MAGT1-CDG", form="X-linked", kind="nutrient", design="patient cells or disease model", direction="no benefit",
+           e_level_derived="E3", record_ids="66666666"),
+        ev("F3", "MAGT1", "magnesium", unmapped_id="name:magnesium", item_key="name:magnesium", form_label="MAGT1-CDG", form="X-linked", kind="nutrient", design="mechanism only", direction="no benefit",
+           e_level_derived="E2", record_ids="77777777")])
+    avoid = result.avoid[result.avoid["gene"] == "MAGT1"]
+    assert len(avoid) == 1 and avoid.iloc[0]["reason_type"] == "futility in a controlled trial"
+    assert avoid.iloc[0]["evidence_records"] == "NCT:NCT01234567;PMID:55555555;PMID:66666666", "the trial, and the record of the model row; a mechanism-only row is not a result"
+    assert result.lists[result.lists["gene"] == "MAGT1"][lambda f: f["group"].isin(["1", "2", "4"])].empty
+
+
+def test_typed_negative_evidence_makes_an_avoid_pair_and_with_benefit_a_conflict_and_notes_stay_notes(ctx):
+    result = build_from(ctx, [
+        ev("H1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", direction="no benefit", negative_evidence_type="harm", record_ids="44444444"),
+        ev("F1", "PGM1", "metformin", library_id="T4:12723", form_label="PGM1-CDG", form="recessive", design="trial with results", direction="no benefit", negative_evidence_type="futility in a controlled trial",
+           record_ids="55555555", quote="A short quote that a script found in the record."),
+        ev("X1", "CAD", "pyridostigmine", library_id="T4:09562", form_label="CAD-CDG", form="recessive"),
+        ev("X2", "CAD", "pyridostigmine", library_id="T4:09562", form_label="CAD-CDG", form="recessive", direction="harm", negative_evidence_type="harm", record_ids="66666666"),
+        ev("N1", "GALE", "albuterol", library_id="T4:06882", form_label="GALE-CDG", form="not_resolved", negative_evidence_type="non-response in some patients")])
+    avoid = result.avoid[result.avoid["gene"].isin(["MPI", "PGM1", "CAD"])]
+    assert {(r.gene, r.reason_type) for r in avoid.itertuples()} == {("MPI", "harm"), ("PGM1", "futility in a controlled trial"), ("CAD", "conflicting evidence")}
+    assert avoid[avoid["gene"] == "PGM1"].iloc[0]["evidence_quote"] == "A short quote that a script found in the record."
+    assert avoid[avoid["gene"] == "MPI"].iloc[0]["evidence_records"] == "PMID:44444444"
+    assert result.lists[result.lists["gene"].isin(["MPI", "PGM1", "CAD"]) & result.lists["group"].isin(["1", "2", "4"])].empty, "a pair that is an avoid pair or a conflict is in no group"
+    kept = table_row(result, "GALE", "GALE-CDG", "albuterol")
+    assert kept["group"] == "1" and kept["negative_note"] == B.NEGATIVE_NOTES["non-response in some patients"]
+
+
+def test_aliases_pool_under_one_key_and_a_pair_is_one_row(ctx):
+    drug_groups: dict = {}
+    for tid, meta in ctx.catalog.drug_meta.items():
+        if meta["eligible"] and tid not in ctx.catalog.group_of:
+            drug_groups.setdefault(meta["group_key"], []).append(tid)
+    salts = next(sorted(ids) for _, ids in sorted(drug_groups.items()) if len(ids) >= 2 and len({ctx.catalog.library_name(i) for i in ids}) >= 2)
+    result = build_from(ctx, [ev("P1", "MPI", ctx.catalog.library_name(salts[0]), library_id=salts[0], form_label="MPI-CDG", form="recessive", record_ids="11111111"),
+                              ev("P2", "MPI", ctx.catalog.library_name(salts[1]), library_id=salts[1], form_label="MPI-CDG", form="recessive", record_ids="22222222")])
+    mpi = result.lists[result.lists["gene"] == "MPI"]
+    assert len(mpi) == 1 and mpi.iloc[0]["evidence_records"] == "PMID:11111111;PMID:22222222", "two forms of one drug are one pair"
+    sugar = "EQ4:EQ:sugar:D-galactose"
+    rows = [ev("G1", "PGM1", "galactose", library_id="T4:11906", form_label="PGM1-CDG", form="recessive", kind="nutrient"),
+            ev("G2", "PGM1", "D-galactose", library_id="T4:11904", equivalence_group=sugar, form_label="PGM1-CDG", form="recessive", kind="nutrient"),
+            ev("G3", "PGM1", "D-galactose", library_id="", equivalence_group=sugar, form_label="PGM1-CDG", form="recessive", kind="nutrient")]
+    pgm1 = build_from(ctx, rows).lists
+    pgm1 = pgm1[pgm1["gene"] == "PGM1"]
+    assert list(pgm1["intervention"]) == ["D-galactose"] and pgm1.iloc[0]["library_id"] == "T4:11906" or len(pgm1) == 1, "an equivalence group is one item with a name that a reader knows"
+    assert ctx.catalog.key_of("T4:11906") == ctx.catalog.key_of("T4:11904") == sugar
+
+
+def test_two_different_items_with_one_name_are_told_apart_so_that_a_gene_and_form_has_one_row_per_name(ctx):
+    by_name: dict = {}
+    for tid in list(ctx.catalog.drug_name) + list(ctx.catalog.nutrient_name):
+        by_name.setdefault(B.reader_name(ctx.catalog.name_of(tid)), {}).setdefault(ctx.catalog.key_of(tid), tid)
+    name, ids = next((n, sorted(v.values())) for n, v in sorted(by_name.items()) if len(v) > 1)
+    result = build_from(ctx, [ev("T1", "MPI", name, library_id=ids[0], form_label="MPI-CDG", form="recessive"), ev("T2", "MPI", name, library_id=ids[1], form_label="MPI-CDG", form="recessive")])
+    mpi = result.lists[(result.lists["gene"] == "MPI") & (result.lists["group"] == "1")]
+    assert len(mpi) == 2 and mpi["intervention"].str.casefold().is_unique and result.lists.duplicated(["gene", "disease_form", "intervention"]).sum() == 0
+    assert sorted(mpi["intervention"]) == sorted([name, f"{name} ({ids[1]})"]) or sorted(mpi["intervention"]) == sorted([name, f"{name} ({ids[0]})"])
+    assert result.facts["counts"]["names_made_distinct"]["value"] == 1
+    assert B.name_the_pairs_apart([{"g": "A", "f": "B", "n": "x", "i": "1"}, {"g": "A", "f": "B", "n": "X", "i": "2"}, {"g": "A", "f": "C", "n": "x", "i": "3"}], "n", "i", ("g", "f")) == 1
+
+
+def test_a_donor_disqualified_pair_with_evidence_stays_in_its_group_with_a_note_and_makes_no_avoid_row(ctx):
+    result = build_from(ctx, [ev("D1", "GALK1", "D-galactose", library_id="T4:11906", equivalence_group="EQ4:EQ:sugar:D-galactose", form_label="GALK1-CDG", form="not_resolved", kind="nutrient")])
+    row = table_row(result, "GALK1", "GALK1-CDG", "D-galactose")
+    assert row and row["group"] == "1" and B.CAVEATS["donor_override"].split("{")[0] in row["caveats"]
+    assert result.avoid[result.avoid["gene"] == "GALK1"].empty
+    assert result.facts["counts"]["predicted_stages"]["value"]["donor-disqualified pairs that stay in an evidence group (noted on the row)"] == 1
+
+
+def test_an_item_outside_the_libraries_is_s3_with_the_fixed_sentence_and_a_combination_takes_the_worst_grade(ctx):
+    result = build_from(ctx, [ev("O1", "MPI", "lithium", library_id="T4:11708", form_label="MPI-CDG", form="recessive"),
+                              ev("O2", "PGM1", "something unmapped", unmapped_id="name:something unmapped", item_key="name:something unmapped", form_label="PGM1-CDG", form="recessive", kind="nutrient"),
+                              ev("C1", "CAD", "manganese;D-galactose", item_key="combo:EQ4:EQ:metal:manganese+EQ4:EQ:sugar:D-galactose", combination_components="EQ4:EQ:metal:manganese;EQ4:EQ:sugar:D-galactose",
+                                 kind="combination", form_label="CAD-CDG", form="recessive")])
+    for gene, form, name in (("MPI", "MPI-CDG", "lithium"), ("PGM1", "PGM1-CDG", "something unmapped")):
+        row = table_row(result, gene, form, name)
+        assert row["safety_grade"] == "S3" and row["safety_reasons"] == B.NOT_GRADED_CODE and row["safety_sentences"] == B.NOT_GRADED_SENTENCE
+        assert row["label_ids"] == B.NOT_GRADED_STATE == "not graded", "the state of an item that was not graded"
+    combo = table_row(result, "CAD", "CAD-CDG", "manganese plus D-galactose")
+    assert combo["safety_grade"] == "S3" and curated.HAZARD["manganese"] in combo["safety_sentences"] and combo["intervention_kind"] == "combination"
+    assert "EXCL_SKELETON_ONLY" not in combo["safety_reasons"], "the components of a combination of nutrients are graded as nutrients"
+    assert combo["library_id"] == "T4:08450+T4:11906"
+
+
+def test_the_number_treated_comes_from_the_strongest_records_only(ctx):
+    strong = dict(design="guideline or consensus", e_level_derived="E5", library_id="T4:07432", form_label="MPI-CDG", form="recessive")
+    weak = dict(design="case report or small series", e_level_derived="E4", library_id="T4:07432", form_label="MPI-CDG", form="recessive")
+    none_stated = build_from(ctx, [ev("N1", "MPI", "empagliflozin", **strong), ev("N2", "MPI", "empagliflozin", n_treated="1", **weak)])
+    assert table_row(none_stated, "MPI", "MPI-CDG", "empagliflozin")["number_treated"] == "", "a number from a weaker record describes another study"
+    stated = build_from(ctx, [ev("N1", "MPI", "empagliflozin", n_treated="7", **strong), ev("N2", "MPI", "empagliflozin", n_treated="1", **weak)])
+    assert table_row(stated, "MPI", "MPI-CDG", "empagliflozin")["number_treated"] == "7"
+
+
+def test_the_kind_of_an_item_is_the_least_approved_reading_and_an_unknown_kind_is_said_so(ctx):
+    result = build_from(ctx, [ev("K1", "MPI", "hydroxypropyl-beta-cyclodextrin", library_id="T4:07487", form_label="MPI-CDG", form="recessive", kind="approved drug"),
+                              ev("K2", "MPI", "hydroxypropyl-beta-cyclodextrin", library_id="T4:07487", form_label="MPI-CDG", form="recessive", kind="investigational"),
+                              ev("K3", "PGM1", "unlisted thing", unmapped_id="name:unlisted thing", item_key="name:unlisted thing", form_label="PGM1-CDG", form="recessive", kind="")])
+    known = table_row(result, "MPI", "MPI-CDG", "hydroxypropyl-beta-cyclodextrin")
+    assert known["intervention_kind"] == "investigational" and known["approval_status"] == B.APPROVAL_INVESTIGATIONAL
+    unknown = table_row(result, "PGM1", "PGM1-CDG", "unlisted thing")
+    assert unknown["intervention_kind"] == B.UNKNOWN_KIND and B.CAVEATS["kind_unknown"] in unknown["caveats"]
+
+
+def test_a_quote_over_25_words_a_retired_identifier_and_an_identifier_of_another_kind_are_not_cited(ctx):
+    result = build_from(ctx, [ev("Q1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", quote=" ".join(["word"] * 26), record_ids="23887874;PMC6898207;PPR123;NCT01234567;98765"),
+                              ev("Q2", "PGM1", "metformin", library_id="T4:12723", form_label="PGM1-CDG", form="recessive", quote=" ".join(["word"] * 25), record_ids="PMID:42;NCT:NCT07654321")])
+    first, second = table_row(result, "MPI", "MPI-CDG", "empagliflozin"), table_row(result, "PGM1", "PGM1-CDG", "metformin")
+    assert first["evidence_quote"] == "" and first["evidence_records"] == "NCT:NCT01234567;PMID:98765"
+    assert second["evidence_quote"] == " ".join(["word"] * 25) and second["evidence_records"] == "NCT:NCT07654321;PMID:42"
+    assert result.facts["counts"]["evidence_rows_set_aside"]["value"]["identifiers that are neither PMID nor NCT, or are retired (not cited)"] == 3
+    assert B.typed_record_ids("PMID:0123;1234567890;12345") == (["PMID:12345"], ["PMID:0123", "1234567890"])
+
+
+def test_a_record_is_checked_only_when_a_script_says_so_and_the_worst_mark_wins(ctx):
+    checked = {("PMID", "21290786"): ("2011", "A title")}
+    assert B.record_state("PMID:21290786", "", checked) == "checked" and B.record_state("PMID:1", "", checked) == B.CHECK_NOT_YET and B.record_state("PMID:1", "checked", checked) == "checked"
+    assert B.record_state("PMID:21290786", "not found", checked) == "not found" and B.record_state("NCT:NCT01234567", "retracted", checked) == "retracted"
+    assert B.record_state("PMID:1", "title mismatch", checked) == "title mismatch"
+    marks: dict = {}
+    for new in ({"PMID:1": "checked"}, {"PMID:1": "title mismatch"}, {"PMID:1": "not found"}, {"PMID:2": "checked"}):
+        B.merge_marks(marks, new)
+    assert marks == {"PMID:1": "not found", "PMID:2": "checked"}
+    assert B.record_marks("21290786=checked;NCT01234567=retracted;PMC1=checked;99=") == {"PMID:21290786": "checked", "NCT:NCT01234567": "retracted"}
+    result = build_from(ctx, [ev("M1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", record_ids="21290786;777", record_marks="21290786=checked")])
+    assert B.CAVEATS["unchecked_records"] in table_row(result, "MPI", "MPI-CDG", "empagliflozin")["caveats"]
+    assert dict(zip(result.sources["record_id"], result.sources["check_result"])) == {"21290786": "checked", "777": B.CHECK_NOT_YET}
+    only = build_from(ctx, [ev("M2", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", record_ids="21290786", record_marks="21290786=checked")])
+    assert B.CAVEATS["unchecked_records"] not in table_row(only, "MPI", "MPI-CDG", "empagliflozin")["caveats"]
+
+
+def test_the_graded_harvest_is_used_when_its_file_exists_and_the_facts_say_which_sources_were_used(ctx, tmp_path):
+    assert not B.GRADED.exists(), "the graded harvest does not exist yet: the tests of this loader use a synthetic table"
+    curated_rows = [ev("C1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", record_ids="11111111")]
+    graded_rows = [ev("G1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", record_ids="22222222", design="cohort of 5 or more", e_level_derived="E5"),
+                   ev("G2", "MAGT1", "magnesium(2+)", library_id="T4:04846", form_label="MAGT1-CDG", form="X-linked", kind="nutrient", design="trial with results", direction="no benefit",
+                      negative_evidence_type="futility in a controlled trial", record_ids="NCT01234567", e_level_derived="E4")]
+    path = tmp_path / "evidence_graded_v5.csv.gz"
+    synthetic(graded_rows, "x").drop(columns=["evidence_basis_of_row"]).to_csv(path, index=False, compression="gzip")
+    frame, used = B.load_evidence(B.CONSOLIDATED, path)
+    assert [u["name"] for u in used] == [B.CONSOLIDATED.name, B.CURATED_ADDITIONS.name, path.name] and [u["basis"] for u in used] == [B.BASIS_CURATED, B.BASIS_CURATED, B.BASIS_GRADED]
+    assert used[2]["rows"] == 2 and used[2]["sha256"] == digest(path) and used[1]["sha256"] == digest(ADDITIONS)
+    assert set(frame["evidence_basis_of_row"]) == {B.BASIS_CURATED, B.BASIS_GRADED} and len(frame) == N_CONSOLIDATED + N_ADDITIONS + 2
+    again, only = B.load_evidence(B.CONSOLIDATED, tmp_path / "missing.csv.gz")
+    assert len(only) == 2 and len(again) == N_CONSOLIDATED + N_ADDITIONS, "no graded file: the curated records and the curated additions only"
+    bare, one = B.load_evidence(B.CONSOLIDATED, None, additions=None)
+    assert len(one) == 1 and len(bare) == N_CONSOLIDATED, "no additions and no graded file: the curated records of version 3 only"
+    result = build_from(ctx, curated_rows, graded_rows=graded_rows)
+    row = table_row(result, "MPI", "MPI-CDG", "empagliflozin")
+    assert row["evidence_basis"] == B.BASIS_BOTH and row["evidence_level"] == "E5" and row["study_design"] == "cohort of 5 or more" and row["evidence_records"] == "PMID:11111111;PMID:22222222"
+    magnesium = result.avoid[result.avoid["gene"] == "MAGT1"]
+    assert len(magnesium) == 1 and magnesium.iloc[0]["reason_type"] == "futility in a controlled trial" and magnesium.iloc[0]["evidence_records"] == "NCT:NCT01234567"
+    graded_only = build_from(ctx, [], graded_rows=graded_rows[:1])
+    assert table_row(graded_only, "MPI", "MPI-CDG", "empagliflozin")["evidence_basis"] == B.BASIS_GRADED
+    broken = tmp_path / "broken.csv.gz"
+    synthetic(graded_rows, "x").drop(columns=["evidence_basis_of_row", "quote"]).to_csv(broken, index=False, compression="gzip")
+    with pytest.raises(ValueError, match="lacks the columns"):
+        B.load_evidence(B.CONSOLIDATED, broken)
+    stamped = B.build_facts(ctx, result, [{"name": "a", "path": "a", "basis": B.BASIS_CURATED, "rows": 1, "sha256": ""}, {"name": "b", "path": "b", "basis": B.BASIS_GRADED, "rows": 2, "sha256": ""}], Counter(), {}, {})
+    assert stamped["graded_harvest"]["used"] is True and [s["name"] for s in stamped["evidence_sources_used"]] == ["a", "b"]
+
+
+# the eight rows that the brief of 30 Nov 2026 names, and no other: (gene, item, design, direction, outcome kind, negative type, records)
+BRIEF = [
+    ("MAGT1", "magnesium", "trial with results", "no benefit", "biochemical", "futility in a controlled trial", "34655400;NCT02496676"),
+    ("MAGT1", "magnesium", "patient cells or disease model", "no benefit", "", "none", "35182234"),
+    ("GALE", "galactose", "guideline or consensus", "harm", "", "documented mechanistic reason", "21290786"),
+    ("GALE", "lactose", "guideline or consensus", "harm", "", "documented mechanistic reason", "21290786"),
+    ("GALM", "lactose", "case report or small series", "harm", "", "harm", "38762772"),
+    ("GALM", "galactose", "case report or small series", "harm", "", "harm", "38762772"),
+    ("GALT", "galactose", "guideline or consensus", "harm", "", "documented mechanistic reason", "20301691"),
+    ("GALT", "lactose", "guideline or consensus", "harm", "", "documented mechanistic reason", "20301691"),
+]
+
+
+def test_the_curated_additions_file_holds_exactly_the_eight_rows_of_the_brief_in_the_columns_of_the_evidence_table(ctx):
+    frame = pd.read_csv(ADDITIONS, dtype=str, keep_default_na=False)
+    assert list(frame.columns) == list(C.COLUMNS) and len(frame) == N_ADDITIONS
+    assert list(zip(frame["gene"], frame["intervention_as_written"], frame["design"], frame["direction"], frame["outcome_kind"], frame["negative_evidence_type"], frame["record_ids"])) == BRIEF
+    assert set(frame["source_file"]) == {"curated_additions_v5.csv"} and set(frame["scope"]) == {"cause"} and set(frame["quote"]) == {""}, "scope aimed at the cause, and no quote that the sources do not hold"
+    assert set(frame["from_curated_truth_set"]) == {"False"} and set(frame["needs_regrade"]) == {"False"} and set(frame["design_basis"]) == {"stated_in_row"}
+    checked = B.load_checked_sources()
+    for r in frame.to_dict("records"):
+        ids = r["record_ids"].split(";")
+        assert r["record_marks"] == ";".join(f"{i}=checked" for i in ids), "every record is marked checked"
+        assert all((("NCT" if i.startswith("NCT") else "PMID"), i) in checked for i in ids), "and is on one of the two checked lists"
+        assert r["e_level_derived"] == C.derive_e_level(r["design"], r["direction"], r["outcome_kind"]), "the level of the consolidation rule"
+    assert list(frame["e_level_derived"]) == ["E4", "E3", "E4", "E4", "E4", "E4", "E4", "E4"]
+    lib = C.Library()
+    for r in frame.to_dict("records"):
+        item = C.map_item(r["intervention_as_written"], "", [], lib)
+        assert (r["library_id"], r["library_name"], r["library_basis"], r["equivalence_group"], r["unmapped_id"], r["item_key"]) == (item.library_id, item.library_name, item.library_basis, item.equivalence_group,
+                                                                                                                                  item.unmapped_id, item.item_key), "an item maps to the libraries by its exact name"
+    assert list(frame["consolidated_row_id"]) == [f"curated:{n}" for n in range(1, N_ADDITIONS + 1)], "the identifier that the verification script of the cited records gives a row without one"
+    assert not set(frame["consolidated_row_id"]) & set(pd.read_csv(B.CONSOLIDATED, dtype=str, keep_default_na=False, usecols=["consolidated_row_id"])["consolidated_row_id"])
+    assert {(g, f) for g, f in zip(frame["gene"], frame["form_label"])} <= {(u.gene, u.form) for u in ctx.units}, "every row names a form of the catalog"
+
+
+def test_the_builder_reads_both_checked_lists_and_the_additions_with_the_identifier_of_their_position(tmp_path):
+    assert B.CHECKED_LISTS == (B.CHECKED_SOURCES, B.CHECKED_SOURCES_V5) and B.CHECKED_SOURCES_V5.name == "checked_sources_v5.csv" and B.CURATED_ADDITIONS == ADDITIONS
+    both = B.load_checked_sources()
+    assert ("PMID", "20301691") in both and both[("PMID", "20301691")][0] == "1993", "the second list adds the GeneReviews chapter of classic galactosemia"
+    v4 = B.load_checked_sources(B.CHECKED_SOURCES)
+    assert ("PMID", "20301691") not in v4 and ("PMID", "34655400") in v4 and set(v4) < set(both)
+    # a record that the two lists describe differently is an error, and one that both list the same way is fine
+    first = tmp_path / "one.csv"
+    second = tmp_path / "two.csv"
+    header = "id_type,id,year,title,checked_utc,what_it_supports\n"
+    first.write_text(header + "PMID,1,2000,A title,2026-11-30,x\n", encoding="utf-8")
+    second.write_text(header + "PMID,1,2000,A title,2026-11-30,x\nPMID,2,2001,Another title,2026-11-30,y\n", encoding="utf-8")
+    assert set(B.load_checked_sources((first, second))) == {("PMID", "1"), ("PMID", "2")}
+    second.write_text(header + "PMID,1,2000,A different title,2026-11-30,x\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="two different titles"):
+        B.load_checked_sources((first, second))
+    # the identifier of a row without one is `curated:<n>`, and an identifier used twice is refused
+    frame = B.read_evidence(ADDITIONS, B.BASIS_CURATED, ids_from_position=True)
+    assert list(frame["consolidated_row_id"]) == [f"curated:{n}" for n in range(1, N_ADDITIONS + 1)]
+    blank = pd.read_csv(ADDITIONS, dtype=str, keep_default_na=False)
+    blank["consolidated_row_id"] = ""
+    path = tmp_path / "blank.csv"
+    blank.to_csv(path, index=False)
+    assert list(B.read_evidence(path, B.BASIS_CURATED, ids_from_position=True)["consolidated_row_id"]) == [f"curated:{n}" for n in range(1, N_ADDITIONS + 1)]
+    twice = tmp_path / "twice.csv"
+    blank.assign(consolidated_row_id=[f"x{n}" for n in range(N_ADDITIONS)]).to_csv(twice, index=False)
+    with pytest.raises(ValueError, match="used twice"):
+        B.load_evidence(twice, None, additions=twice)
+
+
+# the pairs of the curated additions, with the reason that the tried-or-avoid table gives them and the records of the brief that its row must cite
+ADDED_PAIRS = {
+    ("MAGT1", "MAGT1-CDG", "magnesium"): ("futility in a controlled trial", {"PMID:34655400", "NCT:NCT02496676", "PMID:35182234"}),
+    ("GALE", "GALE-CDG", "D-galactose"): ("documented mechanistic reason", {"PMID:21290786"}),
+    ("GALE", "GALE-CDG", "lactose"): ("harm", {"PMID:21290786"}),
+    ("GALM", "GALM-CDG", "D-galactose"): ("harm", {"PMID:38762772"}),
+    ("GALM", "GALM-CDG", "lactose"): ("harm", {"PMID:38762772"}),
+    ("GALT", "GALT-CDG", "D-galactose"): ("documented mechanistic reason", {"PMID:20301691"}),
+    ("GALT", "GALT-CDG", "lactose"): ("documented mechanistic reason", {"PMID:20301691"}),
+}
+
+
+def test_the_curated_pairs_are_in_the_tried_or_avoid_table_and_in_no_main_list_and_magnesium_for_magt1_has_no_group_row(tables):
+    lists, avoid = tables["lists"], tables["avoid"]
+    for (gene, form, item), (reason, records) in ADDED_PAIRS.items():
+        row = avoid[(avoid["gene"] == gene) & (avoid["disease_form"] == form) & (avoid["intervention"] == item)]
+        assert len(row) == 1, (gene, item)
+        assert row.iloc[0]["reason_type"] == reason and records <= set(B.split_cell(row.iloc[0]["evidence_records"])), (gene, item, row.iloc[0]["reason_type"])
+        mine = lists[(lists["gene"] == gene) & (lists["disease_form"] == form)]
+        assert not (mine["library_id"] == row.iloc[0]["library_id"]).any() and not mine["intervention"].str.casefold().eq(item.casefold()).any(), f"{item} is in a main list of {gene}"
+    magt1 = lists[lists["gene"] == "MAGT1"]
+    assert not magt1["intervention"].str.casefold().str.contains("magnesium").any(), "magnesium for MAGT1 has no row in any group, the predicted one included"
+    for gene in ("GALE", "GALM", "GALT"):
+        names = " ".join(lists[lists["gene"] == gene]["intervention"]).casefold()
+        assert "galactose" not in names and "lactose" not in names, gene
+
+
+HORMONE_LEADS = {"dehydroepiandrosterone", "progesterone", "4-androstene-3,17-dione", "5-alpha-dihydrotestosterone", "5alpha-androstane-3,17-dione", "testosterone"}
+
+
+def test_a_hormone_is_found_by_the_atc_class_of_its_library_row_or_by_the_name_of_a_steroid_hormone():
+    assert curated.HORMONE_ATC_PREFIXES == ("G03", "H01", "H02", "H03") and curated.HORMONE_REASON == "hormone: not a supplement, and its effects reach far beyond the gene"
+    for name in ("androstenedione", "4-androstene-3,17-dione", "testosterone", "5-alpha-dihydrotestosterone", "estrone", "estriol", "estradiol", "estradiol valerate", "progesterone", "17-hydroxyprogesterone",
+                 "pregnenolone", "cortisol", "hydrocortisone", "cortisone", "corticosterone", "dehydroepiandrosterone", "ANDROSTERONE"):
+        assert curated.is_hormone([name], []), name
+    for name in ("azelaic acid", "mannose", "D-galactose", "metformin", "manganese", "estramustine", "cholecalciferol", "ergocalciferol", "atorvastatin", ""):
+        assert not curated.is_hormone([name], []), name
+    for code in ("G03AA07", "H01BA02", "H02AB02", "H03AA01", "H03BB01"):
+        assert curated.is_hormone(["a name that matches nothing"], [code]), code
+    for code in ("A11CC05", "G04BE03", "H05BX01", "L01EB02", "R06AX29"):
+        assert not curated.is_hormone(["a name that matches nothing"], [code]), code
+    assert curated.atc_codes("R06AX29;S01GX13; ") == ["R06AX29", "S01GX13"] and curated.atc_codes("") == []
+    assert curated.is_hormone(["azelaic acid"], ["D01AE23", "H03AA01"]), "one code of several is enough"
+
+
+def test_the_atc_class_alone_excludes_a_lead_in_either_track_and_an_ordinary_lead_stays(ctx):
+    catalog = ctx.catalog
+    by_atc = [t for t, codes in sorted(catalog.atc.items()) if any(c.startswith(curated.HORMONE_ATC_PREFIXES) for c in codes) and catalog.in_drug(t)
+              and not any(curated.HORMONE_NAME_PATTERN.search(catalog.library_name(m)) for m in catalog.same_item(t))]
+    assert len(by_atc) > 20, "many hormones are known by their ATC class only (thyroid hormones, corticosteroids, gonadotropins)"
+    for tid in by_atc[:25]:
+        assert catalog.exclusion_reason(tid, "drug", "SRD5A3", "supply") == curated.HORMONE_REASON, tid
+    nutrient_side = [t for t in by_atc if catalog.in_nutrient(t)]
+    for tid in nutrient_side[:5]:
+        assert catalog.exclusion_reason(tid, "nutrient", "SRD5A3", "supply") == curated.HORMONE_REASON, tid
+    by_name = [t for t in sorted(catalog.nutrient_name) if curated.HORMONE_NAME_PATTERN.search(catalog.nutrient_name[t]) and not catalog.atc.get(t)]
+    assert by_name and all(catalog.exclusion_reason(t, "nutrient", "SRD5A3", "supply") == curated.HORMONE_REASON for t in by_name[:10]), "a steroid known by its name only, in the nutrient track"
+    assert catalog.exclusion_reason("T4:00686", "drug", "SRD5A3", "supply") is None and not catalog.is_hormone("T4:00686"), "azelaic acid is no hormone"
+    assert catalog.exclusion_reason("T4:11906", "nutrient", "PGM1", "donor loading") is None, "the sugar that a donor-loading lead gives is no hormone"
+
+
+def test_the_hormones_leave_group_3_in_both_tracks_and_are_counted_and_listed_under_their_own_reason(built, ctx, tables, facts):
+    result, _ = built
+    key = f"excluded: {curated.HORMONE_REASON}"
+    gone = [e for e in result.excluded if e["reason"] == curated.HORMONE_REASON]
+    assert result.facts["counts"]["predicted_stages"]["value"][key] == len(gone) == 6
+    assert {e["item"] for e in gone} == HORMONE_LEADS and {e["gene"] for e in gone} == {"SRD5A3"} and {e["track"] for e in gone} == {"drug", "nutrient"}, "both tracks"
+    lists = tables["lists"]
+    srd = lists[(lists["gene"] == "SRD5A3") & (lists["group"] == "3")]
+    assert list(srd["intervention"]) == ["azelaic acid"], "the steroid leads of SRD5A3 leave group 3"
+    assert not lists["intervention"].str.casefold().isin(HORMONE_LEADS).any()
+    for r in lists[lists["group"] == "3"].to_dict("records"):
+        assert not ctx.catalog.is_hormone(r["library_id"]), (r["gene"], r["intervention"])
+    listed = facts["counts"]["predicted_leads_excluded"]["value"]
+    assert [e for e in listed if e["reason"] == curated.HORMONE_REASON] == [e for e in result.excluded if e["reason"] == curated.HORMONE_REASON] and len(listed) == len(result.excluded)
+    assert listed == sorted(listed, key=lambda e: (e["reason"], e["gene"], e["track"], e["item"], e["library_id"])) and all(set(e) == {"gene", "track", "item", "library_id", "reason"} for e in listed)
+    assert facts["counts"]["predicted_leads_excluded"]["limit"] and EM_DASH not in facts["counts"]["predicted_leads_excluded"]["limit"]
+    notes = (ATLAS / B.NOTES_FILE).read_text(encoding="utf-8")
+    assert "Hormones are not supplements (decision of 30 Nov 2026)." in notes and curated.HORMONE_REASON in notes and "6 predicted leads left under it" in notes
+
+
+def test_an_evidence_row_of_a_hormone_is_never_touched_by_the_exclusion_of_hormones(ctx):
+    result = build_from(ctx, [ev("H1", "SRD5A3", "testosterone", library_id="T4:06691", form_label="SRD5A3-CDG", form="recessive", kind="nutrient", record_ids="12345678"),
+                              ev("H2", "SRD5A3", "progesterone", library_id="T4:09320", form_label="SRD5A3-CDG", form="recessive", kind="approved drug", design="patient cells or disease model",
+                                 e_level_derived="E3", outcome_kind="cellular")])
+    kept = {r["intervention"]: r for r in result.lists[result.lists["gene"] == "SRD5A3"].to_dict("records")}
+    assert kept["testosterone"]["group"] == "1" and kept["testosterone"]["evidence_records"] == "PMID:12345678" and kept["progesterone"]["group"] == "2", "evidence rows of hormones stay in their groups"
+    group3 = {name for name, r in kept.items() if r["group"] == "3"}
+    assert group3 == {"azelaic acid"} and not group3 & HORMONE_LEADS, "and the predicted leads of the same hormones stay out of group 3"
+    stages = result.facts["counts"]["predicted_stages"]["value"]
+    assert stages[f"excluded: {curated.HORMONE_REASON}"] == 6, "an evidence row is not counted as an excluded lead"
+    assert {e["item"] for e in result.excluded if e["reason"] == curated.HORMONE_REASON} == HORMONE_LEADS
+
+
+def test_the_record_of_a_rule_comes_from_the_release_file_when_it_exists_and_otherwise_from_the_training_labels(tmp_path):
+    training = B.load_rule_sentences(record_file=None)
+    limit = "this is the rule's past record, not the chance that this lead works in CDG"
+    assert ("drug", "M3_approved") in training and all(limit in s or s.startswith("This rule listed no lead") for s in training.values())
+    assert all("never seen" not in s for s in training.values()), "no blind part before block D is scored"
+    release_file = tmp_path / "rule_track_record_v5.csv"
+    pd.DataFrame([{"track": "drug", "rule": "M3_approved", "sentence": "A sentence of the release."}]).to_csv(release_file, index=False)
+    replaced = B.load_rule_sentences(record_file=release_file)
+    assert replaced[("drug", "M3_approved")] == "A sentence of the release." and replaced[("drug", "T1a")] == training[("drug", "T1a")]
+
+
+def test_the_scorecard_is_read_from_the_scorer_output_and_each_block_gets_its_role(tmp_path):
+    scorer = pd.DataFrame([
+        {"track": "drug", "block": "D", "model": "P1", "covered": 77, "top10_hits": 11, "mpr": 0.111, "mrr": 0.222, "verdict": "validated", "clusters": 30, "gene_shuffle_p": 0.001, "power_class": "confirmatory",
+         "registered_test_passed": True, "registered_test_reasons": ""},
+        {"track": "drug", "block": "C", "model": "P2", "covered": 44, "top10_hits": 5, "mpr": 0.333, "mrr": 0.077, "verdict": "not validated", "clusters": 24, "gene_shuffle_p": 0.11, "power_class": "confirmatory",
+         "registered_test_passed": "", "registered_test_reasons": ""}])
+    path = tmp_path / "scorecard.csv"
+    scorer.to_csv(path, index=False)
+    card = B.load_scorecard(path=path, marker=tmp_path / "none.json")
+    assert list(card.columns) == B.SCORECARD_COLUMNS and list(card["block_role"]) == ["blind", "used before"]
+    assert card.iloc[0]["mean_percentile_rank"] == "0.111" and card.iloc[0]["reciprocal_rank"] == "0.222" and card.iloc[0]["registered_test_passed"] == "True" and card.iloc[1]["registered_test_passed"] == ""
+    assert {k: B.BLOCK_ROLES[k] for k in ("dev_v4", "v3_B_regression", "C", "D")} == {"dev_v4": "training", "v3_B_regression": "used before", "C": "used before", "D": "blind"}
+    scorer.assign(block=["D", "E"]).to_csv(path, index=False)
+    with pytest.raises(ValueError, match="no role"):
+        B.load_scorecard(path=path, marker=tmp_path / "none.json")
+    marker = tmp_path / "marker.json"
+    marker.write_text(json.dumps({"result": "block D could not be built"}), encoding="utf-8")
+    not_built = B.load_scorecard(path=tmp_path / "absent.csv", marker=marker)
+    assert list(not_built["verdict"]) == [B.COULD_NOT_BE_BUILT] * 2 and list(not_built["track"]) == ["drug", "nutrient"]
+    header_only = B.load_scorecard(path=tmp_path / "absent.csv", marker=tmp_path / "absent.json")
+    assert len(header_only) == 0 and list(header_only.columns) == B.SCORECARD_COLUMNS and B.block_d_state(header_only) == B.NOT_SCORED_YET, "no run, no row: the scorecard has no placeholder"
+    assert B.block_d_state(not_built) == B.COULD_NOT_BE_BUILT and B.block_d_state(card) == "scored"
+
+
+def test_the_curated_rows_are_flagged_so_that_no_test_of_a_model_can_use_them(built):
+    result, evidence = built
+    flagged = [p for p in result.pairs if p["any_flagged"]]
+    only = set(result.facts["counts"]["pairs_resting_only_on_flagged_curated_rows"]["value"])
+    assert len(flagged) >= 20 and only, "the known treatments are shown and flagged"
+    assert (evidence["from_curated_truth_set"] == "True").sum() == 33 and (evidence["matches_curated_truth_pair"] == "True").sum() == 81
+    assert result.facts["counts"]["evidence_rows_flagged_curated"]["value"] == {"from_curated_truth_set": 33, "matches_curated_truth_pair": 81}
+    for p in result.pairs:
+        assert (f"{p['gene']}|{p['form']}|{p['library_id']}" in only) == p["only_flagged"]
+
+
+def test_the_evidence_that_reaches_no_group_is_listed_with_its_reason_and_nothing_is_lost_silently(built):
+    result, evidence = built
+    aside = result.facts["counts"]["evidence_rows_set_aside"]["value"]
+    assert aside["rows without a single gene of the 198"] == int((evidence["gene"] == "").sum()) == 1
+    unplaced = result.facts["counts"]["evidence_pairs_not_placed"]["value"]
+    assert all(unplaced[k] == sorted(unplaced[k]) for k in unplaced)
+    assert any("pyridostigmine" in t for t in unplaced["symptom evidence with no study design"]), "the symptom rows of the congenital myasthenic syndrome wait for a study design"
+    assert (result.lists["group"] == "4").sum() == 0
+    placed = {(p["gene"], p["form"], p["key"]) for p in result.pairs}
+    for text in unplaced["patient evidence with an open scope"]:
+        gene, form, name, _ = text.split("|")
+        assert not ((result.lists["gene"] == gene) & (result.lists["disease_form"] == form) & (result.lists["intervention"] == name)).any() and gene
+    assert len(placed) == len(result.pairs)

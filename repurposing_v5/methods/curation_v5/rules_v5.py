@@ -7,7 +7,8 @@ phosphate esters, pools that a gene depletes itself, model species that are not 
 A test compares the source text of every statement with the source text in version 3, so the copies cannot drift.
 Version 3 is frozen, so it is copied and not imported (its module reads tables when imported).
 
-Part 2 holds what version 5 adds: the species that are leaving groups or waste and so never a lead (the audit of 30 Nov 2026).
+Part 2 holds what version 5 adds: the species that are leaving groups or waste and so never a lead (the audit of 30 Nov 2026), the donor-route genes, and the hormones,
+which are never offered as a supplement (the decision of 30 Nov 2026).
 
 This module is the one place of the engines and the table builder where gene symbols and item names may be written.
 """
@@ -130,3 +131,20 @@ DONOR_REGULATOR_GENES = {
 DONOR_ROUTE_SUPPLEMENT = {
     "GALE": ("galactose", "the epimerase of the Leloir route: it turns UDP-galactose into UDP-glucose, and galactose and lactose are restricted in its deficiency"),
 }
+
+# Hormones are not supplements (decision of 30 Nov 2026). A predicted lead that is a hormone, by the ATC class of its library row (G03 sex hormones and modulators of the genital
+# system, H01 pituitary and hypothalamic hormones, H02 corticosteroids for systemic use, H03 thyroid therapy) or by the name of a steroid hormone, is excluded from group 3 in both
+# tracks, because its effects reach far beyond the gene. An evidence row of a hormone is never touched: the exclusion applies to predicted leads only.
+HORMONE_ATC_PREFIXES = ("G03", "H01", "H02", "H03")
+HORMONE_NAME_PATTERN = re.compile(r"androst|testosterone|estr(?:one|iol|ol|adiol)|progest|pregn|cortis|cortico|dehydroepiandro", re.I)
+HORMONE_REASON = "hormone: not a supplement, and its effects reach far beyond the gene"
+
+
+def atc_codes(cell: str) -> list[str]:
+    """The ATC codes of a library cell (';' separated)."""
+    return [part.strip() for part in (cell or "").split(";") if part.strip()]
+
+
+def is_hormone(names, codes) -> bool:
+    """True when an ATC code of a library row starts with a hormone class, or a name of the row matches the pattern of the steroid hormones."""
+    return any(code.startswith(HORMONE_ATC_PREFIXES) for code in codes) or any(HORMONE_NAME_PATTERN.search(name or "") for name in names)

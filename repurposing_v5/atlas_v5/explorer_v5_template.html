@@ -235,6 +235,10 @@ details.leftout .stack-items { display: flex; flex-direction: column; gap: 12px;
 table.t { width: 100%; border-collapse: collapse; font-size: 13.5px; }
 table.t th, table.t td { text-align: left; padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
 table.t td.wrapany { overflow-wrap: anywhere; }
+/* the treatment column of the table of tried-or-avoid pairs keeps room for a long name such as N-acetylglucosamine, which the wider columns would squeeze to a few letters,
+   and its evidence column keeps room for an identifier and the result of its check on one line */
+table.t:not(.stacked) .treat { width: 17%; min-width: 9em; }
+table.t:not(.stacked) .evid { min-width: 14.5em; }
 table.t td.nowrap, table.t th.nowrap, table.t td.nowrap .tag { white-space: nowrap; }
 table.t th { font-weight: 650; color: var(--muted); font-size: 12px; }
 table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
@@ -421,6 +425,7 @@ __FIXTURE_BANNER__
   var BASIS = {
     'graded literature': 'graded literature (titles and abstracts read by model graders)',
     'curated record of version 3': 'a curated record of version 3 of this project',
+    'curated record of version 3, records not confirmed': 'a curated record of version 3 of this project; a script could not confirm that any record it cites names this gene or its disorder, so the row keeps its place on the strength of the curated entry alone',
     'both': 'graded literature and a curated record of version 3'
   };
   var KIND = {
@@ -467,10 +472,11 @@ __FIXTURE_BANNER__
     'inconclusive (power)': ['caution', 'Fewer than ' + P.low_power_covered + ' covered true treatments: too few to judge.']
   };
   var CHECK = {
-    'checked': ['ok', 'The identifier resolves and the title matches the record.'],
-    'title mismatch': ['bad', 'The identifier resolves but the title does not match what is stored.'],
-    'not found': ['bad', 'The identifier could not be found.'],
-    'retracted': ['bad', 'The record has been retracted.']
+    'checked': ['ok', 'A script found the record, and its title or abstract names the gene or a name of its disorder. This does not show that the record says what a row claims.'],
+    'title mismatch': ['bad', 'The record exists, but its title and abstract name neither the gene nor a name of its disorder. It may use another name.'],
+    'not found': ['bad', 'The identifier could not be found in PubMed or in the trial registry.'],
+    'retracted': ['bad', 'The record is a retraction or has been retracted.'],
+    'not yet checked': ['caution', 'No script has checked this identifier and title yet, so it is not shown as checked.']
   };
   var BLOCK_NAME = { 'D': 'Block D', 'C': 'Block C', 'dev_v4': 'Development block of version 4', 'v3_B_regression': 'Block B (spent in versions 3 and 4)' };
   function blockName(b) { var k = String(b).replace(/^sealed[_ ]/i, ''); return BLOCK_NAME[k] || ('Block ' + k); }
@@ -525,11 +531,11 @@ __FIXTURE_BANNER__
     return META.allowed_hosts.indexOf(m[1]) >= 0 || (!!META.fixture_host && m[1] === META.fixture_host);
   }
   function sourceChips(tokens) {
-    if (!tokens || !tokens.length) return '<p class="muted">No checked source is listed for this row.</p>';
+    if (!tokens || !tokens.length) return '<p class="muted">No cited source is listed for this row.</p>';
     return '<div class="srcs">' + tokens.map(function (t) {
       var ref = REFS[t], src = ref && srcByKey[ref.key], extra = '';
       var fixture = !!META.fixture_host && ref && ref.url && ref.url.indexOf('//' + META.fixture_host + '/') > 0;
-      if (src && src.check_result !== 'checked') extra += ' ' + tag(src.check_result, 'bad', (CHECK[src.check_result] || ['', ''])[1]);
+      if (src) extra += ' ' + tag(src.check_result, (CHECK[src.check_result] || ['bad', ''])[0], (CHECK[src.check_result] || ['', ''])[1]);
       if (fixture) extra += ' ' + tag('fixture', 'fx', 'A made-up identifier of the fixture. The link goes nowhere.');
       var title = src && src.title ? src.title + (src.year ? ' (' + src.year + ')' : '') : '';
       if (ref && ref.url && urlAllowed(ref.url)) {
@@ -589,7 +595,7 @@ __FIXTURE_BANNER__
       '<div><dt>Variants concerned</dt><dd>' + (r.variants_concerned ? esc(r.variants_concerned) : 'Not stated in the record') + '</dd></div>' +
       '<div><dt>Aimed at</dt><dd>' + esc(SCOPE[r.scope] || r.scope) + '</dd></div>' +
       '<div><dt>Basis</dt><dd>' + esc(cap(BASIS[r.evidence_basis] || r.evidence_basis)) + '</dd></div></dl></div>' +
-      '<div class="blk"><h5>Checked sources</h5>' + sourceChips(r.evidence_records) + '</div>' +
+      '<div class="blk"><h5>Cited sources</h5>' + sourceChips(r.evidence_records) + '</div>' +
       '<div class="blk"><h5>Quote that a script found in the record (at most ' + P.quote_words + ' words)</h5>' +
       (r.evidence_quote ? '<blockquote class="quote">&ldquo;' + esc(r.evidence_quote) + '&rdquo;</blockquote>' : '<p class="muted">No quote is stored for this row.</p>') + '</div>';
   }
@@ -626,7 +632,7 @@ __FIXTURE_BANNER__
     return '<div class="avoid-item" data-reason="' + esc(a.reason_type) + '"><div class="top"><h3>' + esc(a.intervention) + '</h3>' + tag(a.reason_type, w[0]) + '</div>' +
       '<p>' + esc(a.note) + '</p><p class="small muted">' + esc(w[1]) + '</p>' +
       (a.evidence_quote ? '<blockquote class="quote">&ldquo;' + esc(a.evidence_quote) + '&rdquo;</blockquote>' : '') +
-      '<div class="blk"><h5>Checked sources</h5>' + sourceChips(a.evidence_records) + '</div>' +
+      '<div class="blk"><h5>Cited sources</h5>' + sourceChips(a.evidence_records) + '</div>' +
       '<p class="small muted">Identifier in the libraries: <span class="mono">' + esc(a.library_id) + '</span>. ' + esc(HYP) + '</p></div>';
   }
 
@@ -706,7 +712,7 @@ __FIXTURE_BANNER__
     h += '<div class="cols2"><div class="card"><h2>What this page is</h2><ul class="clean">' +
       '<li><b>A list for each gene and disease form.</b> Evidence does not transfer between forms (recessive, dominant, somatic, X-linked or not resolved), so the unit is a gene and one form of its disease.</li>' +
       '<li><b>Three groups in a fixed order, and a separate block.</b> Group 1 was used in patients, group 2 worked in a laboratory model, group 3 is predicted by a rule. The block for symptoms is kept apart.</li>' +
-      '<li><b>Every row shows its evidence.</b> Evidence level and study design in words, the checked sources as links, a short quote, a safety grade and the limits of the row.</li></ul></div>' +
+      '<li><b>Every row shows its evidence.</b> Evidence level and study design in words, the cited sources as links with the result of their check, a short quote, a safety grade and the limits of the row.</li></ul></div>' +
       '<div class="card trust"><h2>What this page is not</h2><ul class="clean">' +
       '<li><b>Not medical advice and not a recommendation.</b> No dose, route or schedule is given or implied.</li>' +
       '<li><b>Not a test in CDG.</b> Nothing was tested at the bench by this project, in cells or in people.</li>' +
@@ -718,7 +724,7 @@ __FIXTURE_BANNER__
       kpi(f.genes_group3, 'of ' + f.n_genes, 'genes have at least one predicted lead (group 3)', 'A predicted lead comes from a rule and not from a study of CDG. Its rule has a past record on other genetic diseases, and that record is not the chance that the lead works in CDG.') +
       kpi(f.genes_no_group3, 'of ' + f.n_genes, 'genes have no predicted lead that meets the bar yet', 'The bar is a rule record of at least ' + bar + ' in 100 on other genetic diseases, or donor loading of a transporter. No lead means that no rule reached the bar, not that nothing could help.') +
       kpi(f.avoid_pairs, 'pairs', 'are on the tried-or-avoid list', 'Only harm, futility in a controlled trial and a documented mechanistic reason put a pair here, and some pairs say that evidence does not transfer between forms or that sources disagree. A pair that is not here has not been shown to be safe.') +
-      kpi(f.sources_by_check.checked || 0, 'of ' + f.sources_total, 'cited records passed the automatic check', 'The check looks at the identifier and the title only. It does not show that a record says what a row claims, and a row can still be misread.') +
+      kpi(f.sources_by_check.checked || 0, 'of ' + f.sources_total, 'cited records passed the automatic check', 'The check looks at the identifier and at whether the title or abstract names the gene or its disorder. It does not show that a record says what a row claims, and a row can still be misread.') +
       '</div></section>';
     h += '<div class="card ' + (d.none || d.notBuilt ? 'trust' : 'accent-left') + '"><h2>The blind test</h2><p>' + esc(dSentence(d)) + '</p>' +
       '<p class="small muted" style="margin-top:8px">Block D is built once, after the models are frozen, from a public database of drugs for inborn errors of metabolism, and it is scored once. <a href="#/tests">Read the test results</a>.</p></div>';
@@ -917,9 +923,9 @@ __FIXTURE_BANNER__
     document.getElementById('a-body').innerHTML = shown.length ? shown.map(function (a) {
       var w = REASON[a.reason_type] || ['', ''];
       return '<tr><td data-label="Gene and form"><div><a href="#/gene/' + encodeURIComponent(a.gene) + '/' + encodeURIComponent(a.disease_form) + '"><b>' + esc(a.gene) + '</b></a><br><span class="small muted">' + esc(a.disease_form) + '</span></div></td>' +
-        '<td data-label="Treatment" class="wrapany"><div><b>' + esc(a.intervention) + '</b><br><span class="small muted mono">' + esc(a.library_id) + '</span></div></td>' +
+        '<td data-label="Treatment" class="wrapany treat"><div><b>' + esc(a.intervention) + '</b><br><span class="small muted mono">' + esc(a.library_id) + '</span></div></td>' +
         '<td data-label="Why">' + tag(a.reason_type, w[0], w[1]) + '</td><td data-label="Note" class="wrapany">' + esc(a.note) + '</td>' +
-        '<td data-label="Evidence" class="wrapany"><div>' + (a.evidence_quote ? '<span class="small">&ldquo;' + esc(a.evidence_quote) + '&rdquo;</span>' : '') + sourceChips(a.evidence_records) + '</div></td></tr>';
+        '<td data-label="Evidence" class="wrapany evid"><div>' + (a.evidence_quote ? '<span class="small">&ldquo;' + esc(a.evidence_quote) + '&rdquo;</span>' : '') + sourceChips(a.evidence_records) + '</div></td></tr>';
     }).join('') : '<tr><td class="full" colspan="5"><b>No pair matches.</b> Clear the search or the reason.</td></tr>';
     var more = document.getElementById('a-more');
     more.hidden = rows.length <= shown.length;
@@ -936,7 +942,7 @@ __FIXTURE_BANNER__
       '<div class="card"><div class="filters"><div><label class="lab" for="a-q">Search gene, form, treatment or note</label><input id="a-q" type="search" autocomplete="off" value="' + esc(astate.q) + '" placeholder="Gene, treatment or note"></div>' +
       '<div><span class="lab" id="a-reasons-lab">Reason</span><div class="seg" id="a-reasons" role="group" aria-labelledby="a-reasons-lab"><button type="button" data-reason="">All</button>' +
       reasons.map(function (r) { return '<button type="button" data-reason="' + esc(r) + '">' + esc(cap(r)) + '</button>'; }).join('') + '</div></div><p class="small muted" id="a-msg" role="status"></p></div>' +
-      '<div class="tablewrap"><table class="t stack"><thead><tr><th class="nowrap">Gene and form</th><th>Treatment</th><th>Why</th><th>Note</th><th>Evidence</th></tr></thead><tbody id="a-body"></tbody></table></div>' +
+      '<div class="tablewrap"><table class="t stack"><thead><tr><th class="nowrap">Gene and form</th><th class="treat">Treatment</th><th>Why</th><th>Note</th><th class="evid">Evidence</th></tr></thead><tbody id="a-body"></tbody></table></div>' +
       '<div class="more" id="a-more"><button type="button">Show more</button></div></div>';
     return { name: 'avoid', nav: 'avoid', title: 'Tried or avoid', html: h, wire: wireAvoid };
   }
@@ -1073,7 +1079,7 @@ __FIXTURE_BANNER__
           '<a class="btn" href="' + esc(t.file) + '" download>Download CSV</a></li>';
       }).join('') + '</ul></div>';
     h += '<div class="card" id="sources"><h2>Cited sources and the result of the automatic check</h2><p class="small muted">' + nf(f.sources_total) + ' papers and trials are cited in the lists. ' +
-      ['checked', 'title mismatch', 'not found', 'retracted'].map(function (c) { return nf((f.sources_by_check || {})[c] || 0) + ' ' + c; }).join(', ') + '. The check looks at the identifier and the title only.</p>' +
+      ['checked', 'not yet checked', 'title mismatch', 'not found', 'retracted'].map(function (c) { return nf((f.sources_by_check || {})[c] || 0) + ' ' + c; }).join(', ') + '. The check looks at the identifier and at whether the title or abstract names the gene or its disorder.</p>' +
       '<div class="filters two" style="margin-top:12px"><div><label class="lab" for="s-q">Search identifier, title or year</label><input id="s-q" type="search" autocomplete="off" value="' + esc(sstate.q) + '" placeholder="Identifier, title or year"></div>' +
       '<div><label class="lab" for="s-check">Automatic check</label><select id="s-check"><option value="">All results</option>' + META.enums.sources.check_result.map(function (c) { return '<option value="' + esc(c) + '"' + (sstate.check === c ? ' selected' : '') + '>' + esc(cap(c)) + '</option>'; }).join('') + '</select></div>' +
       '</div><p class="small muted" id="s-msg" role="status" style="margin-bottom:12px"></p>' +
@@ -1086,7 +1092,7 @@ __FIXTURE_BANNER__
       '<li><b>The authors know textbook treatments,</b> so a rule can be shaped by what is known. Rules instead of hand-picked pairs, a freeze before any contact with block D and a list of rules written because of a known CDG answer reduce this and do not remove it.</li>' +
       '<li><b>Block D is unseen for disease and gene, not for drug.</b> It was built from a database that was last updated in 2021, and it is metabolic only, so the direct-target rules keep only block C, which is not blind.</li>' +
       '<li><b>The builder of block D could not be checked against the real file before the freeze,</b> so a misreading of its structure can lower the power of the test. A structure check stops the run before any label is written when the file is not what its schema promises.</li>' +
-      '<li><b>The automatic check of a source</b> covers the identifier and the title, and a quote must be found in the stored record. It cannot show that a row is read correctly.</li>' +
+      '<li><b>The automatic check of a source</b> covers the identifier and whether the title or abstract names the gene or its disorder, and a quote must be found in the stored record. A record that fails stays in its row, with the result of its check and a sentence that says so. The check cannot show that a row is read correctly.</li>' +
       '<li><b>Use.</b> ' + esc(META.non_commercial) + ' Tables derived from third-party databases keep the terms of those resources.</li></ul></div>';
     h += '<details class="card"><summary>Words used on this page</summary><dl class="gloss-list">' +
       '<div><dt>Lead</dt><dd>A treatment that a rule or a record points to for a gene and form. It is an idea to test in the laboratory, not a treatment.</dd></div>' +

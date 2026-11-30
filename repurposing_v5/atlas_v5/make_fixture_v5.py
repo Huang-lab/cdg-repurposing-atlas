@@ -300,7 +300,7 @@ def evidence_row(unit: dict, group: int, j: int, special: str, force_design: str
         evidence_level=level, study_design=design, direction=direction, outcome_kind=outcome, number_treated=treated,
         variants_concerned=pick(("", "c.100A>G", "c.200_201del; c.305C>T", "fixture variant set A", "c.1234_1240delinsACGTACGTACGTACGTACGTACGTACGTACGTACGT"), *key, "var"),
         scope=R.SYMPTOM_SCOPE if group == 4 else "aimed at the cause", evidence_records=records_for(*key, count=between(1, 3, *key, "nrec")), evidence_quote=fake_quote(*key),
-        evidence_basis=pick(("graded literature", "graded literature", "curated record of version 3", "both"), *key, "basis"),
+        evidence_basis=pick(("graded literature", "graded literature", "curated record of version 3", "both", "curated record of version 3, records not confirmed"), *key, "basis"),
         k1_score=pick(("", "0.0213", "0.0087", "0.1042"), *key, "k1"),
         caveats=pick(("Fixture caveat: an invented limit of this row.", "Fixture caveat: one invented limit; a second invented limit, for layout tests.", ""), *key, "cav"),
     )
@@ -517,6 +517,8 @@ def sources_rows(lists: list[dict], avoids: list[dict]) -> list[dict]:
             check = "not found"
         elif n % 71 == 0:
             check = "retracted"
+        elif n % 7 == 0:
+            check = "not yet checked"
         out.append({"record_id": ident, "record_type": kind, "title": f"Fixture record {n}: an invented title that is used only to test the page",
                     "year": str(2005 + n % 21), "check_result": check, "rows_citing": cited[token]})
     return out
@@ -603,6 +605,7 @@ def build() -> dict[str, bytes]:
     }
     for state in ("passed", "failed", "inconclusive", "could_not_be_built", "not_scored"):
         files[f"scorecards/block_d_{state}.csv"] = csv_bytes(SCORE_COLUMNS, scorecard_rows(state))
+    files["scorecards/no_rows.csv"] = csv_bytes(SCORE_COLUMNS, [])        # before any scoring run exists: the header and no row
     return files
 
 

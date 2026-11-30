@@ -44,9 +44,9 @@ One row per gene, disease form and intervention.
 | `number_treated` | Number of patients treated, where a record states it. |
 | `variants_concerned` | Variants or alleles the evidence applies to, where a record states them. |
 | `scope` | `aimed at the cause`, `aimed at a symptom in genotyped patients` or `general care` (general care is never scored). |
-| `evidence_records` | Checked identifiers, `PMID:` and `NCT:` joined by `;`. |
+| `evidence_records` | Cited identifiers, `PMID:` and `NCT:` joined by `;`. Every record stays in each row that cites it, and the sources table gives the result of its check. |
 | `evidence_quote` | A quote of at most 25 words that a script found in the record. |
-| `evidence_basis` | `graded literature`, `curated record of version 3` or `both`. |
+| `evidence_basis` | `graded literature`, `curated record of version 3`, `curated record of version 3, records not confirmed` (a curated row whose cited records all fail the script check, which keeps its place and says so) or `both`. |
 | `rule` | For group 3, the rule that produced the lead (an engine rule, a cofactor evidence kind, or `donor loading of a transporter`). |
 | `rule_family` | `supply`, `reduce`, `direct`, `indirect` or `donor loading`. |
 | `rule_track_record` | A sentence: "for other genetic diseases with a known treatment, n of N leads found by this rule were a known treatment (x percent, 95 percent interval a to b); this is the rule's past record, not the chance that this lead works in CDG". Empty for donor loading, which has no record. |
@@ -58,7 +58,7 @@ One row per gene, disease form and intervention.
 | `safety_sentences` | The fixed plain-English sentences of the reasons; no sentence is written by a model. |
 | `organ_flags` | Organs that the condition involves and that a label warning matches. |
 | `label_ids` | Identifiers of the single-substance US labels that the grade rests on, or `no US label found`. |
-| `negative_note` | Typed notes that do not move the pair to the avoid table: non-response in some patients, no effect on one organ. |
+| `negative_note` | Typed notes that do not move the pair to the avoid table: non-response in some patients, no effect on one organ, and mixed results (a source whose direction is mixed counts as benefit for the group that it earns, with this note). |
 | `conflicting_evidence` | `True` when sources disagree. |
 | `caveats` | Plain-English limits of this row. |
 | `hypothesis_statement` | The constant sentence "A hypothesis for laboratory testing, not a recommendation." |
@@ -66,14 +66,14 @@ One row per gene, disease form and intervention.
 ## `cdg_198_tried_or_avoid_v5.csv`
 
 One row per gene, disease form and intervention that was tried and did not help, may harm, or must be restricted.
-Only harm, futility in a controlled trial and a documented mechanistic reason put a pair here; conflicting evidence is its own state.
+Only harm, futility in a controlled trial and a documented mechanistic reason put a pair here; conflicting evidence is its own state, which a source of the negative type conflicting puts a pair in by itself and which typed negative evidence puts a pair in when the pair also has a benefit.
 
 | Column | Meaning |
 | --- | --- |
 | `gene`, `disease_form`, `intervention`, `library_id` | As above. |
 | `reason_type` | `harm`, `futility in a controlled trial`, `documented mechanistic reason`, `does not transfer between forms` or `conflicting evidence`. |
 | `evidence_records`, `evidence_quote` | As above. |
-| `note` | The reason in plain English, for example "galactose is restricted in this deficiency". |
+| `note` | The reason in plain English, for example "galactose is restricted in this deficiency"; a record that a script flagged adds the one fixed sentence that says so. |
 
 ## `cdg_198_per_gene_summary_v5.csv`
 
@@ -89,6 +89,8 @@ One row per gene (198 rows).
 ## `cdg_v5_method_scorecard.csv`
 
 Every model on every test block with the role of the block, from the scorer outputs only.
+Before a scoring run of block D exists the file holds its header and no row, and the explorer then says that block D has not been scored.
+A model that was not scored has no row.
 
 | Column | Meaning |
 | --- | --- |
@@ -105,8 +107,8 @@ Every paper and trial cited anywhere, with the result of the automatic check.
 | Column | Meaning |
 | --- | --- |
 | `record_id`, `record_type` | `PMID` or `NCT`. |
-| `title`, `year` | As stored. |
-| `check_result` | `checked`, `title mismatch`, `not found` or `retracted`. |
+| `title`, `year` | As the script found them, else as the lists of records checked by hand store them. |
+| `check_result` | `checked`, `title mismatch`, `not found`, `retracted` or `not yet checked`. A record is `checked` when a script found it and its title or abstract names the gene or a name of its disorder for at least one row that cites it, or when it is on a list of records checked by hand; this does not show that the record says what a row claims. A record that no script has checked yet is `not yet checked` and is never shown as `checked`. |
 | `rows_citing` | How many rows of the tables cite it. |
 
 ## Rules for every page and table

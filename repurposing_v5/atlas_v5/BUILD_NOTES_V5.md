@@ -1,0 +1,74 @@
+# Build notes of the public tables of version 5
+
+This work is for non-commercial research use only.
+Every row is a hypothesis for laboratory testing and never a recommendation or medical advice.
+This file is written by `build_atlas_v5.py` and lists the choices of the build and the counts of the tables that it wrote.
+
+## What was built
+
+The lists table has 46 rows for 29 of the 209 disease forms and 28 of the 198 genes.
+Group 1 has 13 rows, group 2 has 10, group 3 has 23 and the symptom block has 0.
+The tried-or-avoid table has 24 rows (2 conflicting evidence; 15 documented mechanistic reason; 4 futility in a controlled trial; 3 harm).
+170 genes have no row in any group and 185 genes have no predicted lead that meets the bar.
+The sources table lists 57 records: 55 checked, 2 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
+Block D is not scored yet, so the scorecard holds its header and no row.
+The graded harvest does not exist yet, so only the curated records of version 3 are used.
+
+## Choices where the spec or an input is silent
+
+Each choice is the more conservative reading.
+
+1. The sources table is named `cdg_v5_evidence_sources.csv`, as the spec and the explorer say.
+2. Evidence attaches to the form that its row names.
+   A row that names no form of a gene with several forms goes to every form of the gene, with a caveat.
+   A row whose class fits no form goes to every form, with a caveat.
+   A gene with one form takes its row without a caveat.
+3. The groups come from `groups_v5.assign`, which needs a scope.
+   A row whose scope the source leaves open takes the one scope that the other rows of its pair state.
+   A laboratory-model row of a pair that states none is read as aimed at the cause, because group 2 of the spec has no scope condition, and the row carries a caveat.
+   A patient row with no scope, in a pair that states none, is not placed in a group.
+4. The symptom block is empty from the curated records.
+   The rows of the congenital myasthenic syndrome have no study design, because the rubric does not score phenotype-level evidence.
+   The row of the seizure benchmark names a group of genes and no gene.
+5. A pair is one row.
+   A pair with typed negative evidence and benefit is a conflict and goes to the tried-or-avoid table.
+   The negative type `conflicting` is a conflict by itself: the pair goes to the tried-or-avoid table with the reason "conflicting evidence" and to no group.
+   The direction `mixed` counts as benefit for the group that it earns, and the row carries the note "mixed results"; the direction of the row is `mixed` only when every record that it rests on says so.
+   An avoid row also cites the records of the other rows of its pair that found no benefit or harm.
+   The disqualified pairs of the donor module are avoid rows with the reason "documented mechanistic reason".
+   When the evidence also makes the pair an avoid pair, one row is kept, and the reason that comes first in the order harm, documented mechanistic reason, futility, conflict wins.
+6. The reason "does not transfer between forms" is in the spec, but no rule defines when it applies, so no row has it.
+7. A predicted lead is not shown when its pair is an avoid pair, or has evidence in any group of the same gene and form.
+   An item predicted in both tracks is one row.
+8. The exclusion policy of version 4, the dictionaries of `rules_v5.py` (phosphate esters for nutrient leads only), by-products and the supply leads of genes whose enzyme degrades its substrate remove predicted leads.
+   The grade S4, and the rule "boxed warning with a matching organ", take a predicted lead out of the main list.
+   Leads that left are counted in the facts file and are not rows of the table.
+9. Each row is graded for the track of its item: a nutrient as a nutrient, a drug as a drug, and a combination of nutrients as nutrients.
+   The members of an equivalence group and the components of a combination are graded, and the worst grade with the union of the reasons is kept.
+   A metal graded as a drug still carries the hazard sentence that the layer gives it as a nutrient.
+   An item outside the libraries is S3 with a fixed sentence, the reason `NOT_GRADED` and the state "not graded" in the column of the label identifiers.
+   The notes of the safety layer (pregnancy, children, liver ranking) are not carried, because the spec has no column for them.
+   No row states an amount of a nutrient, so no row is marked as far above the intake limit.
+10. Names are those of the version 4 libraries.
+    An equivalence group has its group name (L-fucose, D-galactose, manganese), a name written in capitals is set in lower case, and `<element> atom` is the element.
+    Two different items with one name in one gene and form get their library identifier added to the name, so that the explorer finds one row per name.
+    The kind of an item is the least approved kind that its records name; an item that no record and no library describes is shown as investigational, with a caveat.
+    The number of patients treated is read from the strongest records only.
+11. A gene is established when the gene panels of the version 3 catalog rate it high evidence, and a candidate otherwise.
+12. A record identifier that is neither a PubMed nor a trial number, or is retired, is never cited.
+    The result of the check of every cited record is described in choice 16.
+    A record that no script, no mark of the evidence table and no checked list has checked is listed as `not yet checked`, the fifth word of the spec for the result of a check, and is never shown as `checked`.
+13. Block D is not scored, so the scorecard holds its header and no row, and the explorer says that block D has not been scored.
+    The file gets rows when a scoring run of block D exists, and not before.
+14. The rows of the curated truth set are shown like other evidence.
+    They are flagged in the facts file (`pairs_resting_only_on_flagged_curated_rows`), so that no test of a model can use them.
+15. Hormones are not supplements (decision of 30 Nov 2026).
+    A predicted lead is excluded from group 3, in both tracks, when an ATC code of its library row starts with G03, H01, H02 or H03, or when its name matches a steroid hormone pattern.
+    The reason is "hormone: not a supplement, and its effects reach far beyond the gene"; 6 predicted leads left under it, and the facts file lists them.
+    An evidence row of a hormone is never touched.
+16. Every cited record was looked up by `verify_cited_records_v5.py`, which sends the identifier only, and every record stays in each row that cites it, with the result of its check.
+    A record is `checked` when the script found it and its title or abstract names the gene or a name of its disorder for at least one table row that cites it, or when a checked list has it.
+    A record that nothing has checked is `not yet checked`, a record whose title and abstract name neither is `title mismatch`, and the title and year come from the script first and from the lists second.
+    A row with a record that fails the check carries a fixed sentence that says so, followed by the identifiers of the records that failed for that row, in its caveats or, for a tried-or-avoid row, in its note.
+    A row of group 1 or 2 whose records all fail keeps its place, because it is a curated row of version 3, and says so in its caveats and in its basis.
+    The check does not show that a record says what a row claims.

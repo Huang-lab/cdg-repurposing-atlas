@@ -1,0 +1,436 @@
+{
+  "block_d": {
+    "limit": "Block D holds metabolic diseases only and is unseen for disease and gene, not for drug.",
+    "scored": false,
+    "state": "block D not scored yet",
+    "statement": "block D not scored yet"
+  },
+  "built_utc": null,
+  "counts": {
+    "avoid_rows": {
+      "limit": "Pairs that were tried and did not help, may harm, or must be restricted, from the evidence tables and from the donor-loading rules; absence of a pair does not make a treatment safe.",
+      "value": 24
+    },
+    "avoid_rows_by_reason": {
+      "limit": "Pairs that were tried and did not help, may harm, or must be restricted, from the evidence tables and from the donor-loading rules; absence of a pair does not make a treatment safe.",
+      "value": {
+        "conflicting evidence": 2,
+        "documented mechanistic reason": 15,
+        "futility in a controlled trial": 4,
+        "harm": 3
+      }
+    },
+    "evidence_pairs_not_placed": {
+      "limit": "Evidence that reaches no group and no avoid entry: a patient row whose scope the source leaves open, a symptom row with no study design, no-benefit rows without a typed reason, and a registered trial with no results.",
+      "value": {
+        "no-benefit evidence without a typed negative reason": [],
+        "patient evidence with an open scope": [
+          "PGM1|PGM1-CDG|lactose|T4:03235",
+          "TMEM165|TMEM165-CDG|D-galactose|T4:11906",
+          "TMEM165|TMEM165-CDG|manganese|T4:08450"
+        ],
+        "registered trial without results": [
+          "DHDDS|DHDDS-CDG(ad)|nicotinamide mononucleotide-related intervention|name:nicotinamide mononucleotide-related intervention"
+        ],
+        "symptom evidence with no study design": [
+          "ALG14|ALG14-CDG|albuterol|T4:06882",
+          "ALG14|ALG14-CDG|pyridostigmine|T4:09562",
+          "ALG2|ALG2-CDG|albuterol|T4:06882",
+          "ALG2|ALG2-CDG|pyridostigmine|T4:09562",
+          "DPAGT1|DPAGT1-CDG|albuterol|T4:06882",
+          "DPAGT1|DPAGT1-CDG|pyridostigmine|T4:09562",
+          "GFPT1|GFPT1-CDG|albuterol|T4:06882",
+          "GFPT1|GFPT1-CDG|pyridostigmine|T4:09562",
+          "GMPPB|GMPPB-CDG|albuterol|T4:06882",
+          "GMPPB|GMPPB-CDG|pyridostigmine|T4:09562"
+        ]
+      }
+    },
+    "evidence_rows_flagged_curated": {
+      "limit": "The 33 curated treatments of version 3 are shown like other evidence and are flagged so that no test of a model can use them.",
+      "value": {
+        "from_curated_truth_set": 33,
+        "matches_curated_truth_pair": 81
+      }
+    },
+    "evidence_rows_read": {
+      "limit": "Rows of the evidence tables that were read: the curated records of version 3 and, once it exists, the graded harvest; one row can attach to several disease forms.",
+      "value": 444
+    },
+    "evidence_rows_set_aside": {
+      "limit": "Evidence rows that name no single gene of the 198, and record identifiers that are not PubMed or trial numbers or are retired; they are counted so that nothing is dropped without a trace.",
+      "value": {
+        "identifiers that are neither PMID nor NCT, or are retired (not cited)": 4,
+        "rows without a single gene of the 198": 1
+      }
+    },
+    "forms": {
+      "limit": "One entry per disease form of the version 3 rescue map; evidence does not transfer between forms.",
+      "value": 209
+    },
+    "forms_by_group": {
+      "limit": "A form is counted once per group; evidence is attached to the form that its source names.",
+      "value": {
+        "1": 12,
+        "2": 8,
+        "3": 14,
+        "4": 0
+      }
+    },
+    "forms_by_inheritance": {
+      "limit": "One entry per disease form of the version 3 rescue map; evidence does not transfer between forms.",
+      "value": {
+        "X-linked": 9,
+        "dominant": 13,
+        "not resolved": 54,
+        "recessive": 133
+      }
+    },
+    "forms_without_any_row": {
+      "limit": "A form is counted once per group; evidence is attached to the form that its source names.",
+      "value": 180
+    },
+    "genes": {
+      "limit": "The 198 genes of the version 3 CDG gene catalog; a gene is called established when the gene panels of the catalog rate it high evidence and candidate otherwise.",
+      "value": 198
+    },
+    "genes_by_group": {
+      "limit": "A gene is counted once per group; it measures what the evidence tables hold, not how well a gene is understood.",
+      "value": {
+        "1": 12,
+        "2": 8,
+        "3": 13,
+        "4": 0
+      }
+    },
+    "genes_by_status": {
+      "limit": "The 198 genes of the version 3 CDG gene catalog; a gene is called established when the gene panels of the catalog rate it high evidence and candidate otherwise.",
+      "value": {
+        "candidate": 80,
+        "established": 118
+      }
+    },
+    "genes_group2_without_group1": {
+      "limit": "A gene is counted once per group; it measures what the evidence tables hold, not how well a gene is understood.",
+      "value": 8
+    },
+    "genes_with_avoid_rows": {
+      "limit": "Pairs that were tried and did not help, may harm, or must be restricted, from the evidence tables and from the donor-loading rules; absence of a pair does not make a treatment safe.",
+      "value": 18
+    },
+    "genes_without_any_row": {
+      "limit": "No row in any of the four groups; this says that nothing meeting the rules is on record in these tables, not that nothing exists.",
+      "value": 170
+    },
+    "genes_without_group3": {
+      "limit": "A gene is counted once per group; it measures what the evidence tables hold, not how well a gene is understood.",
+      "value": 185
+    },
+    "group3_by_rule_family": {
+      "limit": "Leads of the frozen ranker that block D tests, after the display policy; the rule record is a past record on other diseases and not the chance that a lead works in CDG.",
+      "value": {
+        "direct": 1,
+        "donor loading": 4,
+        "indirect": 3,
+        "supply": 15
+      }
+    },
+    "group3_donor_loading_rows": {
+      "limit": "Leads of the frozen ranker that block D tests, after the display policy; the rule record is a past record on other diseases and not the chance that a lead works in CDG.",
+      "value": 4
+    },
+    "group3_untested_rule_rows": {
+      "limit": "Leads of the frozen ranker that block D tests, after the display policy; the rule record is a past record on other diseases and not the chance that a lead works in CDG.",
+      "value": 0
+    },
+    "names_made_distinct": {
+      "limit": "Two different items that a reader would call by one name in one gene and form; the later one gets its library identifier added to its name.",
+      "value": 0
+    },
+    "pairs_resting_only_on_flagged_curated_rows": {
+      "limit": "The 33 curated treatments of version 3 are shown like other evidence and are flagged so that no test of a model can use them.",
+      "value": [
+        "CAD|CAD-CDG|T4:02088",
+        "DHDDS|DHDDS-CDG(ad)|T4:10746",
+        "DPAGT1|DPAGT1-CDG|T4:11721",
+        "FKRP|FKRP-CDG|T4:03467",
+        "G6PC3|G6PC3-CDG|T4:07432",
+        "GFUS|GFUS-CDG|T4:09867",
+        "MAN1B1|MAN1B1-CDG|T4:03473",
+        "MPI|MPI-CDG|T4:11907",
+        "NGLY1|NGLY1-CDDG|T4:11708",
+        "NGLY1|NGLY1-CDDG|T4:13721",
+        "NUS1|NUS1-CDG(ad)|T4:07487",
+        "PGM1|PGM1-CDG|T4:11906",
+        "PIGM|PIGM-CDG|T4:11284",
+        "PMM2|PMM2-CDG|T4:07794",
+        "SLC35A2|SLC35A2-CDG|T4:11906",
+        "SLC35C1|SLC35C1-CDG|T4:09867",
+        "SLC37A4|SLC37A4-CDG(ar)|T4:07432",
+        "SLC39A8|SLC39A8-CDG|T4:08450",
+        "SLC39A8|SLC39A8-CDG|T4:08450+T4:11906+T4:02088",
+        "SRD5A3|SRD5A3-CDG|T4:12593",
+        "TMEM165|TMEM165-CDG|T4:08450+T4:11906"
+      ]
+    },
+    "predicted_leads_excluded": {
+      "limit": "Shown leads of the frozen ranker that the exclusion policy removed before any row was made, with the reason; a hormone is never offered as a supplement, whatever the ranker says.",
+      "value": [
+        {
+          "gene": "SLC35A2",
+          "item": "D-galactose",
+          "library_id": "T4:11906",
+          "reason": "approved only through a skeleton match",
+          "track": "drug"
+        },
+        {
+          "gene": "SLC35D1",
+          "item": "D-galactose",
+          "library_id": "T4:11906",
+          "reason": "approved only through a skeleton match",
+          "track": "drug"
+        },
+        {
+          "gene": "SRD5A3",
+          "item": "dehydroepiandrosterone",
+          "library_id": "T4:02511",
+          "reason": "hormone: not a supplement, and its effects reach far beyond the gene",
+          "track": "drug"
+        },
+        {
+          "gene": "SRD5A3",
+          "item": "progesterone",
+          "library_id": "T4:09320",
+          "reason": "hormone: not a supplement, and its effects reach far beyond the gene",
+          "track": "drug"
+        },
+        {
+          "gene": "SRD5A3",
+          "item": "4-androstene-3,17-dione",
+          "library_id": "T4:00095",
+          "reason": "hormone: not a supplement, and its effects reach far beyond the gene",
+          "track": "nutrient"
+        },
+        {
+          "gene": "SRD5A3",
+          "item": "5-alpha-dihydrotestosterone",
+          "library_id": "T4:07297",
+          "reason": "hormone: not a supplement, and its effects reach far beyond the gene",
+          "track": "nutrient"
+        },
+        {
+          "gene": "SRD5A3",
+          "item": "5alpha-androstane-3,17-dione",
+          "library_id": "T4:09105",
+          "reason": "hormone: not a supplement, and its effects reach far beyond the gene",
+          "track": "nutrient"
+        },
+        {
+          "gene": "SRD5A3",
+          "item": "testosterone",
+          "library_id": "T4:06691",
+          "reason": "hormone: not a supplement, and its effects reach far beyond the gene",
+          "track": "nutrient"
+        },
+        {
+          "gene": "GALE",
+          "item": "lactose-6-phosphate",
+          "library_id": "T4:04395",
+          "reason": "not a supplementable nutrient (version 4 list)",
+          "track": "nutrient"
+        },
+        {
+          "gene": "PGM1",
+          "item": "glucose-1,6-bisphosphate",
+          "library_id": "T4:09576",
+          "reason": "not a supplementable nutrient (version 4 list)",
+          "track": "nutrient"
+        },
+        {
+          "gene": "PGM1",
+          "item": "lactose-6-phosphate",
+          "library_id": "T4:04395",
+          "reason": "not a supplementable nutrient (version 4 list)",
+          "track": "nutrient"
+        },
+        {
+          "gene": "GALE",
+          "item": "galactosylglycerol",
+          "library_id": "T4:06977",
+          "reason": "not absorbed",
+          "track": "nutrient"
+        },
+        {
+          "gene": "GALE",
+          "item": "lactose",
+          "library_id": "T4:03235",
+          "reason": "not absorbed",
+          "track": "nutrient"
+        },
+        {
+          "gene": "GFPT1",
+          "item": "chitobiose",
+          "library_id": "T4:01237",
+          "reason": "not absorbed",
+          "track": "nutrient"
+        },
+        {
+          "gene": "GNPNAT1",
+          "item": "chitobiose",
+          "library_id": "T4:01237",
+          "reason": "not absorbed",
+          "track": "nutrient"
+        },
+        {
+          "gene": "PGM1",
+          "item": "galactosylglycerol",
+          "library_id": "T4:06977",
+          "reason": "not absorbed",
+          "track": "nutrient"
+        },
+        {
+          "gene": "PGM1",
+          "item": "lactose",
+          "library_id": "T4:03235",
+          "reason": "not absorbed",
+          "track": "nutrient"
+        },
+        {
+          "gene": "NANS",
+          "item": "pep",
+          "library_id": "T4:02111",
+          "reason": "phosphate ester, not taken up as such",
+          "track": "nutrient"
+        }
+      ]
+    },
+    "predicted_left_out_of_main_list": {
+      "limit": "Leads of the frozen ranker that block D tests, after the display policy; the rule record is a past record on other diseases and not the chance that a lead works in CDG.",
+      "value": []
+    },
+    "predicted_stages": {
+      "limit": "Leads of the frozen ranker that block D tests, after the display policy; the rule record is a past record on other diseases and not the chance that a lead works in CDG.",
+      "value": {
+        "candidates (gene, form, track, item)": 27,
+        "dropped: the item has evidence in a group of the same gene and form": 3,
+        "dropped: the pair is a tried-or-avoid pair of the same gene and form": 1,
+        "excluded: approved only through a skeleton match": 2,
+        "excluded: hormone: not a supplement, and its effects reach far beyond the gene": 6,
+        "excluded: not a supplementable nutrient (version 4 list)": 3,
+        "excluded: not absorbed": 6,
+        "excluded: phosphate ester, not taken up as such": 1,
+        "shown predicted rows (gene, track, item)": 44
+      }
+    },
+    "record_checks": {
+      "limit": "The script looks at the identifier and at whether the title or abstract names the gene or a name of its disorder; it does not show that a record says what a row claims, and a flagged record may use another name.",
+      "value": {
+        "records_checked": 55,
+        "records_flagged": 2,
+        "records_not_found": 0,
+        "records_not_yet_checked": 0,
+        "records_retracted": 0,
+        "rows_with_a_flagged_record": 3
+      }
+    },
+    "rows_by_group": {
+      "limit": "Counts treatments on record in the evidence tables of this version (curated records of version 3, and the graded harvest once it exists); a gene with no row may simply be unstudied here.",
+      "value": {
+        "1": 13,
+        "2": 10,
+        "3": 23,
+        "4": 0
+      }
+    },
+    "rows_by_table": {
+      "limit": "The number of rows of each table of this build; the sources table has one row for each record that the other tables cite.",
+      "value": {
+        "cdg_198_per_gene_summary_v5.csv": 198,
+        "cdg_198_treatment_hypotheses_v5.csv": 46,
+        "cdg_198_tried_or_avoid_v5.csv": 24,
+        "cdg_v5_evidence_sources.csv": 57,
+        "cdg_v5_method_scorecard.csv": 0
+      }
+    },
+    "rows_whose_records_all_fail_the_check": {
+      "limit": "The script looks at the identifier and at whether the title or abstract names the gene or a name of its disorder; it does not show that a record says what a row claims, and a flagged record may use another name.",
+      "value": []
+    },
+    "safety_grades_by_group": {
+      "limit": "A grade summarises label-level information from US labels and public tables; it is not a clinical assessment, implies no dose and never shows that anything is safe.",
+      "value": {
+        "1": {
+          "S3": 13
+        },
+        "2": {
+          "S2": 1,
+          "S3": 9
+        },
+        "3": {
+          "S2": 1,
+          "S3": 22
+        },
+        "4": {}
+      }
+    },
+    "sources_by_check_result": {
+      "limit": "A record is checked only when a script found it and its title or abstract names the gene or its disorder, or when it is on a list of records checked by hand; the others are listed as not yet checked, flagged or not found.",
+      "value": {
+        "checked": 55,
+        "title mismatch": 2
+      }
+    },
+    "sources_cited": {
+      "limit": "A record is checked only when a script found it and its title or abstract names the gene or its disorder, or when it is on a list of records checked by hand; the others are listed as not yet checked, flagged or not found.",
+      "value": 57
+    }
+  },
+  "evidence_sources_used": [
+    {
+      "basis": "curated record of version 3",
+      "name": "evidence_v3_consolidated_v5.csv.gz",
+      "path": "repurposing_v5/evidence/evidence_v3_consolidated_v5.csv.gz",
+      "rows": 436,
+      "sha256": "c811811879f8b188f2dc10793aefec1e2901fb20a77713fd9bd911e873de4839",
+      "what": "curated records of version 3"
+    },
+    {
+      "basis": "curated record of version 3",
+      "name": "curated_additions_v5.csv",
+      "path": "repurposing_v5/evidence/curated_additions_v5.csv",
+      "rows": 8,
+      "sha256": "c184b9a9b38d7949cc3bbc75fa8fee96d1598e8a9cf74734aeda9b34d9de2958",
+      "what": "curated additions of version 5, checked against their abstracts on 30 Nov 2026"
+    }
+  ],
+  "graded_harvest": {
+    "file": "repurposing_v5/evidence/evidence_graded_v5.csv.gz",
+    "statement": "The graded harvest does not exist yet, so only the curated records of version 3 are used.",
+    "used": false
+  },
+  "hypothesis_statement": "A hypothesis for laboratory testing, not a recommendation.",
+  "non_commercial_notice": "This work is for non-commercial research use only.",
+  "tables": {
+    "cdg_198_per_gene_summary_v5.csv": {
+      "rows": 198,
+      "sha256": "570797154d2766bdb49c746897b630139ca7edda3d8c528ba949ca9417be4894"
+    },
+    "cdg_198_treatment_hypotheses_v5.csv": {
+      "rows": 46,
+      "sha256": "7cb169f86d8afdc076a75532b4f30327e1004b3a3c74d2190879880004be8933"
+    },
+    "cdg_198_tried_or_avoid_v5.csv": {
+      "rows": 24,
+      "sha256": "6bc144bfd1e14f1788856d411c66521d431eb3f46790f8dec572d67d68082c59"
+    },
+    "cdg_v5_evidence_sources.csv": {
+      "rows": 57,
+      "sha256": "cc4f61a3705797d0e79eb8c5b83eff67c720ed61a49ffa384d88a4cbcf6db18a"
+    },
+    "cdg_v5_method_scorecard.csv": {
+      "rows": 0,
+      "sha256": "3b7f70f58ccc4579282f0236785bca17637009ba975d26911fec77c1d90717ef"
+    }
+  },
+  "version": "5"
+}

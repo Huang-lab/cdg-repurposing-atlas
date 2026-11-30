@@ -286,6 +286,7 @@ def test_the_fixture_scorecards_cover_block_d_passed_failed_inconclusive_not_bui
     assert {r["verdict"] for r in block_d("inconclusive")} == {"inconclusive (power)"}
     assert {r["verdict"] for r in block_d("could_not_be_built")} == {R.COULD_NOT_BE_BUILT} and all(not r["covered"] for r in block_d("could_not_be_built"))
     assert block_d("not_scored") == []
+    assert R.load_tables(R.FIXTURES, R.FIXTURES / "scorecards" / "no_rows.csv")["scorecard"].rows == [], "a scorecard with its header and no row"
     assert {r["block_role"] for r in R.load_tables(R.FIXTURES)["scorecard"].rows} == set(R.ENUMS["scorecard"]["block_role"])
 
 
@@ -440,7 +441,7 @@ def test_an_invalid_enumerated_value_is_named_with_its_place_and_the_words_that_
         message = damage(folder, "lists", lambda h, rs, c=column, v=value: rs[3].update({c: v}))
         assert f"line 5, column '{column}': '{value}' is not one of: {allowed}" in message, message
     assert "is not one of: harm, futility in a controlled trial" in damage(folder, "avoid", lambda h, rs: rs[0].update(reason_type="unsafe"))
-    assert "is not one of: checked, title mismatch, not found, retracted" in damage(folder, "sources", lambda h, rs: rs[0].update(check_result="ok"))
+    assert "is not one of: checked, title mismatch, not found, retracted, not yet checked" in damage(folder, "sources", lambda h, rs: rs[0].update(check_result="ok"))
     assert "is not one of: validated, validated on the secondary endpoint" in damage(folder, "scorecard", lambda h, rs: rs[0].update(verdict="great"))
     assert "is not one of: training, used before, blind" in damage(folder, "scorecard", lambda h, rs: rs[0].update(block_role="test"))
 
@@ -506,6 +507,29 @@ def test_counts_that_a_table_writer_turned_into_floats_are_still_whole_numbers(f
     assert all(isinstance(r["rank_in_group"], int) for r in data["rows"]) and any(isinstance(r["number_treated"], int) for r in data["rows"])
     assert all(isinstance(s["rows_citing"], int) for s in data["sources"]) and all(isinstance(g["n_group1"], int) for g in data["genes"])
     assert "'1.5' is not a whole number" in damage(folder, "lists", lambda h, rs: pick(rs, group="1").update(number_treated="1.5"))
+
+
+def test_a_scorecard_with_its_header_and_no_row_is_accepted_and_the_page_then_says_that_block_d_is_not_scored(folder, tmp_path):
+    """Before a scoring run of block D exists the file holds its header and no row (the spec says so); the explorer must then load it, copy it and carry an empty scorecard."""
+    path = folder / R.FILES["scorecard"]
+    header, rows = csv_rows(path)
+    assert header == R.COLUMNS["scorecard"] and rows, "the fixture scorecard has rows"
+    write_rows(path, header, [])
+    assert path.read_bytes() == (",".join(R.COLUMNS["scorecard"]) + "\n").encode("utf-8")
+    assert R.load_tables(folder)["scorecard"].rows == []
+    out = tmp_path / "no_rows"
+    assert R.main(["--tables", str(folder), "--out", str(out)]) == 0
+    page = read(out / OUTPUT)
+    data = data_of(page)
+    assert data["scorecard"] == [] and data["meta"]["files"]["scorecard"]["columns"] == R.COLUMNS["scorecard"]
+    assert (out / R.FILES["scorecard"]).read_bytes() == path.read_bytes()
+    # the page reads "no row of the blind block" as "not scored", in the one sentence the home page and the methods page share and in the card of the tests page
+    assert "block D has not been scored yet" in page and 'data-state="none"' in page and "Block D has not been scored" in page
+    # a file with no header at all is still refused: the header is the contract
+    path.write_bytes(b"")
+    with pytest.raises(R.ContractError) as err:
+        R.load_tables(folder)
+    assert "the file is empty" in str(err.value)
 
 
 def test_a_scorecard_row_without_a_rank_figure_is_shown_as_not_given_and_a_wrong_figure_is_refused(folder, tmp_path):
@@ -728,6 +752,17 @@ def test_every_enumerated_word_has_a_plain_reading_in_the_template():
         assert f"'{word}'" in template, word
     for verdict in R.VERDICTS:
         assert verdict.split(" (")[0] in template, verdict
+
+
+def test_only_a_checked_record_gets_the_ok_mark_and_every_other_result_is_shown_flagged_next_to_its_record():
+    template = read(TEMPLATE)
+    block = section(template, "var CHECK = {", "var BLOCK_NAME")
+    marks = dict(re.findall(r"'([a-z ]+)': \['(ok|bad|caution)'", block))
+    assert marks == {"checked": "ok", "title mismatch": "bad", "not found": "bad", "retracted": "bad", "not yet checked": "caution"}, "the ok mark belongs to the result checked alone"
+    chips = section(template, "function sourceChips(tokens) {", "/* ---------- pieces of a row ---------- */")
+    assert "!== 'checked'" not in chips and "CHECK[src.check_result]" in chips, "every cited record carries the mark of its own result, so none stands unmarked as if it were checked"
+    assert "<h5>Checked sources</h5>" not in template and template.count("<h5>Cited sources</h5>") == 2, "a list of cited records is not called checked: some of them are flagged or not yet checked"
+    assert "name neither the gene nor a name of its disorder" in block and "so it is not shown as checked" in block, "the glosses say what a flagged record and a record that nothing checked mean"
 
 
 def test_the_non_commercial_statement_and_the_hypothesis_sentence_are_where_a_reader_starts_and_ends(html):

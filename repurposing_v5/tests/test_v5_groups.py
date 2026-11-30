@@ -1,4 +1,5 @@
-"""From evidence rows to groups: typed negative evidence moves a pair to the avoid table, notes move nothing, evidence does not cross forms.
+"""From evidence rows to groups: typed negative evidence moves a pair to the avoid table, the negative type `conflicting` is a conflict by itself, the direction `mixed` counts as benefit
+with a note, notes move nothing, evidence does not cross forms.
 
 Run from the repository root: repurposing_v5/.venv/bin/python -I -m pytest -q repurposing_v5/tests
 """
@@ -46,6 +47,49 @@ def test_a_conflict_is_its_own_state_in_the_avoid_table_and_in_no_group():
     rows = [row("x", "case report or small series", level=4), row("x", "trial with results", direction="no benefit", negative="futility in a controlled trial", level=5)]
     out = G.assign(rows)
     assert out["group1"] == [] and [(e["intervention_key"], e["reason_type"]) for e in out["avoid"]] == [("x", "conflicting evidence")]
+
+
+def test_the_negative_type_conflicting_puts_the_pair_in_the_conflict_state_by_itself_and_in_no_group():
+    alone = [row("c", "case report or small series", negative="conflicting", level=4)]
+    out = G.assign(alone)
+    assert out["group1"] == [] and out["group2"] == [] and [(e["intervention_key"], e["reason_type"], e["record_ids"]) for e in out["avoid"]] == [("c", "conflicting evidence", "PMID:1")]
+    state = G.classify(alone)
+    assert state["state"] == "conflict" and state["reason_type"] == "conflicting evidence" and state["supporting"] == alone
+    # whatever the other rows of the pair say, and whatever the design of the row that carries the type
+    for others in ([row("c", "trial with results", level=5, records="NCT:7")], [row("c", "patient cells or disease model", level=3, records="PMID:3")], []):
+        rows = [row("c", "mechanism only", direction="mixed", negative="conflicting", level=2, records="PMID:2"), *others]
+        out = G.assign(rows)
+        assert [e["reason_type"] for e in out["avoid"]] == ["conflicting evidence"] and out["group1"] == [] and out["group2"] == [], others
+    # a pair of another item is untouched, and a row that is both typed and conflicting is counted once
+    twice = [row("t", "case report or small series", direction="harm", negative="conflicting", records="PMID:4"), row("u", "case report or small series")]
+    state = G.classify([twice[0]])
+    assert state["state"] == "conflict" and state["supporting"] == [twice[0]], "one row, listed once"
+    out = G.assign(twice)
+    assert [e["intervention_key"] for e in out["avoid"]] == ["t"] and [e["intervention_key"] for e in out["group1"]] == ["u"]
+    assert G.drop_predicted_that_are_avoided([{"gene": "GENE1", "form": "GENE1-CDG", "intervention_key": "c"}], G.assign(alone)["avoid"]) == [], "a conflict keeps the lead out of group 3"
+
+
+def test_the_direction_mixed_counts_as_benefit_for_the_group_it_earns_and_the_row_carries_a_note():
+    assert G.BENEFIT == ("benefit", "mixed") and G.MIXED_NOTE == "mixed results"
+    rows = [row("a", "case report or small series", direction="mixed"), row("b", "patient cells or disease model", direction="mixed", level=3), row("c", "cohort of 5 or more", direction="mixed", scope=G.SYMPTOM),
+            row("d", "mechanism only", direction="mixed", level=2), row("e", "review or hypothesis", direction="mixed", level=1), row("f", "trial with results", direction="no benefit", level=5)]
+    out = G.assign(rows)
+    assert [e["intervention_key"] for e in out["group1"]] == ["a"] and [e["intervention_key"] for e in out["group2"]] == ["b"] and [e["intervention_key"] for e in out["block4"]] == ["c"]
+    assert [e["notes"] for e in out["group1"] + out["group2"] + out["block4"]] == ["mixed results"] * 3 and out["avoid"] == [], "mixed earns a group, with the note"
+    # a pair with a benefit row and a mixed row is in the group of its best evidence, with the note; the note comes only from rows that the group rests on
+    both = [row("p", "case report or small series", direction="benefit", level=4), row("p", "case report or small series", direction="mixed", level=4, records="PMID:2")]
+    assert G.classify(both)["notes"] == ["mixed results"] and G.assign(both)["group1"][0]["record_ids"] == "PMID:1;PMID:2"
+    unrelated = [row("q", "case report or small series", direction="benefit"), row("q", "mechanism only", direction="mixed", level=2)]
+    assert G.classify(unrelated)["notes"] == [], "a mixed row that earns nothing adds no note"
+    # the notes are sorted, and the note kinds of the spec stay what they were
+    both_notes = [row("r", "case report or small series", direction="mixed", negative="non-response in some patients")]
+    assert G.assign(both_notes)["group1"][0]["notes"] == "mixed results;non-response in some patients"
+    # mixed counts as benefit, so with typed negative evidence it is a conflict and in no group
+    typed = [row("s", "case report or small series", direction="mixed", negative="futility in a controlled trial")]
+    state = G.classify(typed)
+    assert state["state"] == "conflict" and G.assign(typed)["group1"] == []
+    separate = [row("v", "case report or small series", direction="mixed"), row("v", "trial with results", direction="no benefit", negative="harm", level=5)]
+    assert [e["reason_type"] for e in G.assign(separate)["avoid"]] == ["conflicting evidence"]
 
 
 def test_evidence_does_not_cross_disease_forms():

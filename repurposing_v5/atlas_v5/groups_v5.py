@@ -7,8 +7,10 @@ An evidence row is one (record, intervention) extraction for a gene and a diseas
   benefit reported, and no typed negative evidence;
 - group 2: worked in a laboratory model of this condition (patient cells or a disease model), aimed at the cause, benefit reported, and no typed negative evidence;
 - block 4: aimed at a symptom, reported in genotyped patients with benefit;
+- the direction `mixed` counts as benefit for the group that it earns, and the row then carries the note `mixed results`;
 - tried or avoid: only harm, futility in a controlled trial and a documented mechanistic reason (typed negative evidence); where such a row meets a benefit row of the
   same pair the pair is a conflict, which is its own state, is in the tried-or-avoid table as `conflicting evidence` and is in no group;
+  the negative type `conflicting` is a conflict by itself, whatever the other rows of the pair say;
 - notes only: non-response in some patients and no effect on one organ stay notes on the row and move nothing.
 Evidence does not cross disease forms: rows of another form never support a pair. A class rule never deletes an evidence row: the safety grade is applied elsewhere and
 only to predicted rows. Predicted rows that match a tried-or-avoid pair of the same gene and form are dropped from group 3.
@@ -23,7 +25,10 @@ AVOID_KINDS = ("harm", "futility in a controlled trial", "documented mechanistic
 NOTE_KINDS = ("non-response in some patients", "no effect on one organ")
 CAUSE = "aimed at the cause"
 SYMPTOM = "aimed at a symptom in genotyped patients"
-BENEFIT = ("benefit",)
+CONFLICTING = "conflicting"              # a negative type that puts the pair in the conflict state by itself
+MIXED = "mixed"                          # a direction that counts as benefit for the group that it earns
+MIXED_NOTE = "mixed results"             # the note that such a row carries
+BENEFIT = ("benefit", MIXED)
 
 
 def _level(row: dict) -> int:
@@ -42,25 +47,37 @@ def pool(rows: list[dict]) -> dict[tuple[str, str, str], list[dict]]:
     return pooled
 
 
+def _once(rows: list[dict]) -> list[dict]:
+    """The rows in their order, each row once (a row can be typed and a benefit at the same time)."""
+    seen: set[int] = set()
+    return [r for r in rows if not (id(r) in seen or seen.add(id(r)))]
+
+
 def classify(pair_rows: list[dict]) -> dict:
-    """The state of one gene, form and intervention: its group (1, 2 or 4), `avoid` with its reason, `conflict`, or `none`, with the evidence it rests on."""
+    """The state of one gene, form and intervention: its group (1, 2 or 4), `avoid` with its reason, `conflict`, or `none`, with the evidence it rests on.
+
+    The notes of the state are the note kinds of its rows, and `mixed results` when a row that the state rests on has the direction `mixed`."""
     typed = [r for r in pair_rows if r.get("negative_evidence_type") in AVOID_KINDS or r.get("direction") == "harm"]
-    notes = sorted({r["negative_evidence_type"] for r in pair_rows if r.get("negative_evidence_type") in NOTE_KINDS})
+    conflicting = [r for r in pair_rows if r.get("negative_evidence_type") == CONFLICTING]
+    notes = {r["negative_evidence_type"] for r in pair_rows if r.get("negative_evidence_type") in NOTE_KINDS}
     patient = [r for r in pair_rows if r.get("design") in PATIENT_DESIGNS and r.get("scope") == CAUSE and r.get("direction") in BENEFIT]
     model = [r for r in pair_rows if r.get("design") in MODEL_DESIGNS and r.get("scope") == CAUSE and r.get("direction") in BENEFIT]
     symptom = [r for r in pair_rows if r.get("design") in PATIENT_DESIGNS and r.get("scope") == SYMPTOM and r.get("direction") in BENEFIT]
     benefit_rows = patient + model + symptom
-    if typed and benefit_rows:
-        reason = "conflicting evidence"
-        return {"state": "conflict", "reason_type": reason, "supporting": typed + benefit_rows, "notes": notes}
+
+    def result(state: dict) -> dict:
+        mixed = {MIXED_NOTE} if any(r.get("direction") == MIXED for r in state["supporting"]) else set()
+        return {**state, "notes": sorted(notes | mixed)}
+    if conflicting or (typed and benefit_rows):
+        return result({"state": "conflict", "reason_type": "conflicting evidence", "supporting": _once(conflicting + typed + benefit_rows)})
     if typed:
         kinds = [r.get("negative_evidence_type") for r in typed if r.get("negative_evidence_type") in AVOID_KINDS] or ["harm"]
         reason = sorted(set(kinds), key=AVOID_KINDS.index)[0]
-        return {"state": "avoid", "reason_type": reason, "supporting": typed, "notes": notes}
+        return result({"state": "avoid", "reason_type": reason, "supporting": typed})
     for group, supporting in ((1, patient), (2, model), (4, symptom)):
         if supporting:
-            return {"state": "group", "group": group, "supporting": supporting, "notes": notes, "e_level": max(_level(r) for r in supporting)}
-    return {"state": "none", "supporting": [], "notes": notes}
+            return result({"state": "group", "group": group, "supporting": supporting, "e_level": max(_level(r) for r in supporting)})
+    return result({"state": "none", "supporting": []})
 
 
 def assign(rows: list[dict]) -> dict[str, list[dict]]:

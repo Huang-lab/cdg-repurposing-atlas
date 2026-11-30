@@ -96,7 +96,7 @@ ENUMS = {
         "direction": ("benefit", "no benefit", "harm", "mixed", "not stated"),
         "outcome_kind": ("clinical", "biochemical", "cellular", "none"),
         "scope": ("aimed at the cause", "aimed at a symptom in genotyped patients", "general care"),
-        "evidence_basis": ("graded literature", "curated record of version 3", "both"),
+        "evidence_basis": ("graded literature", "curated record of version 3", "curated record of version 3, records not confirmed", "both"),
         "rule_family": ("supply", "reduce", "direct", "indirect", "donor loading"),
         "rule_tested": ("tested", "untested"),
         "safety_grade": ("S1", "S2", "S3", "S4"),
@@ -114,7 +114,7 @@ ENUMS = {
     },
     "sources": {
         "record_type": ("PMID", "NCT"),
-        "check_result": ("checked", "title mismatch", "not found", "retracted"),
+        "check_result": ("checked", "title mismatch", "not found", "retracted", "not yet checked"),
     },
 }
 

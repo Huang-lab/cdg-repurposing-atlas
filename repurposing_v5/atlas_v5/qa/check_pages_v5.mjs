@@ -314,7 +314,9 @@ async function behaviours(tab, page) {
   const probe = await tab.eval(`(() => { const d = JSON.parse(document.getElementById('v5data').textContent); const dec = (v) => (typeof v === 'number' ? d.strings[v] : v); const r = d.rows.find((x) => x.group === 1);
     const two = d.genes.find((g) => g.disease_forms.length > 1 && d.rows.some((x) => x.gene === g.gene));
     return { name: dec(r.intervention), gene: r.gene, withPatients: d.genes.filter((g) => g.n_group1 > 0).length, status: d.genes[0].cdg_status_of_gene, withStatus: d.genes.filter((g) => g.cdg_status_of_gene === d.genes[0].cdg_status_of_gene).length,
-      two: two ? { gene: two.gene, forms: two.disease_forms } : null, sources: d.sources.length, gene198: d.genes.length }; })()`);
+      two: two ? { gene: two.gene, forms: two.disease_forms } : null, sources: d.sources.length, gene198: d.genes.length,
+      checkWords: Object.entries(d.sources.reduce((c, s) => { c[s.check_result] = (c[s.check_result] || 0) + 1; return c; }, {})).sort((a, b) => a[1] - b[1] || (a[0] < b[0] ? -1 : 1)).map((e) => e[0]),
+      absentWords: d.meta.enums.sources.check_result.filter((c) => !d.sources.some((s) => s.check_result === c)) }; })()`);
   const set = (id, val, ev) => tab.eval(`(() => { const i = document.getElementById(${JSON.stringify(id)}); i.value = ${JSON.stringify(val)}; i.dispatchEvent(new Event(${JSON.stringify(ev)})); })()`);
   // the finder
   await tab.visit('#/genes');
@@ -381,8 +383,16 @@ async function behaviours(tab, page) {
     const after = await tab.eval("document.querySelectorAll('#s-body tr').length");
     expect(page, w, t, v, 'show more adds rows to the table of sources', after > before && after <= probe.sources, `${before} -> ${after}`);
   }
-  await set('s-check', 'retracted', 'change'); await sleep(40);
-  expect(page, w, t, v, 'the filter for the check result keeps those records only', await tab.eval("Array.from(document.querySelectorAll('#s-body tr')).every((r) => r.querySelector('.tag.bad') && r.querySelector('.tag.bad').textContent === 'retracted')"));
+  // the filter for the result of the check, tried on the rarest result that a record has (the real tables hold no retracted record, the fixture holds all five results)
+  if (probe.checkWords.length) {
+    const word = probe.checkWords[0];
+    await set('s-check', word, 'change'); await sleep(40);
+    expect(page, w, t, v, 'the filter for the check result keeps those records only', await tab.eval(`(() => { const rows = Array.from(document.querySelectorAll('#s-body tr')); return rows.length > 0 && rows.every((r) => { const c = r.querySelector('td[data-label="Automatic check"] .tag'); return c && c.textContent === ${JSON.stringify(word)}; }); })()`), word);
+  }
+  if (probe.absentWords.length) {
+    await set('s-check', probe.absentWords[0], 'change'); await sleep(40);
+    expect(page, w, t, v, 'a check result that no record has gives the message that no record matches', await tab.eval("(() => { const rows = document.querySelectorAll('#s-body tr'); return rows.length === 1 && !!rows[0].querySelector('td.full') && rows[0].textContent.startsWith('No record matches'); })()"), probe.absentWords[0]);
+  }
   await set('s-check', '', 'change');
 }
 
@@ -444,7 +454,11 @@ async function runSession(browser, pageInfo, width, theme, state) {
       if (view === 'genes') expect(page, width, theme, view, 'the finder lists all genes', must.cards === data.genes.length, String(must.cards));
       if (view.startsWith('gene-')) {
         expect(page, width, theme, view, 'groups come in order, then tried or avoid', JSON.stringify(must.groups) === JSON.stringify(['group-1', 'group-2', 'group-3', 'group-4', 'group-avoid']), JSON.stringify(must.groups));
-        if (view === 'gene-all-groups') expect(page, width, theme, view, 'every group of this gene has rows', must.items.slice(0, 4).every((n) => n > 0), JSON.stringify(must.items));
+        if (view === 'gene-all-groups') {
+          // the fixture has a gene with a row in every group; a real build may have none, and then every group of the gene with the most groups shows rows or says none found
+          if (kinds(full) === 4) expect(page, width, theme, view, 'every group of this gene has rows', must.items.slice(0, 4).every((n) => n > 0), JSON.stringify(must.items));
+          else expect(page, width, theme, view, 'every group of this gene has rows or says none found', must.items.slice(0, 4).every((n, i) => n > 0 || (must.empties[i] || '').startsWith('None found.')), JSON.stringify([must.items, must.empties]));
+        }
         if (view === 'gene-no-lead') expect(page, width, theme, view, 'every group says none found, and group 3 says no lead meets the bar yet', must.empties.slice(0, 4).every((e) => e.startsWith('None found.')) && (await tab.eval("document.querySelector('#group-3 .empty').textContent.includes('No lead meets the bar yet')")), JSON.stringify(must.empties));
         if (view === 'gene-evidence-no-lead') expect(page, width, theme, view, 'group 3 says no lead meets the bar yet', must.empties[2].includes('None found.') && (await tab.eval("document.querySelector('#group-3 .empty').textContent.includes('No lead meets the bar yet')")), JSON.stringify(must.empties));
       }
