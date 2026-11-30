@@ -303,3 +303,11 @@ An item that is above the bar for more than 100 genes of the 20,012-gene univers
 The K1 score of a flagged row is unchanged, the row stays in the table, and an evidence row for the same item and gene is never touched.
 The cut was chosen from the distribution of breadth before any record on block D was seen: it flags 5 items of the drug track and 16 of the nutrient track.
 The hit rate of flagged against other leads on block D is reported as a side analysis.
+
+### Amendment 7 (30 Nov 2026, before the freeze and before any DDIEM data row was read)
+
+The structure check of section 6.2 stops the run on a shape violation, and the shape file `ddiem.shex` lists no type besides the class of each node.
+An export made with the OWL API adds the type `owl:NamedIndividual` to every individual, and that type carries no information about a label.
+The builder therefore tolerates exactly that one extra type, and any other extra type is still a shape violation that stops the run.
+The ECO class of a procedure is read from the types of the procedure, from the types of its evidence nodes and from an exact ECO identifier in an evidence node, because the shape file has no slot for it.
+Both choices are written in `benchmark/truth_v5/BUILDER_NOTES_V5.md`, which also lists the other reading choices of the builder.

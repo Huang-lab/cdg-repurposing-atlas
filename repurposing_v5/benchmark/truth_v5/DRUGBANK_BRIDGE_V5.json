@@ -1,0 +1,56 @@
+{
+  "client": "generic-client",
+  "columns": [
+    "drugbank_id",
+    "therapeutic_id",
+    "via"
+  ],
+  "counts": {
+    "drugbank_ids": 2967,
+    "drugbank_ids_with_more_than_one_item": 974,
+    "items_with_a_drugbank_id": 4077,
+    "links_by_kind": {
+      "chebi": 342,
+      "chembl": 3721,
+      "pubchem": 2868
+    },
+    "rows": 4095
+  },
+  "downloaded_utc": "2026-11-30T19:04:50Z",
+  "files": {
+    "src1src2.txt.gz": {
+      "bytes": 76644,
+      "etag": "\"12b64-660ced57158d5\"",
+      "fetched_utc": "2026-11-30T19:04:46Z",
+      "last_modified": "Sat, 21 Nov 2026 20:02:00 GMT",
+      "pairs": 11168,
+      "sha256": "0d658f3e46127ff0ed4b64521bab9bbfbf8f432113e22f2a94b67dc8e9bbe0e1",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/chembl/UniChem/data/wholeSourceMapping/src_id1/src1src2.txt.gz"
+    },
+    "src2src22.txt.gz": {
+      "bytes": 98350,
+      "etag": "\"1802e-660ceea63f044\"",
+      "fetched_utc": "2026-11-30T19:04:50Z",
+      "last_modified": "Sat, 21 Nov 2026 20:07:52 GMT",
+      "pairs": 15310,
+      "sha256": "e0cdebafa4283ed168f4804b3c9a67e226cf352dcabce86c3f6aae930d434a4d",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/chembl/UniChem/data/wholeSourceMapping/src_id2/src2src22.txt.gz"
+    },
+    "src2src7.txt.gz": {
+      "bytes": 62555,
+      "etag": "\"f45b-660ced87a122d\"",
+      "fetched_utc": "2026-11-30T19:04:48Z",
+      "last_modified": "Sat, 21 Nov 2026 20:02:51 GMT",
+      "pairs": 10103,
+      "sha256": "84ee5a8ad317fab7a94eb247f95aa1d04e810f36aa70bfa06d226e4c77478102",
+      "url": "https://ftp.ebi.ac.uk/pub/databases/chembl/UniChem/data/wholeSourceMapping/src_id2/src2src7.txt.gz"
+    }
+  },
+  "library_sha256": {
+    "L_drug_approved_v4.csv": "ed303c9a2e5a3f230c1f0f4ac250ec2b30f66143dd1ce0f61d885e67de4967dc",
+    "L_nutr_clean_v4.csv": "7ac0c7a01f4087fb70f6c8b207e60cd986e71ccfff6c0681f65e8ca9748c4a42"
+  },
+  "service": "UniChem wholeSourceMapping tables (exact cross references of records with the same standard InChI); no question about any compound was asked",
+  "table": "drugbank_bridge_v5.csv.gz",
+  "table_sha256": "437af40fc7ec4ec17f9ce885e0d84ae6ae2627a0e6987d432a9dad98907913e7"
+}
