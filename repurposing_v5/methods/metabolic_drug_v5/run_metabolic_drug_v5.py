@@ -37,6 +37,8 @@ sys.path.insert(0, str(REPO / "repurposing_v5" / "shared"))
 from paths_v5 import check_writable  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
 from engine_common_v5 import break_ties_by_identifier, is_activator_assay, stereo_group_of  # noqa: E402
+sys.path.insert(0, str(REPO / "repurposing_v5" / "shared" / "pathway_v5"))
+from pathway_v5 import metabolism_tree_pathways  # noqa: E402
 
 
 def _out_dir(default: Path) -> Path:
@@ -544,6 +546,7 @@ def run() -> dict:
         and pw_is_met.get(pid, False)
         and not NON_METABOLIC_PW_BLOCK_RX.search(pw_name.get(pid, ""))
     }
+    metabolism_tree = metabolism_tree_pathways()
     tid_pw_freq: dict[str, int] = defaultdict(int)
     for pid in small_pws:
         for tid in pw_tids.get(pid, ()):
@@ -555,9 +558,13 @@ def run() -> dict:
         pws = sorted(pid for pid in gene_pws.get(g, ()) if pid in small_pws)
         if not pws:
             continue
-        # 1) Same tight metabolic Reactome leaf-pathway non-isoform enzyme/transporter inhibitors
+        # 1) Same tight metabolic Reactome leaf-pathway non-isoform enzyme/transporter inhibitors.
+        # Only pathways under Reactome Metabolism count here (known defect 27): the version 4 set also holds the vesicle trafficking of the
+        # N-glycosylation pathway and the transport of small molecules, which paired trafficking genes with an AMPA receptor blocker.
         partner_best: dict[str, tuple[float, str]] = {}
         for pid in pws:
+            if pid not in metabolism_tree:
+                continue
             sz = len(pw_genes[pid])
             pw_w = 1.0 / math.log2(2.0 + sz)
             for pg in sorted(pw_genes[pid]):

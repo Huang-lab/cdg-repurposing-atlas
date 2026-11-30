@@ -64,3 +64,32 @@ Top-10 hits are unchanged in every engine; mean percentile rank is unchanged; re
 | Pathway suppressor | block B | 99 | 0 | 0 | 0.0010 | 0.0010 |
 
 The audit of version 4 estimated that the top-10 hits of the target engine would fall from 7 to 5 on block B and those of the metabolic engine from 20 to 18, by dividing the factor out of the stored scores; a full rerun without the factor shows no such fall, and a fall in reciprocal rank instead.
+
+## Fault 27: the pathway-inhibitor rule read vesicle trafficking and protein modification as metabolism (metabolic engine)
+
+Version 4 called a Reactome pathway metabolic when it lies under Metabolism, under Transport of small molecules or under Post-translational protein modification.
+The third root brings the vesicle trafficking of the N-glycosylation pathway into the set (COPII and COPI transport, cargo concentration in the ER).
+The rule "an inhibitor of an enzyme or transporter in the same small pathway" therefore paired the vesicle-trafficking genes `GOSR2`, `SEC23A` and `STX5` with perampanel and topiramate, which block receptors and channels.
+That rule now counts only pathways under Reactome Metabolism (336 pathways of the 460 that version 4 used).
+The rule for approved small molecules that take part in a pathway keeps the wider set, because the protein-modification pathways hold the sugar nucleotides and the transport pathways hold the vitamins.
+`shared/pathway_v5/` holds the pinned parent and child table of Reactome release 98 (downloaded 30 Nov 2026), and a test shows that it reproduces the version 4 flag exactly (388 of 388 pathways of the version 4 table).
+
+The engine loses 2,668 of its 34,308 scored pairs in the whole universe, all of them pairs of this rule.
+12 more pairs that the rule scored are now scored by the substrate-reduction rule, which gives them a lower score.
+The 23 CDG rows that go all belong to this rule.
+No true treatment on the labels is lost.
+The ranking is unchanged: top-10 hits are 43 and 20, mean percentile rank moves in the fourth decimal (0.4232 to 0.4231), and reciprocal rank is the same.
+
+| Rule | Scored before | Scored after | True before | True after | CDG rows before | CDG rows after |
+| --- | --- | --- | --- | --- | --- | --- |
+| M1_humangem | 591 | 592 | 8 | 9 | 159 | 159 |
+| M1_reactome | 271 | 242 | 7 | 6 | 38 | 15 |
+| M2_humangem | 135 | 135 | 0 | 0 | 18 | 18 |
+| M3_approved | 175 | 175 | 42 | 42 | 19 | 19 |
+| M3_reactome | 132 | 132 | 12 | 12 | 47 | 47 |
+| All rules | 1,304 | 1,276 | 69 | 69 | 290 | 267 |
+
+| Engine | Labels | Covered | Top-10 hits before | Top-10 hits after | Mean percentile rank before | Mean percentile rank after |
+| --- | --- | --- | --- | --- | --- | --- |
+| Metabolic | development | 328 | 43 | 43 | 0.4232 | 0.4231 |
+| Metabolic | block B | 99 | 20 | 20 | 0.4001 | 0.4001 |

@@ -152,3 +152,28 @@ def test_an_engine_refuses_to_write_outside_the_package_or_its_work_folder(tmp_p
     env = {**os.environ, "CDG_V5_WORK": str(tmp_path / "work")}
     done = subprocess.run([sys.executable, "-s", str(script("target_chaperone")), "--out", str(elsewhere)], env=env, capture_output=True, text=True, cwd=REPO)
     assert done.returncode != 0 and "PermissionError" in done.stderr and not elsewhere.exists()
+
+
+# ---- Fault 27: the pathway-inhibitor rule read vesicle trafficking and protein modification as metabolism ----
+
+def test_the_pathway_inhibitor_rule_uses_only_pathways_under_reactome_metabolism(engine_outputs):
+    """Version 4 paired GOSR2, SEC23A and STX5 (COPII vesicle transport) with perampanel, an AMPA receptor blocker, through the rule for enzymes of a shared pathway."""
+    sys.path.insert(0, str(V5 / "shared" / "pathway_v5"))
+    import pathway_v5 as pw
+    hits = pd.read_csv(engine_outputs["metabolic_drug"] / "cdg198_hits.csv", dtype=str).fillna("")
+    frozen = pd.read_csv(V4 / "methods" / "metabolic_drug_v4" / "cdg198_hits.csv", dtype=str).fillna("")
+    for gene in ("GOSR2", "SEC23A", "STX5"):
+        assert {"PERAMPANEL"} <= set(frozen.loc[frozen["gene"] == gene, "drug_name"].str.upper()), f"{gene} had the lead in version 4"
+        assert not ({"PERAMPANEL", "TOPIRAMATE"} & set(hits.loc[hits["gene"] == gene, "drug_name"].str.upper())), gene
+    table = pd.read_csv(V4 / "shared" / "library_v4" / "reactome_uniprot_pathways.csv.gz", dtype=str).fillna("")
+    ids_of_name: dict[str, set[str]] = {}
+    for pid, name in zip(table["pathway_id"], table["pathway_name"]):
+        ids_of_name.setdefault(name, set()).add(pid)
+    inside = pw.metabolism_tree_pathways()
+    rows = hits[hits["layer"] == "M1_reactome_pathway_inhibitor"]
+    assert len(rows) >= 10, "the rule should still fire for genes of the Metabolism tree"
+    for detail in rows["detail"]:
+        name = detail.split("'")[1]
+        assert ids_of_name[name] <= inside, f"{name} is not under Reactome Metabolism"
+    # the rule for pathway metabolites keeps the wider set of version 4, so protein-modification pathways still give metabolite leads
+    assert (hits["layer"] == "M3_reactome_pathway_metabolite").sum() > 0
