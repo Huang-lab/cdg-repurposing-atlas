@@ -12,6 +12,10 @@ Fixes concrete gene-level biochemical defects audited in repurposing_v3 outputs:
    and the rules above already treat SRD5A3 as the dolichol-pathway enzyme, yet the "upstream inhibitor" layers of the metabolic engine
    still listed them (and 13 more drugs of the same kind) as leads.
 
+6. Corrections of 30 Nov 2026: sources that were written from memory and point to unrelated papers are replaced by sources that were checked against
+   their abstracts (checked_sources_v4.csv); a lead whose own trial found no benefit says so; and a lead that runs against established dietary
+   advice (galactose and lactose in GALE and GALM deficiency) carries that advice as a caveat.
+
 Every output is a research hypothesis for bench testing, never clinical advice.
 """
 from __future__ import annotations
@@ -101,12 +105,14 @@ CURATED_MECHANISTIC_ADDITIONS: list[dict] = [
         "therapeutic_class": "supplement_and_approved_salt",
         "mechanism_role": "transported_metal_homeostasis",
         "proposed_tier": "B",
+        # Corrected on 30 Nov 2026: the two identifiers written here before (PMID 23887874 and 32040548) point to unrelated papers,
+        # and the trial that the lead rests on found no benefit (checked against the abstracts, see checked_sources_v4.csv).
         "evidence_summary": (
-            "MAGT1 functions as both an ER OST-B subunit and a Mg2+ homeostasis regulator (XMEN disease); "
-            "oral magnesium (Mg L-threonate / Mg sulfate) was studied in patients to raise intracellular free Mg2+ and NKG2D glycosylation (PMID 23887874; NCT02496676), "
-            "with mixed controlled trial results (PMID 32040548)."
+            "Not supported: in a double-blind placebo-controlled crossover trial of oral magnesium in XMEN disease (the MAGT1 disorder), "
+            "EBV levels and the NKG2D marker did not change and the trial was stopped (PMID 34655400; NCT02496676). "
+            "A second group found no NKG2D rescue by magnesium in engineered human cells or in a treated patient (PMID 35182234)."
         ),
-        "caveat": "Randomized controlled data showed limited biochemical normalization compared with early open-label reports; hypothesis for mechanistic and allele-stratified study, not prescribing advice.",
+        "caveat": "Kept in the table only as a record of an idea that was tested and did not help; the evidence argues against pursuing it. Hypothesis for laboratory study, not prescribing advice.",
     },
     {
         "gene": "SLC26A2",
@@ -114,11 +120,13 @@ CURATED_MECHANISTIC_ADDITIONS: list[dict] = [
         "therapeutic_class": "approved_drug_and_donor",
         "mechanism_role": "intracellular_sulfate_donor_bypass",
         "proposed_tier": "B",
+        # Corrected on 30 Nov 2026: PMID 22460903 (cited before) is a physics paper. The CDO1 and PAPS route is not stated in the abstracts of the sources below and is dropped.
         "evidence_summary": (
-            "N-acetyl-L-cysteine enters cells independently of the SLC26A2 sulfate transporter and is catabolized via cysteine dioxygenase (CDO1) "
-            "to intracellular inorganic sulfate and PAPS, rescuing proteoglycan sulfation and skeletal phenotype in Slc26a2 (dtd) mice (PMID 22460903)."
+            "N-acetyl-L-cysteine is a thiol that cells can turn into sulfate, a sulfate source that does not need the SLC26A2 transporter. "
+            "In the dtd mouse model of the SLC26A2 disorder it raised cartilage sulfation and partly rescued bone shape (PMID 26206888; PMID 33545117), "
+            "and it partly restored sulfation in cells from patients (PMID 14692227)."
         ),
-        "caveat": "Preclinical mouse rescue only; human chondrocyte/cartilage exposure and skeletal efficacy in diastrophic dysplasia remain untested.",
+        "caveat": "Preclinical evidence only (mouse and patient-derived cells); cartilage exposure, dose and any skeletal benefit in patients are untested.",
     },
     {
         "gene": "NGLY1",
@@ -126,9 +134,11 @@ CURATED_MECHANISTIC_ADDITIONS: list[dict] = [
         "therapeutic_class": "approved_drug",
         "mechanism_role": "toxic_byproduct_enzyme_inhibitor_ENGASE",
         "proposed_tier": "B",
+        # Corrected on 30 Nov 2026: PMID 28530672 and 29066510 (cited before) are unrelated papers, and the Engase deletion only partly rescued the mice.
         "evidence_summary": (
-            "In NGLY1 deficiency, cytosolic ENGASE cleaves misfolded N-glycoproteins into aggregating N-GlcNAc proteins; "
-            "genetic Engase deletion rescues lethality in Ngly1-/- mice (PMID 28530672) and proton-pump inhibitors including rabeprazole inhibit human ENGASE in vitro (PMID 29066510)."
+            "In cells without NGLY1, the enzyme ENGASE makes aggregation-prone N-GlcNAc proteins (PMID 25605922), "
+            "and deleting Engase partly rescues the lethality and many defects of Ngly1-knockout mice (PMID 28426790). "
+            "Rabeprazole was the most potent of the proton pump inhibitors that inhibited ENGASE in a test-tube assay, with an IC50 of about 4.5 micromolar (PMID 28512024)."
         ),
         "caveat": "Preclinical biochemical/cellular ENGASE inhibition; unbound brain drug levels versus ENGASE IC50 and human clinical efficacy in NGLY1-CDG are unestablished.",
     },
@@ -176,3 +186,65 @@ def evaluate_gene_compound(gene: str, compound_name: str, element: str = "") -> 
         return CurationDecision(action="cap_tier_C", max_tier="C", reason=STRUCTURAL_METAL_SITES[(g, metal_key)])
 
     return CurationDecision(action="keep", max_tier=None, reason="")
+
+
+# 6. Corrections of 30 Nov 2026.
+# The frozen metabolic engine (run_metabolic_drug_v4.py) wrote sentences with wrong PubMed identifiers into its hits file.
+# Neither the frozen script nor the hits file is edited; the table builder shows the corrected sentence instead (see corrected_rationale).
+RETIRED_PMIDS = ("23887874", "32040548", "22460903", "28530672", "29066510")
+
+ENGASE_RABEPRAZOLE_TEXT = (
+    "inhibits ENGASE: without NGLY1, ENGASE makes aggregation-prone N-GlcNAc proteins (PMID 25605922), "
+    "and deleting Engase partly rescues Ngly1-knockout mice (PMID 28426790). "
+    "Rabeprazole was the most potent proton pump inhibitor in a test-tube assay (PMID 28512024)."
+)
+ENGASE_OTHER_PPI_TEXT = (
+    "inhibits ENGASE: without NGLY1, ENGASE makes aggregation-prone N-GlcNAc proteins (PMID 25605922); "
+    "deleting Engase partly rescues mice (PMID 28426790). "
+    "Same class as rabeprazole, the most potent proton pump inhibitor tested (PMID 28512024); that abstract does not name this drug."
+)
+NAC_SLC26A2_TEXT = (
+    "NAC is a thiol that cells can turn into sulfate without the SLC26A2 transporter; it partly rescued cartilage sulfation and bone shape "
+    "in the dtd mouse (PMID 26206888, PMID 33545117) and sulfation in patient cells (PMID 14692227)."
+)
+
+# Established dietary advice that runs against a lead that the engines list (checked against the sources named in each sentence).
+GALACTOSE_RESTRICTION_CAVEATS: dict[str, str] = {
+    "GALE": (
+        "In the severe (generalized) form of GALE deficiency infants become ill on milk, and removing galactose and lactose from the diet resolves or prevents the acute illness (PMID 21290786); "
+        "the peripheral and intermediate forms are usually well on a normal diet. The evidence argues against this lead."
+    ),
+    "GALM": (
+        "Lactose restriction in infancy is the usual management of galactose mutarotase deficiency (galactosemia type IV), and it prevents or reverses the cataract that can occur (PMID 38762772; PMID 41398038). "
+        "Giving galactose runs against that advice, so the evidence argues against this lead."
+    ),
+}
+PAPSS2_SULFATE_CAVEAT = (
+    "PAPSS2 is the enzyme that makes activated sulfate (PAPS) from sulfate, so extra sulfate can only help if some working enzyme remains. No study is cited for this lead."
+)
+_GALACTOSE_ITEM_RX = re.compile(r"^(?:d-)?(?:galactose|lactose)$", re.I)
+
+
+def corrected_rationale(gene: str, item_name: str, detail: str) -> str:
+    """The rationale to show for an engine lead: the engine text, or the corrected sentence when it carries a retired identifier."""
+    if not any(pmid in detail for pmid in RETIRED_PMIDS):
+        return detail
+    g = (gene or "").strip().upper()
+    low = (item_name or "").strip().lower()
+    if g == "NGLY1" and "ENGASE" in detail:
+        return ENGASE_RABEPRAZOLE_TEXT if "rabeprazole" in low else ENGASE_OTHER_PPI_TEXT
+    if g == "SLC26A2" and "acetyl" in low and "cysteine" in low:
+        return NAC_SLC26A2_TEXT
+    raise ValueError(f"no corrected sentence for {g} / {item_name}: {detail[:80]}")
+
+
+def added_caveats(gene: str, item_name: str) -> list[str]:
+    """Caveats that the table builder adds to a row, beyond those of the engines and of the curated records."""
+    g = (gene or "").strip().upper()
+    low = (item_name or "").strip().lower()
+    out: list[str] = []
+    if g in GALACTOSE_RESTRICTION_CAVEATS and _GALACTOSE_ITEM_RX.match(low):
+        out.append(GALACTOSE_RESTRICTION_CAVEATS[g])
+    if g == "PAPSS2" and "acetyl" in low and "cysteine" in low:
+        out.append(PAPSS2_SULFATE_CAVEAT)
+    return out

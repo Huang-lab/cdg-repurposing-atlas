@@ -438,7 +438,8 @@ def build() -> dict:
             if dec_ev.action == "quarantine":
                 quarantined_count += 1
                 continue
-            prov[(r.gene, dm["group_key"])].append((ename, is_mech, float(r.score), r.layer, detail_clean))
+            # The frozen engine text carries some wrong PubMed identifiers; the corrected sentence is shown instead (30 Nov 2026).
+            prov[(r.gene, dm["group_key"])].append((ename, is_mech, float(r.score), r.layer, cur.corrected_rationale(r.gene, dm["name"], detail_clean)))
 
     # Add curated mechanistic CDG additions (approved drugs) WITHOUT double-counting gapfill layers!
     cur_caveats: dict[tuple[str, str], str] = {}
@@ -537,6 +538,7 @@ def build() -> dict:
                 caveats.append(clean_text(dec.reason))
             if (g, gk) in cur_caveats:
                 caveats.append(cur_caveats[(g, gk)])
+            caveats.extend(cur.added_caveats(g, dname))
             lgroup = lhr.layer_group(primary_layer)
             lrate = layer_rates.get((primary_eng, lgroup)) if lgroup else None
             if lgroup in ("M1_humangem", "M1_reactome") and lrate is not None:
@@ -676,6 +678,8 @@ def build() -> dict:
                 caveat_b += " " + clean_text(dec.reason)
             if (g, tid) in cur_nutr_pairs:
                 caveat_b += " " + cur_nutr_pairs[(g, tid)]
+            for extra_caveat in cur.added_caveats(g, cname):
+                caveat_b += " " + extra_caveat
             dkey = nutr_dedup_key(tid, cname)
             # Prefer highest gene_specific_score, then real supplement salt/name over raw "atom" form, then shortest canonical name
             cand = {
@@ -1077,8 +1081,7 @@ def build_key_results_payload(
         ("PMM2", "clodronic acid", "Blocks PMM1, which breaks down the natural stabilizer of PMM2 (lab cell evidence; poor brain entry)."),
         ("PGM1", "clodronic acid", "Blocks PMM1, which breaks down the catalytic cofactor glucose-1,6-bisphosphate needed by PGM1."),
         ("NGLY1", "rabeprazole", "Blocks ENGASE to prevent toxic sugar-protein clumps (tested in cells and enzymes; brain levels unproven)."),
-        ("SLC26A2", "n-acetyl-l-cysteine", "Supplies sulfate inside cells without using the broken transporter (rescued mouse cartilage; human testing needed)."),
-        ("MAGT1", "magnesium sulfate", "Addresses magnesium imbalance in XMEN disease (studied in patients with mixed controlled-trial results)."),
+        ("SLC26A2", "n-acetyl-l-cysteine", "Supplies sulfate inside cells without using the broken transporter (partly rescued mouse cartilage and bone; human testing needed)."),
         ("DHDDS", "lonafarnib", "Blocks a competing enzyme (FNTA) that uses the same farnesyl-PP building block needed for dolichol synthesis."),
         ("NUS1", "lonafarnib", "Same branch-shunt idea as DHDDS; NUS1 is the partner subunit of the dolichol-making enzyme."),
         ("A4GALT", "eliglustat", "Reduces upstream glucosylceramide feeding the glycosphingolipid pathway (also matched to miglustat and migalastat)."),
@@ -1110,7 +1113,6 @@ def build_key_results_payload(
         ("SLC35C1", "6-deoxy-l-galactose", "L-fucose supplementation for GDP-fucose transporter deficiency."),
         ("GNE", "n-acetyl-d-mannosamine", "ManNAc precursor bypassing the broken first step of sialic acid synthesis."),
         ("SLC26A2", "n-acetyl-l-cysteine", "Intracellular sulfate donor bypassing the defective cartilage sulfate transporter."),
-        ("MAGT1", "magnesium", "Magnesium support linked to MAGT1/XMEN magnesium transport."),
     ]
     highlights_nutr = []
     for g, nlow, note in nutr_specs:
@@ -1165,6 +1167,21 @@ def build_key_results_payload(
             "drug": "Metformin",
             "genes": met_genes,
             "reason": "Proposed by an upstream-inhibitor rule on GPD2 (1.4% historical hit rate on other diseases); needs expert biochemical scrutiny before any lab follow-up.",
+        })
+    # Added on 30 Nov 2026: leads that a published trial or established dietary advice argues against (sources checked against their abstracts).
+    mg_genes = sorted(mech[mech["drug_name"].str.lower().str.startswith("magnesium")]["gene"].unique())
+    if "MAGT1" in mg_genes:
+        watchlist.append({
+            "drug": "Magnesium (sulfate or other salts)",
+            "genes": ["MAGT1"],
+            "reason": "Tested and not supported: a double-blind, placebo-controlled crossover trial of oral magnesium in XMEN disease found no change in EBV levels or in the NKG2D marker and was stopped, and a second group found no rescue in cells or in a treated patient (PMID 34655400; PMID 35182234). The row stays in the table only as a record of a tested idea.",
+        })
+    gal_genes = sorted({g for g, nm in zip(df_b["gene"], df_b["nutrient_name"]) if g in ("GALE", "GALM") and nm.lower() in ("galactose", "lactose")})
+    if gal_genes:
+        watchlist.append({
+            "drug": "Galactose and lactose (nutrient rows)",
+            "genes": gal_genes,
+            "reason": "Standard care for these two galactose-handling disorders removes galactose and lactose from the diet (generalized GALE deficiency, PMID 21290786; GALM deficiency, PMID 38762772), so listing them as supplements runs against established advice.",
         })
 
     # Architecture breakdown across all 198 genes

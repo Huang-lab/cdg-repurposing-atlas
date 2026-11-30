@@ -136,6 +136,34 @@ This work is for non-commercial research use only, and every lead is a hypothesi
 39. The explorer works offline and therefore has no links to ChEMBL, UniProt or PubMed; identifiers are shown as text.
     The landing page and the README link to the lab's GitHub repository, which returned "not found" when the browser audit opened it without signing in (not re-derived; the repository may be private).
 
+40. The sources of the hand-written CDG leads were wrong (found on 30 Nov 2026, re-derived against PubMed).
+    Five of the seven PubMed identifiers that the public tables and the explorer showed pointed to unrelated papers: `NGLY1` (28530672 and 29066510), `SLC26A2` (22460903) and `MAGT1` (23887874 and 32040548).
+    The two identifiers for `PMM2` (40169095 and 38458414) were right.
+    The identifiers were written from memory and never looked up.
+    They are replaced by sources that were read against their abstracts (`methods/curation_v4/checked_sources_v4.csv`), and a test requires every identifier on the public files to be on that list.
+    The frozen metabolic engine script and its hits file still contain the retired identifiers; they are not edited, and the table builder shows a corrected sentence instead.
+41. Two of the four distinct PubMed identifiers in the hand-written development labels are wrong (re-derived).
+    The identifier given for dalfampridine in `CACNA1A` (21670281) and the one given for ruxolitinib in `STING1` (27580982) point to unrelated papers.
+    The identifiers for `FBN1` (25405392) and for baricitinib in `STING1` (29649002) are right.
+    Whether the drug and gene pairs themselves are right was not checked, and the labels cannot be edited (item 18).
+    The labels of block B were not checked for this, and the block C file was not opened.
+42. The magnesium lead for `MAGT1` rests on a trial that found no benefit (re-derived).
+    A double-blind, placebo-controlled crossover trial found no change in EBV levels or in the NKG2D marker, and the trial was stopped (PMID 34655400, registry record NCT02496676).
+    A second group found no rescue in engineered human cells or in a treated patient (PMID 35182234).
+    The two rows are still the first lead of the gene in each track, because tests of version 4 require them; their text now says that the evidence argues against them.
+43. The nutrient table has no hazard note, and some of its leads run against established dietary advice (re-derived).
+    None of its 218 rows carries a warning about excess intake, although version 3 had written such notes (`repurposing_v3/atlas/code/leads.py`), and manganese is the first nutrient lead of 27 genes.
+    Galactose is listed for `GALE` and `GALM` and lactose for `GALE`, where removing them from the diet is the usual management (PMID 21290786, 38762772); those three rows now carry a caveat, and no hazard note was added elsewhere.
+    The lead of N-acetyl-L-cysteine for `PAPSS2` cites no study, and the enzyme itself makes the activated sulfate, so extra sulfate can only help if some enzyme works; its row now says so.
+44. The exported scores of the combined ranker are cut at 120 items per side and gene (re-derived in the code, effect not measured).
+    `benchmark/stack_v4/stack_v4.py` writes only the 120 highest positive and the 120 lowest negative scores per gene (lines 497 and 509 to 514; `max_listed_per_gene` in the four configs).
+    A true treatment that the ranker places below that cut is scored as tied with the items that are not listed, while the popularity table is not cut, so the comparison with it is slightly unfavourable to the combined ranker.
+    The scores of the frozen dev-only stacks were produced with this cut and are not re-scored.
+45. `PYTHONHASHSEED=0` in the documented rebuild commands has no effect (re-derived).
+    The commands run `python -I`, which ignores environment variables; on 30 Nov 2026 the hash of a string differed between two seeds under `-I`.
+    The rebuild of the tables and pages was byte-identical on repeat the same day, so they do not depend on hash order.
+    The frozen metabolic engine iterates over `frozenset` objects (item 22), and its output was not checked under different seeds.
+
 ## Corrections made on 28 Nov 2026
 
 These are listed so a reader of an earlier copy knows what changed.
@@ -195,3 +223,15 @@ No frozen file or benchmark score changed.
    Excluded library rows rose from 617 to 641, Track A rows fell from 1,647 to 1,626 (142 mechanistic rows across 66 genes, 1,484 Tier C rows across 100 Tier-C-only genes, 375 unconfirmed rows).
 4. **Track B endogenous intermediates and ammonia removed:** filtered `NH3` and 41 non-supplementable endogenous phosphorylated or nucleotide intermediates (`NAD+`, `NADH`, `NADP+`, `NADPH`, `AMP`, `CoA`, `DHAP`, `PRPP`, sugar phosphates) from the CDG nutrient table, reducing Track B from 261 to 218 clean supplementable rows across the same 110 genes.
 5. **Plain-English polish, Key Results tab, and separate Progression page:** fixed the broken caveat sentence split on `vs.` in the `NGLY1` rabeprazole card, rewrote `allele_stratum`, `recommended_bench_assay`, and Track B role labels in plain English, enabled nutrient CSV download from the explorer, added a dedicated Key Results tab documenting all headline findings and the questionable-lead watchlist, focused `index.html` and `CDG_v4_drug_repurposing_explorer.html` strictly on the latest version (v4), and moved all version history, v3-to-v4 comparison charts, audit logs, and archived v3 links to the separate page `CDG_progression.html` (`/progression`).
+
+## Corrections made on 30 Nov 2026
+
+These changes touch the text of the lead tables, the explorer and the documents only.
+No row, rank, score, tier, count, frozen file or benchmark result changed.
+
+1. The five wrong PubMed identifiers (item 40) were replaced by sources that were read against their abstracts, and the sentences were reworded to what those abstracts say: a partial rescue is called partial, the route through cysteine dioxygenase that the abstracts do not give was dropped, and the proton pump inhibitors other than rabeprazole say that the abstract does not name them.
+2. The `MAGT1` magnesium rows now say that a placebo-controlled trial found no change and was stopped (item 42); the earlier caveat spoke of "limited biochemical normalization", which understated the result.
+3. The galactose and lactose rows of `GALE` and `GALM`, and the `PAPSS2` row of N-acetyl-L-cysteine, carry caveats (item 43).
+4. The explorer lists magnesium for `MAGT1` and the galactose and lactose rows on its watchlist of questionable leads, and no longer lists magnesium among its notable leads.
+5. `methods/curation_v4/checked_sources_v4.csv` lists the 14 sources that were checked, and `tests/test_v4_review.py` gained three tests: every identifier on the public files is on that list, the corrected sentences replace the engine text in every row that carried a retired identifier, and the rows that a trial or dietary advice argues against say so.
+6. The two READMEs no longer call the magnesium lead notable, and the root README lists the unchecked sources among its known gaps.

@@ -13,15 +13,19 @@ import sys
 from pathlib import Path
 
 import pandas as pd
+import pytest
 
 REPO = Path(__file__).resolve().parents[2]
 V4 = REPO / "repurposing_v4"
 ATLAS = V4 / "atlas_v4"
 SITE = REPO / "standalone_reports"
 SCORECARD = V4 / "benchmark" / "results" / "v4_confirmatory_scorecard.csv"
+CHECKED_SOURCES = V4 / "methods" / "curation_v4" / "checked_sources_v4.csv"
 
 sys.path.insert(0, str(ATLAS))
 sys.path.insert(0, str(V4 / "benchmark" / "harness"))
+sys.path.insert(0, str(V4 / "methods" / "curation_v4"))
+import biochemical_rules_v4 as cur  # noqa: E402
 import build_atlas_v4 as ba  # noqa: E402
 import layer_hit_rates as lhr  # noqa: E402
 
@@ -257,3 +261,67 @@ def test_the_v4_documents_follow_the_house_style():
             body = re.sub(r"`[^`]*`", "x", body)
             assert not re.search(r"[a-z)%][.!?] [A-Z](?:[a-z]| )", body), f"{name}: two sentences on one line: {ln[:100]}"
     assert "non-commercial research use only" in read(V4 / "README.md").lower()
+
+
+# ---- Sources (found on 30 Nov 2026): five of the seven PubMed identifiers that version 4 showed pointed to unrelated papers ----
+
+def _cited_ids(text: str) -> set[str]:
+    return set(re.findall(r"PMID[:\s]*(\d{6,9})", text)) | set(re.findall(r"NCT\d{8}", text))
+
+
+def test_every_paper_and_trial_named_on_the_public_pages_was_checked_and_the_retired_ones_are_gone():
+    """The identifiers were written from memory and five of them were wrong; each one that is shown now is on a list of sources checked against their abstracts."""
+    checked = pd.read_csv(CHECKED_SOURCES, dtype=str).fillna("")
+    assert checked.columns.tolist() == ["id_type", "id", "year", "title", "checked_utc", "what_it_supports"]
+    assert checked["id"].is_unique and (checked["checked_utc"] >= "2026-11-30").all() and (checked["title"].str.len() > 10).all()
+    known = set(checked["id"])
+    shown = [
+        ATLAS / "cdg_198_approved_drug_hypotheses_v4.csv", ATLAS / "cdg_198_clean_nutrient_hypotheses_v4.csv",
+        ATLAS / "CDG_v4_drug_repurposing_explorer.html", ATLAS / "CDG_progression.html",
+        SITE / "cdg_198_approved_drug_hypotheses_v4.csv", SITE / "cdg_198_clean_nutrient_hypotheses_v4.csv",
+        SITE / "CDG_v4_drug_repurposing_explorer.html", SITE / "CDG_progression.html", SITE / "index.html", ATLAS / "build_atlas_v4.py",
+    ]
+    for path in shown:
+        text = read(path)
+        assert _cited_ids(text) <= known, (path.name, sorted(_cited_ids(text) - known))
+        for retired in cur.RETIRED_PMIDS:
+            assert retired not in text, (path.name, retired)
+    # the sentences of the curation module are what reaches the tables; its comments name the retired identifiers on purpose, so its text is checked as strings
+    module_texts = [c["evidence_summary"] + " " + c.get("caveat", "") for c in cur.CURATED_MECHANISTIC_ADDITIONS]
+    module_texts += [cur.ENGASE_RABEPRAZOLE_TEXT, cur.ENGASE_OTHER_PPI_TEXT, cur.NAC_SLC26A2_TEXT, cur.PAPSS2_SULFATE_CAVEAT, *cur.GALACTOSE_RESTRICTION_CAVEATS.values()]
+    for text in module_texts:
+        assert _cited_ids(text) <= known, (text[:60], sorted(_cited_ids(text) - known))
+        assert not any(retired in text for retired in cur.RETIRED_PMIDS), text[:60]
+
+
+def test_the_frozen_engine_text_with_retired_identifiers_is_replaced_for_every_row_that_carries_it():
+    hits = pd.read_csv(V4 / "methods" / "metabolic_drug_v4" / "cdg198_hits.csv", dtype=str).fillna("")
+    carrying = hits[hits["detail"].map(lambda d: any(p in d for p in cur.RETIRED_PMIDS))]
+    assert len(carrying) == 5, "the frozen hits file changed: the correction map must be re-checked"
+    for r in carrying.itertuples(index=False):
+        fixed = cur.corrected_rationale(r.gene, r.drug_name, r.detail)
+        assert not any(p in fixed for p in cur.RETIRED_PMIDS) and _cited_ids(fixed), (r.gene, r.drug_name)
+    with pytest.raises(ValueError):
+        cur.corrected_rationale("ALG1", "x", "something (PMID 22460903)")
+
+
+def test_a_lead_that_a_trial_or_established_dietary_advice_argues_against_says_so_where_it_is_shown():
+    drugs = pd.read_csv(ATLAS / "cdg_198_approved_drug_hypotheses_v4.csv", dtype=str).fillna("")
+    nutr = pd.read_csv(ATLAS / "cdg_198_clean_nutrient_hypotheses_v4.csv", dtype=str).fillna("")
+    mag = drugs[(drugs["gene"] == "MAGT1") & drugs["drug_name"].str.lower().str.startswith("magnesium")]
+    assert len(mag) == 1 and mag.iloc[0]["mechanism_rationale"].startswith("Not supported") and "argues against" in mag.iloc[0]["caveats"]
+    mag_n = nutr[(nutr["gene"] == "MAGT1") & (nutr["nutrient_name"] == "magnesium(2+)")]
+    assert len(mag_n) == 1 and "34655400" in mag_n.iloc[0]["caveats"] and "argues against" in mag_n.iloc[0]["caveats"]
+    for gene, item in (("GALE", "galactose"), ("GALE", "lactose"), ("GALM", "galactose")):
+        sub = nutr[(nutr["gene"] == gene) & (nutr["nutrient_name"].str.lower() == item)]
+        assert len(sub) == 1 and "argues against" in sub.iloc[0]["caveats"], (gene, item)
+    # the same items for genes where they are the treatment carry no such caveat
+    others = nutr[nutr["gene"].isin(["PGM1", "SLC35A2"]) & nutr["nutrient_name"].str.lower().isin(["galactose", "lactose"])]
+    assert len(others) >= 2 and not others["caveats"].str.contains("argues against", regex=False).any()
+    papss2 = drugs[(drugs["gene"] == "PAPSS2") & (drugs["drug_name"].str.lower().str.contains("cysteine"))]
+    assert len(papss2) == 1 and "only help if some working enzyme remains" in papss2.iloc[0]["caveats"]
+    # the explorer lists both on its watchlist and no longer among its notable leads
+    html = read(ATLAS / "CDG_v4_drug_repurposing_explorer.html")
+    kr = json.loads(re.search(r'<script id="v4data" type="application/json">(.*?)</script>', html, re.S).group(1))["keyResults"]
+    assert {"Magnesium (sulfate or other salts)", "Galactose and lactose (nutrient rows)"} <= {w["drug"] for w in kr["watchlist"]}
+    assert "MAGT1" not in {x["gene"] for x in kr["highlights_drug"] + kr["highlights_nutr"]}
