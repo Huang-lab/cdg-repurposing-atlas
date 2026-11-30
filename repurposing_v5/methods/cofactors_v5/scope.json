@@ -1,0 +1,13 @@
+{
+  "genes_file": "universe_genes.txt",
+  "libraries": [
+    "L_nutr_clean_v4"
+  ],
+  "mechanism_classes": [
+    "cofactor_or_vitamin_responsive",
+    "transport_or_uptake_support",
+    "product_replacement_or_bypass"
+  ],
+  "notes": "Per-component cofactor and activator evidence of version 3 (cofactors_v2, score_components): one row per gene and item with any component, projected onto L_nutr_clean_v4 by the column v3_ids of L_therapeutics_v4. The component columns are the raw points of each kind of evidence and score is their weighted sum with the version 3 weights; unlisted pairs score 0. is_metal marks metal and trace-element items by the version 3 vocabulary (vocab_v2.py).",
+  "unlisted_score": 0.0
+}
