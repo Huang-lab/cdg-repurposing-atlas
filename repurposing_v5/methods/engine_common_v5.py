@@ -99,3 +99,30 @@ def borrowed_identifier_ids(df_drug) -> set[str]:
 def without_borrowed_records(frame, df_drug):
     """The mechanism or bioactivity records (a table with the column `therapeutic_id`) without those of the rows that borrow another drug's identifier."""
     return frame[~frame["therapeutic_id"].isin(borrowed_identifier_ids(df_drug))].reset_index(drop=True)
+
+
+# ---- Every rule that fires for a pair, not only the winning one ----
+# The scores file of an engine keeps the strongest rule of each (gene, drug) pair. The ranker of version 5 scores a lead by the record of the best rule that
+# fires for it, so each engine also writes `layer_scores_long.csv.gz` with one row for every pair and every rule (layer) that fires, with that rule's own score.
+
+def update_layer_score(store: dict, key: tuple, layer: str, score: float) -> None:
+    """Keep, for a pair and a rule, the strongest score: the highest positive one or the lowest negative one."""
+    layers = store.setdefault(key, {})
+    prev = layers.get(layer)
+    if prev is None or (score > 0 and score > prev) or (score < 0 and score < prev):
+        layers[layer] = score
+
+
+def layer_rows(store: dict, group_of: dict[str, str]) -> list[dict]:
+    """The rows (gene, intervention_id, layer, score) of the file, in a fixed order, with ties among forms of one drug broken by identifier within each rule."""
+    by_layer: dict[str, dict[tuple[str, str], float]] = defaultdict(dict)
+    for (gene, tid), layers in store.items():
+        for layer, score in layers.items():
+            by_layer[layer][(gene, tid)] = score
+    rows = []
+    for layer in sorted(by_layer):
+        tied = break_ties_by_identifier(by_layer[layer], group_of)
+        for (gene, tid), score in sorted(tied.items()):
+            if abs(score) >= 1e-6:
+                rows.append({"gene": gene, "intervention_id": tid, "layer": layer, "score": round(score, 5)})
+    return rows

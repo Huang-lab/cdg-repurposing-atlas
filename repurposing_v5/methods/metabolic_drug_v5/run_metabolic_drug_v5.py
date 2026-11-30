@@ -35,7 +35,7 @@ V4_LIB = REPO / "repurposing_v4" / "shared" / "library_v4"
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared"))
 from paths_v5 import check_writable  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
-from engine_common_v5 import break_ties_by_identifier, is_activator_assay, stereo_group_of, without_borrowed_records  # noqa: E402
+from engine_common_v5 import break_ties_by_identifier, is_activator_assay, layer_rows, stereo_group_of, update_layer_score, without_borrowed_records  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared" / "pathway_v5"))
 from pathway_v5 import metabolism_tree_pathways  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "methods" / "curation_v5"))
@@ -344,11 +344,13 @@ def run() -> dict:
     # Order-independent pair storage
     blocked_sub_pairs: set[tuple[str, str]] = set()
     pair_best: dict[tuple[str, str], tuple[float, str, str]] = {}
+    layer_scores: dict[tuple[str, str], dict[str, float]] = {}   # every rule that fires for a pair, with its own score
 
     def record(gene: str, tid: str, score: float, layer: str, detail: str) -> None:
         key = (gene, tid)
         if score > 0 and key in blocked_sub_pairs and not layer.startswith("M3_approved_product"):
             return
+        update_layer_score(layer_scores, key, layer, score)
         prev = pair_best.get(key)
         if prev is None:
             pair_best[key] = (score, layer, detail)
@@ -607,6 +609,8 @@ def run() -> dict:
 
     df_scores = pd.DataFrame(score_rows)
     df_scores.to_csv(OUT_DIR / "scores_long.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    pd.DataFrame(layer_rows(layer_scores, stereo_group_of(df_drug)), columns=["gene", "intervention_id", "layer", "score"]).to_csv(
+        OUT_DIR / "layer_scores_long.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     (OUT_DIR / "universe_genes.txt").write_text("\n".join(universe_genes) + "\n", encoding="utf-8")
     (OUT_DIR / "scope.json").write_text(
         json.dumps({

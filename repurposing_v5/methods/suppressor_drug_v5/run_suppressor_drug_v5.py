@@ -44,7 +44,7 @@ V4_LIB = V4_SHARED / "library_v4"
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared"))
 from paths_v5 import check_writable  # noqa: E402
 sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
-from engine_common_v5 import break_ties_by_identifier, without_borrowed_records  # noqa: E402
+from engine_common_v5 import break_ties_by_identifier, layer_rows, update_layer_score, without_borrowed_records  # noqa: E402
 
 
 def _out_dir(default: Path) -> Path:
@@ -405,6 +405,7 @@ def run(refresh: bool = False) -> dict:
 
     score_rows = []
     cdg_rows = []
+    layer_scores: dict[tuple[str, str], dict[str, float]] = {}   # every rule that fires for a pair, with its own score
     n_genes_scored = 0
 
     for g in universe_genes:
@@ -421,12 +422,14 @@ def run(refresh: bool = False) -> dict:
         self_act_gkeys = set(act_by_gene.get(g, {}).keys())
 
         cand_by_gkey: dict[str, tuple[float, str, str]] = {}
+        cand_layers: dict[str, dict[str, float]] = {}   # the strongest score of every rule that fires for a drug, not only the winning one
 
         def add_cand(gkey: str, sc: float, layer: str, detail: str) -> None:
             if gkey not in gkey_to_tids or gkey_n_targets.get(gkey, 999) > 18:
                 return
             if sc < 0.025:
                 return
+            update_layer_score(cand_layers, gkey, layer, sc)
             prev = cand_by_gkey.get(gkey)
             if prev is None or sc > prev[0]:
                 cand_by_gkey[gkey] = (sc, layer, detail)
@@ -523,6 +526,8 @@ def run(refresh: bool = False) -> dict:
             tids_sorted = sorted(gkey_to_tids[gkey])   # forms of one drug: every form gets the same score, ties are broken by identifier below (known defect 14)
             for tid in tids_sorted:
                 score_rows.append({"gene": g, "intervention_id": tid, "score": sc, "layer": layer})
+                for rule, rule_score in cand_layers.get(gkey, {}).items():
+                    update_layer_score(layer_scores, (g, tid), rule, rule_score)
             if g in cdg198:
                 tid0 = tids_sorted[0]
                 dm = drug_meta[tid0]
@@ -544,6 +549,8 @@ def run(refresh: bool = False) -> dict:
         r["score"] = tied_by_id[(r["gene"], r["intervention_id"])]
     df_scores = pd.DataFrame(score_rows)
     df_scores.to_csv(OUT_DIR / "scores_long.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
+    pd.DataFrame(layer_rows(layer_scores, {t: m["group_key"] for t, m in drug_meta.items()}), columns=["gene", "intervention_id", "layer", "score"]).to_csv(
+        OUT_DIR / "layer_scores_long.csv.gz", index=False, compression={"method": "gzip", "mtime": 0})
     (OUT_DIR / "universe_genes.txt").write_text("\n".join(universe_genes) + "\n", encoding="utf-8")
     (OUT_DIR / "scope.json").write_text(
         json.dumps({

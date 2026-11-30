@@ -23,7 +23,7 @@ ENGINES = {
     "target_chaperone": ("target_chaperone_v4", "target_chaperone_v5"),
     "suppressor": ("suppressor_drug_v4", "suppressor_drug_v5"),
 }
-OUTPUT_FILES = ("scores_long.csv.gz", "cdg198_hits.csv", "universe_genes.txt", "scope.json")
+OUTPUT_FILES = ("scores_long.csv.gz", "layer_scores_long.csv.gz", "cdg198_hits.csv", "universe_genes.txt", "scope.json")
 
 
 def script(engine: str) -> Path:
@@ -291,3 +291,24 @@ def test_the_hand_written_gap_fills_are_not_in_the_engine_and_are_proposals_with
         for pmid in filter(None, row["checked_sources"].split(";")):
             assert pmid in checked and pmid not in retired, (row["gene"], pmid)
         assert "—" not in "".join(row.values())
+
+
+# ---- Every rule that fires for a pair is written, not only the winning one ----
+
+@pytest.mark.parametrize("engine", sorted(ENGINES))
+def test_the_layer_file_holds_every_rule_that_fires_and_agrees_with_the_scores_file(engine, engine_outputs):
+    """The ranker scores a lead by the record of the best rule that fires for it, so the file must hold all of them and the winning rule of the scores file among them."""
+    scores = pd.read_csv(engine_outputs[engine] / "scores_long.csv.gz", dtype={"gene": str, "intervention_id": str, "layer": str})
+    layers = pd.read_csv(engine_outputs[engine] / "layer_scores_long.csv.gz", dtype={"gene": str, "intervention_id": str, "layer": str})
+    assert list(layers.columns) == ["gene", "intervention_id", "layer", "score"]
+    assert not layers.duplicated(["gene", "intervention_id", "layer"]).any(), "one row per pair and rule"
+    assert (layers["score"].abs() >= 1e-6).all()
+    # the winning rule of every pair is in the layer file with the same score
+    merged = scores.merge(layers, on=["gene", "intervention_id", "layer"], how="left", suffixes=("", "_layer"))
+    assert merged["score_layer"].notna().all(), f"{engine}: a winning rule is missing from the layer file"
+    assert ((merged["score"] - merged["score_layer"]).abs() < 1e-9).all(), f"{engine}: a winning score differs from the score of its rule"
+    # a pair that more than one rule reaches is the reason for the file (the rules of the suppressor engine hardly overlap: two pairs)
+    per_pair = layers.groupby(["gene", "intervention_id"])["layer"].nunique()
+    assert len(per_pair) == len(scores) and (per_pair >= 2).sum() >= {"suppressor": 1}.get(engine, 100), engine
+    assert set(layers["layer"]) >= set(scores["layer"])
+

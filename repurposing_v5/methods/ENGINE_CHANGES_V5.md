@@ -208,3 +208,13 @@ The evidence layer treats them like every other row: a proposal reaches a list o
 | M3_approved | 173 | 173 | 42 | 42 | 12 | 12 |
 | M3_reactome | 93 | 93 | 12 | 12 | 16 | 16 |
 | All rules | 1,234 | 1,234 | 69 | 69 | 228 | 219 |
+
+## Every rule that fires for a pair is written (all three engines)
+
+The scores file of an engine keeps the strongest rule of each (gene, drug) pair.
+The ranker of version 5 scores a lead by the past record of the best rule that fires for it, and the rule that wins inside an engine is not always the rule with the best record (for example a pathway-metabolite rule can win over a product rule of lower score).
+Each engine now also writes `layer_scores_long.csv.gz`, with one row for every pair and every rule that fires and that rule's own score (the strongest score of that rule for that pair; ties among the forms of one drug are broken by identifier inside each rule).
+The scores file, the hits file, the gene list and the scope file are byte-identical to the state before this change in all three engines, so no number of the tables above moves.
+The metabolic engine writes 151 KB, the target engine 156 KB and the suppressor engine 81 KB.
+A test checks that every winning rule of the scores file is in the layer file with the same score, that there is one row per pair and rule, and that the file does not depend on the hash seed.
+The rules of the suppressor engine hardly overlap (two pairs are reached by two rules), while the metabolic and target engines have many such pairs.
