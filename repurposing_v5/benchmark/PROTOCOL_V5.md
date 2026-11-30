@@ -255,3 +255,14 @@ Sorting every set iteration (nine places) makes all seven runs identical, and th
 The copies of the target and suppressor engines reproduced the frozen files byte for byte under every seed tested.
 The reproduction criterion of section 4.1 is therefore met by the metabolic copy once the fault 22 fix is in, and that fix is the first change to the metabolic engine.
 The hashes are recorded in `methods/REPRODUCTION_V5.json`.
+
+### Amendment 2 (30 Nov 2026, before the harvest of section 8.1 was run, and before any version 5 result exists)
+
+The search code of version 3 knew the identifiers of nutrients only, so it cannot recognise a drug in a record.
+The harvest therefore takes the names and salt forms that it matches in the retrieved records from the version 4 libraries (`L_drug_approved_v4` and `L_nutr_clean_v4`).
+The queries themselves hold only the names of the gene, its protein and its disease forms, with generic treatment words.
+No lead of any model and no curated row takes part in the choice of what is retrieved.
+Whether a gene symbol is ambiguous (another gene or a common word uses it, for example `PIGS`, `PIGF`, `GLS`, `NPL` and `CAD`) is decided by measurement on the first records that PubMed returns for the symbol, against a context lexicon of the official name, the disease names and generic glycosylation-disorder words.
+These probes were retrieved without any lead.
+A symbol that is called ambiguous is searched together with its protein or disease names and never alone.
+The rule, its result for every symbol and the cases that it gets wrong are reported in `evidence/harvest/HARVEST_NOTES_V5.md`.
