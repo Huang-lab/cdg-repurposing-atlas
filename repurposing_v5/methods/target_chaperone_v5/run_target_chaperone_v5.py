@@ -26,6 +26,8 @@ V4_LIB = REPO / "repurposing_v4" / "shared" / "library_v4"
 V4_BP = REPO / "repurposing_v4" / "methods" / "allele_strata_v4"
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared"))
 from paths_v5 import check_writable  # noqa: E402
+sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
+from engine_common_v5 import is_activator_assay, is_inhibitor_assay  # noqa: E402
 
 
 def _out_dir(default: Path) -> Path:
@@ -170,7 +172,7 @@ def run() -> dict:
         })
         # High-potency selective bioactivity inhibitors (pChEMBL >= 6.5, <= 12 targets) enrich downstream blockade,
         # strictly excluding known clinical activators/agonists/PAMs/openers!
-        is_act_assay = any(k in r.action_types for k in ("ACTIVATOR", "AGONIST", "OPENER", "POSITIVE"))
+        is_act_assay = is_activator_assay(r.action_types)   # exact tokens: ANTAGONIST is not an activator (known defect 25)
         if pmed >= 6.5 and ntgt <= 12 and not is_act_assay and (r.gene, tid) not in clinical_activator_pairs:
             inhibitors_of[r.gene].append((tid, 0.55 * min(1.0, (pmed - 5.5) / 3.0), f"bioactivity pChEMBL={pmed:.2f} (n={nass})"))
 
@@ -311,8 +313,8 @@ def run() -> dict:
             sel = 1.0 / math.log2(2.0 + ntgt)
             pot = min(1.0, (pmed - 5.2) / 3.0)
             oral_b = 1.1 if dm["oral"] else 0.95
-            is_known_inh = (g, tid) in clinical_inhibitor_pairs or any(k in arec["atypes"] for k in ("INHIBITOR", "ANTAGONIST", "BLOCKER"))
-            is_known_act = (g, tid) in clinical_activator_pairs or any(k in arec["atypes"] for k in ("ACTIVATOR", "AGONIST", "OPENER", "POSITIVE"))
+            is_known_inh = (g, tid) in clinical_inhibitor_pairs or is_inhibitor_assay(arec["atypes"])
+            is_known_act = (g, tid) in clinical_activator_pairs or is_activator_assay(arec["atypes"])
             if gdir == "GoF":
                 # Never score clinical or assay activators/agonists positive on GoF genes!
                 if is_known_act and not is_known_inh:

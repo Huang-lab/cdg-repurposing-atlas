@@ -35,6 +35,8 @@ V3_TARGETS = REPO / "repurposing_v3" / "methods" / "targets_v2" / "results"
 V4_LIB = REPO / "repurposing_v4" / "shared" / "library_v4"
 sys.path.insert(0, str(REPO / "repurposing_v5" / "shared"))
 from paths_v5 import check_writable  # noqa: E402
+sys.path.insert(0, str(REPO / "repurposing_v5" / "methods"))
+from engine_common_v5 import is_activator_assay  # noqa: E402
 
 
 def _out_dir(default: Path) -> Path:
@@ -316,7 +318,7 @@ def run() -> dict:
             continue
         pmed = float(r.median_pchembl)
         ntgt = int(r.drug_n_targets_ge55)
-        is_act_assay = any(k in r.action_types for k in ("ACTIVATOR", "AGONIST", "OPENER", "POSITIVE"))
+        is_act_assay = is_activator_assay(r.action_types)   # exact tokens: ANTAGONIST is not an activator (known defect 25)
         if pmed >= 6.0 and ntgt <= 15 and not is_act_assay:
             w = 0.65 * min(1.0, (pmed - 5.5) / 3.0) / math.log2(2.0 + ntgt)
             enzyme_inhibitors[r.gene].append((tid, w, f"ChEMBL bioactivity on {r.gene} (pChEMBL={pmed:.2f})"))
