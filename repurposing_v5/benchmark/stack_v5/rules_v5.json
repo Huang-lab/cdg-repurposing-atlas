@@ -1,0 +1,642 @@
+{
+  "families": [
+    "supply",
+    "reduce",
+    "direct",
+    "indirect",
+    "negative"
+  ],
+  "negative_strength": {
+    "activity_inhibitor": {
+      "3": 2.5
+    },
+    "ctd_decrease": {
+      "6": 1.0,
+      "7": 0.5
+    }
+  },
+  "order_weight": 0.0001,
+  "rules": [
+    {
+      "claim": "an approved inhibitor of an enzyme upstream of the gene's substrate in the Human-GEM network lowers what piles up",
+      "family": "reduce",
+      "id": "M1_humangem",
+      "match": {
+        "layer_prefix": "M1_humangem"
+      },
+      "sign": 1,
+      "source": "metabolic_drug_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "an approved inhibitor of an enzyme that shares a small Reactome Metabolism pathway with the gene",
+      "family": "reduce",
+      "id": "M1_reactome",
+      "match": {
+        "layer_prefix": "M1_reactome"
+      },
+      "sign": 1,
+      "source": "metabolic_drug_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "an approved inhibitor of an enzyme of a competing branch that consumes a shared precursor",
+      "family": "reduce",
+      "id": "M2_humangem",
+      "match": {
+        "layer_prefix": "M2_humangem"
+      },
+      "sign": 1,
+      "source": "metabolic_drug_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "an approved drug that is the product, cofactor or transported species of the gene's reaction, or a vitamin that the enzyme needs",
+      "family": "supply",
+      "id": "M3_approved",
+      "match": {
+        "layer_prefix": "M3_approved"
+      },
+      "sign": 1,
+      "source": "metabolic_drug_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "an approved small molecule that takes part in a small Reactome pathway of the gene",
+      "family": "supply",
+      "id": "M3_reactome",
+      "match": {
+        "layer_prefix": "M3_reactome"
+      },
+      "sign": 1,
+      "source": "metabolic_drug_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "an upstream substrate of a blocked reaction, which accumulates",
+      "family": "negative",
+      "id": "M3_contra",
+      "match": {
+        "layer_prefix": "M3_contra"
+      },
+      "sign": -1,
+      "source": "metabolic_drug_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "an approved drug whose mechanism matches the direction of the gene's disease (stabiliser, activator or inhibitor of the gene's own protein)",
+      "family": "direct",
+      "id": "T1a",
+      "match": {
+        "layer_prefix": "T1a"
+      },
+      "sign": 1,
+      "source": "target_chaperone_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "a reversible binder of the gene's protein from bioactivity records, a chaperone hypothesis",
+      "family": "direct",
+      "id": "T1c",
+      "match": {
+        "layer_prefix": "T1c"
+      },
+      "sign": 1,
+      "source": "target_chaperone_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "a direct modulator for a gene with mixed or allele-specific mechanism",
+      "family": "direct",
+      "id": "T1_mixed",
+      "match": {
+        "layer_prefix": "T1_mixed"
+      },
+      "sign": 1,
+      "source": "target_chaperone_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "a modulator of a gene whose direction of disease is not resolved",
+      "family": "direct",
+      "id": "T1_unresolved",
+      "match": {
+        "layer_prefix": "T1_unresolved"
+      },
+      "sign": 1,
+      "source": "target_chaperone_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "a drug that acts on a complex partner of the gene (a paralog gives no activator)",
+      "family": "indirect",
+      "id": "T2",
+      "match": {
+        "layer_prefix": "T2"
+      },
+      "sign": 1,
+      "source": "target_chaperone_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "a drug that acts on a signed downstream cascade of the gene",
+      "family": "indirect",
+      "id": "T3",
+      "match": {
+        "layer_prefix": "T3"
+      },
+      "sign": 1,
+      "source": "target_chaperone_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "a drug that works against the gene's own protein or its obligate partner in a loss-of-function disease",
+      "family": "negative",
+      "id": "T1b",
+      "match": {
+        "layer_prefix": "T1b"
+      },
+      "sign": -1,
+      "source": "target_chaperone_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "an approved inhibitor of a signed suppressor of the gene",
+      "family": "indirect",
+      "id": "S0",
+      "match": {
+        "layer_prefix": "S0"
+      },
+      "sign": 1,
+      "source": "suppressor_drug_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "an approved drug that acts on an experimental interaction partner or complex member of the gene",
+      "family": "indirect",
+      "id": "S1",
+      "match": {
+        "layer_prefix": "S1"
+      },
+      "sign": 1,
+      "source": "suppressor_drug_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "an approved drug that acts on a partner two interaction steps away",
+      "family": "indirect",
+      "id": "S3",
+      "match": {
+        "layer_prefix": "S3"
+      },
+      "sign": 1,
+      "source": "suppressor_drug_v5",
+      "track": "drug"
+    },
+    {
+      "claim": "an approved inhibitor of a reaction upstream of a metabolite that piles up when the gene is lost (mapped from version 3)",
+      "family": "reduce",
+      "id": "FA_lever",
+      "match": {
+        "layer_prefix": "FA_lever"
+      },
+      "sign": 1,
+      "source": "flux_v5/flux_accumulation",
+      "track": "drug"
+    },
+    {
+      "claim": "a nutrient that restores the whole objective that the gene knockout blocks in the flux model (mapped from version 3)",
+      "family": "supply",
+      "id": "FB_full",
+      "match": {
+        "layer_prefix": "FB_full"
+      },
+      "sign": 1,
+      "source": "flux_v5/flux_bypass",
+      "track": "nutrient"
+    },
+    {
+      "claim": "a nutrient that restores part of the objective that the gene knockout blocks in the flux model (mapped from version 3)",
+      "family": "supply",
+      "id": "FB_partial",
+      "match": {
+        "layer_prefix": "FB_partial"
+      },
+      "sign": 1,
+      "source": "flux_v5/flux_bypass",
+      "track": "nutrient"
+    },
+    {
+      "claim": "UniProt names the item as a cofactor of the gene's protein (a metal or trace element)",
+      "family": "supply",
+      "id": "CFK_cofactor_comment_metal",
+      "match": {
+        "is_metal": true,
+        "kind": "cofactor_comment"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a cosubstrate or cofactor of the gene's reaction (a metal or trace element)",
+      "family": "supply",
+      "id": "CFK_cosubstrate_cofactor_metal",
+      "match": {
+        "is_metal": true,
+        "kind": "cosubstrate_cofactor"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a binding ligand of the gene's protein (a metal or trace element)",
+      "family": "supply",
+      "id": "CFK_binding_ligand_metal",
+      "match": {
+        "is_metal": true,
+        "kind": "binding_ligand"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a substance that the gene's transporter carries (a metal or trace element)",
+      "family": "supply",
+      "id": "CFK_transported_substance_metal",
+      "match": {
+        "is_metal": true,
+        "kind": "transported_substance"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is the precursor of a substance that the gene's transporter carries (a metal or trace element)",
+      "family": "supply",
+      "id": "CFK_precursor_of_transported_metal",
+      "match": {
+        "is_metal": true,
+        "kind": "precursor_of_transported"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item activates the gene's enzyme (a metal or trace element)",
+      "family": "direct",
+      "id": "CFK_activity_activator_metal",
+      "match": {
+        "is_metal": true,
+        "kind": "activity_activator"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the Comparative Toxicogenomics Database records that the item raises the gene's expression (a metal or trace element)",
+      "family": "indirect",
+      "id": "CFK_ctd_increase_metal",
+      "match": {
+        "is_metal": true,
+        "kind": "ctd_increase"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the Comparative Toxicogenomics Database records that the item lowers the gene's expression (a metal or trace element)",
+      "family": "negative",
+      "id": "CFK_ctd_decrease_metal",
+      "match": {
+        "is_metal": true,
+        "kind": "ctd_decrease"
+      },
+      "sign": -1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item inhibits the gene's enzyme (a metal or trace element)",
+      "family": "negative",
+      "id": "CFK_activity_inhibitor_metal",
+      "match": {
+        "is_metal": true,
+        "kind": "activity_inhibitor"
+      },
+      "sign": -1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "disease missense changes lie near the binding site of the item (Km-rescue evidence) (a metal or trace element)",
+      "family": "direct",
+      "id": "CFC_km_metal",
+      "match": {
+        "component": "km",
+        "is_metal": true
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a cofactor of the gene's pathway (a metal or trace element)",
+      "family": "indirect",
+      "id": "CFC_pathway_metal",
+      "match": {
+        "component": "pathway",
+        "is_metal": true
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "UniProt names the item in a keyword of the gene's protein (a metal or trace element)",
+      "family": "indirect",
+      "id": "CFC_keyword_metal",
+      "match": {
+        "component": "keyword",
+        "is_metal": true
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a product of the gene's reaction (a metal or trace element)",
+      "family": "supply",
+      "id": "CFC_product_metal",
+      "match": {
+        "component": "product",
+        "is_metal": true
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a substrate of the gene's reaction (a metal or trace element)",
+      "family": "indirect",
+      "id": "CFC_substrate_metal",
+      "match": {
+        "component": "substrate",
+        "is_metal": true
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a product of a reaction downstream in the gene's pathway (a metal or trace element)",
+      "family": "supply",
+      "id": "CFC_pathway_product_metal",
+      "match": {
+        "component": "pathway_product",
+        "is_metal": true
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is transported by the gene's protein (a metal or trace element)",
+      "family": "supply",
+      "id": "CFC_transported_metal",
+      "match": {
+        "component": "transported",
+        "is_metal": true
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a substrate of a reaction in the gene's pathway (a metal or trace element)",
+      "family": "indirect",
+      "id": "CFC_pathway_substrate_metal",
+      "match": {
+        "component": "pathway_substrate",
+        "is_metal": true
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "UniProt names the item as a cofactor of the gene's protein (an organic item)",
+      "family": "supply",
+      "id": "CFK_cofactor_comment_organic",
+      "match": {
+        "is_metal": false,
+        "kind": "cofactor_comment"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a cosubstrate or cofactor of the gene's reaction (an organic item)",
+      "family": "supply",
+      "id": "CFK_cosubstrate_cofactor_organic",
+      "match": {
+        "is_metal": false,
+        "kind": "cosubstrate_cofactor"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a binding ligand of the gene's protein (an organic item)",
+      "family": "supply",
+      "id": "CFK_binding_ligand_organic",
+      "match": {
+        "is_metal": false,
+        "kind": "binding_ligand"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a substance that the gene's transporter carries (an organic item)",
+      "family": "supply",
+      "id": "CFK_transported_substance_organic",
+      "match": {
+        "is_metal": false,
+        "kind": "transported_substance"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is the precursor of a substance that the gene's transporter carries (an organic item)",
+      "family": "supply",
+      "id": "CFK_precursor_of_transported_organic",
+      "match": {
+        "is_metal": false,
+        "kind": "precursor_of_transported"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item activates the gene's enzyme (an organic item)",
+      "family": "direct",
+      "id": "CFK_activity_activator_organic",
+      "match": {
+        "is_metal": false,
+        "kind": "activity_activator"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the Comparative Toxicogenomics Database records that the item raises the gene's expression (an organic item)",
+      "family": "indirect",
+      "id": "CFK_ctd_increase_organic",
+      "match": {
+        "is_metal": false,
+        "kind": "ctd_increase"
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the Comparative Toxicogenomics Database records that the item lowers the gene's expression (an organic item)",
+      "family": "negative",
+      "id": "CFK_ctd_decrease_organic",
+      "match": {
+        "is_metal": false,
+        "kind": "ctd_decrease"
+      },
+      "sign": -1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item inhibits the gene's enzyme (an organic item)",
+      "family": "negative",
+      "id": "CFK_activity_inhibitor_organic",
+      "match": {
+        "is_metal": false,
+        "kind": "activity_inhibitor"
+      },
+      "sign": -1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "disease missense changes lie near the binding site of the item (Km-rescue evidence) (an organic item)",
+      "family": "direct",
+      "id": "CFC_km_organic",
+      "match": {
+        "component": "km",
+        "is_metal": false
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a cofactor of the gene's pathway (an organic item)",
+      "family": "indirect",
+      "id": "CFC_pathway_organic",
+      "match": {
+        "component": "pathway",
+        "is_metal": false
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "UniProt names the item in a keyword of the gene's protein (an organic item)",
+      "family": "indirect",
+      "id": "CFC_keyword_organic",
+      "match": {
+        "component": "keyword",
+        "is_metal": false
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a product of the gene's reaction (an organic item)",
+      "family": "supply",
+      "id": "CFC_product_organic",
+      "match": {
+        "component": "product",
+        "is_metal": false
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a substrate of the gene's reaction (an organic item)",
+      "family": "indirect",
+      "id": "CFC_substrate_organic",
+      "match": {
+        "component": "substrate",
+        "is_metal": false
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a product of a reaction downstream in the gene's pathway (an organic item)",
+      "family": "supply",
+      "id": "CFC_pathway_product_organic",
+      "match": {
+        "component": "pathway_product",
+        "is_metal": false
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is transported by the gene's protein (an organic item)",
+      "family": "supply",
+      "id": "CFC_transported_organic",
+      "match": {
+        "component": "transported",
+        "is_metal": false
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    },
+    {
+      "claim": "the item is a substrate of a reaction in the gene's pathway (an organic item)",
+      "family": "indirect",
+      "id": "CFC_pathway_substrate_organic",
+      "match": {
+        "component": "pathway_substrate",
+        "is_metal": false
+      },
+      "sign": 1,
+      "source": "cofactors_v5",
+      "track": "nutrient"
+    }
+  ],
+  "shrinkage_pseudo_count": 10,
+  "tested_min_clusters": 8,
+  "tested_min_pairs": 20,
+  "version": 5
+}
