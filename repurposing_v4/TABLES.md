@@ -1,53 +1,53 @@
 # What the columns of the v4 tables mean
 
-These five tables are built by `atlas_v4/build_atlas_v4.py` and are public through `standalone_reports/`.
-The explorer `CDG_v4_drug_repurposing_explorer.html` shows the same data.
+These tables and standalone web pages are built by `atlas_v4/build_atlas_v4.py` and are public through `standalone_reports/`.
+The explorer `CDG_v4_drug_repurposing_explorer.html` shows the latest version only, and `CDG_progression.html` is the separate page for version history, v3 comparisons, and audit corrections.
 This work is for non-commercial research use only.
 Every row is a computational hypothesis for the bench and never a recommendation or medical advice.
 `METHODS.md` explains how the scores and tiers are made; this file says what each column holds and how far to trust it.
 
-## `cdg_198_approved_drug_hypotheses_v4.csv` (Track A, 1,647 rows)
+## `cdg_198_approved_drug_hypotheses_v4.csv` (Track A, 1,626 rows)
 
 One row per gene and drug, at most 15 drugs per gene, for 166 of the 198 CDG genes.
-The CDG table leaves out the drugs of the exclusion policy (`METHODS.md` section 4): oncology and immunosuppressant classes, withdrawn drugs, veterinary, pesticide and reagent entries, and items that are "approved" only through a chemical-skeleton match.
+The CDG table leaves out the drugs of the exclusion policy (`METHODS.md` section 4): oncology and immunosuppressant classes (including uncoded oncology combination agents), withdrawn drugs, veterinary, pesticide and reagent entries, topical antiseptics and insecticides, and items that are "approved" only through a chemical-skeleton match.
 The 32 genes without a row are `ALG1`, `ALG11`, `ALG14`, `ARV1`, `B3GAT3`, `C18orf32`, `CHST8`, `COG1`, `COG3`, `COG8`, `CRPPA`, `FCSK`, `FKRP`, `GALNT12`, `GLS`, `GMPPA`, `GNPTG`, `GORAB`, `LYSET`, `MAN1B1`, `PIGS`, `PIGU`, `POMK`, `POMT2`, `RFT1`, `SLC35C1`, `TREX1`, `TRIP11`, `VMA12`, `VMA21`, `VMA22` and `VPS53`.
 
 | Column | Meaning |
 | --- | --- |
 | `gene` | HGNC symbol of the CDG gene. |
-| `rank_within_gene` | 1 is the lead to weigh first. The order is tier, then the zero-prior score, then the strongest raw engine score, then the name (see `METHODS.md` section 8). It is a reading order, not a measured probability of success. |
-| `drug_name` | Name of the drug. Salt forms of the same drug are merged into one row. |
+| `rank_within_gene` | 1 is the lead to weigh first. The order is tier, then the zero-prior score, then the strongest raw engine score, then preferring non-atom formulations, then the name (see `METHODS.md` section 8). It is a reading order, not a measured probability of success. |
+| `drug_name` | Name of the drug. Salt and mineral forms of the same drug are merged into one row per gene. |
 | `therapeutic_id` | Identifier in the v4 library (`T4:` and five digits). |
 | `chembl_id` | ChEMBL identifier of the drug. |
-| `approval_basis` | Where the approval of the drug comes from. `chembl_35_max_phase_4`: a ChEMBL 35 record with `max_phase = 4` (1,276 rows). `v3_library_or_repurposing_hub`: the v3 library or the Drug Repurposing Hub, not confirmed by ChEMBL 35 (371 rows; each carries a caveat; check that a human product exists before ordering). |
-| `evidence_tier` | How the lead was found. `Tier_A_Mechanistic_MultiSource`: two or more mechanistic sources agree (one row in the table). `Tier_B_Mechanistic_SingleSource`: one mechanistic source (161 rows; 156 of the 162 Tier A and B rows come from the metabolic engine). `Tier_C_Transcriptional_Paralog_Exploratory`: only the paralog and transcript engine found it (1,485 rows; this engine has no measurable skill on the benchmark blocks). `Tier_C_Structural_Or_Exploratory_Capped`: a hand-written rule capped a mechanistic lead (no row at present). |
+| `approval_basis` | Where the approval of the drug comes from. `chembl_35_max_phase_4`: a ChEMBL 35 record with `max_phase = 4` (1,251 rows). `v3_library_or_repurposing_hub`: the v3 library or the Drug Repurposing Hub, not confirmed by ChEMBL 35 (375 rows; each carries a caveat; check that a human product exists before ordering). |
+| `evidence_tier` | How the lead was found. `Tier_A_Mechanistic_MultiSource`: two or more mechanistic sources agree (one row in the table). `Tier_B_Mechanistic_SingleSource`: one mechanistic source (141 rows; 135 of the 142 Tier A and B rows come from the metabolic engine). `Tier_C_Transcriptional_Paralog_Exploratory`: only the paralog and transcript engine found it (1,484 rows; this engine has no measurable skill on the benchmark blocks). `Tier_C_Structural_Or_Exploratory_Capped`: a hand-written rule capped a mechanistic lead (no row at present). |
 | `gene_specific_score` | The zero-prior combined score of the release refit: the four engines and the metabolic adjacency, without the popularity and contraindication priors. Higher is a stronger signal. It is not a probability and is not comparable between genes. For Tier C rows it is almost constant (0.0256 to 0.0259). |
 | `overall_priority_score` | The full combined score of the release refit, including both priors. Shown for information. A negative value means the drug is contraindicated for many other diseases in the labels; it then carries a caveat, and a Tier C row with a negative value is moved to the end of its tier. |
 | `n_supporting_engines` | How many engines (counting curated records) list this drug for this gene. |
 | `supporting_engines` | The names of those engines, separated by semicolons. `curated_biochemistry_v4` is a hand-written record, not a scored engine. |
 | `primary_engine` | The engine whose hit was used for the explanation. Mechanistic engines come before the paralog engine, then the highest raw score. |
 | `primary_layer` | The rule inside that engine that fired, for example `M1_humangem_substrate_reduction` or `TX2_paralog_up_LoF`. |
-| `primary_layer_hit_rate` | The share of the (gene, drug) pairs that this rule scored on the development and block B genes that were a true treatment in the labels (`benchmark/results/layer_hit_rates_dev_and_B.csv`). For example 0.0135 for `M1_humangem_substrate_reduction`, 0.24 for `M3_approved_product_or_cofactor` and 0.0016 for `TX1_own_gene_up_LoF`. Empty for the hand-written CDG records (10 rows), which no benchmark tests. It describes the rule and not the drug, and it is a descriptive count, not a test. |
+| `primary_layer_hit_rate` | The share of the (gene, drug) pairs that this rule scored on the development and block B genes that were a true treatment in the labels (`benchmark/results/layer_hit_rates_dev_and_B.csv`). For example 0.0135 for `M1_humangem_substrate_reduction`, 0.24 for `M3_approved_product_or_cofactor` and 0.0016 for `TX1_own_gene_up_LoF`. Empty for the hand-written CDG records (9 rows), which no benchmark tests. It describes the rule and not the drug, and it is a descriptive count, not a test. |
 | `mechanism_rationale` | One sentence from the engine on why this drug is listed, cut at about 280 characters at a word boundary (`...` marks a cut). |
-| `allele_stratum` | Which alleles the mechanism could help, derived from `primary_layer`. A chaperone can only help folding-unstable missense alleles; a substrate-reduction drug can help all alleles. |
+| `allele_stratum` | Plain-English guidance on which patient genetic variants the mechanism could help, derived from `primary_layer`. |
 | `architecture_class` | The kind of protein (soluble enzyme, membrane glycosyltransferase, transporter and so on), from `methods/allele_strata_v4/cdg_198_modality_blueprint.csv`. |
 | `chaperone_eligible` | `True` when the protein class and ligand data allow a pharmacological chaperone to be tried (133 of 198 genes). It does not say that a chaperone exists. |
 | `oral` | `True` when the library marks the drug as given by mouth. |
 | `cns_mpo_5` | A rough 0 to 5 score for likely entry into the brain (higher is better). A drug below 3.5 gets a caveat. It is a computed property of the molecule, not a measurement. |
-| `black_box_warning` | `True` when the drug carries a boxed warning of the FDA (318 of 1,647 rows). It is a flag and not a removal rule. |
+| `black_box_warning` | `True` when the drug carries a boxed warning of the FDA (319 of 1,626 rows). It is a flag and not a removal rule. |
 | `caveats` | Plain-text warnings: always that the row is a hypothesis; also low brain entry, a boxed warning, a drug that is harmful in other rare diseases, a biochemical rule or a curated note, the upstream-inhibitor warning with its hit rate, and the missing ChEMBL approval record. |
 
-## `cdg_198_clean_nutrient_hypotheses_v4.csv` (Track B, 261 rows)
+## `cdg_198_clean_nutrient_hypotheses_v4.csv` (Track B, 218 rows)
 
-One row per gene and nutrient, cofactor, metal or approved nutrient drug, at most 12 per gene, for 110 genes.
+One row per gene and supplementable nutrient, cofactor, metal or approved nutrient drug, at most 12 per gene, for 110 genes (after removing non-supplementable endogenous intermediates, ammonia, and duplicate salt forms).
 
 | Column | Meaning |
 | --- | --- |
 | `gene`, `rank_within_gene` | As above. The order is capped metals last, then the zero-prior score, then the overall score, then approved nutrient drugs first, then the name. |
 | `nutrient_name`, `therapeutic_id` | The item and its v4 library identifier. |
-| `evidence_tier` | `Tier_A_Nutrient_Cofactor_Bypass` is a zero-prior score of 0.45 or more (182 rows), `Tier_B_Nutrient_Support` is below 0.45 (77 rows), `Tier_C_Structural_Metal_Capped` is a structural metal that a rule capped (2 rows). These tiers are not the Track A tiers. They are a score cut-off and not a count of sources. |
+| `evidence_tier` | `Tier_A_Nutrient_Cofactor_Bypass` is a zero-prior score of 0.45 or more (150 rows), `Tier_B_Nutrient_Support` is below 0.45 (66 rows), `Tier_C_Structural_Metal_Capped` is a structural metal that a rule capped (2 rows). These tiers are not the Track A tiers. They are a score cut-off and not a count of sources. |
 | `gene_specific_score`, `overall_priority_score` | As above, from the nutrient release refit. |
-| `biochemical_role` | Why the item is related to the gene: `reaction_product`, `cofactor_or_transport`, `substrate_only_caution` (the item is a substrate that may pile up), `curated_biochemistry` (hand-written) or `cofactor_or_metabolic_v4` (from the v3 cofactor and metabolic engines). |
+| `biochemical_role` | Why the item is related to the gene: `reaction_product`, `cofactor_or_transport`, `substrate_only_caution` (the item is a substrate that may pile up), `curated_biochemistry` (hand-written) or `cofactor_or_metabolic_v4` (from the cofactor and metabolic engines). |
 | `also_approved_drug` | `True` when the item is also an approved drug. |
 | `caveats` | Plain-text warnings. |
 
@@ -93,14 +93,19 @@ On `sealed_C` the two nutrient stacks have 0 covered pairs because `sealed_C` ho
 
 ## `CDG_v4_drug_repurposing_explorer.html`
 
-A single page that works offline (its fonts and data are inside it).
-It is written for readers who are not data scientists, and the page explains every test and score in plain words.
-It has four tabs.
-Overview says what the page shows, how far to trust it, how many genes have a lead and how the methods did on other diseases.
-Genes holds a page for each of the 198 CDG genes, with every drug and nutrient lead, why it is listed, how often the rule behind it found a true treatment on other diseases, and a warning when ChEMBL 35 does not confirm the approval.
-Performance shows the tests on other diseases as charts, a table of the checks, the ladder of evidence, the raw scorecard and a list of the words used.
-Methods says what changed from v3, what was corrected on 28 Nov 2026, how a ranked list is made, what the CDG lists leave out and what is still wrong.
-The scorecard file keeps the original words of the scorer for the verdicts (`validated`, `validated on the secondary endpoint (MRR against popularity)`, `partly validated`, `not validated`, `inconclusive (power)`).
-The page shows them as "Passed all checks", "Partial pass", "Some checks passed", "Did not pass" and "Too few cases", and the original word is in the tooltip of each label.
-Its numbers are built from the tables above; if a number of the page differs from a table, the table is right.
-The download button gives the 22 columns of the drug table on the genes and overview tabs and the scorecard on the Performance tab.
+A single offline page (embedded fonts and data) showing only the latest version (v4) in plain English.
+It has five tabs.
+Overview says what the explorer shows, how far to trust it, how many genes have a lead, and how the v4 methods did on other diseases.
+Key results documents all main findings in one place: headline benchmark results, all 10 Block C top-10 hits, per-rule hit rates, notable drug and nutrient hypotheses across CDG pathways, the watchlist of questionable leads, coverage by protein class, and uncovered genes.
+Genes holds a page for each of the 198 CDG genes, with every drug and clean nutrient lead, why it is listed, how often that rule worked on other diseases, plain-English variant and lab-assay guidance, and warnings.
+Performance shows the v4 tests on Block C and Block B as interactive charts, a checks-at-a-glance table, the evidence ladder, the raw 24-row scorecard, and a glossary.
+Methods explains how ranked lists are made, what the CDG tables exclude, how the test blocks were built, and what is still limited, with direct CSV download links for all four tables.
+The scorecard file keeps the original scorer verdicts (`validated`, `validated on the secondary endpoint (MRR against popularity)`, `partly validated`, `not validated`, `inconclusive (power)`).
+The page shows them as "Passed all checks", "Partial pass", "Some checks passed", "Did not pass" and "Too few cases", with the original scorer wording in each tooltip.
+Its numbers are built from the tables above; if a number on the page differs from a table, the table is right.
+The Download CSV button exports the scorecard on the Performance tab, Track B clean nutrients when viewing nutrients on the Genes tab, and all 22 columns of the Track A drug table elsewhere.
+
+## `CDG_progression.html`
+
+A separate offline page dedicated to project progression and version history so the main explorer stays focused on the latest version.
+It holds the project timeline from Stage 1 to version 4, a side-by-side comparison of version 3 and version 4, what improved versus what was lost, interactive Block B comparison charts (v4 against v3), the full audit and corrections log (28 to 29 Nov 2026), and links to the archived version 3 atlas, deck, and tables.

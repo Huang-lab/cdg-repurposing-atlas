@@ -18,6 +18,7 @@ here = pytest.mark.skipif(not (REPO / "vercel.json").exists(), reason="the packa
 SERVED = ["CDG_treatment_hypothesis_atlas.html", "CDG_results_review.html", "cdg_nutrient_leads.csv", "cdg_other_methods_top_results.csv", "cdg_sources.csv", "cdg_method_confidence.csv", "cdg_compound_weights.csv"]
 SERVED_V4 = [
     "CDG_v4_drug_repurposing_explorer.html",
+    "CDG_progression.html",
     "cdg_198_approved_drug_hypotheses_v4.csv",
     "cdg_198_clean_nutrient_hypotheses_v4.csv",
     "cdg_198_per_gene_summary_v4.csv",
@@ -57,15 +58,30 @@ def test_landing_page_links_exist_and_its_numbers_are_the_decks_and_the_atlas():
     assert 'name="robots" content="noindex, nofollow"' in html and EM_DASH not in html
     assert not re.search(r"<script[^>]+src=|<link[^>]+href=|src=\"http", html), "the landing page needs nothing outside itself (its one script is inline)"
     local = {m for m in re.findall(r'href="((?![a-z]+:)[^"#]+)', re.sub(r"<script>.*?</script>", "", html, flags=re.S))}   # the links of the markup, not the strings of the script
-    assert set(SERVED + SERVED_V4) <= local, "the landing page links the v3 and v4 pages and tables"
+    assert set(SERVED_V4) <= local, "the landing page links the latest (v4) explorer, progression page and tables"
+    assert not (set(SERVED) & local), "archived v3 files belong on the separate Progression page, not the latest-only landing page"
     for name in local:
         assert (SITE / name).exists(), name
-    deck = json.loads((ATLAS / "deck" / "deck.json").read_text(encoding="utf-8"))
     atlas = json.loads((ATLAS / "data" / "atlas.json").read_text(encoding="utf-8"))
-    assert f"{len(deck['order'])} slides" in html and f"{atlas['meta']['genes']} CDG genes" in html
+    assert f"{atlas['meta']['genes']} CDG genes" in html
+
+    # Archived v3 links and deck/atlas figures live on the separate Progression page
+    prog = (SITE / "CDG_progression.html").read_text(encoding="utf-8")
+    assert 'name="robots" content="noindex, nofollow"' in prog and EM_DASH not in prog
+    assert not re.search(r"<script[^>]+src=|<link[^>]+href=|src=\"http", prog), "the progression page needs nothing outside itself"
+    prog_links = {m for m in re.findall(r'href="((?![a-z]+:)[^"#]+)', prog)}
+    assert set(SERVED) <= prog_links, "the progression page archives and links all v3 pages and tables"
+    assert "CDG_v4_drug_repurposing_explorer.html" in prog_links and "index.html" in prog_links
+    for name in prog_links:
+        assert (SITE / name).exists(), name
+    m = re.search(r'<script id="progdata" type="application/json">(.*?)</script>', prog, re.S)
+    assert m, "the progression page carries its embedded data block"
+    v3_meta = json.loads(m.group(1))["v3"]
+    deck = json.loads((ATLAS / "deck" / "deck.json").read_text(encoding="utf-8"))
     conf = json.loads((ATLAS / "data" / "confidence.json").read_text(encoding="utf-8"))
-    n1 = next(m for m in conf["methods"] if m["key"] == "n1")["sealed"]["topk"]["10"]
-    assert f"{round(100 * n1['r'])}% of covered pairs" in html and f"{round(100 * n1['pop'])}% for a table" in html
+    n1 = next(x for x in conf["methods"] if x["key"] == "n1")["sealed"]["topk"]["10"]
+    assert v3_meta["slides"] == len(deck["order"]) and v3_meta["genes"] == atlas["meta"]["genes"]
+    assert v3_meta["n1_top10_pct"] == round(100 * n1["r"]) and v3_meta["n1_pop_pct"] == round(100 * n1["pop"])
 
 
 @here
@@ -90,7 +106,7 @@ def test_the_gene_finder_of_the_landing_page_lists_the_genes_of_the_atlas():
     assert sorted(listed) == sorted(g["g"] for g in atlas["genes"]), "regenerate the datalist of index.html from atlas/data/atlas.json"
     for sym in re.findall(r'class="chip" href="[^"#]+#/gene/([^"]+)"', html):
         assert sym in listed, sym
-    assert "CDG_treatment_hypothesis_atlas.html#/gene/" in html, "the finder opens a gene page of the atlas"
+    assert "CDG_v4_drug_repurposing_explorer.html#/gene/" in html, "the finder opens a gene page of the latest explorer"
 
 
 @here
@@ -105,5 +121,5 @@ def test_the_atlas_opens_on_a_start_page_for_first_time_visitors():
 
 @here
 def test_the_terms_of_use_are_stated_where_a_visitor_and_a_reader_look():
-    for path in (SITE / "index.html", REPO / "README.md", SITE / "CDG_v4_drug_repurposing_explorer.html", REPO / "repurposing_v4" / "README.md"):
+    for path in (SITE / "index.html", REPO / "README.md", SITE / "CDG_v4_drug_repurposing_explorer.html", SITE / "CDG_progression.html", REPO / "repurposing_v4" / "README.md"):
         assert "non-commercial research use only" in path.read_text(encoding="utf-8").lower(), path

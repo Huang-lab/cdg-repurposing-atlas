@@ -118,27 +118,30 @@ def test_cdg_table_composition_matches_what_the_documents_say():
     manifest = json.loads(read(ATLAS / "ATLAS_V4_MANIFEST.json"))["counts"]
 
     mech = a["evidence_tier"].str.startswith(("Tier_A", "Tier_B"))
-    assert len(a) == manifest["track_a_rows"] == 1647
-    assert int(mech.sum()) == manifest["track_a_tier_ab_rows"] == 162 and int((~mech).sum()) == 1485
+    assert len(a) == manifest["track_a_rows"] == 1626
+    assert int(mech.sum()) == manifest["track_a_tier_ab_rows"] == 142 and int((~mech).sum()) == 1484
     assert a["gene"].nunique() == manifest["cdg_genes_with_v4_approved_drug"] == 166
     assert a[mech]["gene"].nunique() == manifest["cdg_genes_with_v4_mechanistic_approved_drug"] == 66
     assert nutr["gene"].nunique() == manifest["cdg_genes_with_v4_clean_nutrient"] == 110
+    assert len(nutr) == manifest["track_b_rows"] == 218
     assert int((s["v3_mech_drug_leads"].astype(int) > 0).sum()) == manifest["cdg_genes_with_v3_mech_drug_lead"] == 10
-    assert int(a[mech]["primary_engine"].eq("metabolic_drug_v4").sum()) == manifest["track_a_tier_ab_rows_from_metabolic_engine"] == 156
+    assert int(a[mech]["primary_engine"].eq("metabolic_drug_v4").sum()) == manifest["track_a_tier_ab_rows_from_metabolic_engine"] == 135
     assert a[~mech]["primary_engine"].eq("paralog_tx_v4").all()
-    assert int((a["approval_basis"] != "chembl_35_max_phase_4").sum()) == manifest["track_a_rows_without_chembl_approval_record"] == 371
+    assert int((a["approval_basis"] != "chembl_35_max_phase_4").sum()) == manifest["track_a_rows_without_chembl_approval_record"] == 375
     assert a.groupby("gene").size().max() <= 15 and nutr.groupby("gene").size().max() <= 12
     upstream = a["primary_layer"].map(lambda x: lhr.layer_group(x) in ba.UPSTREAM_INHIBITOR_GROUPS)
-    assert int((mech & upstream).sum()) == manifest["track_a_tier_ab_rows_from_m1_m2_layers"] == 105
+    assert int((mech & upstream).sum()) == manifest["track_a_tier_ab_rows_from_m1_m2_layers"] == 85
     readme = read(V4 / "README.md")
-    assert all(n in readme for n in ("1,647", "1,485", "166", "66", "110", "162", "105", "371", "156 of them"))
-    assert "1,647" in read(V4 / "TABLES.md") and "1,485" in read(V4 / "TABLES.md")
+    assert all(n in readme for n in ("1,626", "1,484", "166", "66", "110", "218", "142", "85", "375", "135 of them"))
+    tables = read(V4 / "TABLES.md")
+    assert "1,626" in tables and "1,484" in tables and "218" in tables
 
 
 def test_exclusion_policy_holds_in_the_cdg_drug_table():
     """The documents say which drugs the CDG table leaves out; the table must not contain them."""
     lib = pd.read_csv(V4 / "shared" / "library_v4" / "L_drug_approved_v4.csv", dtype=str).fillna("").set_index("therapeutic_id")
     a = pd.read_csv(ATLAS / "cdg_198_approved_drug_hypotheses_v4.csv", dtype=str).fillna("")
+    nutr = pd.read_csv(ATLAS / "cdg_198_clean_nutrient_hypotheses_v4.csv", dtype=str).fillna("")
     rows = lib.loc[a["therapeutic_id"]]
     atc = rows["atc_codes"].map(lambda x: any(c.strip().upper().startswith(ba.EXTRA_CYTOTOXIC_OR_WITHDRAWN_ATC) for c in x.split(";")))
     assert not atc.any(), f"oncology or immunosuppressant ATC class in the table: {sorted(set(a['drug_name'][atc.to_numpy()]))[:10]}"
@@ -147,6 +150,7 @@ def test_exclusion_policy_holds_in_the_cdg_drug_table():
     names = a["drug_name"]
     assert not names.map(lambda n: bool(ba.NOT_A_HUMAN_MEDICINE_RX.search(n))).any(), "a veterinary, pesticide or reagent entry is in the table"
     assert not names.map(lambda n: bool(ba.EXTRA_CYTOTOXIC_OR_WITHDRAWN_RX.search(n))).any(), "a named cytotoxic, immunosuppressant or withdrawn drug is in the table"
+    assert not names.map(lambda n: bool(ba.TOPICAL_ANTISEPTIC_OR_INSECTICIDE_RX.search(n))).any(), "a topical antiseptic or insecticide is in the table"
     # the approval column says what the library says
     confirmed = rows["sources"].map(lambda x: "chembl_approved_v4" in x.split(";"))
     chembl_rows = a["approval_basis"] == "chembl_35_max_phase_4"
@@ -154,6 +158,18 @@ def test_exclusion_policy_holds_in_the_cdg_drug_table():
     assert (chembl_rows | unconfirmed_rows).all()
     assert not (unconfirmed_rows.to_numpy() & confirmed.to_numpy()).any(), "a row with a ChEMBL approval record is marked as unconfirmed"
     assert a.loc[unconfirmed_rows, "caveats"].str.contains("not confirmed by a ChEMBL 35 record").all()
+    # same-drug RepurposingHub/ChEMBL variants under one ChEMBL ID keep their ChEMBL 35 confirmation
+    a_base = a["drug_name"].map(ba.atlas_base_name)
+    for drug in ("acarbose", "saxagliptin"):
+        sub = a[a_base == drug]
+        assert len(sub) > 0 and (sub["approval_basis"] == "chembl_35_max_phase_4").all(), f"{drug} should be ChEMBL 35 confirmed"
+    # no salt or mineral duplicate within the same gene in Track A or Track B
+    assert not a.assign(_base=a_base).duplicated(subset=["gene", "_base"]).any(), "duplicate drug salt or mineral form within one gene in Track A"
+    b_base = nutr["nutrient_name"].map(ba.atlas_base_name)
+    assert not nutr.assign(_base=b_base).duplicated(subset=["gene", "_base"]).any(), "duplicate nutrient or mineral form within one gene in Track B"
+    assert not nutr["nutrient_name"].map(lambda n: bool(ba.TRACK_B_NON_NUTRIENT_RX.search(n))).any(), "non-supplementable intermediate or ammonia in Track B"
+    # no caveat uses "vs." which could confuse sentence splitters
+    assert not a["caveats"].str.contains(" vs. ", regex=False).any()
     # the pairs that the engines' own documentation calls self-sabotage, and the SRD5A3 rationale
     pairs = set(zip(a["gene"], a["drug_name"].str.lower()))
     assert ("CAD", "leflunomide") not in pairs and ("CAD", "teriflunomide") not in pairs
@@ -192,9 +208,11 @@ def test_documents_and_pages_say_that_block_c_was_not_blind_and_where_the_librar
     assert "not blind" in read(REPO / "README.md")
     assert "is not blind" in read(SITE / "index.html") and "written before the methods were finished" in read(SITE / "index.html")
     html = read(SITE / "CDG_v4_drug_repurposing_explorer.html")
-    assert "not blind" in html and "Harmful drugs rank lower" in html and "Not ranked lower" in html
-    assert "Separates harmful pairs" not in html
-    assert "Unsafe" not in html and "validated on held-out Block B" not in html
+    prog = read(SITE / "CDG_progression.html")
+    for page in (html, prog):
+        assert "not blind" in page and "Harmful drugs rank lower" in page and "Not ranked lower" in page
+        assert "Separates harmful pairs" not in page
+        assert "Unsafe" not in page and "validated on held-out Block B" not in page
     methods = read(V4 / "METHODS.md")
     assert "3,321" in methods and "958" in methods and "96 are" in methods and "3,164" in methods
     assert "0.999" in methods and "R-HSA" in methods

@@ -1,13 +1,14 @@
 #!/usr/bin/env python3
-"""Build the final repurposing_v4 per-gene CDG-198 deliverables and standalone offline HTML explorer.
+"""Build the final repurposing_v4 per-gene CDG-198 deliverables, standalone offline HTML explorer, and separate progression page.
 
 Outputs under repurposing_v4/atlas_v4/:
-1. cdg_198_approved_drug_hypotheses_v4.csv   (Track A: approved human drugs max_phase == 4 per CDG gene)
+1. cdg_198_approved_drug_hypotheses_v4.csv   (Track A: approved human drugs per CDG gene after atlas exclusions)
 2. cdg_198_clean_nutrient_hypotheses_v4.csv  (Track B: cleaned supplementable nutrients per CDG gene)
-3. cdg_198_per_gene_summary_v4.csv           (1 row per CDG gene = 198 rows, comparing v3 vs v4 coverage)
+3. cdg_198_per_gene_summary_v4.csv           (1 row per CDG gene = 198 rows, per-gene summary)
 4. cdg_v4_method_scorecard.csv               (honest dev_v4 / v3_B_regression / one-shot sealed_C scorecard)
-5. CDG_v4_drug_repurposing_explorer.html     (standalone offline interactive explorer, non-commercial use only)
-6. ATLAS_V4_MANIFEST.json                    (counts & SHA-256 checksums)
+5. CDG_v4_drug_repurposing_explorer.html     (standalone offline interactive explorer, latest version only, non-commercial use only)
+6. CDG_progression.html                      (standalone offline progression page: project timeline, v3-to-v4 comparison, audit corrections, earlier archive)
+7. ATLAS_V4_MANIFEST.json                    (counts & SHA-256 checksums)
 
 Strictly research hypotheses for bench testing only; never clinical advice.
 """
@@ -42,19 +43,24 @@ import layer_hit_rates as lhr  # noqa: E402
 
 # Atlas-level exclusion policy of the CDG drug table (documented in METHODS.md section 4). The libraries and the benchmarks are frozen and keep every drug;
 # the policy applies only when the CDG table is built.
-#   1. Oncology (ATC L01, every subclass) and immunosuppressant (ATC L04A) classes. Until 28 Nov 2026 only L01A to L01D and two L01XX codes were removed,
-#      so kinase inhibitors, sirolimus and azathioprine reached the table although METHODS.md said that L01 and L04A were excluded.
-#   2. Drugs that carry no ATC code in the library (they came from the v3 library, not from ChEMBL) and are cytotoxic or immunosuppressant by name,
-#      including INN spellings that the name rule of drug_safety_v4.py misses (tioguanine, ciclosporin).
-#   3. Drugs that are withdrawn from the market but not flagged as withdrawn by ChEMBL.
-#   4. Veterinary-only drugs, pesticides and research reagents that came in through the v3 library (a human product does not exist).
-#   5. Library rows that are "approved" only because they share the chemical skeleton (14-character InChIKey block) with an approved drug,
+#   1. Oncology (ATC L01, every subclass) and immunosuppressant (ATC L04A) classes.
+#   2. Drugs that carry no ATC L01 code in the library and are cytotoxic, immunosuppressant, or fixed-dose oncology combination components by name
+#      (cyclosporin, tacrolimus, tioguanine, aclarubicin, pirarubicin, actinomycin, forodesine, gimeracil, tipiracil, cedazuridine, and drug_safety_v4.py).
+#   3. Drugs flagged as withdrawn by ChEMBL, plus drugs withdrawn worldwide for severe toxicity without a ChEMBL flag
+#      (benfluorex, clobutinol, suprofen, ranitidine, diethylstilbestrol, tetramisole, tolrestat, benziodarone, prenylamine, nitrefazole,
+#       rofecoxib, alpidem, bepridil, buflomedil, indoprofen, floctafenine).
+#   4. Veterinary-only drugs, pesticides, and research reagents that came in through the v3 library (a human product does not exist).
+#   5. Neurotoxic topical antiseptics and topical pyrethroid insecticides/scabicides (hexachlorophene, permethrin, phenothrin, benzyl benzoate,
+#      triclosan, parachlorophenol, phenol) that are not systemic human therapies.
+#   6. Library rows that are "approved" only because they share the chemical skeleton (14-character InChIKey block) with an approved drug,
 #      which promoted enantiomers and stereoisomers (lucerastat, dexsotalol, D-dopa, mannose) to approved status (build_library_v4.py, source tag chembl_approved_conn14).
 EXTRA_CYTOTOXIC_OR_WITHDRAWN_ATC = ("L01", "L04A")
 EXTRA_CYTOTOXIC_OR_WITHDRAWN_RX = re.compile(
     r"\b(carmofur|amsacrine|mitotane|azaribine|astemizole|valdecoxib|terfenadine|rimonabant|pemoline|"
     r"cyclosporin[\w-]*|ciclosporin|tacrolimus|tioguanine|aclarubicin|pirarubicin|actinomycin[\w-]*|"
-    r"benfluorex|clobutinol|suprofen|ranitidine|diethylstilbestrol|tetramisole)\b",
+    r"benfluorex|clobutinol|suprofen|ranitidine|diethylstilbestrol|tetramisole|"
+    r"tolrestat|benziodarone|prenylamine|nitrefazole|rofecoxib|alpidem|bepridil|buflomedil|"
+    r"indoprofen|floctafenine|forodesine|gimeracil|tipiracil|cedazuridine)\b",
     re.I,
 )
 NOT_A_HUMAN_MEDICINE_RX = re.compile(
@@ -63,31 +69,65 @@ NOT_A_HUMAN_MEDICINE_RX = re.compile(
     r"chlorpyrifos|dichlorvos|carbendazim|neca|cerulenin|trolox)\b",
     re.I,
 )
-
-# Non-supplementable or toxic inorganic items filtered from Track B clean nutrient leads
-TRACK_B_NON_NUTRIENT_RX = re.compile(
-    r"^(h2o|water|pi|nickel(\s+atom|\(\d+\+\))?|cobalt(\s+atom|\(\d+\+\))?)$",
+TOPICAL_ANTISEPTIC_OR_INSECTICIDE_RX = re.compile(
+    r"\b(hexachlorophene|permethrin|phenothrin|benzyl benzoate|triclosan|parachlorophenol|phenol)\b",
     re.I,
 )
 
-# Bench-assay suggestions. They are keyed by the architecture_class values that methods/allele_strata_v4/cdg_198_modality_blueprint.csv really holds
-# (an earlier version used keys that never occurred, so 155 of 198 genes silently received the generic fallback), and two disease categories
-# of the blueprint (GPI-anchor and dolichol disorders) override the class because their readout differs.
+# Non-supplementable inorganic items, toxic metals, ammonia, and endogenous phosphorylated/nucleotide cofactors filtered from Track B
+# (supplementable precursors such as niacin/nicotinamide/nicotinate and pantothenate remain eligible).
+TRACK_B_NON_NUTRIENT_RX = re.compile(
+    r"^(h2o|water|pi|nh3|ammonia|nickel(\s+atom|\(\d+\+\))?|cobalt(\s+atom|\(\d+\+\))?|"
+    r"nad\+|nadh|nadp\+|nadph|amp|adp|atp|gmp|gdp|gtp|cmp|cdp|ctp|ump|udp|utp|coa|coenzyme\s+a|"
+    r"prpp|dhap|glucose-1-phosphate|glucose-1,6-bisphosphate|fructose-1,6-bisphosphate|lactose-6-phosphate)$",
+    re.I,
+)
+
+# Extra salt and elemental form words missed by frozen drug_safety_v4.py (used only at atlas deduplication time)
+ATLAS_EXTRA_SALT_RX = re.compile(r"\b(carbonate|bicarbonate|atom)\b", re.I)
+MINERAL_CATION_RX = re.compile(r"\b(calcium|magnesium|sodium|potassium|zinc|manganese|copper|iron|lithium|selenium)\b", re.I)
+
+# Plain-English lab assay suggestions keyed by the architecture_class values of methods/allele_strata_v4/cdg_198_modality_blueprint.csv.
+# Two disease categories (GPI-anchor and dolichol disorders) override the protein class because their lab readout differs.
 # No glycosylation biochemist has read these suggestions; they are a starting point for the bench team.
-GENERIC_BENCH_ASSAY = "Patient fibroblast glycosylation and functional rescue assay."
-_ASSAY_GLYCOSYLTRANSFERASE = "Cellular glycosylation flux (LAMP1/ICAM1 hypoglycosylation Western, lectin staining, HILIC/LC-MS N-glycan profiling) and paralog qPCR/immunoblot."
+GENERIC_BENCH_ASSAY = "Test in patient skin cells (fibroblasts) to see whether glycosylation and protein function recover."
+_ASSAY_GLYCOSYLTRANSFERASE = (
+    "Measure whether patient cells make more normal sugar chains on proteins "
+    "(using LAMP1/ICAM1 Western blot, lectin staining, or mass spectrometry) and check whether a related backup gene rises."
+)
 BENCH_ASSAY_BY_ARCH = {
-    "soluble_enzyme": "Patient fibroblast / engineered cell-line enzyme activity, thermal-shift (DSF/CETSA) stability for missense alleles, and N-/O-glycan transferrin/MS profiling.",
+    "soluble_enzyme": (
+        "Measure enzyme activity in patient cells, test whether the drug stabilizes misfolded protein variants "
+        "(thermal-shift assay), and profile N- and O-linked sugar chains on proteins."
+    ),
     "membrane_glycosyltransferase_or_enzyme": _ASSAY_GLYCOSYLTRANSFERASE,
     "er_membrane_complex_enzyme": _ASSAY_GLYCOSYLTRANSFERASE,
-    "transporter_or_flippase": "Targeted LC-MS nucleotide-sugar / cofactor pool rescue and Golgi glycan maturation readout in patient fibroblasts.",
-    "trafficking_tether_or_coat": "Golgi morphology (GM130/Giantin immunofluorescence), retrograde trafficking kinetics (BFA washout), and secreted glycoprotein processing.",
-    "golgi_ph_or_ion_homeostasis": "Intra-Golgi pH ratiometric reporter (pHluorin), manganese/calcium balance, and Golgi-dependent O-/N-glycan sialylation/galactosylation readout.",
-    "glycan_degradation_or_erqc": "N-GlcNAc aggregate clearance, NRF1/proteasome activity, and ERAD substrate turnover in patient fibroblasts.",
+    "transporter_or_flippase": (
+        "Measure whether sugar-donor or cofactor levels recover inside patient cells (mass spectrometry) "
+        "and whether protein glycosylation in the Golgi improves."
+    ),
+    "trafficking_tether_or_coat": (
+        "Check Golgi structure under the microscope (GM130/Giantin staining), protein transport speed (BFA washout), "
+        "and glycosylation of secreted proteins."
+    ),
+    "golgi_ph_or_ion_homeostasis": (
+        "Measure acidity (pH) and manganese or calcium balance inside the Golgi, "
+        "and check whether sugar-chain capping (galactose and sialic acid) recovers."
+    ),
+    "glycan_degradation_or_erqc": (
+        "Measure clearance of stuck sugar-protein clumps (N-GlcNAc aggregates), cell waste-disposal activity "
+        "(NRF1/proteasome), and misfolded-protein turnover in patient cells."
+    ),
 }
 BENCH_ASSAY_BY_CATEGORY = {
-    "5.1 Disorders of glycosylphosphatidylinositol biosynthesis": "Flow cytometry surface GPI-anchored markers (CD55, CD59, FLAER) in patient leukocytes or engineered knockout/missense lines.",
-    "7.1 Disorders of dolichol metabolism": "Dolichol-linked oligosaccharide (LLO) FACE/LC-MS profiling and ER stress (BiP/XBP1s) modulation.",
+    "5.1 Disorders of glycosylphosphatidylinositol biosynthesis": (
+        "Measure GPI-anchored proteins on the cell surface (CD55, CD59, and FLAER staining by flow cytometry) "
+        "in patient blood cells or gene-edited cell lines."
+    ),
+    "7.1 Disorders of dolichol metabolism": (
+        "Measure dolichol-linked sugar chains (LLO profiling) and endoplasmic-reticulum stress markers "
+        "(BiP and XBP1s) in patient cells."
+    ),
 }
 
 
@@ -96,6 +136,16 @@ def bench_assay(arch: str, category: str) -> str:
         if cat in category:
             return text
     return BENCH_ASSAY_BY_ARCH.get(arch, GENERIC_BENCH_ASSAY)
+
+
+def atlas_base_name(name: str) -> str:
+    """Collapse salt forms (including carbonate/bicarbonate/atom) and pure mineral salts to one base name per gene."""
+    stripped = re.sub(r"\s+", " ", ATLAS_EXTRA_SALT_RX.sub(" ", ds.strip_salts(name))).strip()
+    if stripped:
+        return stripped
+    # Pure mineral salt or elemental form (e.g. "calcium atom", "calcium gluconate", "magnesium sulfate anhydrous")
+    m = MINERAL_CATION_RX.search(ds.norm_drug_name(name))
+    return m.group(1) if m else ds.norm_drug_name(name)
 
 
 def sha256(p: Path) -> str:
@@ -137,23 +187,36 @@ def is_extra_banned_atc(atc_str: str) -> bool:
     return False
 
 
+def _stereo_preserving_name(name: str) -> str:
+    """Normalize punctuation and salt words while preserving optical/stereo prefixes such as (+), (-), D-, L-, lev-, dex-."""
+    s = clean_text(name).lower().replace("-", " ")
+    s = ds.SALT_WORDS_RX.sub(" ", s)
+    return re.sub(r"\s+", " ", s).strip()
+
+
 def build_atlas_drug_groups(df_drug: pd.DataFrame) -> tuple[dict[str, dict], dict[str, list[str]]]:
     """Atlas-level connectivity-aware stereo-safe drug grouping (freeze-safe fix for salt vs epimer split).
 
-    Only splits a `chembl_id` by InChIKey stereo block when rows share the EXACT SAME 14-char
-    connectivity block (`parts[0]`) with >1 distinct non-flat stereo block (preserving true epimers
-    such as cytarabine vs cytidine or glucose/galactose/mannose), while keeping chiral parent+salt
-    pairs unified under `chembl_id` so `withdrawn_flag`, `cytotoxic`, and `black_box_warning`
-    propagate reliably across all salt forms.
+    Splits a `chembl_id` by InChIKey stereo block ONLY when rows share the same 14-char connectivity block
+    with >1 distinct non-flat stereo block AND carry distinct stereochemical names (preserving true epimers
+    such as cytarabine vs cytidine, levodopa vs D-dopa, or glucose/galactose/mannose), while reunifying
+    identical-drug encoding mismatches between RepurposingHub and ChEMBL (such as acarbose and saxagliptin)
+    and keeping parent+salt pairs unified so `withdrawn_flag`, `cytotoxic`, `black_box_warning`, and
+    ChEMBL 35 approval confirmation propagate reliably across all forms of the same drug.
     """
-    # Detect (chembl_id, connectivity_14) pairs containing >1 distinct non-flat stereo block
     cid_conn_stereos: dict[tuple[str, str], set[str]] = defaultdict(set)
+    cid_names: dict[str, set[str]] = defaultdict(set)
     for r in df_drug.itertuples(index=False):
-        if r.chembl_id and r.inchikey:
-            parts = r.inchikey.strip().split("-")
-            if len(parts) >= 2 and len(parts[0]) == 14 and len(parts[1]) == 10 and parts[1] != "UHFFFAOYSA":
-                cid_conn_stereos[(r.chembl_id, parts[0])].add(parts[1])
-    epimer_split_cids = {cid for (cid, _conn), sbs in cid_conn_stereos.items() if len(sbs) > 1}
+        if r.chembl_id:
+            cid_names[r.chembl_id].add(_stereo_preserving_name(r.name))
+            if r.inchikey:
+                parts = r.inchikey.strip().split("-")
+                if len(parts) >= 2 and len(parts[0]) == 14 and len(parts[1]) == 10 and parts[1] != "UHFFFAOYSA":
+                    cid_conn_stereos[(r.chembl_id, parts[0])].add(parts[1])
+    epimer_split_cids = {
+        cid for (cid, _conn), sbs in cid_conn_stereos.items()
+        if len(sbs) > 1 and len(cid_names[cid]) > 1
+    }
 
     tid_to_gkey: dict[str, str] = {}
     gkey_rows: dict[str, list] = defaultdict(list)
@@ -173,6 +236,7 @@ def build_atlas_drug_groups(df_drug: pd.DataFrame) -> tuple[dict[str, dict], dic
     gkey_wd: dict[str, bool] = {}
     gkey_bb: dict[str, bool] = {}
     gkey_not_human: dict[str, bool] = {}
+    gkey_topical_non_sys: dict[str, bool] = {}
     gkey_confirmed: dict[str, bool] = {}
     for gkey, rows in gkey_rows.items():
         gkey_cyto[gkey] = any(
@@ -185,6 +249,7 @@ def build_atlas_drug_groups(df_drug: pd.DataFrame) -> tuple[dict[str, dict], dic
         gkey_wd[gkey] = any(r.withdrawn_flag == "True" for r in rows)
         gkey_bb[gkey] = any(r.black_box_warning == "True" for r in rows)
         gkey_not_human[gkey] = any(bool(NOT_A_HUMAN_MEDICINE_RX.search(clean_text(r.name))) for r in rows)
+        gkey_topical_non_sys[gkey] = any(bool(TOPICAL_ANTISEPTIC_OR_INSECTICIDE_RX.search(clean_text(r.name))) for r in rows)
         # approval confirmed by a ChEMBL 35 max_phase 4 record of this drug (not by the skeleton match and not only by the v3 library or the Drug Repurposing Hub)
         gkey_confirmed[gkey] = any("chembl_approved_v4" in (r.sources or "").split(";") for r in rows)
 
@@ -197,7 +262,8 @@ def build_atlas_drug_groups(df_drug: pd.DataFrame) -> tuple[dict[str, dict], dic
         row_sources = set((r.sources or "").split(";"))
         skeleton_only = "chembl_approved_conn14" in row_sources and "chembl_approved_v4" not in row_sources
         not_human = gkey_not_human[gkey]
-        is_elig = (not is_cyto) and (not is_wd) and (not skeleton_only) and (not not_human)
+        topical_non_sys = gkey_topical_non_sys[gkey]
+        is_elig = (not is_cyto) and (not is_wd) and (not skeleton_only) and (not not_human) and (not topical_non_sys)
         drug_meta[r.therapeutic_id] = {
             "name": clean_text(r.name),
             "raw_name": r.name,
@@ -205,11 +271,13 @@ def build_atlas_drug_groups(df_drug: pd.DataFrame) -> tuple[dict[str, dict], dic
             "group_key": gkey,
             "inchikey": r.inchikey,
             "has_v3": bool(r.v3_ids),
+            "has_chembl_approved": "chembl_approved_v4" in row_sources,
             "oral": r.oral == "True",
             "withdrawn": is_wd,
             "cytotoxic": is_cyto,
             "skeleton_only": skeleton_only,
             "not_human": not_human,
+            "topical_non_sys": topical_non_sys,
             "approval_basis": "chembl_35_max_phase_4" if gkey_confirmed[gkey] else "v3_library_or_repurposing_hub",
             "eligible": is_elig,
             "black_box": gkey_bb[gkey],
@@ -299,10 +367,19 @@ def build() -> dict:
     drug_meta, gkey_to_tids = build_atlas_drug_groups(df_drug)
     nutr_meta = {r.therapeutic_id: r._asdict() for r in df_nutr.itertuples(index=False)}
 
-    # Canonical drug representative per group_key (prefer free-base/v3/shortest name)
+    # Canonical drug representative per group_key (prefer ChEMBL-confirmed approved record, then v3/non-atom/shortest name)
     gkey_rep_tid: dict[str, str] = {}
     for gkey, tids in gkey_to_tids.items():
-        tids_s = sorted(tids, key=lambda t: (0 if drug_meta[t]["has_v3"] else 1, len(drug_meta[t]["name"]), t))
+        tids_s = sorted(
+            tids,
+            key=lambda t: (
+                0 if drug_meta[t]["has_chembl_approved"] else 1,
+                0 if drug_meta[t]["has_v3"] else 1,
+                1 if drug_meta[t]["name"].lower().endswith(" atom") else 0,
+                len(drug_meta[t]["name"]),
+                t,
+            ),
+        )
         gkey_rep_tid[gkey] = tids_s[0]
 
     name_to_gkey: dict[str, str] = {}
@@ -430,20 +507,20 @@ def build() -> dict:
             # Demote exploratory Tier C rows with negative overall_priority_score (contraindication prior)
             neg_prior_demote = 1 if (not is_mech_any and o_prio < 0.0) else 0
 
-            # Allele stratum guidance
+            # Plain-English variant guidance
             pl_low = primary_layer.lower()
             if "chaperone" in pl_low or "stabilizer" in pl_low:
-                allele_stratum = "Missense / folding-unstable hypomorphs only (sub-IC50 chaperone window)"
+                allele_stratum = "Single-letter protein changes (missense variants) that make the enzyme unstable; requires some leftover protein to stabilize"
             elif "paralog" in pl_low:
-                allele_stratum = "Null or hypomorphic alleles (compensating HGNC paralog upregulation)"
+                allele_stratum = "Any disease variant, including complete loss of the gene (works by boosting a related backup gene)"
             elif primary_eng == "paralog_tx_v4":
-                allele_stratum = "Hypomorphic alleles with residual function (own-gene upregulation; null alleles unlikely to respond)"
+                allele_stratum = "Partial-loss variants that still make some working protein (unlikely to help if the gene makes no working protein)"
             elif any(k in pl_low for k in ("substrate_reduction", "glycan_erqc", "branch_shunt", "toxic_byproduct", "engase")):
-                allele_stratum = "All pathogenic alleles (upstream flux or toxic-byproduct reduction)"
+                allele_stratum = "Any disease variant (works by lowering a buildup or shifting a nearby pathway step, not by fixing the broken protein)"
             elif any(k in pl_low for k in ("product_or_cofactor", "donor", "transported_metal", "activator_catabolism")):
-                allele_stratum = "Hypomorphic Km/cofactor-responsive or bypass-amenable alleles"
+                allele_stratum = "Partial-loss variants that respond to extra cofactor, or any variant if the compound bypasses the broken step"
             else:
-                allele_stratum = "Missense or partial-LoF alleles (test in patient-derived cellular model)"
+                allele_stratum = "Partial-loss or single-letter protein variants (test in patient-derived cells)"
 
             caveats = [
                 "Computational research hypothesis for bench testing only; never a clinical recommendation.",
@@ -485,7 +562,8 @@ def build() -> dict:
                 "evidence_tier": tier,
                 "_tier_ord": tier_ord,
                 "_neg_demote": neg_prior_demote,
-                "_base_name": ds.strip_salts(dname),
+                "_base_name": atlas_base_name(dname),
+                "_is_atom": 1 if dname.lower().endswith(" atom") else 0,
                 "gene_specific_score": round(g_spec, 5),
                 "overall_priority_score": round(o_prio, 5),
                 "_raw_top": round(ev_sorted[0][2], 5),
@@ -504,7 +582,7 @@ def build() -> dict:
                 "caveats": " ".join(caveats),
             })
 
-        cands.sort(key=lambda x: (x["_tier_ord"], x["_neg_demote"], -x["gene_specific_score"], -x["_raw_top"], x["drug_name"]))
+        cands.sort(key=lambda x: (x["_tier_ord"], x["_neg_demote"], -x["gene_specific_score"], -x["_raw_top"], x["_is_atom"], x["drug_name"]))
         seen_base: set[str] = set()
         rk = 0
         for row in cands:
@@ -517,7 +595,7 @@ def build() -> dict:
             if rk > 15:
                 break
             row["rank_within_gene"] = rk
-            for tmp_k in ("_tier_ord", "_neg_demote", "_raw_top", "_base_name"):
+            for tmp_k in ("_tier_ord", "_neg_demote", "_raw_top", "_base_name", "_is_atom"):
                 del row[tmp_k]
             track_a_rows.append(row)
 
@@ -569,10 +647,10 @@ def build() -> dict:
     def nutr_dedup_key(tid: str, cname: str) -> str:
         if tid in eq_by_tid:
             return eq_by_tid[tid]
-        # Collapse alpha/beta/D/L sugar anomers & hydrate/salt variants cleanly
+        # Collapse alpha/beta/D/L sugar anomers, mineral salts/atoms, and hydrate variants cleanly
         low = re.sub(r"^(?:alpha|beta|\u03b1|\u03b2)-?(?:d|l)-", "", cname.lower().strip())
         low = re.sub(r"^(?:d|l)-", "", low)
-        return ds.strip_salts(low) or cname.lower().strip()
+        return atlas_base_name(low) or cname.lower().strip()
 
     track_b_rows = []
     for g in cdg_genes:
@@ -599,7 +677,7 @@ def build() -> dict:
             if (g, tid) in cur_nutr_pairs:
                 caveat_b += " " + cur_nutr_pairs[(g, tid)]
             dkey = nutr_dedup_key(tid, cname)
-            # Prefer highest gene_specific_score, then shortest canonical name (anhydrous/base form over tetrahydrate!)
+            # Prefer highest gene_specific_score, then real supplement salt/name over raw "atom" form, then shortest canonical name
             cand = {
                 "gene": g,
                 "nutrient_name": cname,
@@ -611,7 +689,7 @@ def build() -> dict:
                 "also_approved_drug": nm_d["is_approved_drug"] == "True",
                 "caveats": caveat_b,
                 "_cap_ord": 1 if dec.max_tier == "C" else 0,
-                "_pref": (round(sc_spec, 5), -len(cname), cname),
+                "_pref": (round(sc_spec, 5), 0 if cname.lower().endswith(" atom") else 1, -len(cname), cname),
             }
             prev = best_by_grp.get(dkey)
             if prev is None or cand["_pref"] > prev["_pref"]:
@@ -680,7 +758,13 @@ def build() -> dict:
     df_sc = pd.read_csv(V4_RES / "v4_confirmatory_scorecard.csv", dtype=str).fillna("")
     df_sc.to_csv(OUT_DIR / "cdg_v4_method_scorecard.csv", index=False)
 
-    excluded = {"stereoisomer_match_only": 0, "not_a_human_medicine": 0, "flagged_withdrawn_by_chembl": 0, "cytotoxic_immunosuppressant_or_withdrawn_by_rule": 0}
+    excluded = {
+        "stereoisomer_match_only": 0,
+        "not_a_human_medicine": 0,
+        "topical_antiseptic_or_insecticide": 0,
+        "flagged_withdrawn_by_chembl": 0,
+        "cytotoxic_immunosuppressant_or_withdrawn_by_rule": 0,
+    }
     for dm in drug_meta.values():
         if dm["eligible"]:
             continue
@@ -688,19 +772,35 @@ def build() -> dict:
             excluded["stereoisomer_match_only"] += 1
         elif dm["not_human"]:
             excluded["not_a_human_medicine"] += 1
+        elif dm["topical_non_sys"]:
+            excluded["topical_antiseptic_or_insecticide"] += 1
         elif dm["withdrawn"]:
             excluded["flagged_withdrawn_by_chembl"] += 1
         else:
             excluded["cytotoxic_immunosuppressant_or_withdrawn_by_rule"] += 1
+
+    v4_block_b = [load_benchmark_entry(*sp) for sp in _v4_block_b_specs()]
+    v4_sealed_c = [load_benchmark_entry(*sp) for sp in _v4_sealed_c_specs()]
+    facts = compute_v4_facts(df_sum, df_track_a, df_track_b, quarantined_count, excluded)
 
     build_html_explorer(
         df_sum,
         df_track_a,
         df_track_b,
         df_sc,
-        quarantined_count,
-        excluded,
+        drug_meta,
+        v4_block_b,
+        v4_sealed_c,
+        facts,
         OUT_DIR / "CDG_v4_drug_repurposing_explorer.html",
+    )
+
+    build_html_progression(
+        df_sum,
+        v4_block_b,
+        v4_sealed_c,
+        facts,
+        OUT_DIR / "CDG_progression.html",
     )
 
     files = [
@@ -709,27 +809,26 @@ def build() -> dict:
         "cdg_198_per_gene_summary_v4.csv",
         "cdg_v4_method_scorecard.csv",
         "CDG_v4_drug_repurposing_explorer.html",
+        "CDG_progression.html",
     ]
-    tier_ab = df_track_a["evidence_tier"].str.startswith(("Tier_A", "Tier_B"))
-    upstream = df_track_a["primary_layer"].map(lambda x: lhr.layer_group(x) in UPSTREAM_INHIBITOR_GROUPS)
     manifest = {
         "built_utc": build_utc_iso(),
         "non_commercial_notice": "For non-commercial research use only. Every lead is a hypothesis for bench testing and never a clinical recommendation.",
         "counts": {
-            "cdg_total_genes": len(df_sum),
-            "cdg_genes_with_v4_approved_drug": int((df_sum["v4_total_approved_drugs"] > 0).sum()),
-            "cdg_genes_with_v4_mechanistic_approved_drug": int((df_sum["v4_mechanistic_approved_drugs"] > 0).sum()),
-            "cdg_genes_with_v4_exploratory_only_approved_drug": int(((df_sum["v4_mechanistic_approved_drugs"] == 0) & (df_sum["v4_exploratory_tx_approved_drugs"] > 0)).sum()),
-            "cdg_genes_with_v4_clean_nutrient": int((df_sum["v4_clean_nutrients"] > 0).sum()),
-            "cdg_genes_with_any_v4_hypothesis": int(((df_sum["v4_total_approved_drugs"] > 0) | (df_sum["v4_clean_nutrients"] > 0)).sum()),
+            "cdg_total_genes": facts["total_genes"],
+            "cdg_genes_with_v4_approved_drug": facts["genes_any_drug"],
+            "cdg_genes_with_v4_mechanistic_approved_drug": facts["genes_mech"],
+            "cdg_genes_with_v4_exploratory_only_approved_drug": facts["genes_only_c"],
+            "cdg_genes_with_v4_clean_nutrient": facts["genes_nutr"],
+            "cdg_genes_with_any_v4_hypothesis": facts["genes_any_lead"],
             "cdg_genes_with_v3_mech_drug_lead": int((df_sum["v3_mech_drug_leads"] > 0).sum()),
-            "track_a_rows": int(len(df_track_a)),
-            "track_b_rows": int(len(df_track_b)),
-            "quarantined_biochemical_defects": quarantined_count,
-            "track_a_tier_ab_rows": int(tier_ab.sum()),
-            "track_a_tier_ab_rows_from_metabolic_engine": int((tier_ab & (df_track_a["primary_engine"] == "metabolic_drug_v4")).sum()),
-            "track_a_tier_ab_rows_from_m1_m2_layers": int((tier_ab & upstream).sum()),
-            "track_a_rows_without_chembl_approval_record": int((df_track_a["approval_basis"] != "chembl_35_max_phase_4").sum()),
+            "track_a_rows": facts["rows"],
+            "track_b_rows": facts["track_b_rows"],
+            "quarantined_biochemical_defects": facts["quarantined"],
+            "track_a_tier_ab_rows": facts["tier_a"] + facts["tier_b"],
+            "track_a_tier_ab_rows_from_metabolic_engine": facts["ab_from_metabolic"],
+            "track_a_tier_ab_rows_from_m1_m2_layers": facts["ab_from_m1m2"],
+            "track_a_rows_without_chembl_approval_record": facts["unconfirmed"],
             "library_rows_excluded_from_cdg_tables": excluded,
         },
         "sha256": {fn: sha256(OUT_DIR / fn) for fn in files},
@@ -833,65 +932,78 @@ def load_benchmark_entry(
     }
 
 
-def load_benchmark_visual_payload(df_sum: pd.DataFrame, df_a: pd.DataFrame, quarantined_count: int) -> dict:
-    """Assemble head-to-head v4 vs v3 held-out Block B and one-shot Sealed C benchmark data for visual charts."""
-    v3_res = REPO / "repurposing_v3" / "benchmark" / "results"
+def _bench_spec(
+    key: str, name: str, short: str, ver: str, track: str, split_label: str, base_dir: Path, stem: str
+) -> tuple:
+    return (key, name, short, ver, track, split_label, base_dir / f"{stem}_summary.json", base_dir / f"{stem}_pairs.csv")
 
-    block_b_specs = [
-        ("v4_D_dev_B", "v4 drugs, combined score", "v4 drugs (combined)", "v4", "drug", "Block B",
-         V4_RES / "D_v4_approved_devonly_on_v3_B_regression_summary.json",
-         V4_RES / "D_v4_approved_devonly_on_v3_B_regression_pairs.csv"),
-        ("v4_D_gs_B", "v4 drugs, combined score without the fame boost", "v4 drugs (no fame boost)", "v4", "drug", "Block B",
-         V4_RES / "D_v4_approved_genespec_on_v3_B_regression_summary.json",
-         V4_RES / "D_v4_approved_genespec_on_v3_B_regression_pairs.csv"),
-        ("v4_MD_B", "v4 metabolic method", "v4 metabolic method", "v4", "drug", "Block B",
-         V4_RES / "metabolic_drug_v4_on_v3_B_regression_summary.json",
-         V4_RES / "metabolic_drug_v4_on_v3_B_regression_pairs.csv"),
-        ("v4_TC_B", "v4 target and chaperone method", "v4 target and chaperone", "v4", "drug", "Block B",
-         V4_RES / "target_chaperone_v4_on_v3_B_regression_summary.json",
-         V4_RES / "target_chaperone_v4_on_v3_B_regression_pairs.csv"),
-        ("v3_D2_B", "v3 drug stack D2 (with MATRIX scores)", "v3 drug stack D2", "v3", "drug", "Block B",
-         v3_res / "stack_v2_D2_drug_with_matrix_sealedB_summary.json",
-         v3_res / "stack_v2_D2_drug_with_matrix_sealedB_pairs.csv"),
-        ("v3_D1_B", "v3 drug stack D1 (without MATRIX scores)", "v3 drug stack D1", "v3", "drug", "Block B",
-         v3_res / "stack_v2_D1_drug_without_matrix_sealedB_summary.json",
-         v3_res / "stack_v2_D1_drug_without_matrix_sealedB_pairs.csv"),
-        ("v4_N_dev_B", "v4 nutrients, combined score", "v4 nutrients (combined)", "v4", "nutr", "Block B",
-         V4_RES / "N_v4_nutr_devonly_on_v3_B_regression_summary.json",
-         V4_RES / "N_v4_nutr_devonly_on_v3_B_regression_pairs.csv"),
-        ("v4_N_gs_B", "v4 nutrients, combined score without the fame boost", "v4 nutrients (no fame boost)", "v4", "nutr", "Block B",
-         V4_RES / "N_v4_nutr_genespec_on_v3_B_regression_summary.json",
-         V4_RES / "N_v4_nutr_genespec_on_v3_B_regression_pairs.csv"),
-        ("v3_N1_B", "v3 nutrient ranker N1", "v3 nutrient ranker N1", "v3", "nutr", "Block B",
-         v3_res / "stack_v2_N1_nutr_primary_sealedB_summary.json",
-         v3_res / "stack_v2_N1_nutr_primary_sealedB_pairs.csv"),
-    ]
-    sealed_c_specs = [
-        ("v4_TC_C", "v4 target and chaperone method", "v4 target and chaperone", "v4", "drug", "Sealed C",
-         V4_RES / "target_chaperone_v4_on_sealed_C_summary.json",
-         V4_RES / "target_chaperone_v4_on_sealed_C_pairs.csv"),
-        ("v4_D_gs_C", "v4 drugs, combined score without the fame boost", "v4 drugs (no fame boost)", "v4", "drug", "Sealed C",
-         V4_RES / "D_v4_approved_genespec_on_sealed_C_summary.json",
-         V4_RES / "D_v4_approved_genespec_on_sealed_C_pairs.csv"),
-        ("v4_D_dev_C", "v4 drugs, combined score", "v4 drugs (combined)", "v4", "drug", "Sealed C",
-         V4_RES / "D_v4_approved_devonly_on_sealed_C_summary.json",
-         V4_RES / "D_v4_approved_devonly_on_sealed_C_pairs.csv"),
-        ("v4_SUP_C", "v4 pathway-suppressor method", "v4 pathway suppressor", "v4", "drug", "Sealed C",
-         V4_RES / "suppressor_drug_v4_on_sealed_C_summary.json",
-         V4_RES / "suppressor_drug_v4_on_sealed_C_pairs.csv"),
-        ("v4_PTX_C", "v4 paralog and transcript method", "v4 paralog and transcript", "v4", "drug", "Sealed C",
-         V4_RES / "paralog_tx_v4_on_sealed_C_summary.json",
-         V4_RES / "paralog_tx_v4_on_sealed_C_pairs.csv"),
-        ("v4_MD_C", "v4 metabolic method", "v4 metabolic method", "v4", "drug", "Sealed C",
-         V4_RES / "metabolic_drug_v4_on_sealed_C_summary.json",
-         V4_RES / "metabolic_drug_v4_on_sealed_C_pairs.csv"),
+
+def _v4_block_b_specs() -> list[tuple]:
+    return [
+        _bench_spec("v4_D_dev_B", "Combined drug score (with fame boost)", "Drugs (combined)", "v4", "drug", "Block B", V4_RES, "D_v4_approved_devonly_on_v3_B_regression"),
+        _bench_spec("v4_D_gs_B", "Combined drug score (gene-specific only)", "Drugs (gene-specific)", "v4", "drug", "Block B", V4_RES, "D_v4_approved_genespec_on_v3_B_regression"),
+        _bench_spec("v4_MD_B", "Metabolic method", "Metabolic method", "v4", "drug", "Block B", V4_RES, "metabolic_drug_v4_on_v3_B_regression"),
+        _bench_spec("v4_TC_B", "Target and chaperone method", "Target and chaperone", "v4", "drug", "Block B", V4_RES, "target_chaperone_v4_on_v3_B_regression"),
+        _bench_spec("v4_SUP_B", "Pathway-suppressor method", "Pathway suppressor", "v4", "drug", "Block B", V4_RES, "suppressor_drug_v4_on_v3_B_regression"),
+        _bench_spec("v4_PTX_B", "Paralog and transcript method", "Paralog and transcript", "v4", "drug", "Block B", V4_RES, "paralog_tx_v4_on_v3_B_regression"),
+        _bench_spec("v4_N_dev_B", "Combined nutrient score (with fame boost)", "Nutrients (combined)", "v4", "nutr", "Block B", V4_RES, "N_v4_nutr_devonly_on_v3_B_regression"),
+        _bench_spec("v4_N_gs_B", "Combined nutrient score (gene-specific only)", "Nutrients (gene-specific)", "v4", "nutr", "Block B", V4_RES, "N_v4_nutr_genespec_on_v3_B_regression"),
     ]
 
-    block_b = [load_benchmark_entry(*sp) for sp in block_b_specs]
-    sealed_c = [load_benchmark_entry(*sp) for sp in sealed_c_specs]
 
-    # The evidence ladder is computed from the verdicts of the scorer, so it cannot drift from them (an earlier hand-written list put a ranker
-    # that failed the safety gate on the "validated" rung and called spent block B results "sealed").
+def _v4_sealed_c_specs() -> list[tuple]:
+    return [
+        _bench_spec("v4_TC_C", "Target and chaperone method", "Target and chaperone", "v4", "drug", "Block C", V4_RES, "target_chaperone_v4_on_sealed_C"),
+        _bench_spec("v4_D_gs_C", "Combined drug score (gene-specific only)", "Drugs (gene-specific)", "v4", "drug", "Block C", V4_RES, "D_v4_approved_genespec_on_sealed_C"),
+        _bench_spec("v4_D_dev_C", "Combined drug score (with fame boost)", "Drugs (combined)", "v4", "drug", "Block C", V4_RES, "D_v4_approved_devonly_on_sealed_C"),
+        _bench_spec("v4_SUP_C", "Pathway-suppressor method", "Pathway suppressor", "v4", "drug", "Block C", V4_RES, "suppressor_drug_v4_on_sealed_C"),
+        _bench_spec("v4_PTX_C", "Paralog and transcript method", "Paralog and transcript", "v4", "drug", "Block C", V4_RES, "paralog_tx_v4_on_sealed_C"),
+        _bench_spec("v4_MD_C", "Metabolic method", "Metabolic method", "v4", "drug", "Block C", V4_RES, "metabolic_drug_v4_on_sealed_C"),
+    ]
+
+
+def compute_v4_facts(
+    df_sum: pd.DataFrame,
+    df_a: pd.DataFrame,
+    df_b: pd.DataFrame,
+    quarantined_count: int,
+    excluded: dict,
+) -> dict:
+    """Single source of truth for all published v4 counts shared by the manifest, explorer, and progression page."""
+    mech = df_a["evidence_tier"].str.startswith(("Tier_A", "Tier_B"))
+    upstream = df_a["primary_layer"].map(lambda x: lhr.layer_group(x) in UPSTREAM_INHIBITOR_GROUPS)
+    return {
+        "total_genes": int(len(df_sum)),
+        "rows": int(len(df_a)),
+        "track_b_rows": int(len(df_b)),
+        "tier_a": int(df_a["evidence_tier"].str.startswith("Tier_A").sum()),
+        "tier_b": int(df_a["evidence_tier"].str.startswith("Tier_B").sum()),
+        "tier_c": int((~mech).sum()),
+        "ab_from_metabolic": int((mech & (df_a["primary_engine"] == "metabolic_drug_v4")).sum()),
+        "ab_from_m1m2": int((mech & upstream).sum()),
+        "unconfirmed": int((df_a["approval_basis"] != "chembl_35_max_phase_4").sum()),
+        "black_box_rows": int((df_a["black_box_warning"] == True).sum()),  # noqa: E712
+        "oral_rows": int((df_a["oral"] == True).sum()),  # noqa: E712
+        "genes_any_drug": int((df_sum["v4_total_approved_drugs"] > 0).sum()),
+        "genes_mech": int((df_sum["v4_mechanistic_approved_drugs"] > 0).sum()),
+        "genes_only_c": int(((df_sum["v4_mechanistic_approved_drugs"] == 0) & (df_sum["v4_exploratory_tx_approved_drugs"] > 0)).sum()),
+        "genes_nutr": int((df_sum["v4_clean_nutrients"] > 0).sum()),
+        "genes_any_lead": int(((df_sum["v4_total_approved_drugs"] > 0) | (df_sum["v4_clean_nutrients"] > 0)).sum()),
+        "genes_no_drug": int((df_sum["v4_total_approved_drugs"] == 0).sum()),
+        "genes_no_lead": int(((df_sum["v4_total_approved_drugs"] == 0) & (df_sum["v4_clean_nutrients"] == 0)).sum()),
+        "chaperone_eligible_genes": int((df_sum["chaperone_eligible"] == "True").sum()),
+        "genes_with_missense": int((df_sum["n_known_missense"].astype(int) > 0).sum()),
+        "quarantined": int(quarantined_count),
+        "excluded": excluded,
+        "excluded_total": int(sum(excluded.values())),
+        # CDG genes for which the target and chaperone method lists any drug at all (it fires only when the gene is itself a drug target)
+        "target_method_genes": int(pd.read_csv(V4 / "methods" / "target_chaperone_v4" / "cdg198_hits.csv", dtype=str)["gene"].nunique()),
+    }
+
+
+def load_benchmark_visual_payload(block_b: list[dict], sealed_c: list[dict]) -> dict:
+    """Assemble latest-version (v4 only) Block C and Block B benchmark payload for the explorer."""
+    # The evidence ladder is computed from the verdicts of the scorer, so it cannot drift from them.
     #   rung 4: verdict "validated" or "validated on the secondary endpoint" (both need safety not to fail);
     #   rung 3: "partly validated", or enrichment (G4) and safety (G5) pass without the skill gate;
     #   rung 2: scored, with less signal than that.
@@ -903,31 +1015,13 @@ def load_benchmark_visual_payload(df_sum: pd.DataFrame, df_a: pd.DataFrame, quar
         return 2
 
     ladder: dict[str, list[dict]] = {"4": [], "3": [], "2": []}
-    for e in block_b + sealed_c:
-        where = "Block B (spent in v3)" if (e["split_label"] == "Block B" and e["ver"] == "v4") else e["split_label"]
+    for e in sealed_c + block_b:
+        where = "Block B (regression check)" if e["split_label"] == "Block B" else "Block C (scored once, not blind)"
         ladder[str(ladder_rung(e))].append({"label": f"{e['short']}, {where}", "ver": e["ver"]})
 
-    tier_counts = df_a["evidence_tier"].value_counts().to_dict()
-    meta = {
-        "total_genes": int(len(df_sum)),
-        "any_v4": int(((df_sum["v4_total_approved_drugs"] > 0) | (df_sum["v4_clean_nutrients"] > 0)).sum()),
-        "any_drug": int((df_sum["v4_total_approved_drugs"] > 0).sum()),
-        "mech_drug": int((df_sum["v4_mechanistic_approved_drugs"] > 0).sum()),
-        "any_nutr": int((df_sum["v4_clean_nutrients"] > 0).sum()),
-        "v3_mech_drug": int((df_sum["v3_mech_drug_leads"] > 0).sum()),
-        "rows_tier_a": int(sum(v for k, v in tier_counts.items() if k.startswith("Tier_A"))),
-        "rows_tier_b": int(sum(v for k, v in tier_counts.items() if k.startswith("Tier_B"))),
-        "rows_tier_c": int(sum(v for k, v in tier_counts.items() if k.startswith("Tier_C"))),
-        "quarantined": int(quarantined_count),
-    }
     def load_weights(rel_dir: Path) -> list[dict]:
         dfw = pd.read_csv(rel_dir / "coefficients.csv")
-        out = []
-        for r in dfw.itertuples(index=False):
-            w = round(float(r.weight), 4)
-            if abs(w) < 5e-4:
-                continue
-            out.append({"feat": str(r.feature), "w": w})
+        out = [{"feat": str(r.feature), "w": round(float(r.weight), 4)} for r in dfw.itertuples(index=False) if abs(float(r.weight)) >= 5e-4]
         out.sort(key=lambda x: (1 if x["feat"] == "prior:popularity" else (0 if x["w"] >= 0 else 2), -abs(x["w"])))
         return out
 
@@ -935,7 +1029,247 @@ def load_benchmark_visual_payload(df_sum: pd.DataFrame, df_a: pd.DataFrame, quar
         "drug": load_weights(V4_STACK / "D_v4_approved_release"),
         "nutr": load_weights(V4_STACK / "N_v4_nutr_release"),
     }
-    return {"blockB": block_b, "sealedC": sealed_c, "ladder": ladder, "meta": meta, "weights": weights}
+    return {"blockB": block_b, "sealedC": sealed_c, "ladder": ladder, "weights": weights}
+
+
+def _match_highlight_row(df: pd.DataFrame, name_col: str, gene: str, needle: str) -> pd.Series:
+    """Match a highlight row by exact lowercase name first, falling back to substring match; assert found."""
+    sub_g = df[df["gene"] == gene]
+    names_low = sub_g[name_col].str.lower()
+    exact = sub_g[names_low == needle]
+    hits = exact if len(exact) else sub_g[names_low.str.contains(needle, regex=False)]
+    assert len(hits), f"Key-results highlight did not match any row: {gene} / {needle}"
+    return hits.iloc[0]
+
+
+def build_key_results_payload(
+    df_sum: pd.DataFrame, df_a: pd.DataFrame, df_b: pd.DataFrame, drug_meta: dict[str, dict]
+) -> dict:
+    """Build verified, data-derived key results tables directly from frozen Block C outputs and the rebuilt CDG tables."""
+    cluster_labels = {
+        "CL_KCNQ2_EE": "KCNQ2 epilepsy (potassium channel)",
+        "CL_TSC": "Tuberous sclerosis complex (mTOR signaling)",
+        "CL_LIDDLE": "Liddle syndrome (kidney sodium channel)",
+        "CL_PIK3CA_PROS": "PIK3CA overgrowth spectrum",
+        "CL_APDS_PIK3CD": "Activated PI3K-delta syndrome",
+        "CL_STAT1_GOF": "STAT1 gain-of-function immune disorder",
+        "CL_SICKLE": "Sickle cell disease (hemoglobin)",
+    }
+
+    c_gs = pd.read_csv(V4_RES / "D_v4_approved_genespec_on_sealed_C_pairs.csv")
+    c_pos = c_gs[(c_gs["covered"] == True) & (c_gs["label"].isin(["positive_strict", "positive_weak"]))]  # noqa: E712
+    c_top10 = c_pos[c_pos["top10"] == True].sort_values(["pct", "gene"])  # noqa: E712
+    block_c_hits = []
+    for r in c_top10.itertuples(index=False):
+        dm = drug_meta.get(r.intervention_id)
+        dname = dm["name"] if dm else r.intervention_id
+        block_c_hits.append({
+            "gene": str(r.gene),
+            "cluster": cluster_labels.get(str(r.cluster_id), str(r.cluster_id)),
+            "drug": dname,
+            "rank": int(r.n_gt + r.n_eq),
+            "ties": int(r.n_eq),
+            "mech": str(r.mechanism_class),
+        })
+
+    # Curated & notable mechanistic CDG drug leads pulled directly from df_track_a
+    highlight_specs = [
+        ("PMM2", "clodronic acid", "Blocks PMM1, which breaks down the natural stabilizer of PMM2 (lab cell evidence; poor brain entry)."),
+        ("PGM1", "clodronic acid", "Blocks PMM1, which breaks down the catalytic cofactor glucose-1,6-bisphosphate needed by PGM1."),
+        ("NGLY1", "rabeprazole", "Blocks ENGASE to prevent toxic sugar-protein clumps (tested in cells and enzymes; brain levels unproven)."),
+        ("SLC26A2", "n-acetyl-l-cysteine", "Supplies sulfate inside cells without using the broken transporter (rescued mouse cartilage; human testing needed)."),
+        ("MAGT1", "magnesium sulfate", "Addresses magnesium imbalance in XMEN disease (studied in patients with mixed controlled-trial results)."),
+        ("DHDDS", "lonafarnib", "Blocks a competing enzyme (FNTA) that uses the same farnesyl-PP building block needed for dolichol synthesis."),
+        ("NUS1", "lonafarnib", "Same branch-shunt idea as DHDDS; NUS1 is the partner subunit of the dolichol-making enzyme."),
+        ("A4GALT", "eliglustat", "Reduces upstream glucosylceramide feeding the glycosphingolipid pathway (also matched to miglustat and migalastat)."),
+        ("TMEM165", "calcium gluconate", "Supplies calcium linked to Golgi ion balance (TMEM165 also responds to manganese on the nutrient track)."),
+        ("DHRSX", "nicotinamide", "Supplies the vitamin B3 precursor of the NAD/NADP cofactor used by DHRSX and four other sugar enzymes."),
+    ]
+    highlights_drug = []
+    for g, dlow, note in highlight_specs:
+        r = _match_highlight_row(df_a, "drug_name", g, dlow)
+        highlights_drug.append({
+            "gene": g,
+            "drug": r["drug_name"],
+            "rank": int(r["rank_within_gene"]),
+            "tier": r["evidence_tier"],
+            "layer": r["primary_layer"],
+            "hit_rate": r["primary_layer_hit_rate"],
+            "approval": r["approval_basis"],
+            "note": note,
+        })
+
+    # Notable clean nutrient / cofactor leads pulled directly from df_track_b
+    nutr_specs = [
+        ("MPI", "mannose", "Classic bypass sugar feeding mannose-6-phosphate directly into N-glycosylation."),
+        ("PGM1", "galactose", "Classic bypass sugar restoring UDP-galactose and N-glycosylation."),
+        ("SLC35A2", "galactose", "Supports the Golgi UDP-galactose pool when the transporter has leftover activity."),
+        ("SLC39A8", "manganese", "Supplies manganese needed by manganese-dependent glycosylation enzymes (watch safe upper limits)."),
+        ("TMEM165", "manganese", "Supplies manganese for Golgi glycosylation enzymes (watch safe upper limits)."),
+        ("CAD", "uridine", "Classic pyrimidine-salvage bypass restoring UDP-sugar building blocks."),
+        ("SLC35C1", "6-deoxy-l-galactose", "L-fucose supplementation for GDP-fucose transporter deficiency."),
+        ("GNE", "n-acetyl-d-mannosamine", "ManNAc precursor bypassing the broken first step of sialic acid synthesis."),
+        ("SLC26A2", "n-acetyl-l-cysteine", "Intracellular sulfate donor bypassing the defective cartilage sulfate transporter."),
+        ("MAGT1", "magnesium", "Magnesium support linked to MAGT1/XMEN magnesium transport."),
+    ]
+    highlights_nutr = []
+    for g, nlow, note in nutr_specs:
+        r = _match_highlight_row(df_b, "nutrient_name", g, nlow)
+        highlights_nutr.append({
+            "gene": g,
+            "nutrient": r["nutrient_name"],
+            "rank": int(r["rank_within_gene"]),
+            "tier": r["evidence_tier"],
+            "role": r["biochemical_role"],
+            "note": note,
+        })
+
+    # Watchlist of questionable mechanistic leads still in df_track_a (derived live from table so counts never drift)
+    mech = df_a[df_a["evidence_tier"].str.startswith(("Tier_A", "Tier_B"))]
+    watchlist = []
+    li_genes = sorted(mech[mech["drug_name"].str.lower().str.startswith("lithium")]["gene"].unique())
+    if li_genes:
+        watchlist.append({
+            "drug": "Lithium carbonate",
+            "genes": li_genes,
+            "reason": "Proposed by an upstream-inhibitor rule via inositol monophosphatase, yet GPI-anchor genes need inositol to build the anchor; lowering inositol could be counterproductive.",
+        })
+    per_genes = sorted(mech[mech["drug_name"].str.lower().isin(["perampanel", "topiramate"])]["gene"].unique())
+    if per_genes:
+        watchlist.append({
+            "drug": "Perampanel and topiramate",
+            "genes": per_genes,
+            "reason": "Proposed for vesicle-trafficking genes because a broad Reactome protein-metabolism branch was treated as a metabolic pathway.",
+        })
+    eli_non_gsl = sorted(
+        mech[
+            mech["drug_name"].str.lower().eq("eliglustat")
+            & mech["gene"].isin(["B3GLCT", "B4GALT7", "POMGNT1", "ST3GAL3", "B4GALT1"])
+        ]["gene"].unique()
+    )
+    if eli_non_gsl:
+        watchlist.append({
+            "drug": "Eliglustat (outside core glycosphingolipid genes)",
+            "genes": eli_non_gsl,
+            "reason": "Inhibits glucosylceramide synthase, which makes sense to examine in glycosphingolipid pathways but looks suspect for unrelated O-glycan or GAG transferases.",
+        })
+    if len(mech[(mech["gene"] == "CAD") & (mech["drug_name"].str.lower() == "carglumic acid")]):
+        watchlist.append({
+            "drug": "Carglumic acid (only Tier A row)",
+            "genes": ["CAD"],
+            "reason": "Listed because the method treats CPS1 as a related gene (paralog) of CAD; carglumic acid activates CPS1 in the urea cycle, which does not show that it activates CAD.",
+        })
+    met_genes = sorted(mech[mech["drug_name"].str.lower() == "metformin"]["gene"].unique())
+    if met_genes:
+        watchlist.append({
+            "drug": "Metformin",
+            "genes": met_genes,
+            "reason": "Proposed by an upstream-inhibitor rule on GPD2 (1.4% historical hit rate on other diseases); needs expert biochemical scrutiny before any lab follow-up.",
+        })
+
+    # Architecture breakdown across all 198 genes
+    arch_rows = [
+        {
+            "arch": arch,
+            "total": int(len(grp)),
+            "mech_drug": int((grp["v4_mechanistic_approved_drugs"] > 0).sum()),
+            "any_drug": int((grp["v4_total_approved_drugs"] > 0).sum()),
+            "nutr": int((grp["v4_clean_nutrients"] > 0).sum()),
+            "chaperone": int((grp["chaperone_eligible"] == "True").sum()),
+        }
+        for arch, grp in df_sum.groupby("architecture_class")
+    ]
+    arch_rows.sort(key=lambda x: -x["total"])
+
+    return {
+        "blockC_hits": block_c_hits,
+        "blockC_ties_over_1000": int((c_pos["n_eq"] > 1000).sum()),
+        "blockC_covered": int(len(c_pos)),
+        "blockC_hit_clusters": int(c_top10["cluster_id"].nunique()),
+        "blockC_hit_genes": int(c_top10["gene"].nunique()),
+        "highlights_drug": highlights_drug,
+        "highlights_nutr": highlights_nutr,
+        "watchlist": watchlist,
+        "arch_breakdown": arch_rows,
+        "uncovered_drug_genes": sorted(df_sum[df_sum["v4_total_approved_drugs"] == 0]["gene"].tolist()),
+        "uncovered_any_genes": sorted(
+            df_sum[(df_sum["v4_total_approved_drugs"] == 0) & (df_sum["v4_clean_nutrients"] == 0)]["gene"].tolist()
+        ),
+    }
+
+
+def render_html(template_name: str, payload: dict, out_path: Path) -> None:
+    """Embed fonts and JSON payload into an offline HTML template with an em-dash guard."""
+    data_json = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
+    tpl = (OUT_DIR / template_name).read_text(encoding="utf-8")
+    fonts_path = REPO / "repurposing_v3" / "atlas" / "assets" / "fonts_embed.css"
+    fonts_css = fonts_path.read_text(encoding="utf-8") if fonts_path.exists() else ""
+    html = tpl.replace("/*FONTS*/", fonts_css, 1).replace("__DATA__", data_json, 1)
+    assert "\u2014" not in html, f"Em dash leaked into {out_path.name}"
+    out_path.write_text(html, encoding="utf-8")
+
+
+def load_progression_payload(
+    df_sum: pd.DataFrame,
+    v4_block_b: list[dict],
+    v4_sealed_c: list[dict],
+    facts: dict,
+) -> dict:
+    """Build verified v3-to-v4 progression, Block B comparison charts, and earlier-version archive payload."""
+    v3_res = REPO / "repurposing_v3" / "benchmark" / "results"
+    v3_atlas_dir = REPO / "repurposing_v3" / "atlas"
+
+    v4_by_key = {e["key"]: e for e in v4_block_b}
+    v3_entries = {
+        sp[0]: load_benchmark_entry(*sp)
+        for sp in (
+            _bench_spec("v3_D2_B", "v3 drug stack D2 (with MATRIX scores)", "v3 drug stack D2", "v3", "drug", "Block B", v3_res, "stack_v2_D2_drug_with_matrix_sealedB"),
+            _bench_spec("v3_D1_B", "v3 drug stack D1 (without MATRIX scores)", "v3 drug stack D1", "v3", "drug", "Block B", v3_res, "stack_v2_D1_drug_without_matrix_sealedB"),
+            _bench_spec("v3_N1_B", "v3 nutrient ranker N1", "v3 nutrient ranker N1", "v3", "nutr", "Block B", v3_res, "stack_v2_N1_nutr_primary_sealedB"),
+        )
+    }
+    compare_order = ("v4_D_dev_B", "v4_D_gs_B", "v4_MD_B", "v4_TC_B", "v3_D2_B", "v3_D1_B", "v4_N_dev_B", "v4_N_gs_B", "v3_N1_B")
+    block_b_compare = [v4_by_key[k] if k in v4_by_key else v3_entries[k] for k in compare_order]
+
+    deck = json.loads((v3_atlas_dir / "deck" / "deck.json").read_text(encoding="utf-8"))
+    atlas = json.loads((v3_atlas_dir / "data" / "atlas.json").read_text(encoding="utf-8"))
+    conf = json.loads((v3_atlas_dir / "data" / "confidence.json").read_text(encoding="utf-8"))
+    n1_tk10 = next(m for m in conf["methods"] if m["key"] == "n1")["sealed"]["topk"]["10"]
+
+    return {
+        "blockB": block_b_compare,
+        "sealedC": v4_sealed_c[:3],
+        "v3": {
+            "slides": len(deck["order"]),
+            "genes": int(atlas["meta"]["genes"]),
+            "mech_drug_genes": int((df_sum["v3_mech_drug_leads"] > 0).sum()),
+            "n1_top10_pct": round(100 * float(n1_tk10["r"])),
+            "n1_pop_pct": round(100 * float(n1_tk10["pop"])),
+        },
+        "v4": {
+            "rows": facts["rows"],
+            "track_b_rows": facts["track_b_rows"],
+            "tier_ab_rows": facts["tier_a"] + facts["tier_b"],
+            "ab_from_m1m2": facts["ab_from_m1m2"],
+            "genes_mech": facts["genes_mech"],
+            "genes_any_drug": facts["genes_any_drug"],
+            "genes_nutr": facts["genes_nutr"],
+            "quarantined": facts["quarantined"],
+            "excluded_total": facts["excluded_total"],
+        },
+    }
+
+
+def build_html_progression(
+    df_sum: pd.DataFrame,
+    v4_block_b: list[dict],
+    v4_sealed_c: list[dict],
+    facts: dict,
+    out_path: Path,
+) -> None:
+    """Render the self-contained offline Progression page (timeline, v3-to-v4 comparison, audit log, earlier archive)."""
+    payload = load_progression_payload(df_sum, v4_block_b, v4_sealed_c, facts)
+    render_html("progression_template.html", payload, out_path)
 
 
 def build_html_explorer(
@@ -943,12 +1277,14 @@ def build_html_explorer(
     df_a: pd.DataFrame,
     df_b: pd.DataFrame,
     df_sc: pd.DataFrame,
-    quarantined_count: int,
-    excluded: dict,
+    drug_meta: dict[str, dict],
+    v4_block_b: list[dict],
+    v4_sealed_c: list[dict],
+    facts: dict,
     out_path: Path,
 ) -> None:
-    """Render the self-contained offline v4 HTML explorer matching the v3 Nutrition Atlas visual language."""
-    # Enrich gene rows in HTML payload with human-readable disorder & pathway labels from v3 atlas.json (read-only)
+    """Render the self-contained offline v4 HTML explorer (latest version only)."""
+    # Enrich gene rows in HTML payload with human-readable disorder & pathway labels from atlas.json (read-only)
     v3_gene_info: dict[str, tuple[str, str]] = {}
     v3_atlas_json = REPO / "repurposing_v3" / "atlas" / "data" / "atlas.json"
     if v3_atlas_json.exists():
@@ -1003,46 +1339,17 @@ def build_html_explorer(
             "cav": r["caveats"],
         })
 
-    bench = load_benchmark_visual_payload(df_sum, df_a, quarantined_count)
-    mech = df_a["evidence_tier"].str.startswith(("Tier_A", "Tier_B"))
-    upstream = df_a["primary_layer"].map(lambda x: lhr.layer_group(x) in UPSTREAM_INHIBITOR_GROUPS)
-    facts = {
-        "rows": int(len(df_a)),
-        "tier_a": int(df_a["evidence_tier"].str.startswith("Tier_A").sum()),
-        "tier_b": int(df_a["evidence_tier"].str.startswith("Tier_B").sum()),
-        "tier_c": int((~mech).sum()),
-        "ab_from_metabolic": int((mech & (df_a["primary_engine"] == "metabolic_drug_v4")).sum()),
-        "ab_from_m1m2": int((mech & upstream).sum()),
-        "unconfirmed": int((df_a["approval_basis"] != "chembl_35_max_phase_4").sum()),
-        "genes_any_drug": int((df_sum["v4_total_approved_drugs"] > 0).sum()),
-        "genes_mech": int((df_sum["v4_mechanistic_approved_drugs"] > 0).sum()),
-        "genes_nutr": int((df_sum["v4_clean_nutrients"] > 0).sum()),
-        "genes_no_drug": int((df_sum["v4_total_approved_drugs"] == 0).sum()),
-        "genes_no_lead": int(((df_sum["v4_total_approved_drugs"] == 0) & (df_sum["v4_clean_nutrients"] == 0)).sum()),
-        "quarantined": int(quarantined_count),
-        "excluded": excluded,
-        "excluded_total": int(sum(excluded.values())),
-        # CDG genes for which the target and chaperone method lists any drug at all (it fires only when the gene is itself a drug target)
-        "target_method_genes": int(pd.read_csv(V4 / "methods" / "target_chaperone_v4" / "cdg198_hits.csv", dtype=str)["gene"].nunique()),
-    }
-    layers = pd.read_csv(V4_RES / "layer_hit_rates_dev_and_B.csv").to_dict(orient="records")
     payload = {
         "genes": gene_records,
         "trackA": a_by_g,
         "trackB": b_by_g,
         "scorecard": df_sc.to_dict(orient="records"),
-        "bench": bench,
+        "bench": load_benchmark_visual_payload(v4_block_b, v4_sealed_c),
         "facts": facts,
-        "layers": layers,
+        "layers": pd.read_csv(V4_RES / "layer_hit_rates_dev_and_B.csv").to_dict(orient="records"),
+        "keyResults": build_key_results_payload(df_sum, df_a, df_b, drug_meta),
     }
-    data_json = json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
-
-    tpl = (OUT_DIR / "explorer_v4_template.html").read_text(encoding="utf-8")
-    fonts_path = REPO / "repurposing_v3" / "atlas" / "assets" / "fonts_embed.css"
-    fonts_css = fonts_path.read_text(encoding="utf-8") if fonts_path.exists() else ""
-    html = tpl.replace("/*FONTS*/", fonts_css, 1).replace("__DATA__", data_json, 1)
-    assert "\u2014" not in html, "Em dash leaked into v4 explorer HTML"
-    out_path.write_text(html, encoding="utf-8")
+    render_html("explorer_v4_template.html", payload, out_path)
 
 
 if __name__ == "__main__":
