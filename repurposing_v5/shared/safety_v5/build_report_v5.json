@@ -1,0 +1,132 @@
+{
+  "dilirank": {
+    "classes_of_rows": {
+      "ambiguous": 503,
+      "less": 546,
+      "most": 265,
+      "none": 496
+    },
+    "compounds": 1336,
+    "compounds_matched_to_a_drug_group": 1133,
+    "groups_matched": 1136,
+    "rows_not_excluded_with_a_class": 1493,
+    "rows_with_a_class": 1810
+  },
+  "grades": {
+    "drug_all_organs_predicted": {
+      "S2": 235,
+      "S3": 3496,
+      "S4": 644,
+      "not_in_main_list": 1307
+    },
+    "drug_neutral_evidence": {
+      "S2": 1040,
+      "S3": 3335
+    },
+    "drug_neutral_predicted": {
+      "S2": 1040,
+      "S3": 2691,
+      "S4": 644,
+      "not_in_main_list": 644
+    },
+    "drug_no_annotation_predicted": {
+      "S2": 235,
+      "S3": 3496,
+      "S4": 644,
+      "not_in_main_list": 1307
+    },
+    "nutrient_all_organs_predicted": {
+      "S1": 16,
+      "S3": 1042,
+      "S4": 20,
+      "not_in_main_list": 20
+    },
+    "nutrient_neutral_evidence": {
+      "S1": 16,
+      "S3": 1062
+    },
+    "nutrient_neutral_predicted": {
+      "S1": 16,
+      "S3": 1042,
+      "S4": 20,
+      "not_in_main_list": 20
+    },
+    "nutrient_no_annotation_predicted": {
+      "S1": 16,
+      "S3": 1042,
+      "S4": 20,
+      "not_in_main_list": 20
+    }
+  },
+  "labels": {
+    "export_date": "2026-11-27",
+    "groups_by_match_level": {
+      "exact": 1310,
+      "salt_free": 41
+    },
+    "groups_with_a_label": 1351,
+    "labels_matched_to_the_library": 50331,
+    "records": 265130,
+    "records_with_a_substance": 84934,
+    "rows_not_excluded_with_a_label": 1774,
+    "rows_not_excluded_without_a_label": 1957,
+    "rows_with_a_boxed_warning_in_another_label_only": 104,
+    "rows_with_a_boxed_warning_in_the_label": 640,
+    "rows_with_a_chembl_boxed_warning": 826,
+    "rows_with_a_label": 2090,
+    "rows_without_a_label": 2285,
+    "share_of_rows_with_a_label_that_are_single_substance": 1.0,
+    "single_substance_labels": 65820,
+    "single_substance_labels_rejected_by_the_names_check": 4114,
+    "single_substance_labels_whose_names_agree": 61706,
+    "single_substance_share_of_records_with_a_substance": 0.775
+  },
+  "library": {
+    "drug_groups": 3241,
+    "drug_rows": 4375,
+    "nutrient_rows": 1078,
+    "rows_excluded": 644,
+    "rows_not_excluded": 3731
+  },
+  "nutrients": {
+    "hazard_keys_without_a_library_row": [
+      "galactitol",
+      "oxalate",
+      "sulfite"
+    ],
+    "intake_states": {
+      "limit": 41,
+      "no_limit": 19,
+      "none": 1018
+    },
+    "items": 1078,
+    "limit_rows": 128,
+    "metals": 32,
+    "with_family": 86,
+    "with_hazard_note": 43
+  },
+  "organs": {
+    "annotation_rows": 330900,
+    "forms": 209,
+    "forms_found": 195,
+    "forms_per_flag": {
+      "blood_clotting": 86,
+      "bone": 168,
+      "brain": 173,
+      "eye": 145,
+      "heart": 72,
+      "hypoglycemia": 12,
+      "kidney": 62,
+      "liver": 63,
+      "muscle": 163,
+      "skin": 97
+    },
+    "forms_with_any_organ_flag": 195,
+    "genes": 198,
+    "genes_found": 184,
+    "genes_with_any_organ_flag": 184,
+    "release": "hp/releases/2026-09-01",
+    "terms_rows": 7034
+  },
+  "policy": "build_atlas_v4.build_atlas_drug_groups"
+}
