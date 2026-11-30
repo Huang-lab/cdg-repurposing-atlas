@@ -4,6 +4,7 @@ Run from the repository root: repurposing_v5/.venv/bin/python -I -m pytest -q re
 """
 from __future__ import annotations
 
+import ast
 import gzip
 import json
 import os
@@ -68,14 +69,37 @@ def test_writers_are_deterministic_and_stop_before_the_size_limit(work):
     assert not (V5 / "tests" / "too_big_for_the_package.txt").exists()
 
 
+def _code_names_block_c(source: str) -> bool:
+    """True when the code (an identifier or a string literal, not a comment or a docstring) names block C."""
+    tree = ast.parse(source)
+    docstrings = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body and isinstance(node.body[0], ast.Expr) \
+                and isinstance(node.body[0].value, ast.Constant) and isinstance(node.body[0].value.value, str):
+            docstrings.add(id(node.body[0].value))
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Name) and re.search(r"sealed_c", node.id, re.I):
+            return True
+        if isinstance(node, ast.Attribute) and re.search(r"sealed_c", node.attr, re.I):
+            return True
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in docstrings and re.search(r"sealed_c", node.value, re.I):
+            return True
+    return False
+
+
 def test_only_the_named_modules_may_read_block_c():
-    """Section 2 and 11 of the protocol: block C is read by the block D builder (gene and cluster columns), the scoring runner, the release builder and the hash checks."""
+    """Sections 2 and 11 of the protocol: block C is read by the block D builder (gene and cluster columns), the scoring runner, the release builder and the hash checks.
+
+    The check is on code, so a comment or a docstring that explains that something is disjoint from block C does not count.
+    """
+    assert _code_names_block_c("p = 'repurposing_v4/benchmark/truth_v4/sealed_C/x.csv'") and _code_names_block_c("SEALED_C = 1")
+    assert not _code_names_block_c('"""disjoint from sealed_C"""\n# also sealed_C\nx = 1\n') and not _code_names_block_c("def f():\n    'sealed_C docstring'\n    return 1\n")
     allowed = set(paths_v5.MAY_READ_BLOCK_C)
     for folder, subfolders, names in os.walk(V5):
         subfolders[:] = [d for d in subfolders if d not in {".venv", "tests", "__pycache__", ".pytest_cache", ".ruff_cache"}]
         for name in sorted(names):
-            if name.endswith(".py") and re.search(r"sealed_C|SEALED_C", (Path(folder) / name).read_text(encoding="utf-8")):
-                assert name in allowed, f"{Path(folder, name).relative_to(V5)} names block C but is not one of {sorted(allowed)}"
+            if name.endswith(".py") and _code_names_block_c((Path(folder) / name).read_text(encoding="utf-8")):
+                assert name in allowed, f"{Path(folder, name).relative_to(V5)} names block C in code but is not one of {sorted(allowed)}"
 
 
 def test_the_protocol_exists_and_fixes_what_the_plan_promised():

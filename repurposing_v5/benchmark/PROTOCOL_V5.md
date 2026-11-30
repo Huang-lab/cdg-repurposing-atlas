@@ -44,7 +44,7 @@ A pair is covered when its item is in the library and its gene is in the scope o
 ### 4.1 Engines
 
 Three engines are re-issued with documented faults fixed: `metabolic_drug_v5`, `target_chaperone_v5` and `suppressor_drug_v5`.
-Each is first copied with only its paths changed and must give the version 4 `scores_long.csv.gz` byte for byte.
+Each is first copied with only its paths changed and must give the version 4 `scores_long.csv.gz` byte for byte (see amendment 1 for the metabolic engine).
 Then one commit per fault, each with a regression test and a before-and-after table on the development and block B labels (`methods/ENGINE_CHANGES_V5.md`), and no other rule is edited.
 The faults are: the activator text test that also matches antagonists (item 25 of the version 4 list of defects), the tie-break by membership of the version 3 library (14), the dependence on hash order (22), the copying of mechanisms across stereoisomers (26), the Reactome root read as metabolic (27), a product that is a leaving group or a by-product, and the paralog rule that treats `CPS1` as a paralog of `CAD`.
 The hand-written CDG gap-fills leave the engines.
@@ -247,4 +247,11 @@ No data row of the RDF file or of the CSV export was read or shown, and the RDF 
 
 ## 14 Amendments
 
-None yet.
+### Amendment 1 (30 Nov 2026, before any engine fix other than the one it describes was applied, and before any version 5 result exists)
+
+The copy of the metabolic engine did not reproduce the frozen version 4 scores: under every hash seed tested it gave a different score for 35 pairs of one drug (ubenimex), and its hits file depended on the seed.
+The cause is the dependence on hash order that is fault 22 of the version 4 list of defects: the search meets reactions and metabolites in set order, and the score and the wording of a lead depend on what it meets first.
+Sorting every set iteration (nine places) makes all seven runs identical, and the scores file then equals the frozen version 4 file byte for byte; the hits file keeps its 290 rows, order, scores and layers and differs only in the wording of 7 rows.
+The copies of the target and suppressor engines reproduced the frozen files byte for byte under every seed tested.
+The reproduction criterion of section 4.1 is therefore met by the metabolic copy once the fault 22 fix is in, and that fix is the first change to the metabolic engine.
+The hashes are recorded in `methods/REPRODUCTION_V5.json`.
