@@ -50,6 +50,8 @@ TEMPLATE = HERE / "explorer_v5_template.html"
 FONTS_CSS = REPO / "repurposing_v3" / "atlas" / "assets" / "fonts_embed.css"
 OUTPUT_NAME = "CDG_v5_treatment_hypothesis_explorer.html"
 FINDINGS_FILE = HERE.parent / "benchmark" / "results" / "side_analyses" / "findings_v5.json"   # the numbers of the side analyses of block D, written by `benchmark/side_analyses_v5.py`
+LITERATURE_DIR = HERE.parent / "benchmark" / "results" / "cdg_literature"      # the tables of the CDG literature test, written by `benchmark/cdg_literature_test_v5.py`
+LITERATURE_REPORT = HERE.parent / "benchmark" / "results" / "CDG_LITERATURE_TEST_V5.md"      # its report, which holds the counts of the matching of evidence to leads
 EM_DASH = chr(0x2014)
 
 N_GENES = 198
@@ -787,7 +789,76 @@ def load_findings(path: Path) -> dict:
     return data
 
 
-def build_payload(tables: Tables, built: str | None, findings: dict | None = None) -> dict:
+LITERATURE_FAMILIES = ("supply", "reduce", "direct", "indirect")      # the families that the protocol judges, in the order of the report
+LITERATURE_FAMILY_INTS = ("leads", "leads_with_evidence", "controls", "controls_with_evidence")
+
+
+def _report_numbers(report: str, pattern: str, what: str) -> tuple[str, ...]:
+    found = re.search(pattern, " ".join(report.split()))
+    if not found:
+        raise SystemExit(f"the report of the literature test no longer says {what}: the explorer reads its counts from that sentence")
+    return found.groups()
+
+
+def load_literature(folder: Path = LITERATURE_DIR, report_path: Path = LITERATURE_REPORT) -> dict:
+    """The numbers of the test on the CDG literature, for the test results view: the table of the families from its csv file, and the counts of the matching of evidence to leads, of the
+    retrodiction and of the stability from the sentences of the report that the test module writes (a test pins those sentences)."""
+    with (folder / "family_test_v5.csv").open(encoding="utf-8", newline="") as handle:
+        rows = {r["family"]: r for r in csv.DictReader(handle)}
+    report = report_path.read_text(encoding="utf-8")
+    families = [{"family": f, **{k: int(rows[f][k]) for k in LITERATURE_FAMILY_INTS}, "risk_difference": float(rows[f]["risk_difference"]), "interval_low": float(rows[f]["interval_low"]),
+                 "interval_high": float(rows[f]["interval_high"]), "p": float(rows[f]["fisher_p_one_sided"]), "verdict": rows[f]["verdict"]} for f in LITERATURE_FAMILIES]
+    qualifying, genes, matchable = _report_numbers(report, r"holds (\d+) pairs of a gene and an item that qualify as evidence and are not curated, on (\d+) genes\. Only (\d+) of those pairs carry a library identifier", "how many pairs qualify")
+    (lead,) = _report_numbers(report, r"(\d+) of the matchable pairs are a lead of some family", "how many matchable pairs are a lead")
+    items, in_library, leads, above, shown = _report_numbers(report, r"Of the (\d+) items of the curated positive treatments, (\d+) are in a library of a track, (\d+) are leads, (\d+) are above the bar and (\d+) are shown", "the retrodiction")
+    donor_only, donor_of = _report_numbers(report, r"(\d+) of the (\d+) items that are shown are shown only through donor loading", "how many shown items come from donor loading")
+    steady, resampled = _report_numbers(report, r"(\d+) of the (\d+) leads have a best rule above the bar in at least 95 percent of the resamples", "the stability")
+    least_item, least_gene, least_share = _report_numbers(report, r"The least steady lead is ([A-Za-z0-9-]+) on ([A-Za-z0-9]+) \(\w+ track, rule \w+\), above the bar in ([\d.]+) percent of the resamples", "the least steady lead")
+    changed = len(re.findall(r"^- T\d+ [^\n]*left out: [^\n]*shown no to yes", report, flags=re.M))
+    draws = _report_numbers(report, r"scored again in ([\d,]+) resamples of the training disease clusters", "the number of resamples")[0]
+    return {
+        "families": families, "bar": {"risk_difference": 0.10, "p": 0.05},
+        "evidence_pairs": {"qualifying": int(qualifying), "genes": int(genes), "with_library_id": int(matchable), "leads": int(lead)},
+        "retrodiction": {"items": int(items), "in_library": int(in_library), "leads": int(leads), "above_bar": int(above), "shown": int(shown), "shown_donor_only": int(donor_only), "shown_of": int(donor_of)},
+        "left_out": {"changed_items": changed},
+        "stability": {"resampled": int(resampled), "steady": int(steady), "least_item": least_item.lower(), "least_gene": least_gene, "least_share": float(least_share), "draws": int(draws.replace(",", ""))},
+    }
+
+
+def check_literature(data) -> list[str]:
+    """Problems of the numbers of the literature test: a missing key, a number out of range, or counts that cannot be true together."""
+    if not isinstance(data, dict):
+        return ["literature: the numbers must be an object"]
+    problems: list[str] = []
+    fams = data.get("families")
+    if not isinstance(fams, list) or [f.get("family") for f in fams] != list(LITERATURE_FAMILIES):
+        return ["literature: the families must be supply, reduce, direct and indirect, in that order"]
+    bar = data.get("bar", {})
+    for f in fams:
+        name = f["family"]
+        if not all(isinstance(f.get(k), int) and not isinstance(f.get(k), bool) and f[k] >= 0 for k in LITERATURE_FAMILY_INTS):
+            problems.append(f"literature {name}: the counts must be whole numbers of 0 or more")
+            continue
+        if f["leads_with_evidence"] > f["leads"] or f["controls_with_evidence"] > f["controls"] or f["leads"] == 0 or f["controls"] == 0:
+            problems.append(f"literature {name}: a part is larger than its whole, or a total is empty")
+        if not (0 <= f.get("p", -1) <= 1 and f.get("interval_low", 0) <= f.get("interval_high", 0)):
+            problems.append(f"literature {name}: a p value or an interval is out of range")
+        confirmed = f.get("risk_difference", 0) >= bar.get("risk_difference", 0.10) and f.get("p", 1) < bar.get("p", 0.05)
+        if f.get("verdict") != ("confirmed" if confirmed else "not confirmed"):
+            problems.append(f"literature {name}: the verdict does not follow the rule of the protocol")
+    e, r, st = data.get("evidence_pairs", {}), data.get("retrodiction", {}), data.get("stability", {})
+    if not (e.get("qualifying", 0) >= e.get("with_library_id", 1) >= e.get("leads", 2) >= 0):
+        problems.append("literature: the pairs of evidence, the pairs with a library identifier and the leads cannot be true together")
+    if not (r.get("items", 0) >= r.get("in_library", 1) >= r.get("leads", 2) >= r.get("above_bar", 3) >= 0 and r.get("shown", 0) <= r.get("items", 0) and r.get("shown_donor_only", 0) <= r.get("shown", 0) and r.get("shown_of") == r.get("shown")):
+        problems.append("literature: the counts of the retrodiction cannot be true together")
+    if not (0 < st.get("steady", -1) + 1 and st.get("steady", 0) <= st.get("resampled", -1) and 0 <= st.get("least_share", -1) <= 100 and st.get("draws", 0) > 0):
+        problems.append("literature: the counts of the stability cannot be true together")
+    if EM_DASH in json.dumps(data, ensure_ascii=False):
+        problems.append("literature: an em dash")
+    return problems
+
+
+def build_payload(tables: Tables, built: str | None, findings: dict | None = None, literature: dict | None = None) -> dict:
     fixture = tables.fixture
     lists, avoid, genes, scorecard, sources = (tables[k] for k in FILES)
     rows = []
@@ -851,6 +922,7 @@ def build_payload(tables: Tables, built: str | None, findings: dict | None = Non
         "strings": strings, "genes": gene_rows, "rows": rows, "avoid": avoid_rows, "scorecard": score_rows, "sources": source_rows, "refs": refs,
         "facts": build_facts(rows, avoid_rows, gene_rows, source_rows),
         "findings": findings,
+        "literature": literature,
     }
 
 
@@ -902,10 +974,10 @@ def fill(template: str, **parts: str) -> str:
     return page
 
 
-def render_page(tables: Tables, site_links: bool = False, built: str | None = None, findings: dict | None = None) -> str:
+def render_page(tables: Tables, site_links: bool = False, built: str | None = None, findings: dict | None = None, literature: dict | None = None) -> str:
     template = TEMPLATE.read_text(encoding="utf-8")
     fonts = FONTS_CSS.read_text(encoding="utf-8") if FONTS_CSS.exists() else ""
-    payload = build_payload(tables, built, findings)
+    payload = build_payload(tables, built, findings, literature)
     html = fill(
         template, fonts=fonts, data=embed_json(payload), title="CDG Treatment Hypothesis Explorer (v5)" + (" - fixture data" if tables.fixture else ""),
         banner=FIXTURE_BANNER_HTML if tables.fixture else "", site_links=SITE_LINKS_HTML if site_links else "",
@@ -915,10 +987,10 @@ def render_page(tables: Tables, site_links: bool = False, built: str | None = No
     return html
 
 
-def write_outputs(tables: Tables, out: Path, site_links: bool, copy_tables: bool, findings: dict | None = None) -> Path:
+def write_outputs(tables: Tables, out: Path, site_links: bool, copy_tables: bool, findings: dict | None = None, literature: dict | None = None) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     page = out / OUTPUT_NAME
-    data = render_page(tables, site_links=site_links, built=build_date(), findings=findings).encode("utf-8")
+    data = render_page(tables, site_links=site_links, built=build_date(), findings=findings, literature=literature).encode("utf-8")
     page.write_bytes(data)
     if copy_tables:
         for key, name in FILES.items():
@@ -955,7 +1027,14 @@ def main(argv: list[str] | None = None) -> int:
     except ContractError as err:
         print(err, file=sys.stderr)
         return 1
-    page = write_outputs(tables, out, args.site_links, not args.no_copy_tables, findings)
+    literature = None
+    if not tables.fixture and (LITERATURE_DIR / "family_test_v5.csv").exists() and LITERATURE_REPORT.exists():
+        literature = load_literature()
+        problems = check_literature(literature)
+        if problems:
+            print(ContractError(problems), file=sys.stderr)
+            return 1
+    page = write_outputs(tables, out, args.site_links, not args.no_copy_tables, findings, literature)
     print(f"wrote {page} ({page.stat().st_size:,} bytes; {'fixture data' if tables.fixture else 'real tables'})")
     return 0
 

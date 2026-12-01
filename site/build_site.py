@@ -1,9 +1,13 @@
 #!/usr/bin/env python3
 """Build the two public pages that belong to no single version: the landing page and the progression page.
 
-Each version package writes one small facts file (for example `repurposing_v4/atlas_v4/site_facts_v4.json`).
+Each version package writes one small facts file (`repurposing_v4/atlas_v4/site_facts_v4.json`, `repurposing_v5/atlas_v5/site_facts_v5.json`).
 This builder merges the facts files with the templates in `site/templates/` and writes the two pages into `standalone_reports/`.
 A new version therefore never edits an older package: it adds its facts file here.
+
+The landing page shows the latest version only (version 5), and every figure of it is a placeholder `{{path.to.value|format}}` that this builder fills from the facts file of that version;
+the progression page keeps the history (the facts of version 4 are embedded as data for its charts) and takes the figures of its version 5 sections from the same facts file.
+A placeholder that the facts cannot fill stops the build, so no figure of a page is typed by hand.
 
 Usage, from the repository root:
     python -I site/build_site.py            write standalone_reports/index.html and standalone_reports/CDG_progression.html
@@ -17,6 +21,7 @@ from __future__ import annotations
 import argparse
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -26,25 +31,85 @@ OUT = REPO / "standalone_reports"
 FONTS = REPO / "repurposing_v3" / "atlas" / "assets" / "fonts_embed.css"
 ATLAS_JSON = REPO / "repurposing_v3" / "atlas" / "data" / "atlas.json"
 FACTS_V4 = REPO / "repurposing_v4" / "atlas_v4" / "site_facts_v4.json"
-EM_DASH = "—"
+FACTS_V5 = REPO / "repurposing_v5" / "atlas_v5" / "site_facts_v5.json"
+EM_DASH = chr(0x2014)
+
+PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z0-9_.]+)(?:\s*\|\s*([a-z0-9_]+))?\s*\}\}")
+ORDINALS = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth", 10: "tenth"}
+NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
 
 
 def read(path: Path) -> str:
     return path.read_text(encoding="utf-8")
 
 
-def gene_options() -> str:
-    """The options of the gene finder of the landing page: one per CDG gene of the atlas, sorted by symbol."""
-    genes = json.loads(read(ATLAS_JSON))["genes"]
+def p_value(x: float) -> str:
+    """A p value as a reader says it: below 0.0001, four decimals under 0.01, three above."""
+    if x < 0.0001:
+        return "p below 0.0001"
+    return f"p = {x:.4f}" if x < 0.01 else f"p = {x:.3f}"
+
+
+# The formats of a placeholder. A figure with a fraction needs a format of its own, so that no unformatted float reaches a page.
+FORMATS = {
+    "n": lambda v: f"{int(v):,}",
+    "word": lambda v: NUMBER_WORDS.get(int(v), f"{int(v):,}"),
+    "capword": lambda v: NUMBER_WORDS.get(int(v), f"{int(v):,}").capitalize(),
+    "ordinal": lambda v: ORDINALS.get(int(v), f"{int(v)}th"),
+    "f1": lambda v: f"{float(v):.1f}",
+    "f2": lambda v: f"{float(v):.2f}",
+    "f3": lambda v: f"{float(v):.3f}",
+    "f4": lambda v: f"{float(v):.4f}",
+    "sgn3": lambda v: f"{float(v):+.3f}",
+    "sgn4": lambda v: f"{float(v):+.4f}",
+    "pct1": lambda v: f"{100 * float(v):.1f}",
+    "pct": lambda v: f"{100 * float(v):.0f}",
+    "one_in": lambda v: f"{round(1 / float(v))}",
+    "p": lambda v: p_value(float(v)),
+    "text": lambda v: html.escape(str(v), quote=False),
+}
+
+
+def gene_options(facts_v5: dict) -> str:
+    """The options of the gene finder of the landing page: one per CDG gene of the latest version, sorted by symbol, named by the disorder of the catalog and its disease forms."""
+    names = {g["g"]: g["defect"] for g in json.loads(read(ATLAS_JSON))["genes"]}
+    finder = sorted(facts_v5["gene_finder"], key=lambda g: g["gene"])
+    if sorted(names) != [g["gene"] for g in finder]:
+        raise SystemExit("the genes of the finder (facts of version 5) and the genes of the catalog (atlas.json of version 3) are not the same set")
     return "".join(
-        f'<option value="{html.escape(g["g"], quote=True)}">{html.escape(g["defect"], quote=True)}</option>'
-        for g in sorted(genes, key=lambda g: g["g"])
+        f'<option value="{html.escape(g["gene"], quote=True)}">{html.escape(names[g["gene"]] + " (" + ", ".join(g["forms"]) + ")", quote=True)}</option>'
+        for g in finder
     )
 
 
 def embed_json(payload: dict) -> str:
     """The data block of a page: compact JSON in which a closing tag cannot end the script early."""
     return json.dumps(payload, separators=(",", ":")).replace("</", "<\\/")
+
+
+def lookup(facts: dict, path: str):
+    node = facts
+    for part in path.split("."):
+        if not isinstance(node, dict) or part not in node:
+            raise SystemExit(f"the facts of version 5 hold no value for the placeholder {{{{{path}}}}}")
+        node = node[part]
+    return node
+
+
+def render(template: str, facts: dict) -> str:
+    """Fill every `{{path|format}}` of a template from the facts; a path that the facts do not hold, a number with no format and an unknown format stop the build."""
+    def one(match: re.Match) -> str:
+        path, fmt = match.group(1), match.group(2)
+        value = lookup(facts, path)
+        if fmt is None:
+            fmt = "n" if isinstance(value, int) and not isinstance(value, bool) else "text" if isinstance(value, str) else None
+        if fmt is None or fmt not in FORMATS:
+            raise SystemExit(f"the placeholder {{{{{path}}}}} needs one of the formats {', '.join(sorted(FORMATS))}")
+        return FORMATS[fmt](value)
+    page = PLACEHOLDER.sub(one, template)
+    if "{{" in page:
+        raise SystemExit("an opening double brace is left in a page after the placeholders were filled (a placeholder with a path or a format that the builder does not read)")
+    return page
 
 
 def fill(template: str, **parts: str) -> str:
@@ -63,9 +128,12 @@ def build_pages() -> dict[str, str]:
     """The pages of the site folder that this builder owns: file name -> text."""
     fonts = read(FONTS)
     facts_v4 = json.loads(read(FACTS_V4))
+    facts_v5 = json.loads(read(FACTS_V5))
+    payload = dict(facts_v4["progression_payload"])
+    payload["v5"] = {key: value for key, value in facts_v5.items() if key != "gene_finder"}
     pages = {
-        "index.html": fill(read(TEMPLATES / "index_template.html"), fonts=fonts, gene_options=gene_options()),
-        "CDG_progression.html": fill(read(TEMPLATES / "progression_template.html"), fonts=fonts, data=embed_json(facts_v4["progression_payload"])),
+        "index.html": fill(render(read(TEMPLATES / "index_template.html"), facts_v5), fonts=fonts, gene_options=gene_options(facts_v5)),
+        "CDG_progression.html": fill(render(read(TEMPLATES / "progression_template.html"), facts_v5), fonts=fonts, data=embed_json(payload)),
     }
     for name, page in pages.items():
         if EM_DASH in page:

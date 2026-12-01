@@ -982,7 +982,7 @@ def test_the_findings_block_sits_inside_the_block_d_card_in_plain_words_and_with
     template = read(TEMPLATE)
     assert "What else block D showed" in template and "proves nothing" in template and "Limit: block D is small and holds metabolic diseases only" in template
     start = template.index("function findingsBlock()")
-    block = template[start:template.index("function viewTests()", start)]
+    block = template[start:template.index("function literatureCard()", start)]      # the function of the findings ends where the function of the literature card begins
     for word in TEMPLATE_JARGON + JARGON_V5 + ("MRR", "mpr", "cluster null", "AUC"):
         assert word not in block, f"{word!r} in the findings block"
     assert "<h2" not in block, "the block is part of the block D card, so the order of the cards of the page does not change"
@@ -993,3 +993,82 @@ def test_the_findings_block_sits_inside_the_block_d_card_in_plain_words_and_with
     typed = [n for lit in literals for n in re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.])", lit)]
     # the level of the interval, the chance level, the 1 of "1 in 20" (the 20 is computed from the bar of the protocol) and the names of versions 4 and 5; every result is read from the findings
     assert set(typed) <= {"95", "50", "0.5", "1", "4", "5"}, typed
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- the test on the CDG literature
+def good_literature():
+    fam = lambda name, a, b, c, d, rd, lo, hi, p: {"family": name, "leads": b, "leads_with_evidence": a, "controls": d, "controls_with_evidence": c, "risk_difference": rd, "interval_low": lo, "interval_high": hi, "p": p, "verdict": "not confirmed"}  # noqa: E731
+    return {"families": [fam("supply", 1, 140, 6, 8595, 0.0064, -0.0012, 0.0243, 0.107), fam("reduce", 0, 202, 5, 13286, -0.0004, -0.0008, -0.0001, 1.0),
+                         fam("direct", 0, 35, 1, 2053, -0.0005, -0.0015, 0.0, 1.0), fam("indirect", 1, 156, 2, 3642, 0.0059, -0.0011, 0.0211, 0.118)],
+            "bar": {"risk_difference": 0.10, "p": 0.05}, "evidence_pairs": {"qualifying": 282, "genes": 99, "with_library_id": 85, "leads": 2},
+            "retrodiction": {"items": 22, "in_library": 19, "leads": 10, "above_bar": 3, "shown": 3, "shown_donor_only": 2, "shown_of": 3}, "left_out": {"changed_items": 2},
+            "stability": {"resampled": 36, "steady": 12, "least_item": "haloprogin", "least_gene": "GALE", "least_share": 83.3, "draws": 1000}}
+
+
+def test_the_literature_numbers_are_checked_before_they_reach_the_page(tmp_path):
+    assert R.check_literature(good_literature()) == []
+    cases = {
+        "families must be": lambda d: d["families"].reverse(),
+        "a part is larger": lambda d: d["families"][0].update(leads_with_evidence=999),
+        "verdict does not follow": lambda d: d["families"][1].update(verdict="confirmed"),
+        "p value or an interval": lambda d: d["families"][2].update(p=1.5),
+        "cannot be true together": lambda d: d["retrodiction"].update(above_bar=11),
+        "pairs of evidence": lambda d: d["evidence_pairs"].update(leads=86),
+        "stability cannot": lambda d: d["stability"].update(steady=99),
+        "em dash": lambda d: d["stability"].update(least_item="a" + chr(0x2014) + "b"),
+    }
+    for needle, change in cases.items():
+        data = good_literature()
+        change(data)
+        problems = R.check_literature(data)
+        assert any(needle in p for p in problems), (needle, problems)
+    assert R.check_literature("not an object") == ["literature: the numbers must be an object"]
+    confirmed = good_literature()
+    confirmed["families"][0].update(risk_difference=0.2, p=0.01, verdict="confirmed")
+    assert R.check_literature(confirmed) == [], "a family that meets the bar may be called confirmed"
+
+
+def test_the_committed_literature_numbers_are_those_of_its_tables_and_report_and_reach_the_page(tmp_path):
+    if not (R.LITERATURE_DIR / "family_test_v5.csv").exists():
+        pytest.skip("the literature test has not been run")
+    data = R.load_literature()
+    assert R.check_literature(data) == []
+    table = {r["family"]: r for r in csv_rows(R.LITERATURE_DIR / "family_test_v5.csv")[1]}
+    for f in data["families"]:
+        row = table[f["family"]]
+        assert (f["leads"], f["leads_with_evidence"], f["controls"], f["controls_with_evidence"]) == (int(row["leads"]), int(row["leads_with_evidence"]), int(row["controls"]), int(row["controls_with_evidence"]))
+        assert f["verdict"] == row["verdict"] == "not confirmed"
+    report = " ".join(read(R.LITERATURE_REPORT).split())
+    r, e, st = data["retrodiction"], data["evidence_pairs"], data["stability"]
+    assert f"Of the {r['items']} items of the curated positive treatments, {r['in_library']} are in a library of a track, {r['leads']} are leads, {r['above_bar']} are above the bar and {r['shown']} are shown." in report
+    assert f"holds {e['qualifying']} pairs" in report and f"Only {e['with_library_id']} of those pairs" in report and f"{e['leads']} of the matchable pairs are a lead of some family" in report
+    assert f"{st['steady']} of the {st['resampled']} leads have a best rule" in report and f"above the bar in {st['least_share']} percent" in report
+    out = tmp_path / "committed"
+    assert R.main(["--tables", str(ATLAS), "--out", str(out)]) == 0
+    assert data_of(read(out / OUTPUT))["literature"] == data
+
+
+def test_the_fixture_never_picks_up_the_real_literature_numbers_and_a_broken_report_stops_the_build(tmp_path):
+    plain = tmp_path / "plain"
+    assert R.main(["--tables", str(R.FIXTURES), "--out", str(plain)]) == 0
+    assert data_of(read(plain / OUTPUT))["literature"] is None, "a fixture page must not show the numbers of the real literature test"
+    if not R.LITERATURE_REPORT.exists():
+        pytest.skip("the literature test has not been run")
+    broken = tmp_path / "report.md"
+    broken.write_text(read(R.LITERATURE_REPORT).replace("are above the bar and", "are over the bar and"), encoding="utf-8")
+    with pytest.raises(SystemExit, match="no longer says the retrodiction"):
+        R.load_literature(R.LITERATURE_DIR, broken)
+
+
+def test_the_literature_card_is_plain_words_with_its_limit_and_sits_after_the_development_blocks():
+    template = read(TEMPLATE)
+    start = template.index("function literatureCard()")
+    block = template[start:template.index("function viewTests()", start)]
+    for word in TEMPLATE_JARGON + JARGON_V5 + ("MRR", "mpr", "Fisher", "bootstrap", "risk difference", "ChEMBL parent"):
+        assert word not in block, f"{word!r} in the literature card"
+    assert "a description, not a blind test" in block and "never a blind test" in block and "almost nothing to compare" in block
+    assert re.search(r"h \+= literatureCard\(\);\s+h \+= '<div class=\"card\"><h2>What the verdict words mean", template), "after the development blocks and before the words of the verdicts"
+    literals = [re.sub(r"<[^>]*>", " ", lit) for lit in re.findall(r"'((?:[^'\\]|\\.)*)'", block)]
+    typed = [n for lit in literals for n in re.findall(r"(?<![\w.])\d+(?:\.\d+)?(?![\w.])", lit)]
+    assert set(typed) <= {"21", "95", "0"}, typed       # the 21 curated positive treatments and the level of the resampling; every other number is read from the numbers of the test
+    assert "Trial, cohort or guideline" in template and "'Established'" not in template, "the level E5 names the kind of study and not its strength"

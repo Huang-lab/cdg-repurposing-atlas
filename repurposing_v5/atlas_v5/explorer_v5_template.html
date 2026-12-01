@@ -313,7 +313,7 @@ footer.foot b { color: var(--ink); }
   .kv > div, details.tech dl > div { grid-template-columns: minmax(0, 1fr); }
   details.item > summary { grid-template-columns: 32px minmax(0, 1fr) 22px; padding: 12px; }
   .item-body { padding: 12px; }
-  .chip, a.src, button, .btn, details.tech > summary, details.card > summary { min-height: 44px; }
+  .chip, a.src, button, .btn, .site-links a, details.tech > summary, details.card > summary { min-height: 44px; }
   .dl-list li { grid-template-columns: minmax(0, 1fr); }
   .verdict-list > div { grid-template-columns: minmax(0, 1fr); }
   .kpi .val { font-size: 32px; }
@@ -368,6 +368,7 @@ __FIXTURE_BANNER__
   var GENES = DATA.genes, ROWS = DATA.rows, AVOID = DATA.avoid, SCORE = DATA.scorecard, SOURCES = DATA.sources, REFS = DATA.refs;
   var HYP = META.hypothesis_statement;
   var FINDINGS = DATA.findings || null;   // the numbers of the side analyses of block D, when they exist
+  var LITERATURE = DATA.literature || null;   // the numbers of the test on the CDG literature, when they exist
   var GROUP_ORDER = [1, 2, 3, 4];
   var COULD_NOT_BE_BUILT = 'block D could not be built';
   var view = document.getElementById('view');
@@ -401,7 +402,7 @@ __FIXTURE_BANNER__
     'not resolved': 'the catalog does not settle how it is inherited'
   };
   var LEVEL = {
-    E5: ['Established', 'a guideline or consensus, a trial with results, or a cohort of 5 or more patients that reports benefit'],
+    E5: ['Trial, cohort or guideline', 'a guideline or consensus, a trial with results, or a cohort of 5 or more patients that reports benefit; the level names the kind of study and not its size or strength, so a small open-label series and a guideline are both here'],
     E4: ['Patient reports', 'case reports or a small series with any outcome; a registered trial without results also counts here'],
     E3: ['Laboratory model', 'patient cells or a disease model of this gene, tested with the treatment'],
     E2: ['Mechanism only', 'the treatment acts on the same protein or pathway step, but no disease model of this gene was tested'],
@@ -586,7 +587,7 @@ __FIXTURE_BANNER__
   }
   function techBlock(r) {
     var rows = [['Identifier in the libraries', r.library_id], ['Evidence basis', r.evidence_basis], ['Aimed at', r.scope], ['Rule', r.rule], ['Safety reason codes', r.safety_reasons.join('; ')],
-      ['US label identifiers', r.label_ids], ['Model score (K1)', r.k1_score == null ? '' : String(r.k1_score)]].filter(function (x) { return x[1] !== '' && x[1] != null; });
+      ['US label identifiers', r.label_ids], ['Model score', r.k1_score == null ? '' : String(r.k1_score)]].filter(function (x) { return x[1] !== '' && x[1] != null; });
     return '<details class="tech"><summary>Technical details</summary><dl>' + rows.map(function (x) { return '<div><dt>' + esc(x[0]) + '</dt><dd>' + esc(x[1]) + '</dd></div>'; }).join('') + '</dl></details>';
   }
   function evidenceBlock(r) {
@@ -615,7 +616,7 @@ __FIXTURE_BANNER__
       '<div class="tags">' + tag('Rule family: ' + r.rule_family, 'soft', FAMILY[r.rule_family] || '') + tested + '</div>' +
       (r.rule_family === 'donor loading' ? '' : '<p class="small muted">Family reading: this kind of rule ' + esc(FAMILY[r.rule_family] || '') + '.</p>') + '</div>' +
       '<div class="blk"><h5>Track record of the rule</h5>' + record + '</div>' +
-      '<div class="blk"><h5>Model score</h5><p>' + esc(num(r.k1_score, 4)) + '</p><p class="small muted">The score orders rows that have the same safety grade, the higher first. It comes from the ranking model (called K1) that the blind test checked. It is not a probability.</p></div>';
+      '<div class="blk"><h5>Model score</h5><p>' + esc(num(r.k1_score, 4)) + '</p><p class="small muted">The score orders rows that have the same safety grade, the higher first. It comes from the primary model that the blind test checked. It is not a probability.</p></div>';
   }
   function itemCard(r) {
     var evidence = r.group !== 3;
@@ -1011,6 +1012,36 @@ __FIXTURE_BANNER__
       '<p style="margin-top:12px">' + esc(famText) + '</p><p>' + esc(versionText) + '</p>' +
       '<p class="small muted">Limit: block D is small and holds metabolic diseases only, so none of this shows that a lead works in CDG.</p>';
   }
+  function literatureCard() {
+    if (!LITERATURE) return '';
+    var L = LITERATURE, ev = L.evidence_pairs, rt = L.retrodiction, st = L.stability;
+    var rows = L.families.map(function (f) {
+      var ls = f.leads ? f.leads_with_evidence / f.leads : 0, cs = f.controls ? f.controls_with_evidence / f.controls : 0;
+      return '<tr><td data-label="Family of rules"><b>' + esc(f.family) + '</b><div class="small muted">' + esc(FAMILY[f.family] || '') + '</div></td>' +
+        '<td class="num" data-label="Leads with support">' + nf(f.leads_with_evidence) + ' of ' + nf(f.leads) + ' (' + pct(ls) + ')</td>' +
+        '<td class="num" data-label="Same items on other genes">' + nf(f.controls_with_evidence) + ' of ' + nf(f.controls) + ' (' + pct(cs) + ')</td>' +
+        '<td data-label="Result">' + tag(f.verdict === 'confirmed' ? 'Confirmed' : 'Not confirmed', f.verdict === 'confirmed' ? 'ok' : 'caution', 'Confirmed needs a difference of at least ' + L.bar.risk_difference.toFixed(2) + ' between the two shares and a p value below ' + L.bar.p) + '</td></tr>';
+    }).join('');
+    var biggest = Math.max.apply(null, L.families.map(function (f) { return f.risk_difference; }));
+    var anyConfirmed = L.families.some(function (f) { return f.verdict === 'confirmed'; });
+    return '<div class="card" data-card="literature"><h2>The test on the CDG literature: a description, not a blind test</h2>' +
+      '<p>This test asks a different question from block D. For each family of rules, do its leads on CDG genes have more support in the published literature on those genes than the same items have on other CDG genes? ' +
+      'The question was written down before the graded literature was read. The test is not blind: some rules were written after a known CDG answer was seen, and the literature was read by model graders from titles and abstracts.</p>' +
+      '<div class="tablewrap" style="margin-top:12px"><table class="t stack cells"><thead><tr><th>Family of rules</th><th class="num">Leads with support</th><th class="num">Same items on other genes</th><th>Result</th></tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p style="margin-top:12px">' + (anyConfirmed ? 'At least one family met the bar.' : 'No family was confirmed.') + ' A family needs a difference of at least ' + L.bar.risk_difference.toFixed(2) + ' between the two shares and a p value below ' + L.bar.p +
+      '; the largest difference was ' + biggest.toFixed(3) + '.</p>' +
+      '<p>The test has almost nothing to compare. Of the ' + nf(ev.qualifying) + ' pairs of a gene and an item that the graded literature counts as support, only ' + nf(ev.with_library_id) + ' can be matched to an item that the rules list, and ' + nf(ev.leads) +
+      ' of those are a lead of a family. So &ldquo;not confirmed&rdquo; says that the test cannot show a difference, and not that a family has none.</p>' +
+      '<h3 style="margin-top:18px;font-size:19px">Would the model have found the treatments that the project curated?</h3>' +
+      '<p>The project curated 21 treatments as positive; they use ' + nf(rt.items) + ' items. ' + nf(rt.in_library) + ' are in a library that the rules search, ' + nf(rt.leads) + ' are listed as a lead of some rule, ' + nf(rt.above_bar) + ' are above the bar and ' + nf(rt.shown) +
+      ' are shown in the lists. ' + (rt.shown_donor_only === rt.shown ? 'All' : nf(rt.shown_donor_only) + ' of those ' + nf(rt.shown)) + ' ' + (rt.shown_donor_only === rt.shown ? 'of them are' : 'are') + ' shown only through donor loading, a layer that was written from those same treatments. ' +
+      'The model scores mannose, galactose and glucose as one lead, called glucose, which the lists hide as a generic metabolite.</p>' +
+      '<p>Taking a whole group of treatments (the sugars, the metals and vitamins, the SGLT2 inhibitors and others) out of the training labels, one group at a time, changed the standing of ' + nf(L.left_out.changed_items) +
+      ' items only. Whether a rule lists an item does not depend on a label, so this can only move scores and the bar.</p>' +
+      '<p>The groups of related diseases that the model was built on were resampled ' + nf(st.draws) + ' times. ' + nf(st.steady) + ' of the ' + nf(st.resampled) + ' leads shown with a rule record stayed above the bar in at least 95 percent of the resamples. ' +
+      'The least steady is ' + esc(st.least_item) + ' on ' + esc(st.least_gene) + ' (' + st.least_share.toFixed(1) + ' percent).</p>' +
+      '<p class="small muted">Limit: this is a description and never a blind test. The graded literature is made of titles and abstracts, many items are well studied in general, and the counts are small, so no number here shows that a lead works in CDG.</p></div>';
+  }
   function viewTests() {
     var d = blockD();
     var byRole = { 'blind': [], 'used before': [], 'training': [] };
@@ -1030,6 +1061,7 @@ __FIXTURE_BANNER__
     h += '</div>';
     h += '<div class="card"><h2>Block C: used before, not blind</h2><p>The labels of block C were written before the version 4 engines were finished. It was scored once for the frozen version 5 models as a regression check and was used afterwards in the release refit, so it is not a blind test. It holds no nutrient treatments.</p><div style="margin-top:12px">' + scoreTable(sorted(byRole['used before']), {}) + '</div></div>';
     h += '<div class="card"><h2>Development blocks: training data, not a test</h2><p>The models were fitted on these blocks, so every number on them is in sample. They show how well a model fits what it was built on and say nothing about unseen diseases.</p><div style="margin-top:12px">' + scoreTable(sorted(byRole.training), { block: true }) + '</div></div>';
+    h += literatureCard();
     h += '<div class="card"><h2>What the verdict words mean</h2><p class="small muted">The scorer&rsquo;s words are shown as given, each with a plain reading.</p><div class="verdict-list">' +
       META.enums.scorecard.verdict.filter(function (v) { return v !== COULD_NOT_BE_BUILT; }).map(function (v) { return '<div>' + verdictTag(v) + '<span>' + esc((VERDICT[verdictKey(v)] || ['', ''])[1]) + '</span></div>'; }).join('') + '</div></div>';
     h += '<details class="card"><summary>How to read the other numbers</summary><dl class="gloss-list">' +

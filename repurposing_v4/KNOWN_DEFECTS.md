@@ -267,3 +267,21 @@ Nothing in version 4 was changed: the frozen engines, scores and labels stay as 
     Version 5 no longer transfers an activator from a paralog (13 pairs on 8 genes).
 53. The hand-written CDG gap-fills (item 32) are nine rows and thirteen ideas, written after reading earlier CDG outputs and tested by no benchmark.
     Version 5 turns them into proposals to the evidence layer (`repurposing_v5/evidence/proposals_v5.csv`).
+
+## Changes made on 1 Dec 2026
+
+Version 5 is now the latest version, and version 4 is an archive.
+These changes touch the explorer page of version 4, the public pages of the site, the two tests named in item 4 and this file only.
+No table, row, rank, score, tier, count, frozen file or benchmark result changed.
+
+1. The explorer of version 4 shows a banner at the top of every view that says that it is archived and that version 5 is the latest, with a link to the explorer of version 5.
+   Its title says "archived", and the words that called version 4 the latest (the header, the footer, the lead of the key results, the label of a gene card, the legend and the heading of the performance charts, the heading of the methods and of the downloads) now say "version 4".
+   The banner and the words are in `atlas_v4/explorer_v4_template.html`, and the page was rebuilt with the documented command.
+2. The four tables of version 4 are byte for byte what they were.
+   A rebuild before the edit gave identical bytes for every file of `atlas_v4/`, and after the edit only the template, the explorer and the line of the explorer in `atlas_v4/ATLAS_V4_MANIFEST.json` differ.
+3. The landing page of the site and the addresses `/explorer` and `/drugs` show version 5.
+   The explorer of version 4 opens at `/v4`, and its links moved from the landing page to the archive section of the progression page.
+4. Two tests that required version 4 to be the latest now check its archived form, and each keeps its purpose.
+   In `tests/test_v4_public_pages.py` the landing page used to link the key results and the methods of the explorer of version 4; the assertion now requires that the landing page does not link it, that the progression page does, that the explorer still opens on those two views, and that it carries the banner and the word "Archived".
+   In `tests/test_v4_review.py` the sentence that block C is not blind and that its answers were written before the methods were finished was checked on the landing page; it is now checked in the archived explorer, which carries the same sentence.
+5. The text of the documents of this package still calls version 4 the latest where it was written (`README.md`, `TABLES.md` and `CHANGES_FROM_V3.md`), because those documents record version 4 as it was released; the banner of the explorer and the progression page say what is current.

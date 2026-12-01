@@ -210,9 +210,11 @@ def test_documents_and_pages_say_that_block_c_was_not_blind_and_where_the_librar
     for name in ("README.md", "METHODS.md", "KNOWN_DEFECTS.md", "CHANGES_FROM_V3.md"):
         assert "not blind" in read(V4 / name), name
     assert "not blind" in read(REPO / "README.md")
-    assert "is not blind" in read(SITE / "index.html") and "written before the methods were finished" in read(SITE / "index.html")
     html = read(SITE / "CDG_v4_drug_repurposing_explorer.html")
     prog = read(SITE / "CDG_progression.html")
+    # Since 1 Dec 2026 the landing page shows version 5 and says this in its own words (site/tests/test_site.py and repurposing_v5/tests/test_v5_public_pages.py);
+    # version 4 says it in its archived explorer, which is where the sentence of the old landing page now lives.
+    assert "is not blind" in html and "written before the methods were finished" in html
     for page in (html, prog):
         assert "not blind" in page and "Harmful drugs rank lower" in page and "Not ranked lower" in page
         assert "Separates harmful pairs" not in page

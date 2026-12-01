@@ -17,7 +17,7 @@ Version 4 stays in the repository, frozen and reproducible, as an archive.
   The first lead for `MAGT1`, magnesium, had been tested in a placebo-controlled crossover trial that found no change and was stopped.
 - Most rows came from an engine without skill.
   Of the 1,626 drug rows, 1,484 came from the transcript and paralog engine, which showed no skill on any block, and 142 came from the other engines (re-derived).
-  Some rows were rule artifacts: acetate, the leaving group of every deacetylation, was a lead for 23 genes; metformin and the alpha-glucosidase inhibitors came first for `MPI`, `PMM2` and `GFPT1`; lithium was a lead for seven genes of the GPI anchor.
+  Some rows were rule artifacts: acetate, the leaving group of every deacetylation, was a lead for 23 genes; metformin was the first drug for `MPI` and `GFPT1`, and the alpha-glucosidase inhibitors acarbose and miglitol were among the first three drugs for `MPI`, `PMM2` and `GFPT1` (re-derived); lithium was a lead for seven genes of the GPI anchor.
 - The ranker read only the position of a lead inside the list of an engine, so a weak hit counted as much as a strong one.
 - The rules that give nearly every CDG lead had no test on diseases that they had not seen, and block C was not blind.
 - Safety was thin.

@@ -478,6 +478,11 @@ async function runSession(browser, pageInfo, width, theme, state) {
         const h2 = must.h2;
         expect(page, width, theme, view, 'block D comes first, then block C, then the development blocks', /^Block D/.test(h2[0]) && /^Block C/.test(h2[1]) && /^Development/.test(h2[2]), JSON.stringify(h2));
         expect(page, width, theme, view, 'block D shows a plain sentence or its results', pageInfo.main ? must.states.length > 0 : true, JSON.stringify(must.states));
+        const hasLiterature = await tab.eval("!!JSON.parse(document.getElementById('v5data').textContent).literature");
+        if (hasLiterature) {
+          const says = await tab.eval("(() => { const c = document.querySelector('[data-card=literature]'); return !!c && /not a blind test/.test(c.querySelector('h2').textContent) && /never a blind test/.test(c.textContent); })()");
+          expect(page, width, theme, view, 'the test on the CDG literature follows the development blocks and says that it is not blind', /CDG literature/.test(h2[3] || '') && says, JSON.stringify(h2));
+        }
       }
       if (view === 'safety') expect(page, width, theme, view, 'four grades are explained', must.grades === 4);
       if (view === 'methods') {

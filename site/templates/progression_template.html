@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Project progression of the CDG drug repurposing program: timeline from Stage 1 to Version 4, side-by-side comparison of Version 3 and Version 4, audit corrections, and earlier version archive. For non-commercial research use only.">
+<meta name="description" content="Project progression of the CDG treatment hypothesis program: timeline from Stage 1 to Version 5, what changed from Version 4 to Version 5, the one blind test, side-by-side comparison of Version 3 and Version 4, audit corrections, and the archive of earlier versions. For non-commercial research use only.">
 <title>CDG Repurposing Program: Project Progression</title>
 <style>
 /*FONTS*/
@@ -62,8 +62,8 @@ main.wrap { padding: 24px max(16px, env(safe-area-inset-left, 0px)) 0; display: 
 .card > h2 + p, .card > h3 + p { margin-top: 6px; }
 .muted { color: var(--muted); }
 .small { font-size: 13px; }
-.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); gap: 16px; }
-.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 14px; margin-top: 12px; }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 16px; }
+.cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(270px, 100%), 1fr)); gap: 14px; margin-top: 12px; }
 .subcard { background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 15px; display: flex; flex-direction: column; gap: 8px; }
 ul.clean { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 7px; font-size: 13.5px; color: var(--muted); }
 ul.clean.ink { color: var(--ink); font-size: 14px; }
@@ -81,7 +81,11 @@ table.t th, table.t td { text-align: left; padding: 7px 8px; border-bottom: 1px 
 table.t th { font-weight: 600; color: var(--muted); font-size: 12px; }
 table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .tablewrap { overflow-x: auto; }
+table.t.wide { min-width: 680px; }
+table.t.wide td:first-child { min-width: 200px; }
 .tablewrap:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.stack { display: flex; flex-direction: column; gap: 22px; min-width: 0; }
+.cols2.pairs { grid-template-columns: repeat(auto-fit, minmax(min(480px, 100%), 1fr)); }
 /* Block B visual comparison charts */
 .seg { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
 .seg button { border-radius: 999px; padding: 5px 12px; font-size: 12.5px; font-weight: 500; }
@@ -121,6 +125,15 @@ table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabula
 .gt-n { color: var(--warn); }
 .links-col { display: flex; flex-direction: column; gap: 5px; font-size: 13.5px; }
 footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 18px 0 34px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+@media (max-width: 600px) {
+  /* touch targets of 44 px, and a jump bar that scrolls away with the page instead of covering a third of a phone screen */
+  html { scroll-padding-top: 16px; }
+  .top-links a { display: inline-flex; align-items: center; min-height: 44px; }
+  button, .btn, a.go { display: inline-flex; align-items: center; min-height: 44px; }
+  nav.jump { position: static; }
+  nav.jump a { display: inline-flex; align-items: center; min-height: 44px; }
+  .links-col a { display: flex; align-items: center; min-height: 44px; }
+}
 @media (max-width: 900px) {
   .tstep { grid-template-columns: minmax(0, 1fr); }
   .cf-row, .cf-axis { grid-template-columns: minmax(0, 1fr); }
@@ -133,26 +146,123 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
   <header class="top">
     <div class="top-links">
       <a href="index.html">&larr; Home</a>
-      <a href="CDG_v4_drug_repurposing_explorer.html">Open latest explorer (v4) &rarr;</a>
+      <a href="CDG_v5_treatment_hypothesis_explorer.html">Open the latest explorer (version 5) &rarr;</a>
       <span class="sp"></span>
       <button type="button" id="btn-theme" aria-label="Toggle dark mode">Dark / light</button>
     </div>
     <h1>Project Progression &amp; Version History</h1>
-    <p class="lede">How the CDG treatment-hypothesis program evolved from initial exploration through frozen benchmarks to the latest release (version 4), what improved, what got worse, what independent reviews corrected, and where to find the archived earlier version.</p>
-    <div class="banner" role="note"><b>Non-Commercial Research Use Only.</b> This page records how the project changed over time. To look up CDG genes or read the current results, use the <a href="CDG_v4_drug_repurposing_explorer.html">latest explorer (version 4)</a>. Every lead in every version is a hypothesis for bench testing, never medical advice.</div>
+    <p class="lede">How the CDG treatment-hypothesis program evolved from initial exploration through frozen benchmarks to the latest release (version 5), what the check of version 4 found, what version 5 changed and what that did to the results, the one blind test, what independent reviews corrected, and where to find the archived earlier versions.</p>
+    <div class="banner" role="note"><b>Non-Commercial Research Use Only.</b> This page records how the project changed over time. To look up CDG genes or read the current results, use the <a href="CDG_v5_treatment_hypothesis_explorer.html">latest explorer (version 5)</a>. Every lead in every version is a hypothesis for bench testing, never medical advice.</div>
   </header>
 </div>
 <nav class="jump" aria-label="Page sections">
   <div class="wrap">
     <a href="#timeline">Timeline</a>
-    <a href="#v3-vs-v4">What changed (v3 to v4)</a>
+    <a href="#v4-vs-v5">Version 4 to 5</a>
+    <a href="#blind-test">The blind test</a>
+    <a href="#cdg-literature">CDG literature</a>
+    <a href="#v3-vs-v4">Version 3 to 4</a>
     <a href="#gains-losses">Improved vs. lost</a>
-    <a href="#blockb-charts">Block B comparison charts</a>
-    <a href="#corrections">Audit &amp; corrections log</a>
-    <a href="#archive">Earlier version archive (v3)</a>
+    <a href="#blockb-charts">Block B charts</a>
+    <a href="#corrections">Corrections log</a>
+    <a href="#archive">Archive</a>
   </div>
 </nav>
-<main class="wrap" id="prog-main"></main>
+<main class="wrap" id="prog-main">
+  <div class="stack" id="prog-timeline"></div>
+
+  <section class="card" id="v4-vs-v5">
+    <h2>2. What changed from Version 4 to Version 5</h2>
+    <p class="muted">Version 4 was checked on {{dates.check_of_version_4}}, after its pages were public. The check found problems that no test number had shown. Version 5 changed how the lists are built and what they may claim, and it ran the one blind test that version 4 never had. Version 4 stays on this site as an archive.</p>
+    <div class="cols2" style="margin-top:12px">
+      <div>
+        <h3>What the check of version 4 found</h3>
+        <ul class="clean ink">
+          <li><b>Known treatments were not at the top.</b> The project had curated {{version_4.curated_treatments.total|word}} treatments as well supported. In the tables of version 4, {{version_4.curated_treatments.first_for_their_gene|word}} of them were first for their gene, {{version_4.curated_treatments.in_the_first_three|word}} were in the first three and {{version_4.curated_treatments.not_in_the_tables|word}} were not in the tables at all. For MPI zinc stood above mannose (mannose was {{version_4.examples.mannose_place_for_mpi|ordinal}}), for PGM1 selenium stood above galactose (galactose was {{version_4.examples.galactose_place_for_pgm1|ordinal}}), and uridine was {{version_4.examples.uridine_place_for_cad|ordinal}} for CAD.</li>
+          <li><b>Sources had not been checked.</b> {{version_4.wrong_identifiers|capword}} of the {{version_4.identifiers_shown_for_hand_written_leads|word}} PubMed identifiers shown for hand-written leads pointed to papers about something else (the leads for NGLY1, SLC26A2 and MAGT1). The first lead for MAGT1, magnesium, had been tested in a placebo-controlled crossover trial that found no change, and the trial was stopped.</li>
+          <li><b>Most rows came from a method without skill.</b> {{version_4.drug_rows_from_the_paralog_method}} of the {{version_4.drug_rows}} drug rows came from the transcript and paralog method, which showed no skill on any test block. Some rows were artifacts of a rule: acetate, the leaving group of every deacetylation, was a lead for {{version_4.genes_with_acetate_as_a_lead}} genes, and lithium was a lead for {{version_4.genes_with_lithium_as_a_lead|word}} genes of the GPI anchor.</li>
+          <li><b>The ranker could not tell a strong hit from a weak one.</b> It read only the place of a lead inside the list of one method, so a weak hit counted as much as a strong one.</li>
+          <li><b>The rules behind nearly every CDG lead had no test on diseases that they had not seen,</b> and block C, the one test that was scored once, was not blind.</li>
+          <li><b>Safety was thin.</b> {{version_4.nutrient_rows_with_only_the_standard_sentence}} of the {{version_4.nutrient_rows}} nutrient rows carried only the standard sentence that a lead is a research hypothesis for bench testing, none carried a hazard note of the nutrient, and manganese was the first lead for {{version_4.genes_with_manganese_first}} genes.</li>
+          <li><b>There was no place for treatments that were tried and did not help,</b> such as epalrestat in PMM2.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What it did to the results</h3>
+        <ul class="clean ink">
+          <li><b>The curated treatments are kept.</b> All {{curated_treatments_in_version_5.total|word}} treatments that the project curated are in group 1 or group 2 of version 5, and {{curated_treatments_in_version_5.first_of_their_group|word}} of them are first in their group. This carries no weight as a test, because the curated treatments are among the inputs of the evidence layer: it shows that the lists keep them, not that the method finds them.</li>
+          <li><b>The literature adds what no earlier round had.</b> Of the {{lists.rows_by_group.1}} rows of group 1, {{lists.group1_by_basis.graded_literature_only}} rest on the graded literature alone: the diets for galactosemia and for hereditary fructose intolerance, the treatments of GNE myopathy that were tested in trials, nicotinamide mononucleotide for the dominant form of DHDDS and stem cell transplantation for {{lists.genes_with_stem_cell_transplantation|word}} genes. Each is a report of a treatment in patients, shown with its source and its level, and none is a prediction.</li>
+          <li><b>Most of the old predictions went away.</b> Version 4 showed rows for {{version_4.genes_with_any_row}} of the {{lists.genes}} genes. Version 5 shows a predicted row for {{lists.genes_by_group.3}} genes and says that no lead meets the bar yet for the others. {{lists.genes_without_any_row}} genes have no row in any group: the evidence layer holds no treatment in patients, in a model or aimed at a symptom for them, and no prediction meets the bar.</li>
+          <li><b>There is a place for what failed.</b> The tried-or-avoid table holds {{lists.avoid_rows}} pairs on {{lists.genes_with_avoid_rows}} genes, among them palovarotene for EXT1 and EXT2, epalrestat for PMM2, magnesium for MAGT1 (a conflict whose strongest record against it is the trial that found no benefit) and the sugars that a deficiency restricts, galactose and lactose for the genes of galactosemia.</li>
+          <li><b>On the blind test, version 5 is not better than version 4 in a way that the test can show.</b> On the {{blind_test.drug.pairs_both_cover}} known drug treatments that both cover, the average place of a true treatment differs by {{blind_test.drug.version_4_difference|sgn3}} (interval {{blind_test.drug.version_4_difference_low|sgn3}} to {{blind_test.drug.version_4_difference_high|sgn3}}; a negative number would favour version 5), and by {{blind_test.nutrient.version_4_difference|sgn3}} on the nutrient track. The strength of version 5 is therefore its evidence layer and not its ranker.</li>
+        </ul>
+      </div>
+    </div>
+    <h3 style="margin-top:20px">What version 5 did about each finding</h3>
+    <div class="tablewrap"><table class="t"><thead><tr><th>What the check found</th><th>What version 5 does</th></tr></thead><tbody>
+      <tr><td><b>Known treatments were not first</b></td><td>Evidence comes first: what was used in patients, then what worked in a laboratory model, then predictions. A prediction never sits above an evidence row.</td></tr>
+      <tr><td><b>Sources were not checked</b></td><td>Every cited record is checked by a script (the identifier resolves, the record is not retracted, and its title or abstract names the gene or its disorder), the quote of a graded row must be found in the record, and nothing is cited from memory.</td></tr>
+      <tr><td><b>A method without skill, and rule artifacts</b></td><td>The transcript and paralog method is not carried forward. Each fault that the check found in the other methods was fixed on its own, with a test and a table of what it changed.</td></tr>
+      <tr><td><b>A ranker that was blind to strength</b></td><td>A lead is scored by the past record of the rule that lists it, with no fitted weight, and a predicted lead is shown only if its rule is tested and its record is at least 1 in {{rule.bar|one_in}}.</td></tr>
+      <tr><td><b>No test on unseen diseases</b></td><td>One blind test on metabolic diseases, built once after everything was fixed and scored once. It did not validate the ranker (section 3).</td></tr>
+      <tr><td><b>Safety was thin</b></td><td>Every row has a safety grade made from structured public data, with a fixed sentence for every reason. A missing label counts as caution and never as no warning.</td></tr>
+      <tr><td><b>No place for what failed</b></td><td>A table of what was tried or must be avoided, with harm, no benefit in a controlled trial and documented mechanistic reasons kept apart, and conflicting evidence as its own state.</td></tr>
+      <tr><td><b>One list per gene</b></td><td>One list per gene and disease form, because evidence does not transfer between forms.</td></tr>
+    </tbody></table></div>
+    <p class="small muted" style="margin-top:12px"><b>What did not change:</b> the libraries of drugs and nutrients and their groups of items are those of version 4, so chance levels can be compared. The scorer, its checks and its random seeds are those of versions 3 and 4, and the blind test was scored with them once. Versions 3 and 4 are unchanged, apart from the corrections of {{dates.check_of_version_4}} and the banner of {{dates.release}} on the public pages of version 4 (section 7). Nothing was tested at the bench, and no glycosylation biochemist has reviewed the lists.</p>
+  </section>
+
+  <section class="card" id="blind-test">
+    <h2>3. The one blind test and what it showed</h2>
+    <p class="muted">Version 4 had no test on diseases that its methods had never seen: block C was written before its methods were finished, and block B had already been used in version 3. Version 5 built a new test block, called block D, once, from a public database of drugs for inborn errors of metabolism, after every model and rule was frozen, and scored it once on {{blind_test.scored_on}}. A marker refuses a second run, so block D is never scored again.</p>
+    <p class="muted" style="margin-top:6px">Block D holds metabolic diseases only. It never holds a gene of another block or one of the {{lists.genes}} CDG genes. It is unseen for disease and gene, but not for drug.</p>
+    <div class="tablewrap"><table class="t"><thead><tr><th>The primary model on block D</th><th class="num">Drug track</th><th class="num">Nutrient track</th></tr></thead><tbody>
+      <tr><td>Known treatments that the models could cover</td><td class="num">{{blind_test.drug.covered}}</td><td class="num">{{blind_test.nutrient.covered}}</td></tr>
+      <tr><td>Groups of related diseases</td><td class="num">{{blind_test.drug.groups_of_diseases}}</td><td class="num">{{blind_test.nutrient.groups_of_diseases}}</td></tr>
+      <tr><td>In the top ten of the list</td><td class="num">{{blind_test.drug.top_10_hits}}</td><td class="num">{{blind_test.nutrient.top_10_hits}}</td></tr>
+      <tr><td>Average place of a true treatment (0 is the top, 1 is the bottom and 0.5 is chance), with its interval</td><td class="num">{{blind_test.drug.mean_position|f2}} ({{blind_test.drug.mean_position_low|f2}} to {{blind_test.drug.mean_position_high|f2}})</td><td class="num">{{blind_test.nutrient.mean_position|f2}} ({{blind_test.nutrient.mean_position_low|f2}} to {{blind_test.nutrient.mean_position_high|f2}})</td></tr>
+      <tr><td>Size of the test</td><td class="num">{{blind_test.drug.power_words}}</td><td class="num">{{blind_test.nutrient.power_words}}</td></tr>
+      <tr><td>Verdict of the scorer</td><td class="num">{{blind_test.drug.verdict_words}}</td><td class="num">{{blind_test.nutrient.verdict_words}}</td></tr>
+      <tr><td>Registered test</td><td class="num">Not passed</td><td class="num">Not passed</td></tr>
+    </tbody></table></div>
+    <h3 style="margin-top:18px">What the test showed</h3>
+    <ul class="clean ink">
+      <li><b>The registered test was not passed on either track.</b> It asked for a verdict of validated (or validated on the secondary measure), at least {{blind_test.registered_test.minimum_covered}} covered treatments, a shuffle-test p value below {{blind_test.registered_test.shuffle_p_below|f3}} and a p value against the table of well-known items below {{blind_test.registered_test.popularity_p_below|f3}}. On the drug track the upper end of the interval of the average place, {{blind_test.drug.mean_position_high|f4}}, is a hair above chance, and the model did not beat the table of well-known drugs. On the nutrient track only {{blind_test.nutrient.covered}} treatments were covered, too few to judge.</li>
+      <li><b>Well-known items are easier to find.</b> With a popularity tie-break added, the same ranker placed the true treatments at {{blind_test.drug.mean_position_with_popularity_tie_break|f2}} on average on the drug track, against {{blind_test.drug.mean_position|f2}} without it. Most of the covered true treatments are items that are also known treatments of many other genetic diseases, and the primary model has no term for how well known an item is.</li>
+      <li><b>Two ways to count better than chance answer differently.</b> The shuffle test of the scorer treats every true treatment as independent and gives {{blind_test.drug.shuffle_p|p}} on both tracks. When each group of related diseases counts once, the answer is {{blind_test.drug.groups_counted_once_p|p}} on the drug track and {{blind_test.nutrient.groups_counted_once_p|p}} on the nutrient track. A p value says how often a ranker that knew nothing would look this good by chance, and the smaller it is the better.</li>
+      <li><b>The rules hardly met the test.</b> On the genes of block D that have a known treatment, the rules listed {{blind_test.drug.known_treatments_listed_by_a_rule}} of the {{blind_test.drug.known_treatments_on_the_genes}} known drug treatments and {{blind_test.nutrient.known_treatments_listed_by_a_rule}} of the {{blind_test.nutrient.known_treatments_on_the_genes}} known nutrient treatments. A lead that a rule listed was a known treatment in {{blind_test.drug.leads_that_were_known_treatments}} of {{blind_test.drug.leads_listed}} cases on the drug track and {{blind_test.nutrient.leads_that_were_known_treatments}} of {{blind_test.nutrient.leads_listed}} on the nutrient track, about {{blind_test.drug.times_better_than_a_random_pick}} and {{blind_test.nutrient.times_better_than_a_random_pick}} times as often as a random pick from the library. Most leads are not in the database of known treatments, which is not the same as not working. The leads that the lists show had no hit: {{blind_test.drug.leads_shown_that_were_known_treatments}} of {{blind_test.drug.leads_shown_in_the_lists}} on the drug track and {{blind_test.nutrient.leads_shown_that_were_known_treatments}} of {{blind_test.nutrient.leads_shown_in_the_lists}} on the nutrient track.</li>
+      <li><b>No family of rules left the main list.</b> A family leaves only if it has at least {{blind_test.pairs_needed_to_judge_a_family}} scored pairs, a hit rate below 1 in {{rule.bar|one_in}} and an exact test that rejects a true rate of 1 in {{rule.bar|one_in}}, which takes at least {{blind_test.pairs_without_a_hit_that_reject_the_bar}} scored pairs with no true treatment. The largest family had {{blind_test.largest_family_pairs}} scored pairs, so staying in the list does not show that a family works.</li>
+      <li><b>The safety order is above chance but weak.</b> A contraindicated pair sits below a known treatment in {{blind_test.safety_order_share.drug|pct}} percent of comparisons on the drug track and {{blind_test.safety_order_share.nutrient|pct}} percent on the nutrient track (50 percent is chance), measured on the blocks that the methods were built on, with groups of related diseases as the unit. Block D has no contraindicated pair, so the check cannot be made there.</li>
+      <li><b>The earlier block C</b> was used again as a regression check and is not blind. The primary model placed {{block_c.top_10_hits}} of {{block_c.covered}} known drug treatments in the top ten, and on the secondary measure (the average of 1 divided by the rank) it did better than a table of well-known drugs, though not on average place.</li>
+    </ul>
+    <p class="small muted" style="margin-top:12px"><b>What this means for the lists:</b> the strength of version 5 is the evidence layer, where treatments used in patients and rescues in laboratory models come first with checked sources, and not the ranker of predicted leads. Every predicted row says that it is a prediction, and quotes the past record of its rule. Block D is small, so every interval is wide, and a rate near zero cannot be told from a rate of a few percent. <a href="CDG_v5_treatment_hypothesis_explorer.html#/tests">The explorer shows every model on every block.</a></p>
+  </section>
+
+  <section class="card" id="cdg-literature">
+    <h2>4. The CDG literature test and the retrodiction</h2>
+    <p class="muted">The protocol asked the graded literature one more question: do the leads of a family of rules have more support on the CDG genes than the same items have on other CDG genes? The question and its rules were fixed before the graded literature was read. The answer is a description and never a blind test, because some rules were written after a known CDG answer was seen, and because the literature was read by model graders from titles and abstracts.</p>
+    <div class="tablewrap"><table class="t wide"><thead><tr><th>Family of rules</th><th class="num">Leads</th><th class="num">Leads with support</th><th class="num">Control pairs</th><th class="num">Controls with support</th><th class="num">Difference of the shares</th><th>Verdict</th></tr></thead><tbody>
+      <tr><td><b>Supply</b>: adds something that the broken step should have made</td><td class="num">{{cdg_literature.families.supply.leads}}</td><td class="num">{{cdg_literature.families.supply.leads_with_support}}</td><td class="num">{{cdg_literature.families.supply.controls}}</td><td class="num">{{cdg_literature.families.supply.controls_with_support}}</td><td class="num">{{cdg_literature.families.supply.difference_of_shares|sgn4}}</td><td>Not confirmed</td></tr>
+      <tr><td><b>Reduce</b>: lowers something that piles up behind the broken step</td><td class="num">{{cdg_literature.families.reduce.leads}}</td><td class="num">{{cdg_literature.families.reduce.leads_with_support}}</td><td class="num">{{cdg_literature.families.reduce.controls}}</td><td class="num">{{cdg_literature.families.reduce.controls_with_support}}</td><td class="num">{{cdg_literature.families.reduce.difference_of_shares|sgn4}}</td><td>Not confirmed</td></tr>
+      <tr><td><b>Direct</b>: acts on the protein of the gene itself</td><td class="num">{{cdg_literature.families.direct.leads}}</td><td class="num">{{cdg_literature.families.direct.leads_with_support}}</td><td class="num">{{cdg_literature.families.direct.controls}}</td><td class="num">{{cdg_literature.families.direct.controls_with_support}}</td><td class="num">{{cdg_literature.families.direct.difference_of_shares|sgn4}}</td><td>Not confirmed</td></tr>
+      <tr><td><b>Indirect</b>: acts on a partner of the protein or on a nearby step</td><td class="num">{{cdg_literature.families.indirect.leads}}</td><td class="num">{{cdg_literature.families.indirect.leads_with_support}}</td><td class="num">{{cdg_literature.families.indirect.controls}}</td><td class="num">{{cdg_literature.families.indirect.controls_with_support}}</td><td class="num">{{cdg_literature.families.indirect.difference_of_shares|sgn4}}</td><td>Not confirmed</td></tr>
+    </tbody></table></div>
+    <p class="small muted" style="margin-top:8px">A lead has support when the graded literature holds a report of that item for that gene, in a laboratory model or in patients, with benefit. A control pair is the same item on another CDG gene, where the family does not list it. Only the {{cdg_literature.genes_harvested}} genes whose literature was searched are counted, and a treatment that the project curated is never counted as support.</p>
+    <ul class="clean ink" style="margin-top:12px">
+      <li><b>No family was confirmed.</b> A family counts as confirmed when the share of its leads with support is at least {{cdg_literature.difference_that_confirms_a_family|f2}} higher than the share of its control pairs and a one-sided exact test gives p below {{cdg_literature.significance_level|f2}}. The largest difference of the shares is {{cdg_literature.largest_difference_of_the_shares|f4}}.</li>
+      <li><b>The test has almost nothing to compare.</b> The graded literature supports very few pairs of a gene and an item that the libraries of the ranker hold, so very few leads can have support at all, and a share near zero is expected. Not confirmed says that the table cannot show a difference, not that a family has none.</li>
+      <li><b>The ranker would have listed {{cdg_literature.retrodiction.leads}} of the {{cdg_literature.retrodiction.items}} treatments that the project curated as positive.</b> {{cdg_literature.retrodiction.in_a_library}} of the {{cdg_literature.retrodiction.items}} are in a library that the ranker scores, {{cdg_literature.retrodiction.leads}} are leads of some rule, {{cdg_literature.retrodiction.above_the_bar}} are above the bar and {{cdg_literature.retrodiction.shown}} are shown in the lists. {{cdg_literature.retrodiction.shown_only_through_donor_loading|capword}} of the {{cdg_literature.retrodiction.shown|word}} shown treatments come from donor loading, a layer that was written from the curated successes, so the ranker itself found {{cdg_literature.retrodiction.shown_through_a_rule|word}}.</li>
+      <li><b>Mannose and galactose are listed as glucose.</b> The ranker scores one record for all the forms of an item (its ChEMBL parent), so mannose, galactose and glucose are one lead. The lead for mannose on MPI is listed as glucose, which the display rule hides as a generic metabolite, so mannose for MPI is a treatment that the ranker listed and the lists do not show. Taking a whole family of treatments out of the training labels changes the status of {{cdg_literature.retrodiction.items_that_change_when_a_family_is_left_out|word}} items only (mannose for MPI and galactose for PGM1, which would then be shown), so the display rule is fragile.</li>
+      <li><b>How steady the shown leads are.</b> The training groups of diseases were resampled {{cdg_literature.stability.resamples}} times. {{cdg_literature.stability.steady}} of the {{cdg_literature.stability.shown_leads_with_a_rule_record}} shown leads that have a rule record keep their best rule above the bar in at least {{cdg_literature.stability.share_that_counts_as_steady|pct}} percent of the resamples. The others stay above it less often, down to {{cdg_literature.stability.least_steady_share|pct1}} percent for {{cdg_literature.stability.least_steady_item}} for {{cdg_literature.stability.least_steady_gene}}.</li>
+      <li><b>The search of the literature found no record for {{cdg_literature.genes_without_any_record|word}} of the {{lists.genes}} genes.</b> Each has a symbol with other meanings, which was searched only together with its protein and disease names, so the lists of these genes can only hold predictions, and a missing record may mean that the search was too narrow.</li>
+    </ul>
+    <p class="small muted" style="margin-top:12px"><b>What this means for the lists:</b> the test gives no sign that the rules find what the CDG literature reports, and it cannot show the opposite. Group 3 therefore stays a short list of predictions with a stated past record, and the evidence layer is where the support of the lists lies. The full report, with its definitions and the table of every curated treatment, is in the results folder of version 5 of the repository.</p>
+  </section>
+
+  <div class="stack" id="prog-history"></div>
+  <div class="stack" id="prog-log"></div>
+  <noscript><div class="card" id="noscript-note"><h2>The rest of this page needs its script</h2><p class="muted">The timeline, the charts, the corrections log and the archive are drawn by a small script that is part of this page, and nothing is loaded from outside. Without it the two sections on version 5 above are still here, and the archived pages open from these links: <a href="CDG_v4_drug_repurposing_explorer.html">the explorer of version 4</a>, <a href="CDG_treatment_hypothesis_atlas.html">the atlas of version 3</a> and <a href="CDG_results_review.html">the deck of version 3</a>.</p></div></noscript>
+</main>
 <div class="wrap">
   <footer class="foot">
     <span><b>For non-commercial research use only.</b> Computational hypotheses for laboratory testing only; never medical advice.</span>
@@ -197,6 +307,9 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
     return { step: 0.25, n: 4 };
   }
   function pick(list, k) { return list.filter(function (x) { return x.key === k; })[0]; }
+  var WORDS = ['zero', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
+  function word(n) { return WORDS[n] || fmtN(n); }
+  function wordCap(n) { var w = word(n); return w.charAt(0).toUpperCase() + w.slice(1); }
 
   function renderRecallChart() {
     var rows = D.blockB;
@@ -309,10 +422,10 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
     var bDev = pick(D.blockB, 'v4_D_dev_B'), v3D2 = pick(D.blockB, 'v3_D2_B'), bNutr = pick(D.blockB, 'v4_N_dev_B'), v3N1 = pick(D.blockB, 'v3_N1_B');
     var cGs = pick(D.sealedC, 'v4_D_gs_C');
 
-    var h = '';
+    var v5 = D.v5, hTimeline = '', hHistory = '', hLog = '';
 
     /* 1. Timeline */
-    h += '<section class="card" id="timeline"><h2>1. How the project evolved</h2>' +
+    hTimeline += '<section class="card" id="timeline"><h2>1. How the project evolved</h2>' +
       '<p class="muted">Each stage tested an approach on external data, dropped what failed, and built the next step to fix concrete weaknesses.</p>' +
       '<div class="timeline">' +
       '<div class="tstep"><div class="dt">12 Nov 2026<br>Stages 1 to 3</div><div><div class="ttl">Initial integrated assessment and curated gene rescue map</div><p class="small muted">First survey of CDG rescue mechanisms, curated decision tables, expression-signature gates, and the SLC35A2 evidence ledger. Archived on disk.</p></div></div>' +
@@ -320,13 +433,15 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
       '<div class="tstep"><div class="dt">19 to 20 Nov 2026<br>Version 2</div><div><div class="ttl">Broad alternative-methods survey (75 tools)</div><p class="small muted">Explored metabolic bypasses, target pharmacology, L1000, transcriptomes, proteomics, and cofactors. Replaced by a strict frozen-protocol benchmark in version 3.</p></div></div>' +
       '<div class="tstep"><div class="dt">20 to 22 Nov 2026<br>Version 3</div><div><div class="ttl">First frozen sealed-benchmark program and pathway atlas</div><p class="small muted">Tested methods once on sealed blocks A and B (non-CDG treatable disorders). Nutrient ranker N1 put the true treatment in the top 10 for ' + v3.n1_top10_pct + '% of covered pairs on block B (against ' + v3.n1_pop_pct + '% for a table of famous items), but failed the safety check (p = 0.547). No drug ranker passed (mechanistic drug leads for only ' + v3.mech_drug_genes + ' of 198 genes). Produced the archived ' + v3.slides + '-slide deck and pathway atlas.</p></div></div>' +
       '<div class="tstep"><div class="dt">28 Nov 2026<br>Version 4</div><div><div class="ttl">Approved human drugs, clean nutrients, sign-constrained ranker, and Block C</div><p class="small muted">Built as a separate package so all v3 hashes stay intact. Narrowed the drug library to 4,355 approved-drug items, cleaned the nutrient library to 1,045 supplementable items, added four new drug methods, added sign constraints so the ranker cannot learn inverted penalties, and scored once on block C (24 non-metabolic disease groups).</p></div></div>' +
-      '<div class="tstep current"><div class="dt">28 to 29 Nov 2026<br>Audits &amp; polish</div><div><div class="ttl">Independent audit corrections, table hygiene fixes, and plain-English release <span class="tag tag-ok">Current</span></div><p class="small muted">Tightened all test claims (noting block C is not blind and block B is spent), enforced oncology, immunosuppressant, withdrawn, non-human, and topical exclusions, removed non-supplementable endogenous intermediates from Track B, fixed salt-duplicate and approval-tag bugs, documented all key results in plain English, and moved project progression onto this dedicated page.</p></div></div>' +
+      '<div class="tstep"><div class="dt">28 to 29 Nov 2026<br>Audits &amp; polish</div><div><div class="ttl">Independent audit corrections, table hygiene fixes, and plain-English release of version 4</div><p class="small muted">Tightened all test claims (noting block C is not blind and block B is spent), enforced oncology, immunosuppressant, withdrawn, non-human, and topical exclusions, removed non-supplementable endogenous intermediates from Track B, fixed salt-duplicate and approval-tag bugs, documented all key results in plain English, and moved project progression onto this dedicated page.</p></div></div>' +
+      '<div class="tstep"><div class="dt">30 Nov 2026<br>Check of version 4</div><div><div class="ttl">Source check and audit of version 4, after its pages were public</div><p class="small muted">' + esc(wordCap(v5.version_4.wrong_identifiers)) + ' of the ' + esc(word(v5.version_4.identifiers_shown_for_hand_written_leads)) + ' paper identifiers shown for hand-written leads pointed to papers about something else, known treatments were not at the top of the lists, and ' + fmtN(v5.version_4.drug_rows_from_the_paralog_method) + ' of the ' + fmtN(v5.version_4.drug_rows) + ' drug rows came from a method that had shown no skill. The public pages of version 4 were corrected the same day (section 7), and the findings led to version 5 (section 2).</p></div></div>' +
+      '<div class="tstep current"><div class="dt">30 Nov to 1 Dec 2026<br>Version 5</div><div><div class="ttl">Evidence first: one list per gene and disease form, a table of what failed, and one blind test <span class="tag tag-ok">Current</span></div><p class="small muted">Treatments used in patients come before laboratory rescues, and predictions come last. ' + fmtN(v5.lists.rows_by_group['1']) + ' rows for ' + fmtN(v5.lists.genes_by_group['1']) + ' genes were used in patients, ' + fmtN(v5.lists.avoid_rows) + ' pairs are on the tried-or-avoid table, and every cited source was checked by a script. The blind test on unseen metabolic diseases was scored once on ' + esc(v5.blind_test.scored_on) + ' and not passed, so the strength of this version is its evidence layer and not its ranker (sections 2 to 4). A description of its leads against the CDG literature confirmed no family of rules (section 4).</p></div></div>' +
       '</div></section>';
 
     /* 2. Side-by-side v3 to v4 */
-    h += '<section class="card" id="v3-vs-v4"><h2>2. What changed from Version 3 to Version 4</h2>' +
+    hHistory += '<section class="card" id="v3-vs-v4"><h2>5. What changed from Version 3 to Version 4</h2>' +
       '<p class="muted">Version 4 was built next to version 3 without touching any frozen version 3 file.</p>' +
-      '<div class="tablewrap"><table class="t"><thead><tr><th>Topic</th><th>Version 3 (archived)</th><th>Version 4 (latest)</th><th>Why it changed</th></tr></thead><tbody>' +
+      '<div class="tablewrap"><table class="t"><thead><tr><th>Topic</th><th>Version 3 (archived)</th><th>Version 4 (archived)</th><th>Why it changed</th></tr></thead><tbody>' +
       '<tr><td><b>Drug library</b></td><td>11,155 drugs of every development stage</td><td>4,355 items taken as approved human drugs (4,375 rows; 3,321 confirmed by ChEMBL 35, 958 from older catalogs, 96 skeleton-only)</td><td>Bench leads should start from drugs with a human safety record.</td></tr>' +
       '<tr><td><b>Nutrient library</b></td><td>1,572 nutrients, cofactors, and metals</td><td>1,045 clean items (1,078 catalog rows), removing 544 non-supplementable body-made lipids and conjugates, plus endogenous intermediates filtered from CDG tables</td><td>Removed compounds nobody can give as a supplement.</td></tr>' +
       '<tr><td><b>Drug methods</b></td><td>Flux, target, graph, docking, MATRIX (none passed; ' + v3.mech_drug_genes + ' CDG genes with mechanistic drug leads)</td><td>Four new methods: metabolic network, target and chaperone, pathway suppressor, and paralog and transcript (' + v4.genes_mech + ' CDG genes with mechanistic drug leads)</td><td>Version 3 found no drug method with measurable skill.</td></tr>' +
@@ -336,7 +451,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
       '</tbody></table></div></section>';
 
     /* 3. Improved vs lost */
-    h += '<section class="cols2" id="gains-losses">' +
+    hHistory += '<section class="cols2" id="gains-losses">' +
       '<div class="card"><h3>What got better in Version 4</h3>' +
       '<ul class="clean ink">' +
       '<li><b>Mechanistic CDG drug coverage</b> rose from ' + v3.mech_drug_genes + ' genes to <b>' + v4.genes_mech + ' of 198 genes</b> (' + v4.tier_ab_rows + ' tier A/B rows; limit: most come from metabolic rules untested on block C, and ' + v4.ab_from_m1m2 + ' come from M1/M2 rules with a 1.5% hit rate on other diseases).</li>' +
@@ -353,7 +468,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
       '</ul></div></section>';
 
     /* 4. Interactive Block B charts */
-    h += '<section class="card" id="blockb-charts"><h2>3. Version 4 vs. Version 3 on Block B (regression check)</h2>' +
+    hHistory += '<section class="card" id="blockb-charts"><h2>6. Version 4 vs. Version 3 on Block B (regression check)</h2>' +
       '<p class="small muted">Block B (51 non-CDG disease groups) was scored once in version 3 and re-used in version 4 as a regression check. Because the libraries differ between versions, read percentages together with the famous-drug diamond and the gene-specific gain chart.</p>' +
       '<h3 style="margin-top:16px">A. True treatments in the top k</h3>' + renderRecallChart() +
       '<h3 style="margin-top:20px">B. Gene-specific gain (does it know the gene?)</h3>' + renderGeneSpecChart() +
@@ -361,9 +476,9 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
       '</section>';
 
     /* 5. Corrections & audit log */
-    h += '<section class="card" id="corrections"><h2>4. Independent review and corrections log</h2>' +
+    hLog += '<section class="card" id="corrections"><h2>7. Independent review and corrections log</h2>' +
       '<p class="muted">Every substantive correction made after version 4 was first built, kept here so readers of earlier copies know exactly what changed. None of these edits altered any frozen file or any benchmark score.</p>' +
-      '<div class="cols2" style="margin-top:12px">' +
+      '<div class="cols2 pairs" style="margin-top:12px">' +
       '<div><h3>28 November 2026 (independent audit)</h3><ul class="clean ink">' +
       '<li><b>Tightened benchmark claims:</b> removed over-broad claims that one drug ranker was validated on two unseen blocks; disclosed that block B is spent, block C is not blind (labels written before methods finished; code comments name STAT1/STAT3), and no single ranker passed both blocks.</li>' +
       '<li><b>Enforced CDG drug exclusions:</b> removed oncology (all ATC L01), immunosuppressant (ATC L04A), withdrawn, veterinary, pesticide, research-reagent, and skeleton-only rows, plus three self-sabotage rules (CAD DHODH blockers, DHDDS/NUS1 bisphosphonates, SRD5A3 blockers). Mechanistic gene count fell from 88 to 66.</li>' +
@@ -381,13 +496,26 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
       '<li><b>Magnesium for MAGT1:</b> a double-blind, placebo-controlled trial found no benefit and was stopped, and a second group also found no rescue. The rows stay because earlier tests require them, but they now say so and are on the watchlist.</li>' +
       '<li><b>Galactose and lactose for GALE and GALM:</b> these are removed from the diet in those disorders, so the rows now carry that warning and are on the watchlist.</li>' +
       '<li><b>N-acetylcysteine for PAPSS2:</b> the row now says that the enzyme itself makes the activated sulfate and that no study is cited for this lead.</li>' +
+      '<li><b>Found, and left as it is in version 4:</b> its files are frozen, so the two wrong identifiers in the hand-written development labels, the missing hazard note of the nutrient table, the cut in the exported scores of the combined ranker and the documented rebuild commands that did not fix the order in which a frozen engine reads its data (so that its output differed between runs) are listed in its known defects and are not changed. The findings are what version 5 started from (section 2).</li>' +
+      '</ul></div>' +
+      '<div><h3>1 December 2026 (version 5 release)</h3><ul class="clean ink">' +
+      '<li><b>Version 5 became the latest version.</b> The landing page and the addresses of the explorer now open version 5, and the links to version 4 and version 3 moved to the archive section of this page.</li>' +
+      '<li><b>Version 4 was archived.</b> Its explorer now shows a banner at the top that says it is archived and that version 5 is the latest, with a link to the explorer of version 5; its title and the words that called it the latest now say version 4. Its four tables, every row, rank, score and test result are unchanged.</li>' +
+      '<li><b>What stayed the same.</b> The shared links to the explorer of version 4 still work, and its lists can still be compared with version 5.</li>' +
       '</ul></div></div>' +
-      '<p class="small muted" style="margin-top:12px"><b>Still open:</b> the new test labels were written by hand and not independently re-checked, no glycosylation biochemist has reviewed the CDG leads or assays yet, and nothing has been tested prospectively in CDG cells or patients.</p></section>';
+      '<p class="small muted" style="margin-top:12px"><b>Still open:</b> for version 4, the new test labels were written by hand and not independently re-checked; for every version, no glycosylation biochemist has reviewed the CDG leads or assays yet, and nothing has been tested prospectively in CDG cells or patients. The open limits of version 5 are on the landing page and in its list of known defects.</p></section>';
 
     /* 6. Earlier version archive */
-    h += '<section class="card" id="archive"><h2>5. Earlier version archive (Version 3, 20 to 22 Nov 2026)</h2>' +
-      '<p class="muted">The landing page and main explorer now present only version 4. The earlier version 3 pages and tables remain archived here for readers who want its custom metabolic pathway maps, patient case-report reviews, or historical comparison with the ' + v3.slides + '-slide review deck.</p>' +
+    hLog += '<section class="card" id="archive"><h2>8. Earlier version archive (Version 4, 28 to 29 Nov 2026, and Version 3, 20 to 22 Nov 2026)</h2>' +
+      '<p class="muted">The landing page and the main explorer present only version 5. The earlier pages and tables stay here for readers who want to compare, check an earlier result or open a link that was shared. They are not updated, and the explorer of version 4 carries a banner that says so.</p>' +
       '<div class="cards">' +
+      '<div class="subcard"><h3>Archived v4 explorer</h3><p class="small muted">The explorer of version 4: approved-drug and clean-nutrient leads for all ' + v3.genes + ' CDG genes, the one-shot test on block C and the regression check on block B, with the corrections of 30 Nov 2026. Version 5 replaces it.</p><a class="btn" href="CDG_v4_drug_repurposing_explorer.html">Open archived v4 explorer</a></div>' +
+      '<div class="subcard"><h3>Archived v4 CSV tables</h3><div class="links-col">' +
+      '<a href="cdg_198_approved_drug_hypotheses_v4.csv">v4 approved-drug leads (' + fmtN(v4.rows) + ' rows)</a>' +
+      '<a href="cdg_198_clean_nutrient_hypotheses_v4.csv">v4 clean nutrient leads (' + fmtN(v4.track_b_rows) + ' rows)</a>' +
+      '<a href="cdg_198_per_gene_summary_v4.csv">v4 summary of all ' + v3.genes + ' genes</a>' +
+      '<a href="cdg_v4_method_scorecard.csv">v4 benchmark scorecard</a>' +
+      '</div></div>' +
       '<div class="subcard"><h3>Archived v3 pathway atlas</h3><p class="small muted">Nutrient, cofactor, and metal leads for all ' + v3.genes + ' CDG genes from the v3 nutrient ranker (' + v3.n1_top10_pct + '% of covered pairs in top 10 on block B against ' + v3.n1_pop_pct + '% for a table of famous items; failed safety check), with custom route maps and literature links.</p><a class="btn" href="CDG_treatment_hypothesis_atlas.html">Open archived v3 atlas</a></div>' +
       '<div class="subcard"><h3>Archived v3 results deck</h3><p class="small muted">' + v3.slides + ' slides documenting what was tested in version 3, what held up, and what failed.</p><a class="btn" href="CDG_results_review.html">Open archived v3 deck</a></div>' +
       '<div class="subcard"><h3>Archived v3 CSV tables</h3><div class="links-col">' +
@@ -398,7 +526,9 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
       '<a href="cdg_sources.csv">v3 sources and references</a>' +
       '</div></div></div></section>';
 
-    document.getElementById('prog-main').innerHTML = h;
+    document.getElementById('prog-timeline').innerHTML = hTimeline;
+    document.getElementById('prog-history').innerHTML = hHistory;
+    document.getElementById('prog-log').innerHTML = hLog;
     document.querySelectorAll('button[data-k]').forEach(function (b) {
       b.addEventListener('click', function () { state.k = b.getAttribute('data-k'); renderPage(); });
     });

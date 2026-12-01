@@ -132,8 +132,13 @@ def test_the_pages_carry_what_changed_what_was_corrected_and_what_is_still_wrong
         assert heading in prog, heading
     index = read(SITE / "index.html")
     assert "CDG_progression.html" in index
-    assert "CDG_v4_drug_repurposing_explorer.html#/results" in index
-    assert "CDG_v4_drug_repurposing_explorer.html#/methods" in index
+    # Version 4 is archived since 1 Dec 2026 (KNOWN_DEFECTS.md, "Changes made on 1 Dec 2026"): the landing page shows the latest version (5) and no longer links the explorer of version 4,
+    # whose address moved to the archive section of the progression page; the explorer still opens on its key results and its methods, and now says that it is archived.
+    assert "CDG_v4_drug_repurposing_explorer.html" not in index, "the landing page shows only the latest version"
+    assert "CDG_v4_drug_repurposing_explorer.html" in read(PROGRESSION), "the progression page links the archived explorer of version 4"
+    assert 'href="#/results"' in template and 'href="#/methods"' in template, "the archived explorer still opens on its key results and its methods"
+    assert 'id="archive-banner"' in template and "Version 5 is the latest" in template and 'href="CDG_v5_treatment_hypothesis_explorer.html"' in template, "the archived explorer says so and links the explorer of version 5"
+    assert "Archived version (v4)" in template and "Latest version (v4)" not in template and "Latest release (version 4)" not in template
     # landing page focuses strictly on the latest version (archived v3 links live on CDG_progression.html)
     assert "CDG_treatment_hypothesis_atlas.html" not in index
     assert "CDG_results_review.html" not in index

@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Approved human drug and clean nutrient repurposing hypotheses for 198 CDG genes, with key results and benchmark tests on other genetic diseases. For non-commercial research use only.">
-<title>CDG Treatment Hypothesis Explorer (v4)</title>
+<meta name="description" content="Archived version 4 of the CDG treatment hypotheses (approved human drug and clean nutrient repurposing hypotheses for 198 CDG genes, with key results and benchmark tests on other genetic diseases). Version 5 is the latest. For non-commercial research use only.">
+<title>CDG Treatment Hypothesis Explorer (v4, archived)</title>
 <style>
 /*FONTS*/
 :root {
@@ -48,6 +48,13 @@ header.top { padding: 24px 0 14px; }
 .top-links a { text-decoration: none; font-weight: 600; }
 .top-links a:hover { text-decoration: underline; }
 .lede { max-width: 74ch; color: var(--muted); margin-top: 6px; font-size: 15.5px; }
+.archive-banner { background: var(--panel-2); border-bottom: 3px solid var(--warn); font-size: 14.5px; }
+.archive-banner .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding-top: 10px; padding-bottom: 10px; }
+.archive-banner .wrap > span { flex: 1 1 480px; min-width: 0; }
+.archive-banner b { color: var(--warn); }
+.archive-banner a.go { display: inline-flex; align-items: center; min-height: 36px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.archive-banner a.go:hover { filter: brightness(1.08); }
+@media (max-width: 600px) { .archive-banner a.go { min-height: 44px; } }
 .banner { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 11px 14px; font-size: 13.5px; display: grid; gap: 4px; margin-top: 12px; }
 .banner b { color: var(--warn); }
 .banner summary { cursor: pointer; font-weight: 600; color: var(--accent); }
@@ -260,13 +267,19 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 32px; padding: 1
 </style>
 </head>
 <body>
+<div class="archive-banner" id="archive-banner" role="note">
+  <div class="wrap">
+    <span><b>Archived version.</b> This is version 4 (28 to 29 November 2026). It is kept so that earlier links and results can be checked, and it is no longer updated. <b>Version 5 is the latest.</b></span>
+    <a class="go" href="CDG_v5_treatment_hypothesis_explorer.html">Open the version 5 explorer</a>
+  </div>
+</div>
 <div class="wrap">
   <header class="top">
     <div class="top-links">
       <a href="index.html">&larr; Home</a>
       <a href="CDG_progression.html">Project progression &amp; history &rarr;</a>
     </div>
-    <h1>CDG Treatment Hypothesis Explorer <span class="muted" style="font-weight:400;font-size:0.62em">Latest version (v4)</span></h1>
+    <h1>CDG Treatment Hypothesis Explorer <span class="muted" style="font-weight:400;font-size:0.62em">Archived version (v4)</span></h1>
     <p class="lede">Approved human drugs and clean supplementable nutrients suggested by computer methods for the 198 genes of congenital disorders of glycosylation (CDG), paired with plain-English test results on other genetic diseases so you can see how far to trust every lead.</p>
     <div class="banner" role="note">
       <span><b>Non-Commercial Research Use Only.</b> Every lead is a hypothesis for laboratory testing, never medical advice. <a href="#/results">Read all key results</a> &middot; <a href="#/bench">See test performance</a></span>
@@ -304,7 +317,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 32px; padding: 1
   <section class="page" id="p-methods" aria-label="Methods"></section>
   <footer class="foot">
     <span><b>For non-commercial research use only.</b> Computational hypotheses for laboratory bench testing only; never medical advice or a clinical recommendation.</span>
-    <span>Latest release (version 4). 31 frozen model and library files were fingerprinted before scoring on the test blocks. For version history, comparisons with earlier versions, and the audit log, see the separate <a href="CDG_progression.html">Progression page</a>.</span>
+    <span>Archived release (version 4); version 5 is the latest. 31 frozen model and library files were fingerprinted before scoring on the test blocks. For version history, comparisons with earlier versions, and the audit log, see the separate <a href="CDG_progression.html">Progression page</a>.</span>
   </footer>
 </main>
 <script id="v4data" type="application/json">__DATA__</script>
@@ -609,7 +622,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 32px; padding: 1
     var strong = F.tier_a + F.tier_b;
 
     var h = '<div><h2>Key results in plain English</h2>' +
-      '<p class="lede">Every main result of the latest release (version 4) in one place: how the ranking performed on known genetic diseases, which individual rules worked best, what the lists propose across all 198 CDG genes, and which leads look doubtful.</p></div>';
+      '<p class="lede">Every main result of release version 4 in one place: how the ranking performed on known genetic diseases, which individual rules worked best, what the lists propose across all 198 CDG genes, and which leads look doubtful.</p></div>';
 
     h += '<div class="card accent-left"><h3>1. The headline takeaway</h3><ol class="clean ink">' +
       '<li><b>Direct drug-target matching works on block C, with caveats.</b> Without the fame boost, the combined drug score put the true approved drug in the top 10 of 4,355 candidates for <b>' + cGs.topk['10'].n + ' of ' + cGs.covered + ' cases (' + pct1(cGs.topk['10'].r) + ', ' + fold(cGs.topk['10'].fold) + ')</b> and earned a partial pass. However, block C was not blind (its labels were written before the methods finished), all 10 hits are direct drug-target or direct-partner matches, and ' + KR.blockC_ties_over_1000 + ' of ' + KR.blockC_covered + ' cases had no signal (tied with over 1,000 drugs).</li>' +
@@ -655,7 +668,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 32px; padding: 1
     }).join('');
 
     h += '<div class="card"><h3>4. Notable approved-drug hypotheses across CDG pathways</h3>' +
-      '<p class="small muted">Selected mechanistic leads (tier B) from the latest CDG table to illustrate what the pipeline proposes across major CDG classes. Click any gene to open its full card, warnings, and lab assay suggestion. Every row is a bench hypothesis, never clinical advice.</p>' +
+      '<p class="small muted">Selected mechanistic leads (tier B) from the version 4 CDG table to illustrate what the pipeline proposes across major CDG classes. Click any gene to open its full card, warnings, and lab assay suggestion. Every row is a bench hypothesis, never clinical advice.</p>' +
       '<div class="tablewrap"><table class="t"><thead><tr><th>Gene</th><th>Drug &amp; tier</th><th>Why it is listed and key limit</th><th>Rule track record</th><th>Approval</th></tr></thead><tbody>' +
       drugRows + '</tbody></table></div></div>';
 
@@ -818,7 +831,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 32px; padding: 1
       '<div><dt>Pathway</dt><dd>' + esc(g.pathway || 'Not listed') + '</dd></div>' +
       '<div><dt>Protein class</dt><dd>' + esc(prettyArch(g.architecture_class)) + '</dd></div>' +
       '<div><dt>Known disease missense variants</dt><dd>' + esc(g.n_known_missense) + ' &middot; stabilizer approach ' + (g.chaperone_eligible === 'True' ? 'possible' : 'not a main option') + '</dd></div>' +
-      '<div><dt>Latest leads</dt><dd><b>' + mechA.length + '</b> tier A/B drug + ' + expA.length + ' tier C drug + ' + allB.length + ' nutrient</dd></div>' +
+      '<div><dt>Version 4 leads</dt><dd><b>' + mechA.length + '</b> tier A/B drug + ' + expA.length + ' tier C drug + ' + allB.length + ' nutrient</dd></div>' +
       '</dl>' +
       '<div class="assay"><b>Suggested first lab test:</b> ' + esc(g.recommended_bench_assay) + '</div></div>';
 
@@ -969,7 +982,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 32px; padding: 1
       body +
       '<div class="cf-axis"><span></span><div class="ticks">' + ticks + '</div><span></span></div>' +
       '<div class="cf-legend">' +
-      '<span><span class="swatch s-dot"></span>latest method (line shows the 95% range)</span>' +
+      '<span><span class="swatch s-dot"></span>version 4 method (line shows the 95% range)</span>' +
       '<span><span class="swatch s-pop"></span>table of famous drugs</span></div>';
   }
 
@@ -1090,7 +1103,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 32px; padding: 1
       '<button type="button" data-sp="blockB" aria-pressed="' + (state.split === 'blockB') + '">Block B (regression check)</button>' +
       '</span></div>';
 
-    var h = '<div><h2>How well did the latest methods do on other diseases?</h2>' +
+    var h = '<div><h2>How well did the version 4 methods do on other diseases?</h2>' +
       '<p class="lede">No large set of proven CDG treatments exists, so each method was tested on other genetic diseases with known treatments. Known treatments were hidden, every method ranked thousands of candidates per gene, and we measured where the true treatment landed. To compare these numbers against earlier versions, open the separate <a href="CDG_progression.html">Progression page</a>.</p></div>';
     h += '<div class="card"><h3>How to read these charts</h3><ul class="clean ink">' +
       '<li><b>Block C</b> was scored once after the methods were fixed, but its answer list was written before the methods finished, so it is not blind. It holds 24 non-metabolic disease groups and no nutrient treatments. <b>Block B</b> (51 groups) had been used earlier and serves here as a regression check.</li>' +
@@ -1179,7 +1192,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 32px; padding: 1
       ['Hand-written CDG rules', 'Biochemical sanity rules that remove self-sabotaging drugs, cap structural zinc on genes where zinc is not exchangeable, and add four curated CDG leads.', 'Blocks DHODH inhibitors for CAD; adds rabeprazole for NGLY1', 'Small hand-written set written after inspecting CDG outputs.', 'Not tested by any benchmark.']
     ];
 
-    var h = '<div><h2>How the latest version works, and what is limited</h2>' +
+    var h = '<div><h2>How version 4 works, and what is limited</h2>' +
       '<p class="lede">How candidate drugs and nutrients are filtered, scored, combined, and tested in version 4, followed by the known defects and open limits. For version history, comparisons with earlier versions, and the audit correction log, see the separate <a href="CDG_progression.html">Progression page</a>.</p></div>';
 
     h += '<div class="card"><h3>From a gene to a ranked list, in five steps</h3><div class="pipeline">' +
@@ -1240,7 +1253,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 32px; padding: 1
       ['ChEMBL 35', 'UniProtKB human', 'Human-GEM v2.1.1', 'Reactome', 'ComplexPortal', 'STRING v12', 'OmniPath', 'HGNC', 'Enrichr LINCS and GEO'].map(function (s) {
         return '<span class="tag">' + esc(s) + '</span>';
       }).join('') + '</div></div>' +
-      '<div class="card"><h3>Download all latest tables (CSV)</h3><div class="dl-grid">' +
+      '<div class="card"><h3>Download all version 4 tables (CSV)</h3><div class="dl-grid">' +
       '<a class="btn" href="cdg_198_approved_drug_hypotheses_v4.csv" download>Approved drugs (Track A)</a>' +
       '<a class="btn" href="cdg_198_clean_nutrient_hypotheses_v4.csv" download>Clean nutrients (Track B)</a>' +
       '<a class="btn" href="cdg_198_per_gene_summary_v4.csv" download>198-gene summary</a>' +

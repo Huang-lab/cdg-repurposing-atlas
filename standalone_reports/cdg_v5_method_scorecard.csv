@@ -1,0 +1,23 @@
+track,model,block,block_role,covered,top10_hits,mean_percentile_rank,reciprocal_rank,verdict,gene_shuffle_p,power_class,registered_test_passed
+drug,P1,D,blind,21,1,0.4301842436170794,0.013894823550996945,not validated,9.999000099990002e-05,low power,False
+drug,P2,D,blind,21,1,0.23519763818271275,0.021236188561983876,not validated,9.999000099990002e-05,low power,
+drug,V4_devonly,D,blind,21,2,0.2714395057678639,0.04806188051427814,not validated,9.999000099990002e-05,low power,
+drug,V4_genespec,D,blind,21,1,0.4092723197200809,0.018088452604696784,not validated,0.000999900009999,low power,
+drug,ENGINE__flux_v5/flux_accumulation,D,blind,21,0,0.5,0.0004591368227731865,not validated,1.0,low power,
+drug,ENGINE__metabolic_drug_v5,D,blind,21,1,0.42956645344705047,0.023986140185909458,not validated,9.999000099990002e-05,low power,
+drug,ENGINE__suppressor_drug_v5,D,blind,21,0,0.5006560603575528,0.00045853746981145446,not validated,0.9694030596940306,low power,
+drug,ENGINE__target_chaperone_v5,D,blind,21,0,0.5000492045268166,0.0004590920367034135,not validated,0.3775622437756224,low power,
+drug,K1_without__flux_v5/flux_accumulation,D,blind,21,1,0.4301842436170794,0.013894823550996945,not validated,9.999000099990002e-05,low power,
+drug,K1_without__metabolic_drug_v5,D,blind,21,0,0.5006833962057843,0.00045851257757992226,not validated,0.9084091590840916,low power,
+drug,K1_without__suppressor_drug_v5,D,blind,21,2,0.42956645344705047,0.014962460927463424,not validated,9.999000099990002e-05,low power,
+drug,K1_without__target_chaperone_v5,D,blind,21,1,0.4301459734295555,0.013894858511566435,not validated,9.999000099990002e-05,low power,
+nutrient,P1,D,blind,16,0,0.4692882775119617,0.008042663712204584,inconclusive (power),9.999000099990002e-05,inconclusive (power),False
+nutrient,P2,D,blind,16,1,0.0687799043062201,0.03502568505990991,inconclusive (power),0.0710928907109289,inconclusive (power),
+nutrient,V4_devonly,D,blind,16,2,0.09970095693779905,0.04435489485996437,inconclusive (power),0.0710928907109289,inconclusive (power),
+nutrient,V4_genespec,D,blind,16,0,0.46994617224880386,0.007472205601648193,inconclusive (power),0.00039996000399960006,inconclusive (power),
+nutrient,ENGINE__cofactors_v5,D,blind,16,0,0.4695873205741627,0.0074735655059979195,inconclusive (power),0.0005999400059994001,inconclusive (power),
+nutrient,ENGINE__flux_v5/flux_bypass,D,blind,16,0,0.5,0.0019120458891013384,inconclusive (power),1.0,inconclusive (power),
+nutrient,K1_without__cofactors_v5,D,blind,16,0,0.5,0.0019120458891013384,inconclusive (power),1.0,inconclusive (power),
+nutrient,K1_without__flux_v5/flux_bypass,D,blind,16,0,0.4692882775119617,0.008042663712204584,inconclusive (power),9.999000099990002e-05,inconclusive (power),
+drug,P1,C,used before,44,9,0.33037000313119713,0.11589693374403098,validated on the secondary endpoint (MRR against popularity),9.999000099990002e-05,low power,
+drug,P2,C,used before,44,9,0.26697630727481475,0.11708897162300036,validated,9.999000099990002e-05,low power,

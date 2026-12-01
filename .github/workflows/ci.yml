@@ -2,8 +2,11 @@ name: CI
 
 # Hygiene runs on every push. The package job checks the v3 scorer tests, every v3 frozen-protocol hash and the v3 file manifest.
 # The v4 job checks the v4 tests (which include the hash check of the 31 files frozen before sealed block C was scored and of the sealed truth file), the v4 file manifest and the copies of the v4 explorer and tables in standalone_reports/.
-# The v5 job checks the v5 tests (the protocol, the order of the freeze and of block D, the engines and the tables) and the v5 file manifest.
-# The site job checks that the two pages of the site folder that belong to no single version equal their templates and facts, and the tests of what is served.
+# The v5 job checks the v5 tests (the protocol, the order of the freeze and of block D, the engines, the tables and the public pages: the facts of the site, the served copies of the explorer and of the
+# five tables, the links, the plain words and the routes), that the facts of the site equal what the tables give, and the v5 file manifest.
+# The site job checks that the two pages of the site folder that belong to no single version equal their templates and the facts of versions 4 and 5, and the tests of what is served
+# (the files, the routes of vercel.json, the landing page, the progression page and the archived explorer of version 4).
+# The layout of the pages is checked in Chrome by hand (node repurposing_v5/atlas_v5/qa/check_pages_v5.mjs and node site/qa/check_site_pages.mjs, see AGENTS.md), because a browser result depends on the machine.
 # The atlas job lints and tests the maintained code (the atlas and deck builder). The byte-identical rebuild of the atlas and of the v4 explorer is checked by hand
 # (repurposing_v3/README.md, Reproduce; repurposing_v4/README.md, Reproduce), because floating-point results of the pinned environment are only guaranteed on the machine that built them.
 
@@ -103,8 +106,10 @@ jobs:
           cache-dependency-path: repurposing_v5/requirements.lock.txt
       - name: Install the pinned environment of v5
         run: python -m pip install --require-hashes -r repurposing_v5/requirements.lock.txt
-      - name: v5 tests (protocol, freeze order, engines, tables)
+      - name: v5 tests (protocol, freeze order, engines, tables, public pages)
         run: python -I -m pytest -q repurposing_v5/tests
+      - name: The facts of the site pages equal what the tables give (run bash scripts/copy_v5_pages.sh when this fails)
+        run: python -I repurposing_v5/atlas_v5/write_site_facts_v5.py --check
       - name: v5 file manifest (every file listed, every hash equal)
         run: python scripts/update_manifest.py --check --package repurposing_v5
 
@@ -122,7 +127,7 @@ jobs:
         run: python -m pip install --require-hashes -r repurposing_v4/requirements.lock.txt
       - name: The landing page and the progression page equal their templates and facts
         run: python -I site/build_site.py --check
-      - name: Site tests (served files, Vercel configuration, landing and progression pages)
+      - name: Site tests (served files, Vercel routes, landing and progression pages)
         run: python -I -m pytest -q site/tests
 
   ci-ok:

@@ -5,8 +5,10 @@
   "installCommand": null,
   "outputDirectory": "standalone_reports",
   "rewrites": [
-    { "source": "/explorer", "destination": "/CDG_v4_drug_repurposing_explorer.html" },
-    { "source": "/drugs", "destination": "/CDG_v4_drug_repurposing_explorer.html" },
+    { "source": "/explorer", "destination": "/CDG_v5_treatment_hypothesis_explorer.html" },
+    { "source": "/drugs", "destination": "/CDG_v5_treatment_hypothesis_explorer.html" },
+    { "source": "/v5", "destination": "/CDG_v5_treatment_hypothesis_explorer.html" },
+    { "source": "/v4", "destination": "/CDG_v4_drug_repurposing_explorer.html" },
     { "source": "/progression", "destination": "/CDG_progression.html" },
     { "source": "/atlas", "destination": "/CDG_treatment_hypothesis_atlas.html" },
     { "source": "/deck", "destination": "/CDG_results_review.html" }
