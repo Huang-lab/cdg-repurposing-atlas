@@ -15,6 +15,13 @@ Two outputs next to this script. `cited_records_v5.csv.gz` has one row per recor
 record-level result: `checked` when the record passes for at least one row that cites it). `cited_rows_check_v5.csv.gz` has one row per citing row and record: the table
 builder keeps a record in a row only when the record passes for that row, so a record cited by an earlier round for a gene that it does not name is left out of that row.
 Identifiers that are neither a PMID nor an NCT number are listed with `not yet checked`.
+
+The second reading of 1 Dec 2026 added two inputs. The records that the audit notes (`audit_notes_v5.csv`) cite are read like every other citation, under the row identifier `audit:<n>`
+(n is the position of the note among the data rows), so that each of them has its title and year and is covered by the check. And a quote of a curated addition or of an audit note
+is looked for in the text of the record that is cited with it: `quote_in_record` of `cited_rows_check_v5.csv.gz` is `exact` (found after blanks and case are normalised), `folded`
+(found after the dash and quote variants are folded too), `no` (the record was found and does not hold the quote) or empty (no quote, or no record). The quote is searched in one field
+of the record (the title, the abstract, and for a trial the official title, the reason it stopped, the conditions and the names of its interventions), as in the grading step.
+The script stops with an error when a quote of a curated addition or an audit note is found in none of the records that its row cites.
 usage (repository root): repurposing_v5/.venv/bin/python -I repurposing_v5/evidence/verify_cited_records_v5.py [--offline]
 """
 from __future__ import annotations
@@ -32,15 +39,18 @@ HERE = Path(__file__).resolve().parent
 V5 = HERE.parent
 sys.path.insert(0, str(V5 / "shared"))
 sys.path.insert(0, str(HERE / "litcheck" / "code"))
+sys.path.insert(0, str(HERE / "grading"))
 import common_v5 as common  # noqa: E402
 import httpcache_v5 as httpcache  # noqa: E402
 import parse_v5 as parse  # noqa: E402
 import paths_v5  # noqa: E402
 import qbuild_v5 as qbuild  # noqa: E402
+import schema_v5 as schema  # noqa: E402  (the text normalisations of the grading step; it uses the standard library only)
 from io_v5 import write_csv  # noqa: E402
 
 CONSOLIDATED = HERE / "evidence_v3_consolidated_v5.csv.gz"
 CURATED = HERE / "curated_additions_v5.csv"
+AUDIT_NOTES = HERE / "audit_notes_v5.csv"      # the notes of the second reading: each cites records that this script checks like any other
 GRADED = HERE / "evidence_graded_v5.csv.gz"      # the graded harvest, when the merge of the blind grading passes has written it
 TERM_TABLES = HERE / "harvest" / "term_tables_v5.csv"
 AMBIGUOUS_SYMBOLS = HERE / "harvest" / "ambiguous_symbols_v5.csv"
@@ -52,13 +62,16 @@ GENERIC_WORDS = {"protein", "subunit", "family", "member", "factor", "type", "do
                  "transporter", "synthase", "enzyme"}
 RETRACTION_TYPES = ("Retracted Publication", "Retraction of Publication")
 RECORD_COLUMNS = ["record_id", "record_type", "title", "year", "journal", "publication_types", "resolved", "retracted", "check_result", "rows_citing", "rows_passing", "note"]
-ROW_COLUMNS = ["row_id", "gene", "record_id", "check_result", "names_gene_or_disorder", "names_intervention"]
+ROW_COLUMNS = ["row_id", "gene", "record_id", "check_result", "names_gene_or_disorder", "names_intervention", "quote_in_record"]
+QUOTE_FOUND = ("exact", "folded")
 PMID = re.compile(r"^(?:PMID:)?(\d{1,9})(?:\.0)?$")
 NCT = re.compile(r"^(?:NCT:)?(NCT\d{8})$")
 
 
 def read_cited_pairs() -> list[dict]:
-    """Every (gene, intervention names, record identifier) that the consolidated records, the curated additions and the graded harvest cite."""
+    """Every (gene, intervention names, record identifier) that the consolidated records, the curated additions, the graded harvest and the audit notes cite.
+
+    A pair has a `quote` only where the quote is the business of this script: a curated addition and an audit note (the quotes of the graded rows were checked by the grading step)."""
     frames = [pd.read_csv(CONSOLIDATED, dtype=str).fillna("")]
     labels = ["consolidated"]
     if CURATED.exists():
@@ -75,7 +88,12 @@ def read_cited_pairs() -> list[dict]:
             for ident in str(row.get("record_ids", "")).split(";"):
                 ident = ident.strip()
                 if ident:
-                    out.append({"row_id": row_id, "gene": row["gene"], "names": [n for n in names if n], "ident": ident})
+                    out.append({"row_id": row_id, "gene": row["gene"], "names": [n for n in names if n], "ident": ident, "quote": row.get("quote", "") if labels[number] == "curated" else ""})
+    if AUDIT_NOTES.exists():
+        for position, note in enumerate(pd.read_csv(AUDIT_NOTES, dtype=str).fillna("").to_dict("records"), start=1):
+            for ident in note["records"].split(";"):
+                if ident.strip():
+                    out.append({"row_id": f"audit:{position}", "gene": note["gene"], "names": [note["intervention"]], "ident": ident.strip(), "quote": note["quote"]})
     return out
 
 
@@ -172,6 +190,39 @@ def fetch_trial(nct: str) -> dict | None:
     return parse.normalize_study(json.loads(r.text))
 
 
+def quote_fields(record: dict) -> list[str]:
+    """The fields of a record in which a quote is looked for: a quote never spans two fields."""
+    fields = [record.get("title", ""), record.get("official_title", ""), record.get("why_stopped", ""), record.get("abstract", "")]
+    fields += list(record.get("conditions", []) or []) + [i.get("name", "") for i in record.get("interventions", []) or []]
+    return [f for f in fields if f]
+
+
+def quote_match(quote: str, record: dict) -> str:
+    """`exact` when the quote is in one field of the record after blanks and case are normalised, `folded` when it is found only after the dash and quote variants are folded, else `no`."""
+    exact = schema.exact_norm(quote)
+    if not exact:
+        return ""
+    fields = quote_fields(record)
+    if any(exact in schema.exact_norm(field) for field in fields):
+        return "exact"
+    folded = schema.fold_text(quote)
+    return "folded" if folded and any(folded in schema.fold_text(field) for field in fields) else "no"
+
+
+def unfound_quotes(pairs: list[dict], rows: pd.DataFrame) -> list[str]:
+    """The rows (a curated addition or an audit note) whose quote is in none of the records that the row cites; a row whose records were not found is left to the check of the record itself."""
+    found: dict[str, list[str]] = defaultdict(list)
+    for r in rows.itertuples(index=False):
+        found[r.row_id].append(r.quote_in_record)
+    problems = []
+    for row_id in sorted({p["row_id"] for p in pairs if p.get("quote")}):
+        marks = found.get(row_id, [])
+        if marks and not any(m in QUOTE_FOUND for m in marks) and any(m == "no" for m in marks):
+            quote = next(p["quote"] for p in pairs if p["row_id"] == row_id and p.get("quote"))
+            problems.append(f"{row_id}: the quote is in none of its records: {quote!r}")
+    return problems
+
+
 def judge(record: dict | None, terms: "GeneTerms | list[str]") -> tuple[str, bool, bool]:
     """(check result, retracted, names the gene or the disorder) for one record and the names of the gene that cites it."""
     terms = terms if isinstance(terms, GeneTerms) else GeneTerms(list(terms))
@@ -200,7 +251,8 @@ def check(pairs: list[dict], terms_of_gene: dict[str, GeneTerms], pubmed: dict[s
                                 "check_result": "not yet checked", "rows_citing": len(citing), "rows_passing": 0,
                                 "note": "neither a PubMed identifier nor a trial number; no script can check it"})
             for p in citing:
-                row_rows.append({"row_id": p["row_id"], "gene": p["gene"], "record_id": ident, "check_result": "not yet checked", "names_gene_or_disorder": "", "names_intervention": ""})
+                row_rows.append({"row_id": p["row_id"], "gene": p["gene"], "record_id": ident, "check_result": "not yet checked", "names_gene_or_disorder": "", "names_intervention": "",
+                                 "quote_in_record": ""})
             continue
         record = pubmed.get(bare) if kind == "PMID" else trials.get(bare)
         text = record_text(record) if record else ""
@@ -209,7 +261,8 @@ def check(pairs: list[dict], terms_of_gene: dict[str, GeneTerms], pubmed: dict[s
             result, retracted, named = judge(record, terms_of_gene.get(p["gene"], GeneTerms([p["gene"]])))
             results.append((result, retracted))
             row_rows.append({"row_id": p["row_id"], "gene": p["gene"], "record_id": f"{kind}:{bare}", "check_result": result, "names_gene_or_disorder": named,
-                             "names_intervention": bool(record) and names_any(text, intervention_forms(p["names"]))})
+                             "names_intervention": bool(record) and names_any(text, intervention_forms(p["names"])),
+                             "quote_in_record": quote_match(p["quote"], record) if p.get("quote") and record else ""})
         passing = sum(1 for r, _ in results if r == "checked")
         overall = "checked" if passing else sorted({r for r, _ in results}, key=["retracted", "not found", "title mismatch", "checked"].index)[0]
         record_rows.append({
@@ -238,6 +291,11 @@ def main() -> None:
     write_csv(OUT_RECORDS, records)
     write_csv(OUT_ROWS, rows)
     print("records:", records["check_result"].value_counts().to_dict(), "| rows and records:", rows["check_result"].value_counts().to_dict())
+    quotes = rows[rows["quote_in_record"] != ""]["quote_in_record"].value_counts().to_dict()
+    problems = unfound_quotes(pairs, rows)
+    print("quotes of the curated additions and the audit notes:", quotes or "none", "|", "all found" if not problems else f"{len(problems)} not found")
+    if problems:
+        raise SystemExit("\n".join(problems))
 
 
 if __name__ == "__main__":

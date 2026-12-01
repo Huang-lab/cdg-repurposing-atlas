@@ -6,11 +6,11 @@ This file is written by `build_atlas_v5.py` and lists the choices of the build a
 
 ## What was built
 
-The lists table has 277 rows for 103 of the 209 disease forms and 100 of the 198 genes.
-Group 1 has 45 rows, group 2 has 114, group 3 has 22 and the symptom block has 96.
+The lists table has 275 rows for 102 of the 209 disease forms and 99 of the 198 genes.
+Group 1 has 44 rows, group 2 has 114, group 3 has 22 and the symptom block has 95.
 The tried-or-avoid table has 39 rows (14 conflicting evidence; 14 documented mechanistic reason; 4 futility in a controlled trial; 7 harm).
-98 genes have no row in any group and 185 genes have no predicted lead that meets the bar.
-The sources table lists 364 records: 362 checked, 2 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
+99 genes have no row in any group and 185 genes have no predicted lead that meets the bar.
+The sources table lists 366 records: 364 checked, 2 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
 Block D is scored and the scorecard holds the scorer output.
 The graded harvest is used.
 
@@ -72,3 +72,10 @@ Each choice is the more conservative reading.
     A row with a record that fails the check carries a fixed sentence that says so, followed by the identifiers of the records that failed for that row, in its caveats or, for a tried-or-avoid row, in its note.
     A row of group 1 or 2 whose records all fail keeps its place, because it is a curated row of version 3, and says so in its caveats and in its basis.
     The check does not show that a record says what a row claims.
+17. The second reading of 1 Dec 2026 added three things after reading the cited records, and corrected no graded row.
+    Four curated additions cite the phase 3 trial of aceneuramic acid, the registered palovarotene trial and the registered acetazolamide trial.
+    The audit notes (`evidence/audit_notes_v5.csv`) are sentences of at most 45 words, each with its records in brackets and a quote that the citation check found in one of them.
+    A note is added to the caveats of one row of the lists or to the note of one row of the tried-or-avoid table, and its records are added to the records of the row.
+    A note that matches no row, or whose sentence the row already carries, stops the build, and so does a record that is on no checked list.
+    The audit exclusions (`evidence/audit_exclusions_v5.csv`) name an evidence row whose record is about a different disease, and the builder sets that row aside and counts it.
+    A note or an exclusion changes no group, level, order or score.

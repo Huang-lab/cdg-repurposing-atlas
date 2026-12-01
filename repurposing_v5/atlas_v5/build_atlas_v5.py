@@ -8,6 +8,7 @@ Inputs (nothing else is read, no model is run, no label block and no harvest rec
   rules       `benchmark/stack_v5/rules_v5.json`, `benchmark/results/rule_track_record_v5.csv` when it exists, `methods/curation_v5/rules_v5.py`
   safety      `shared/safety_v5/grade_v5.py` and its committed tables
   catalog     the version 3 gene catalog and rescue map (209 disease forms of 198 genes), the version 4 libraries, equivalence groups and exclusion policy
+  audit       `evidence/audit_notes_v5.csv` (the sentences of the second reading, each with its records and a verbatim quote) and `evidence/audit_exclusions_v5.csv` (evidence rows about another disease)
   checks      the two lists of manually checked sources, `repurposing_v4/methods/curation_v4/checked_sources_v4.csv` and `evidence/checked_sources_v5.csv`, and the result of the script
               check of every cited record, `evidence/cited_records_v5.csv.gz` and `evidence/cited_rows_check_v5.csv.gz` (`evidence/verify_cited_records_v5.py` writes them)
   scorecard   `benchmark/results/model_scorecard_blocks_C_D_v5.csv` when the one-shot run has written it
@@ -33,6 +34,7 @@ import json
 import os
 import re
 import sys
+import unicodedata
 from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -69,6 +71,8 @@ RULE_RECORD_FILE = V5 / "benchmark" / "results" / "rule_track_record_v5.csv"
 SCORECARD_FILE = V5 / "benchmark" / "results" / "model_scorecard_blocks_C_D_v5.csv"
 BLOCK_D_MARKER = V5 / "benchmark" / "results" / "BLOCK_D_SCORED_V5.json"
 CURATED_ADDITIONS = V5 / "evidence" / "curated_additions_v5.csv"
+AUDIT_NOTES = V5 / "evidence" / "audit_notes_v5.csv"
+AUDIT_EXCLUSIONS = V5 / "evidence" / "audit_exclusions_v5.csv"
 CHECKED_SOURCES = paths_v5.V4 / "methods" / "curation_v4" / "checked_sources_v4.csv"
 CHECKED_SOURCES_V5 = V5 / "evidence" / "checked_sources_v5.csv"
 CHECKED_LISTS = (CHECKED_SOURCES, CHECKED_SOURCES_V5)       # both lists are the checked list
@@ -90,6 +94,13 @@ N_GENES, N_FORMS = 198, 209
 NON_COMMERCIAL = "This work is for non-commercial research use only."
 HYPOTHESIS = "A hypothesis for laboratory testing, not a recommendation."
 MAX_QUOTE_WORDS = 25
+MAX_NOTE_WORDS = 45       # one plain sentence of the second reading
+AUDIT_TABLES = ("lists", "avoid")      # a note is added to the caveats of a row of the lists or to the note of a row of the tried-or-avoid table
+AUDIT_NOTE_COLUMNS = ["table", "gene", "disease_form", "intervention", "text", "records", "quote", "found_by"]
+AUDIT_EXCLUSION_COLUMNS = ["gene", "record_id", "intervention", "reason", "quote"]
+AUDIT_FOUND_BY = "second reader, 1 Dec 2026"
+EXCLUDED_AFTER_AUDIT = "evidence rows set aside after the second reading (the record is about a different disease)"      # the key of the count in `evidence_rows_set_aside`
+GREEK_LETTERS = {"\u03b1": "alpha", "\u03b2": "beta", "\u03b3": "gamma", "\u03b4": "delta", "\u03ba": "kappa", "\u03bc": "mu"}      # spelled out, so that the audit files stay ASCII
 
 # ---------------------------------------------------------------------------------------------------------------------------------- the columns and the words of the spec
 LISTS_COLUMNS = ["gene", "disease_form", "inheritance", "cdg_status_of_gene", "group", "group_label", "rank_in_group", "intervention", "intervention_kind", "library_id", "approval_status",
@@ -144,6 +155,7 @@ CAVEATS = {
     "scope_model_read": "The source does not say whether the effect acts on the cause itself or further downstream; the row is shown because it worked in a laboratory model of the condition.",
     "unchecked_records": "At least one record of this row has not yet been checked by a script (identifier and title).",
     "no_records": "No PubMed or trial number is stored for this row; it rests on a curated entry of version 3.",
+    "no_records_added": "No PubMed or trial number is stored for the curated entry of version 3 that this row rests on; the records listed here were added by the second reading.",
     "kind_unknown": "No record and no library says what kind of item this is, so it is shown as investigational, which implies no approval.",
     "lowest_design": "The source does not give the size of the series, so the lowest study design that its words allow was taken.",
     "regrade": "A grader has not yet read the records behind this row against their text (reason: {reasons}).",
@@ -223,6 +235,8 @@ FACT_LIMITS = {
     "set_aside": "Evidence rows that name no single gene of the 198, and record identifiers that are not PubMed or trial numbers or are retired; they are counted so that nothing is dropped without a trace.",
     "excluded": "Shown leads of the frozen ranker that the exclusion policy removed before any row was made, with the reason; a hormone is never offered as a supplement, whatever the ranker says.",
     "distinct": "Two different items that a reader would call by one name in one gene and form; the later one gets its library identifier added to its name.",
+    "audit_notes": "Sentences that a second reader wrote after reading the records, each stating one fact of its records; they are added to a row and change no group, level or order.",
+    "audit_exclusions": "Evidence rows that the second reader set aside because the record is about a different disease; they are counted in the rows set aside and reach no group.",
     "not_placed": "Evidence that reaches no group and no avoid entry: a patient row whose scope the source leaves open, a symptom row with no study design, no-benefit rows without a typed reason, and a registered trial with no results.",
 }
 
@@ -264,6 +278,12 @@ def source_name(name: str) -> str:
 
 def capital(text: str) -> str:
     return text[:1].upper() + text[1:]
+
+
+def fold_name(text: str) -> str:
+    """A name for matching: markup removed, Greek letters spelled out, accents removed, lower case (the audit files are ASCII, a table may show a beta)."""
+    spelled = "".join(GREEK_LETTERS.get(c, c) for c in plain(text))
+    return re.sub(r"\s+", " ", unicodedata.normalize("NFKD", spelled).encode("ascii", "ignore").decode("ascii")).strip().casefold()
 
 
 def words(text: str) -> int:
@@ -574,7 +594,7 @@ def load_evidence(consolidated: Path = CONSOLIDATED, graded: Path | None = GRADE
     spec has no word for a curated record of version 5) and the graded harvest, the last two only when their files exist."""
     sources = [(Path(consolidated), BASIS_CURATED, False, "curated records of version 3")]
     if additions is not None and Path(additions).exists():
-        sources.append((Path(additions), BASIS_CURATED, True, "curated additions of version 5, checked against their abstracts on 30 Nov 2026"))
+        sources.append((Path(additions), BASIS_CURATED, True, "curated additions of version 5, checked against their records on 30 Nov and 1 Dec 2026"))
     if graded is not None and Path(graded).exists():
         sources.append((Path(graded), BASIS_GRADED, False, "graded literature"))
     frames, used = [], []
@@ -727,13 +747,25 @@ def intervention_key(row: dict, catalog: ItemCatalog) -> str:
     return "name:" + norm_name(row["intervention_as_written"])
 
 
-def prepare_rows(frame: pd.DataFrame, units: list[Unit], catalog: ItemCatalog) -> tuple[list[dict], dict]:
-    """One input row of `groups_v5.assign` for every evidence row and form that it attaches to, and a count of what was set aside."""
+def excluded_by_audit(raw: dict, ids: list[str], exclusions: list[dict]) -> int | None:
+    """The position of the audit exclusion that names this evidence row (its gene, a record that it cites and the name of its item as written, as a library holds it or as its key names it), or None."""
+    names = {fold_name(raw["intervention_as_written"]), fold_name(raw["library_name"]), fold_name(raw["item_key"][5:] if raw["item_key"].startswith("name:") else "")} - {""}
+    for position, e in enumerate(exclusions):
+        if e["gene"] == raw["gene"] and e["record_id"] in ids and fold_name(e["intervention"]) in names:
+            return position
+    return None
+
+
+def prepare_rows(frame: pd.DataFrame, units: list[Unit], catalog: ItemCatalog, exclusions: list[dict] | None = None) -> tuple[list[dict], dict]:
+    """One input row of `groups_v5.assign` for every evidence row and form that it attaches to, and a count of what was set aside.
+
+    An evidence row that an audit exclusion names (the record is about another disease) is set aside and counted; an exclusion that names no row stops the build."""
     by_gene: dict[str, list[Unit]] = defaultdict(list)
     for unit in units:
         by_gene[unit.gene].append(unit)
     rows: list[dict] = []
     aside: Counter = Counter()
+    used_exclusions: Counter = Counter()
     for position, raw in enumerate(frame.to_dict("records")):
         gene = raw["gene"]
         if gene not in by_gene:
@@ -741,6 +773,12 @@ def prepare_rows(frame: pd.DataFrame, units: list[Unit], catalog: ItemCatalog) -
             continue
         forms, caveat = target_forms(raw, by_gene[gene])
         ids, dropped = typed_record_ids(raw["record_ids"])
+        if exclusions:
+            hit = excluded_by_audit(raw, ids, exclusions)
+            if hit is not None:
+                aside[EXCLUDED_AFTER_AUDIT] += 1
+                used_exclusions[hit] += 1
+                continue
         aside["identifiers that are neither PMID nor NCT, or are retired (not cited)"] += len(dropped)
         key = intervention_key(raw, catalog)
         level = raw["e_level_derived"] or raw["e_level_source"]
@@ -755,6 +793,9 @@ def prepare_rows(frame: pd.DataFrame, units: list[Unit], catalog: ItemCatalog) -
                 "curated": raw["from_curated_truth_set"] == "True", "matches_curated": raw["matches_curated_truth_pair"] == "True", "regrade": split_cell(raw["regrade_reasons"]),
                 "design_basis": raw["design_basis"], "marks": record_marks(raw["record_marks"]), "written": raw["intervention_as_written"],
             })
+    unused = [f"{e['gene']} {e['record_id']} {e['intervention']}" for position, e in enumerate(exclusions or []) if not used_exclusions[position]]
+    if unused:
+        raise ValueError(f"an audit exclusion that names no evidence row stops the build: {unused}")
     inherit_scope(rows)
     return rows, dict(aside)
 
@@ -966,6 +1007,148 @@ def donor_note(entry: dict, item: str, form: str) -> str:
     return DONOR_AVOID_NOTES[reason].format(**fields)
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------- the second reading: notes and exclusions
+def bracket_records(text: str) -> set[str]:
+    """The typed identifiers in the closing bracket of a note: `(PMID 123)`, `(PMIDs 1, 2)`, `(NCT01234567)` and `(PMID 1; NCT01234567)`."""
+    found = re.search(r"\(([^()]*)\)\.$", text)
+    if not found:
+        return set()
+    out = set()
+    for part in found.group(1).split(";"):
+        if re.match(r"\s*PMIDs?\s", part):
+            out |= {f"PMID:{n}" for n in re.findall(r"\d+", part)}
+        out |= {f"NCT:{n}" for n in re.findall(r"NCT[0-9]{8}", part)}
+    return out
+
+
+def audit_text_problems(row: dict, where: str, columns: list[str]) -> list[str]:
+    """The house rules for a cell of an audit file: no em dash, ASCII, no machine path, no stray blank."""
+    problems = []
+    for column in columns:
+        cell = row[column]
+        if EM_DASH in cell or not cell.isascii():
+            problems.append(f"{where}: `{column}` holds an em dash or a character that is not ASCII")
+        if cell != cell.strip() or "\n" in cell or re.search(r"(?:^|[\s(])(?:/Users/|/home/|[A-Za-z]:\\)", cell):
+            problems.append(f"{where}: `{column}` has a stray blank, a line break or a machine path")
+    return problems
+
+
+def read_audit_notes(path: Path = AUDIT_NOTES, checked: dict | None = None) -> list[dict]:
+    """The notes of the second reading, after the checks that make a note safe to print: the columns, the table, one plain sentence of at most 45 words that ends with the identifiers of its
+    records in brackets, records that are on a checked list, and a quote of at most 25 words. A problem stops the build with every problem named."""
+    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if list(frame.columns) != AUDIT_NOTE_COLUMNS:
+        raise ValueError(f"{Path(path).name} must have the columns {AUDIT_NOTE_COLUMNS}, it has {list(frame.columns)}")
+    notes, problems = [], []
+    for number, r in enumerate(frame.to_dict("records"), start=1):
+        where = f"note {number} ({r['gene']} {r['intervention']})"
+        problems += audit_text_problems(r, where, AUDIT_NOTE_COLUMNS)
+        for column in AUDIT_NOTE_COLUMNS:
+            if not r[column]:
+                problems.append(f"{where}: `{column}` is empty")
+        if r["table"] not in AUDIT_TABLES:
+            problems.append(f"{where}: `table` must be one of {AUDIT_TABLES}")
+        if r["found_by"] != AUDIT_FOUND_BY:
+            problems.append(f"{where}: `found_by` must be '{AUDIT_FOUND_BY}'")
+        sentence = r["text"]
+        if words(sentence) > MAX_NOTE_WORDS:
+            problems.append(f"{where}: {words(sentence)} words, at most {MAX_NOTE_WORDS}")
+        if not re.fullmatch(r"[A-Z].*\([^()]*\)\.", sentence) or re.search(r"[a-z)%0-9][.!?] [A-Z]", sentence[:-1]):
+            problems.append(f"{where}: `text` must be one sentence that ends with the identifiers of its records in brackets and a full stop")
+        ids = [t for t in split_cell(r["records"])]
+        typed, dropped = typed_record_ids(r["records"])
+        if dropped or typed != ids or len(set(ids)) != len(ids) or not ids:
+            problems.append(f"{where}: `records` must be PMID:digits or NCT:NCTdigits joined by ';', once each, and none retired")
+        elif bracket_records(sentence) != set(ids):
+            problems.append(f"{where}: the identifiers in the brackets of `text` are not the records {ids}")
+        if checked is not None and typed == ids:
+            for token in ids:
+                kind, ident = token.split(":", 1)
+                if (kind, ident) not in checked:
+                    problems.append(f"{where}: {token} is not on a list of checked sources")
+        if words(r["quote"]) > MAX_QUOTE_WORDS:
+            problems.append(f"{where}: the quote has {words(r['quote'])} words, at most {MAX_QUOTE_WORDS}")
+        notes.append({**r, "record_list": ids})
+    repeated = [k for k, n in Counter((n["table"], n["gene"], n["disease_form"], fold_name(n["intervention"]), n["text"]) for n in notes).items() if n > 1]
+    problems += [f"a note is written twice for one row: {k[:4]}" for k in repeated]
+    if problems:
+        raise ValueError("the audit notes break a rule: " + "; ".join(problems[:12]))
+    return notes
+
+
+def read_audit_exclusions(path: Path = AUDIT_EXCLUSIONS) -> list[dict]:
+    """The evidence rows to set aside because their record is about another disease: gene, record, item, the reason in one sentence and a quote of the record that shows it."""
+    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    if list(frame.columns) != AUDIT_EXCLUSION_COLUMNS:
+        raise ValueError(f"{Path(path).name} must have the columns {AUDIT_EXCLUSION_COLUMNS}, it has {list(frame.columns)}")
+    out, problems = [], []
+    for number, r in enumerate(frame.to_dict("records"), start=1):
+        where = f"exclusion {number} ({r['gene']} {r['record_id']})"
+        problems += audit_text_problems(r, where, AUDIT_EXCLUSION_COLUMNS)
+        problems += [f"{where}: `{c}` is empty" for c in AUDIT_EXCLUSION_COLUMNS if not r[c]]
+        if typed_record_ids(r["record_id"])[0] != [r["record_id"]]:
+            problems.append(f"{where}: `record_id` must be PMID:digits or NCT:NCTdigits")
+        if words(r["quote"]) > MAX_QUOTE_WORDS:
+            problems.append(f"{where}: the quote has {words(r['quote'])} words, at most {MAX_QUOTE_WORDS}")
+        out.append(dict(r))
+    if problems:
+        raise ValueError("the audit exclusions break a rule: " + "; ".join(problems[:12]))
+    return out
+
+
+@dataclass
+class Audit:
+    """The two files of the second reading: the notes that are added to rows and the evidence rows that are set aside."""
+    notes: list = field(default_factory=list)
+    exclusions: list = field(default_factory=list)
+    used: list = field(default_factory=list)
+
+
+def load_audit(checked: dict | None = None, notes_path: Path | None = AUDIT_NOTES, exclusions_path: Path | None = AUDIT_EXCLUSIONS) -> Audit:
+    """The audit files that exist (a file that does not exist is no note and no exclusion), with the name, rows and hash of each for the facts."""
+    audit = Audit()
+    if notes_path is not None and Path(notes_path).exists():
+        audit.notes = read_audit_notes(notes_path, checked)
+        audit.used.append({"name": Path(notes_path).name, "path": relative(notes_path), "rows": len(audit.notes), "sha256": io_v5.sha256_file(notes_path)})
+    if exclusions_path is not None and Path(exclusions_path).exists():
+        audit.exclusions = read_audit_exclusions(exclusions_path)
+        audit.used.append({"name": Path(exclusions_path).name, "path": relative(exclusions_path), "rows": len(audit.exclusions), "sha256": io_v5.sha256_file(exclusions_path)})
+    return audit
+
+
+def apply_audit_notes(notes: list[dict], rows_by_table: dict[str, list[dict]]) -> dict[str, int]:
+    """Add each note to the one row that it names (`caveats` of a row of the lists, `note` of a row of the tried-or-avoid table) and its records to the records of that row.
+
+    The row is found by gene, disease form and the name as shown in the table (Greek letters spelled out). A note that matches no row or several rows, or whose sentence the row already
+    carries, stops the build with every such note named."""
+    column = {"lists": "caveats", "avoid": "note"}
+    index: dict[str, dict[tuple, list[dict]]] = {t: defaultdict(list) for t in AUDIT_TABLES}
+    for table, rows in rows_by_table.items():
+        for row in rows:
+            index[table][(row["gene"], row["disease_form"], fold_name(row["intervention"]))].append(row)
+    problems, targets = [], []
+    for note in notes:
+        hits = index[note["table"]].get((note["gene"], note["disease_form"], fold_name(note["intervention"])), [])
+        if len(hits) != 1:
+            problems.append(f"{note['table']}: {note['gene']} | {note['disease_form']} | {note['intervention']} matches {len(hits)} rows")
+        elif note["text"] in hits[0][column[note["table"]]]:
+            problems.append(f"{note['table']}: {note['gene']} | {note['intervention']} already carries the sentence of the note")
+        else:
+            targets.append((note, hits[0]))
+    if problems:
+        raise ValueError("an audit note that matches no row, or repeats a sentence of its row, stops the build: " + "; ".join(problems))
+    applied: Counter = Counter()
+    for note, row in targets:
+        cell = column[note["table"]]
+        had_no_record = not split_cell(row["evidence_records"])
+        row[cell] = " ".join(part for part in (row[cell], note["text"]) if part)
+        row["evidence_records"] = ";".join(sorted(set(split_cell(row["evidence_records"])) | set(note["record_list"])))
+        if had_no_record:      # the curated entry cites none, and the row now lists records: the sentence that says so must not claim that the row has no record
+            row[cell] = row[cell].replace(CAVEATS["no_records"], CAVEATS["no_records_added"])
+        applied[note["table"]] += 1
+    return dict(applied)
+
+
 # ---------------------------------------------------------------------------------------------------------------------------------- the rows
 @dataclass
 class Result:
@@ -980,6 +1163,9 @@ class Result:
     left_out: list = field(default_factory=list)
     excluded: list = field(default_factory=list)
     citations: Citations = field(default_factory=Citations)
+    audit_applied: dict = field(default_factory=dict)
+    audit_used: list = field(default_factory=list)
+    audit_exclusions: list = field(default_factory=list)
 
 
 def blank_row(unit: Unit, group: int) -> dict:
@@ -1360,10 +1546,11 @@ def load_scorecard(path: Path = SCORECARD_FILE, marker: Path = BLOCK_D_MARKER) -
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- build
-def build_tables(ctx: Context, evidence: pd.DataFrame, evidence_sources: list[dict], scorecard: pd.DataFrame | None = None) -> Result:
+def build_tables(ctx: Context, evidence: pd.DataFrame, evidence_sources: list[dict], scorecard: pd.DataFrame | None = None, audit: Audit | None = None) -> Result:
     accounting: Counter = Counter()
     units, catalog = ctx.units, ctx.catalog
-    rows, aside = prepare_rows(evidence, units, catalog)
+    audit = audit or Audit()
+    rows, aside = prepare_rows(evidence, units, catalog, audit.exclusions)
     assigned = groups_v5.assign(rows)
     k1: dict[tuple, str] = {}       # the K1 score of an item for a gene, where the frozen ranker lists it (donor loading has no score of the model)
     for r in ctx.predictions[ctx.predictions["donor_loading"] != "True"].to_dict("records"):
@@ -1386,6 +1573,7 @@ def build_tables(ctx: Context, evidence: pd.DataFrame, evidence_sources: list[di
     distinct += name_the_pairs_apart([i["row"] for i in every], "intervention", "library_id", ("gene", "disease_form"))
     for i in every:
         i["name"] = i["row"]["intervention"]
+    audit_applied = apply_audit_notes(audit.notes, {"lists": [i["row"] for i in every], "avoid": avoid_list})
     items = order_and_rank(every)
     unit_order = {(u.gene, u.form): n for n, u in enumerate(units)}
     lists = pd.DataFrame([i["row"] for i in items], columns=LISTS_COLUMNS)
@@ -1394,7 +1582,8 @@ def build_tables(ctx: Context, evidence: pd.DataFrame, evidence_sources: list[di
     avoid = pd.DataFrame(avoid_list, columns=AVOID_COLUMNS)
     avoid = avoid.assign(_u=[unit_order[(g, f)] for g, f in zip(avoid["gene"], avoid["disease_form"])]).sort_values(["_u", "intervention"]).drop(columns="_u").reset_index(drop=True)
     result = Result(lists, avoid, gene_summary(units, lists, avoid), load_scorecard() if scorecard is None else scorecard, sources_table(lists, avoid, ctx, cites), {}, "",
-                    pairs=pairs, left_out=left_out, citations=cites, excluded=sorted(excluded, key=lambda e: (e["reason"], e["gene"], e["track"], e["item"], e["library_id"])))
+                    pairs=pairs, left_out=left_out, citations=cites, excluded=sorted(excluded, key=lambda e: (e["reason"], e["gene"], e["track"], e["item"], e["library_id"])),
+                    audit_applied=audit_applied, audit_used=audit.used, audit_exclusions=[{k: e[k] for k in ("gene", "record_id", "intervention")} for e in audit.exclusions])
     flagged = {"from_curated_truth_set": int((evidence["from_curated_truth_set"] == "True").sum()), "matches_curated_truth_pair": int((evidence["matches_curated_truth_pair"] == "True").sum())}
     result.facts = build_facts(ctx, result, evidence_sources, accounting, aside, unplaced, flagged, distinct)
     result.notes = render_notes(result)
@@ -1428,6 +1617,7 @@ def build_facts(ctx: Context, result: Result, evidence_sources: list[dict], acco
         "non_commercial_notice": NON_COMMERCIAL,
         "hypothesis_statement": HYPOTHESIS,
         "evidence_sources_used": evidence_sources,
+        "audit_files_used": result.audit_used,
         "graded_harvest": {"used": used_graded, "file": relative(GRADED), "statement": "The graded harvest is used." if used_graded else "The graded harvest does not exist yet, so only the curated records of version 3 are used."},
         "block_d": {"state": state, "scored": state == "scored", "statement": "Block D is scored." if state == "scored" else state, "limit": FACT_LIMITS["block_d"]},
         "counts": {
@@ -1454,6 +1644,8 @@ def build_facts(ctx: Context, result: Result, evidence_sources: list[dict], acco
             "predicted_leads_excluded": fact(result.excluded, "excluded"),
             "evidence_rows_read": fact(int(sum(s["rows"] for s in evidence_sources)), "evidence_read"),
             "evidence_rows_set_aside": fact(dict(sorted(aside.items())), "set_aside"),
+            "audit_notes_applied": fact(dict(sorted(result.audit_applied.items())), "audit_notes"),
+            "audit_exclusions": fact(result.audit_exclusions, "audit_exclusions"),
             "evidence_pairs_not_placed": fact(unplaced, "not_placed"),
             "evidence_rows_flagged_curated": fact(flagged or {}, "curated"),
             "names_made_distinct": fact(distinct, "distinct"),
@@ -1545,6 +1737,13 @@ Each choice is the more conservative reading.
     A row with a record that fails the check carries a fixed sentence that says so, followed by the identifiers of the records that failed for that row, in its caveats or, for a tried-or-avoid row, in its note.
     A row of group 1 or 2 whose records all fail keeps its place, because it is a curated row of version 3, and says so in its caveats and in its basis.
     The check does not show that a record says what a row claims.
+17. The second reading of 1 Dec 2026 added three things after reading the cited records, and corrected no graded row.
+    Four curated additions cite the phase 3 trial of aceneuramic acid, the registered palovarotene trial and the registered acetazolamide trial.
+    The audit notes (`evidence/audit_notes_v5.csv`) are sentences of at most 45 words, each with its records in brackets and a quote that the citation check found in one of them.
+    A note is added to the caveats of one row of the lists or to the note of one row of the tried-or-avoid table, and its records are added to the records of the row.
+    A note that matches no row, or whose sentence the row already carries, stops the build, and so does a record that is on no checked list.
+    The audit exclusions (`evidence/audit_exclusions_v5.csv`) name an evidence row whose record is about a different disease, and the builder sets that row aside and counts it.
+    A note or an exclusion changes no group, level, order or score.
 """
 
 
@@ -1564,9 +1763,11 @@ def render_notes(result: Result) -> str:
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- run
-def build(graded: Path | None = GRADED, consolidated: Path = CONSOLIDATED, additions: Path | None = CURATED_ADDITIONS) -> Result:
+def build(graded: Path | None = GRADED, consolidated: Path = CONSOLIDATED, additions: Path | None = CURATED_ADDITIONS, audit_notes: Path | None = AUDIT_NOTES,
+          audit_exclusions: Path | None = AUDIT_EXCLUSIONS) -> Result:
     evidence, used = load_evidence(consolidated, graded, additions)
-    return build_tables(load_context(), evidence, used)
+    ctx = load_context()
+    return build_tables(ctx, evidence, used, audit=load_audit(ctx.checked, audit_notes, audit_exclusions))
 
 
 def write_all(result: Result, out: Path) -> list[Path]:

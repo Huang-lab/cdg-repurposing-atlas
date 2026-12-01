@@ -737,6 +737,7 @@ def test_every_sentence_of_a_row_comes_from_a_fixed_table_or_template(tables, ct
     """No sentence is written per row: what is left of a caveat, a note or a safety sentence after the fixed sentences are taken out is nothing."""
     fixed = [v for v in B.CAVEATS.values() if "{" not in v] + list(B.NEGATIVE_NOTES.values()) + [B.DONOR_NOTE, B.NOT_GRADED_SENTENCE]
     fixed += [note for note, _ in curated.GENE_ITEM_NOTES.values()] + list(curated.UPTAKE_NOTES.values()) + [n for n in ctx.donor_pairs["note"] if n]
+    fixed += [n["text"] for n in B.read_audit_notes(B.AUDIT_NOTES, ctx.checked)]       # the sentences of the second reading are fixed texts of a committed file, each checked by `read_audit_notes`
     patterns = [re.escape(B.CAVEATS["regrade"]).replace(r"\{reasons\}", r"[^)]*"), re.escape(B.CAVEATS["donor_override"]).replace(r"\{note\}", r".*")]
     patterns += [re.escape(listing).replace(r"\{ids\}", r"(?:PMID|NCT):[A-Za-z0-9]+(?:, (?:PMID|NCT):[A-Za-z0-9]+)*") for _, _, listing in B.RECORD_SENTENCES]
     known = sorted(set(ctx.safety.tables.sentences.values()) | {B.NOT_GRADED_SENTENCE}, key=len, reverse=True)
@@ -1256,7 +1257,7 @@ def test_a_negative_note_says_whether_the_strongest_negative_record_is_from_pati
     assert B.strongest_against(rows) == "The strongest record against it is a laboratory model, which reports harm." and B.strongest_against([]) == ""
     avoid = tables["avoid"]
     tamoxifen = avoid[(avoid["gene"] == "FKRP") & (avoid["intervention"] == "tamoxifen")].iloc[0]
-    assert tamoxifen["note"] == "A record reports harm from tamoxifen in a laboratory model of FKRP-CDG.", "harm seen in a model is not worded as harm in patients"
+    assert tamoxifen["note"].startswith("A record reports harm from tamoxifen in a laboratory model of FKRP-CDG."), "harm seen in a model is not worded as harm in patients (a sentence of the second reading follows)"
     mpi = avoid[(avoid["gene"] == "MPI") & (avoid["intervention"] == "intravenous mannose")].iloc[0]
     assert mpi["note"] == "A record reports harm from intravenous mannose in patients with MPI-CDG."
 
@@ -1370,6 +1371,226 @@ def test_a_tried_or_avoid_row_of_the_donor_module_says_that_it_is_a_rule_of_this
                                  direction="harm", negative_evidence_type="harm", record_ids="12345678")]).avoid
     row = merged[(merged["gene"] == "GALK1") & (merged["intervention"] == "D-galactose")].iloc[0]
     assert row["evidence_records"] == "PMID:12345678" and B.RULE_OF_THIS_PROJECT not in row["note"] and row["note"].startswith("D-galactose is restricted in this deficiency")
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- the second reading: audit notes and exclusions
+AUDIT_NOTES_FILE, AUDIT_EXCLUSIONS_FILE = V5 / "evidence" / "audit_notes_v5.csv", V5 / "evidence" / "audit_exclusions_v5.csv"
+MACHINE_PATH_MARKERS = ("/Users/", "/home/", "C:\\", "/private/tmp", "~/")
+
+
+def audit_note(**kw) -> dict:
+    base = dict(table="lists", gene="MPI", disease_form="MPI-CDG", intervention="empagliflozin", text="A fact of the record (PMID 111).", records="PMID:111", quote="a quote", found_by=B.AUDIT_FOUND_BY)
+    note = {**base, **kw}
+    return {**note, "record_list": B.split_cell(note["records"])}
+
+
+def build_audited(ctx, rows: list[dict], notes=(), exclusions=()) -> B.Result:
+    used = [{"name": "synthetic", "path": "synthetic", "basis": B.BASIS_CURATED, "rows": len(rows), "sha256": ""}]
+    return B.build_tables(ctx, synthetic(rows), used, scorecard=B.load_scorecard(path=Path("no_such_file"), marker=Path("no_such_marker")), audit=B.Audit(notes=list(notes), exclusions=list(exclusions)))
+
+
+def write_notes(tmp_path: Path, rows: list[dict]) -> Path:
+    path = tmp_path / "notes.csv"
+    pd.DataFrame([{k: v for k, v in r.items() if k != "record_list"} for r in rows], columns=B.AUDIT_NOTE_COLUMNS).to_csv(path, index=False)
+    return path
+
+
+@pytest.fixture(scope="module")
+def audited(ctx) -> tuple[B.Result, pd.DataFrame, B.Audit]:
+    evidence, used = B.load_evidence(B.CONSOLIDATED, B.GRADED)
+    audit = B.load_audit(ctx.checked)
+    return B.build_tables(ctx, evidence, used, audit=audit), evidence, audit
+
+
+def test_the_audit_files_follow_the_house_rules_and_every_note_passes_the_checks_of_the_reader(ctx):
+    for path in (AUDIT_NOTES_FILE, AUDIT_EXCLUSIONS_FILE):
+        data = path.read_bytes()
+        content = data.decode("utf-8")
+        assert content.isascii() and EM_DASH not in content and "\r" not in content and not any(m in content for m in MACHINE_PATH_MARKERS), path.name
+        assert len(data) < io_v5.MAX_COMMITTED_BYTES and data.endswith(b"\n")
+    notes = B.read_audit_notes(AUDIT_NOTES_FILE, ctx.checked)
+    assert len(notes) >= 38 and {n["table"] for n in notes} == {"lists", "avoid"} and {n["found_by"] for n in notes} == {"second reader, 1 Dec 2026"}
+    for n in notes:
+        assert B.words(n["text"]) <= 45 and B.words(n["quote"]) <= B.MAX_QUOTE_WORDS and n["text"].endswith(").") and B.bracket_records(n["text"]) == set(n["record_list"]), (n["gene"], n["intervention"])
+    exclusions = B.read_audit_exclusions(AUDIT_EXCLUSIONS_FILE)
+    assert {e["gene"] for e in exclusions} == {"PIGT"} and all(e["record_id"].startswith("PMID:") for e in exclusions) and len(exclusions) >= 1
+    assert list(pd.read_csv(AUDIT_NOTES_FILE, dtype=str).columns) == B.AUDIT_NOTE_COLUMNS == ["table", "gene", "disease_form", "intervention", "text", "records", "quote", "found_by"]
+    assert list(pd.read_csv(AUDIT_EXCLUSIONS_FILE, dtype=str).columns) == B.AUDIT_EXCLUSION_COLUMNS == ["gene", "record_id", "intervention", "reason", "quote"]
+
+
+def test_every_audit_note_matches_exactly_one_row_and_its_records_are_in_the_checked_sources_and_marked_checked(tables, ctx):
+    notes = B.read_audit_notes(AUDIT_NOTES_FILE, ctx.checked)
+    on_the_list = pd.read_csv(B.CHECKED_SOURCES_V5, dtype=str, keep_default_na=False)
+    listed = {(t, i) for t, i in zip(on_the_list["id_type"], on_the_list["id"])}
+    sources = {f"{t}:{i}": r for i, t, r in zip(tables["sources"]["record_id"], tables["sources"]["record_type"], tables["sources"]["check_result"])}
+    frames = {"lists": (tables["lists"], "caveats"), "avoid": (tables["avoid"], "note")}
+    for n in notes:
+        frame, column = frames[n["table"]]
+        hits = frame[(frame["gene"] == n["gene"]) & (frame["disease_form"] == n["disease_form"]) & (frame["intervention"].map(B.fold_name) == B.fold_name(n["intervention"]))]
+        assert len(hits) == 1, (n["table"], n["gene"], n["intervention"], len(hits))
+        row = hits.iloc[0]
+        assert row[column].count(n["text"]) == 1, "the sentence of the note is in its row once"
+        for token in n["record_list"]:
+            kind, ident = token.split(":", 1)
+            assert (kind, ident) in listed, f"{token} is on the checked list of version 5"
+            assert token in B.split_cell(row["evidence_records"]), f"{token} is a record of the row that its note is on"
+            assert sources[token] == "checked", f"{token} is marked checked in the sources table"
+
+
+def test_no_note_repeats_a_sentence_that_its_row_already_carries_and_no_row_repeats_a_sentence(tables, ctx):
+    notes = B.read_audit_notes(AUDIT_NOTES_FILE, ctx.checked)
+    for n in notes:
+        frame, column = {"lists": (tables["lists"], "caveats"), "avoid": (tables["avoid"], "note")}[n["table"]]
+        row = frame[(frame["gene"] == n["gene"]) & (frame["disease_form"] == n["disease_form"]) & (frame["intervention"].map(B.fold_name) == B.fold_name(n["intervention"]))].iloc[0]
+        rest = row[column].replace(n["text"], "")
+        assert n["text"] not in rest and n["text"] not in B.CAVEATS.values() and n["text"] not in ctx.safety.tables.sentences.values()
+    for frame, column in ((tables["lists"], "caveats"), (tables["avoid"], "note")):
+        for r in frame.to_dict("records"):
+            sentences = re.split(r"(?<=[.!?])\s+(?=[A-Z])", r[column])
+            assert len(sentences) == len(set(sentences)), (r["gene"], r["intervention"])
+
+
+def test_the_second_reading_only_adds_sentences_and_records_and_changes_no_group_level_design_direction_or_order(built, tables, ctx):
+    plain, _ = built                      # the build without the audit files
+    notes = B.read_audit_notes(AUDIT_NOTES_FILE, ctx.checked)
+    keys = ["gene", "disease_form", "intervention"]
+    for table, column in (("lists", "caveats"), ("avoid", "note")):
+        before, after = getattr(plain, table).set_index(keys), tables[table].set_index(keys)
+        gone = set(before.index) - set(after.index)
+        assert set(after.index) <= set(before.index), "the audit files add no row"
+        assert {g for g, _, _ in gone} <= {"PIGT"}, "only the rows of the exclusions leave"
+        common = list(after.index)
+        for name in after.columns:
+            if name not in (column, "evidence_records"):
+                assert (after.loc[common, name] == before.loc[common, name]).all(), (table, name)
+        mine = [n for n in notes if n["table"] == table]
+        for index in common:
+            row_notes = [n for n in mine if (n["gene"], n["disease_form"], B.fold_name(n["intervention"])) == (index[0], index[1], B.fold_name(index[2]))]
+            expected, records = before.loc[index, column], set(B.split_cell(before.loc[index, "evidence_records"]))
+            had_none = not records
+            for n in row_notes:
+                expected = " ".join(p for p in (expected, n["text"]) if p)
+                records |= set(n["record_list"])
+            if row_notes and had_none:
+                expected = expected.replace(B.CAVEATS["no_records"], B.CAVEATS["no_records_added"])
+            assert after.loc[index, column] == expected, (table, index)
+            assert after.loc[index, "evidence_records"] == ";".join(sorted(records)), (table, index)
+    assert {(g, i) for g, _, i in set(plain.lists.set_index(keys).index) - set(tables["lists"].set_index(keys).index)} == {("PIGT", "hematopoietic stem cell transplantation"), ("PIGT", "eculizumab")}
+
+
+def test_a_note_is_added_to_the_caveats_or_the_note_of_its_row_with_its_records_and_the_sentence_that_says_no_record_is_stored_stays_true(ctx):
+    rows = [ev("A1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", record_ids="11111111"),
+            ev("A2", "PGM1", "metformin", library_id="T4:12723", form_label="PGM1-CDG", form="recessive")]
+    first = audit_note(text="First (PMID 111).", records="PMID:111")
+    second = audit_note(text="Second (NCT01234567).", records="NCT:NCT01234567")
+    third = audit_note(gene="PGM1", disease_form="PGM1-CDG", intervention="metformin", text="Third (PMID 333).", records="PMID:333")
+    result = build_audited(ctx, rows, [first, second, third])
+    one = table_row(result, "MPI", "MPI-CDG", "empagliflozin")
+    assert one["caveats"].endswith("First (PMID 111). Second (NCT01234567).") and one["evidence_records"] == "NCT:NCT01234567;PMID:111;PMID:11111111", "in the order of the file, records sorted"
+    none = table_row(result, "PGM1", "PGM1-CDG", "metformin")
+    assert B.CAVEATS["no_records"] not in none["caveats"] and B.CAVEATS["no_records_added"] in none["caveats"] and none["caveats"].endswith("Third (PMID 333).") and none["evidence_records"] == "PMID:333"
+    assert B.CAVEATS["no_records_added"].startswith("No PubMed or trial number is stored"), "the sentence that a document counts still starts as before"
+    assert result.facts["counts"]["audit_notes_applied"]["value"] == {"lists": 3}
+    plain = table_row(build_from(ctx, rows), "MPI", "MPI-CDG", "empagliflozin")
+    assert {k: v for k, v in plain.items() if k not in ("caveats", "evidence_records")} == {k: v for k, v in one.items() if k not in ("caveats", "evidence_records")}, "a note changes nothing else"
+    pair = conflict_rows()
+    avoid_note = audit_note(table="avoid", text="A second reading (PMID 333).", records="PMID:333")
+    out = build_audited(ctx, pair, [avoid_note]).avoid.query("gene == 'MPI'").iloc[0]
+    assert out["note"].endswith("A second reading (PMID 333).") and out["evidence_records"] == "PMID:11111111;PMID:22222222;PMID:333" and out["reason_type"] == "conflicting evidence"
+
+
+def test_the_greek_letters_of_a_name_are_spelled_out_so_that_a_note_finds_its_row_in_an_ascii_file(ctx):
+    assert B.fold_name("\u03b2-galactosidase") == "beta-galactosidase" == B.fold_name("Beta-Galactosidase") and B.fold_name("<i>a</i>  B") == "a b"
+    rows = [ev("A1", "GALM", "\u03b2-galactosidase", unmapped_id="name:\u03b2-galactosidase", item_key="name:\u03b2-galactosidase", form_label="GALM-CDG", form="not_resolved", kind="biologic")]
+    result = build_audited(ctx, rows, [audit_note(gene="GALM", disease_form="GALM-CDG", intervention="beta-galactosidase", text="Enzyme (PMID 111).")])
+    assert table_row(result, "GALM", "GALM-CDG", "\u03b2-galactosidase")["caveats"].endswith("Enzyme (PMID 111).")
+
+
+def test_a_note_that_matches_no_row_or_one_that_repeats_a_sentence_of_its_row_stops_the_build(ctx):
+    rows = [ev("A1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", record_ids="11111111")]
+    with pytest.raises(ValueError, match="matches 0 rows"):
+        build_audited(ctx, rows, [audit_note(intervention="metformin")])
+    with pytest.raises(ValueError, match="matches 0 rows"):
+        build_audited(ctx, rows, [audit_note(table="avoid")])
+    with pytest.raises(ValueError, match="matches 0 rows"):
+        build_audited(ctx, rows, [audit_note(disease_form="MPI-CDG(ad)")])
+    rows_dicts = {"lists": [{"gene": "MPI", "disease_form": "MPI-CDG", "intervention": "empagliflozin", "caveats": "Earlier. Same (PMID 111).", "evidence_records": ""}], "avoid": []}
+    with pytest.raises(ValueError, match="already carries the sentence"):
+        B.apply_audit_notes([audit_note(text="Same (PMID 111).")], rows_dicts)
+    twice = {"lists": [{"gene": "MPI", "disease_form": "MPI-CDG", "intervention": "a", "caveats": "", "evidence_records": ""}, {"gene": "MPI", "disease_form": "MPI-CDG", "intervention": "A", "caveats": "", "evidence_records": ""}],
+             "avoid": []}
+    with pytest.raises(ValueError, match="matches 2 rows"):
+        B.apply_audit_notes([audit_note(intervention="a")], twice)
+
+
+def test_the_reader_of_the_notes_refuses_each_thing_that_would_make_a_note_unsafe_to_print(tmp_path, ctx):
+    good = audit_note(text="A fact (PMID 21290786).", records="PMID:21290786")
+    assert B.read_audit_notes(write_notes(tmp_path, [good]), ctx.checked)[0]["record_list"] == ["PMID:21290786"]
+    cases = [
+        (dict(table="other"), "`table` must be one of"),
+        (dict(found_by="a model"), "`found_by` must be"),
+        (dict(text="A fact (PMID 21290786)"), "must be one sentence that ends"),
+        (dict(text="One fact (PMID 21290786). Two facts (PMID 21290786)."), "must be one sentence"),
+        (dict(text="a fact (PMID 21290786)."), "must be one sentence"),
+        (dict(text=" ".join(["word"] * 45) + " (PMID 21290786)."), "words, at most 45"),
+        (dict(text="A fact (PMID 38762772)."), "are not the records"),
+        (dict(text="A fact with a dash " + EM_DASH + " here (PMID 21290786)."), "em dash or a character that is not ASCII"),
+        (dict(text="A fact with a caf\u00e9 (PMID 21290786)."), "em dash or a character that is not ASCII"),
+        (dict(records="21290786"), "PMID:digits or NCT:NCTdigits"),
+        (dict(records="PMID:21290786;PMID:21290786"), "once each"),
+        (dict(records="PMID:23887874", text="A fact (PMID 23887874)."), "PMID:digits or NCT:NCTdigits"),
+        (dict(records="PMID:99999991", text="A fact (PMID 99999991)."), "is not on a list of checked sources"),
+        (dict(quote=" ".join(["word"] * 26)), "the quote has 26 words"),
+        (dict(quote=""), "`quote` is empty"),
+        (dict(intervention="in /Users/someone/x"), "machine path"),
+    ]
+    for change, message in cases:
+        with pytest.raises(ValueError, match=message):
+            B.read_audit_notes(write_notes(tmp_path, [{**good, **change}]), ctx.checked)
+    with pytest.raises(ValueError, match="written twice"):
+        B.read_audit_notes(write_notes(tmp_path, [good, good]), ctx.checked)
+    broken = tmp_path / "broken.csv"
+    pd.DataFrame([good]).drop(columns=["record_list", "quote"]).to_csv(broken, index=False)
+    with pytest.raises(ValueError, match="must have the columns"):
+        B.read_audit_notes(broken, ctx.checked)
+
+
+def test_an_evidence_row_that_an_exclusion_names_is_set_aside_and_counted_and_an_exclusion_that_names_no_row_stops_the_build(ctx):
+    def rows():
+        return [ev("P1", "PIGT", "allogeneic stem cell transplantation", library_name="hematopoietic stem cell transplantation", library_basis="concept", unmapped_id="name:hematopoietic stem cell transplantation",
+                   item_key="name:hematopoietic stem cell transplantation", form_label="PIGT-CDG", form="recessive", kind="gene or cell therapy", record_ids="PMID:35979111"),
+                ev("P2", "PIGT", "hematopoietic stem cell transplantation", unmapped_id="name:hematopoietic stem cell transplantation", item_key="name:hematopoietic stem cell transplantation", form_label="PIGT-CDG",
+                   form="recessive", kind="gene or cell therapy", record_ids="PMID:42"),
+                ev("P3", "PIGT", "eculizumab", unmapped_id="name:eculizumab", item_key="name:eculizumab", form_label="PIGT-CDG", form="recessive", kind="biologic", record_ids="PMID:35979111")]
+    exclusion = {"gene": "PIGT", "record_id": "PMID:35979111", "intervention": "hematopoietic stem cell transplantation", "reason": "Another disease.", "quote": "a quote"}
+    plain = build_from(ctx, rows())
+    assert len(plain.lists[(plain.lists["gene"] == "PIGT") & plain.lists["group"].isin(["1", "2", "4"])]) == 2, "the pair of the record and the pair of the other record, and the eculizumab pair"
+    result = build_audited(ctx, rows(), exclusions=[exclusion])
+    kept = result.lists[(result.lists["gene"] == "PIGT") & (result.lists["group"] == "1")]
+    assert set(kept["intervention"]) == {"eculizumab", "hematopoietic stem cell transplantation"}
+    stem = kept[kept["intervention"] == "hematopoietic stem cell transplantation"].iloc[0]
+    assert stem["evidence_records"] == "PMID:42", "only the row of the record that the exclusion names is set aside; another record of the same item stays"
+    assert result.facts["counts"]["evidence_rows_set_aside"]["value"][B.EXCLUDED_AFTER_AUDIT] == 1
+    both = build_audited(ctx, rows(), exclusions=[exclusion, {**exclusion, "intervention": "eculizumab"}])
+    assert set(both.lists[(both.lists["gene"] == "PIGT") & (both.lists["group"] == "1")]["intervention"]) == {"hematopoietic stem cell transplantation"}
+    assert both.facts["counts"]["evidence_rows_set_aside"]["value"][B.EXCLUDED_AFTER_AUDIT] == 2 and both.facts["counts"]["audit_exclusions"]["value"][0] == {"gene": "PIGT", "record_id": "PMID:35979111",
+                                                                                                                                                       "intervention": "hematopoietic stem cell transplantation"}
+    for bad in ({**exclusion, "gene": "MPI"}, {**exclusion, "record_id": "PMID:1"}, {**exclusion, "intervention": "metformin"}):
+        with pytest.raises(ValueError, match="names no evidence row"):
+            build_audited(ctx, rows(), exclusions=[bad])
+
+
+def test_the_exclusions_of_the_real_tables_name_rows_of_the_evidence_and_set_them_aside_and_no_group_holds_the_pairs_of_another_disease(audited, tables, ctx):
+    result, evidence, audit = audited
+    assert len(audit.exclusions) >= 1
+    rows, aside = B.prepare_rows(evidence, ctx.units, ctx.catalog, audit.exclusions)
+    assert aside[B.EXCLUDED_AFTER_AUDIT] == len(audit.exclusions) == result.facts["counts"]["evidence_rows_set_aside"]["value"][B.EXCLUDED_AFTER_AUDIT], "each of the four exclusions sets aside one row"
+    lists, avoid = tables["lists"], tables["avoid"]
+    assert not (lists["gene"] == "PIGT").any() and not (avoid["gene"] == "PIGT").any(), "PIGT has no row: its three records are about paroxysmal nocturnal hemoglobinuria"
+    for e in audit.exclusions:
+        assert not lists["evidence_records"].str.contains(e["record_id"], regex=False)[lists["gene"] == e["gene"]].any()
+    genes = tables["genes"].set_index("gene")
+    assert genes.loc["PIGT", "status_statement"] == B.STATUS_STATEMENTS["none"] and genes.loc["PIGT", "n_group1"] == "0" and genes.loc["PIGT", "n_symptom"] == "0"
 
 
 HORMONE_LEADS = {"dehydroepiandrosterone", "progesterone", "4-androstene-3,17-dione", "5-alpha-dihydrotestosterone", "5alpha-androstane-3,17-dione", "testosterone"}

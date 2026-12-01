@@ -83,7 +83,8 @@ def test_the_committed_tables_exist_and_cite_nothing_that_the_consolidation_does
     cons = pd.read_csv(V5 / "evidence" / "evidence_v3_consolidated_v5.csv.gz", dtype=str).fillna("")
     graded_file = V5 / "evidence" / "evidence_graded_v5.csv.gz"
     graded = set(pd.read_csv(graded_file, dtype=str).fillna("")["consolidated_row_id"]) if graded_file.exists() else set()
-    assert set(rows["row_id"]) <= set(cons["consolidated_row_id"]) | graded | {r for r in rows["row_id"] if r.startswith("curated:")}
+    assert set(rows["row_id"]) <= set(cons["consolidated_row_id"]) | graded | {r for r in rows["row_id"] if r.startswith(("curated:", "audit:"))}, (
+        "the rows of the check are those of the evidence tables, the curated additions (`curated:n`) and the notes of the second reading (`audit:n`)")
     assert "—" not in records.to_csv()
 
 
@@ -101,3 +102,76 @@ def test_the_graded_harvest_is_checked_row_by_row_like_the_other_citations_when_
     added = [p for p in after if p["row_id"].startswith("graded:")]
     assert len(after) == len(before) + 2 and {(p["gene"], p["ident"]) for p in added} == {("ABC1", "PMID:111"), ("ABC1", "NCT01234567")}
     assert all(p["names"] == ["olverate"] for p in added)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- the quotes and the audit notes of the second reading
+def trial(**fields):
+    return {"title": "A trial", "official_title": "An official title of the trial", "why_stopped": "", "abstract": "", "conditions": [], "interventions": [], "year": "2020", "pub_types": [], **fields}
+
+
+def test_a_quote_is_looked_for_in_one_field_of_its_record_after_blanks_case_dashes_and_quotes_are_folded():
+    record = article("1", "A title with a dash \u2013 here", "The drug was not superior to placebo.  It did not help \u201cmuch\u201d.")
+    assert V.quote_match("the drug was NOT superior to placebo.", record) == "exact", "blanks and case"
+    assert V.quote_match("It did not help \"much\".", record) == "folded", "the typographic quotes of the record"
+    assert V.quote_match("A title with a dash - here", record) == "folded", "the dash variants"
+    assert V.quote_match("superior to placebo. It did not help", record) == "exact", "the blanks between two sentences of one field"
+    assert V.quote_match("A title with a dash \u2013 here The drug was not superior", record) == "no", "a quote never spans two fields"
+    assert V.quote_match("The drug was superior to placebo.", record) == "no" and V.quote_match("", record) == ""
+    stopped = trial(why_stopped="Lack of funding", conditions=["Pmm2-CDG"], interventions=[{"name": "Drug: Acetazolamide"}])
+    assert [V.quote_match(q, stopped) for q in ("Lack of funding", "Pmm2-CDG", "Drug: Acetazolamide", "An official title of the trial")] == ["exact"] * 4, "the reason that a trial stopped is a field of its record"
+    assert V.quote_fields(stopped)[:3] == ["A trial", "An official title of the trial", "Lack of funding"]
+
+
+def test_the_check_notes_for_each_citing_row_and_record_whether_the_quote_is_in_the_record_and_a_quote_found_in_none_of_them_is_a_problem():
+    pairs = [
+        {"row_id": "curated:1", "gene": "AAA", "names": ["x"], "ident": "PMID:11", "quote": "was not superior to placebo"},
+        {"row_id": "audit:1", "gene": "AAA", "names": ["x"], "ident": "PMID:11", "quote": "a sentence that is not there"},
+        {"row_id": "audit:2", "gene": "AAA", "names": ["x"], "ident": "PMID:11", "quote": "was not superior to placebo"},
+        {"row_id": "audit:2", "gene": "AAA", "names": ["x"], "ident": "PMID:12", "quote": "was not superior to placebo"},
+        {"row_id": "audit:3", "gene": "AAA", "names": ["x"], "ident": "PMID:404", "quote": "a quote of a record that is not found"},
+        {"row_id": "r5", "gene": "AAA", "names": ["x"], "ident": "PMID:11"},
+    ]
+    terms = {"AAA": V.GeneTerms(["AAA"])}
+    pubmed = {"11": article("11", "AAA and a drug", "The drug was not superior to placebo."), "12": article("12", "AAA again", "Nothing of the kind.")}
+    records, rows = V.check(pairs, terms, pubmed, {})
+    got = {(r.row_id, r.record_id): r.quote_in_record for r in rows.itertuples()}
+    assert got == {("curated:1", "PMID:11"): "exact", ("audit:1", "PMID:11"): "no", ("audit:2", "PMID:11"): "exact", ("audit:2", "PMID:12"): "no", ("audit:3", "PMID:404"): "", ("r5", "PMID:11"): ""}
+    assert V.unfound_quotes(pairs, rows) == ["audit:1: the quote is in none of its records: 'a sentence that is not there'"], (
+        "a quote that one record holds is found; a row whose records were not found is left to the check of the record")
+    assert list(rows.columns) == V.ROW_COLUMNS and V.ROW_COLUMNS[-1] == "quote_in_record"
+
+
+def test_the_records_of_the_audit_notes_are_read_like_every_other_citation_under_their_own_row_identifier(tmp_path, monkeypatch):
+    notes = tmp_path / "audit_notes_v5.csv"
+    pd.DataFrame([{"table": "lists", "gene": "ABC1", "disease_form": "ABC1-CDG", "intervention": "olverate", "text": "A sentence (PMID 111; NCT01234567).", "records": "PMID:111;NCT:NCT01234567",
+                   "quote": "a quote", "found_by": "second reader, 1 Dec 2026"},
+                  {"table": "avoid", "gene": "DEF2", "disease_form": "DEF2-CDG", "intervention": "other", "text": "Another (PMID 222).", "records": "PMID:222", "quote": "", "found_by": "second reader, 1 Dec 2026"}]).to_csv(notes, index=False)
+    monkeypatch.setattr(V, "AUDIT_NOTES", tmp_path / "missing.csv")
+    before = V.read_cited_pairs()
+    assert not [p for p in before if p["row_id"].startswith("audit:")], "without the file nothing changes"
+    monkeypatch.setattr(V, "AUDIT_NOTES", notes)
+    after = V.read_cited_pairs()
+    added = [p for p in after if p["row_id"].startswith("audit:")]
+    assert len(after) == len(before) + 3 and [(p["row_id"], p["gene"], p["ident"], p["quote"]) for p in added] == [
+        ("audit:1", "ABC1", "PMID:111", "a quote"), ("audit:1", "ABC1", "NCT:NCT01234567", "a quote"), ("audit:2", "DEF2", "PMID:222", "")]
+    assert all(p["names"] == ["olverate"] for p in added[:2]), "the name of the intervention is the one of the note"
+    curated = [p for p in before if p["row_id"].startswith("curated:") and p["quote"]]
+    assert len(curated) >= 4 and all(p["quote"] for p in curated), "the quotes of the curated additions of the second reading are checked as well"
+    assert not any(p["quote"] for p in before if not p["row_id"].startswith("curated:")), "the quotes of the consolidated and graded rows are not this script's business"
+
+
+def test_every_quote_of_the_curated_additions_and_the_audit_notes_is_found_in_a_record_that_its_row_cites_in_the_committed_check():
+    rows = pd.read_csv(V5 / "evidence" / "cited_rows_check_v5.csv.gz", dtype=str, keep_default_na=False)
+    assert list(rows.columns) == V.ROW_COLUMNS
+    additions = pd.read_csv(V5 / "evidence" / "curated_additions_v5.csv", dtype=str, keep_default_na=False)
+    notes = pd.read_csv(V5 / "evidence" / "audit_notes_v5.csv", dtype=str, keep_default_na=False)
+    expected = [(f"curated:{n}", q) for n, q in enumerate(additions["quote"], start=1) if q] + [(f"audit:{n}", q) for n, q in enumerate(notes["quote"], start=1)]
+    assert len(expected) >= 44, "four curated additions and every audit note carry a quote"
+    for row_id, quote in expected:
+        marks = list(rows[rows["row_id"] == row_id]["quote_in_record"])
+        assert marks and any(m in V.QUOTE_FOUND for m in marks), f"{row_id}: the quote {quote!r} is found in none of its records"
+    graded = rows[~rows["row_id"].str.startswith(("curated:", "audit:"))]
+    assert set(graded["quote_in_record"]) == {""}, "the quotes of the other rows were checked by the grading step, not here"
+    cited = {(r, t) for r, t in zip(rows["row_id"], rows["record_id"])}
+    for n, ids in enumerate(notes["records"], start=1):
+        assert {(f"audit:{n}", t) for t in ids.split(";")} <= cited, f"audit:{n}: every record of a note is in the check"
