@@ -20,7 +20,7 @@ Evidence comes first: a prediction never sits above something that was used in p
 ## 2 Why the unit is a gene and a disease form
 
 Evidence does not transfer between forms of a disease.
-Empagliflozin belongs to the recessive form of `SLC37A4`, and raising the activity of `GNE` is the wrong idea for its dominant form.
+The evidence for empagliflozin concerns the recessive form of `SLC37A4`, and raising the activity of `GNE` is the wrong idea for its dominant form; both are hypotheses for the bench.
 So every piece of evidence is attached to the form that its source names, and a source that does not say which form it means is shown under every form of its gene with a warning.
 
 ## 3 The labels and what each may be used for
@@ -135,6 +135,7 @@ The interval of the average position on the drug track runs from 0.34 to 0.50 an
 The primary model also does not beat the table of well-known drugs, so the verdict is not "validated".
 The safety order puts a contraindicated pair below a known treatment in 63 percent of comparisons on the drug track and 59 percent on the nutrient track (50 percent is chance), measured on the development and block B labels with groups of related diseases as the unit.
 Against the version 4 ranker on the same pairs the differences were small, and the test does not show that version 5 places true treatments better.
+On the nutrient track the interval of the difference excludes zero in favour of version 5 (from -0.0016 to -0.0002), and the gain is 0.0007 of the library.
 
 What this means for the lists: the strength of version 5 is the evidence layer, where treatments used in patients and rescues in laboratory models come first with checked sources, and not the ranker of predicted leads.
 Every predicted row says that it is a prediction, and quotes the past record of its rule and what block D showed.
@@ -197,7 +198,7 @@ On 1 Dec 2026 the owner withdrew six predicted leads that the reader judged bioc
 They are in no table, and the other predicted rows that the reader doubted stay in group 3 with their warning.
 Every record of a sentence is on a list of checked sources, and a script found each quote in its record.
 A sentence changes no group, level or order.
-The quote of a tried-or-avoid row comes from its strongest negative record.
+The quote of a tried-or-avoid row comes from a record of the row, from its strongest negative record when that one has a quote, and it can state the benefit or the design and not the negative result.
 A row that rests only on a rule of this project says so.
 A predicted lead that supplies the product of a gene is not shown for a form that is a gain of function (sialuria), and one disqualified pair of the donor module was withdrawn after it was checked against UniProt.
 An approval that is not confirmed says whether the item was not looked up or ChEMBL does not show phase 4.
@@ -222,7 +223,8 @@ The supply family had evidence for 1 of 140 leads against 6 of 8,595 control pai
 The largest difference in the shares is 0.0064, far below 0.10.
 The test says almost nothing for or against a family, because it has almost nothing to compare: the graded literature holds 282 pairs of a gene and an item that count as evidence and are not curated, only 85 of them carry a library identifier that a lead can match, and 2 of those 85 are a lead of a family.
 The retrodiction asks whether the frozen ranker would have listed the curated treatments that are positive.
-Of the 22 items of those treatments, 19 are in a library of a track, 10 are leads of some rule, 3 are above the bar and 3 are shown, and 2 of the 3 shown items are shown only through donor loading, a layer that was drawn from the curated successes.
+Of the 22 items of those treatments, 19 are in a library of a track, 10 are leads of some rule, 3 are above the bar and 3 would be shown by the display rule, and 2 of those 3 would be shown only through donor loading, a layer that was drawn from the curated successes.
+None of the 3 is a predicted row in the final lists, because each has a treatment in patients in group 1.
 The ranker scores a ChEMBL parent, so mannose, galactose and glucose are one lead, and the lead for mannose on `MPI` is listed as glucose, which the display rule hides as a generic metabolite.
 Taking a whole family of treatments out of the training labels changes the status of two items only (mannose for `MPI` and galactose for `PGM1`, which would be shown), and it cannot change which rules fire.
 Resampling the training groups of diseases 1,000 times, 12 of the 36 shown leads that have a rule record keep their best rule above the bar in at least 95 percent of the resamples, and the least steady is haloprogin on `GALE`, above the bar in 83.3 percent.

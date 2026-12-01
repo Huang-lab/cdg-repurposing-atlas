@@ -15,7 +15,9 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
   The symptom block holds treatments aimed at a symptom, reported in genotyped patients: 88 rows for 44 genes.
   A separate table lists what was tried and did not help, what may harm and what must be restricted: 39 pairs for 27 genes.
   For 103 of the 198 genes the lists have no row at all, and the pages say so.
-- Every row carries its study design, its level of evidence (E0 to E5), checked sources with a quote, a safety grade with its reasons, and the sentence that it is a hypothesis for the bench.
+- Every row of the lists carries its study design, a safety grade with its reasons and the sentence that it is a hypothesis for the bench.
+  A row that rests on a record also carries its level of evidence (E5 trial, cohort or guideline; E4 patient reports; E3 laboratory model; E2 mechanism only; E1 mention only; E0 nothing found) and its checked sources with a quote.
+  A predicted row carries the past record of its rule instead of a level and a quote, and a row of the tried-or-avoid table carries its reason and a note.
 - The ranker of predicted leads was tested once on metabolic diseases that it had never seen (block D), and it did not pass its registered test (`METHODS.md`, section 8).
   The strength of this version is the evidence layer, and the predictions are a short list of leads with a stated past record.
   A second check on the CDG literature did not confirm any family of rules either, and it has almost nothing to compare (`METHODS.md`, section 9).

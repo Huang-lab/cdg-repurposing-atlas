@@ -33,11 +33,12 @@ Every number says what limits it, and [`repurposing_v5/KNOWN_DEFECTS.md`](repurp
    This shows that the model still does what it did before, not that it works on new diseases.
 4. **The test on the CDG literature confirmed no family of rules:** it is a description and never a blind test.
    It asked whether the leads of a family of rules have more support in the graded literature on CDG genes than the same items have on other CDG genes, and the test has almost nothing to compare.
-   Of the 22 treatments that the project curated as positive, the ranker would have listed 10 as leads and the lists show 3 of them, and 2 of those 3 come from donor loading, a layer that was written from the same successes.
+   Of the 22 items of the treatments that the project curated as positive, the ranker would have listed 10 as leads and the display rule would show 3 of them, and 2 of those 3 come from donor loading, a layer that was written from the same successes.
+   None of the 3 is a predicted row in the final lists, because each has a treatment in patients in group 1.
    The search of the literature found no record for 8 of the 198 genes, so the lists of those genes can only hold predictions.
 5. **What version 5 changed:** the check of version 4 on 30 Nov 2026 found known treatments below others, sources that had not been checked (5 of the 7 PubMed identifiers shown for hand-written leads pointed to other papers), most drug rows from a method without skill and no place for what failed.
    Version 5 puts evidence first, checks every cited record by script, drops the method without skill, scores a lead by the past record of its rule, and adds the tried-or-avoid table and a safety grade on every row.
-   All 12 treatments that the project curated are in group 1 or group 2, and 359 of the 361 cited records pass the automatic check (that check does not show that a record says what a row claims).
+   All 12 treatments that the project curated are in group 1 or group 2, and 345 of the 346 cited records pass the automatic check (that check does not show that a record says what a row claims).
 6. **What the lists do not do:** nothing here was tested at the bench, no glycosylation biochemist has reviewed the lists, and the evidence levels come from titles and abstracts read by model graders under a fixed rubric.
    Every lead is a hypothesis for the bench, and no dose, route or schedule is given or implied.
 

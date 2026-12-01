@@ -231,7 +231,7 @@ def test_the_landing_page_says_the_figures_of_the_facts(landing):
         f"each of the {L['forms']} disease forms of the {L['genes']} genes has its own list. {L['genes_with_two_forms']} genes have two forms.",
         f"{L['genes_by_group']['1']} of {L['genes']} genes have a treatment used in patients on record (group 1)",
         f"{L['group1_by_level']['E4']} of the {L['rows_by_group']['1']} group 1 rows rest on patient reports",
-        f"{L['genes_group2_only']} more genes have a laboratory rescue only (group 2, nothing in patients)",
+        f"{L['genes_group2_only']} more genes have a laboratory rescue only (group 2, none aimed at the cause in patients)",
         f"{L['genes_by_group']['3']} of {L['genes']} genes have a predicted lead (group 3)",
         f"{L['avoid_rows']} pairs are on the tried-or-avoid table ({L['genes_with_avoid_rows']} genes)",
         f"{L['genes_without_any_row']} of {L['genes']} genes have no row in any group",
@@ -250,7 +250,7 @@ def test_the_landing_page_says_the_figures_of_the_facts(landing):
         f"Scores of every model on every test block ({L['table_rows']['scorecard']} rows)",
         f"Cited papers and trials with their check ({L['table_rows']['sources']} rows)",
         f"Latest release: version 5 ({f['dates']['release']})",
-        f"Of the {f['cdg_literature']['retrodiction']['items']} treatments that the project curated as positive, the ranker would have listed {f['cdg_literature']['retrodiction']['leads']} as leads and the lists show {f['cdg_literature']['retrodiction']['shown']} of them",
+        f"Of the {f['cdg_literature']['retrodiction']['items']} items of the treatments that the project curated as positive, the ranker would have listed {f['cdg_literature']['retrodiction']['leads']} as leads and the display rule would show {f['cdg_literature']['retrodiction']['shown']} of them",
         f"The search of the literature found no record for {B.FORMATS['word'](f['cdg_literature']['genes_without_any_record'])} of the {L['genes']} genes",
         "No family showed it, and the test has almost nothing to compare",
     ):
@@ -319,8 +319,8 @@ def literature_sentences(f: dict) -> tuple[str, ...]:
     return (
         f"is at least {c['difference_that_confirms_a_family']:.2f} higher than the share of its control pairs and a one-sided exact test gives p below {c['significance_level']:.2f}. The largest difference of the shares is {c['largest_difference_of_the_shares']:.4f}",
         f"Only the {c['genes_harvested']} genes whose literature was searched are counted",
-        f"The ranker would have listed {r['leads']} of the {r['items']} treatments that the project curated as positive. {r['in_a_library']} of the {r['items']} are in a library that the ranker scores, {r['leads']} are leads of some rule, {r['above_the_bar']} are above the bar and {r['shown']} are shown in the lists",
-        f"{word(r['shown_only_through_donor_loading']).capitalize()} of the {word(r['shown'])} shown treatments come from donor loading, a layer that was written from the curated successes, so the ranker itself found {word(r['shown_through_a_rule'])}",
+        f"The ranker would have listed {r['leads']} of the {r['items']} items of the treatments that the project curated as positive. {r['in_a_library']} of the {r['items']} are in a library that the ranker scores, {r['leads']} are leads of some rule, {r['above_the_bar']} are above the bar and {r['shown']} would be shown by the display rule",
+        f"{word(r['shown_only_through_donor_loading']).capitalize()} of the {word(r['shown'])} treatments that it would show come from donor loading, a layer that was written from the curated successes, so the ranker itself found {word(r['shown_through_a_rule'])}",
         f"changes the status of {word(r['items_that_change_when_a_family_is_left_out'])} items only (mannose for MPI and galactose for PGM1, which would then be shown)",
         f"resampled {st['resamples']:,} times. {st['steady']} of the {st['shown_leads_with_a_rule_record']} shown leads that have a rule record keep their best rule above the bar in at least {round(100 * st['share_that_counts_as_steady'])} percent of the resamples",
         f"down to {100 * st['least_steady_share']:.1f} percent for {st['least_steady_item']} for {st['least_steady_gene']}",
@@ -592,7 +592,7 @@ def test_the_root_readme_and_the_agent_instructions_name_version_5_as_the_latest
     text = flat(readme)
     for sentence in (f"{L['rows_by_group']['1']} rows for {L['genes_by_group']['1']} genes", f"{L['rows_by_group']['2']} rows for {L['genes_by_group']['2']} genes", f"{L['avoid_rows']} pairs for {L['genes_with_avoid_rows']} genes",
                      f"{L['genes_without_any_row']} of the {L['genes']} genes", f"{b['drug']['covered']} known drug treatments", f"{b['nutrient']['covered']} known nutrient treatments",
-                     f"Of the {r['items']} treatments that the project curated as positive, the ranker would have listed {r['leads']} as leads and the lists show {r['shown']} of them, and {r['shown_only_through_donor_loading']} of those {r['shown']} come from donor loading",
+                     f"Of the {r['items']} items of the treatments that the project curated as positive, the ranker would have listed {r['leads']} as leads and the display rule would show {r['shown']} of them, and {r['shown_only_through_donor_loading']} of those {r['shown']} come from donor loading",
                      f"The search of the literature found no record for {f['cdg_literature']['genes_without_any_record']} of the {L['genes']} genes"):
         assert sentence in text, f"the root README does not say: {sentence}"
     flat_agents = flat(agents)

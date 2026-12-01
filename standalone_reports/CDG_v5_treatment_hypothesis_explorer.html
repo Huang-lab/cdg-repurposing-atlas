@@ -729,7 +729,7 @@ footer.foot b { color: var(--ink); }
       '<li><b>Not a systematic review.</b> Evidence levels come from titles, abstracts and trial records read by model graders under a fixed rubric.</li></ul></div></div>';
     h += '<section aria-labelledby="h-numbers"><h2 id="h-numbers">The numbers, each with what limits it</h2><p class="muted small" style="margin:6px 0 12px">All numbers are counted from the tables on this page. None is typed by hand.</p><div class="kpis">' +
       kpi(f.genes_group1, 'of ' + f.n_genes, 'genes have a treatment used in patients on record (group 1)', 'This counts genes, not patients or cures. ' + nf(f.group1_patient_reports) + ' of the ' + nf(f.rows_by_group['1']) + ' group 1 rows rest on patient reports (evidence level E4: a case report, a small series or a registered trial without results), and every row was read from titles and abstracts by model graders.') +
-      kpi(f.genes_group2_only, 'of ' + f.n_genes, 'more genes have laboratory rescue only (group 2, nothing in patients)', 'A laboratory model is not a patient. Cells and animals can respond in ways that people do not.') +
+      kpi(f.genes_group2_only, 'of ' + f.n_genes, 'more genes have laboratory rescue only (group 2, none aimed at the cause in patients)', 'A laboratory model is not a patient. Cells and animals can respond in ways that people do not.') +
       kpi(f.genes_group3, 'of ' + f.n_genes, 'genes have at least one predicted lead (group 3)', 'A predicted lead comes from a rule and not from a study of CDG. Its rule has a past record on other genetic diseases, and that record is not the chance that the lead works in CDG.') +
       kpi(f.genes_no_group3, 'of ' + f.n_genes, 'genes have no predicted lead that meets the bar yet', 'The bar is a rule record of at least ' + bar + ' in 100 on other genetic diseases, or donor loading of a transporter. No lead means that no rule reached the bar, not that nothing could help.') +
       kpi(f.avoid_pairs, 'pairs', 'are on the tried-or-avoid list', 'Only harm, futility in a controlled trial and a documented mechanistic reason put a pair here, and some pairs say that evidence does not transfer between forms or that sources disagree. A pair that is not here has not been shown to be safe.') +
@@ -780,7 +780,7 @@ footer.foot b { color: var(--ink); }
   var RECORD = {
     '': ['All genes', function () { return true; }],
     'g1': ['A treatment used in patients is on record (group 1)', function (g) { return g.n_group1 > 0; }],
-    'g2': ['Laboratory rescue only (group 2, nothing in patients)', function (g) { return g.n_group2 > 0 && g.n_group1 === 0; }],
+    'g2': ['Laboratory rescue only (group 2, none aimed at the cause in patients)', function (g) { return g.n_group2 > 0 && g.n_group1 === 0; }],
     'g3': ['Has a predicted lead (group 3)', function (g) { return !!g3main[g.gene]; }],
     'g4': ['Has a symptom treatment (separate block)', function (g) { return g.n_symptom > 0; }],
     'none3': ['No lead meets the bar yet', function (g) { return !g3main[g.gene]; }],
@@ -1037,7 +1037,7 @@ footer.foot b { color: var(--ink); }
       ' of those are a lead of a family. So &ldquo;not confirmed&rdquo; says that the test cannot show a difference, and not that a family has none.</p>' +
       '<h3 style="margin-top:18px;font-size:19px">Would the model have found the treatments that the project curated?</h3>' +
       '<p>The project curated 21 treatments as positive; they use ' + nf(rt.items) + ' items. ' + nf(rt.in_library) + ' are in a library that the rules search, ' + nf(rt.leads) + ' are listed as a lead of some rule, ' + nf(rt.above_bar) + ' are above the bar and ' + nf(rt.shown) +
-      ' are shown in the lists. ' + (rt.shown_donor_only === rt.shown ? 'All' : nf(rt.shown_donor_only) + ' of those ' + nf(rt.shown)) + ' ' + (rt.shown_donor_only === rt.shown ? 'of them are' : 'are') + ' shown only through donor loading, a layer that was written from those same treatments. ' +
+      ' would be shown by the display rule. ' + (rt.shown_donor_only === rt.shown ? 'All' : nf(rt.shown_donor_only) + ' of those ' + nf(rt.shown)) + ' ' + (rt.shown_donor_only === rt.shown ? 'of them would be' : 'would be') + ' shown only through donor loading, a layer that was written from those same treatments. None of them is a predicted row in the final lists, because each has a treatment in patients in group 1. ' +
       'The model scores mannose, galactose and glucose as one lead, called glucose, which the lists hide as a generic metabolite.</p>' +
       '<p>Taking a whole group of treatments (the sugars, the metals and vitamins, the SGLT2 inhibitors and others) out of the training labels, one group at a time, changed the standing of ' + nf(L.left_out.changed_items) +
       ' items only. Whether a rule lists an item does not depend on a label, so this can only move scores and the bar.</p>' +

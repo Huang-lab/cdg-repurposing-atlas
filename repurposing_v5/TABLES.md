@@ -12,11 +12,12 @@ Every number on a page says what limits it.
 The unit is a gene and a disease form (recessive, dominant, somatic, X-linked or not resolved), because evidence does not transfer between forms.
 For each gene and form there are three groups in this order and a separate block.
 
-1. Group 1: used in patients with this condition, aimed at its cause, with benefit reported and no typed negative evidence.
+1. Group 1: used in patients with this condition, aimed at its cause, with benefit reported; a weaker report of harm or no benefit does not move the pair out of the group and is shown as a note on the row.
 2. Group 2: worked in a laboratory model of this condition.
 3. Group 3: predicted, by a rule above the bar or by donor loading of transporters.
-4. Block 4: treatments aimed at a symptom, reported in genotyped patients (kept apart, never mixed into the groups).
+4. Group 4, the symptom block: treatments aimed at a symptom, reported in genotyped patients (kept apart, never mixed into the groups).
 
+The word block is kept for the label sets of the tests (blocks B, C and D).
 Inside groups 1, 2 and 4 the order is the evidence level, the study design, the K1 score and the name.
 Inside group 3 the order is the safety grade (S1 and S2 before S3), the K1 score and the name.
 A gene and form with no row in a group shows the sentence "none found" for that group, and a gene with no predicted lead that meets the bar says so.
@@ -38,7 +39,7 @@ One row per gene, disease form and intervention.
 | `intervention_kind` | `approved drug`, `investigational`, `nutrient`, `diet`, `biologic`, `gene or cell therapy` or `combination`. |
 | `library_id` | Identifier in the version 4 libraries, or the item's own identifier if it is not in them. |
 | `approval_status` | `approved for humans (ChEMBL phase 4)`, `approved somewhere, not confirmed`, `dietary supplement`, `investigational` or `not a medicine`. |
-| `evidence_level` | `E0` to `E5` of the rubric of the literature check; empty for group 3. |
+| `evidence_level` | `E0` to `E5` of the rubric of the literature check (E5 trial, cohort or guideline; E4 patient reports; E3 laboratory model; E2 mechanism only; E1 mention only; E0 nothing found); empty for group 3. |
 | `study_design` | `guideline or consensus`, `trial with results`, `cohort of 5 or more`, `case report or small series`, `trial without results` (a registered interventional trial with no reported results, E4 in the rubric), `patient cells or disease model`, `mechanism only`, `review or hypothesis` or `none`. |
 | `direction` | `benefit`, `no benefit`, `harm`, `mixed` or `not stated`. |
 | `outcome_kind` | `clinical`, `biochemical`, `cellular` or `none`. On a row of group 2 a clinical outcome was measured in an animal model, and the caveats say so. |
@@ -52,7 +53,7 @@ One row per gene, disease form and intervention.
 | `rule_family` | `supply`, `reduce`, `direct`, `indirect` or `donor loading`. |
 | `rule_track_record` | A sentence: "for other genetic diseases with a known treatment, n of N leads found by this rule were a known treatment (x percent, 95 percent interval a to b); this is the rule's past record, not the chance that this lead works in CDG". Empty for donor loading, which has no record. |
 | `rule_tested` | `tested` or `untested`. |
-| `k1_score` | The score of the frozen model that block D tested. |
+| `k1_score` | The score of the frozen model that block D tested (the model is called K1: a lead scores the past record on other diseases of the best rule that lists it). |
 | `donor_loading_note` | For donor loading only: "needs some working protein, and no test on other diseases supports it". |
 | `safety_grade` | `S1`, `S2`, `S3` or `S4`. |
 | `safety_reasons` | Codes of the reasons joined by `;`. |

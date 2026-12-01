@@ -168,8 +168,11 @@ def test_the_figures_of_the_known_defects_about_names_forms_and_records_are_thos
     says("KNOWN_DEFECTS.md", f"Of the 198 genes, {genes_with_rows} have at least one graded row and {198 - genes_with_rows} have none")
     says("KNOWN_DEFECTS.md", f"The builder assigned {len(forms)} records to a form by words that the records say")
     no_records = lists[(lists["group"].isin(["1", "2"])) & lists["caveats"].str.contains("No PubMed or trial number is stored")]
-    says("KNOWN_DEFECTS.md", "Seven rows of groups 1 and 2 have no stored record number, and two rows cite a flagged record (re-derived).")
+    says("KNOWN_DEFECTS.md", "Seven rows of groups 1 and 2 rest on a curated entry that stores no record number, and two rows cite a flagged record (re-derived).")
     assert len(no_records) == 7 and (no_records["group"] == "1").sum() == 3 and (no_records["group"] == "2").sum() == 4
+    empty = no_records[no_records["evidence_records"] == ""]
+    assert len(empty) == 6 and list(no_records[no_records["evidence_records"] != ""]["intervention"]) == ["sodium phenylbutyrate"], "six rows have no record at all, and the seventh (PIGM) lists two records that the second reading added"
+    says("KNOWN_DEFECTS.md", "Six of them have no record at all, and the seventh (`PIGM` with sodium phenylbutyrate) lists two records that the second reading added.")
     says("KNOWN_DEFECTS.md", "The seven rows (3 in group 1 and 4 in group 2) rest on curated entries of version 3 that cite no PubMed or trial number, and each says so.")
     flagged = lists[lists["caveats"].str.contains("Records flagged")]
     assert len(flagged) == 2 and set(flagged["intervention"]) == {"D-galactose", "L-fucose"}
@@ -207,7 +210,7 @@ def test_the_figures_of_the_changes_from_version_4_are_those_of_the_tables_of_ve
                                f"(interval from {float(d['interval_low']):+.3f} to {float(d['interval_high']):+.3f}) and {float(n['mean_difference']):+.3f} on the nutrient track")
 
 
-def test_the_figures_of_the_literature_test_in_the_methods_are_those_of_its_tables_and_report():
+def test_the_figures_of_the_literature_test_in_the_methods_are_those_of_its_tables_and_report(lists):
     folder = V5 / "benchmark" / "results" / "cdg_literature"
     family = pd.read_csv(folder / "family_test_v5.csv", dtype=str, keep_default_na=False).set_index("family")
     report = text_of("benchmark/results/CDG_LITERATURE_TEST_V5.md")
@@ -236,9 +239,13 @@ def test_the_figures_of_the_literature_test_in_the_methods_are_those_of_its_tabl
     retro = re.search(r"Of the (\d+) items of the curated positive treatments, (\d+) are in a library of a track, (\d+) are leads, (\d+) are above the bar and (\d+) are shown", flat(report))
     donor = re.search(r"(\d+) of the (\d+) items that are shown are shown only through donor loading", flat(report))
     assert retro and donor and donor.group(2) == retro.group(5)
-    says("METHODS.md", f"Of the {retro.group(1)} items of those treatments, {retro.group(2)} are in a library of a track, {retro.group(3)} are leads of some rule, {retro.group(4)} are above the bar and {retro.group(5)} are shown, "
-                       f"and {donor.group(1)} of the {donor.group(2)} shown items are shown only through donor loading, a layer that was drawn from the curated successes.")
-    says("KNOWN_DEFECTS.md", "Two of the three known treatments that the lists show as predictions are shown through donor loading (re-derived).")
+    says("METHODS.md", f"Of the {retro.group(1)} items of those treatments, {retro.group(2)} are in a library of a track, {retro.group(3)} are leads of some rule, {retro.group(4)} are above the bar and {retro.group(5)} would be shown by the display rule, "
+                       f"and {donor.group(1)} of those {donor.group(2)} would be shown only through donor loading, a layer that was drawn from the curated successes.")
+    says("METHODS.md", f"None of the {retro.group(5)} is a predicted row in the final lists, because each has a treatment in patients in group 1.")
+    says("KNOWN_DEFECTS.md", "Two of the three known treatments that the display rule would show are shown only through donor loading, and none of the three is a predicted row in the final lists (re-derived).")
+    for gene, item in (("SLC35A2", "D-galactose"), ("SLC35C1", "L-fucose"), ("GFUS", "L-fucose")):
+        mine = lists[(lists["gene"] == gene) & (lists["intervention"] == item)]
+        assert list(mine["group"]) == ["1"], (gene, item, "the pair that the display rule would show has a row in group 1 and no predicted row")
     assert donor.group(1) == "2" and retro.group(5) == "3"
     changed = re.findall(r"^- (T\d+) [A-Z0-9]+ [^\n]*left out: [^\n]*shown no to yes", report, flags=re.M)
     assert len(changed) == 2, "two curated items change their display status when the sugars are left out"
@@ -274,3 +281,11 @@ def test_the_figures_of_the_known_defects_about_the_third_reading_and_the_inheri
     says("benchmark/POST_FREEZE_LOG_V5.md", f"so that {sum(notes.values())} sentences remain, {notes['lists']} on rows of the lists and {notes['avoid']} on rows of the tried-or-avoid table")      # entry 15
     says("benchmark/POST_FREEZE_LOG_V5.md", f"The lists have {value(facts, 'rows_by_group')['3']} rows in group 3")
     says("benchmark/POST_FREEZE_LOG_V5.md", f"The audit exclusions now have {sum(reasons.values())} lines")
+
+
+def test_the_figures_of_the_known_defects_about_the_audit_are_those_of_the_tables(lists):
+    group1 = lists[lists["group"] == "1"]
+    says("KNOWN_DEFECTS.md", f"{int((group1['negative_note'] != '').sum())} of its {len(group1)} rows carry a note of a weaker report of harm or no benefit")
+    genes = {k: set(v["gene"]) for k, v in lists.groupby("group")}
+    only_two = genes["2"] - genes["1"]
+    says("KNOWN_DEFECTS.md", f"among them {len(only_two & genes['4'])} genes that also have a row in the symptom block")

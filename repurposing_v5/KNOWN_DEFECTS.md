@@ -64,8 +64,9 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 17. The ranker scores a ChEMBL parent, so mannose, galactose and glucose are one lead (re-derived).
     The lead that stands for mannose on `MPI` and for galactose on `PGM1` is listed as glucose, which the display rule hides as a generic metabolite, and the known wrong lead of mannose for `PMM2` is a first lead of the drug track in the same way.
     When the sugars are taken out of the training labels the hiding turns off, so the display rule is fragile.
-18. Two of the three known treatments that the lists show as predictions are shown through donor loading (re-derived).
+18. Two of the three known treatments that the display rule would show are shown only through donor loading, and none of the three is a predicted row in the final lists (re-derived).
     Donor loading was drawn from the curated successes (galactose for `SLC35A2`, fucose for `SLC35C1`), so the ranker did not find those two.
+    Each of the three pairs (galactose for `SLC35A2`, fucose for `SLC35C1`, fucose for `GFUS`) has a row in group 1, and a predicted row never takes the place of an evidence row.
 19. The harvest found no record for 8 genes (re-derived).
     They are `ALG5`, `ATP6V1E1`, `B4GAT1`, `C18orf32`, `OSTC`, `TGDS`, `VPS51` and `VPS53`, each with an ambiguous symbol that was searched only together with its protein and disease names.
     Neither PubMed nor the trial registry answered that query with a record, so the lists of these genes can only hold predictions, and a missing record may mean that the query was too narrow.
@@ -112,8 +113,9 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 30. A conflict is its own state, and 14 pairs are in it (re-derived).
     A pair is a conflict when its strongest typed negative record is at least as strong as its benefit, and the tried-or-avoid row says what that strongest record is.
     A conflict can be one case report against another, so it does not mean that the treatment is known not to work.
-31. Seven rows of groups 1 and 2 have no stored record number, and two rows cite a flagged record (re-derived).
+31. Seven rows of groups 1 and 2 rest on a curated entry that stores no record number, and two rows cite a flagged record (re-derived).
     The seven rows (3 in group 1 and 4 in group 2) rest on curated entries of version 3 that cite no PubMed or trial number, and each says so.
+    Six of them have no record at all, and the seventh (`PIGM` with sodium phenylbutyrate) lists two records that the second reading added.
     Two rows (`GFPT1` with D-galactose and `GFUS` with L-fucose) cite a record that an earlier round attached and whose title or abstract does not name the gene or its disorder; each carries a warning.
 32. Five genes have two forms in the rescue map and graded rows, and the records of their forms were separated by hand (re-derived).
     The five genes are `COG4`, `DHDDS`, `GNE`, `NUS1` and `SLC37A4`, and the packets of the two forms of each held the same records.
@@ -140,7 +142,7 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 
 39. Groups 2 and 4 were read once by one reader, and the rows that stay are not known to be right.
     An independent reader opened the cited records behind the rows of group 2, group 3 and the symptom block and judged them by hand; the counts of this item are the reader's and were not re-derived.
-    For group 2 the reader found 24 of the 79 compound, diet and biologic rows wrong or misleading and the 35 gene-transfer rows sound, and for the symptom block 26 of 96 rows with a real problem, among them 7 of the 14 rows at level E5 that overstate their design.
+    For group 2 (114 rows at the time) the reader found 24 of the 79 compound, diet and biologic rows wrong or misleading and the 35 gene-transfer rows sound, and for the symptom block (96 rows at the time) 26 rows with a real problem, among them 7 of the 14 rows at level E5 that overstate their design.
     The third reading acted on the findings that a cited record confirmed: it set aside 26 evidence rows and the tables now carry 75 sentences of the two readings (the second reading wrote 40, the third wrote 38, and three sentences left with their rows), and a finding that no record confirmed was not written.
     Every sentence rests on an abstract or a registry entry, and no full text was read.
     A row that the reader did not flag was not read again, and the levels and designs of overstated rows were not edited (item 35), so a sentence on the row says what its record is.
@@ -156,18 +158,25 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 41. Inheritance is not resolved for 54 of the 209 forms (re-derived).
     The field comes only from the gene catalog of version 3, and a form that the catalog leaves open is shown as "not resolved", also for a gene that is known to have both a dominant and a recessive disease (`TREX1`), because no one filled the gaps by hand.
     Evidence never moves between forms, so a record that fits no form is shown under each form of its gene with a warning.
+42. An independent audit of the numbers and the wording found points that this version did not change.
+    The audit re-derived about 35 headline numbers from the tables and the result files, and they matched wherever they are stated, apart from three wrong numbers and six statements whose meaning was wrong; this version corrected the three numbers and five of the six statements.
+    The label of group 1 in the table still says "no report of harm or failure", although 14 of its 44 rows carry a note of a weaker report of harm or no benefit (`TABLES.md` says so).
+    The quote of a conflict row in the tried-or-avoid table comes from a record of the row and can state the benefit or the design and not the negative result.
+    The status "laboratory rescue only" is given to every gene that has a group 2 row and no group 1 row, among them 17 genes that also have a row in the symptom block.
+    The tried-or-avoid table has no column for the sentence that a pair is a hypothesis for the bench, which the explorer says on each gene page and in its footer.
+    The documents use terms that only the explorer explains (the bar, a rule family, nested cross-validation, hash seed), they call the readers of the records the owner, the builder and a reader without saying that the readers are models and not biochemists, and the verdict word "validated" means that the scorer's test was passed and not that a result was shown at the bench.
 
 ## The safety layer
 
-42. A grade is made from structured public data only: the US labels of single-substance products (openFDA), boxed warnings (ChEMBL), the FDA ranking of liver injury, a class table, intake limits of nutrients and the organs that a gene and form involve in the Human Phenotype Ontology.
+43. A grade is made from structured public data only: the US labels of single-substance products (openFDA), boxed warnings (ChEMBL), the FDA ranking of liver injury, a class table, intake limits of nutrients and the organs that a gene and form involve in the Human Phenotype Ontology.
     A missing label or intake reference counts as caution and never as "no warning".
     A grade summarizes label-level information from the United States, implies no dose and is not a clinical assessment.
 
 ## Process
 
-43. A few files of the freeze record changed after the freeze, and each change is declared in `benchmark/POST_FREEZE_LOG_V5.md` with its reason and what it cannot affect.
+44. A few files of the freeze record changed after the freeze, and each change is declared in `benchmark/POST_FREEZE_LOG_V5.md` with its reason and what it cannot affect.
     The file that decides which group a pair is in (`atlas_v5/groups_v5.py`) changed once, with the approval of the owner (entry 7), and is on the list of files that may change.
     A test keeps every file that defines a model, a score, a label, a rule or the order of a list exactly as the freeze recorded it.
-44. The table of the protocol that lists who may read block D names the block D builder and the scoring runner, while its section 7 asks for side analyses after the scoring.
+45. The table of the protocol that lists who may read block D names the block D builder and the scoring runner, while its section 7 asks for side analyses after the scoring.
     The two modules that make them read block D only after the scoring marker exists, and the log records the clarification.
-45. The explorer is checked in headless Chrome at two widths and two themes (488 checks) and not in other browsers.
+46. The explorer is checked in headless Chrome at two widths and two themes (488 checks) and not in other browsers.

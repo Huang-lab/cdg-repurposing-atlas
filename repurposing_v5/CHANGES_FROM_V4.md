@@ -54,6 +54,7 @@ The corrections of the public pages of version 4 on 30 Nov 2026 (the five identi
 - The tried-or-avoid table holds 39 pairs on 27 genes, among them palovarotene for `EXT1` and `EXT2`, epalrestat for `PMM2`, magnesium for `MAGT1` (a conflict whose strongest record against it is the trial that found no benefit) and the sugars that a deficiency restricts (galactose for `GALT`, `GALK1`, `GALE` and `GALM`, and lactose for `GALT`, `GALE` and `GALM`).
 - On the blind block the primary model of version 5 is not better than version 4 in a way that the test can show.
   On the pairs that both cover, the difference of the average position of a true treatment is +0.021 on the drug track (interval from -0.004 to +0.060) and -0.001 on the nutrient track, and the test does not show that version 5 places true treatments better (`benchmark/results/SIDE_ANALYSES_V5.md`).
+  On the nutrient track the interval of that difference is from -0.0016 to -0.0002, which excludes zero in favour of version 5, and the gain is 0.0007 of the library.
   The strength of version 5 is therefore the evidence layer and not the ranker.
 
 ## 4 What did not change
