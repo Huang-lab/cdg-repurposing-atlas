@@ -3,14 +3,14 @@
     {
       "name": "audit_notes_v5.csv",
       "path": "repurposing_v5/evidence/audit_notes_v5.csv",
-      "rows": 40,
-      "sha256": "2bb59db16d693b003efd935480e02ea7a1e8a1f083e6c1d8b4b94f1cb620775b"
+      "rows": 39,
+      "sha256": "01de2ffe027b3616937cb1393460d1eae1abf49a411c5c88ba00cc56d61f590a"
     },
     {
       "name": "audit_exclusions_v5.csv",
       "path": "repurposing_v5/evidence/audit_exclusions_v5.csv",
-      "rows": 4,
-      "sha256": "3d76fa655c061fed927708ebb4c06025491b7763a01f7562b5a2ffa12b445e2a"
+      "rows": 29,
+      "sha256": "535a15c728838dcc440d7316c193c6906690489badf65e6f53946bd97a918d6d"
     }
   ],
   "block_d": {
@@ -33,35 +33,199 @@
       ]
     },
     "audit_exclusions": {
-      "limit": "Evidence rows that the second reader set aside because the record is about a different disease; they are counted in the rows set aside and reach no group.",
+      "limit": "Evidence rows that the second reader set aside because the record does not bear out the row (another disease, no gene test, not a model of the condition, the effect that the row claims is not shown, or an item that names no drug); they are counted in the rows set aside and reach no group.",
       "value": [
         {
           "gene": "PIGT",
           "intervention": "hematopoietic stem cell transplantation",
+          "reason_type": "another disease",
           "record_id": "PMID:35979111"
         },
         {
           "gene": "PIGT",
           "intervention": "eculizumab",
+          "reason_type": "another disease",
           "record_id": "PMID:35979111"
         },
         {
           "gene": "PIGT",
           "intervention": "eculizumab",
+          "reason_type": "another disease",
           "record_id": "PMID:30262533"
         },
         {
           "gene": "PIGT",
           "intervention": "eculizumab",
+          "reason_type": "another disease",
           "record_id": "PMID:31430258"
+        },
+        {
+          "gene": "B3GLCT",
+          "intervention": "growth hormone",
+          "reason_type": "no gene test",
+          "record_id": "PMID:14735587"
+        },
+        {
+          "gene": "EXT1",
+          "intervention": "growth hormone",
+          "reason_type": "another disease",
+          "record_id": "PMID:15523607"
+        },
+        {
+          "gene": "CHST6",
+          "intervention": "mitomycin C (MMC)",
+          "reason_type": "no gene test",
+          "record_id": "PMID:38155672"
+        },
+        {
+          "gene": "GALNT3",
+          "intervention": "acetazolamide plus sevelamer plus topical sodium thiosulfate",
+          "reason_type": "no gene test",
+          "record_id": "PMID:33819418"
+        },
+        {
+          "gene": "GALT",
+          "intervention": "govorestat",
+          "reason_type": "effect not shown",
+          "record_id": "PMID:41029344"
+        },
+        {
+          "gene": "NUS1",
+          "intervention": "metformin",
+          "reason_type": "effect not shown",
+          "record_id": "PMID:41480149"
+        },
+        {
+          "gene": "POMGNT1",
+          "intervention": "polytherapy including four antiseizure medications",
+          "reason_type": "item names no drug",
+          "record_id": "PMID:42568275"
+        },
+        {
+          "gene": "PAPSS2",
+          "intervention": "chondroitin sulfate",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:38487006"
+        },
+        {
+          "gene": "NPL",
+          "intervention": "pyruvate",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:42353574"
+        },
+        {
+          "gene": "VMA12",
+          "intervention": "iron",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:27370212"
+        },
+        {
+          "gene": "VMA12",
+          "intervention": "copper",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:27370212"
+        },
+        {
+          "gene": "VMA12",
+          "intervention": "N-acetyl-L-cysteine",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:27370212"
+        },
+        {
+          "gene": "GFPT1",
+          "intervention": "D-glucosamine",
+          "reason_type": "effect not shown",
+          "record_id": "PMID:26501342"
+        },
+        {
+          "gene": "GFPT1",
+          "intervention": "D-glucosamine",
+          "reason_type": "effect not shown",
+          "record_id": "PMID:32615907"
+        },
+        {
+          "gene": "GFPT1",
+          "intervention": "D-glucosamine",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:36456551"
+        },
+        {
+          "gene": "GFPT1",
+          "intervention": "D-glucosamine",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:40082985"
+        },
+        {
+          "gene": "B4GALNT1",
+          "intervention": "GM1 oligosaccharide",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:31852959"
+        },
+        {
+          "gene": "B4GALNT1",
+          "intervention": "LIGA-20",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:22714832"
+        },
+        {
+          "gene": "GALT",
+          "intervention": "FDA-Approved Pharmacochaperones",
+          "reason_type": "item names no drug",
+          "record_id": "PMID:39940658"
+        },
+        {
+          "gene": "EXT1",
+          "intervention": "exogenous HS",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:36281071"
+        },
+        {
+          "gene": "EXT1",
+          "intervention": "exogenous vascular endothelial growth factor",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:35608020"
+        },
+        {
+          "gene": "CHST11",
+          "intervention": "chondroitin sulfate",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:40409655"
+        },
+        {
+          "gene": "NUS1",
+          "intervention": "Adeno-associated virus (AAV)-mediated restoration of hepatic NgBR",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:42239413"
+        },
+        {
+          "gene": "NUS1",
+          "intervention": "exogenous FGF1",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:40192836"
+        },
+        {
+          "gene": "NUS1",
+          "intervention": "Pharmacological inhibition of LCN2-SLC22A17 axis or ferroptosis",
+          "reason_type": "not a model of this condition",
+          "record_id": "PMID:42934350"
         }
       ]
+    },
+    "audit_exclusions_by_reason": {
+      "limit": "Records that the second reader found not to bear out an evidence row, counted once for each record and item and by the reason; a row that cites several records has one line for each of them, so a count here can be higher than the number of rows set aside.",
+      "value": {
+        "another disease": 5,
+        "effect not shown": 4,
+        "item names no drug": 2,
+        "no gene test": 3,
+        "not a model of this condition": 15
+      }
     },
     "audit_notes_applied": {
       "limit": "Sentences that a second reader wrote after reading the records, each stating one fact of its records; they are added to a row and change no group, level or order.",
       "value": {
         "avoid": 17,
-        "lists": 23
+        "lists": 22
       }
     },
     "avoid_rows": {
@@ -162,7 +326,7 @@
     "evidence_rows_set_aside": {
       "limit": "Evidence rows that name no single gene of the 198, and record identifiers that are not PubMed or trial numbers or are retired; they are counted so that nothing is dropped without a trace.",
       "value": {
-        "evidence rows set aside after the second reading (the record is about a different disease)": 4,
+        "evidence rows set aside after the second reading (the record does not bear out the row)": 26,
         "identifiers that are neither PMID nor NCT, or are retired (not cited)": 4,
         "rows without a single gene of the 198": 1
       }
@@ -175,9 +339,9 @@
       "limit": "A form is counted once per group; evidence is attached to the form that its source names.",
       "value": {
         "1": 29,
-        "2": 66,
+        "2": 62,
         "3": 12,
-        "4": 49
+        "4": 45
       }
     },
     "forms_by_inheritance": {
@@ -191,7 +355,7 @@
     },
     "forms_without_any_row": {
       "limit": "A form is counted once per group; evidence is attached to the form that its source names.",
-      "value": 108
+      "value": 112
     },
     "gain_of_function_forms": {
       "limit": "Predicted supply leads that a display rule hides for a form that the rescue map calls a gain of function; each is a tried-or-avoid row of this project's own rule, and no model, score or label changes.",
@@ -219,9 +383,9 @@
       "limit": "A gene is counted once per group; it measures what the evidence tables hold, not how well a gene is understood.",
       "value": {
         "1": 29,
-        "2": 64,
+        "2": 61,
         "3": 12,
-        "4": 48
+        "4": 44
       }
     },
     "genes_by_status": {
@@ -233,7 +397,7 @@
     },
     "genes_group2_without_group1": {
       "limit": "A gene is counted once per group; it measures what the evidence tables hold, not how well a gene is understood.",
-      "value": 51
+      "value": 48
     },
     "genes_with_avoid_rows": {
       "limit": "Pairs that were tried and did not help, may harm, or must be restricted, from the evidence tables and from the donor-loading rules; absence of a pair does not make a treatment safe.",
@@ -241,7 +405,7 @@
     },
     "genes_without_any_row": {
       "limit": "No row in any of the four groups; this says that nothing meeting the rules is on record in these tables, not that nothing exists.",
-      "value": 99
+      "value": 102
     },
     "genes_without_group3": {
       "limit": "A gene is counted once per group; it measures what the evidence tables hold, not how well a gene is understood.",
@@ -466,30 +630,30 @@
     "record_checks": {
       "limit": "The script looks at the identifier and at whether the title or abstract names the gene or a name of its disorder; it does not show that a record says what a row claims, and a flagged record may use another name.",
       "value": {
-        "records_checked": 364,
-        "records_flagged": 2,
+        "records_checked": 342,
+        "records_flagged": 1,
         "records_not_found": 0,
         "records_not_yet_checked": 0,
         "records_retracted": 0,
-        "rows_with_a_flagged_record": 3
+        "rows_with_a_flagged_record": 2
       }
     },
     "rows_by_group": {
       "limit": "Counts treatments on record in the evidence tables of this version (curated records of version 3, and the graded harvest once it exists); a gene with no row may simply be unstudied here.",
       "value": {
         "1": 44,
-        "2": 114,
+        "2": 97,
         "3": 21,
-        "4": 95
+        "4": 88
       }
     },
     "rows_by_table": {
       "limit": "The number of rows of each table of this build; the sources table has one row for each record that the other tables cite.",
       "value": {
         "cdg_198_per_gene_summary_v5.csv": 198,
-        "cdg_198_treatment_hypotheses_v5.csv": 274,
+        "cdg_198_treatment_hypotheses_v5.csv": 250,
         "cdg_198_tried_or_avoid_v5.csv": 39,
-        "cdg_v5_evidence_sources.csv": 366,
+        "cdg_v5_evidence_sources.csv": 343,
         "cdg_v5_method_scorecard.csv": 22
       }
     },
@@ -506,7 +670,7 @@
         },
         "2": {
           "S2": 4,
-          "S3": 110
+          "S3": 93
         },
         "3": {
           "S2": 1,
@@ -515,20 +679,20 @@
         "4": {
           "S1": 2,
           "S2": 1,
-          "S3": 92
+          "S3": 85
         }
       }
     },
     "sources_by_check_result": {
       "limit": "A record is checked only when a script found it and its title or abstract names the gene or its disorder, or when it is on a list of records checked by hand; the others are listed as not yet checked, flagged or not found.",
       "value": {
-        "checked": 364,
-        "title mismatch": 2
+        "checked": 342,
+        "title mismatch": 1
       }
     },
     "sources_cited": {
       "limit": "A record is checked only when a script found it and its title or abstract names the gene or its disorder, or when it is on a list of records checked by hand; the others are listed as not yet checked, flagged or not found.",
-      "value": 366
+      "value": 343
     }
   },
   "evidence_sources_used": [
@@ -567,19 +731,19 @@
   "tables": {
     "cdg_198_per_gene_summary_v5.csv": {
       "rows": 198,
-      "sha256": "c0ac16b6077f48f5337ffd41bafa27f2ebdc8bab96408fbb0e2a82a589345096"
+      "sha256": "7595b61682d42f4e1f27f0c27077b3e300b38151dca46981fddbca20e49686c7"
     },
     "cdg_198_treatment_hypotheses_v5.csv": {
-      "rows": 274,
-      "sha256": "06881bb64d286dc484b3f123b8e401c802addafd5403df6f790477b7ec927bc9"
+      "rows": 250,
+      "sha256": "58f78894717f2734d70f6be2e4461b93a5d21cf3de8d26050fc777d38775bd78"
     },
     "cdg_198_tried_or_avoid_v5.csv": {
       "rows": 39,
       "sha256": "ecb33a551630d199f5e311c20e4cc71808c8c45b220e4a242d78b033890489c4"
     },
     "cdg_v5_evidence_sources.csv": {
-      "rows": 366,
-      "sha256": "b9b3e93be3e6a7c156901104f3d91a78be1cec3a08b52da45a46db98b2a61e52"
+      "rows": 343,
+      "sha256": "cb309bb87307e13d6706d0f05fba896716598205ac16aeae1619c93fc3b618b6"
     },
     "cdg_v5_method_scorecard.csv": {
       "rows": 22,

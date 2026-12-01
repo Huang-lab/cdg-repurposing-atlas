@@ -1416,9 +1416,13 @@ def test_the_audit_files_follow_the_house_rules_and_every_note_passes_the_checks
     for n in notes:
         assert B.words(n["text"]) <= 45 and B.words(n["quote"]) <= B.MAX_QUOTE_WORDS and n["text"].endswith(").") and B.bracket_records(n["text"]) == set(n["record_list"]), (n["gene"], n["intervention"])
     exclusions = B.read_audit_exclusions(AUDIT_EXCLUSIONS_FILE)
-    assert {e["gene"] for e in exclusions} == {"PIGT"} and all(e["record_id"].startswith("PMID:") for e in exclusions) and len(exclusions) >= 1
+    assert all(e["record_id"].startswith("PMID:") for e in exclusions) and len(exclusions) >= 29 and {e["gene"] for e in exclusions} >= {"PIGT", "B3GLCT", "GFPT1", "NUS1", "VMA12"}
+    assert {e["reason_type"] for e in exclusions} == set(B.AUDIT_REASON_TYPES), "each of the five reasons is used"
+    assert B.AUDIT_REASON_TYPES == ("another disease", "no gene test", "not a model of this condition", "effect not shown", "item names no drug")
+    for e in exclusions:
+        assert B.words(e["reason"]) <= B.MAX_NOTE_WORDS and e["reason"].endswith(".") and B.words(e["quote"]) <= B.MAX_QUOTE_WORDS, (e["gene"], e["record_id"], e["intervention"])
     assert list(pd.read_csv(AUDIT_NOTES_FILE, dtype=str).columns) == B.AUDIT_NOTE_COLUMNS == ["table", "gene", "disease_form", "intervention", "text", "records", "quote", "found_by"]
-    assert list(pd.read_csv(AUDIT_EXCLUSIONS_FILE, dtype=str).columns) == B.AUDIT_EXCLUSION_COLUMNS == ["gene", "record_id", "intervention", "reason", "quote"]
+    assert list(pd.read_csv(AUDIT_EXCLUSIONS_FILE, dtype=str).columns) == B.AUDIT_EXCLUSION_COLUMNS == ["gene", "record_id", "intervention", "reason_type", "reason", "quote"]
 
 
 def test_every_audit_note_matches_exactly_one_row_and_its_records_are_in_the_checked_sources_and_marked_checked(tables, ctx):
@@ -1453,23 +1457,41 @@ def test_no_note_repeats_a_sentence_that_its_row_already_carries_and_no_row_repe
             assert len(sentences) == len(set(sentences)), (r["gene"], r["intervention"])
 
 
-def test_the_second_reading_only_adds_sentences_and_records_and_changes_no_group_level_design_direction_or_order(built, tables, ctx):
+def test_the_second_reading_only_adds_sentences_and_records_and_changes_no_group_level_design_direction_or_order_of_a_row_that_stays(built, tables, ctx):
     plain, _ = built                      # the build without the audit files
     notes = B.read_audit_notes(AUDIT_NOTES_FILE, ctx.checked)
+    exclusions = B.read_audit_exclusions(AUDIT_EXCLUSIONS_FILE)
     keys = ["gene", "disease_form", "intervention"]
+    named = {(e["gene"], B.fold_name(e["intervention"])): {x["record_id"] for x in exclusions if (x["gene"], B.fold_name(x["intervention"])) == (e["gene"], B.fold_name(e["intervention"]))} for e in exclusions}
     for table, column in (("lists", "caveats"), ("avoid", "note")):
         before, after = getattr(plain, table).set_index(keys), tables[table].set_index(keys)
         gone = set(before.index) - set(after.index)
         assert set(after.index) <= set(before.index), "the audit files add no row"
-        assert {g for g, _, _ in gone} <= {"PIGT"}, "only the rows of the exclusions leave"
+        assert {(g, B.fold_name(i)) for g, _, i in gone} <= set(named), "only the rows of the exclusions leave"
         common = list(after.index)
+        touched = [i for i in common if (i[0], B.fold_name(i[2])) in named]      # a row that stays although one of its records is set aside: another record still bears it out
         for name in after.columns:
-            if name not in (column, "evidence_records"):
-                assert (after.loc[common, name] == before.loc[common, name]).all(), (table, name)
+            if name in (column, "evidence_records", "rank_in_group"):
+                continue
+            rows = [i for i in common if i not in touched] if name in ("variants_concerned", "evidence_quote") else common
+            assert (after.loc[rows, name] == before.loc[rows, name]).all(), (table, name)
+        if table == "lists":
+            kept = set(common)
+
+            def order(frame):
+                """The interventions of each gene, form and group that stay, in the order of their ranks."""
+                found: dict[tuple, list] = {}
+                for r in frame.reset_index().to_dict("records"):
+                    if (r["gene"], r["disease_form"], r["intervention"]) in kept:
+                        found.setdefault((r["gene"], r["disease_form"], r["group"]), []).append((int(r["rank_in_group"]), r["intervention"]))
+                return {k: [name for _, name in sorted(v)] for k, v in found.items()}
+            assert order(before) == order(after), "the rows that stay keep their order, and the ranks are numbered again without the rows that left"
         mine = [n for n in notes if n["table"] == table]
         for index in common:
             row_notes = [n for n in mine if (n["gene"], n["disease_form"], B.fold_name(n["intervention"])) == (index[0], index[1], B.fold_name(index[2]))]
             expected, records = before.loc[index, column], set(B.split_cell(before.loc[index, "evidence_records"]))
+            if index in touched:
+                records -= named[(index[0], B.fold_name(index[2]))]
             had_none = not records
             for n in row_notes:
                 expected = " ".join(p for p in (expected, n["text"]) if p)
@@ -1478,7 +1500,9 @@ def test_the_second_reading_only_adds_sentences_and_records_and_changes_no_group
                 expected = expected.replace(B.CAVEATS["no_records"], B.CAVEATS["no_records_added"])
             assert after.loc[index, column] == expected, (table, index)
             assert after.loc[index, "evidence_records"] == ";".join(sorted(records)), (table, index)
-    assert {(g, i) for g, _, i in set(plain.lists.set_index(keys).index) - set(tables["lists"].set_index(keys).index)} == {("PIGT", "hematopoietic stem cell transplantation"), ("PIGT", "eculizumab")}
+    left = {(g, B.fold_name(i)) for g, _, i in set(plain.lists.set_index(keys).index) - set(tables["lists"].set_index(keys).index)}
+    assert left <= set(named) and set(named) - left == {("B4GALNT1", "liga-20")}, "every pair of an exclusion has left, except the one that another record still bears out (LIGA-20 for B4GALNT1: PMID 25448159)"
+    assert len(plain.lists) - len(tables["lists"]) == 26 and len(plain.avoid) == len(tables["avoid"]), "26 rows of the lists leave (2 of PIGT, 7 of the symptom block and 17 of group 2), and no row of the avoid table"
 
 
 def test_a_note_is_added_to_the_caveats_or_the_note_of_its_row_with_its_records_and_the_sentence_that_says_no_record_is_stored_stays_true(ctx):
@@ -1565,7 +1589,7 @@ def test_an_evidence_row_that_an_exclusion_names_is_set_aside_and_counted_and_an
                 ev("P2", "PIGT", "hematopoietic stem cell transplantation", unmapped_id="name:hematopoietic stem cell transplantation", item_key="name:hematopoietic stem cell transplantation", form_label="PIGT-CDG",
                    form="recessive", kind="gene or cell therapy", record_ids="PMID:42"),
                 ev("P3", "PIGT", "eculizumab", unmapped_id="name:eculizumab", item_key="name:eculizumab", form_label="PIGT-CDG", form="recessive", kind="biologic", record_ids="PMID:35979111")]
-    exclusion = {"gene": "PIGT", "record_id": "PMID:35979111", "intervention": "hematopoietic stem cell transplantation", "reason": "Another disease.", "quote": "a quote"}
+    exclusion = {"gene": "PIGT", "record_id": "PMID:35979111", "intervention": "hematopoietic stem cell transplantation", "reason_type": "another disease", "reason": "Another disease.", "quote": "a quote"}
     plain = build_from(ctx, rows())
     assert len(plain.lists[(plain.lists["gene"] == "PIGT") & plain.lists["group"].isin(["1", "2", "4"])]) == 2, "the pair of the record and the pair of the other record, and the eculizumab pair"
     result = build_audited(ctx, rows(), exclusions=[exclusion])
@@ -1574,26 +1598,103 @@ def test_an_evidence_row_that_an_exclusion_names_is_set_aside_and_counted_and_an
     stem = kept[kept["intervention"] == "hematopoietic stem cell transplantation"].iloc[0]
     assert stem["evidence_records"] == "PMID:42", "only the row of the record that the exclusion names is set aside; another record of the same item stays"
     assert result.facts["counts"]["evidence_rows_set_aside"]["value"][B.EXCLUDED_AFTER_AUDIT] == 1
-    both = build_audited(ctx, rows(), exclusions=[exclusion, {**exclusion, "intervention": "eculizumab"}])
+    both = build_audited(ctx, rows(), exclusions=[exclusion, {**exclusion, "intervention": "eculizumab", "reason_type": "no gene test"}])
     assert set(both.lists[(both.lists["gene"] == "PIGT") & (both.lists["group"] == "1")]["intervention"]) == {"hematopoietic stem cell transplantation"}
-    assert both.facts["counts"]["evidence_rows_set_aside"]["value"][B.EXCLUDED_AFTER_AUDIT] == 2 and both.facts["counts"]["audit_exclusions"]["value"][0] == {"gene": "PIGT", "record_id": "PMID:35979111",
-                                                                                                                                                       "intervention": "hematopoietic stem cell transplantation"}
+    counts = both.facts["counts"]
+    assert counts["evidence_rows_set_aside"]["value"][B.EXCLUDED_AFTER_AUDIT] == 2
+    assert counts["audit_exclusions"]["value"][0] == {"gene": "PIGT", "record_id": "PMID:35979111", "intervention": "hematopoietic stem cell transplantation", "reason_type": "another disease"}
+    assert counts["audit_exclusions_by_reason"]["value"] == {"another disease": 1, "no gene test": 1} and counts["audit_exclusions_by_reason"]["limit"] and EM_DASH not in counts["audit_exclusions_by_reason"]["limit"]
     for bad in ({**exclusion, "gene": "MPI"}, {**exclusion, "record_id": "PMID:1"}, {**exclusion, "intervention": "metformin"}):
         with pytest.raises(ValueError, match="names no evidence row"):
             build_audited(ctx, rows(), exclusions=[bad])
 
 
-def test_the_exclusions_of_the_real_tables_name_rows_of_the_evidence_and_set_them_aside_and_no_group_holds_the_pairs_of_another_disease(audited, tables, ctx):
+def test_an_evidence_row_that_cites_several_records_is_set_aside_only_when_an_exclusion_names_each_of_them_and_it_counts_once(ctx):
+    def row(row_id, records):
+        return ev(row_id, "GFPT1", "D-glucosamine", unmapped_id="name:d-glucosamine", item_key="name:d-glucosamine", form_label="GFPT1-CDG", form="recessive", kind="nutrient", design="patient cells or disease model",
+                  outcome_kind="cellular", record_ids=records)
+
+    def line(record, reason_type):
+        return {"gene": "GFPT1", "record_id": record, "intervention": "D-glucosamine", "reason_type": reason_type, "reason": "A reason.", "quote": "a quote"}
+    first, second = line("PMID:36456551", "not a model of this condition"), line("PMID:32615907", "effect not shown")
+    rows = [row("Q1", "PMID:36456551;32615907"), row("Q2", "PMID:7")]
+    with pytest.raises(ValueError, match="cites a record that no exclusion names"):
+        build_audited(ctx, rows, exclusions=[first])
+    with pytest.raises(ValueError, match="cites a record that no exclusion names"):
+        build_audited(ctx, rows, exclusions=[second])
+    result = build_audited(ctx, rows, exclusions=[first, second])
+    mine = result.lists[(result.lists["gene"] == "GFPT1") & (result.lists["intervention"] == "D-glucosamine")]
+    assert len(mine) == 1 and mine.iloc[0]["evidence_records"] == "PMID:7", "the row of the two records is gone and the row of the third record keeps the pair"
+    counts = result.facts["counts"]
+    assert counts["evidence_rows_set_aside"]["value"][B.EXCLUDED_AFTER_AUDIT] == 1, "one row, however many exclusions name it"
+    assert len(counts["audit_exclusions"]["value"]) == 2 and counts["audit_exclusions_by_reason"]["value"] == {"effect not shown": 1, "not a model of this condition": 1}
+    gone = build_audited(ctx, [row("Q1", "PMID:36456551;32615907")], exclusions=[first, second])
+    assert not ((gone.lists["gene"] == "GFPT1") & (gone.lists["group"] == "2")).any(), "nothing is left of a pair whose only row is set aside"
+    raw = {"gene": "GFPT1", "intervention_as_written": "D-glucosamine", "library_name": "", "item_key": "name:d-glucosamine"}
+    assert B.excluded_by_audit(raw, ["PMID:36456551", "PMID:32615907"], [first, second]) == [0, 1] and B.excluded_by_audit(raw, ["PMID:1"], [first, second]) == []
+    assert B.excluded_by_audit({**raw, "gene": "MPI"}, ["PMID:36456551"], [first, second]) == [] and B.excluded_by_audit({**raw, "intervention_as_written": "metformin", "item_key": ""}, ["PMID:36456551"], [first]) == []
+
+
+def write_exclusions(tmp_path: Path, rows: list[dict]) -> Path:
+    path = tmp_path / "exclusions.csv"
+    pd.DataFrame(rows, columns=B.AUDIT_EXCLUSION_COLUMNS).to_csv(path, index=False)
+    return path
+
+
+def test_the_reader_of_the_exclusions_refuses_each_thing_that_would_make_an_exclusion_unsafe_to_print(tmp_path):
+    good = {"gene": "PIGT", "record_id": "PMID:35979111", "intervention": "eculizumab", "reason_type": "another disease", "reason": "The record describes a blood disease and not PIGT-CDG.", "quote": "a quote of the record"}
+    assert B.read_audit_exclusions(write_exclusions(tmp_path, [good])) == [good]
+    assert len(B.read_audit_exclusions(write_exclusions(tmp_path, [good, {**good, "record_id": "PMID:30262533"}, {**good, "intervention": "other"}]))) == 3, "another record or another item is another line"
+    for kind in B.AUDIT_REASON_TYPES:
+        assert B.read_audit_exclusions(write_exclusions(tmp_path, [{**good, "reason_type": kind}]))[0]["reason_type"] == kind
+    cases = [
+        (dict(reason_type="a blood disease"), "`reason_type` must be one of"),
+        (dict(reason_type=""), "`reason_type` is empty"),
+        (dict(reason=""), "`reason` is empty"),
+        (dict(reason="the record describes a blood disease."), "`reason` must be one sentence"),
+        (dict(reason="The record describes a blood disease"), "`reason` must be one sentence"),
+        (dict(reason="The record describes a blood disease. It is not PIGT-CDG."), "`reason` must be one sentence"),
+        (dict(reason="The " + " ".join(["word"] * 45) + "."), "`reason` must be one sentence of at most 45 words"),
+        (dict(reason="The record is about a caf\u00e9."), "em dash or a character that is not ASCII"),
+        (dict(reason="The record " + EM_DASH + " is about a blood disease."), "em dash or a character that is not ASCII"),
+        (dict(quote=" ".join(["word"] * 26)), "the quote has 26 words"),
+        (dict(quote=""), "`quote` is empty"),
+        (dict(record_id="35979111"), "`record_id` must be PMID:digits or NCT:NCTdigits"),
+        (dict(record_id="PMID:0"), "`record_id` must be PMID:digits or NCT:NCTdigits"),
+        (dict(intervention="eculizumab "), "stray blank"),
+        (dict(intervention="in /" + "Users/someone/x"), "machine path"),
+    ]
+    for change, message in cases:
+        with pytest.raises(ValueError, match=message):
+            B.read_audit_exclusions(write_exclusions(tmp_path, [{**good, **change}]))
+    with pytest.raises(ValueError, match="written twice"):
+        B.read_audit_exclusions(write_exclusions(tmp_path, [good, {**good, "intervention": "Eculizumab", "reason": "Another sentence."}]))
+    old = tmp_path / "old.csv"
+    pd.DataFrame([good]).drop(columns=["reason_type"]).to_csv(old, index=False)
+    with pytest.raises(ValueError, match="must have the columns"):
+        B.read_audit_exclusions(old)
+
+
+def test_the_exclusions_of_the_real_tables_name_rows_of_the_evidence_and_set_them_aside_and_no_group_holds_the_pairs_of_another_disease_or_a_model_of_another_condition(audited, tables, ctx):
     result, evidence, audit = audited
-    assert len(audit.exclusions) >= 1
+    assert len(audit.exclusions) == 29
     rows, aside = B.prepare_rows(evidence, ctx.units, ctx.catalog, audit.exclusions)
-    assert aside[B.EXCLUDED_AFTER_AUDIT] == len(audit.exclusions) == result.facts["counts"]["evidence_rows_set_aside"]["value"][B.EXCLUDED_AFTER_AUDIT], "each of the four exclusions sets aside one row"
+    assert aside[B.EXCLUDED_AFTER_AUDIT] == 26 == result.facts["counts"]["evidence_rows_set_aside"]["value"][B.EXCLUDED_AFTER_AUDIT], (
+        "29 exclusions set aside 26 evidence rows: the four records of the one curated row of D-glucosamine for GFPT1 name one row, and each of the three records of eculizumab for PIGT names a row of its own")
+    by_reason = result.facts["counts"]["audit_exclusions_by_reason"]["value"]
+    assert by_reason == dict(sorted(Counter(e["reason_type"] for e in audit.exclusions).items())) and sum(by_reason.values()) == 29 and set(by_reason) == set(B.AUDIT_REASON_TYPES)
     lists, avoid = tables["lists"], tables["avoid"]
     assert not (lists["gene"] == "PIGT").any() and not (avoid["gene"] == "PIGT").any(), "PIGT has no row: its three records are about paroxysmal nocturnal hemoglobinuria"
     for e in audit.exclusions:
-        assert not lists["evidence_records"].str.contains(e["record_id"], regex=False)[lists["gene"] == e["gene"]].any()
+        mine = lists[(lists["gene"] == e["gene"]) & (lists["intervention"].map(B.fold_name) == B.fold_name(e["intervention"]))]
+        assert not mine["evidence_records"].map(lambda cell: e["record_id"] in B.split_cell(cell)).any(), (e["gene"], e["intervention"], e["record_id"], "the row of its pair does not cite a record that an exclusion names")
     genes = tables["genes"].set_index("gene")
-    assert genes.loc["PIGT", "status_statement"] == B.STATUS_STATEMENTS["none"] and genes.loc["PIGT", "n_group1"] == "0" and genes.loc["PIGT", "n_symptom"] == "0"
+    for gene in ("PIGT", "B3GLCT", "CHST11", "VMA12"):
+        assert genes.loc[gene, "status_statement"] == B.STATUS_STATEMENTS["none"] and genes.loc[gene, ["n_group1", "n_group2", "n_group3", "n_symptom"]].tolist() == ["0"] * 4, f"{gene} has no row left"
+    nus1 = lists[(lists["gene"] == "NUS1") & (lists["group"] == "2")]
+    assert list(nus1["intervention"]) == ["hydroxypropyl-beta-cyclodextrin"] and list(nus1["disease_form"]) == ["NUS1-CDG(ad)"], "the one record of NUS1 that models the disorder stays, and only for the form that its patients had"
+    b4 = lists[(lists["gene"] == "B4GALNT1") & (lists["group"] == "2")]
+    assert list(b4["intervention"]) == ["LIGA-20"] and list(b4["evidence_records"]) == ["PMID:25448159"], "the record of the heterozygous mice is set aside and the record of mice that are wholly or partly deficient stays"
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- donor avoids that the second reading withdrew

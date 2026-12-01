@@ -6,11 +6,11 @@ This file is written by `build_atlas_v5.py` and lists the choices of the build a
 
 ## What was built
 
-The lists table has 274 rows for 101 of the 209 disease forms and 99 of the 198 genes.
-Group 1 has 44 rows, group 2 has 114, group 3 has 21 and the symptom block has 95.
+The lists table has 250 rows for 97 of the 209 disease forms and 96 of the 198 genes.
+Group 1 has 44 rows, group 2 has 97, group 3 has 21 and the symptom block has 88.
 The tried-or-avoid table has 39 rows (14 conflicting evidence; 14 documented mechanistic reason; 4 futility in a controlled trial; 7 harm).
-99 genes have no row in any group and 186 genes have no predicted lead that meets the bar.
-The sources table lists 366 records: 364 checked, 2 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
+102 genes have no row in any group and 186 genes have no predicted lead that meets the bar.
+The sources table lists 343 records: 342 checked, 1 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
 Block D is scored and the scorecard holds the scorer output.
 The graded harvest is used.
 
@@ -77,8 +77,13 @@ Each choice is the more conservative reading.
     The audit notes (`evidence/audit_notes_v5.csv`) are sentences of at most 45 words, each with its records in brackets and a quote that the citation check found in one of them.
     A note is added to the caveats of one row of the lists or to the note of one row of the tried-or-avoid table, and its records are added to the records of the row.
     A note that matches no row, or whose sentence the row already carries, stops the build, and so does a record that is on no checked list.
-    The audit exclusions (`evidence/audit_exclusions_v5.csv`) name an evidence row whose record is about a different disease, and the builder sets that row aside and counts it.
-    A note or an exclusion changes no group, level, order or score.
+    The audit exclusions (`evidence/audit_exclusions_v5.csv`) name an evidence row that its record does not bear out.
+    Each has one of five reasons: the record is about another disease, no gene test is reported, it is not a model of this condition, it does not show the effect that the row claims, or the item names no drug.
+    Each also has a sentence in plain words and a quote that the citation check found in the record.
+    The builder sets such a row aside and counts it, and it stops when an exclusion names no row.
+    A row that cites several records is set aside only when an exclusion names each of them.
+    A set-aside row reaches no group, and a predicted lead for its item, which an evidence row in a group would have hidden, can then be shown in group 3.
+    A note or an exclusion changes no group, level, order or score of the rows that stay.
 18. The second reading withdrew one disqualified pair of the donor module, N-acetylglucosamine for `GNPNAT1`, after reading the entries of UniProt.
     The module puts a gene on the route of a sugar when a phosphate of the sugar is among the participants of one of its reactions, and `GNPNAT1` only makes that phosphate.
     The sugar is phosphorylated by N-acetylglucosamine kinase to the product of `GNPNAT1`, so it enters below the step of the gene.

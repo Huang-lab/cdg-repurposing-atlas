@@ -16,12 +16,13 @@ record-level result: `checked` when the record passes for at least one row that 
 builder keeps a record in a row only when the record passes for that row, so a record cited by an earlier round for a gene that it does not name is left out of that row.
 Identifiers that are neither a PMID nor an NCT number are listed with `not yet checked`.
 
-The second reading of 1 Dec 2026 added two inputs. The records that the audit notes (`audit_notes_v5.csv`) cite are read like every other citation, under the row identifier `audit:<n>`
-(n is the position of the note among the data rows), so that each of them has its title and year and is covered by the check. And a quote of a curated addition or of an audit note
+The second reading of 1 Dec 2026 added three inputs. The records that the audit notes (`audit_notes_v5.csv`) cite are read like every other citation, under the row identifier `audit:<n>`
+(n is the position of the note among the data rows), so that each of them has its title and year and is covered by the check. The record of each audit exclusion (`audit_exclusions_v5.csv`)
+is read the same way under the row identifier `exclusion:<n>`. And a quote of a curated addition, of an audit note or of an audit exclusion
 is looked for in the text of the record that is cited with it: `quote_in_record` of `cited_rows_check_v5.csv.gz` is `exact` (found after blanks and case are normalised), `folded`
 (found after the dash and quote variants are folded too), `no` (the record was found and does not hold the quote) or empty (no quote, or no record). The quote is searched in one field
 of the record (the title, the abstract, and for a trial the official title, the reason it stopped, the conditions and the names of its interventions), as in the grading step.
-The script stops with an error when a quote of a curated addition or an audit note is found in none of the records that its row cites.
+The script stops with an error when a quote of a curated addition, an audit note or an audit exclusion is found in none of the records that its row cites.
 usage (repository root): repurposing_v5/.venv/bin/python -I repurposing_v5/evidence/verify_cited_records_v5.py [--offline]
 """
 from __future__ import annotations
@@ -51,6 +52,7 @@ from io_v5 import write_csv  # noqa: E402
 CONSOLIDATED = HERE / "evidence_v3_consolidated_v5.csv.gz"
 CURATED = HERE / "curated_additions_v5.csv"
 AUDIT_NOTES = HERE / "audit_notes_v5.csv"      # the notes of the second reading: each cites records that this script checks like any other
+AUDIT_EXCLUSIONS = HERE / "audit_exclusions_v5.csv"      # the evidence rows that the second reading set aside: each names a record and a quote of it that this script looks for
 GRADED = HERE / "evidence_graded_v5.csv.gz"      # the graded harvest, when the merge of the blind grading passes has written it
 TERM_TABLES = HERE / "harvest" / "term_tables_v5.csv"
 AMBIGUOUS_SYMBOLS = HERE / "harvest" / "ambiguous_symbols_v5.csv"
@@ -69,9 +71,9 @@ NCT = re.compile(r"^(?:NCT:)?(NCT\d{8})$")
 
 
 def read_cited_pairs() -> list[dict]:
-    """Every (gene, intervention names, record identifier) that the consolidated records, the curated additions, the graded harvest and the audit notes cite.
+    """Every (gene, intervention names, record identifier) that the consolidated records, the curated additions, the graded harvest, the audit notes and the audit exclusions cite.
 
-    A pair has a `quote` only where the quote is the business of this script: a curated addition and an audit note (the quotes of the graded rows were checked by the grading step)."""
+    A pair has a `quote` only where the quote is the business of this script: a curated addition, an audit note and an audit exclusion (the quotes of the graded rows were checked by the grading step)."""
     frames = [pd.read_csv(CONSOLIDATED, dtype=str).fillna("")]
     labels = ["consolidated"]
     if CURATED.exists():
@@ -94,6 +96,10 @@ def read_cited_pairs() -> list[dict]:
             for ident in note["records"].split(";"):
                 if ident.strip():
                     out.append({"row_id": f"audit:{position}", "gene": note["gene"], "names": [note["intervention"]], "ident": ident.strip(), "quote": note["quote"]})
+    if AUDIT_EXCLUSIONS.exists():
+        for position, exclusion in enumerate(pd.read_csv(AUDIT_EXCLUSIONS, dtype=str).fillna("").to_dict("records"), start=1):
+            if exclusion["record_id"].strip():
+                out.append({"row_id": f"exclusion:{position}", "gene": exclusion["gene"], "names": [exclusion["intervention"]], "ident": exclusion["record_id"].strip(), "quote": exclusion["quote"]})
     return out
 
 
@@ -210,7 +216,7 @@ def quote_match(quote: str, record: dict) -> str:
 
 
 def unfound_quotes(pairs: list[dict], rows: pd.DataFrame) -> list[str]:
-    """The rows (a curated addition or an audit note) whose quote is in none of the records that the row cites; a row whose records were not found is left to the check of the record itself."""
+    """The rows (a curated addition, an audit note or an audit exclusion) whose quote is in none of the records that the row cites; a row whose records were not found is left to the check of the record itself."""
     found: dict[str, list[str]] = defaultdict(list)
     for r in rows.itertuples(index=False):
         found[r.row_id].append(r.quote_in_record)
@@ -293,7 +299,7 @@ def main() -> None:
     print("records:", records["check_result"].value_counts().to_dict(), "| rows and records:", rows["check_result"].value_counts().to_dict())
     quotes = rows[rows["quote_in_record"] != ""]["quote_in_record"].value_counts().to_dict()
     problems = unfound_quotes(pairs, rows)
-    print("quotes of the curated additions and the audit notes:", quotes or "none", "|", "all found" if not problems else f"{len(problems)} not found")
+    print("quotes of the curated additions, the audit notes and the audit exclusions:", quotes or "none", "|", "all found" if not problems else f"{len(problems)} not found")
     if problems:
         raise SystemExit("\n".join(problems))
 

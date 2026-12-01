@@ -8,7 +8,7 @@ Inputs (nothing else is read, no model is run, no label block and no harvest rec
   rules       `benchmark/stack_v5/rules_v5.json`, `benchmark/results/rule_track_record_v5.csv` when it exists, `methods/curation_v5/rules_v5.py`
   safety      `shared/safety_v5/grade_v5.py` and its committed tables
   catalog     the version 3 gene catalog and rescue map (209 disease forms of 198 genes), the version 4 libraries, equivalence groups and exclusion policy
-  audit       `evidence/audit_notes_v5.csv` (the sentences of the second reading, each with its records and a verbatim quote) and `evidence/audit_exclusions_v5.csv` (evidence rows about another disease)
+  audit       `evidence/audit_notes_v5.csv` (the sentences of the second reading, each with its records and a verbatim quote) and `evidence/audit_exclusions_v5.csv` (evidence rows that their records do not bear out)
   checks      the two lists of manually checked sources, `repurposing_v4/methods/curation_v4/checked_sources_v4.csv` and `evidence/checked_sources_v5.csv`, and the result of the script
               check of every cited record, `evidence/cited_records_v5.csv.gz` and `evidence/cited_rows_check_v5.csv.gz` (`evidence/verify_cited_records_v5.py` writes them)
   scorecard   `benchmark/results/model_scorecard_blocks_C_D_v5.csv` when the one-shot run has written it
@@ -97,9 +97,10 @@ MAX_QUOTE_WORDS = 25
 MAX_NOTE_WORDS = 45       # one plain sentence of the second reading
 AUDIT_TABLES = ("lists", "avoid")      # a note is added to the caveats of a row of the lists or to the note of a row of the tried-or-avoid table
 AUDIT_NOTE_COLUMNS = ["table", "gene", "disease_form", "intervention", "text", "records", "quote", "found_by"]
-AUDIT_EXCLUSION_COLUMNS = ["gene", "record_id", "intervention", "reason", "quote"]
+AUDIT_EXCLUSION_COLUMNS = ["gene", "record_id", "intervention", "reason_type", "reason", "quote"]
+AUDIT_REASON_TYPES = ("another disease", "no gene test", "not a model of this condition", "effect not shown", "item names no drug")      # why a record does not bear out an evidence row; one word of the list for each exclusion
 AUDIT_FOUND_BY = "second reader, 1 Dec 2026"
-EXCLUDED_AFTER_AUDIT = "evidence rows set aside after the second reading (the record is about a different disease)"      # the key of the count in `evidence_rows_set_aside`
+EXCLUDED_AFTER_AUDIT = "evidence rows set aside after the second reading (the record does not bear out the row)"      # the key of the count in `evidence_rows_set_aside`
 MACHINE_PATH = re.compile(r"(?:^|[\s(])(?:/" + "Users/|/" + "home/|[A-Za-z]:\\\\)")      # a path of a machine; written in parts, so that the hygiene script does not find a path in this file
 GREEK_LETTERS = {"\u03b1": "alpha", "\u03b2": "beta", "\u03b3": "gamma", "\u03b4": "delta", "\u03ba": "kappa", "\u03bc": "mu"}      # spelled out, so that the audit files stay ASCII
 
@@ -284,7 +285,8 @@ FACT_LIMITS = {
     "approval_lookups": "Items that no library holds and whose approval was looked up by hand in ChEMBL by identifier; every other such item says that its approval was not looked up.",
     "donor_withdrawn": "Disqualified pairs of the donor module that the second reader found wrong against the entries of UniProt; they are in no table, are not promoted to a lead, and the module itself is not edited.",
     "audit_notes": "Sentences that a second reader wrote after reading the records, each stating one fact of its records; they are added to a row and change no group, level or order.",
-    "audit_exclusions": "Evidence rows that the second reader set aside because the record is about a different disease; they are counted in the rows set aside and reach no group.",
+    "audit_exclusions": "Evidence rows that the second reader set aside because the record does not bear out the row (another disease, no gene test, not a model of the condition, the effect that the row claims is not shown, or an item that names no drug); they are counted in the rows set aside and reach no group.",
+    "audit_exclusion_reasons": "Records that the second reader found not to bear out an evidence row, counted once for each record and item and by the reason; a row that cites several records has one line for each of them, so a count here can be higher than the number of rows set aside.",
     "not_placed": "Evidence that reaches no group and no avoid entry: a patient row whose scope the source leaves open, a symptom row with no study design, no-benefit rows without a typed reason, and a registered trial with no results.",
 }
 
@@ -795,25 +797,26 @@ def intervention_key(row: dict, catalog: ItemCatalog) -> str:
     return "name:" + norm_name(row["intervention_as_written"])
 
 
-def excluded_by_audit(raw: dict, ids: list[str], exclusions: list[dict]) -> int | None:
-    """The position of the audit exclusion that names this evidence row (its gene, a record that it cites and the name of its item as written, as a library holds it or as its key names it), or None."""
+def excluded_by_audit(raw: dict, ids: list[str], exclusions: list[dict]) -> list[int]:
+    """The positions of the audit exclusions that name this evidence row (its gene, a record that it cites and the name of its item as written, as a library holds it or as its key names it).
+
+    An evidence row that cites several records has one exclusion for each of them, so that every record of a row that is set aside has been read and found not to bear it out."""
     names = {fold_name(raw["intervention_as_written"]), fold_name(raw["library_name"]), fold_name(raw["item_key"][5:] if raw["item_key"].startswith("name:") else "")} - {""}
-    for position, e in enumerate(exclusions):
-        if e["gene"] == raw["gene"] and e["record_id"] in ids and fold_name(e["intervention"]) in names:
-            return position
-    return None
+    return [position for position, e in enumerate(exclusions) if e["gene"] == raw["gene"] and e["record_id"] in ids and fold_name(e["intervention"]) in names]
 
 
 def prepare_rows(frame: pd.DataFrame, units: list[Unit], catalog: ItemCatalog, exclusions: list[dict] | None = None) -> tuple[list[dict], dict]:
     """One input row of `groups_v5.assign` for every evidence row and form that it attaches to, and a count of what was set aside.
 
-    An evidence row that an audit exclusion names (the record is about another disease) is set aside and counted; an exclusion that names no row stops the build."""
+    An evidence row that audit exclusions name (its records do not bear it out) is set aside and counted once, whatever the number of its exclusions.
+    An exclusion that names no row stops the build, and so does a set-aside row that cites a record that no exclusion names: the row would take the support of that record with it."""
     by_gene: dict[str, list[Unit]] = defaultdict(list)
     for unit in units:
         by_gene[unit.gene].append(unit)
     rows: list[dict] = []
     aside: Counter = Counter()
     used_exclusions: Counter = Counter()
+    left_records: list[str] = []
     for position, raw in enumerate(frame.to_dict("records")):
         gene = raw["gene"]
         if gene not in by_gene:
@@ -822,10 +825,12 @@ def prepare_rows(frame: pd.DataFrame, units: list[Unit], catalog: ItemCatalog, e
         forms, caveat = target_forms(raw, by_gene[gene])
         ids, dropped = typed_record_ids(raw["record_ids"])
         if exclusions:
-            hit = excluded_by_audit(raw, ids, exclusions)
-            if hit is not None:
+            hits = excluded_by_audit(raw, ids, exclusions)
+            if hits:
                 aside[EXCLUDED_AFTER_AUDIT] += 1
-                used_exclusions[hit] += 1
+                used_exclusions.update(hits)
+                named = {exclusions[h]["record_id"] for h in hits}
+                left_records += [f"{gene} {raw['intervention_as_written']} {i}" for i in ids if i not in named]
                 continue
         aside["identifiers that are neither PMID nor NCT, or are retired (not cited)"] += len(dropped)
         key = intervention_key(raw, catalog)
@@ -844,6 +849,8 @@ def prepare_rows(frame: pd.DataFrame, units: list[Unit], catalog: ItemCatalog, e
     unused = [f"{e['gene']} {e['record_id']} {e['intervention']}" for position, e in enumerate(exclusions or []) if not used_exclusions[position]]
     if unused:
         raise ValueError(f"an audit exclusion that names no evidence row stops the build: {unused}")
+    if left_records:
+        raise ValueError(f"an evidence row that audit exclusions set aside cites a record that no exclusion names, so the row would take its support away: {left_records}")
     inherit_scope(rows)
     return rows, dict(aside)
 
@@ -1150,7 +1157,8 @@ def read_audit_notes(path: Path = AUDIT_NOTES, checked: dict | None = None) -> l
 
 
 def read_audit_exclusions(path: Path = AUDIT_EXCLUSIONS) -> list[dict]:
-    """The evidence rows to set aside because their record is about another disease: gene, record, item, the reason in one sentence and a quote of the record that shows it."""
+    """The evidence rows to set aside because their record does not bear them out: gene, record, item, one of the reasons of `AUDIT_REASON_TYPES`, the reason in one plain sentence of at most
+    45 words and a quote of at most 25 words of the record that shows it. A problem stops the build with every problem named."""
     frame = pd.read_csv(path, dtype=str, keep_default_na=False)
     if list(frame.columns) != AUDIT_EXCLUSION_COLUMNS:
         raise ValueError(f"{Path(path).name} must have the columns {AUDIT_EXCLUSION_COLUMNS}, it has {list(frame.columns)}")
@@ -1161,9 +1169,15 @@ def read_audit_exclusions(path: Path = AUDIT_EXCLUSIONS) -> list[dict]:
         problems += [f"{where}: `{c}` is empty" for c in AUDIT_EXCLUSION_COLUMNS if not r[c]]
         if typed_record_ids(r["record_id"])[0] != [r["record_id"]]:
             problems.append(f"{where}: `record_id` must be PMID:digits or NCT:NCTdigits")
+        if r["reason_type"] and r["reason_type"] not in AUDIT_REASON_TYPES:
+            problems.append(f"{where}: `reason_type` must be one of {AUDIT_REASON_TYPES}")
+        if r["reason"] and (words(r["reason"]) > MAX_NOTE_WORDS or not re.fullmatch(r"[A-Z].*\.", r["reason"]) or re.search(r"[a-z)%0-9][.!?] [A-Z]", r["reason"][:-1])):
+            problems.append(f"{where}: `reason` must be one sentence of at most {MAX_NOTE_WORDS} words that starts with a capital and ends with a full stop")
         if words(r["quote"]) > MAX_QUOTE_WORDS:
             problems.append(f"{where}: the quote has {words(r['quote'])} words, at most {MAX_QUOTE_WORDS}")
         out.append(dict(r))
+    repeated = [k for k, n in Counter((e["gene"], e["record_id"], fold_name(e["intervention"])) for e in out).items() if n > 1]
+    problems += [f"an exclusion is written twice: {k}" for k in repeated]
     if problems:
         raise ValueError("the audit exclusions break a rule: " + "; ".join(problems[:12]))
     return out
@@ -1698,7 +1712,7 @@ def build_tables(ctx: Context, evidence: pd.DataFrame, evidence_sources: list[di
     avoid = avoid.assign(_u=[unit_order[(g, f)] for g, f in zip(avoid["gene"], avoid["disease_form"])]).sort_values(["_u", "intervention"]).drop(columns="_u").reset_index(drop=True)
     result = Result(lists, avoid, gene_summary(units, lists, avoid), load_scorecard() if scorecard is None else scorecard, sources_table(lists, avoid, ctx, cites), {}, "",
                     pairs=pairs, left_out=left_out, citations=cites, excluded=sorted(excluded, key=lambda e: (e["reason"], e["gene"], e["track"], e["item"], e["library_id"])),
-                    hidden_for_gain_of_function=sorted({(c["gene"], c["form"], ctx.catalog.name_of(c["tid"], c["lib_name"])) for c in hidden}), audit_applied=audit_applied, audit_used=audit.used, audit_exclusions=[{k: e[k] for k in ("gene", "record_id", "intervention")} for e in audit.exclusions])
+                    hidden_for_gain_of_function=sorted({(c["gene"], c["form"], ctx.catalog.name_of(c["tid"], c["lib_name"])) for c in hidden}), audit_applied=audit_applied, audit_used=audit.used, audit_exclusions=[{k: e[k] for k in ("gene", "record_id", "intervention", "reason_type")} for e in audit.exclusions])
     flagged = {"from_curated_truth_set": int((evidence["from_curated_truth_set"] == "True").sum()), "matches_curated_truth_pair": int((evidence["matches_curated_truth_pair"] == "True").sum())}
     result.facts = build_facts(ctx, result, evidence_sources, accounting, aside, unplaced, flagged, distinct)
     result.notes = render_notes(result)
@@ -1765,6 +1779,7 @@ def build_facts(ctx: Context, result: Result, evidence_sources: list[dict], acco
             "donor_avoids_withdrawn": fact([{k: w[k] for k in ("gene", "item", "reason", "finding", "records_checked", "withdrawn")} for w in DONOR_AVOIDS_WITHDRAWN], "donor_withdrawn"),
             "audit_notes_applied": fact(dict(sorted(result.audit_applied.items())), "audit_notes"),
             "audit_exclusions": fact(result.audit_exclusions, "audit_exclusions"),
+            "audit_exclusions_by_reason": fact(dict(sorted(Counter(e["reason_type"] for e in result.audit_exclusions).items())), "audit_exclusion_reasons"),
             "evidence_pairs_not_placed": fact(unplaced, "not_placed"),
             "evidence_rows_flagged_curated": fact(flagged or {}, "curated"),
             "names_made_distinct": fact(distinct, "distinct"),
@@ -1861,8 +1876,13 @@ Each choice is the more conservative reading.
     The audit notes (`evidence/audit_notes_v5.csv`) are sentences of at most 45 words, each with its records in brackets and a quote that the citation check found in one of them.
     A note is added to the caveats of one row of the lists or to the note of one row of the tried-or-avoid table, and its records are added to the records of the row.
     A note that matches no row, or whose sentence the row already carries, stops the build, and so does a record that is on no checked list.
-    The audit exclusions (`evidence/audit_exclusions_v5.csv`) name an evidence row whose record is about a different disease, and the builder sets that row aside and counts it.
-    A note or an exclusion changes no group, level, order or score.
+    The audit exclusions (`evidence/audit_exclusions_v5.csv`) name an evidence row that its record does not bear out.
+    Each has one of five reasons: the record is about another disease, no gene test is reported, it is not a model of this condition, it does not show the effect that the row claims, or the item names no drug.
+    Each also has a sentence in plain words and a quote that the citation check found in the record.
+    The builder sets such a row aside and counts it, and it stops when an exclusion names no row.
+    A row that cites several records is set aside only when an exclusion names each of them.
+    A set-aside row reaches no group, and a predicted lead for its item, which an evidence row in a group would have hidden, can then be shown in group 3.
+    A note or an exclusion changes no group, level, order or score of the rows that stay.
 18. The second reading withdrew one disqualified pair of the donor module, N-acetylglucosamine for `GNPNAT1`, after reading the entries of UniProt.
     The module puts a gene on the route of a sugar when a phosphate of the sugar is among the participants of one of its reactions, and `GNPNAT1` only makes that phosphate.
     The sugar is phosphorylated by N-acetylglucosamine kinase to the product of `GNPNAT1`, so it enters below the step of the gene.
