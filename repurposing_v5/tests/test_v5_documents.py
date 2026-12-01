@@ -23,7 +23,7 @@ for _folder in (V5 / "evidence" / "grading",):
 import summarize_grading_v5 as G  # noqa: E402
 
 DOCUMENTS = ("README.md", "METHODS.md", "TABLES.md", "CHANGES_FROM_V4.md", "KNOWN_DEFECTS.md")
-NOTES = ("evidence/grading/MERGE_NOTES_V5.md", "benchmark/POST_FREEZE_LOG_V5.md", "benchmark/results/SIDE_ANALYSES_V5.md")
+NOTES = ("evidence/grading/MERGE_NOTES_V5.md", "benchmark/POST_FREEZE_LOG_V5.md", "benchmark/results/SIDE_ANALYSES_V5.md", "benchmark/results/CDG_LITERATURE_TEST_V5.md")
 LONG_DASH = chr(0x2014)
 BOUNDARY = re.compile(r"(?<![A-Za-z]\.[a-z])(?<!e\.g)(?<!i\.e)(?<!vs)[.!?][\"')\]]*\s+(?=[A-Z`(\"])")
 
@@ -205,3 +205,44 @@ def test_the_figures_of_the_changes_from_version_4_are_those_of_the_tables_of_ve
     d, n = pick.loc["drug"], pick.loc["nutrient"]
     says("CHANGES_FROM_V4.md", f"the difference of the average position of a true treatment is {float(d['mean_difference']):+.3f} on the drug track "
                                f"(interval from {float(d['interval_low']):+.3f} to {float(d['interval_high']):+.3f}) and {float(n['mean_difference']):+.3f} on the nutrient track")
+
+
+def test_the_figures_of_the_literature_test_in_the_methods_are_those_of_its_tables_and_report():
+    folder = V5 / "benchmark" / "results" / "cdg_literature"
+    family = pd.read_csv(folder / "family_test_v5.csv", dtype=str, keep_default_na=False).set_index("family")
+    report = text_of("benchmark/results/CDG_LITERATURE_TEST_V5.md")
+    f = {name: {k: float(v) if "." in v else int(v) for k, v in family.loc[name].items() if re.fullmatch(r"-?\d+(\.\d+)?", v)} for name in ("supply", "reduce", "direct", "indirect")}
+    assert all(family.loc[name, "verdict"] == "not confirmed" for name in f), "no family is confirmed"
+    parts = [f"{f[n]['leads_with_evidence']} of {f[n]['leads']} " for n in f]
+    says("METHODS.md", "No family was confirmed.")
+    says("METHODS.md", f"The supply family had evidence for {parts[0]}leads against {f['supply']['controls_with_evidence']} of {f['supply']['controls']:,} control pairs, "
+                       f"the reduce family for {f['reduce']['leads_with_evidence']} of {f['reduce']['leads']} against {f['reduce']['controls_with_evidence']} of {f['reduce']['controls']:,}, "
+                       f"the direct family for {f['direct']['leads_with_evidence']} of {f['direct']['leads']} against {f['direct']['controls_with_evidence']} of {f['direct']['controls']:,}, "
+                       f"and the indirect family for {f['indirect']['leads_with_evidence']} of {f['indirect']['leads']} against {f['indirect']['controls_with_evidence']} of {f['indirect']['controls']:,}.")
+    biggest = max(f[n]["risk_difference"] for n in f)
+    assert biggest < 0.10
+    says("METHODS.md", f"The largest difference in the shares is {biggest}, far below 0.10.")
+    holds = re.search(r"holds (\d+) pairs of a gene and an item that qualify as evidence and are not curated, on (\d+) genes\.\s+Only (\d+) of those pairs carry a library identifier", flat(report))
+    lead = re.search(r"(\d+) of the matchable pairs are a lead of some family", flat(report))
+    assert holds and lead
+    says("METHODS.md", f"the graded literature holds {holds.group(1)} pairs of a gene and an item that count as evidence and are not curated, only {holds.group(3)} of them carry a library identifier that a lead can match, "
+                       f"and {lead.group(1)} of those {holds.group(3)} are a lead of a family.")
+    says("KNOWN_DEFECTS.md", f"of the {holds.group(1)} pairs of a gene and an item that the graded literature counts as evidence and that are not curated, only {holds.group(3)} carry a library identifier, "
+                             f"and {lead.group(1)} of those are a lead of a family.")
+    more = re.search(r"(\d+) of the others name a drug or a nutrient that the exact-name mapping did not find", flat(report))
+    says("KNOWN_DEFECTS.md", f"A further {more.group(1)} pairs name an approved drug or a nutrient that the exact-name mapping did not find in a library.")
+    genes = re.search(r"(\d+) of (\d+) of them do, against (\d+) of (\d+) of the other harvested genes", flat(report))
+    says("KNOWN_DEFECTS.md", f"{genes.group(1)} of {genes.group(2)} of them have evidence on some item, against {genes.group(3)} of {genes.group(4)} of the other harvested genes.")
+    retro = re.search(r"Of the (\d+) items of the curated positive treatments, (\d+) are in a library of a track, (\d+) are leads, (\d+) are above the bar and (\d+) are shown", flat(report))
+    donor = re.search(r"(\d+) of the (\d+) items that are shown are shown only through donor loading", flat(report))
+    assert retro and donor and donor.group(2) == retro.group(5)
+    says("METHODS.md", f"Of the {retro.group(1)} items of those treatments, {retro.group(2)} are in a library of a track, {retro.group(3)} are leads of some rule, {retro.group(4)} are above the bar and {retro.group(5)} are shown, "
+                       f"and {donor.group(1)} of the {donor.group(2)} shown items are shown only through donor loading, a layer that was drawn from the curated successes.")
+    says("KNOWN_DEFECTS.md", "Two of the three known treatments that the lists show as predictions are shown through donor loading (re-derived).")
+    assert donor.group(1) == "2" and retro.group(5) == "3"
+    changed = re.findall(r"^- (T\d+) [A-Z0-9]+ [^\n]*left out: [^\n]*shown no to yes", report, flags=re.M)
+    assert len(changed) == 2, "two curated items change their display status when the sugars are left out"
+    stable = re.search(r"(\d+) of the (\d+) leads have a best rule above the bar in at least 95 percent of the resamples", flat(report))
+    least = re.search(r"The least steady lead is ([A-Z]+) on ([A-Z0-9]+) \(drug track, rule \w+\), above the bar in ([\d.]+) percent of the resamples", flat(report))
+    says("METHODS.md", f"{stable.group(1)} of the {stable.group(2)} shown leads that have a rule record keep their best rule above the bar in at least 95 percent of the resamples, "
+                       f"and the least steady is {least.group(1).lower()} on `{least.group(2)}`, above the bar in {least.group(3)} percent.")

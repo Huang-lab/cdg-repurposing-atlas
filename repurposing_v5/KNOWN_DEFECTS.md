@@ -56,34 +56,48 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 15. The choice between rankers was made on the development and block B labels (nested cross-validation, five seeds).
     The ranker with two fitted weights per rule is 0.004 higher on the drug track, which is inside the noise, and it does not reach the safety floor, so the ranker without a fitted weight stays.
 
+16. The CDG literature test cannot tell whether a family of rules works (re-derived).
+    No family was confirmed, and the test has almost nothing to compare: of the 282 pairs of a gene and an item that the graded literature counts as evidence and that are not curated, only 85 carry a library identifier, and 2 of those are a lead of a family.
+    A further 55 pairs name an approved drug or a nutrient that the exact-name mapping did not find in a library.
+    The genes that carry a lead are also the better studied ones: 73 of 129 of them have evidence on some item, against 26 of 61 of the other harvested genes.
+    The report is `benchmark/results/CDG_LITERATURE_TEST_V5.md`, and it is a description and never a blind test.
+17. The ranker scores a ChEMBL parent, so mannose, galactose and glucose are one lead (re-derived).
+    The lead that stands for mannose on `MPI` and for galactose on `PGM1` is listed as glucose, which the display rule hides as a generic metabolite, and the known wrong lead of mannose for `PMM2` is a first lead of the drug track in the same way.
+    When the sugars are taken out of the training labels the hiding turns off, so the display rule is fragile.
+18. Two of the three known treatments that the lists show as predictions are shown through donor loading (re-derived).
+    Donor loading was drawn from the curated successes (galactose for `SLC35A2`, fucose for `SLC35C1`), so the ranker did not find those two.
+19. The harvest found no record for 8 genes (re-derived).
+    They are `ALG5`, `ATP6V1E1`, `B4GAT1`, `C18orf32`, `OSTC`, `TGDS`, `VPS51` and `VPS53`, each with an ambiguous symbol that was searched only together with its protein and disease names.
+    Neither PubMed nor the trial registry answered that query with a record, so the lists of these genes can only hold predictions, and a missing record may mean that the query was too narrow.
+
 ## The evidence layer
 
-16. Evidence levels come from titles, abstracts and trial records read by model graders under a fixed rubric.
+20. Evidence levels come from titles, abstracts and trial records read by model graders under a fixed rubric.
     Full texts are not read, so evidence that only a full text shows is not detected.
     Every row that a grader gave a level of E3 or higher, and every negative row, is read again by a second grader, and disagreements go to a third.
-17. The graders are agents that were given a folder with the brief, one batch and the checker, and were told to open nothing else.
+21. The graders are agents that were given a folder with the brief, one batch and the checker, and were told to open nothing else.
     The harness cannot stop an agent from opening other files, so the blindness of a grader rests on that instruction and on the batches, which hold no lead.
     A few graders listed the folder of their output once and saw only the names of other batch files, and none opened a file outside its kit.
-18. The rubric has no kind for surgery, organ transplantation, devices or exercise.
+22. The rubric has no kind for surgery, organ transplantation, devices or exercise.
     A record whose only intervention is of that kind got no row, or a loosely coded one (one grader coded a liver transplantation as a cell therapy), so such treatments are under-counted.
-19. Graders differ at the boundary of a laboratory model.
+23. Graders differ at the boundary of a laboratory model.
     Some count a rescue by the wild-type gene in patient cells as a treatment (E3) and some treat it as an assay and write no row.
     The second pass reads every record with an E3 row or a negative row and the third reads disagreements, which reduces the difference and does not remove it.
-20. A check of every cited record shows that the identifier resolves, that the record is not retracted and that its title or abstract names the gene or its disorder.
+24. A check of every cited record shows that the identifier resolves, that the record is not retracted and that its title or abstract names the gene or its disorder.
     It does not show that the record says what a row claims, and the tables say so.
-21. A symbol with other meanings (`CAD`, `GLS`, `PIGS` and others) is searched only with its protein or disease names, by a rule that was measured and not chosen by hand.
+25. A symbol with other meanings (`CAD`, `GLS`, `PIGS` and others) is searched only with its protein or disease names, by a rule that was measured and not chosen by hand.
     A record counted by the gene name only can still concern another form of the disease (records on recessive glycogen storage disease type Ib are counted under the dominant form of `SLC37A4`), and the row carries that warning.
 
-22. The harvest reads a bounded number of records per gene and form (re-derived).
+26. The harvest reads a bounded number of records per gene and form (re-derived).
     PubMed gave the first 150 hits of a query by relevance, and the harvest kept the first 40 and every clinical trial, randomized trial, case report or review among them, at most 100 records; the registry gave the first 50 studies.
     A relevant paper that ranks lower, or that uses other names, is not read.
     Of the 198 genes, 112 have at least one graded row and 86 have none, which can mean that nothing was studied or that the harvest missed it.
     An example is `GNE`: the registry record of the international phase 3 trial of aceneuramic acid (`NCT02377921`) is in the harvest, and its published report is not, so the row of aceneuramic acid does not show what that trial found.
     The owner should read that trial before relying on the row.
-23. Items that no library holds cannot be graded for safety (re-derived).
+27. Items that no library holds cannot be graded for safety (re-derived).
     Of the 698 graded rows, 290 name an item that no library holds by its exact name (a diet, a class of drugs, a biologic, the code of an investigational product), and 116 name one of the 17 concepts of the curated table.
     Such an item has no safety grade, and the row says that no grade could be built and that the item is unreviewed.
-24. Names are pooled by two small curated tables, and they hold only what the builder could see (re-derived).
+28. Names are pooled by two small curated tables, and they hold only what the builder could see (re-derived).
     The table of aliases has 41 lines (a synonym of a compound that a library holds), and the table of concepts has 199 names in 17 concepts (a measure that no library holds as one item, such as the diet of galactosemia or a stem cell transplantation).
     The builder curated both tables after reading the rows, and the owner has not yet read them (entry 8 of `benchmark/POST_FREEZE_LOG_V5.md`).
     A synonym that neither table lists stays a separate row of the same gene, and the match is by exact text, so a plural, a hyphen or a word order that the tables do not list keeps two rows apart.
@@ -91,38 +105,38 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 
 ## The lists
 
-25. A stronger benefit keeps its group when a weaker record reports harm or no benefit (re-derived).
+29. A stronger benefit keeps its group when a weaker record reports harm or no benefit (re-derived).
     The rule was written for the curated records and did not fit the graded evidence, and the owner approved the change on 1 Dec 2026 (entry 7 of the log).
     The order of strength (a trial with results, then a cohort or a guideline, then a report of patients, then a laboratory model) is a judgment that was fixed after the graded evidence was seen.
     It changed exactly one row of the lists: mannose for `MPI-CDG` stays in group 1 with the note "harm or no benefit also reported".
-26. A conflict is its own state, and 13 pairs are in it (re-derived).
+30. A conflict is its own state, and 13 pairs are in it (re-derived).
     A pair is a conflict when its strongest typed negative record is at least as strong as its benefit, and the tried-or-avoid row says what that strongest record is.
     A conflict can be one case report against another, so it does not mean that the treatment is known not to work.
-27. Seven rows of groups 1 and 2 have no stored record number, and three rows cite a flagged record (re-derived).
+31. Seven rows of groups 1 and 2 have no stored record number, and three rows cite a flagged record (re-derived).
     The seven rows (3 in group 1 and 4 in group 2) rest on curated entries of version 3 that cite no PubMed or trial number, and each says so.
     Three rows (`GFPT1` with D-galactose and with D-glucosamine, and `GFUS` with L-fucose) cite a record that an earlier round attached and whose title or abstract does not name the gene or its disorder; each carries a warning.
-28. Five genes have two forms in the rescue map and graded rows, and the records of their forms were separated by hand (re-derived).
+32. Five genes have two forms in the rescue map and graded rows, and the records of their forms were separated by hand (re-derived).
     The five genes are `COG4`, `DHDDS`, `GNE`, `NUS1` and `SLC37A4`, and the packets of the two forms of each held the same records.
     The builder assigned 38 records to a form by words that the records say (for example "biallelic", "de novo", "GNE myopathy"), and a test checks that each phrase is in its record.
     A record that is not in the table is kept once with no form and shown under every form with a warning; no second person has read the table.
-29. Group 2 mixes kinds of rescue (re-derived).
+33. Group 2 mixes kinds of rescue (re-derived).
     The 114 rows of group 2 are the treatments that worked in a laboratory model of the condition, and they include drugs, nutrients, gene transfer and the removal of a harmful pathway, all at the level E3.
     Their order is the level, the design, the score of the ranker and the name, and not how likely an idea is to reach patients.
-30. The safety grade hardly separates the rows of group 1 (re-derived).
+34. The safety grade hardly separates the rows of group 1 (re-derived).
     Of the 46 rows of group 1, 45 are grade S3 (caution) and 1 is S2, because a missing label or intake reference counts as caution, and 23 of them have no grade at all because their item is in no library.
     The grade never reorders groups 1 and 2, so it is a warning on each row and not a ranking of the treatments.
 
 ## The safety layer
 
-31. A grade is made from structured public data only: the US labels of single-substance products (openFDA), boxed warnings (ChEMBL), the FDA ranking of liver injury, a class table, intake limits of nutrients and the organs that a gene and form involve in the Human Phenotype Ontology.
+35. A grade is made from structured public data only: the US labels of single-substance products (openFDA), boxed warnings (ChEMBL), the FDA ranking of liver injury, a class table, intake limits of nutrients and the organs that a gene and form involve in the Human Phenotype Ontology.
     A missing label or intake reference counts as caution and never as "no warning".
     A grade summarizes label-level information from the United States, implies no dose and is not a clinical assessment.
 
 ## Process
 
-32. A few files of the freeze record changed after the freeze, and each change is declared in `benchmark/POST_FREEZE_LOG_V5.md` with its reason and what it cannot affect.
+36. A few files of the freeze record changed after the freeze, and each change is declared in `benchmark/POST_FREEZE_LOG_V5.md` with its reason and what it cannot affect.
     The file that decides which group a pair is in (`atlas_v5/groups_v5.py`) changed once, with the approval of the owner (entry 7), and is on the list of files that may change.
     A test keeps every file that defines a model, a score, a label, a rule or the order of a list exactly as the freeze recorded it.
-33. The table of the protocol that lists who may read block D names the block D builder and the scoring runner, while its section 7 asks for side analyses after the scoring.
+37. The table of the protocol that lists who may read block D names the block D builder and the scoring runner, while its section 7 asks for side analyses after the scoring.
     The two modules that make them read block D only after the scoring marker exists, and the log records the clarification.
-34. The explorer is checked in headless Chrome at two widths and two themes (484 checks) and not in other browsers.
+38. The explorer is checked in headless Chrome at two widths and two themes (484 checks) and not in other browsers.

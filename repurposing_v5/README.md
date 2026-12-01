@@ -18,6 +18,7 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 - Every row carries its study design, its level of evidence (E0 to E5), checked sources with a quote, a safety grade with its reasons, and the sentence that it is a hypothesis for the bench.
 - The ranker of predicted leads was tested once on metabolic diseases that it had never seen (block D), and it did not pass its registered test (`METHODS.md`, section 8).
   The strength of this version is the evidence layer, and the predictions are a short list of leads with a stated past record.
+  A second check on the CDG literature did not confirm any family of rules either, and it has almost nothing to compare (`METHODS.md`, section 9).
 - Versions 3 and 4 are archives.
   What changed, and what it did to the results, is in [`CHANGES_FROM_V4.md`](CHANGES_FROM_V4.md).
 

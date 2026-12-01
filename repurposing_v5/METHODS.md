@@ -195,6 +195,22 @@ Of the 46 rows of group 1, 45 have the safety grade S3 (caution) and 1 has S2, b
 Every one of the 12 treatments that the project curated is in group 1 or group 2.
 That check carries no weight as a test, because the curated treatments are among the inputs of the evidence layer.
 
+### The literature test and the retrodiction
+
+The protocol asked the graded literature one more question: do the leads of a family of rules have more evidence on the CDG genes than the same items have on other CDG genes?
+The question was fixed before the graded literature was read, and the answer is a description and never a blind test, because some rules were written after a known CDG answer was seen.
+A family is confirmed when the share of its leads with evidence in a model or in patients is at least 0.10 higher than the share of its controls and a one-sided exact test gives p below 0.05.
+No family was confirmed.
+The supply family had evidence for 1 of 140 leads against 6 of 8,595 control pairs, the reduce family for 0 of 202 against 5 of 13,286, the direct family for 0 of 35 against 1 of 2,053, and the indirect family for 1 of 156 against 2 of 3,642.
+The largest difference in the shares is 0.0064, far below 0.10.
+The test says almost nothing for or against a family, because it has almost nothing to compare: the graded literature holds 282 pairs of a gene and an item that count as evidence and are not curated, only 85 of them carry a library identifier that a lead can match, and 2 of those 85 are a lead of a family.
+The retrodiction asks whether the frozen ranker would have listed the curated treatments that are positive.
+Of the 22 items of those treatments, 19 are in a library of a track, 10 are leads of some rule, 3 are above the bar and 3 are shown, and 2 of the 3 shown items are shown only through donor loading, a layer that was drawn from the curated successes.
+The ranker scores a ChEMBL parent, so mannose, galactose and glucose are one lead, and the lead for mannose on `MPI` is listed as glucose, which the display rule hides as a generic metabolite.
+Taking a whole family of treatments out of the training labels changes the status of two items only (mannose for `MPI` and galactose for `PGM1`, which would be shown), and it cannot change which rules fire.
+Resampling the training groups of diseases 1,000 times, 12 of the 36 shown leads that have a rule record keep their best rule above the bar in at least 95 percent of the resamples, and the least steady is haloprogin on `GALE`, above the bar in 83.3 percent.
+The report, with the definitions, the sensitivity rows and the table of every curated treatment, is `benchmark/results/CDG_LITERATURE_TEST_V5.md`.
+
 ## 10 The safety layer
 
 Every row gets a grade from structured public data only, by fixed rules, and no safety sentence is written by a model.
