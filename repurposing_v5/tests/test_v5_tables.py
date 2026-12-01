@@ -1201,6 +1201,31 @@ def test_the_curated_pairs_are_in_the_tried_or_avoid_table_and_in_no_main_list_a
         assert lists[(lists["gene"] == gene) & lists["intervention"].str.casefold().str.contains("restrict|reduced|eliminat")]["group"].isin(["1", "2"]).any(), f"{gene}: the restriction diet is a treatment"
 
 
+def test_a_tried_or_avoid_row_that_cites_no_record_rests_on_the_donor_module_or_says_that_no_record_is_stored(tables):
+    avoid = tables["avoid"]
+    none = avoid[avoid["evidence_records"] == ""]
+    donor_phrases = ("donor-loading idea", "lies on the route", "is a catalytically inactive paralog", "is restricted in this deficiency", "is not expected to help")
+    for row in none.itertuples(index=False):
+        assert "No PubMed or trial number is stored" in row.note or any(p in row.note for p in donor_phrases), f"{row.gene} {row.intervention}: no record and no reason"
+    piga = avoid[(avoid["gene"] == "PIGA") & (avoid["intervention"] == "quetiapine")]
+    assert len(piga) == 1 and "No PubMed or trial number is stored" in piga.iloc[0]["note"], "a conflict between two curated entries of version 3 says that no record is stored"
+
+
+def test_a_negative_note_says_whether_the_strongest_negative_record_is_from_patients_or_from_a_model(tables):
+    assert B.negative_level("trial with results") == B.negative_level("case report or small series") == "patients"
+    assert B.negative_level("patient cells or disease model") == "model" and B.negative_level("mechanism only") == B.negative_level("review or hypothesis") == B.negative_level("") == "weak"
+    rows = [{"design": "patient cells or disease model", "negative_evidence_type": "harm", "direction": "harm"}, {"design": "mechanism only", "negative_evidence_type": "documented mechanistic reason", "direction": "no benefit"}]
+    assert B.strongest_negative(rows)["design"] == "patient cells or disease model" and B.strongest_negative([{"design": "trial with results", "negative_evidence_type": "none", "direction": "benefit"}]) is None
+    tie = [{"design": "case report or small series", "negative_evidence_type": "documented mechanistic reason", "direction": "no benefit"}, {"design": "case report or small series", "negative_evidence_type": "harm", "direction": "harm"}]
+    assert B.strongest_negative(tie)["negative_evidence_type"] == "harm", "the more serious kind wins a tie"
+    assert B.strongest_against(rows) == "The strongest record against it is a laboratory model, which reports harm." and B.strongest_against([]) == ""
+    avoid = tables["avoid"]
+    tamoxifen = avoid[(avoid["gene"] == "FKRP") & (avoid["intervention"] == "tamoxifen")].iloc[0]
+    assert tamoxifen["note"] == "A record reports harm from tamoxifen in a laboratory model of FKRP-CDG.", "harm seen in a model is not worded as harm in patients"
+    mpi = avoid[(avoid["gene"] == "MPI") & (avoid["intervention"] == "intravenous mannose")].iloc[0]
+    assert mpi["note"] == "A record reports harm from intravenous mannose in patients with MPI-CDG."
+
+
 HORMONE_LEADS = {"dehydroepiandrosterone", "progesterone", "4-androstene-3,17-dione", "5-alpha-dihydrotestosterone", "5alpha-androstane-3,17-dione", "testosterone"}
 
 

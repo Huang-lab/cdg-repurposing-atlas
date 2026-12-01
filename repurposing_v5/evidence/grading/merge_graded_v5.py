@@ -375,7 +375,7 @@ def strip_qualifiers(name: str) -> str:
 
 
 def load_aliases(path: Path = ALIASES_FILE) -> dict[str, str]:
-    """The exact synonyms that the owner curated: a normalised alias and the library name that it stands for."""
+    """The exact synonyms that the builder curated (and that the owner has still to read): a normalised alias and the library name that it stands for."""
     if not path.exists():
         return {}
     frame = pd.read_csv(path, dtype=str, keep_default_na=False)
@@ -389,7 +389,7 @@ def is_generic(intervention: str) -> bool:
 
 
 def load_concepts(path: Path = CONCEPTS_FILE) -> dict[str, str]:
-    """The measures that records name in several ways and that the owner curated into one: a normalised name and the name of the concept that it stands for (a diet, the ion of a metal,
+    """The measures that records name in several ways and that the builder curated into one (the owner has still to read them): a normalised name and the name of the concept that it stands for (a diet, the ion of a metal,
     a procedure, a class of drugs, a gene transfer).  An alias of the table above stands for a compound that a library holds; a concept is something that no library holds as one item."""
     if not path.exists():
         return {}
@@ -567,7 +567,7 @@ FORM_BASIS_UNRESOLVED = "the record does not say which form"
 
 
 def load_form_assignments(path: Path = FORM_ASSIGNMENTS_FILE) -> dict[tuple[str, str], tuple[str, str]]:
-    """(gene, record) -> (form class, the phrase of the record that says it), from the table that the owner curated for the genes that have two forms."""
+    """(gene, record) -> (form class, the phrase of the record that says it), from the table that the builder curated for the genes that have two forms (the owner has still to read it)."""
     if not path.exists():
         return {}
     frame = pd.read_csv(path, dtype=str, keep_default_na=False)

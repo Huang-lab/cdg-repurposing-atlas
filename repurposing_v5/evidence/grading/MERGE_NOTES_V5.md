@@ -80,7 +80,7 @@ An item maps to the version 4 libraries with `map_item` of the consolidation, wh
 Those aliases serve the mapping of names only, as in the consolidation, and no curated row is read as evidence here.
 The step tries each name that the grader listed, in this order: the name as written, the text outside its brackets, the words inside them, then the next name after a semicolon.
 After those names it tries each of them without the words of a dose form or of a way of giving at its start and its end (supplementation, therapy, treatment, oral, high-dose, extended-release, tablets and a few more), so that "oral mannose" and "high-dose pyridoxine" reach mannose and pyridoxine.
-A name that still reaches no library is looked up in `evidence/graded_name_aliases_v5.csv`, a short table of exact synonyms that the owner curated (an abbreviation, a chemical name, a salt or an ion of the same compound), and the target of an alias must itself reach a library item, which a test checks.
+A name that still reaches no library is looked up in `evidence/graded_name_aliases_v5.csv`, a short table of exact synonyms that the builder curated and the owner has still to read (an abbreviation, a chemical name, a salt or an ion of the same compound), and the target of an alias must itself reach a library item, which a test checks.
 A class (corticosteroids, bisphosphonates, cholinesterase inhibitors), a diet, a gene or cell therapy and a biologic that no library holds are not aliased.
 The names of one such measure are pooled by the table of concepts that follows, and a name that is in neither table stays unmapped.
 The first name that reaches a library identifier or an equivalence group wins, and `mapping_basis` says which one when it is not the first name.
@@ -105,7 +105,7 @@ When a part reaches no library, `combination_components` stays empty, so that th
 ### The two forms of a gene
 
 The five genes that have two forms in the rescue map and graded rows (`COG4`, `DHDDS`, `GNE`, `NUS1`, `SLC37A4`) have the same names for both forms, so the packets of the two forms held the same records and the graders wrote the same rows twice.
-`evidence/graded_form_assignments_v5.csv` is a table that the owner curated: for a gene and a record it gives the form that the record is about (recessive or dominant) and the words of the record that say so (for example "biallelic", "de novo", "Saul-Wilson", "GNE myopathy", "glycogen storage disease type Ib").
+`evidence/graded_form_assignments_v5.csv` is a table that the builder curated and the owner has still to read: for a gene and a record it gives the form that the record is about (recessive or dominant) and the words of the record that say so (for example "biallelic", "de novo", "Saul-Wilson", "GNE myopathy", "glycogen storage disease type Ib").
 A test checks that every phrase is in the text of its record.
 A record in the table keeps the rows of its form only; a record that is not in the table says nothing about the form, so it is kept once, with no form, and the builder shows it under every form of the gene with the warning that the source does not say which form it means.
 A gene with one form is not touched.
@@ -140,7 +140,7 @@ A gene with one form is not touched.
 - The agreement of two graders does not make a row true, and the third grader sees the two earlier sets by design.
 - A name that no library holds exactly (a class, a diet, a gene therapy, a salt that the libraries spell differently) stays unmapped, so the builder gives it no safety grade and cannot pool it with a library item of the same compound.
 - A concept has no library item either, so it has no safety grade, and its row says that no grade could be built.
-- The two tables of names hold what the owner could see in the rows of this version, and a name of a later round that they do not hold stays a separate item until a line is added.
+- The two tables of names hold what the builder could see in the rows of this version, and a name of a later round that they do not hold stays a separate item until a line is added.
 - Every row is evidence about a treatment idea and never a recommendation.
 
 ## 8 How to run it

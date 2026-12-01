@@ -159,6 +159,42 @@ The check does not show that a record says what a row claims, and the tables say
 Only harm, futility in a controlled trial and a documented mechanistic reason move a pair to the tried-or-avoid table.
 Non-response in some patients and no effect on one organ are notes on the row, and conflicting evidence is its own state.
 
+### What the grading produced
+
+The first pass read 3,989 records in 70 batches and wrote 716 rows that passed the hard checks; one more row was demoted to a mention and none was dropped.
+579 of the records have a row, and the other 3,410 say nothing about an intervention.
+The second pass read the 493 records that had a row at level E3 or higher or a negative row, and the third pass read the 102 records on which the first two passes disagreed.
+The calibration gate passed: all 8 positive pairs reached E4 or higher and all 8 nonsense pairs stayed at E1 or lower.
+Where the passes agree on an intervention, its direction and its type of negative evidence, the row of the first pass is taken, with the lower level when the levels differ by one step.
+Where they disagree, the row of the third pass is taken if one of the others supports it, and a row that nobody supports becomes a mention.
+The merged table has 698 rows for 112 genes and 509 records, 527 of them at level E3 or higher and 93 with a typed negative.
+The graders are agents that were told to read only their batch, and a few listed the folder of their output once and saw only file names (`KNOWN_DEFECTS.md`).
+The table is `evidence/evidence_graded_v5.csv.gz`, the rules of the merge are in `evidence/grading/MERGE_NOTES_V5.md`, and the counts of the run are in `evidence/grading/grading_run_summary_v5.json`.
+
+### From rows to the groups of a list
+
+Rows are pooled by gene, disease form and item.
+An item is a library item, a group of equivalent library items, a concept, or the name that the grader wrote.
+A concept is a measure that records name in several ways and that no library holds as one item: the diet of galactosemia, the diet of hereditary fructose intolerance, the ion of magnesium, a stem cell transplantation, G-CSF and a few classes of drugs.
+Two small tables, curated by the builder and not yet read by the owner, pool the synonyms (`evidence/graded_name_aliases_v5.csv` and `evidence/graded_concepts_v5.csv`), and a name that says no measure ("dietary measures") is general care and is counted by no group.
+A pair is in group 1 when it has benefit in patients (a guideline, a trial with results, a cohort of five or more, or a case report) aimed at the cause, in group 2 when its best benefit is a laboratory model, and in the symptom block when the benefit in patients is aimed at a symptom.
+A direction of "mixed" counts as a benefit and the row carries a note.
+A pair with typed negative evidence goes to the tried-or-avoid table, except when its benefit is the stronger evidence.
+The order of strength is a trial with results, then a cohort or a guideline, then a report of patients, then a laboratory model.
+A pair whose strongest typed negative record is at least as strong as its benefit is a conflict, which is its own state, and the tried-or-avoid row says what the strongest record against it is.
+A pair whose benefit is stronger keeps its group and carries the note "harm or no benefit also reported", and the owner approved this rule on 1 Dec 2026 when the first graded evidence showed that the older rule removed mannose for `MPI-CDG` from its list.
+Evidence never crosses disease forms, and the five genes with two forms and graded rows were separated by the words of their records.
+
+### What the lists contain
+
+Group 1 has 46 rows for 30 genes, group 2 has 114 rows for 64 genes, group 3 has 22 rows for 13 genes and the symptom block has 96 rows for 49 genes.
+The tried-or-avoid table has 38 pairs for 28 genes, 13 of them conflicts.
+For 98 of the 198 genes there is no row in any group.
+Of the 46 rows of group 1, 31 rest on the graded literature alone, 11 on the graded literature and a curated record of version 3, and 4 on a curated record alone.
+Of the 46 rows of group 1, 45 have the safety grade S3 (caution) and 1 has S2, because a missing label or intake reference counts as caution, and 23 of them have no grade at all because their item is in no library.
+Every one of the 12 treatments that the project curated is in group 1 or group 2.
+That check carries no weight as a test, because the curated treatments are among the inputs of the evidence layer.
+
 ## 10 The safety layer
 
 Every row gets a grade from structured public data only, by fixed rules, and no safety sentence is written by a model.

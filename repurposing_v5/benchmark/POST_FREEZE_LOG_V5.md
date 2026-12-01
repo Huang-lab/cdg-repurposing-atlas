@@ -118,13 +118,15 @@ New tests pin the rule, and the known-answer checks run again on the rebuilt tab
 
 ## Entry 8 (1 Dec 2026, after the graded evidence existed): the names of one measure are one item
 
-Files: `repurposing_v5/evidence/grading/merge_graded_v5.py`, the new table `repurposing_v5/evidence/graded_concepts_v5.csv`, the table `repurposing_v5/evidence/graded_name_aliases_v5.csv`, and in `repurposing_v5/atlas_v5/build_atlas_v5.py` the reader name of one library item and one sentence of the note of a conflict.
+Files: `repurposing_v5/evidence/grading/merge_graded_v5.py`, the new table `repurposing_v5/evidence/graded_concepts_v5.csv`, the table `repurposing_v5/evidence/graded_name_aliases_v5.csv`, and in `repurposing_v5/atlas_v5/build_atlas_v5.py` the reader name of one library item, the case of a name in capitals, and the notes of the tried-or-avoid rows.
 
 What changed: the merge of the graded rows now joins the names that records give to one measure.
 A curated table of concepts (a diet that galactosemia and hereditary fructose intolerance call by many names, the salts of magnesium as one ion, a hematopoietic stem cell transplantation under its abbreviations, G-CSF, a few classes of drugs named in the singular and the plural, and three rescues of a laboratory model by the wild-type gene) is tried before the libraries.
 The alias table gained the names of hydroxypropyl-beta-cyclodextrin and of fucose, and "dietary" joined the words of a dose form that are stripped from a name.
 A row whose whole intervention says no measure ("dietary measures", "treatment") is general care and is counted by no group.
 The note of a conflict now says what its strongest negative record is, for example "The strongest record against it is a clinical trial, which found no benefit."
+A harm, or a reason why a treatment should not work, that was seen only in a laboratory model is worded as such and not as harm in patients, and a tried-or-avoid row that cites no record says that no record is stored.
+A name in capitals whose words are all short (AAV-FKRP, G-CSF) keeps its case, and one with a long word is set in lower case.
 The name "UMP" of one library item is shown as "uridine monophosphate (UMP)", because the builder sets library names in capitals in lower case.
 
 Why: the first lists of graded evidence showed the same measure on several rows of one gene (seven rows of the galactose-restricted diet for `GALT`, five of the fructose-restricted diet for `ALDOB`, three stem cell transplantations for `SEC23B`), which hides the evidence of the measure behind its wording.

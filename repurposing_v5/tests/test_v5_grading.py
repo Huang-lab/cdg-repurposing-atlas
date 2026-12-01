@@ -40,7 +40,8 @@ MACHINE_PATH_MARKERS = ("/" "Users" "/", "/" "home" "/", "C:" "\\" "Users")
 BRIEF = GRADING / "GRADER_BRIEF_V5.md"
 NOTES = GRADING / "GRADING_NOTES_V5.md"
 GRADING_FILES = [GRADING / name for name in ("GRADER_BRIEF_V5.md", "GRADING_NOTES_V5.md", "build_packets_v5.py", "schema_v5.py", "validate_grades_v5.py", "make_assignments_v5.py",
-                                             "calibration_gate_v5.py", "make_kits_v5.py", "merge_graded_v5.py", "MERGE_NOTES_V5.md", "packets_summary_v5.csv", "selection_summary_v5.csv")] + [Path(__file__)]
+                                             "calibration_gate_v5.py", "make_kits_v5.py", "merge_graded_v5.py", "MERGE_NOTES_V5.md", "packets_summary_v5.csv", "selection_summary_v5.csv",
+                                             "summarize_grading_v5.py", "grading_run_summary_v5.json")] + [Path(__file__)]
 # Treatment compounds and words that must not be in what a grader reads (the brief): the list of the harvest tests and the words of the other side of the experiment.
 DENY_WORDS = ("mannose", "galactose", "uridine", "fucose", "manganese", "empagliflozin", "epalrestat", "acetazolamide", "zinc", "glucose", "riboflavin", "biotin", "vitamin", "citrate")
 BLIND_WORDS = ("calibrat", "sealed", "truth", "ranker", "predict", "curated", "librar", "benchmark", "harvest", "version 3", "version 4", "freeze")

@@ -1,4 +1,4 @@
-# Known defects and limits of version 5 (30 Nov 2026)
+# Known defects and limits of version 5 (1 Dec 2026)
 
 Each item says what is wrong or missing, what it affects, and what was done.
 Every figure comes from the files named in `README.md`, `METHODS.md` and `TABLES.md`.
@@ -74,16 +74,55 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 21. A symbol with other meanings (`CAD`, `GLS`, `PIGS` and others) is searched only with its protein or disease names, by a rule that was measured and not chosen by hand.
     A record counted by the gene name only can still concern another form of the disease (records on recessive glycogen storage disease type Ib are counted under the dominant form of `SLC37A4`), and the row carries that warning.
 
+22. The harvest reads a bounded number of records per gene and form (re-derived).
+    PubMed gave the first 150 hits of a query by relevance, and the harvest kept the first 40 and every clinical trial, randomized trial, case report or review among them, at most 100 records; the registry gave the first 50 studies.
+    A relevant paper that ranks lower, or that uses other names, is not read.
+    Of the 198 genes, 112 have at least one graded row and 86 have none, which can mean that nothing was studied or that the harvest missed it.
+    An example is `GNE`: the registry record of the international phase 3 trial of aceneuramic acid (`NCT02377921`) is in the harvest, and its published report is not, so the row of aceneuramic acid does not show what that trial found.
+    The owner should read that trial before relying on the row.
+23. Items that no library holds cannot be graded for safety (re-derived).
+    Of the 698 graded rows, 290 name an item that no library holds by its exact name (a diet, a class of drugs, a biologic, the code of an investigational product), and 116 name one of the 17 concepts of the curated table.
+    Such an item has no safety grade, and the row says that no grade could be built and that the item is unreviewed.
+24. Names are pooled by two small curated tables, and they hold only what the builder could see (re-derived).
+    The table of aliases has 41 lines (a synonym of a compound that a library holds), and the table of concepts has 199 names in 17 concepts (a measure that no library holds as one item, such as the diet of galactosemia or a stem cell transplantation).
+    The builder curated both tables after reading the rows, and the owner has not yet read them (entry 8 of `benchmark/POST_FREEZE_LOG_V5.md`).
+    A synonym that neither table lists stays a separate row of the same gene, and the match is by exact text, so a plural, a hyphen or a word order that the tables do not list keeps two rows apart.
+    Only the salts of magnesium are pooled by their ion; the salts of another metal are separate items unless an alias joins them (manganese), so a trial of one salt does not count against the lead of another salt.
+
+## The lists
+
+25. A stronger benefit keeps its group when a weaker record reports harm or no benefit (re-derived).
+    The rule was written for the curated records and did not fit the graded evidence, and the owner approved the change on 1 Dec 2026 (entry 7 of the log).
+    The order of strength (a trial with results, then a cohort or a guideline, then a report of patients, then a laboratory model) is a judgment that was fixed after the graded evidence was seen.
+    It changed exactly one row of the lists: mannose for `MPI-CDG` stays in group 1 with the note "harm or no benefit also reported".
+26. A conflict is its own state, and 13 pairs are in it (re-derived).
+    A pair is a conflict when its strongest typed negative record is at least as strong as its benefit, and the tried-or-avoid row says what that strongest record is.
+    A conflict can be one case report against another, so it does not mean that the treatment is known not to work.
+27. Seven rows of groups 1 and 2 have no stored record number, and three rows cite a flagged record (re-derived).
+    The seven rows (3 in group 1 and 4 in group 2) rest on curated entries of version 3 that cite no PubMed or trial number, and each says so.
+    Three rows (`GFPT1` with D-galactose and with D-glucosamine, and `GFUS` with L-fucose) cite a record that an earlier round attached and whose title or abstract does not name the gene or its disorder; each carries a warning.
+28. Five genes have two forms in the rescue map and graded rows, and the records of their forms were separated by hand (re-derived).
+    The five genes are `COG4`, `DHDDS`, `GNE`, `NUS1` and `SLC37A4`, and the packets of the two forms of each held the same records.
+    The builder assigned 38 records to a form by words that the records say (for example "biallelic", "de novo", "GNE myopathy"), and a test checks that each phrase is in its record.
+    A record that is not in the table is kept once with no form and shown under every form with a warning; no second person has read the table.
+29. Group 2 mixes kinds of rescue (re-derived).
+    The 114 rows of group 2 are the treatments that worked in a laboratory model of the condition, and they include drugs, nutrients, gene transfer and the removal of a harmful pathway, all at the level E3.
+    Their order is the level, the design, the score of the ranker and the name, and not how likely an idea is to reach patients.
+30. The safety grade hardly separates the rows of group 1 (re-derived).
+    Of the 46 rows of group 1, 45 are grade S3 (caution) and 1 is S2, because a missing label or intake reference counts as caution, and 23 of them have no grade at all because their item is in no library.
+    The grade never reorders groups 1 and 2, so it is a warning on each row and not a ranking of the treatments.
+
 ## The safety layer
 
-22. A grade is made from structured public data only: the US labels of single-substance products (openFDA), boxed warnings (ChEMBL), the FDA ranking of liver injury, a class table, intake limits of nutrients and the organs that a gene and form involve in the Human Phenotype Ontology.
+31. A grade is made from structured public data only: the US labels of single-substance products (openFDA), boxed warnings (ChEMBL), the FDA ranking of liver injury, a class table, intake limits of nutrients and the organs that a gene and form involve in the Human Phenotype Ontology.
     A missing label or intake reference counts as caution and never as "no warning".
     A grade summarizes label-level information from the United States, implies no dose and is not a clinical assessment.
 
 ## Process
 
-23. A few files of the freeze record changed after the freeze, and each change is declared in `benchmark/POST_FREEZE_LOG_V5.md` with its reason and what it cannot affect.
-    A test keeps every file that defines a model, a score, a group or an order exactly as the freeze recorded it.
-24. The table of the protocol that lists who may read block D names the block D builder and the scoring runner, while its section 7 asks for side analyses after the scoring.
+32. A few files of the freeze record changed after the freeze, and each change is declared in `benchmark/POST_FREEZE_LOG_V5.md` with its reason and what it cannot affect.
+    The file that decides which group a pair is in (`atlas_v5/groups_v5.py`) changed once, with the approval of the owner (entry 7), and is on the list of files that may change.
+    A test keeps every file that defines a model, a score, a label, a rule or the order of a list exactly as the freeze recorded it.
+33. The table of the protocol that lists who may read block D names the block D builder and the scoring runner, while its section 7 asks for side analyses after the scoring.
     The two modules that make them read block D only after the scoring marker exists, and the log records the clarification.
-25. The explorer is checked in headless Chrome at two widths and two themes (482 checks) and not in other browsers.
+34. The explorer is checked in headless Chrome at two widths and two themes (484 checks) and not in other browsers.
