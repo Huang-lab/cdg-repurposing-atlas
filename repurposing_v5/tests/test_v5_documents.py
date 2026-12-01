@@ -264,7 +264,7 @@ def test_the_figures_of_the_known_defects_about_the_third_reading_and_the_inheri
     says("KNOWN_DEFECTS.md", f"Inheritance is not resolved for {inheritance['not resolved']} of the {value(facts, 'forms')} forms (re-derived).")
     set_aside = next(n for key, n in value(facts, "evidence_rows_set_aside").items() if "second reading" in key)
     notes = value(facts, "audit_notes_applied")
-    says("KNOWN_DEFECTS.md", f"it set aside {set_aside} evidence rows and wrote {sum(notes.values())} sentences in all")
+    says("KNOWN_DEFECTS.md", f"it set aside {set_aside} evidence rows and the tables now carry {sum(notes.values())} sentences of the two readings")
     says("METHODS.md", f"so that {sum(notes.values())} sentences in all are on rows of the tables, {notes['lists']} on rows of the lists and {notes['avoid']} on rows of the tried-or-avoid table")
     reasons = value(facts, "audit_exclusions_by_reason")
     says("METHODS.md", f"It also set aside {set_aside} evidence rows whose records do not bear them out, on {sum(reasons.values())} findings")

@@ -41,11 +41,11 @@ One row per gene, disease form and intervention.
 | `evidence_level` | `E0` to `E5` of the rubric of the literature check; empty for group 3. |
 | `study_design` | `guideline or consensus`, `trial with results`, `cohort of 5 or more`, `case report or small series`, `trial without results` (a registered interventional trial with no reported results, E4 in the rubric), `patient cells or disease model`, `mechanism only`, `review or hypothesis` or `none`. |
 | `direction` | `benefit`, `no benefit`, `harm`, `mixed` or `not stated`. |
-| `outcome_kind` | `clinical`, `biochemical`, `cellular` or `none`. |
+| `outcome_kind` | `clinical`, `biochemical`, `cellular` or `none`. On a row of group 2 a clinical outcome was measured in an animal model, and the caveats say so. |
 | `number_treated` | Number of patients treated, where a record states it. |
 | `variants_concerned` | Variants or alleles the evidence applies to, where a record states them. |
 | `scope` | `aimed at the cause`, `aimed at a symptom in genotyped patients` or `general care` (general care is never scored). |
-| `evidence_records` | Cited identifiers, `PMID:` and `NCT:` joined by `;`. Every record stays in each row that cites it, and the sources table gives the result of its check. |
+| `evidence_records` | Cited identifiers, `PMID:` and `NCT:` joined by `;`. Every record stays in each row that cites it, and the sources table gives the result of its check. A predicted row has no record of its own and lists only the records of a sentence that a reader added to it. |
 | `evidence_quote` | A quote of at most 25 words that a script found in the record. |
 | `evidence_basis` | `graded literature`, `curated record of version 3`, `curated record of version 3, records not confirmed` (a curated row whose cited records all fail the script check, which keeps its place and says so) or `both`. |
 | `rule` | For group 3, the rule that produced the lead (an engine rule, a cofactor evidence kind, or `donor loading of a transporter`). |
@@ -61,7 +61,7 @@ One row per gene, disease form and intervention.
 | `label_ids` | Identifiers of the single-substance US labels that the grade rests on, or `no US label found`. |
 | `negative_note` | Typed notes that do not move the pair to the avoid table: non-response in some patients, no effect on one organ, and mixed results (a source whose direction is mixed counts as benefit for the group that it earns, with this note). |
 | `conflicting_evidence` | `True` when sources disagree. |
-| `caveats` | Plain-English limits of this row. |
+| `caveats` | Plain-English limits of this row, among them a sentence that says what its record shows when that is less than the row says. |
 | `hypothesis_statement` | The constant sentence "A hypothesis for laboratory testing, not a recommendation." |
 
 ## `cdg_198_tried_or_avoid_v5.csv`
