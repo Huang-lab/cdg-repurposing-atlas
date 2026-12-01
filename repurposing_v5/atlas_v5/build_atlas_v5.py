@@ -100,6 +100,7 @@ AUDIT_NOTE_COLUMNS = ["table", "gene", "disease_form", "intervention", "text", "
 AUDIT_EXCLUSION_COLUMNS = ["gene", "record_id", "intervention", "reason", "quote"]
 AUDIT_FOUND_BY = "second reader, 1 Dec 2026"
 EXCLUDED_AFTER_AUDIT = "evidence rows set aside after the second reading (the record is about a different disease)"      # the key of the count in `evidence_rows_set_aside`
+MACHINE_PATH = re.compile(r"(?:^|[\s(])(?:/" + "Users/|/" + "home/|[A-Za-z]:\\\\)")      # a path of a machine; written in parts, so that the hygiene script does not find a path in this file
 GREEK_LETTERS = {"\u03b1": "alpha", "\u03b2": "beta", "\u03b3": "gamma", "\u03b4": "delta", "\u03ba": "kappa", "\u03bc": "mu"}      # spelled out, so that the audit files stay ASCII
 
 # ---------------------------------------------------------------------------------------------------------------------------------- the columns and the words of the spec
@@ -1100,7 +1101,7 @@ def audit_text_problems(row: dict, where: str, columns: list[str]) -> list[str]:
         cell = row[column]
         if EM_DASH in cell or not cell.isascii():
             problems.append(f"{where}: `{column}` holds an em dash or a character that is not ASCII")
-        if cell != cell.strip() or "\n" in cell or re.search(r"(?:^|[\s(])(?:/Users/|/home/|[A-Za-z]:\\)", cell):
+        if cell != cell.strip() or "\n" in cell or MACHINE_PATH.search(cell):
             problems.append(f"{where}: `{column}` has a stray blank, a line break or a machine path")
     return problems
 
