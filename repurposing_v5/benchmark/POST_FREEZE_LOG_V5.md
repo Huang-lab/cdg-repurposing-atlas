@@ -205,3 +205,21 @@ Why: giving the product of a gene restores a missing activity, which is the wron
 
 What it cannot affect: no registered model, score, label, rule, engine output, evidence row or block D result.
 It removes one predicted row (N-acetyl-D-mannosamine for GNE-CDG(ad)) from group 3.
+
+## Entry 14 (1 Dec 2026): the third reading of groups 2, 3 and 4 sets aside rows that their records do not bear out and adds sentences
+
+Files: `repurposing_v5/atlas_v5/build_atlas_v5.py`, `repurposing_v5/atlas_v5/TABLES_SPEC_V5.md`, `repurposing_v5/evidence/verify_cited_records_v5.py`, `repurposing_v5/evidence/checked_sources_v5.csv`, `repurposing_v5/evidence/cited_records_v5.csv.gz` and `repurposing_v5/evidence/cited_rows_check_v5.csv.gz`, and the files `repurposing_v5/evidence/audit_notes_v5.csv` and `repurposing_v5/evidence/audit_exclusions_v5.csv`, which grew.
+
+What changed: an independent reader opened the cited records behind group 2, group 3 and the symptom block, and each finding was checked against its record before it was written.
+The audit exclusions now have 29 lines, each with one of five reason types (another disease, no gene test, not a model of this condition, effect not shown, item names no drug), a reason in one plain sentence and a quote that the citation check found in the record.
+The builder sets an evidence row aside when exclusions name every record that the row cites, counts it, and stops when an exclusion names no row or when a set-aside row cites a record that no exclusion names.
+26 evidence rows were set aside in all, among them the 4 rows of entry 9.
+The audit notes grew from 40 to 77 sentences, 60 on rows of the lists and 17 on rows of the tried-or-avoid table.
+A row of group 2 whose outcome kind is clinical now says that the outcome was measured in an animal model and not in people; this is ten rows, and the rule goes by the outcome kind because the design of a laboratory model is one word for patient cells and for an animal.
+The citation check reads the record of each exclusion and looks for its quote, and 34 records were added to the list of checked sources.
+
+Why: the reader found that a record in which the gene was knocked down in cancer cells, a poultry disease, a fungus or a tissue-specific knockout was accepted as a model of the condition, that a report with no gene test was counted as a genotyped patient, that one record reported caregiver interviews and not the results of a trial, and that several rows said more than their records show.
+
+What it cannot affect: no registered model, score, label, rule, engine output or block D result.
+No graded row and no row of the merged table was edited, and group 1, group 3 and the tried-or-avoid table did not change in size.
+The change removes 17 rows from group 2 and 7 rows from the symptom block, so that the lists have 250 rows, 102 of the 198 genes have no row in any group (99 before), and the sources table has 346 records (366 before).

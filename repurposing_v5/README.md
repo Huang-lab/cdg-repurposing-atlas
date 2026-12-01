@@ -10,11 +10,11 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 
 - There is one list per gene and disease form (209 forms of 198 genes), in an order that puts evidence first.
   Group 1 holds what was used in patients with the condition, aimed at its cause, with benefit reported: 44 rows for 29 genes.
-  Group 2 holds what worked in a laboratory model of the condition: 114 rows for 64 genes.
+  Group 2 holds what worked in a laboratory model of the condition: 97 rows for 61 genes.
   Group 3 holds predictions by a rule that has a past record above a bar, and the supply of a sugar to a nucleotide-sugar transporter: 21 rows for 12 genes.
-  The symptom block holds treatments aimed at a symptom, reported in genotyped patients: 95 rows for 48 genes.
+  The symptom block holds treatments aimed at a symptom, reported in genotyped patients: 88 rows for 44 genes.
   A separate table lists what was tried and did not help, what may harm and what must be restricted: 39 pairs for 27 genes.
-  For 99 of the 198 genes the lists have no row at all, and the pages say so.
+  For 102 of the 198 genes the lists have no row at all, and the pages say so.
 - Every row carries its study design, its level of evidence (E0 to E5), checked sources with a quote, a safety grade with its reasons, and the sentence that it is a hypothesis for the bench.
 - The ranker of predicted leads was tested once on metabolic diseases that it had never seen (block D), and it did not pass its registered test (`METHODS.md`, section 8).
   The strength of this version is the evidence layer, and the predictions are a short list of leads with a stated past record.

@@ -790,6 +790,14 @@ def test_the_page_says_what_it_is_not_and_what_limits_each_number():
         assert not [n for n in re.findall(r"\b\d{2,}\b", literal) if n != "100"], literal
 
 
+def test_the_note_of_group_two_says_what_limits_a_laboratory_result_and_who_read_the_aim():
+    template = read(TEMPLATE)
+    notes = section(template, "var GROUP_ORDER_NOTE", "function groupSection(")
+    group_two = re.search(r"\n\s*2: '((?:[^'\\]|\\.)*)'", notes).group(1)
+    for needle in ("does not show that the compound works in patients", "act downstream of the defect", "the reading of the model that graded the record"):
+        assert needle in group_two, needle
+
+
 def test_the_plain_sentences_for_a_block_d_that_is_missing_are_in_the_template_and_the_blocks_come_in_order():
     template = read(TEMPLATE)
     view = section(template, "function viewTests()", "/* ---------- how safety grades are made")

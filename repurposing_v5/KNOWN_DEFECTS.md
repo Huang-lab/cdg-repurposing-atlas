@@ -112,16 +112,18 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 30. A conflict is its own state, and 14 pairs are in it (re-derived).
     A pair is a conflict when its strongest typed negative record is at least as strong as its benefit, and the tried-or-avoid row says what that strongest record is.
     A conflict can be one case report against another, so it does not mean that the treatment is known not to work.
-31. Seven rows of groups 1 and 2 have no stored record number, and three rows cite a flagged record (re-derived).
+31. Seven rows of groups 1 and 2 have no stored record number, and two rows cite a flagged record (re-derived).
     The seven rows (3 in group 1 and 4 in group 2) rest on curated entries of version 3 that cite no PubMed or trial number, and each says so.
-    Three rows (`GFPT1` with D-galactose and with D-glucosamine, and `GFUS` with L-fucose) cite a record that an earlier round attached and whose title or abstract does not name the gene or its disorder; each carries a warning.
+    Two rows (`GFPT1` with D-galactose and `GFUS` with L-fucose) cite a record that an earlier round attached and whose title or abstract does not name the gene or its disorder; each carries a warning.
 32. Five genes have two forms in the rescue map and graded rows, and the records of their forms were separated by hand (re-derived).
     The five genes are `COG4`, `DHDDS`, `GNE`, `NUS1` and `SLC37A4`, and the packets of the two forms of each held the same records.
     The builder assigned 38 records to a form by words that the records say (for example "biallelic", "de novo", "GNE myopathy"), and a test checks that each phrase is in its record.
     A record that is not in the table is kept once with no form and shown under every form with a warning; no second person has read the table.
 33. Group 2 mixes kinds of rescue (re-derived).
-    The 114 rows of group 2 are the treatments that worked in a laboratory model of the condition, and they include drugs, nutrients, gene transfer and the removal of a harmful pathway, all at the level E3.
+    The 97 rows of group 2 are the treatments that worked in a laboratory model of the condition, and they include drugs, nutrients, gene transfer and the removal of a harmful pathway, all at the level E3.
     Their order is the level, the design, the score of the ranker and the name, and not how likely an idea is to reach patients.
+    A reader counted about 35 rows of group 2 whose compound acts downstream of the defect (the reader's count, not re-derived), and "aimed at the cause" is the reading of the model that graded the record or, when the record says nothing, a reading of the builder that the caveat of the row states.
+    The group note of the explorer says that a laboratory result does not show that a compound works in patients and that many of these compounds act downstream of the defect.
 34. The safety grade hardly separates the rows of group 1 (re-derived).
     Of the 44 rows of group 1, 43 are grade S3 (caution) and 1 is S2, because a missing label or intake reference counts as caution, and 21 of them have no grade at all because their item is in no library.
     The grade never reorders groups 1 and 2, so it is a warning on each row and not a ranking of the treatments.
@@ -129,24 +131,39 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 35. The graded levels, directions and scopes are not edited, so a sentence of the second reading carries the correction (re-derived).
     D-galactose for `PMM2` is E5 although its trial was open-label, had 9 patients and found no significant improvement overall, L-fucose for `FUT8` is a benefit although the glycosylation response was limited, nicotinamide mononucleotide for `DHDDS` is E5 although its record is a preprint of six patients, and liver transplantation for `ATP6AP1` is aimed at the cause although the later review says that immune, neurological and pancreatic problems persisted.
     Each of these rows carries a sentence that states what the record says, and its level stays as it was graded.
-36. 39 rows say that this project did not look up their approval (re-derived).
+36. 35 rows say that this project did not look up their approval (re-derived).
     An item that is in no drug library (a class, a diet, a biologic, or a combination with such a part) has no ChEMBL phase in the tables, and its row tells the reader to check that a human product exists; denosumab was looked up by hand and has phase 4.
 37. 17 tried-or-avoid rows have no quote (re-derived).
     Ten rest only on a rule of this project and cite no record, and seven rest on curated entries that carry no quote.
 38. The display rule for a gain of function covers one form (re-derived).
     A predicted supply lead is not shown for `GNE-CDG(ad)` (sialuria), the only form that the rescue map calls a gain of function; the other dominant forms have a reduced or altered function or are unresolved, and no lead was hidden for them.
 
+39. Groups 2 and 4 were read once by one reader, and the rows that stay are not known to be right.
+    An independent reader opened the cited records behind the rows of group 2, group 3 and the symptom block and judged them by hand; the counts of this item are the reader's and were not re-derived.
+    For group 2 the reader found 24 of the 79 compound, diet and biologic rows wrong or misleading and the 35 gene-transfer rows sound, and for the symptom block 26 of 96 rows with a real problem, among them 7 of the 14 rows at level E5 that overstate their design.
+    The third reading acted on the findings that a cited record confirmed: it set aside 26 evidence rows and wrote 77 sentences in all (the second reading wrote 40 of them), and a finding that no record confirmed was not written.
+    A row that the reader did not flag was not read again, and the levels and designs of overstated rows were not edited (item 35), so a sentence on the row says what its record is.
+40. The predicted rows of group 3 are the least reliable part of the lists.
+    Of the 22 predicted rows that stood at the time of the third reading, the reader judged 5 wrong, 10 misleading or weak, 2 defensible with label problems and 5 sound (the reader's count, not re-derived).
+    The builder checked four of the clearest problems against the entries of UniProt, and of ChEMBL for haloprogin: N-acetylglucosamine for `B4GALT1` is the acceptor of the enzyme, iodide for `SLC26A2` competes with the anion that the transporter moves, haloprogin for `GALE` is recorded only as an inhibitor of the protein, and azelaic acid for `SRD5A3` is not a substrate, product or cofactor of the enzyme.
+    The row of calcium for `TMEM165` rests on its records only, and the abstract of its record says that manganese rescued the defect and does not mention calcium.
+    These rows stay in group 3 with the warning that a prediction is made for the gene as a whole and with the past record of their rule, because the rule of item 38 withdrew only the supply lead of a gain-of-function form, and whether to withdraw more is a decision of the owner.
+    A predicted row names the code of its rule and not the reason why the item is there.
+41. Inheritance is not resolved for 54 of the 209 forms (re-derived).
+    The field comes only from the gene catalog of version 3, and a form that the catalog leaves open is shown as "not resolved", also for a gene that is known to have both a dominant and a recessive disease (`TREX1`), because no one filled the gaps by hand.
+    Evidence never moves between forms, so a record that fits no form is shown under each form of its gene with a warning.
+
 ## The safety layer
 
-39. A grade is made from structured public data only: the US labels of single-substance products (openFDA), boxed warnings (ChEMBL), the FDA ranking of liver injury, a class table, intake limits of nutrients and the organs that a gene and form involve in the Human Phenotype Ontology.
+42. A grade is made from structured public data only: the US labels of single-substance products (openFDA), boxed warnings (ChEMBL), the FDA ranking of liver injury, a class table, intake limits of nutrients and the organs that a gene and form involve in the Human Phenotype Ontology.
     A missing label or intake reference counts as caution and never as "no warning".
     A grade summarizes label-level information from the United States, implies no dose and is not a clinical assessment.
 
 ## Process
 
-40. A few files of the freeze record changed after the freeze, and each change is declared in `benchmark/POST_FREEZE_LOG_V5.md` with its reason and what it cannot affect.
+43. A few files of the freeze record changed after the freeze, and each change is declared in `benchmark/POST_FREEZE_LOG_V5.md` with its reason and what it cannot affect.
     The file that decides which group a pair is in (`atlas_v5/groups_v5.py`) changed once, with the approval of the owner (entry 7), and is on the list of files that may change.
     A test keeps every file that defines a model, a score, a label, a rule or the order of a list exactly as the freeze recorded it.
-41. The table of the protocol that lists who may read block D names the block D builder and the scoring runner, while its section 7 asks for side analyses after the scoring.
+44. The table of the protocol that lists who may read block D names the block D builder and the scoring runner, while its section 7 asks for side analyses after the scoring.
     The two modules that make them read block D only after the scoring marker exists, and the log records the clarification.
-42. The explorer is checked in headless Chrome at two widths and two themes (488 checks) and not in other browsers.
+45. The explorer is checked in headless Chrome at two widths and two themes (488 checks) and not in other browsers.

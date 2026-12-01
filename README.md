@@ -18,11 +18,11 @@ Every number says what limits it, and [`repurposing_v5/KNOWN_DEFECTS.md`](repurp
 
 1. **What the lists are:** there is one list per gene and disease form (209 forms of 198 genes), in an order that puts evidence first.
    Group 1 holds what was used in patients with the condition, aimed at its cause, with benefit reported: 44 rows for 29 genes.
-   Group 2 holds what worked in a laboratory model of the condition: 114 rows for 64 genes.
+   Group 2 holds what worked in a laboratory model of the condition: 97 rows for 61 genes.
    Group 3 holds predictions by a rule that has a past record above a bar, and the supply of a sugar to a nucleotide-sugar transporter: 21 rows for 12 genes.
-   A separate block holds treatments aimed at a symptom, reported in genotyped patients: 95 rows for 48 genes.
+   A separate block holds treatments aimed at a symptom, reported in genotyped patients: 88 rows for 44 genes.
    A separate table lists what was tried and did not help, what may harm, what must be restricted and the pairs on which the sources disagree: 39 pairs for 27 genes.
-   For 99 of the 198 genes the lists have no row at all, which says that nothing meeting the rules is on record in these tables and not that nothing exists.
+   For 102 of the 198 genes the lists have no row at all, which says that nothing meeting the rules is on record in these tables and not that nothing exists.
 2. **The blind test did not pass:** block D holds metabolic diseases that the methods had never seen, was built once after everything was frozen, and was scored once.
    The primary model covered 21 known drug treatments in 12 groups of related diseases (a low-power test) and 16 known nutrient treatments in 6 groups (too few to judge).
    On the drug track the true treatments sat on average 0.43 of the way down the list (0.5 is chance), and 1 of the 21 was in the top 10.

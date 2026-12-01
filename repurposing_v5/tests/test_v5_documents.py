@@ -168,11 +168,11 @@ def test_the_figures_of_the_known_defects_about_names_forms_and_records_are_thos
     says("KNOWN_DEFECTS.md", f"Of the 198 genes, {genes_with_rows} have at least one graded row and {198 - genes_with_rows} have none")
     says("KNOWN_DEFECTS.md", f"The builder assigned {len(forms)} records to a form by words that the records say")
     no_records = lists[(lists["group"].isin(["1", "2"])) & lists["caveats"].str.contains("No PubMed or trial number is stored")]
-    says("KNOWN_DEFECTS.md", "Seven rows of groups 1 and 2 have no stored record number, and three rows cite a flagged record (re-derived).")
+    says("KNOWN_DEFECTS.md", "Seven rows of groups 1 and 2 have no stored record number, and two rows cite a flagged record (re-derived).")
     assert len(no_records) == 7 and (no_records["group"] == "1").sum() == 3 and (no_records["group"] == "2").sum() == 4
     says("KNOWN_DEFECTS.md", "The seven rows (3 in group 1 and 4 in group 2) rest on curated entries of version 3 that cite no PubMed or trial number, and each says so.")
     flagged = lists[lists["caveats"].str.contains("Records flagged")]
-    assert len(flagged) == 3 and set(flagged["intervention"]) == {"D-galactose", "D-glucosamine", "L-fucose"}
+    assert len(flagged) == 2 and set(flagged["intervention"]) == {"D-galactose", "L-fucose"}
     kept = lists[lists["negative_note"].str.contains("weaker kind than the evidence")]
     assert list(kept["gene"]) == ["MPI"] and list(kept["intervention"]) == ["mannose"], "the dominance rule keeps exactly one pair in its group"
     says("KNOWN_DEFECTS.md", "It changed exactly one row of the lists: mannose for `MPI-CDG` stays in group 1 with the note \"harm or no benefit also reported\".")
@@ -257,3 +257,18 @@ def test_the_figures_of_the_known_defects_about_approvals_and_quotes_are_those_o
     says("KNOWN_DEFECTS.md", f"{len(empty)} tried-or-avoid rows have no quote (re-derived).")
     words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
     says("KNOWN_DEFECTS.md", f"{words[rule_only].capitalize()} rest only on a rule of this project and cite no record, and {words[len(empty) - rule_only]} rest on curated entries that carry no quote.")
+
+
+def test_the_figures_of_the_known_defects_about_the_third_reading_and_the_inheritance_are_those_of_the_facts(facts):
+    inheritance = value(facts, "forms_by_inheritance")
+    says("KNOWN_DEFECTS.md", f"Inheritance is not resolved for {inheritance['not resolved']} of the {value(facts, 'forms')} forms (re-derived).")
+    set_aside = next(n for key, n in value(facts, "evidence_rows_set_aside").items() if "second reading" in key)
+    notes = value(facts, "audit_notes_applied")
+    says("KNOWN_DEFECTS.md", f"it set aside {set_aside} evidence rows and wrote {sum(notes.values())} sentences in all")
+    says("METHODS.md", f"so that {sum(notes.values())} sentences in all are on rows of the tables, {notes['lists']} on rows of the lists and {notes['avoid']} on rows of the tried-or-avoid table")
+    reasons = value(facts, "audit_exclusions_by_reason")
+    says("METHODS.md", f"It also set aside {set_aside} evidence rows whose records do not bear them out, on {sum(reasons.values())} findings")
+    says("METHODS.md", f"the record is about another disease ({reasons['another disease']}), it reports no gene test ({reasons['no gene test']}), it is not a model of this condition ({reasons['not a model of this condition']}), "
+                       f"it does not show the effect that the row claims ({reasons['effect not shown']}) or the item names no drug ({reasons['item names no drug']})")
+    says("benchmark/POST_FREEZE_LOG_V5.md", f"The audit notes grew from 40 to {sum(notes.values())} sentences, {notes['lists']} on rows of the lists and {notes['avoid']} on rows of the tried-or-avoid table.")
+    says("benchmark/POST_FREEZE_LOG_V5.md", f"The audit exclusions now have {sum(reasons.values())} lines")

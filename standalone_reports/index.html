@@ -129,11 +129,11 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; display: grid; ga
     <p style="margin-bottom:14px">A script counts every number on this page from the tables of this project and the results of its tests. None is typed by hand.</p>
     <div class="kpis">
       <div class="kpi"><div class="val">29 of 198</div><div class="lbl">genes have a treatment used in patients on record (group 1)</div><div class="limit"><b>Limit:</b> this counts genes, not patients or cures. 28 of the 44 group 1 rows rest on patient reports (a case report, a small series or a registered trial without results), and every row was read from titles and abstracts by model graders.</div></div>
-      <div class="kpi"><div class="val">51 more</div><div class="lbl">genes have a laboratory rescue only (group 2, nothing in patients)</div><div class="limit"><b>Limit:</b> a laboratory model is not a patient. Cells and animals can respond in ways that people do not.</div></div>
+      <div class="kpi"><div class="val">48 more</div><div class="lbl">genes have a laboratory rescue only (group 2, nothing in patients)</div><div class="limit"><b>Limit:</b> a laboratory model is not a patient. Cells and animals can respond in ways that people do not.</div></div>
       <div class="kpi"><div class="val">12 of 198</div><div class="lbl">genes have a predicted lead (group 3)</div><div class="limit"><b>Limit:</b> a prediction comes from a rule and not from a study of CDG. The past record of the rule on other genetic diseases is not the chance that the lead works in CDG.</div></div>
       <div class="kpi"><div class="val">39 pairs</div><div class="lbl">are on the tried-or-avoid table (27 genes)</div><div class="limit"><b>Limit:</b> only harm, no benefit in a controlled trial, a documented mechanistic reason and sources that disagree put a pair there. A pair that is not there has not been shown to be safe.</div></div>
-      <div class="kpi"><div class="val">99 of 198</div><div class="lbl">genes have no row in any group</div><div class="limit"><b>Limit:</b> this says that nothing meeting the rules is on record in these tables, not that nothing exists. The search of the literature is bounded and can miss a paper.</div></div>
-      <div class="kpi"><div class="val">364 of 366</div><div class="lbl">cited papers and trials passed the automatic check</div><div class="limit"><b>Limit:</b> the check shows that the record exists, is not retracted and names the gene or its disorder in its title or abstract. It does not show that the record says what a row claims.</div></div>
+      <div class="kpi"><div class="val">102 of 198</div><div class="lbl">genes have no row in any group</div><div class="limit"><b>Limit:</b> this says that nothing meeting the rules is on record in these tables, not that nothing exists. The search of the literature is bounded and can miss a paper.</div></div>
+      <div class="kpi"><div class="val">345 of 346</div><div class="lbl">cited papers and trials passed the automatic check</div><div class="limit"><b>Limit:</b> the check shows that the record exists, is not retracted and names the gene or its disorder in its title or abstract. It does not show that the record says what a row claims.</div></div>
     </div>
   </section>
 
@@ -187,11 +187,11 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; display: grid; ga
         <h3>Download the tables</h3>
         <p>The five tables behind the explorer, ready for spreadsheets or analysis scripts.</p>
         <div class="links tall">
-          <a href="cdg_198_treatment_hypotheses_v5.csv">Lists by gene and disease form (274 rows)</a>
+          <a href="cdg_198_treatment_hypotheses_v5.csv">Lists by gene and disease form (250 rows)</a>
           <a href="cdg_198_tried_or_avoid_v5.csv">Tried or avoid (39 rows)</a>
           <a href="cdg_198_per_gene_summary_v5.csv">Summary of all 198 genes</a>
           <a href="cdg_v5_method_scorecard.csv">Scores of every model on every test block (22 rows)</a>
-          <a href="cdg_v5_evidence_sources.csv">Cited papers and trials with their check (366 rows)</a>
+          <a href="cdg_v5_evidence_sources.csv">Cited papers and trials with their check (346 rows)</a>
         </div>
       </article>
     </div>
@@ -221,7 +221,7 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; display: grid; ga
     <ul>
       <li><b>The rows of group 1.</b> Does each cited source say what its row claims? The automatic check shows only that a record exists and names the gene or its disorder.</li>
       <li><b>The pairs with conflicting evidence.</b> 14 pairs of the tried-or-avoid table are conflicts. Is the strongest record against each treatment as strong as it looks, and can a conflict be settled?</li>
-      <li><b>The genes with no row.</b> 99 genes have none. Is a treatment known that the search of the literature missed?</li>
+      <li><b>The genes with no row.</b> 102 genes have none. Is a treatment known that the search of the literature missed?</li>
       <li><b>The disease forms.</b> 11 genes have two forms. For the genes with graded records, the evidence was assigned to a form by words that the records say, and no second person has read that assignment.</li>
       <li><b>The safety grades.</b> They come from United States labels and public tables only. Do they match what you know of each treatment in this condition?</li>
     </ul>
