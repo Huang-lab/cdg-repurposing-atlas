@@ -3,8 +3,8 @@
     {
       "name": "audit_notes_v5.csv",
       "path": "repurposing_v5/evidence/audit_notes_v5.csv",
-      "rows": 77,
-      "sha256": "b1417d4597ea85af5ef22024d5eeb45a2e528a1d02aaa107a1b4535c32d0a227"
+      "rows": 75,
+      "sha256": "53528c9cbfd68a2430466b5d6f0c222116a4df4a71d27a06a5e6c15d9f061575"
     },
     {
       "name": "audit_exclusions_v5.csv",
@@ -225,7 +225,7 @@
       "limit": "Sentences that a second reader wrote after reading the records, each stating one fact of its records; they are added to a row and change no group, level or order.",
       "value": {
         "avoid": 17,
-        "lists": 60
+        "lists": 58
       }
     },
     "avoid_rows": {
@@ -340,7 +340,7 @@
       "value": {
         "1": 29,
         "2": 62,
-        "3": 12,
+        "3": 8,
         "4": 45
       }
     },
@@ -355,7 +355,7 @@
     },
     "forms_without_any_row": {
       "limit": "A form is counted once per group; evidence is attached to the form that its source names.",
-      "value": 112
+      "value": 113
     },
     "gain_of_function_forms": {
       "limit": "Predicted supply leads that a display rule hides for a form that the rescue map calls a gain of function; each is a tried-or-avoid row of this project's own rule, and no model, score or label changes.",
@@ -384,7 +384,7 @@
       "value": {
         "1": 29,
         "2": 61,
-        "3": 12,
+        "3": 8,
         "4": 44
       }
     },
@@ -405,19 +405,18 @@
     },
     "genes_without_any_row": {
       "limit": "No row in any of the four groups; this says that nothing meeting the rules is on record in these tables, not that nothing exists.",
-      "value": 102
+      "value": 103
     },
     "genes_without_group3": {
       "limit": "A gene is counted once per group; it measures what the evidence tables hold, not how well a gene is understood.",
-      "value": 186
+      "value": 190
     },
     "group3_by_rule_family": {
       "limit": "Leads of the frozen ranker that block D tests, after the display policy; the rule record is a past record on other diseases and not the chance that a lead works in CDG.",
       "value": {
-        "direct": 1,
         "donor loading": 4,
-        "indirect": 3,
-        "supply": 13
+        "indirect": 2,
+        "supply": 9
       }
     },
     "group3_donor_loading_rows": {
@@ -605,6 +604,71 @@
         }
       ]
     },
+    "predicted_leads_withdrawn": {
+      "limit": "Predicted leads that the owner withdrew on 1 Dec 2026 after a reader judged them biochemically wrong or misleading; they are in no table and no row, and the rule that listed them is not edited.",
+      "value": [
+        {
+          "decided": "1 Dec 2026, owner",
+          "finding": "N-acetylglucosamine is the acceptor that the enzyme puts galactose on, so more of it does not restore the transfer of galactose.",
+          "gene": "B4GALT1",
+          "item": "N-acetylglucosamine",
+          "library_id": "T4:07891",
+          "records_checked": [
+            "UniProt P15291 (B4GALT1): transfers galactose from UDP-galactose to the terminal N-acetylglucosamine of glycans and glycolipids; N-acetyl-D-glucosamine + UDP-alpha-D-galactose is one of its reactions"
+          ]
+        },
+        {
+          "decided": "1 Dec 2026, owner",
+          "finding": "The only record of haloprogin on UDP-galactose 4-epimerase is as an inhibitor, and GALE is the enzyme that is deficient.",
+          "gene": "GALE",
+          "item": "haloprogin",
+          "library_id": "T4:01535",
+          "records_checked": [
+            "ChEMBL: haloprogin on UDP-galactose 4-epimerase is recorded as an inhibitor with an IC50 of 500 nM"
+          ]
+        },
+        {
+          "decided": "1 Dec 2026, owner",
+          "finding": "Iodide is one of several anions that the transporter exchanges, so more iodide competes with sulfate and brings none.",
+          "gene": "SLC26A2",
+          "item": "iodide",
+          "library_id": "T4:12392",
+          "records_checked": [
+            "UniProt P50443 (SLC26A2): exchange of sulfate and oxalate for chloride, and of bromide, nitrate and iodide for chloride"
+          ]
+        },
+        {
+          "decided": "1 Dec 2026, owner",
+          "finding": "Azelaic acid is not a substrate, a product or a cofactor of the enzyme.",
+          "gene": "SRD5A3",
+          "item": "azelaic acid",
+          "library_id": "T4:00686",
+          "records_checked": [
+            "UniProt Q9H8P0 (SRD5A3): reactions of the reduction of polyprenal to dolichal and of 3-oxo-5-alpha-steroids, none with azelaic acid"
+          ]
+        },
+        {
+          "decided": "1 Dec 2026, owner",
+          "finding": "The records show a rescue of the glycosylation defect by manganese, and none shows a rescue by calcium.",
+          "gene": "TMEM165",
+          "item": "calcium",
+          "library_id": "T4:07952",
+          "records_checked": [
+            "PMID 28270545: manganese supplementation was sufficient to rescue normal glycosylation, and the abstract does not mention calcium"
+          ]
+        },
+        {
+          "decided": "1 Dec 2026, owner",
+          "finding": "The records show a rescue of the glycosylation defect by manganese, and none shows a rescue by calcium.",
+          "gene": "TMEM165",
+          "item": "calcium gluconate",
+          "library_id": "T4:06900",
+          "records_checked": [
+            "PMID 28270545: manganese supplementation was sufficient to rescue normal glycosylation, and the abstract does not mention calcium"
+          ]
+        }
+      ]
+    },
     "predicted_left_out_of_main_list": {
       "limit": "Leads of the frozen ranker that block D tests, after the display policy; the rule record is a past record on other diseases and not the chance that a lead works in CDG.",
       "value": []
@@ -617,6 +681,7 @@
         "donor-disqualified pairs withdrawn after the second reading (in no table)": 1,
         "dropped: a supply lead for a gain-of-function form is not shown in group 3 (a display rule of the second reading) and the pair is a tried-or-avoid row": 1,
         "dropped: the item has evidence in a group of the same gene and form": 4,
+        "dropped: the lead was withdrawn by the owner after the third reading (a display rule of 1 Dec 2026), and the pair is in no table": 6,
         "dropped: the pair is a donor avoid pair that was withdrawn after the second reading, and a withdrawn pair is not promoted to a lead": 1,
         "dropped: the pair is a tried-or-avoid pair of the same gene and form": 0,
         "excluded: approved only through a skeleton match": 2,
@@ -643,7 +708,7 @@
       "value": {
         "1": 44,
         "2": 97,
-        "3": 21,
+        "3": 15,
         "4": 88
       }
     },
@@ -651,7 +716,7 @@
       "limit": "The number of rows of each table of this build; the sources table has one row for each record that the other tables cite.",
       "value": {
         "cdg_198_per_gene_summary_v5.csv": 198,
-        "cdg_198_treatment_hypotheses_v5.csv": 250,
+        "cdg_198_treatment_hypotheses_v5.csv": 244,
         "cdg_198_tried_or_avoid_v5.csv": 39,
         "cdg_v5_evidence_sources.csv": 346,
         "cdg_v5_method_scorecard.csv": 22
@@ -673,8 +738,7 @@
           "S3": 93
         },
         "3": {
-          "S2": 1,
-          "S3": 20
+          "S3": 15
         },
         "4": {
           "S1": 2,
@@ -731,11 +795,11 @@
   "tables": {
     "cdg_198_per_gene_summary_v5.csv": {
       "rows": 198,
-      "sha256": "7595b61682d42f4e1f27f0c27077b3e300b38151dca46981fddbca20e49686c7"
+      "sha256": "f68950b4da7a99ad371b64afb8e8ce575eb6382a547e94abbfefc073006066c3"
     },
     "cdg_198_treatment_hypotheses_v5.csv": {
-      "rows": 250,
-      "sha256": "ef6c9b27b8e9baa000f7e3c60eee2102b9b6e02e7caf8cea14553649bef9be18"
+      "rows": 244,
+      "sha256": "ba9dc961112becd2e673f6563a0f307fa96dc737b2ff0b7f59b0c0bfee7934c8"
     },
     "cdg_198_tried_or_avoid_v5.csv": {
       "rows": 39,
@@ -743,7 +807,7 @@
     },
     "cdg_v5_evidence_sources.csv": {
       "rows": 346,
-      "sha256": "1d3f920bf00ad49b9285702170961e847de70384132680e87ff44ff1ecbce29d"
+      "sha256": "774c2a442b7a2bc0417b38e6551642063030e1ab4e763bbdab9287f2042824b1"
     },
     "cdg_v5_method_scorecard.csv": {
       "rows": 22,

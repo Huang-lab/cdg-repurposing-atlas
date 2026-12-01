@@ -49,8 +49,8 @@ The corrections of the public pages of version 4 on 30 Nov 2026 (the five identi
   In group 1, 29 of the 44 rows rest on the graded literature alone, among them the diets for galactosemia and for hereditary fructose intolerance, two treatments of `GNE` myopathy that were tested in trials (N-acetylmannosamine and 6'-sialyllactose), nicotinamide mononucleotide for the dominant form of `DHDDS`, and stem cell transplantation for four genes (re-derived).
   Each of them is a report of a treatment in patients, shown with its source and its level, and none of them is a prediction.
 - What went away is mostly the old predictions.
-  Version 4 showed rows for 180 of the 198 genes; version 5 shows a predicted row for 12 genes and says "no lead meets the bar yet" for the genes that have none (re-derived).
-  There is no row in any group for 102 genes, which means that the evidence layer holds no treatment in patients, in a model or aimed at a symptom for them and that no prediction meets the bar.
+  Version 4 showed rows for 180 of the 198 genes; version 5 shows a predicted row for 8 genes and says "no lead meets the bar yet" for the genes that have none (re-derived).
+  There is no row in any group for 103 genes, which means that the evidence layer holds no treatment in patients, in a model or aimed at a symptom for them and that no prediction meets the bar.
 - The tried-or-avoid table holds 39 pairs on 27 genes, among them palovarotene for `EXT1` and `EXT2`, epalrestat for `PMM2`, magnesium for `MAGT1` (a conflict whose strongest record against it is the trial that found no benefit) and the sugars that a deficiency restricts (galactose for `GALT`, `GALK1`, `GALE` and `GALM`, and lactose for `GALT`, `GALE` and `GALM`).
 - On the blind block the primary model of version 5 is not better than version 4 in a way that the test can show.
   On the pairs that both cover, the difference of the average position of a true treatment is +0.021 on the drug track (interval from -0.004 to +0.060) and -0.001 on the nutrient track, and the test does not show that version 5 places true treatments better (`benchmark/results/SIDE_ANALYSES_V5.md`).

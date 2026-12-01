@@ -6,10 +6,10 @@ This file is written by `build_atlas_v5.py` and lists the choices of the build a
 
 ## What was built
 
-The lists table has 250 rows for 97 of the 209 disease forms and 96 of the 198 genes.
-Group 1 has 44 rows, group 2 has 97, group 3 has 21 and the symptom block has 88.
+The lists table has 244 rows for 96 of the 209 disease forms and 95 of the 198 genes.
+Group 1 has 44 rows, group 2 has 97, group 3 has 15 and the symptom block has 88.
 The tried-or-avoid table has 39 rows (14 conflicting evidence; 14 documented mechanistic reason; 4 futility in a controlled trial; 7 harm).
-102 genes have no row in any group and 186 genes have no predicted lead that meets the bar.
+103 genes have no row in any group and 190 genes have no predicted lead that meets the bar.
 The sources table lists 346 records: 345 checked, 1 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
 Block D is scored and the scorecard holds the scorer output.
 The graded harvest is used.
@@ -105,3 +105,7 @@ Each choice is the more conservative reading.
     The design of a laboratory model is one word for patient cells and for an animal, so the builder cannot tell them apart from the design.
     The grader defines a clinical outcome as a change in the signs, symptoms, function, growth, survival or events of patients, which cells do not have, so such a row is an outcome of a whole animal.
     The sentence is added to the caveats of the row and changes no group, level, order or score.
+22. Six predicted leads that the owner withdrew on 1 Dec 2026 are in no table: haloprogin for `GALE`, iodide for `SLC26A2`, N-acetylglucosamine for `B4GALT1`, azelaic acid for `SRD5A3`, and calcium and calcium gluconate for `TMEM165`.
+    A reader judged them biochemically wrong or misleading, and the builder re-checked them against the entries of UniProt and ChEMBL that `PREDICTIONS_WITHDRAWN` names.
+    They are not tried-or-avoid rows, because the finding is a reading of this project and not a published report, and the other predicted rows that the reader doubted stay in group 3.
+    The rule is a display rule: it changes no model, score, label, engine output or evidence row.

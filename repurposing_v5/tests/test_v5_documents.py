@@ -270,5 +270,7 @@ def test_the_figures_of_the_known_defects_about_the_third_reading_and_the_inheri
     says("METHODS.md", f"It also set aside {set_aside} evidence rows whose records do not bear them out, on {sum(reasons.values())} findings")
     says("METHODS.md", f"the record is about another disease ({reasons['another disease']}), it reports no gene test ({reasons['no gene test']}), it is not a model of this condition ({reasons['not a model of this condition']}), "
                        f"it does not show the effect that the row claims ({reasons['effect not shown']}) or the item names no drug ({reasons['item names no drug']})")
-    says("benchmark/POST_FREEZE_LOG_V5.md", f"The audit notes grew from 40 to {sum(notes.values())} sentences, {notes['lists']} on rows of the lists and {notes['avoid']} on rows of the tried-or-avoid table.")
+    says("benchmark/POST_FREEZE_LOG_V5.md", "The audit notes grew from 40 to 77 sentences, 60 on rows of the lists and 17 on rows of the tried-or-avoid table.")      # entry 14, as it stood
+    says("benchmark/POST_FREEZE_LOG_V5.md", f"so that {sum(notes.values())} sentences remain, {notes['lists']} on rows of the lists and {notes['avoid']} on rows of the tried-or-avoid table")      # entry 15
+    says("benchmark/POST_FREEZE_LOG_V5.md", f"The lists have {value(facts, 'rows_by_group')['3']} rows in group 3")
     says("benchmark/POST_FREEZE_LOG_V5.md", f"The audit exclusions now have {sum(reasons.values())} lines")

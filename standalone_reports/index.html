@@ -130,9 +130,9 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; display: grid; ga
     <div class="kpis">
       <div class="kpi"><div class="val">29 of 198</div><div class="lbl">genes have a treatment used in patients on record (group 1)</div><div class="limit"><b>Limit:</b> this counts genes, not patients or cures. 28 of the 44 group 1 rows rest on patient reports (a case report, a small series or a registered trial without results), and every row was read from titles and abstracts by model graders.</div></div>
       <div class="kpi"><div class="val">48 more</div><div class="lbl">genes have a laboratory rescue only (group 2, nothing in patients)</div><div class="limit"><b>Limit:</b> a laboratory model is not a patient. Cells and animals can respond in ways that people do not.</div></div>
-      <div class="kpi"><div class="val">12 of 198</div><div class="lbl">genes have a predicted lead (group 3)</div><div class="limit"><b>Limit:</b> a prediction comes from a rule and not from a study of CDG. The past record of the rule on other genetic diseases is not the chance that the lead works in CDG.</div></div>
+      <div class="kpi"><div class="val">8 of 198</div><div class="lbl">genes have a predicted lead (group 3)</div><div class="limit"><b>Limit:</b> a prediction comes from a rule and not from a study of CDG. The past record of the rule on other genetic diseases is not the chance that the lead works in CDG.</div></div>
       <div class="kpi"><div class="val">39 pairs</div><div class="lbl">are on the tried-or-avoid table (27 genes)</div><div class="limit"><b>Limit:</b> only harm, no benefit in a controlled trial, a documented mechanistic reason and sources that disagree put a pair there. A pair that is not there has not been shown to be safe.</div></div>
-      <div class="kpi"><div class="val">102 of 198</div><div class="lbl">genes have no row in any group</div><div class="limit"><b>Limit:</b> this says that nothing meeting the rules is on record in these tables, not that nothing exists. The search of the literature is bounded and can miss a paper.</div></div>
+      <div class="kpi"><div class="val">103 of 198</div><div class="lbl">genes have no row in any group</div><div class="limit"><b>Limit:</b> this says that nothing meeting the rules is on record in these tables, not that nothing exists. The search of the literature is bounded and can miss a paper.</div></div>
       <div class="kpi"><div class="val">345 of 346</div><div class="lbl">cited papers and trials passed the automatic check</div><div class="limit"><b>Limit:</b> the check shows that the record exists, is not retracted and names the gene or its disorder in its title or abstract. It does not show that the record says what a row claims.</div></div>
     </div>
   </section>
@@ -143,7 +143,7 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; display: grid; ga
     <ul>
       <li><b>The result.</b> On the drug track the true treatments sat on average 0.43 of the way down the list (0 is the top, 1 is the bottom and random guessing gives 0.5), and one of 21 known treatments was in the top ten. The model did not beat a table of well-known drugs and nutrients.</li>
       <li><b>Its limits.</b> Only 21 known drug treatments in 12 groups of related diseases could be tested, which is a low-power test. On the nutrient track only 16 treatments in 6 groups could be tested, too few to judge. The test holds metabolic diseases only, so it says nothing about rules that match a drug to the protein of the gene.</li>
-      <li><b>What it means.</b> The ranker is not shown to find treatments on diseases that it has not seen. The strength of version 5 is the evidence layer: what was used in patients and what worked in a laboratory model, each with checked sources. The 21 predicted rows (12 genes) say that they are predictions and quote the past record of their rule.</li>
+      <li><b>What it means.</b> The ranker is not shown to find treatments on diseases that it has not seen. The strength of version 5 is the evidence layer: what was used in patients and what worked in a laboratory model, each with checked sources. The 15 predicted rows (8 genes) say that they are predictions and quote the past record of their rule.</li>
       <li><b>An earlier test block</b> (block C) was used again as a regression check. The primary model put 9 of 44 known drug treatments in the top ten, and on a secondary measure it did better than a table of well-known drugs. But block C is not blind: its answer list was written before the methods were finished. It shows that the model still does what it did before, not that it works on new diseases.</li>
       <li><b>A test on the CDG literature</b> (a description and not a blind test) asked whether the leads of a family of rules have more support in the graded literature on CDG genes than the same items have on other CDG genes. No family showed it, and the test has almost nothing to compare. Of the 22 treatments that the project curated as positive, the ranker would have listed 10 as leads and the lists show 3 of them; two of those three come from a layer that was written from those same treatments.</li>
     </ul>
@@ -187,7 +187,7 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; display: grid; ga
         <h3>Download the tables</h3>
         <p>The five tables behind the explorer, ready for spreadsheets or analysis scripts.</p>
         <div class="links tall">
-          <a href="cdg_198_treatment_hypotheses_v5.csv">Lists by gene and disease form (250 rows)</a>
+          <a href="cdg_198_treatment_hypotheses_v5.csv">Lists by gene and disease form (244 rows)</a>
           <a href="cdg_198_tried_or_avoid_v5.csv">Tried or avoid (39 rows)</a>
           <a href="cdg_198_per_gene_summary_v5.csv">Summary of all 198 genes</a>
           <a href="cdg_v5_method_scorecard.csv">Scores of every model on every test block (22 rows)</a>
@@ -221,7 +221,7 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; display: grid; ga
     <ul>
       <li><b>The rows of group 1.</b> Does each cited source say what its row claims? The automatic check shows only that a record exists and names the gene or its disorder.</li>
       <li><b>The pairs with conflicting evidence.</b> 14 pairs of the tried-or-avoid table are conflicts. Is the strongest record against each treatment as strong as it looks, and can a conflict be settled?</li>
-      <li><b>The genes with no row.</b> 102 genes have none. Is a treatment known that the search of the literature missed?</li>
+      <li><b>The genes with no row.</b> 103 genes have none. Is a treatment known that the search of the literature missed?</li>
       <li><b>The disease forms.</b> 11 genes have two forms. For the genes with graded records, the evidence was assigned to a form by words that the records say, and no second person has read that assignment.</li>
       <li><b>The safety grades.</b> They come from United States labels and public tables only. Do they match what you know of each treatment in this condition?</li>
     </ul>

@@ -223,3 +223,17 @@ Why: the reader found that a record in which the gene was knocked down in cancer
 What it cannot affect: no registered model, score, label, rule, engine output or block D result.
 No graded row and no row of the merged table was edited, and group 1, group 3 and the tried-or-avoid table did not change in size.
 The change removes 17 rows from group 2 and 7 rows from the symptom block, so that the lists have 250 rows, 102 of the 198 genes have no row in any group (99 before), and the sources table has 346 records (366 before).
+
+## Entry 15 (1 Dec 2026): six predicted leads that the owner withdrew are in no table
+
+Files: `repurposing_v5/atlas_v5/build_atlas_v5.py`, `repurposing_v5/evidence/audit_notes_v5.csv`, `repurposing_v5/evidence/cited_records_v5.csv.gz` and `repurposing_v5/evidence/cited_rows_check_v5.csv.gz`.
+
+What changed: the list `PREDICTIONS_WITHDRAWN` names six predicted leads (haloprogin for GALE, iodide for SLC26A2, N-acetylglucosamine for B4GALT1, azelaic acid for SRD5A3, and calcium and calcium gluconate for TMEM165), and the builder drops them from group 3, counts them in the accounting and writes no row for them in any table.
+The two sentences of the third reading that were on the rows of calcium and calcium gluconate left with their rows, so that 75 sentences remain, 58 on rows of the lists and 17 on rows of the tried-or-avoid table.
+The citation check was run again from its cache, and its two output files differ only in the lines of those two sentences and in the number of rows that cite PMID 28270545.
+
+Why: on 1 Dec 2026 the owner answered "withdraw" to the question on the five predicted leads that a reader judged biochemically wrong or misleading and that the builder re-checked against the entries of UniProt and ChEMBL, which the list names.
+
+What it cannot affect: no registered model, score, label, rule, engine output, graded row or block D result, and no row of group 1, group 2, the symptom block or the tried-or-avoid table.
+The lists have 15 rows in group 3 for 8 genes, and 103 of the 198 genes have no row in any group (102 before).
+The other predicted rows that the reader doubted stay in group 3.

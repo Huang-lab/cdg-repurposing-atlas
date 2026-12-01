@@ -189,10 +189,12 @@ Evidence never crosses disease forms, and the five genes with two forms and grad
 
 A second reader opened the records behind group 1 and the tried-or-avoid table and checked each claim against its record.
 The reader added the phase 3 trial of aceneuramic acid and two registered trials as curated records and wrote forty plain sentences that state one fact of a record each.
-A third reading did the same for group 2, group 3 and the symptom block and added more sentences, so that 77 sentences in all are on rows of the tables, 60 on rows of the lists and 17 on rows of the tried-or-avoid table.
+A third reading did the same for group 2, group 3 and the symptom block and added more sentences, so that 75 sentences in all are on rows of the tables, 58 on rows of the lists and 17 on rows of the tried-or-avoid table.
 It also set aside 26 evidence rows whose records do not bear them out, on 29 findings (one for each record of a row): the record is about another disease (5), it reports no gene test (3), it is not a model of this condition (15), it does not show the effect that the row claims (4) or the item names no drug (2).
 Each finding has a reason in one plain sentence and a quote that a script found in the record, and a set-aside row reaches no group.
 Ten rows of group 2 whose outcome is called clinical now say that it was measured in an animal model and not in people.
+On 1 Dec 2026 the owner withdrew six predicted leads that the reader judged biochemically wrong or misleading and that the builder re-checked against UniProt and ChEMBL: haloprogin for `GALE`, iodide for `SLC26A2`, N-acetylglucosamine for `B4GALT1`, azelaic acid for `SRD5A3`, and calcium and calcium gluconate for `TMEM165`.
+They are in no table, and the other predicted rows that the reader doubted stay in group 3 with their warning.
 Every record of a sentence is on a list of checked sources, and a script found each quote in its record.
 A sentence changes no group, level or order.
 The quote of a tried-or-avoid row comes from its strongest negative record.
@@ -202,9 +204,9 @@ An approval that is not confirmed says whether the item was not looked up or ChE
 
 ### What the lists contain
 
-Group 1 has 44 rows for 29 genes, group 2 has 97 rows for 61 genes, group 3 has 21 rows for 12 genes and the symptom block has 88 rows for 44 genes.
+Group 1 has 44 rows for 29 genes, group 2 has 97 rows for 61 genes, group 3 has 15 rows for 8 genes and the symptom block has 88 rows for 44 genes.
 The tried-or-avoid table has 39 pairs for 27 genes, 14 of them conflicts.
-For 102 of the 198 genes there is no row in any group.
+For 103 of the 198 genes there is no row in any group.
 Of the 44 rows of group 1, 29 rest on the graded literature alone, 11 on the graded literature and a curated record of version 3, and 4 on a curated record alone.
 Of the 44 rows of group 1, 43 have the safety grade S3 (caution) and 1 has S2, because a missing label or intake reference counts as caution, and 21 of them have no grade at all because their item is in no library.
 Every one of the 12 treatments that the project curated is in group 1 or group 2.

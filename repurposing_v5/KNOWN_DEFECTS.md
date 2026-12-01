@@ -141,17 +141,17 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 39. Groups 2 and 4 were read once by one reader, and the rows that stay are not known to be right.
     An independent reader opened the cited records behind the rows of group 2, group 3 and the symptom block and judged them by hand; the counts of this item are the reader's and were not re-derived.
     For group 2 the reader found 24 of the 79 compound, diet and biologic rows wrong or misleading and the 35 gene-transfer rows sound, and for the symptom block 26 of 96 rows with a real problem, among them 7 of the 14 rows at level E5 that overstate their design.
-    The third reading acted on the findings that a cited record confirmed: it set aside 26 evidence rows and the tables now carry 77 sentences of the two readings (the second reading wrote 40, the third wrote 38, and one earlier sentence left with its row), and a finding that no record confirmed was not written.
+    The third reading acted on the findings that a cited record confirmed: it set aside 26 evidence rows and the tables now carry 75 sentences of the two readings (the second reading wrote 40, the third wrote 38, and three sentences left with their rows), and a finding that no record confirmed was not written.
     Every sentence rests on an abstract or a registry entry, and no full text was read.
     A row that the reader did not flag was not read again, and the levels and designs of overstated rows were not edited (item 35), so a sentence on the row says what its record is.
     Items that name a class or a mechanism and no compound stay in group 2 and the symptom block (a copper chelator for `COG5`, a pharmacological chaperone for `PMM2`, corticosteroids for `COG6`), and one measure can stand under two names (nicotinamide mononucleotide and NMN for `DHDDS`), because the curated tables of aliases and concepts were not extended after the second reading.
-40. The predicted rows of group 3 are the least reliable part of the lists.
+40. The predicted rows of group 3 are the least reliable part of the lists, and six were withdrawn.
     Of the 22 predicted rows that stood at the time of the third reading, the reader judged 5 wrong, 10 misleading or weak, 2 defensible with label problems and 5 sound (the reader's count, not re-derived).
     The builder checked four of the clearest problems against the entries of UniProt, and of ChEMBL for haloprogin: N-acetylglucosamine for `B4GALT1` is the acceptor of the enzyme, iodide for `SLC26A2` competes with the anion that the transporter moves, haloprogin for `GALE` is recorded only as an inhibitor of the protein, and azelaic acid for `SRD5A3` is not a substrate, product or cofactor of the enzyme.
-    The row of calcium for `TMEM165` rests on its records only, and the abstract of its record says that manganese rescued the defect and does not mention calcium.
+    The records of calcium for `TMEM165` show a rescue by manganese and none by calcium.
+    The owner decided on 1 Dec 2026 to withdraw these five leads, which are six rows because calcium and calcium gluconate are two items, and they are in no table.
     The reader doubted other leads on the strength of entries of UniProt or ChEMBL: N-acetylglucosamine for `SLC35A2`, sialic acid and N-acetyl-D-mannosamine for `GNPNAT1` and `GFPT1`, and D-galactose for `SLC35D1`.
-    No sentence was written for them, because a sentence takes PubMed and trial identifiers only, and the leads keep their rows.
-    These rows stay in group 3 with the warning that a prediction is made for the gene as a whole and with the past record of their rule, because the rule of item 38 withdrew only the supply lead of a gain-of-function form, and whether to withdraw more is a decision of the owner.
+    No sentence was written for them, because a sentence takes PubMed and trial identifiers only, and the builder did not check them, so the leads keep their rows and the warning that a prediction is made for the gene as a whole.
     A predicted row names the code of its rule and not the reason why the item is there.
 41. Inheritance is not resolved for 54 of the 209 forms (re-derived).
     The field comes only from the gene catalog of version 3, and a form that the catalog leaves open is shown as "not resolved", also for a gene that is known to have both a dominant and a recessive disease (`TREX1`), because no one filled the gaps by hand.

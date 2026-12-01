@@ -1777,7 +1777,6 @@ THIRD_READING = {
     ("2", "CRPPA", "ribitol"): "restored CDP-ribitol concentrations", ("2", "SEC63", "4-phenylbutyrate"): "changed the appearance of the endoplasmic reticulum",
     ("2", "FKRP", "ribitol"): "registry posts no results (NCT05775848)", ("2", "NGLY1", "GS-100"): "registry posts no results (NCT06199531)",
     ("2", "B4GALNT1", "LIGA-20"): "does not say which of them were given LIGA20",
-    ("3", "TMEM165", "calcium"): "abstract does not mention calcium", ("3", "TMEM165", "calcium gluconate"): "abstract does not mention calcium",
     ("3", "CAD", "orotate"): "1 percent orotic acid induced non-alcoholic fatty liver disease",
 }
 
@@ -1785,7 +1784,7 @@ THIRD_READING = {
 def test_the_rows_that_the_third_reading_found_not_fully_borne_out_by_their_records_carry_a_sentence_that_says_what_the_record_shows(tables, ctx):
     lists = tables["lists"]
     notes = B.read_audit_notes(AUDIT_NOTES_FILE, ctx.checked)
-    assert len(THIRD_READING) == 38 and len(notes) >= 39 + 38
+    assert len(THIRD_READING) == 36 and len(notes) == 39 + 36, "38 sentences of the third reading, and the two of calcium and calcium gluconate for TMEM165 left with the rows that the owner withdrew"
     for (group, gene, item), phrase in THIRD_READING.items():
         row = lists[(lists["gene"] == gene) & (lists["intervention"] == item) & (lists["group"] == group)]
         assert len(row) >= 1, (gene, item)
@@ -1999,6 +1998,46 @@ def test_a_build_without_evidence_makes_the_avoid_row_of_the_hidden_lead_and_the
     assert evidence.avoid[(evidence.avoid["gene"] == "GNE") & (evidence.avoid["intervention"] == "N-acetyl-D-mannosamine")].empty
 
 
+WITHDRAWN_BY_THE_OWNER = {("B4GALT1", "T4:07891"), ("GALE", "T4:01535"), ("SLC26A2", "T4:12392"), ("SRD5A3", "T4:00686"), ("TMEM165", "T4:07952"), ("TMEM165", "T4:06900")}
+WITHDRAWN_STAGE = "dropped: the lead was withdrawn by the owner after the third reading (a display rule of 1 Dec 2026), and the pair is in no table"
+
+
+def test_the_list_of_withdrawn_predictions_names_the_five_leads_that_the_owner_withdrew_each_with_the_entries_that_were_checked():
+    assert {(w["gene"], w["library_id"]) for w in B.PREDICTIONS_WITHDRAWN} == WITHDRAWN_BY_THE_OWNER and len(B.PREDICTIONS_WITHDRAWN) == 6
+    for w in B.PREDICTIONS_WITHDRAWN:
+        assert w["decided"] == "1 Dec 2026, owner" and w["finding"].endswith(".") and w["records_checked"], w
+        assert all(r.isascii() and EM_DASH not in r for r in w["records_checked"]) and EM_DASH not in w["finding"], w
+        assert all(r.startswith(("UniProt ", "ChEMBL", "PMID ")) for r in w["records_checked"]), "each entry that was read is named by its source"
+
+
+def test_a_withdrawn_prediction_is_in_no_table_and_the_facts_name_it(tables, facts):
+    lists, avoid = tables["lists"], tables["avoid"]
+    for gene, library_id in WITHDRAWN_BY_THE_OWNER:
+        assert not ((lists["gene"] == gene) & (lists["library_id"] == library_id)).any(), (gene, library_id, "the lead is in no group")
+        assert not ((avoid["gene"] == gene) & (avoid["library_id"] == library_id)).any(), (gene, library_id, "and it is no tried-or-avoid row either")
+    assert lists[lists["group"] == "3"].shape[0] == 15 and lists[lists["group"] == "3"]["gene"].nunique() == 8
+    genes = tables["genes"].set_index("gene")
+    for gene in ("B4GALT1", "GALE", "SRD5A3", "TMEM165"):
+        assert genes.loc[gene, "n_group3"] == "0" and genes.loc[gene, "first_group3"] == "", gene
+    named = facts["counts"]["predicted_leads_withdrawn"]
+    assert {(w["gene"], w["library_id"]) for w in named["value"]} == WITHDRAWN_BY_THE_OWNER and named["limit"] and all(w["records_checked"] and w["finding"] for w in named["value"])
+    assert facts["counts"]["predicted_stages"]["value"][WITHDRAWN_STAGE] >= 6
+
+
+def test_the_withdrawal_drops_exactly_the_named_leads_and_counts_each_candidate_and_without_it_they_are_shown_again(ctx, monkeypatch):
+    def run():
+        accounting: Counter = Counter()
+        items = B.predicted_group_rows(ctx, B.predicted_candidates(ctx, accounting), [], set(), accounting, [], None, [])
+        return {(i["gene"], i["row"]["library_id"]) for i in items}, accounting, len(items)
+    shown, accounting, n_items = run()
+    assert not shown & WITHDRAWN_BY_THE_OWNER and accounting[WITHDRAWN_STAGE] >= 6
+    assert accounting["candidates (gene, form, track, item)"] - sum(n for k, n in accounting.items() if k.startswith(("dropped", "collapsed", "left the main list"))) == n_items
+    monkeypatch.setattr(B, "PREDICTIONS_WITHDRAWN", ())
+    without, counted, _ = run()
+    assert WITHDRAWN_BY_THE_OWNER <= without and counted[WITHDRAWN_STAGE] == 0, "without the rule the six leads are shown"
+    assert without - WITHDRAWN_BY_THE_OWNER == shown, "and the rule changes nothing else"
+
+
 HORMONE_LEADS = {"dehydroepiandrosterone", "progesterone", "4-androstene-3,17-dione", "5-alpha-dihydrotestosterone", "5alpha-androstane-3,17-dione", "testosterone"}
 
 
@@ -2041,7 +2080,7 @@ def test_the_hormones_leave_group_3_in_both_tracks_and_are_counted_and_listed_un
     assert {e["item"] for e in gone} == HORMONE_LEADS and {e["gene"] for e in gone} == {"SRD5A3"} and {e["track"] for e in gone} == {"drug", "nutrient"}, "both tracks"
     lists = tables["lists"]
     srd = lists[(lists["gene"] == "SRD5A3") & (lists["group"] == "3")]
-    assert list(srd["intervention"]) == ["azelaic acid"], "the steroid leads of SRD5A3 leave group 3"
+    assert list(srd["intervention"]) == [], "the steroid leads of SRD5A3 leave group 3, and azelaic acid, which is no hormone, is a lead that the owner withdrew"
     assert not lists["intervention"].str.casefold().isin(HORMONE_LEADS).any()
     for r in lists[lists["group"] == "3"].to_dict("records"):
         assert not ctx.catalog.is_hormone(r["library_id"]), (r["gene"], r["intervention"])
@@ -2053,7 +2092,8 @@ def test_the_hormones_leave_group_3_in_both_tracks_and_are_counted_and_listed_un
     assert "Hormones are not supplements (decision of 30 Nov 2026)." in notes and curated.HORMONE_REASON in notes and "6 predicted leads left under it" in notes
 
 
-def test_an_evidence_row_of_a_hormone_is_never_touched_by_the_exclusion_of_hormones(ctx):
+def test_an_evidence_row_of_a_hormone_is_never_touched_by_the_exclusion_of_hormones(ctx, monkeypatch):
+    monkeypatch.setattr(B, "PREDICTIONS_WITHDRAWN", ())      # the owner withdrew azelaic acid for SRD5A3; without that rule it is the one lead that stays
     result = build_from(ctx, [ev("H1", "SRD5A3", "testosterone", library_id="T4:06691", form_label="SRD5A3-CDG", form="recessive", kind="nutrient", record_ids="12345678"),
                               ev("H2", "SRD5A3", "progesterone", library_id="T4:09320", form_label="SRD5A3-CDG", form="recessive", kind="approved drug", design="patient cells or disease model",
                                  e_level_derived="E3", outcome_kind="cellular")])

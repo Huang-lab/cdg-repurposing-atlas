@@ -247,6 +247,30 @@ DONOR_ROUTE_PAIRS_CHECKED = {
     ("PGM3", "n_acetylglucosamine"): "UniProt O95394: N-acetylglucosamine 6-phosphate to the 1-phosphate, step 2 of 2",
     ("PMM2", "mannose"): "UniProt O15305: alpha-D-mannose 1-phosphate = D-mannose 6-phosphate, step 2 of 2 of GDP-mannose from fructose 6-phosphate",
 }
+# Predicted leads that the owner withdrew on 1 Dec 2026 (the answer "withdraw" to the question on the five clearest). The third reading judged each of them biochemically wrong or misleading, and the
+# builder re-checked them against the entries of UniProt and ChEMBL named below and against the record of calcium for TMEM165. A withdrawn lead is in no table: it is not shown in group 3 and it is not
+# a tried-or-avoid row either, because the finding is a reading of this project and not a published report. The rule that listed the lead is not edited, and the other predicted rows that the reader
+# doubted stay in group 3. Each lead is named by its gene and the identifier of its library item, so that it goes in every form of the gene (each of the five genes has one form).
+PREDICTIONS_WITHDRAWN = (
+    {"gene": "B4GALT1", "library_id": "T4:07891", "item": "N-acetylglucosamine", "decided": "1 Dec 2026, owner",
+     "finding": "N-acetylglucosamine is the acceptor that the enzyme puts galactose on, so more of it does not restore the transfer of galactose.",
+     "records_checked": ("UniProt P15291 (B4GALT1): transfers galactose from UDP-galactose to the terminal N-acetylglucosamine of glycans and glycolipids; N-acetyl-D-glucosamine + UDP-alpha-D-galactose is one of its reactions",)},
+    {"gene": "GALE", "library_id": "T4:01535", "item": "haloprogin", "decided": "1 Dec 2026, owner",
+     "finding": "The only record of haloprogin on UDP-galactose 4-epimerase is as an inhibitor, and GALE is the enzyme that is deficient.",
+     "records_checked": ("ChEMBL: haloprogin on UDP-galactose 4-epimerase is recorded as an inhibitor with an IC50 of 500 nM",)},
+    {"gene": "SLC26A2", "library_id": "T4:12392", "item": "iodide", "decided": "1 Dec 2026, owner",
+     "finding": "Iodide is one of several anions that the transporter exchanges, so more iodide competes with sulfate and brings none.",
+     "records_checked": ("UniProt P50443 (SLC26A2): exchange of sulfate and oxalate for chloride, and of bromide, nitrate and iodide for chloride",)},
+    {"gene": "SRD5A3", "library_id": "T4:00686", "item": "azelaic acid", "decided": "1 Dec 2026, owner",
+     "finding": "Azelaic acid is not a substrate, a product or a cofactor of the enzyme.",
+     "records_checked": ("UniProt Q9H8P0 (SRD5A3): reactions of the reduction of polyprenal to dolichal and of 3-oxo-5-alpha-steroids, none with azelaic acid",)},
+    {"gene": "TMEM165", "library_id": "T4:07952", "item": "calcium", "decided": "1 Dec 2026, owner",
+     "finding": "The records show a rescue of the glycosylation defect by manganese, and none shows a rescue by calcium.",
+     "records_checked": ("PMID 28270545: manganese supplementation was sufficient to rescue normal glycosylation, and the abstract does not mention calcium",)},
+    {"gene": "TMEM165", "library_id": "T4:06900", "item": "calcium gluconate", "decided": "1 Dec 2026, owner",
+     "finding": "The records show a rescue of the glycosylation defect by manganese, and none shows a rescue by calcium.",
+     "records_checked": ("PMID 28270545: manganese supplementation was sufficient to rescue normal glycosylation, and the abstract does not mention calcium",)},
+)
 STATUS_STATEMENTS = {
     "group1": "a treatment used in patients is on record",
     "group2": "laboratory rescue only",
@@ -285,6 +309,7 @@ FACT_LIMITS = {
     "gain_of_function": "Predicted supply leads that a display rule hides for a form that the rescue map calls a gain of function; each is a tried-or-avoid row of this project's own rule, and no model, score or label changes.",
     "approval_lookups": "Items that no library holds and whose approval was looked up by hand in ChEMBL by identifier; every other such item says that its approval was not looked up.",
     "donor_withdrawn": "Disqualified pairs of the donor module that the second reader found wrong against the entries of UniProt; they are in no table, are not promoted to a lead, and the module itself is not edited.",
+    "predictions_withdrawn": "Predicted leads that the owner withdrew on 1 Dec 2026 after a reader judged them biochemically wrong or misleading; they are in no table and no row, and the rule that listed them is not edited.",
     "audit_notes": "Sentences that a second reader wrote after reading the records, each stating one fact of its records; they are added to a row and change no group, level or order.",
     "audit_exclusions": "Evidence rows that the second reader set aside because the record does not bear out the row (another disease, no gene test, not a model of the condition, the effect that the row claims is not shown, or an item that names no drug); they are counted in the rows set aside and reach no group.",
     "audit_exclusion_reasons": "Records that the second reader found not to bear out an evidence row, counted once for each record and item and by the reason; a row that cites several records has one line for each of them, so a count here can be higher than the number of rows set aside.",
@@ -1527,9 +1552,14 @@ def predicted_group_rows(ctx: Context, candidates: list[dict], avoid_pairs: list
     """Group 3: the candidates that are not avoided and not already evidence, one row per gene, form and item, graded, without the rows that leave the main list.
 
     A donor avoid pair that the second reading withdrew (`withdrawn`) is in no table and is not promoted to a lead either: its candidates are dropped and counted.
-    A supply lead for a form that is a gain of function (`GAIN_OF_FUNCTION_FORMS`) is not shown in group 3: it is dropped, counted and added to `hidden_out`, for which the caller makes a tried-or-avoid row."""
+    A supply lead for a form that is a gain of function (`GAIN_OF_FUNCTION_FORMS`) is not shown in group 3: it is dropped, counted and added to `hidden_out`, for which the caller makes a tried-or-avoid row.
+    A lead that the owner withdrew (`PREDICTIONS_WITHDRAWN`) is dropped and counted, and it is in no table."""
     kept = groups_v5.drop_predicted_that_are_avoided(candidates, avoid_pairs)
     accounting["dropped: the pair is a tried-or-avoid pair of the same gene and form"] += len(candidates) - len(kept)
+    owner = {(w["gene"], w["library_id"]) for w in PREDICTIONS_WITHDRAWN}
+    after = [c for c in kept if (c["gene"], c["tid"]) not in owner]
+    accounting["dropped: the lead was withdrawn by the owner after the third reading (a display rule of 1 Dec 2026), and the pair is in no table"] += len(kept) - len(after)
+    kept = after
     if withdrawn:
         still = groups_v5.drop_predicted_that_are_avoided(kept, [{"gene": w["gene"], "form": w["form"], "intervention_key": w["intervention_key"]} for w in withdrawn])
         accounting["dropped: the pair is a donor avoid pair that was withdrawn after the second reading, and a withdrawn pair is not promoted to a lead"] += len(kept) - len(still)
@@ -1784,6 +1814,7 @@ def build_facts(ctx: Context, result: Result, evidence_sources: list[dict], acco
             "gain_of_function_forms": fact([{"gene": g, "form": f, "families": list(GAIN_OF_FUNCTION_FAMILIES), **{k: v for k, v in e.items()}} for (g, f), e in sorted(GAIN_OF_FUNCTION_FORMS.items())], "gain_of_function"),
             "predicted_leads_hidden_for_gain_of_function_forms": fact([{"gene": g, "form": f, "item": i} for g, f, i in result.hidden_for_gain_of_function], "gain_of_function"),
             "approval_looked_up_by_hand": fact([{"item": k, **v} for k, v in sorted(APPROVALS_LOOKED_UP.items())], "approval_lookups"),
+            "predicted_leads_withdrawn": fact([{k: w[k] for k in ("gene", "item", "library_id", "finding", "records_checked", "decided")} for w in PREDICTIONS_WITHDRAWN], "predictions_withdrawn"),
             "donor_avoids_withdrawn": fact([{k: w[k] for k in ("gene", "item", "reason", "finding", "records_checked", "withdrawn")} for w in DONOR_AVOIDS_WITHDRAWN], "donor_withdrawn"),
             "audit_notes_applied": fact(dict(sorted(result.audit_applied.items())), "audit_notes"),
             "audit_exclusions": fact(result.audit_exclusions, "audit_exclusions"),
@@ -1912,6 +1943,10 @@ Each choice is the more conservative reading.
     The design of a laboratory model is one word for patient cells and for an animal, so the builder cannot tell them apart from the design.
     The grader defines a clinical outcome as a change in the signs, symptoms, function, growth, survival or events of patients, which cells do not have, so such a row is an outcome of a whole animal.
     The sentence is added to the caveats of the row and changes no group, level, order or score.
+22. Six predicted leads that the owner withdrew on 1 Dec 2026 are in no table: haloprogin for `GALE`, iodide for `SLC26A2`, N-acetylglucosamine for `B4GALT1`, azelaic acid for `SRD5A3`, and calcium and calcium gluconate for `TMEM165`.
+    A reader judged them biochemically wrong or misleading, and the builder re-checked them against the entries of UniProt and ChEMBL that `PREDICTIONS_WITHDRAWN` names.
+    They are not tried-or-avoid rows, because the finding is a reading of this project and not a published report, and the other predicted rows that the reader doubted stay in group 3.
+    The rule is a display rule: it changes no model, score, label, engine output or evidence row.
 """
 
 
