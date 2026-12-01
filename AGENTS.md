@@ -56,7 +56,7 @@ For v5, from the repository root (`repurposing_v5/.venv` comes from `repurposing
 ```sh
 repurposing_v5/.venv/bin/python -I -m pytest -q repurposing_v5/tests
 repurposing_v5/.venv/bin/python -I -m ruff check .
-SOURCE_DATE_EPOCH=1795824000 repurposing_v5/.venv/bin/python -I repurposing_v5/atlas_v5/build_atlas_v5.py
+SOURCE_DATE_EPOCH=1796083200 repurposing_v5/.venv/bin/python -I repurposing_v5/atlas_v5/build_atlas_v5.py
 bash scripts/copy_v5_pages.sh
 python3 scripts/update_manifest.py --check --package repurposing_v5
 ```

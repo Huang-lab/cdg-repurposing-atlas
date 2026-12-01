@@ -17,12 +17,12 @@ The numbers below are counted from the public tables in [`repurposing_v5/atlas_v
 Every number says what limits it, and [`repurposing_v5/KNOWN_DEFECTS.md`](repurposing_v5/KNOWN_DEFECTS.md) lists the limits that remain.
 
 1. **What the lists are:** there is one list per gene and disease form (209 forms of 198 genes), in an order that puts evidence first.
-   Group 1 holds what was used in patients with the condition, aimed at its cause, with benefit reported: 46 rows for 30 genes.
+   Group 1 holds what was used in patients with the condition, aimed at its cause, with benefit reported: 44 rows for 29 genes.
    Group 2 holds what worked in a laboratory model of the condition: 114 rows for 64 genes.
-   Group 3 holds predictions by a rule that has a past record above a bar, and the supply of a sugar to a nucleotide-sugar transporter: 22 rows for 13 genes.
-   A separate block holds treatments aimed at a symptom, reported in genotyped patients: 96 rows for 49 genes.
-   A separate table lists what was tried and did not help, what may harm, what must be restricted and the pairs on which the sources disagree: 38 pairs for 28 genes.
-   For 98 of the 198 genes the lists have no row at all, which says that nothing meeting the rules is on record in these tables and not that nothing exists.
+   Group 3 holds predictions by a rule that has a past record above a bar, and the supply of a sugar to a nucleotide-sugar transporter: 21 rows for 12 genes.
+   A separate block holds treatments aimed at a symptom, reported in genotyped patients: 95 rows for 48 genes.
+   A separate table lists what was tried and did not help, what may harm, what must be restricted and the pairs on which the sources disagree: 39 pairs for 27 genes.
+   For 99 of the 198 genes the lists have no row at all, which says that nothing meeting the rules is on record in these tables and not that nothing exists.
 2. **The blind test did not pass:** block D holds metabolic diseases that the methods had never seen, was built once after everything was frozen, and was scored once.
    The primary model covered 21 known drug treatments in 12 groups of related diseases (a low-power test) and 16 known nutrient treatments in 6 groups (too few to judge).
    On the drug track the true treatments sat on average 0.43 of the way down the list (0.5 is chance), and 1 of the 21 was in the top 10.
@@ -76,7 +76,7 @@ For the latest package (v5), from the repository root with its hash-locked envir
 ```sh
 uv venv repurposing_v5/.venv --python 3.12
 uv pip install --python repurposing_v5/.venv/bin/python --require-hashes -r repurposing_v5/requirements.lock.txt
-SOURCE_DATE_EPOCH=1795824000 repurposing_v5/.venv/bin/python -I repurposing_v5/atlas_v5/build_atlas_v5.py
+SOURCE_DATE_EPOCH=1796083200 repurposing_v5/.venv/bin/python -I repurposing_v5/atlas_v5/build_atlas_v5.py
 bash scripts/copy_v5_pages.sh
 repurposing_v5/.venv/bin/python -I -m pytest -q repurposing_v5/tests
 python3 scripts/update_manifest.py --check

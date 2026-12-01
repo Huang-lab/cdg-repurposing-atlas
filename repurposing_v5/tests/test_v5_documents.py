@@ -246,3 +246,14 @@ def test_the_figures_of_the_literature_test_in_the_methods_are_those_of_its_tabl
     least = re.search(r"The least steady lead is ([A-Z]+) on ([A-Z0-9]+) \(drug track, rule \w+\), above the bar in ([\d.]+) percent of the resamples", flat(report))
     says("METHODS.md", f"{stable.group(1)} of the {stable.group(2)} shown leads that have a rule record keep their best rule above the bar in at least 95 percent of the resamples, "
                        f"and the least steady is {least.group(1).lower()} on `{least.group(2)}`, above the bar in {least.group(3)} percent.")
+
+
+def test_the_figures_of_the_known_defects_about_approvals_and_quotes_are_those_of_the_tables(lists):
+    avoid = pd.read_csv(V5 / "atlas_v5" / "cdg_198_tried_or_avoid_v5.csv", dtype=str, keep_default_na=False)
+    looked_up = int(lists["caveats"].str.contains("did not look up the approval").sum())
+    says("KNOWN_DEFECTS.md", f"{looked_up} rows say that this project did not look up their approval (re-derived).")
+    empty = avoid[avoid["evidence_quote"] == ""]
+    rule_only = int(empty["note"].str.contains("This is a rule of this project and not a published report.").sum())
+    says("KNOWN_DEFECTS.md", f"{len(empty)} tried-or-avoid rows have no quote (re-derived).")
+    words = ["zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine", "ten", "eleven", "twelve"]
+    says("KNOWN_DEFECTS.md", f"{words[rule_only].capitalize()} rest only on a rule of this project and cite no record, and {words[len(empty) - rule_only]} rest on curated entries that carry no quote.")

@@ -185,13 +185,24 @@ A pair whose strongest typed negative record is at least as strong as its benefi
 A pair whose benefit is stronger keeps its group and carries the note "harm or no benefit also reported", and the owner approved this rule on 1 Dec 2026 when the first graded evidence showed that the older rule removed mannose for `MPI-CDG` from its list.
 Evidence never crosses disease forms, and the five genes with two forms and graded rows were separated by the words of their records.
 
+### The second reading
+
+A second reader opened the records behind group 1 and the tried-or-avoid table and checked each claim against its record.
+The reader added the phase 3 trial of aceneuramic acid and two registered trials as curated records, wrote forty plain sentences that state one fact of a record each, and set aside four rows whose records describe another disease.
+Every record of a sentence is on a list of checked sources, and a script found each quote in its record.
+A sentence changes no group, level or order.
+The quote of a tried-or-avoid row comes from its strongest negative record.
+A row that rests only on a rule of this project says so.
+A predicted lead that supplies the product of a gene is not shown for a form that is a gain of function (sialuria), and one disqualified pair of the donor module was withdrawn after it was checked against UniProt.
+An approval that is not confirmed says whether the item was not looked up or ChEMBL does not show phase 4.
+
 ### What the lists contain
 
-Group 1 has 46 rows for 30 genes, group 2 has 114 rows for 64 genes, group 3 has 22 rows for 13 genes and the symptom block has 96 rows for 49 genes.
-The tried-or-avoid table has 38 pairs for 28 genes, 13 of them conflicts.
-For 98 of the 198 genes there is no row in any group.
-Of the 46 rows of group 1, 31 rest on the graded literature alone, 11 on the graded literature and a curated record of version 3, and 4 on a curated record alone.
-Of the 46 rows of group 1, 45 have the safety grade S3 (caution) and 1 has S2, because a missing label or intake reference counts as caution, and 23 of them have no grade at all because their item is in no library.
+Group 1 has 44 rows for 29 genes, group 2 has 114 rows for 64 genes, group 3 has 21 rows for 12 genes and the symptom block has 95 rows for 48 genes.
+The tried-or-avoid table has 39 pairs for 27 genes, 14 of them conflicts.
+For 99 of the 198 genes there is no row in any group.
+Of the 44 rows of group 1, 29 rest on the graded literature alone, 11 on the graded literature and a curated record of version 3, and 4 on a curated record alone.
+Of the 44 rows of group 1, 43 have the safety grade S3 (caution) and 1 has S2, because a missing label or intake reference counts as caution, and 21 of them have no grade at all because their item is in no library.
 Every one of the 12 treatments that the project curated is in group 1 or group 2.
 That check carries no weight as a test, because the curated treatments are among the inputs of the evidence layer.
 

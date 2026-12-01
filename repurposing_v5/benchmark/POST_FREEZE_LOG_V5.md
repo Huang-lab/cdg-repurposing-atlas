@@ -136,3 +136,72 @@ With one item the pair is a conflict, because its strongest record against it (a
 What it cannot affect: no registered model, no score, no label, no rule, no engine output, no block D result, `groups_v5.py` and `ordering_v5.py` are untouched, and the lists are still ordered by the frozen order.
 It changes which row a record is pooled under, and so which group a pair is in when graded evidence exists, and nothing that block D tested.
 A test pins the tables and the pooling, and the known-answer checks run again on the rebuilt tables.
+
+## Entry 9 (1 Dec 2026, after the graded evidence existed): the second reading adds records, notes and exclusions to the evidence layer
+
+Files: `repurposing_v5/evidence/curated_additions_v5.csv`, `repurposing_v5/evidence/checked_sources_v5.csv`, `repurposing_v5/evidence/disorder_synonyms_v5.csv`, `repurposing_v5/evidence/verify_cited_records_v5.py`, `repurposing_v5/evidence/cited_records_v5.csv.gz` and `repurposing_v5/evidence/cited_rows_check_v5.csv.gz`, and the new files `repurposing_v5/evidence/audit_notes_v5.csv` and `repurposing_v5/evidence/audit_exclusions_v5.csv`.
+
+What changed: four curated additions cite the phase 3 trial of aceneuramic acid (PMID 31036580), the registered palovarotene trial (NCT03442985) and the registered acetazolamide trial (NCT04679389).
+Forty sentences of at most 45 words, each with its records and a quote that the citation check found in one of them, state facts of the records behind group 1 and the tried-or-avoid table.
+Four evidence rows of PIGT are set aside because their records describe paroxysmal nocturnal hemoglobinuria and not PIGT-CDG.
+The citation check now reads the records of the notes and looks for every quote of a curated addition or a note in its record.
+
+Why: an independent reader opened the cited records and found that the phase 3 trial of aceneuramic acid was missing, that two curated entries cited no record, and that several rows overstated what their records show.
+Each finding was checked against the record before it was written, and a finding that could not be checked was not written.
+
+What it cannot affect: no registered model, no score, no label, no rule, no engine output and no block D result.
+No graded row and no row of the merged table was edited.
+The change moves one pair (aceneuramic acid for GNE-CDG(ar)) from group 1 to the tried-or-avoid table and removes the four PIGT rows.
+
+## Entry 10 (1 Dec 2026): the quote and the sentences of the tried-or-avoid rows, and the table spec
+
+Files: `repurposing_v5/atlas_v5/build_atlas_v5.py` and `repurposing_v5/atlas_v5/TABLES_SPEC_V5.md`.
+
+What changed: the quote of an avoid or conflict row comes from the strongest typed negative row of its pair when that row has a quote.
+A conflict whose strongest negative row cites no record says "an entry of the curated record of version 3 that cites no record".
+A row that only a rule of this project makes says that it is a rule of this project and not a published report.
+The builder adds the audit notes to the caveats or the note of their row and their records to its records, and sets aside the rows of the audit exclusions.
+The spec says what these sentences are.
+
+Why: the quote of a mixed pair was often the half that reports a benefit, a sentence named a trial that the pair did not cite, and the reason "documented mechanistic reason" read as a published reason for rules that have no record.
+
+What it cannot affect: no registered model, score, label, rule, engine output or block D result.
+It changes the text of a quote, a note and a caveat, and the records listed on a row.
+
+## Entry 11 (1 Dec 2026): a donor avoid pair that the second reading found wrong is withdrawn
+
+File: `repurposing_v5/atlas_v5/build_atlas_v5.py`.
+
+What changed: the pair N-acetylglucosamine for GNPNAT1 of the donor module is in no table and is not promoted to a lead.
+The donor module is not edited.
+
+Why: GNPNAT1 only makes N-acetylglucosamine 6-phosphate, and the sugar from food is phosphorylated by N-acetylglucosamine kinase to that product, so it enters below the step of GNPNAT1 (UniProt Q96EK6, Q9UJ70 and O95394).
+The other ten pairs of the module that rest on a route or a regulator were checked against UniProt and kept.
+
+What it cannot affect: no registered model, score, label, rule, engine output or block D result.
+It removes one tried-or-avoid row.
+
+## Entry 12 (1 Dec 2026): the wording of an approval that is not confirmed
+
+File: `repurposing_v5/atlas_v5/build_atlas_v5.py`.
+
+What changed: an item or a part of a combination that no drug library holds says that this project did not look up its approval and that the reader should check that a human product exists.
+A combination of library medicines that all have ChEMBL phase 4 has phase 4.
+Denosumab, looked up by hand in ChEMBL (CHEMBL1237023, phase 4), has phase 4.
+
+Why: the old sentence said that ChEMBL did not confirm the approval, but the cause was that the drug library has small molecules only and the items were never looked up, and the builder had no status for a combination of approved medicines.
+
+What it cannot affect: no registered model, score, label, rule, engine output or block D result.
+It changes the approval status of 9 rows and the approval sentence of 48 rows, and no group, level or order.
+
+## Entry 13 (1 Dec 2026): a predicted supply lead for a gain-of-function form is not shown
+
+File: `repurposing_v5/atlas_v5/build_atlas_v5.py`.
+
+What changed: a lead of the family supply is not shown in group 3 for a form that the rescue map calls a gain of function, which is only GNE-CDG(ad) (sialuria).
+The pair is a tried-or-avoid row with the reason "documented mechanistic reason", no record, and the sentence that it is a rule of this project and not a published report.
+
+Why: giving the product of a gene restores a missing activity, which is the wrong idea for an enzyme that is already overactive, and the donor module already holds the same for donor loading.
+
+What it cannot affect: no registered model, score, label, rule, engine output, evidence row or block D result.
+It removes one predicted row (N-acetyl-D-mannosamine for GNE-CDG(ad)) from group 3.
