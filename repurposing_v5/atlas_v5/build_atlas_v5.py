@@ -179,6 +179,8 @@ AVOID_NOTES_BY_DESIGN = {      # when the strongest negative record is a laborat
                                       "weak": "A record argues that {item} is not expected to work, or is expected to do harm, in {form}."},
 }
 AGAINST_NOTE = "The strongest record against it is {design}, which {finding}."      # the second sentence of a conflict: what the strongest negative row of the pair is
+AGAINST_NO_RECORD = "an entry of the curated record of version 3 that cites no record"      # the words for a strongest negative row that cites no PubMed or trial number (an entry of version 3)
+RULE_OF_THIS_PROJECT = "This is a rule of this project and not a published report."          # said after the note of a tried-or-avoid row that rests on a rule of this project and cites no record
 AGAINST_DESIGN_WORDS = {"trial with results": "a clinical trial", "cohort of 5 or more": "a cohort of patients", "guideline or consensus": "a guideline or consensus statement",
                         "case report or small series": "a report of patients", "patient cells or disease model": "a laboratory model", "mechanism only": "a mechanistic argument",
                         "review or hypothesis": "a review", "trial without results": "a registered trial"}
@@ -1079,7 +1081,8 @@ def evidence_group_rows(ctx: Context, rows: list[dict], assigned: dict, k1: dict
         negative = [r for r in pair_rows if r["direction"] in NEGATIVE_DIRECTIONS and r["design"] in groups_v5.PATIENT_DESIGNS + groups_v5.MODEL_DESIGNS and r not in support]
         records = sorted(set(split_cell(entry["record_ids"])) | {i for r in negative for i in split_cell(r["record_ids"])})
         avoids.append({"gene": entry["gene"], "form": entry["form"], "key": key, "facts": item_facts(ctx.catalog, ctx.safety, key, pair_rows), "reason": entry["reason_type"],
-                       "evidence_reason": entry["reason_type"], "against": strongest_against(pair_rows), "negative_design": (strongest_negative(pair_rows) or {}).get("design", ""), "records": records, "quote": next((r["quote"] for r in support if r["quote"]), ""), "source": "evidence",
+                       "evidence_reason": entry["reason_type"], "against": strongest_against(pair_rows), "negative_design": (strongest_negative(pair_rows) or {}).get("design", ""), "records": records,
+                       "quote": negative_quote(pair_rows) or next((r["quote"] for r in support if r["quote"]), ""), "source": "evidence",
                        "record_states": row_states(ctx, [*support, *negative], records, cites)})
     return items, avoids, pairs
 
@@ -1141,20 +1144,45 @@ def negative_kind(row: dict) -> str:
     return row["negative_evidence_type"] if row.get("negative_evidence_type") in NEGATIVE_KINDS else "harm"
 
 
+def negative_strength(row: dict) -> tuple[int, int]:
+    """How strong a typed negative row is: the strength of its design, then how serious its kind is (harm before a mechanistic reason before futility before a conflict)."""
+    return groups_v5.DESIGN_STRENGTH.get(row["design"], 0), -NEGATIVE_KINDS.index(negative_kind(row))
+
+
+def strongest_negative_rows(pair_rows: list[dict]) -> list[dict]:
+    """The typed negative rows of a pair that are the strongest (the strongest design, the more serious kind on a tie), in the order of the rows; empty when the pair has no typed negative row."""
+    typed = [r for r in pair_rows if r.get("negative_evidence_type") in NEGATIVE_KINDS or r.get("direction") == "harm"]
+    top = max((negative_strength(r) for r in typed), default=None)
+    return [r for r in typed if negative_strength(r) == top]
+
+
 def strongest_negative(pair_rows: list[dict]) -> dict | None:
     """The typed negative row of a pair with the strongest design (the more serious kind on a tie), or None when the pair has no typed negative row."""
-    typed = [r for r in pair_rows if r.get("negative_evidence_type") in NEGATIVE_KINDS or r.get("direction") == "harm"]
-    if not typed:
-        return None
-    return max(typed, key=lambda r: (groups_v5.DESIGN_STRENGTH.get(r["design"], 0), -NEGATIVE_KINDS.index(negative_kind(r))))
+    strongest = strongest_negative_rows(pair_rows)
+    return strongest[0] if strongest else None
+
+
+def negative_quote(pair_rows: list[dict]) -> str:
+    """The quote of the strongest typed negative row of a pair (of the strongest rows, the one of the highest level that has a quote), or nothing when that row has none: the caller then keeps the
+    quote of the first row that the pair rests on, which is often the half of the pair that reports a benefit."""
+    for row in strongest_first(strongest_negative_rows(pair_rows)):
+        if row.get("quote"):
+            return row["quote"]
+    return ""
+
+
+def cites_no_record(row: dict) -> bool:
+    """True for a row that has the field of record identifiers and no identifier in it (a curated entry of version 3 that cites no PubMed or trial number)."""
+    return "record_ids" in row and not row["record_ids"]
 
 
 def strongest_against(pair_rows: list[dict]) -> str:
-    """The sentence that says what the strongest negative row of a pair is, or nothing when the pair has no typed negative row."""
+    """The sentence that says what the strongest negative row of a pair is, or nothing when the pair has no typed negative row; a row that cites no record says so."""
     best = strongest_negative(pair_rows)
     if best is None:
         return ""
-    return AGAINST_NOTE.format(design=AGAINST_DESIGN_WORDS.get(best["design"], "a record"), finding=AGAINST_FINDING_WORDS[negative_kind(best)])
+    design = AGAINST_NO_RECORD if cites_no_record(best) else AGAINST_DESIGN_WORDS.get(best["design"], "a record")
+    return AGAINST_NOTE.format(design=design, finding=AGAINST_FINDING_WORDS[negative_kind(best)])
 
 
 def negative_level(design: str) -> str:
@@ -1174,7 +1202,9 @@ def avoid_rows(ctx: Context, merged: list[dict]) -> list[dict]:
         else:
             library_id, name = a["facts"].library_id, a["facts"].name
         parts = [a["donor_note"]] if a.get("donor_note") else []
-        if a["source"] != "donor":
+        if a["source"] == "donor":
+            parts.append(RULE_OF_THIS_PROJECT)      # the reason type reads as a published reason, and no record is cited for it
+        else:
             level = negative_level(a["negative_design"]) if a.get("negative_design") else "patients"
             parts.append(AVOID_NOTES_BY_DESIGN.get(a["evidence_reason"], {}).get(level, AVOID_NOTES[a["evidence_reason"]]).format(item=name, form=unit.form))
             if a["evidence_reason"] == "conflicting evidence" and a.get("against"):

@@ -1261,6 +1261,117 @@ def test_a_negative_note_says_whether_the_strongest_negative_record_is_from_pati
     assert mpi["note"] == "A record reports harm from intravenous mannose in patients with MPI-CDG."
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------- the quote and the sentences of a tried-or-avoid row
+def conflict_rows(benefit_quote="the benefit half", negative_quote_text="the negative half", negative_records="22222222", **negative) -> list[dict]:
+    """A pair of one gene and item with a benefit row and a typed negative row of the same design, so that the pair is a conflict and its avoid row has a quote to choose."""
+    base = dict(library_id="T4:07432", form_label="MPI-CDG", form="recessive", design="case report or small series")
+    return [ev("B1", "MPI", "empagliflozin", direction="benefit", quote=benefit_quote, record_ids="11111111", **base),
+            ev("N1", "MPI", "empagliflozin", direction="no benefit", negative_evidence_type="harm", quote=negative_quote_text, record_ids=negative_records, **{**base, **negative})]
+
+
+def test_the_quote_of_an_avoid_row_comes_from_its_strongest_typed_negative_row_and_the_old_choice_is_the_fallback(ctx):
+    avoid = lambda rows: build_from(ctx, rows).avoid.query("gene == 'MPI'").iloc[0]   # noqa: E731
+    first = avoid(conflict_rows())
+    assert first["reason_type"] == "conflicting evidence" and first["evidence_quote"] == "the negative half", "the quote of the typed negative row, not of the half that reports a benefit"
+    assert avoid(conflict_rows(negative_quote_text=""))["evidence_quote"] == "the benefit half", "the old choice, the first row that the pair rests on, when the negative row has no quote"
+    # a trial with results is stronger than a report of patients: its quote wins whatever the order of the rows
+    rows = conflict_rows() + [ev("N2", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", design="trial with results", direction="no benefit",
+                                 negative_evidence_type="futility in a controlled trial", quote="the trial half", record_ids="NCT01234567", e_level_derived="E4")]
+    assert avoid(rows)["evidence_quote"] == "the trial half" and avoid(rows[::-1])["evidence_quote"] == "the trial half"
+    # two typed rows that tie: the one that has a quote, and the one of the higher level when both have one
+    tie = conflict_rows(negative_quote_text="") + [ev("N3", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", direction="harm", negative_evidence_type="harm",
+                                                      quote="the second harm row", record_ids="33333333")]
+    assert avoid(tie)["evidence_quote"] == "the second harm row"
+    both = conflict_rows(e_level_derived="E3") + tie[2:]
+    assert avoid(both)["evidence_quote"] == "the second harm row", "of the strongest rows, the one of the highest level that has a quote"
+    rows = [{"design": "case report or small series", "direction": "harm", "negative_evidence_type": "harm", "quote": "", "e_level": "E4", "row_id": "a"},
+            {"design": "case report or small series", "direction": "harm", "negative_evidence_type": "harm", "quote": "q2", "e_level": "E4", "row_id": "b"}]
+    assert B.negative_quote(rows) == "q2" and B.negative_quote(rows[:1]) == "" and B.negative_quote([]) == ""
+    assert [r["row_id"] for r in B.strongest_negative_rows(rows)] == ["a", "b"] and B.strongest_negative(rows)["row_id"] == "a" and B.strongest_negative_rows([]) == []
+
+
+def test_the_quote_of_each_avoid_row_of_the_real_table_is_that_of_its_strongest_typed_negative_row_when_that_row_has_one(built, ctx):
+    result, evidence = built
+    rows, _ = B.prepare_rows(evidence, ctx.units, ctx.catalog)
+    pooled = G.pool(rows)
+    checked = 0
+    for r in result.avoid.to_dict("records"):
+        pair = pooled.get((r["gene"], r["disease_form"], ctx.catalog.key_of(r["library_id"])))
+        if not pair or not B.strongest_negative_rows(pair):
+            continue
+        quotes = [x["quote"] for x in B.strongest_first(B.strongest_negative_rows(pair)) if x["quote"]]
+        if quotes:
+            assert r["evidence_quote"] == quotes[0], (r["gene"], r["intervention"])
+            checked += 1
+    assert checked >= 20, "most of the avoid rows have a typed negative row with a quote"
+    table = result.avoid.set_index(["gene", "intervention"])
+    assert table.loc[("GNE", "aceneuramic acid"), "evidence_quote"] == "Ace-ER was not superior to placebo in improving muscle strength and function in patients with GNE myopathy.", "the phase 3 trial, not the objective of a small trial"
+    assert table.loc[("DPM1", "mannose"), "evidence_quote"].startswith("mannose supplementation failed to improve the glycosylation status"), "the half that failed"
+    assert not table.loc[("NANS", "aceneuramic acid"), "evidence_quote"].startswith("In this open-label observational study"), "the quote of the cohort that was negative, not the first row"
+
+
+def test_a_strongest_negative_row_that_cites_no_record_is_called_an_entry_of_the_curated_record_of_version_3_that_cites_no_record(ctx):
+    assert B.AGAINST_NO_RECORD == "an entry of the curated record of version 3 that cites no record"
+    with_record = [{"design": "trial with results", "negative_evidence_type": "futility in a controlled trial", "direction": "no benefit", "record_ids": "NCT:NCT01234567"}]
+    without = [{**with_record[0], "record_ids": ""}]
+    assert B.strongest_against(with_record) == "The strongest record against it is a clinical trial, which found no benefit."
+    assert B.strongest_against(without) == "The strongest record against it is an entry of the curated record of version 3 that cites no record, which found no benefit."
+    assert B.cites_no_record(without[0]) and not B.cites_no_record(with_record[0]) and not B.cites_no_record({"design": "mechanism only"}), "a row without the field is not read as a row without a record"
+    # in a build: the strongest typed row has no record, and a weaker row of the same pair cites one
+    rows = [ev("B1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", direction="benefit", record_ids="11111111"),
+            ev("N1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", design="trial with results", direction="no benefit",
+               negative_evidence_type="futility in a controlled trial", record_ids=""),
+            ev("N2", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", design="case report or small series", direction="harm", negative_evidence_type="harm",
+               record_ids="22222222")]
+    note = build_from(ctx, rows).avoid.query("gene == 'MPI'").iloc[0]["note"]
+    assert "The strongest record against it is an entry of the curated record of version 3 that cites no record, which found no benefit." in note
+    assert "a clinical trial" not in note.split("The strongest record against it")[1]
+
+
+def test_every_conflict_of_the_real_table_says_what_its_strongest_negative_row_is_and_a_row_without_a_record_says_so(built, ctx):
+    result, evidence = built
+    rows, _ = B.prepare_rows(evidence, ctx.units, ctx.catalog)
+    pooled = G.pool(rows)
+    said = 0
+    for r in result.avoid.to_dict("records"):
+        pair = pooled.get((r["gene"], r["disease_form"], ctx.catalog.key_of(r["library_id"])))
+        if r["reason_type"] != "conflicting evidence" or not pair:
+            continue
+        sentence = B.strongest_against(pair)
+        assert sentence and sentence in r["note"], (r["gene"], r["intervention"])
+        best = B.strongest_negative(pair)
+        assert (B.AGAINST_NO_RECORD in sentence) == (best["record_ids"] == ""), (r["gene"], r["intervention"])
+        said += 1
+    assert said >= 10
+    table = result.avoid.set_index(["gene", "intervention"])
+    for key in (("PMM2", "acetazolamide"), ("PIGA", "quetiapine")):
+        assert f"The strongest record against it is {B.AGAINST_NO_RECORD}, which" in table.loc[key, "note"], key
+    assert "The strongest record against it is a clinical trial, which found no benefit." in table.loc[("MAGT1", "magnesium"), "note"], "a conflict whose strongest row cites a trial says so"
+
+
+def test_a_tried_or_avoid_row_of_the_donor_module_says_that_it_is_a_rule_of_this_project_after_its_note_and_a_row_with_a_record_does_not(tables, ctx):
+    assert B.RULE_OF_THIS_PROJECT == "This is a rule of this project and not a published report."
+    avoid = tables["avoid"]
+    donor_only = avoid[(avoid["evidence_records"] == "") & ~avoid["note"].str.contains("No PubMed or trial number is stored")]
+    assert len(donor_only) >= 9, "the pairs that only the donor module disqualifies"
+    for r in donor_only.to_dict("records"):
+        assert r["reason_type"] == "documented mechanistic reason" and r["note"].endswith(B.RULE_OF_THIS_PROJECT), (r["gene"], r["intervention"])
+        assert r["note"].count(B.RULE_OF_THIS_PROJECT) == 1 and not r["note"].startswith(B.RULE_OF_THIS_PROJECT)
+    for gene, item in (("EXT2", "N-acetylglucosamine"), ("GNE", "N-acetylglucosamine"), ("POFUT1", "L-fucose"), ("POGLUT1", "D-xylose"), ("FCSK", "L-fucose"), ("GALK1", "D-galactose"), ("GMPPA", "mannose"),
+                       ("GMPPB", "mannose"), ("PGM3", "N-acetylglucosamine")):
+        assert ((donor_only["gene"] == gene) & (donor_only["intervention"] == item)).any(), (gene, item)
+    with_record = avoid[avoid["evidence_records"] != ""]
+    assert not with_record["note"].str.contains(B.RULE_OF_THIS_PROJECT, regex=False).any(), "a row that cites a record is not a rule of this project alone"
+    # on synthetic evidence: the donor row alone says it, and a pair that the evidence also makes an avoid pair does not
+    plain = build_from(ctx, []).avoid
+    galk1 = plain[(plain["gene"] == "GALK1") & (plain["intervention"] == "D-galactose")].iloc[0]
+    assert galk1["note"] == "D-galactose is restricted in this deficiency: the gene lies on the route that handles D-galactose. " + B.RULE_OF_THIS_PROJECT
+    merged = build_from(ctx, [ev("D1", "GALK1", "D-galactose", library_id="T4:11906", equivalence_group="EQ4:EQ:sugar:D-galactose", form_label="GALK1-CDG", form="not_resolved", kind="nutrient",
+                                 direction="harm", negative_evidence_type="harm", record_ids="12345678")]).avoid
+    row = merged[(merged["gene"] == "GALK1") & (merged["intervention"] == "D-galactose")].iloc[0]
+    assert row["evidence_records"] == "PMID:12345678" and B.RULE_OF_THIS_PROJECT not in row["note"] and row["note"].startswith("D-galactose is restricted in this deficiency")
+
+
 HORMONE_LEADS = {"dehydroepiandrosterone", "progesterone", "4-androstene-3,17-dione", "5-alpha-dihydrotestosterone", "5alpha-androstane-3,17-dione", "testosterone"}
 
 
