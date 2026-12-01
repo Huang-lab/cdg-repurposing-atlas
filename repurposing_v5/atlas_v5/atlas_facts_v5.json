@@ -55,16 +55,33 @@
     },
     "avoid_rows": {
       "limit": "Pairs that were tried and did not help, may harm, or must be restricted, from the evidence tables and from the donor-loading rules; absence of a pair does not make a treatment safe.",
-      "value": 39
+      "value": 38
     },
     "avoid_rows_by_reason": {
       "limit": "Pairs that were tried and did not help, may harm, or must be restricted, from the evidence tables and from the donor-loading rules; absence of a pair does not make a treatment safe.",
       "value": {
         "conflicting evidence": 14,
-        "documented mechanistic reason": 14,
+        "documented mechanistic reason": 13,
         "futility in a controlled trial": 4,
         "harm": 7
       }
+    },
+    "donor_avoids_withdrawn": {
+      "limit": "Disqualified pairs of the donor module that the second reader found wrong against the entries of UniProt; they are in no table, are not promoted to a lead, and the module itself is not edited.",
+      "value": [
+        {
+          "finding": "N-acetylglucosamine from food is phosphorylated by N-acetylglucosamine kinase (NAGK) to N-acetylglucosamine 6-phosphate, which is the product of GNPNAT1, so the sugar enters the route below the step of GNPNAT1 and can bypass it; it cannot bypass PGM3, the next step.",
+          "gene": "GNPNAT1",
+          "item": "N-acetylglucosamine",
+          "reason": "own_activation_route",
+          "records_checked": [
+            "UniProt Q96EK6 (GNPNAT1): glucosamine 6-phosphate + acetyl-CoA = N-acetylglucosamine 6-phosphate, step 1 of 2 of the route to N-acetylglucosamine 1-phosphate",
+            "UniProt Q9UJ70 (NAGK): converts N-acetylglucosamine from nutritional sources into N-acetylglucosamine 6-phosphate",
+            "UniProt O95394 (PGM3): converts N-acetylglucosamine 6-phosphate into the 1-phosphate, step 2 of 2"
+          ],
+          "withdrawn": "1 Dec 2026, second reader"
+        }
+      ]
     },
     "evidence_pairs_not_placed": {
       "limit": "Evidence that reaches no group and no avoid entry: a patient row whose scope the source leaves open, a symptom row with no study design, no-benefit rows without a typed reason, and a registered trial with no results.",
@@ -191,7 +208,7 @@
     },
     "genes_with_avoid_rows": {
       "limit": "Pairs that were tried and did not help, may harm, or must be restricted, from the evidence tables and from the donor-loading rules; absence of a pair does not make a treatment safe.",
-      "value": 28
+      "value": 27
     },
     "genes_without_any_row": {
       "limit": "No row in any of the four groups; this says that nothing meeting the rules is on record in these tables, not that nothing exists.",
@@ -394,8 +411,10 @@
       "value": {
         "candidates (gene, form, track, item)": 27,
         "donor-disqualified pairs that stay in an evidence group (noted on the row)": 1,
+        "donor-disqualified pairs withdrawn after the second reading (in no table)": 1,
         "dropped: the item has evidence in a group of the same gene and form": 4,
-        "dropped: the pair is a tried-or-avoid pair of the same gene and form": 1,
+        "dropped: the pair is a donor avoid pair that was withdrawn after the second reading, and a withdrawn pair is not promoted to a lead": 1,
+        "dropped: the pair is a tried-or-avoid pair of the same gene and form": 0,
         "excluded: approved only through a skeleton match": 2,
         "excluded: hormone: not a supplement, and its effects reach far beyond the gene": 6,
         "excluded: not a supplementable nutrient (version 4 list)": 3,
@@ -429,7 +448,7 @@
       "value": {
         "cdg_198_per_gene_summary_v5.csv": 198,
         "cdg_198_treatment_hypotheses_v5.csv": 275,
-        "cdg_198_tried_or_avoid_v5.csv": 39,
+        "cdg_198_tried_or_avoid_v5.csv": 38,
         "cdg_v5_evidence_sources.csv": 366,
         "cdg_v5_method_scorecard.csv": 22
       }
@@ -508,15 +527,15 @@
   "tables": {
     "cdg_198_per_gene_summary_v5.csv": {
       "rows": 198,
-      "sha256": "6d1173402d3f9cc3aaecf7e4edf07784533eea01186922f8662e1b86195e92aa"
+      "sha256": "b6610ea00e707e0b1cacf6626bd149a0520ef344ab6df91bde952999ddf59ed7"
     },
     "cdg_198_treatment_hypotheses_v5.csv": {
       "rows": 275,
       "sha256": "3271183e8da0058d7484d2d4a6188b5222d40143c69420f503135204075339ee"
     },
     "cdg_198_tried_or_avoid_v5.csv": {
-      "rows": 39,
-      "sha256": "61d95c8bdd295d6af9f8eb0a0131c1ab4c6efa478895e865bb03ff77a967800e"
+      "rows": 38,
+      "sha256": "83db010ee1754981d9bdb106b16ad8a47c134ff8e5b0bc0f6992ab732e2d5122"
     },
     "cdg_v5_evidence_sources.csv": {
       "rows": 366,

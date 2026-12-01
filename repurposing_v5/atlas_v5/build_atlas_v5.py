@@ -205,6 +205,31 @@ DONOR_AVOID_NOTES = {      # {Item} opens a sentence, {item} does not
     "dominant_or_gain_of_function": "{Item} is not offered for {form}: the donor-loading idea (giving the sugar precursor to restore a missing donor) is not applied to dominant or gain-of-function forms.",
 }
 DONOR_REASON_ORDER = ("own_activation_route", "regulator_of_donor_pathway", "dominant_or_gain_of_function")
+# Donor avoids withdrawn after the second reading of 1 Dec 2026 (a list of pairs of the donor module, which is frozen and not edited). The module puts a gene on the route that makes a donor from
+# a sugar when one of its reactions has a phosphate of the sugar among its participants on either side; a gene that only MAKES that phosphate lies above the entry of the sugar, which the sugar
+# bypasses. A withdrawn pair is in no table, is not promoted to a lead in group 3, and is counted in the accounting. `records_checked` are the entries of UniProt that the reader opened.
+DONOR_AVOIDS_WITHDRAWN = (
+    {"gene": "GNPNAT1", "family": "n_acetylglucosamine", "item": "N-acetylglucosamine", "reason": "own_activation_route", "withdrawn": "1 Dec 2026, second reader",
+     "finding": "N-acetylglucosamine from food is phosphorylated by N-acetylglucosamine kinase (NAGK) to N-acetylglucosamine 6-phosphate, which is the product of GNPNAT1, so the sugar enters the route below "
+                "the step of GNPNAT1 and can bypass it; it cannot bypass PGM3, the next step.",
+     "records_checked": ("UniProt Q96EK6 (GNPNAT1): glucosamine 6-phosphate + acetyl-CoA = N-acetylglucosamine 6-phosphate, step 1 of 2 of the route to N-acetylglucosamine 1-phosphate",
+                         "UniProt Q9UJ70 (NAGK): converts N-acetylglucosamine from nutritional sources into N-acetylglucosamine 6-phosphate",
+                         "UniProt O95394 (PGM3): converts N-acetylglucosamine 6-phosphate into the 1-phosphate, step 2 of 2")},
+)
+# The other pairs that the donor module disqualifies because the gene lies on the route of a sugar or regulates it, each checked on 1 Dec 2026 against the entry of UniProt of the gene and kept:
+# the enzyme takes up the named sugar or its phosphate (or, for GMPPA, regulates the enzyme that does), so the sugar does not bypass the defect.
+DONOR_ROUTE_PAIRS_CHECKED = {
+    ("CRPPA", "ribitol"): "UniProt A4D126: makes CDP-ribitol from D-ribitol 5-phosphate",
+    ("FCSK", "fucose"): "UniProt Q8N0W3: beta-L-fucose + ATP = beta-L-fucose 1-phosphate",
+    ("GALE", "galactose"): "UniProt Q14376: UDP-glucose = UDP-galactose, critical in the Leloir pathway of galactose catabolism",
+    ("GALK1", "galactose"): "UniProt P51570: alpha-D-galactose + ATP = alpha-D-galactose 1-phosphate",
+    ("GALM", "galactose"): "UniProt Q96C23: alpha-D-galactose = beta-D-galactose, the supply of the alpha form for GALK1",
+    ("GALT", "galactose"): "UniProt P07902: alpha-D-galactose 1-phosphate + UDP-glucose = alpha-D-glucose 1-phosphate + UDP-galactose",
+    ("GMPPA", "mannose"): "UniProt Q96IJ6: regulatory subunit that reduces the activity of GMPPB (no reaction of its own)",
+    ("GMPPB", "mannose"): "UniProt Q9Y5P6: alpha-D-mannose 1-phosphate + GTP = GDP-mannose",
+    ("PGM3", "n_acetylglucosamine"): "UniProt O95394: N-acetylglucosamine 6-phosphate to the 1-phosphate, step 2 of 2",
+    ("PMM2", "mannose"): "UniProt O15305: alpha-D-mannose 1-phosphate = D-mannose 6-phosphate, step 2 of 2 of GDP-mannose from fructose 6-phosphate",
+}
 STATUS_STATEMENTS = {
     "group1": "a treatment used in patients is on record",
     "group2": "laboratory rescue only",
@@ -235,6 +260,7 @@ FACT_LIMITS = {
     "set_aside": "Evidence rows that name no single gene of the 198, and record identifiers that are not PubMed or trial numbers or are retired; they are counted so that nothing is dropped without a trace.",
     "excluded": "Shown leads of the frozen ranker that the exclusion policy removed before any row was made, with the reason; a hormone is never offered as a supplement, whatever the ranker says.",
     "distinct": "Two different items that a reader would call by one name in one gene and form; the later one gets its library identifier added to its name.",
+    "donor_withdrawn": "Disqualified pairs of the donor module that the second reader found wrong against the entries of UniProt; they are in no table, are not promoted to a lead, and the module itself is not edited.",
     "audit_notes": "Sentences that a second reader wrote after reading the records, each stating one fact of its records; they are added to a row and change no group, level or order.",
     "audit_exclusions": "Evidence rows that the second reader set aside because the record is about a different disease; they are counted in the rows set aside and reach no group.",
     "not_placed": "Evidence that reaches no group and no avoid entry: a patient row whose scope the source leaves open, a symptom row with no study design, no-benefit rows without a typed reason, and a registered trial with no results.",
@@ -1149,6 +1175,13 @@ def apply_audit_notes(notes: list[dict], rows_by_table: dict[str, list[dict]]) -
     return dict(applied)
 
 
+def withdraw_donor_avoids(entries: list[dict]) -> tuple[list[dict], list[dict]]:
+    """(the avoid entries of the donor module that stay, the ones withdrawn after the second reading), by gene and sugar family."""
+    wanted = {(w["gene"], w["family"], w["reason"]) for w in DONOR_AVOIDS_WITHDRAWN}
+    kept = [e for e in entries if (e["gene"], e["family"], e["main_reason"]) not in wanted]
+    return kept, [e for e in entries if (e["gene"], e["family"], e["main_reason"]) in wanted]
+
+
 # ---------------------------------------------------------------------------------------------------------------------------------- the rows
 @dataclass
 class Result:
@@ -1403,10 +1436,16 @@ def avoid_rows(ctx: Context, merged: list[dict]) -> list[dict]:
     return rows
 
 
-def predicted_group_rows(ctx: Context, candidates: list[dict], avoid_pairs: list[dict], evidence_pairs: set, accounting: Counter, left_out: list[dict]) -> list[dict]:
-    """Group 3: the candidates that are not avoided and not already evidence, one row per gene, form and item, graded, without the rows that leave the main list."""
+def predicted_group_rows(ctx: Context, candidates: list[dict], avoid_pairs: list[dict], evidence_pairs: set, accounting: Counter, left_out: list[dict], withdrawn: list[dict] | None = None) -> list[dict]:
+    """Group 3: the candidates that are not avoided and not already evidence, one row per gene, form and item, graded, without the rows that leave the main list.
+
+    A donor avoid pair that the second reading withdrew (`withdrawn`) is in no table and is not promoted to a lead either: its candidates are dropped and counted."""
     kept = groups_v5.drop_predicted_that_are_avoided(candidates, avoid_pairs)
     accounting["dropped: the pair is a tried-or-avoid pair of the same gene and form"] += len(candidates) - len(kept)
+    if withdrawn:
+        still = groups_v5.drop_predicted_that_are_avoided(kept, [{"gene": w["gene"], "form": w["form"], "intervention_key": w["intervention_key"]} for w in withdrawn])
+        accounting["dropped: the pair is a donor avoid pair that was withdrawn after the second reading, and a withdrawn pair is not promoted to a lead"] += len(kept) - len(still)
+        kept = still
     fresh = [c for c in kept if (c["gene"], c["form"], c["intervention_key"]) not in evidence_pairs]
     accounting["dropped: the item has evidence in a group of the same gene and form"] += len(kept) - len(fresh)
     # the same item predicted in both tracks is one row: the higher score wins, the nutrient track on a tie
@@ -1557,7 +1596,8 @@ def build_tables(ctx: Context, evidence: pd.DataFrame, evidence_sources: list[di
         key = catalog.key_of(r["therapeutic_id"])
         if (r["gene"], key) not in k1 or to_float(r["k1_score"]) > to_float(k1[(r["gene"], key)]):
             k1[(r["gene"], key)] = r["k1_score"]
-    donor_entries = donor_avoid_entries(ctx)
+    donor_entries, withdrawn = withdraw_donor_avoids(donor_avoid_entries(ctx))
+    accounting["donor-disqualified pairs withdrawn after the second reading (in no table)"] += len(withdrawn)
     donor_keys = {(d["gene"], d["form"], d["intervention_key"]): donor_note(d, catalog.name_of(d["ids"][0]), d["form"]) for d in donor_entries}
     cites = Citations()
     evidence_items, evidence_avoids, pairs = evidence_group_rows(ctx, rows, assigned, k1, donor_keys, cites)
@@ -1568,7 +1608,8 @@ def build_tables(ctx: Context, evidence: pd.DataFrame, evidence_sources: list[di
     distinct = name_the_pairs_apart(avoid_list, "intervention", "library_id", ("gene", "disease_form"))
     left_out: list[dict] = []
     excluded: list[dict] = []
-    predicted_items = predicted_group_rows(ctx, predicted_candidates(ctx, accounting, excluded), [{"gene": a["gene"], "form": a["form"], "intervention_key": a["key"]} for a in merged], group_pairs, accounting, left_out)
+    predicted_items = predicted_group_rows(ctx, predicted_candidates(ctx, accounting, excluded), [{"gene": a["gene"], "form": a["form"], "intervention_key": a["key"]} for a in merged], group_pairs, accounting,
+                                           left_out, withdrawn)
     every = sorted(evidence_items + predicted_items, key=lambda i: (i["gene"], i["form"], i["group"], i["key"]))
     distinct += name_the_pairs_apart([i["row"] for i in every], "intervention", "library_id", ("gene", "disease_form"))
     for i in every:
@@ -1644,6 +1685,7 @@ def build_facts(ctx: Context, result: Result, evidence_sources: list[dict], acco
             "predicted_leads_excluded": fact(result.excluded, "excluded"),
             "evidence_rows_read": fact(int(sum(s["rows"] for s in evidence_sources)), "evidence_read"),
             "evidence_rows_set_aside": fact(dict(sorted(aside.items())), "set_aside"),
+            "donor_avoids_withdrawn": fact([{k: w[k] for k in ("gene", "item", "reason", "finding", "records_checked", "withdrawn")} for w in DONOR_AVOIDS_WITHDRAWN], "donor_withdrawn"),
             "audit_notes_applied": fact(dict(sorted(result.audit_applied.items())), "audit_notes"),
             "audit_exclusions": fact(result.audit_exclusions, "audit_exclusions"),
             "evidence_pairs_not_placed": fact(unplaced, "not_placed"),
@@ -1744,6 +1786,11 @@ Each choice is the more conservative reading.
     A note that matches no row, or whose sentence the row already carries, stops the build, and so does a record that is on no checked list.
     The audit exclusions (`evidence/audit_exclusions_v5.csv`) name an evidence row whose record is about a different disease, and the builder sets that row aside and counts it.
     A note or an exclusion changes no group, level, order or score.
+18. The second reading withdrew one disqualified pair of the donor module, N-acetylglucosamine for `GNPNAT1`, after reading the entries of UniProt.
+    The module puts a gene on the route of a sugar when a phosphate of the sugar is among the participants of one of its reactions, and `GNPNAT1` only makes that phosphate.
+    The sugar is phosphorylated by N-acetylglucosamine kinase to the product of `GNPNAT1`, so it enters below the step of the gene.
+    The pair is in no table and is not promoted to a lead, the builder counts it, and the donor module is not edited.
+    Every other pair that the module disqualifies for lying on a route or for regulating one was checked against UniProt and kept.
 """
 
 

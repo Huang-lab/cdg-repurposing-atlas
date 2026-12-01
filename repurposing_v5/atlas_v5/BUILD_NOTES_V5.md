@@ -8,7 +8,7 @@ This file is written by `build_atlas_v5.py` and lists the choices of the build a
 
 The lists table has 275 rows for 102 of the 209 disease forms and 99 of the 198 genes.
 Group 1 has 44 rows, group 2 has 114, group 3 has 22 and the symptom block has 95.
-The tried-or-avoid table has 39 rows (14 conflicting evidence; 14 documented mechanistic reason; 4 futility in a controlled trial; 7 harm).
+The tried-or-avoid table has 38 rows (14 conflicting evidence; 13 documented mechanistic reason; 4 futility in a controlled trial; 7 harm).
 99 genes have no row in any group and 185 genes have no predicted lead that meets the bar.
 The sources table lists 366 records: 364 checked, 2 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
 Block D is scored and the scorecard holds the scorer output.
@@ -79,3 +79,8 @@ Each choice is the more conservative reading.
     A note that matches no row, or whose sentence the row already carries, stops the build, and so does a record that is on no checked list.
     The audit exclusions (`evidence/audit_exclusions_v5.csv`) name an evidence row whose record is about a different disease, and the builder sets that row aside and counts it.
     A note or an exclusion changes no group, level, order or score.
+18. The second reading withdrew one disqualified pair of the donor module, N-acetylglucosamine for `GNPNAT1`, after reading the entries of UniProt.
+    The module puts a gene on the route of a sugar when a phosphate of the sugar is among the participants of one of its reactions, and `GNPNAT1` only makes that phosphate.
+    The sugar is phosphorylated by N-acetylglucosamine kinase to the product of `GNPNAT1`, so it enters below the step of the gene.
+    The pair is in no table and is not promoted to a lead, the builder counts it, and the donor module is not edited.
+    Every other pair that the module disqualifies for lying on a route or for regulating one was checked against UniProt and kept.

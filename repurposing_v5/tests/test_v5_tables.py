@@ -673,7 +673,9 @@ def test_a_donor_disqualified_pair_is_an_avoid_row_with_its_own_note_and_never_a
     in_avoid = {(g, f, ctx.catalog.key_of(i)) for g, f, i in zip(avoid["gene"], avoid["disease_form"], avoid["library_id"])}
     evidence_groups = lists[lists["group"].isin(["1", "2", "4"])]
     in_evidence = {(g, f, ctx.catalog.key_of(i)) for g, f, i in zip(evidence_groups["gene"], evidence_groups["disease_form"], evidence_groups["library_id"])}
-    assert keys <= in_avoid | in_evidence, "a disqualified pair is an avoid row, or it has an evidence row of its own, which a class rule never deletes"
+    withdrawn = {(w["gene"], w["form"], w["intervention_key"]) for w in B.withdraw_donor_avoids(B.donor_avoid_entries(ctx))[1]}
+    assert withdrawn and withdrawn <= keys and not withdrawn & (in_avoid | in_evidence), "the pair that the second reading withdrew is in no avoid row and has no evidence row"
+    assert keys - withdrawn <= in_avoid | in_evidence, "a disqualified pair is an avoid row, or it has an evidence row of its own, which a class rule never deletes"
     group3 = lists[lists["group"] == "3"]
     predicted = {(g, f, ctx.catalog.key_of(i)) for g, f, i in zip(group3["gene"], group3["disease_form"], group3["library_id"])}
     assert not predicted & (in_avoid | keys), "a disqualified pair is never a predicted lead"
@@ -1591,6 +1593,56 @@ def test_the_exclusions_of_the_real_tables_name_rows_of_the_evidence_and_set_the
         assert not lists["evidence_records"].str.contains(e["record_id"], regex=False)[lists["gene"] == e["gene"]].any()
     genes = tables["genes"].set_index("gene")
     assert genes.loc["PIGT", "status_statement"] == B.STATUS_STATEMENTS["none"] and genes.loc["PIGT", "n_group1"] == "0" and genes.loc["PIGT", "n_symptom"] == "0"
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- donor avoids that the second reading withdrew
+def test_the_donor_avoid_that_the_second_reading_withdrew_has_its_finding_and_its_records_and_is_in_no_table_and_is_no_lead_and_is_counted(tables, ctx, facts):
+    assert [(w["gene"], w["family"], w["item"], w["reason"]) for w in B.DONOR_AVOIDS_WITHDRAWN] == [("GNPNAT1", "n_acetylglucosamine", "N-acetylglucosamine", "own_activation_route")]
+    withdrawn = B.DONOR_AVOIDS_WITHDRAWN[0]
+    assert withdrawn["withdrawn"] == "1 Dec 2026, second reader" and withdrawn["finding"].isascii() and EM_DASH not in withdrawn["finding"] and "NAGK" in withdrawn["finding"] and "PGM3" in withdrawn["finding"]
+    assert [r.split(" ")[1] for r in withdrawn["records_checked"]] == ["Q96EK6", "Q9UJ70", "O95394"], "GNPNAT1, the kinase that phosphorylates the sugar (NAGK) and PGM3, the next step"
+    assert all(r.isascii() and EM_DASH not in r for r in withdrawn["records_checked"])
+    pairs = ctx.donor_pairs[(ctx.donor_pairs["gene"] == "GNPNAT1") & (ctx.donor_pairs["status"] == "disqualified")]
+    assert len(pairs) >= 1 and set(pairs["reasons"]) == {"own_activation_route"}, "the donor module, which is frozen, still disqualifies the pair: the withdrawal is made in the builder"
+    avoid, lists = tables["avoid"], tables["lists"]
+    assert not ((avoid["gene"] == "GNPNAT1")).any(), "the pair appears in no tried-or-avoid row"
+    mine = lists[lists["gene"] == "GNPNAT1"]
+    assert not (mine["library_id"] == "T4:07891").any() and not mine["intervention"].str.contains("acetylglucosamine", case=False).any(), "and is not promoted to a lead of group 3 either"
+    assert ((avoid["gene"] == "PGM3") & (avoid["intervention"] == "N-acetylglucosamine")).any(), "the step that the sugar cannot bypass keeps its row"
+    stages = facts["counts"]["predicted_stages"]["value"]
+    assert stages["donor-disqualified pairs withdrawn after the second reading (in no table)"] == 1
+    assert stages["dropped: the pair is a donor avoid pair that was withdrawn after the second reading, and a withdrawn pair is not promoted to a lead"] == 1
+    assert facts["counts"]["donor_avoids_withdrawn"]["value"][0]["gene"] == "GNPNAT1" and facts["counts"]["donor_avoids_withdrawn"]["limit"]
+    genes = tables["genes"].set_index("gene")
+    assert genes.loc["GNPNAT1", "n_avoid"] == "0" and not genes.loc["GNPNAT1", "status_statement"].endswith(B.AVOID_SUFFIX)
+
+
+def test_every_pair_that_the_donor_module_disqualifies_for_lying_on_a_route_or_regulating_one_is_withdrawn_or_was_checked_and_kept(ctx):
+    pairs = ctx.donor_pairs[ctx.donor_pairs["status"] == "disqualified"]
+    route = pairs[pairs["reasons"].str.contains("own_activation_route|regulator_of_donor_pathway")]
+    found = {(g, f) for g, f in zip(route["gene"], route["donor_family"])}
+    withdrawn = {(w["gene"], w["family"]) for w in B.DONOR_AVOIDS_WITHDRAWN}
+    checked = set(B.DONOR_ROUTE_PAIRS_CHECKED)
+    assert found == withdrawn | checked, f"a pair of the module that nobody checked, or a check of a pair that the module no longer has: {sorted(found ^ (withdrawn | checked))}"
+    assert not withdrawn & checked and len(checked) == 10 and all(v.startswith("UniProt ") and v.isascii() for v in B.DONOR_ROUTE_PAIRS_CHECKED.values())
+
+
+def test_a_withdrawn_donor_avoid_is_dropped_from_the_entries_and_its_lead_is_dropped_from_group_3_and_would_be_promoted_without_the_drop(ctx):
+    entry = lambda gene, family, reason="own_activation_route": {"gene": gene, "form": f"{gene}-CDG", "intervention_key": "T4:07891", "ids": ["T4:07891"], "donor_reasons": [reason], "main_reason": reason, "family": family}   # noqa: E731
+    kept, gone = B.withdraw_donor_avoids([entry("GNPNAT1", "n_acetylglucosamine"), entry("PGM3", "n_acetylglucosamine"), entry("GNPNAT1", "n_acetylglucosamine", "dominant_or_gain_of_function"),
+                                          entry("GNPNAT1", "mannose")])
+    assert [(e["gene"], e["family"], e["main_reason"]) for e in gone] == [("GNPNAT1", "n_acetylglucosamine", "own_activation_route")]
+    assert [(e["gene"], e["family"]) for e in kept] == [("PGM3", "n_acetylglucosamine"), ("GNPNAT1", "n_acetylglucosamine"), ("GNPNAT1", "mannose")], "only the pair, the reason and the sugar that were checked"
+    candidates = B.predicted_candidates(ctx, Counter())
+    assert any(c["gene"] == "GNPNAT1" and c["tid"] == "T4:07891" for c in candidates), "the frozen ranker lists the sugar for GNPNAT1"
+    _, withdrawn = B.withdraw_donor_avoids(B.donor_avoid_entries(ctx))
+    assert [(w["gene"], w["family"]) for w in withdrawn] == [("GNPNAT1", "n_acetylglucosamine")]
+    names = lambda items: {(i["gene"], i["row"]["intervention"]) for i in items}   # noqa: E731
+    counted: Counter = Counter()
+    with_drop = names(B.predicted_group_rows(ctx, candidates, [], set(), counted, [], withdrawn))
+    without = names(B.predicted_group_rows(ctx, candidates, [], set(), Counter(), [], None))
+    assert ("GNPNAT1", "N-acetylglucosamine") not in with_drop and ("GNPNAT1", "N-acetylglucosamine") in without, "without the drop, taking the avoid row away would promote the lead"
+    assert with_drop == without - {("GNPNAT1", "N-acetylglucosamine")} and counted["dropped: the pair is a donor avoid pair that was withdrawn after the second reading, and a withdrawn pair is not promoted to a lead"] == 1
 
 
 HORMONE_LEADS = {"dehydroepiandrosterone", "progesterone", "4-androstene-3,17-dione", "5-alpha-dihydrotestosterone", "5alpha-androstane-3,17-dione", "testosterone"}
