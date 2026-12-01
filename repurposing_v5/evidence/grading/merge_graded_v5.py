@@ -342,6 +342,32 @@ def split_listed(text: str) -> list[str]:
     return [" ".join(p.split()) for p in pieces if p.strip()]
 
 
+# words of a dose form or of a way of giving that do not change which compound is meant ("oral mannose", "mannose supplementation", "high-dose pyridoxine")
+QUALIFIERS = ("supplementation", "supplements", "supplement", "therapy", "treatment", "oral", "high-dose", "high dose", "low-dose", "low dose", "extended-release", "extended release",
+              "tablets", "tablet", "capsules", "capsule", "powder", "solution")
+QUALIFIER_END = re.compile(r"(?:\s+|^)(?:" + "|".join(re.escape(q) for q in QUALIFIERS) + r")$", re.I)
+QUALIFIER_START = re.compile(r"^(?:" + "|".join(re.escape(q) for q in QUALIFIERS) + r")(?:\s+|$)", re.I)
+ALIASES_FILE = Path(__file__).resolve().parents[1] / "graded_name_aliases_v5.csv"
+
+
+def strip_qualifiers(name: str) -> str:
+    """A name without the words of a dose form or of a way of giving at its start and its end, repeated until none is left."""
+    text = " ".join(name.split())
+    while True:
+        new = QUALIFIER_START.sub("", QUALIFIER_END.sub("", text)).strip()
+        if new == text or not new:
+            return text if not new else new
+        text = new
+
+
+def load_aliases(path: Path = ALIASES_FILE) -> dict[str, str]:
+    """The exact synonyms that the owner curated: a normalised alias and the library name that it stands for."""
+    if not path.exists():
+        return {}
+    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return {C.norm_name(a): t for a, t in zip(frame["alias"], frame["target"])}
+
+
 def listed_names(intervention: str) -> list[str]:
     """The names that a grader listed for one intervention, in the order to try them: each piece between semicolons as written, then the text outside its brackets, then the words inside."""
     names: list[str] = []
@@ -353,7 +379,14 @@ def listed_names(intervention: str) -> list[str]:
             if C.norm_name(name) not in seen:
                 seen.add(C.norm_name(name))
                 names.append(name)
-    return names or [" ".join(intervention.split())]
+    names = names or [" ".join(intervention.split())]
+    extra = []
+    for name in names:
+        stripped = strip_qualifiers(name)
+        if stripped != name and C.norm_name(stripped) not in seen:
+            seen.add(C.norm_name(stripped))
+            extra.append(stripped)
+    return names + extra
 
 
 @dataclass
@@ -371,6 +404,7 @@ class Mapper:
         self.forms = C.load_forms()
         self.universe = C.load_universe()
         self.aliases = C.truth_aliases(C.read_table(C.SOURCES["truth_set"]["path"], C.READ_COLUMNS["truth_set"]))
+        self.name_aliases = load_aliases()
         self.consolidated = pd.read_csv(C.OUT, dtype=str, keep_default_na=False)
 
     def form_of(self, gene: str, label: str) -> tuple[str, str]:
@@ -388,6 +422,11 @@ class Mapper:
             first = first or item
             if item.library_id or item.equivalence_group:
                 return item, name
+            target = self.name_aliases.get(C.norm_name(name))
+            if target:
+                item = C.map_item(target, "", [], self.lib)
+                if item.library_id or item.equivalence_group:
+                    return item, f"{name} (alias of {target})"
         return first, candidates[0]
 
     def map_item(self, intervention: str, kind: str) -> ItemMapping:

@@ -79,6 +79,9 @@ A form label that is not a form of the gene in the rescue map stops the step.
 An item maps to the version 4 libraries with `map_item` of the consolidation, which matches exact names and the aliases that the curated truth set lists for the same name.
 Those aliases serve the mapping of names only, as in the consolidation, and no curated row is read as evidence here.
 The step tries each name that the grader listed, in this order: the name as written, the text outside its brackets, the words inside them, then the next name after a semicolon.
+After those names it tries each of them without the words of a dose form or of a way of giving at its start and its end (supplementation, therapy, treatment, oral, high-dose, extended-release, tablets and a few more), so that "oral mannose" and "high-dose pyridoxine" reach mannose and pyridoxine.
+A name that still reaches no library is looked up in `evidence/graded_name_aliases_v5.csv`, a short table of exact synonyms that the owner curated (an abbreviation, a chemical name, a salt or an ion of the same compound), and the target of an alias must itself reach a library item, which a test checks.
+A class (corticosteroids, bisphosphonates, cholinesterase inhibitors), a diet, a gene or cell therapy and a biologic that no library holds are not aliased and stay unmapped.
 The first name that reaches a library identifier or an equivalence group wins, and `mapping_basis` says which one when it is not the first name.
 An item that reaches none keeps `name:` and its first name in lower case as `unmapped_id`, and it is never dropped.
 `intervention_as_written` is the first name that the grader listed.
@@ -103,7 +106,9 @@ When a part reaches no library, `combination_components` stays empty, so that th
 9. The graded records have no check mark, because the protocol makes `verify_cited_records_v5.py` the check of a cited record and that script reads only the consolidated table and the curated additions.
 10. The first name of the grader is the name of an unmapped item, so two names of one compound that no library holds stay two items (G-CSF and granulocyte colony-stimulating factor, ManNAc and N-acetylmannosamine, fucose and L-fucose).
     Pooling rows by the synonyms that the graders list was tried on the rows of pass 1, and it chains classes and different drugs together (prednisone, prednisolone and corticosteroids; a drug and its class), so it was not done.
-    An alias table that the owner curates is the way to pool them, and a row that is not pooled keeps all of its own evidence.
+    The alias table of section 5 is the way to pool exact synonyms, and a row that is not pooled keeps all of its own evidence.
+11. A grader that lists several salts of one compound (magnesium L-threonate and magnesium sulfate for one record) maps to the first listed name that reaches a library, which can be a salt that the record did not study.
+    The row is then pooled with the curated row of the same library item, which is what makes a controlled trial of one salt count against the lead of the other, and the table keeps the name as written in `intervention_as_written`.
 
 ## 7 What the table cannot say
 

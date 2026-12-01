@@ -848,3 +848,45 @@ def test_the_module_reads_no_network_and_writes_only_through_the_house_writer():
     source = MODULE.read_text(encoding="utf-8")
     assert "import requests" not in source and "urllib" not in source and "socket" not in source
     assert "write_bytes" not in source and "open(" not in source and "to_csv" not in source, "the table is written by `io_v5.write_csv` only"
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- names: dose forms and the curated aliases
+def test_the_words_of_a_dose_form_are_stripped_from_the_ends_of_a_name_and_nowhere_else():
+    strip = M.strip_qualifiers
+    assert strip("oral mannose") == "mannose" and strip("mannose supplementation") == "mannose" and strip("high-dose pyridoxine") == "pyridoxine"
+    assert strip("Oral D-mannose therapy") == "D-mannose" and strip("aceneuramic acid extended-release tablets") == "aceneuramic acid"
+    assert strip("sialic acid extended release") == "sialic acid" and strip("pyridostigmine oral") == "pyridostigmine"
+    assert strip("supplementation") == "supplementation", "a name that is only a qualifier is left as it is"
+    assert strip("cannabidiol") == "cannabidiol" and strip("zinc oral solution salts") == "zinc oral solution salts", "a qualifier inside a name is not touched"
+    assert strip("oral rehydration solution salts") == "rehydration solution salts" and strip("tablets of zinc") == "of zinc"
+    names = M.listed_names("oral mannose; D-mannose therapy")
+    assert names[:2] == ["oral mannose", "D-mannose therapy"] and "mannose" in names and "D-mannose" in names, "the stripped forms are tried after the names as written"
+
+
+def test_the_alias_table_holds_only_exact_synonyms_whose_target_reaches_a_library_item():
+    import pandas as pd
+    frame = pd.read_csv(M.ALIASES_FILE, dtype=str, keep_default_na=False)
+    assert list(frame.columns) == ["alias", "target", "note"] and len(frame) == len(set(M.C.norm_name(a) for a in frame["alias"])), "one line per alias"
+    mapper = M.Mapper()
+    for alias, target, note in zip(frame["alias"], frame["target"], frame["note"]):
+        item, _ = mapper.map_name([target])
+        assert item.library_id or item.equivalence_group, f"{alias}: the target {target} reaches no library item"
+        assert note.strip() and chr(0x2014) not in alias + target + note
+        assert M.C.norm_name(alias) != M.C.norm_name(target)
+        assert not any(word in alias.lower().split() for word in ("inhibitor", "inhibitors", "agents", "therapy", "diet", "steroids", "corticosteroids")), f"{alias} is a class or a regimen, not one compound"
+
+
+def test_a_dose_form_or_an_alias_reaches_the_library_item_of_the_compound_and_a_class_or_a_biologic_stays_unmapped():
+    mapper = M.Mapper()
+
+    def reaches(name):
+        item = mapper.map_item(name, "nutrient").item
+        return item.library_id or item.equivalence_group or ""
+    assert reaches("oral mannose") == reaches("mannose") == "T4:11907"
+    assert reaches("high-dose pyridoxine") == reaches("pyridoxine") == "T4:06193"
+    assert reaches("valproate") == reaches("valproic acid") == "T4:07006"
+    assert reaches("ManNAc") == reaches("N-acetylmannosamine") == reaches("N-acetyl-D-mannosamine") == "T4:06265"
+    assert reaches("sialic acid") == reaches("N-acetylneuraminic acid") == reaches("aceneuramic acid extended-release tablets") == "T4:05190"
+    assert reaches("Mn2+ supplementation") == reaches("manganese sulfate") == reaches("manganese") and reaches("manganese").startswith("EQ4:")
+    for unmapped in ("G-CSF", "granulocyte colony-stimulating factor", "intravenous immunoglobulin", "ketogenic diet", "corticosteroid therapy", "bisphosphonates", "cholinesterase inhibitors"):
+        assert reaches(unmapped) == "", f"{unmapped} must stay unmapped"

@@ -1305,3 +1305,12 @@ def test_the_evidence_that_reaches_no_group_is_listed_with_its_reason_and_nothin
         gene, form, name, _ = text.split("|")
         assert not ((result.lists["gene"] == gene) & (result.lists["disease_form"] == form) & (result.lists["intervention"] == name)).any() and gene
     assert len(placed) == len(result.pairs)
+
+
+def test_a_name_that_no_library_holds_keeps_its_acronym_and_a_long_name_in_capitals_is_set_in_lower_case():
+    for acronym in ("ACTH", "IVIG", "NMN", "G-CSF", "L-DOPA", "GLM101", "ZX-4410"):
+        assert B.source_name(acronym) == acronym, acronym
+    assert B.source_name("PYRIDOSTIGMINE BROMIDE") == "pyridostigmine bromide" and B.source_name("N-ACETYLMANNOSAMINE") == "n-acetylmannosamine"
+    assert B.source_name("ManNAc") == "ManNAc" and B.source_name("granulocyte colony-stimulating factor") == "granulocyte colony-stimulating factor"
+    assert B.source_name("<i>Zinc</i>  sulfate") == "Zinc sulfate" and "\u2014" not in B.source_name("a \u2014 b")
+    assert B.reader_name("BIOTIN") == "biotin", "a library name in capitals is still set in lower case"

@@ -79,3 +79,16 @@ The check is the same one that the version 3 and curated rows get, and only iden
 
 What it cannot affect: no registered model, no score, no label, no rule and no order of any list.
 It does not change a row; it only decides which cited records the builder may keep in a row, as it does for every other source.
+
+## Entry 6 (30 Nov 2026, after the one-shot run): names of items that no library holds keep their acronyms
+
+File: `repurposing_v5/atlas_v5/build_atlas_v5.py`, functions `source_name` and `ItemCatalog.name_of_key`.
+
+What changed: an item that no library holds is shown as its source wrote it, except that a long name written in capitals is set in lower case as library names are.
+A short name in capitals (ACTH, IVIG, G-CSF, NMN, L-DOPA) is an acronym and keeps its case.
+Before the change the builder set every name in capitals in lower case, which would have shown "acth" and "g-csf" for graded items.
+
+Why: graded rows name many items that no library holds (biologics, diets, codes of investigational products), and their names are written by readers of papers and not copied from ChEMBL.
+
+What it cannot affect: no registered model, no score, no label, no rule, no group and no order of any list.
+It changes only the text of a name, and a test pins it.

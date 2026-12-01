@@ -239,6 +239,14 @@ def reader_name(name: str) -> str:
     return re.sub(r" atom$", "", text)
 
 
+def source_name(name: str) -> str:
+    """The name of an item that no library holds, as its source wrote it: a short name in capitals is an acronym (ACTH, G-CSF, IVIG, NMN) and keeps its case, and a long one is set in lower case like a library name."""
+    text = plain(name)
+    if text.isupper() and sum(ch.isalpha() for ch in text) > 6:
+        text = text.lower()
+    return re.sub(r" atom$", "", text)
+
+
 def capital(text: str) -> str:
     return text[:1].upper() + text[1:]
 
@@ -361,7 +369,7 @@ class ItemCatalog:
         if key.startswith("T4:"):
             return self.name_of(key, fallback)
         if key.startswith("name:"):
-            return reader_name(fallback or key[5:])
+            return source_name(fallback or key[5:])
         return reader_name(fallback or key)
 
     def approval_of(self, tid: str) -> str:
@@ -814,12 +822,12 @@ def item_facts(catalog: ItemCatalog, safety: Safety, key: str, rows: list[dict])
                 statuses.append(APPROVAL_SUPPLEMENT)
             elif catalog.in_drug(cid):
                 statuses.append(catalog.approval_of(cid))
-        name = " plus ".join(names) if names else reader_name(next((r["written"] for r in rows), key))
+        name = " plus ".join(names) if names else source_name(next((r["written"] for r in rows), key))
         return ItemFacts(name, "+".join(component_ids) if component_ids else key, "combination", approval_for("combination", catalog, members, statuses), "nutrient", members, complete)
     kind, kind_known = pick_kind(rows, catalog, ids)
     library_id = catalog.representative_id(key, ids)
     fallback = next((r["library_name"] or r["written"] for r in strongest_first(rows)), key)
-    name = catalog.name_of_key(key, fallback) if key in catalog.group_name else catalog.name_of(library_id, fallback) if library_id.startswith("T4:") else reader_name(fallback)
+    name = catalog.name_of_key(key, fallback) if key in catalog.group_name else catalog.name_of(library_id, fallback) if library_id.startswith("T4:") else source_name(fallback)
     members, complete = safety.member_ids(key, ids)
     return ItemFacts(name, library_id, kind, approval_for(kind, catalog, members or ids), {"approved drug": "drug", "nutrient": "nutrient"}.get(kind), members, complete, kind_known)
 
