@@ -565,8 +565,14 @@ def test_every_committed_row_with_the_flagged_sentence_cites_a_record_that_the_s
         assert bool(named) == (sentence in text), (r["gene"], r["intervention"], "the sentence and the list of records come together")
         for ids in named:
             assert all(t in B.split_cell(r["evidence_records"]) and (r["gene"], t) in flagged_pairs for t in ids.split(", ")), (r["gene"], r["intervention"], ids)
+    added: dict[tuple, set] = {}
+    for n in B.read_audit_notes(B.AUDIT_NOTES):
+        if n["table"] == "lists":
+            added.setdefault((n["gene"], n["disease_form"], B.fold_name(n["intervention"])), set()).update(n["record_list"])
     for r in lists[lists["group"] == "3"].to_dict("records"):
-        assert r["evidence_records"] == "" and sentence not in r["caveats"], "a predicted row cites no record and has no sentence about one"
+        own = added.get((r["gene"], r["disease_form"], B.fold_name(r["intervention"])), set())
+        assert set(B.split_cell(r["evidence_records"])) == own and sentence not in r["caveats"], (
+            "a predicted row cites no record of its own: only the records of a sentence of the second reading that was added to it, and it has no sentence about a flagged record")
 
 
 
@@ -1695,6 +1701,47 @@ def test_the_exclusions_of_the_real_tables_name_rows_of_the_evidence_and_set_the
     assert list(nus1["intervention"]) == ["hydroxypropyl-beta-cyclodextrin"] and list(nus1["disease_form"]) == ["NUS1-CDG(ad)"], "the one record of NUS1 that models the disorder stays, and only for the form that its patients had"
     b4 = lists[(lists["gene"] == "B4GALNT1") & (lists["group"] == "2")]
     assert list(b4["intervention"]) == ["LIGA-20"] and list(b4["evidence_records"]) == ["PMID:25448159"], "the record of the heterozygous mice is set aside and the record of mice that are wholly or partly deficient stays"
+
+
+# the rows that a reader of groups 2, 3 and 4 found not fully borne out by their records and that stay: (group, gene, item) and a phrase of the sentence that says what the record shows
+THIRD_READING = {
+    ("4", "PIGL", "pyridoxine"): "five had an unknown gene", ("4", "PIGO", "pyridoxine"): "five had an unknown gene",
+    ("4", "SLC37A4", "granulocyte colony-stimulating factor"): "neither is a guideline", ("4", "DHDDS", "nicotinamide mononucleotide"): "This record is a preprint",
+    ("4", "FKTN", "prednisolone"): "no number of patients in the abstract", ("4", "GMPPB", "albuterol"): "both a CHRNE and a GMPPB variant",
+    ("4", "TREX1", "crizanlizumab"): "no control group described", ("4", "TREX1", "baricitinib"): "three single-patient reports",
+    ("4", "TREX1", "intravenous immunoglobulin (IVIG)"): "flared up several months later", ("4", "TREX1", "ruxolitinib"): "two single-patient reports",
+    ("4", "PGM3", "azathioprine plus methylprednisolone"): "died of fulminant sepsis", ("4", "PGM3", "intravenous immunoglobulin (IVIG)"): "for his sister only",
+    ("4", "PMM2", "regular albumin infusions plus diuretics"): "resolved only temporarily", ("4", "SEC23B", "iron chelation therapy"): "stop variant in the HFE gene",
+    ("4", "ALG14", "pyridostigmine"): "only to temporary improvement in 2 of 5 patients", ("4", "SLC35A2", "adrenocorticotropic hormone (ACTH)"): "the effect is usually temporary",
+    ("4", "ALG13", "adrenocorticotropic hormone (ACTH)"): "best available data and expert opinion", ("4", "ALG13", "prednisolone"): "best available data and expert opinion",
+    ("4", "ALG13", "vigabatrin"): "best available data and expert opinion", ("4", "ALG13", "ketogenic diet"): "three of four patients",
+    ("4", "EXT1", "bisphosphonates"): "Langer-Giedion and Cornelia de Lange", ("4", "MPI", "intravenous bolus of glucose"): "treated a complication of that therapy",
+    ("2", "DPAGT1", "BV6"): "several cancer types", ("2", "NDST1", "exogenous sulfated heparan sulfate glycosaminoglycans"): "zebrafish embryos",
+    ("2", "NDST1", "FGF4 plus heparin"): "mouse embryonic stem cells", ("2", "NDST1", "HS presented in trans"): "embryonic stem cells in which NDST1 and NDST2 were targeted",
+    ("2", "NDST1", "soluble heparin"): "embryonic stem cells in which NDST1 and NDST2 were targeted", ("2", "MPI", "Inhibiting the HBP"): "names no compound",
+    ("2", "GALE", "monosaccharides"): "names no sugar", ("2", "G6PC3", "fructose"): "not sustained long enough for functional improvement",
+    ("2", "CRPPA", "ribitol"): "restored CDP-ribitol concentrations", ("2", "SEC63", "4-phenylbutyrate"): "changed the appearance of the endoplasmic reticulum",
+    ("2", "FKRP", "ribitol"): "registry posts no results (NCT05775848)", ("2", "NGLY1", "GS-100"): "registry posts no results (NCT06199531)",
+    ("2", "B4GALNT1", "LIGA-20"): "does not say which of them were given LIGA20",
+    ("3", "TMEM165", "calcium"): "abstract does not mention calcium", ("3", "TMEM165", "calcium gluconate"): "abstract does not mention calcium",
+    ("3", "CAD", "orotate"): "1 percent orotic acid induced non-alcoholic fatty liver disease",
+}
+
+
+def test_the_rows_that_the_third_reading_found_not_fully_borne_out_by_their_records_carry_a_sentence_that_says_what_the_record_shows(tables, ctx):
+    lists = tables["lists"]
+    notes = B.read_audit_notes(AUDIT_NOTES_FILE, ctx.checked)
+    assert len(THIRD_READING) == 38 and len(notes) >= 39 + 38
+    for (group, gene, item), phrase in THIRD_READING.items():
+        row = lists[(lists["gene"] == gene) & (lists["intervention"] == item) & (lists["group"] == group)]
+        assert len(row) >= 1, (gene, item)
+        assert all(phrase in cell for cell in row["caveats"]), (gene, item, phrase)
+        assert any(n["table"] == "lists" and n["gene"] == gene and B.fold_name(n["intervention"]) == B.fold_name(item) and phrase in n["text"] for n in notes), (gene, item, "the sentence is a note of the file")
+    # a sentence about a trial that has no posted result says only what the registry states (design, status, enrollment) and never a result
+    for gene, item in (("FKRP", "ribitol"), ("NGLY1", "GS-100")):
+        text = next(n["text"] for n in notes if n["gene"] == gene and B.fold_name(n["intervention"]) == B.fold_name(item))
+        assert "is registered as active and not recruiting" in text and re.search(r"the registry posts no results \(NCT\d{8}\)\.$", text), text
+        assert not re.search(r"\b(improv|reduc|effective|efficacy of|significant|benefit)", text), text
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- donor avoids that the second reading withdrew

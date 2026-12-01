@@ -3,8 +3,8 @@
     {
       "name": "audit_notes_v5.csv",
       "path": "repurposing_v5/evidence/audit_notes_v5.csv",
-      "rows": 39,
-      "sha256": "01de2ffe027b3616937cb1393460d1eae1abf49a411c5c88ba00cc56d61f590a"
+      "rows": 77,
+      "sha256": "b1417d4597ea85af5ef22024d5eeb45a2e528a1d02aaa107a1b4535c32d0a227"
     },
     {
       "name": "audit_exclusions_v5.csv",
@@ -225,7 +225,7 @@
       "limit": "Sentences that a second reader wrote after reading the records, each stating one fact of its records; they are added to a row and change no group, level or order.",
       "value": {
         "avoid": 17,
-        "lists": 22
+        "lists": 60
       }
     },
     "avoid_rows": {
@@ -630,7 +630,7 @@
     "record_checks": {
       "limit": "The script looks at the identifier and at whether the title or abstract names the gene or a name of its disorder; it does not show that a record says what a row claims, and a flagged record may use another name.",
       "value": {
-        "records_checked": 342,
+        "records_checked": 345,
         "records_flagged": 1,
         "records_not_found": 0,
         "records_not_yet_checked": 0,
@@ -653,7 +653,7 @@
         "cdg_198_per_gene_summary_v5.csv": 198,
         "cdg_198_treatment_hypotheses_v5.csv": 250,
         "cdg_198_tried_or_avoid_v5.csv": 39,
-        "cdg_v5_evidence_sources.csv": 343,
+        "cdg_v5_evidence_sources.csv": 346,
         "cdg_v5_method_scorecard.csv": 22
       }
     },
@@ -686,13 +686,13 @@
     "sources_by_check_result": {
       "limit": "A record is checked only when a script found it and its title or abstract names the gene or its disorder, or when it is on a list of records checked by hand; the others are listed as not yet checked, flagged or not found.",
       "value": {
-        "checked": 342,
+        "checked": 345,
         "title mismatch": 1
       }
     },
     "sources_cited": {
       "limit": "A record is checked only when a script found it and its title or abstract names the gene or its disorder, or when it is on a list of records checked by hand; the others are listed as not yet checked, flagged or not found.",
-      "value": 343
+      "value": 346
     }
   },
   "evidence_sources_used": [
@@ -735,15 +735,15 @@
     },
     "cdg_198_treatment_hypotheses_v5.csv": {
       "rows": 250,
-      "sha256": "58f78894717f2734d70f6be2e4461b93a5d21cf3de8d26050fc777d38775bd78"
+      "sha256": "b461e93302336e03d6ec1c69af2f29d309322d32f577f89e11e32a9ed2239b25"
     },
     "cdg_198_tried_or_avoid_v5.csv": {
       "rows": 39,
       "sha256": "ecb33a551630d199f5e311c20e4cc71808c8c45b220e4a242d78b033890489c4"
     },
     "cdg_v5_evidence_sources.csv": {
-      "rows": 343,
-      "sha256": "cb309bb87307e13d6706d0f05fba896716598205ac16aeae1619c93fc3b618b6"
+      "rows": 346,
+      "sha256": "1d3f920bf00ad49b9285702170961e847de70384132680e87ff44ff1ecbce29d"
     },
     "cdg_v5_method_scorecard.csv": {
       "rows": 22,

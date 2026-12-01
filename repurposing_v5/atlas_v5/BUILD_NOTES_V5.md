@@ -10,7 +10,7 @@ The lists table has 250 rows for 97 of the 209 disease forms and 96 of the 198 g
 Group 1 has 44 rows, group 2 has 97, group 3 has 21 and the symptom block has 88.
 The tried-or-avoid table has 39 rows (14 conflicting evidence; 14 documented mechanistic reason; 4 futility in a controlled trial; 7 harm).
 102 genes have no row in any group and 186 genes have no predicted lead that meets the bar.
-The sources table lists 343 records: 342 checked, 1 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
+The sources table lists 346 records: 345 checked, 1 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
 Block D is scored and the scorecard holds the scorer output.
 The graded harvest is used.
 
