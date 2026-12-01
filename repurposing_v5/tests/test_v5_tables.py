@@ -39,7 +39,7 @@ import rules_v5 as curated  # noqa: E402
 SPEC = ATLAS / "TABLES_SPEC_V5.md"
 TRUTH = REPO / "repurposing_v3" / "shared" / "truth_set.csv"
 ADDITIONS = V5 / "evidence" / "curated_additions_v5.csv"
-N_CONSOLIDATED, N_ADDITIONS = 436, 8
+N_CONSOLIDATED, N_ADDITIONS = 436, 12      # the eight rows of the brief of 30 Nov 2026 and the four rows of the second reading of 1 Dec 2026
 EM_DASH = chr(0x2014)
 TABLE_KEYS = {"lists": B.LISTS_FILE, "avoid": B.AVOID_FILE, "genes": B.GENES_FILE, "scorecard": B.SCORECARD_OUT, "sources": B.SOURCES_FILE}
 SPEC_HEADINGS = {"lists": B.LISTS_FILE, "avoid": B.AVOID_FILE, "genes": B.GENES_FILE, "scorecard": B.SCORECARD_OUT, "sources": "cdg_v5_evidence_sources.csv"}
@@ -1115,13 +1115,25 @@ BRIEF = [
     ("GALT", "galactose", "guideline or consensus", "harm", "", "documented mechanistic reason", "20301691"),
     ("GALT", "lactose", "guideline or consensus", "harm", "", "documented mechanistic reason", "20301691"),
 ]
+# the four rows that the second reading of 1 Dec 2026 added after reading the records: the phase 3 trial of aceneuramic acid, the registered trial of palovarotene (one row for each form that cites
+# it) and the registered trial of acetazolamide, which the registry does not call futile and which therefore has the negative type none
+SECOND_READING = [
+    ("GNE", "aceneuramic acid", "trial with results", "no benefit", "clinical", "futility in a controlled trial", "31036580"),
+    ("EXT1", "palovarotene", "trial with results", "no benefit", "clinical", "futility in a controlled trial", "NCT03442985"),
+    ("EXT2", "palovarotene", "trial with results", "no benefit", "clinical", "futility in a controlled trial", "NCT03442985"),
+    ("PMM2", "acetazolamide", "trial with results", "no benefit", "clinical", "none", "NCT04679389"),
+]
+SECOND_READING_SCOPES = ["cause", "", "", "symptom"]      # the registry says nothing of the aim of palovarotene (the curated rows of version 3 leave it open); acetazolamide is aimed at ataxia, a symptom
 
 
-def test_the_curated_additions_file_holds_exactly_the_eight_rows_of_the_brief_in_the_columns_of_the_evidence_table(ctx):
+def test_the_curated_additions_file_holds_the_eight_rows_of_the_brief_and_the_four_rows_of_the_second_reading_in_the_columns_of_the_evidence_table(ctx):
     frame = pd.read_csv(ADDITIONS, dtype=str, keep_default_na=False)
-    assert list(frame.columns) == list(C.COLUMNS) and len(frame) == N_ADDITIONS
-    assert list(zip(frame["gene"], frame["intervention_as_written"], frame["design"], frame["direction"], frame["outcome_kind"], frame["negative_evidence_type"], frame["record_ids"])) == BRIEF
-    assert set(frame["source_file"]) == {"curated_additions_v5.csv"} and set(frame["scope"]) == {"cause"} and set(frame["quote"]) == {""}, "scope aimed at the cause, and no quote that the sources do not hold"
+    assert list(frame.columns) == list(C.COLUMNS) and len(frame) == N_ADDITIONS == len(BRIEF) + len(SECOND_READING)
+    assert list(zip(frame["gene"], frame["intervention_as_written"], frame["design"], frame["direction"], frame["outcome_kind"], frame["negative_evidence_type"], frame["record_ids"])) == BRIEF + SECOND_READING
+    assert set(frame["source_file"]) == {"curated_additions_v5.csv"} and list(frame["scope"]) == ["cause"] * len(BRIEF) + SECOND_READING_SCOPES, "the scope of each row"
+    assert set(frame["quote"][:len(BRIEF)]) == {""}, "the brief gave no quote, and no quote that the sources do not hold was written"
+    for quote in frame["quote"][len(BRIEF):]:
+        assert quote and len(quote.split()) <= B.MAX_QUOTE_WORDS and EM_DASH not in quote, "a row of the second reading has a quote of at most 25 words (the verification script finds it in the record)"
     assert set(frame["from_curated_truth_set"]) == {"False"} and set(frame["needs_regrade"]) == {"False"} and set(frame["design_basis"]) == {"stated_in_row"}
     checked = B.load_checked_sources()
     for r in frame.to_dict("records"):
@@ -1129,7 +1141,7 @@ def test_the_curated_additions_file_holds_exactly_the_eight_rows_of_the_brief_in
         assert r["record_marks"] == ";".join(f"{i}=checked" for i in ids), "every record is marked checked"
         assert all((("NCT" if i.startswith("NCT") else "PMID"), i) in checked for i in ids), "and is on one of the two checked lists"
         assert r["e_level_derived"] == C.derive_e_level(r["design"], r["direction"], r["outcome_kind"]), "the level of the consolidation rule"
-    assert list(frame["e_level_derived"]) == ["E4", "E3", "E4", "E4", "E4", "E4", "E4", "E4"]
+    assert list(frame["e_level_derived"]) == ["E4", "E3", "E4", "E4", "E4", "E4", "E4", "E4", "E4", "E4", "E4", "E4"]
     lib = C.Library()
     for r in frame.to_dict("records"):
         item = C.map_item(r["intervention_as_written"], "", [], lib)
@@ -1138,6 +1150,9 @@ def test_the_curated_additions_file_holds_exactly_the_eight_rows_of_the_brief_in
     assert list(frame["consolidated_row_id"]) == [f"curated:{n}" for n in range(1, N_ADDITIONS + 1)], "the identifier that the verification script of the cited records gives a row without one"
     assert not set(frame["consolidated_row_id"]) & set(pd.read_csv(B.CONSOLIDATED, dtype=str, keep_default_na=False, usecols=["consolidated_row_id"])["consolidated_row_id"])
     assert {(g, f) for g, f in zip(frame["gene"], frame["form_label"])} <= {(u.gene, u.form) for u in ctx.units}, "every row names a form of the catalog"
+    truth_pairs = {(g, k) for g, k in zip(*(pd.read_csv(B.CONSOLIDATED, dtype=str, keep_default_na=False).query("from_curated_truth_set == 'True'")[c] for c in ("gene", "item_key")))}
+    assert [r["matches_curated_truth_pair"] == "True" for r in frame.to_dict("records")] == [(r["gene"], r["item_key"]) in truth_pairs for r in frame.to_dict("records")], (
+        "a row of a curated pair (palovarotene, acetazolamide for PMM2) carries the flag, so that no test of a model can use it")
 
 
 def test_the_builder_reads_both_checked_lists_and_the_additions_with_the_identifier_of_their_position(tmp_path):
@@ -1181,6 +1196,11 @@ ADDED_PAIRS = {
     ("GALM", "GALM-CDG", "lactose"): ("harm", {"PMID:38762772"}),
     ("GALT", "GALT-CDG", "D-galactose"): ("documented mechanistic reason", {"PMID:20301691"}),
     ("GALT", "GALT-CDG", "lactose"): ("documented mechanistic reason", {"PMID:20301691"}),
+    # the phase 3 trial of aceneuramic acid is as strong as the two small Japanese trials that found a benefit, so the pair is a conflict whose strongest record against it is a trial
+    ("GNE", "GNE-CDG(ar)", "aceneuramic acid"): ("conflicting evidence", {"PMID:31036580", "PMID:37125562", "PMID:37568154"}),
+    # the registered trial of palovarotene is the record of the two curated entries of version 3 that cited none
+    ("EXT1", "EXT1-CDG", "palovarotene"): ("futility in a controlled trial", {"NCT:NCT03442985"}),
+    ("EXT2", "EXT2-CDG(ad)", "palovarotene"): ("futility in a controlled trial", {"NCT:NCT03442985"}),
 }
 
 
@@ -1199,6 +1219,21 @@ def test_the_curated_pairs_are_in_the_tried_or_avoid_table_and_in_no_main_list_a
     for gene in ("GALE", "GALM", "GALT"):
         assert not any(supplies(n, ("galactose", "lactose")) for n in lists[lists["gene"] == gene]["intervention"]), f"{gene}: no row gives galactose or lactose"
         assert lists[(lists["gene"] == gene) & lists["intervention"].str.casefold().str.contains("restrict|reduced|eliminat")]["group"].isin(["1", "2"]).any(), f"{gene}: the restriction diet is a treatment"
+
+
+def test_the_registered_trial_of_acetazolamide_is_cited_as_what_it_is_and_the_registered_trial_of_palovarotene_replaces_the_missing_record(tables):
+    avoid = tables["avoid"]
+    acetazolamide = avoid[(avoid["gene"] == "PMM2") & (avoid["intervention"] == "acetazolamide")]
+    assert len(acetazolamide) == 1 and acetazolamide.iloc[0]["reason_type"] == "conflicting evidence", "the registered trial was stopped for lack of funding and is not called futile, so the pair stays a conflict of the curated entry and the study"
+    assert set(B.split_cell(acetazolamide.iloc[0]["evidence_records"])) == {"PMID:30873657", "NCT:NCT04679389"}
+    for gene, form in (("EXT1", "EXT1-CDG"), ("EXT2", "EXT2-CDG(ad)")):
+        row = avoid[(avoid["gene"] == gene) & (avoid["disease_form"] == form) & (avoid["intervention"] == "palovarotene")].iloc[0]
+        assert row["evidence_records"] == "NCT:NCT03442985" and "No PubMed or trial number is stored" not in row["note"], "the row has a record now"
+        assert row["evidence_quote"].startswith("Trial was terminated early") and len(row["evidence_quote"].split()) <= B.MAX_QUOTE_WORDS
+    frame = pd.read_csv(ADDITIONS, dtype=str, keep_default_na=False)
+    registry = frame[frame["record_ids"].str.startswith("NCT03442985") | frame["record_ids"].str.startswith("NCT04679389")]
+    assert len(registry) == 3 and set(registry["design"]) == {"trial with results"}, "both registry records have posted results"
+    assert list(registry[registry["record_ids"] == "NCT04679389"]["negative_evidence_type"]) == ["none"], "the registry does not say futility for the trial that ended for lack of funding"
 
 
 def test_a_tried_or_avoid_row_that_cites_no_record_rests_on_the_donor_module_or_says_that_no_record_is_stored(tables):

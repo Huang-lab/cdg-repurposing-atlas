@@ -6,11 +6,11 @@ This file is written by `build_atlas_v5.py` and lists the choices of the build a
 
 ## What was built
 
-The lists table has 278 rows for 103 of the 209 disease forms and 100 of the 198 genes.
-Group 1 has 46 rows, group 2 has 114, group 3 has 22 and the symptom block has 96.
-The tried-or-avoid table has 38 rows (13 conflicting evidence; 14 documented mechanistic reason; 4 futility in a controlled trial; 7 harm).
+The lists table has 277 rows for 103 of the 209 disease forms and 100 of the 198 genes.
+Group 1 has 45 rows, group 2 has 114, group 3 has 22 and the symptom block has 96.
+The tried-or-avoid table has 39 rows (14 conflicting evidence; 14 documented mechanistic reason; 4 futility in a controlled trial; 7 harm).
 98 genes have no row in any group and 185 genes have no predicted lead that meets the bar.
-The sources table lists 361 records: 359 checked, 2 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
+The sources table lists 364 records: 362 checked, 2 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
 Block D is scored and the scorecard holds the scorer output.
 The graded harvest is used.
 
