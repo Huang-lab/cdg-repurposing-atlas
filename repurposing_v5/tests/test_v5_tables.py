@@ -897,6 +897,60 @@ def test_an_open_scope_is_read_from_the_pair_or_from_the_model_and_a_patient_row
     assert any(t.startswith("CAD|CAD-CDG|") for t in unplaced["patient evidence with an open scope"]) and any(t.startswith("GALE|GALE-CDG|") for t in unplaced["symptom evidence with no study design"])
 
 
+def test_a_row_of_group_2_whose_outcome_is_clinical_says_that_the_outcome_was_measured_in_an_animal_model_and_no_other_row_says_it(ctx):
+    sentence = B.CAVEATS["animal_model"]
+    assert sentence == "The clinical outcome was measured in an animal model, not in people."
+
+    def model(row_id, outcome, record="11111111", **kw):
+        return ev(row_id, "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", design="patient cells or disease model", e_level_derived="E3",
+                  outcome_kind=outcome, record_ids=record, **{"scope": "cause", **kw})
+    for outcome in ("clinical", "cellular", "biochemical", "none"):
+        row = table_row(build_from(ctx, [model("A1", outcome)]), "MPI", "MPI-CDG", "empagliflozin")
+        assert row["group"] == "2" and row["outcome_kind"] == outcome and (sentence in row["caveats"]) == (outcome == "clinical"), outcome
+        assert row["caveats"].count(sentence) <= 1
+    # the sentence comes after the one about the scope of a model row, and before the sentence about a record that no script checked
+    open_scope = table_row(build_from(ctx, [model("A1", "clinical", scope="")]), "MPI", "MPI-CDG", "empagliflozin")
+    assert open_scope["caveats"].index(B.CAVEATS["scope_model_read"]) < open_scope["caveats"].index(sentence)
+    # the outcome kind of the row is the one that the row shows: a pair whose first row is a cell experiment and whose second row is an animal one is a cell row
+    pair = build_from(ctx, [model("A1", "cellular"), model("A2", "clinical", record="22222222")])
+    assert table_row(pair, "MPI", "MPI-CDG", "empagliflozin")["outcome_kind"] == "cellular" and sentence not in table_row(pair, "MPI", "MPI-CDG", "empagliflozin")["caveats"]
+    # a row in patients with a clinical outcome, in the symptom block or in group 1, is not an animal row, and the function keeps its old call
+    patients = [ev("P1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", scope="cause", record_ids="11111111"),
+                ev("P2", "MPI", "metformin", library_id="T4:12723", form_label="MPI-CDG", form="recessive", scope="symptom", record_ids="22222222")]
+    built = build_from(ctx, patients)
+    assert {table_row(built, "MPI", "MPI-CDG", n)["group"] for n in ("empagliflozin", "metformin")} == {"1", "4"}
+    assert all(sentence not in table_row(built, "MPI", "MPI-CDG", n)["caveats"] for n in ("empagliflozin", "metformin"))
+    support = [{"form_caveat": "", "scope_basis": "stated", "design_basis": "", "regrade": []}]
+    assert sentence not in B.evidence_caveats(support, 2, ["PMID:1"], {"PMID:1": "checked"}, "", [])
+    assert sentence in B.evidence_caveats(support, 2, ["PMID:1"], {"PMID:1": "checked"}, "", [], outcome_kind="clinical")
+    assert sentence not in B.evidence_caveats(support, 1, ["PMID:1"], {"PMID:1": "checked"}, "", [], outcome_kind="clinical")
+
+
+ANIMALS = re.compile(r"\b(mouse|mice|rat|rats|zebrafish|drosophila|fly|flies|worm|worms|elegans|chicken|chickens|broiler|broilers)\b", re.IGNORECASE)
+PATIENT_CELLS = re.compile(r"patient|fibroblast|ipsc|organoid|lymphoblast|myoblast|biops", re.IGNORECASE)
+
+
+def test_the_ten_rows_of_group_2_with_a_clinical_outcome_are_animal_models_and_carry_the_sentence_and_no_other_row_does(tables):
+    lists = tables["lists"]
+    sentence = B.CAVEATS["animal_model"]
+    flagged = lists[lists["caveats"].str.contains(sentence, regex=False)]
+    clinical = lists[(lists["group"] == "2") & (lists["outcome_kind"] == "clinical")]
+    assert set(flagged.index) == set(clinical.index) and len(flagged) == 10 and set(flagged["group"]) == {"2"}, "the sentence is on the rows of group 2 whose outcome is clinical, and on no other row"
+    assert all(cell.count(sentence) == 1 for cell in flagged["caveats"])
+    assert sorted(zip(flagged["gene"], flagged["intervention"])) == [
+        ("FCSK", "GDP-L-fucose"), ("FCSK", "human FCSK gene"), ("FKRP", "engineered satellite cells"), ("GMPPA", "dietary mannose restriction"), ("GMPPB", "AAV-mediated GMPPB gene replacement"),
+        ("GNPTAB", "AAV2/8-GNPTAB"), ("GNPTAB", "zoledronic acid"), ("NGLY1", "GS-100"), ("OGT", "GlcNAc supplementation"), ("PIGO", "AAV-based gene therapy")]
+    # the check that the rule is right for the real rows: nine of them name an animal in the variants or in the quote of the row, none names patient cells, and the tenth (GS-100 for NGLY1,
+    # `Ngly1 -/-`) names the animal in its record only (PMID 40687377: Ngly1 -/- rats), which the builder does not hold
+    names_animal = flagged[[bool(ANIMALS.search(v + " " + q)) for v, q in zip(flagged["variants_concerned"], flagged["evidence_quote"])]]
+    assert len(names_animal) == 9 and set(flagged["intervention"]) - set(names_animal["intervention"]) == {"GS-100"}
+    assert not [r for r in flagged.to_dict("records") if PATIENT_CELLS.search(r["variants_concerned"])], "no flagged row names patient cells"
+    assert flagged[flagged["intervention"] == "GS-100"].iloc[0]["variants_concerned"] == "Ngly1 -/-"
+    # the other 87 rows of group 2 have a biochemical or a cellular outcome, and the sentence is not about them
+    others = lists[(lists["group"] == "2") & (lists["outcome_kind"] != "clinical")]
+    assert len(others) == 87 and set(others["outcome_kind"]) == {"biochemical", "cellular"}
+
+
 def test_a_symptom_treatment_in_genotyped_patients_is_a_separate_block_that_comes_last_and_is_graded_as_a_symptom_row(ctx):
     result = build_from(ctx, [ev("S1", "GFPT1", "pyridostigmine", library_id="T4:09562", form_label="GFPT1-CDG", form="recessive", scope="symptom", record_ids="31415926"),
                               ev("S2", "ALG14", "albuterol", library_id="T4:06882", form_label="ALG14-CDG", form="recessive", scope="symptom")])

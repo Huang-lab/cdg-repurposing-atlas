@@ -100,3 +100,7 @@ Each choice is the more conservative reading.
     Only `GNE-CDG(ad)` (sialuria, which lacks feedback inhibition and makes too much sialic acid) is such a form in the catalog, so the rule names that form and no other dominant form.
     The hidden lead is a tried-or-avoid row with the reason "documented mechanistic reason", no record, and the sentence that this is a rule of this project and not a published report.
     The rule is a display rule of 1 Dec 2026: it changes no model, score, label, engine output or evidence row.
+21. A row of group 2 whose outcome kind is clinical says that the clinical outcome was measured in an animal model, not in people.
+    The design of a laboratory model is one word for patient cells and for an animal, so the builder cannot tell them apart from the design.
+    The grader defines a clinical outcome as a change in the signs, symptoms, function, growth, survival or events of patients, which cells do not have, so such a row is an outcome of a whole animal.
+    The sentence is added to the caveats of the row and changes no group, level, order or score.

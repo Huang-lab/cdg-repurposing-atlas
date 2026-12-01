@@ -23,6 +23,7 @@ A gene and form with no row in a group shows the sentence "none found" for that 
 ## `cdg_198_treatment_hypotheses_v5.csv`
 
 One row per gene, disease form and intervention.
+An evidence row that the second reading found not to bear out (its record is about another disease, reports no gene test, is not a model of the condition, does not show the effect, or the item names no drug) is set aside and is in no row.
 
 | Column | Meaning |
 | --- | --- |
@@ -44,7 +45,7 @@ One row per gene, disease form and intervention.
 | `number_treated` | Number of patients treated, where a record states it. |
 | `variants_concerned` | Variants or alleles the evidence applies to, where a record states them. |
 | `scope` | `aimed at the cause`, `aimed at a symptom in genotyped patients` or `general care` (general care is never scored). |
-| `evidence_records` | Cited identifiers, `PMID:` and `NCT:` joined by `;`. Every record stays in each row that cites it, and the sources table gives the result of its check. A row that carries a sentence of the second reading also lists the records of that sentence. |
+| `evidence_records` | Cited identifiers, `PMID:` and `NCT:` joined by `;`. Every record stays in each row that cites it, and the sources table gives the result of its check. A row that carries a sentence of the second reading also lists the records of that sentence; a predicted row has no record of its own and lists only the records of such a sentence. |
 | `evidence_quote` | A quote of at most 25 words that a script found in the record. |
 | `evidence_basis` | `graded literature`, `curated record of version 3`, `curated record of version 3, records not confirmed` (a curated row whose cited records all fail the script check, which keeps its place and says so) or `both`. |
 | `rule` | For group 3, the rule that produced the lead (an engine rule, a cofactor evidence kind, or `donor loading of a transporter`). |
@@ -60,7 +61,7 @@ One row per gene, disease form and intervention.
 | `label_ids` | Identifiers of the single-substance US labels that the grade rests on, or `no US label found`. |
 | `negative_note` | Typed notes that do not move the pair to the avoid table: non-response in some patients, no effect on one organ, and mixed results (a source whose direction is mixed counts as benefit for the group that it earns, with this note). |
 | `conflicting_evidence` | `True` when sources disagree. |
-| `caveats` | Plain-English limits of this row. A sentence of the second reading, written after a reader opened the records, states one fact of them in at most 45 words and ends with the identifiers of its records in brackets. |
+| `caveats` | Plain-English limits of this row. A sentence of the second reading, written after a reader opened the records, states one fact of them in at most 45 words and ends with the identifiers of its records in brackets. A row of group 2 whose outcome kind is clinical says that the clinical outcome was measured in an animal model, not in people, because a culture of cells has no clinical outcome. |
 | `hypothesis_statement` | The constant sentence "A hypothesis for laboratory testing, not a recommendation." |
 
 ## `cdg_198_tried_or_avoid_v5.csv`

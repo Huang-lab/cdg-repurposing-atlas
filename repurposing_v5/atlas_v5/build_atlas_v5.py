@@ -155,6 +155,7 @@ CAVEATS = {
     "form_ambiguous": "The source names an inheritance class that fits more than one form of this gene, so it is shown under each of them.",
     "form_unmatched": "The source names an inheritance class that matches no form of this gene, so it is shown under every form of the gene.",
     "scope_model_read": "The source does not say whether the effect acts on the cause itself or further downstream; the row is shown because it worked in a laboratory model of the condition.",
+    "animal_model": "The clinical outcome was measured in an animal model, not in people.",
     "unchecked_records": "At least one record of this row has not yet been checked by a script (identifier and title).",
     "no_records": "No PubMed or trial number is stored for this row; it rests on a curated entry of version 3.",
     "no_records_added": "No PubMed or trial number is stored for the curated entry of version 3 that this row rests on; the records listed here were added by the second reading.",
@@ -1291,11 +1292,17 @@ def basis_word(basis: set, ids: list[str], states: dict[str, str]) -> str:
     return BASIS_UNCONFIRMED if word == BASIS_CURATED and ids and all(states.get(i) in CHECK_PROBLEMS for i in ids) else word
 
 
-def evidence_caveats(support: list[dict], group: int, ids: list[str], states: dict[str, str], approval_note: str, notes: list[str]) -> str:
-    """The limits of an evidence row, each from the fixed table of sentences."""
+def evidence_caveats(support: list[dict], group: int, ids: list[str], states: dict[str, str], approval_note: str, notes: list[str], outcome_kind: str = "") -> str:
+    """The limits of an evidence row, each from the fixed table of sentences.
+
+    A row of group 2 whose outcome kind is `clinical` says that the outcome was measured in an animal model. The design word of a laboratory model is one word for patient cells and for an animal, so
+    the builder cannot tell them apart from it, but the grader defines a clinical outcome as a change in the signs, symptoms, function, growth, survival or events of patients (`GRADER_BRIEF_V5.md`),
+    which a culture of cells does not have: a clinical outcome of a model row is an outcome of a whole animal, and a reader must not take it for one in people."""
     out = [CAVEATS[key] for key in ("form_unresolved", "form_ambiguous", "form_unmatched") if any(r["form_caveat"] == key for r in support)]
     if group == 2 and support and not any(r["scope_basis"] == "stated" for r in support):
         out.append(CAVEATS["scope_model_read"])
+    if group == 2 and outcome_kind == "clinical":
+        out.append(CAVEATS["animal_model"])
     if support and support[0]["design_basis"] == "lowest_consistent":
         out.append(CAVEATS["lowest_design"])
     reasons = sorted({x for r in support for x in r["regrade"]}, key=list(REGRADE_WORDS).index)
@@ -1341,15 +1348,16 @@ def evidence_group_rows(ctx: Context, rows: list[dict], assigned: dict, k1: dict
             basis = {r["basis"] for r in support}
             k1_text = k1.get((unit.gene, key), "")
             row = blank_row(unit, group)
+            outcome_kind = next((r["outcome_kind"] for r in support if r["outcome_kind"]), "none")
             row.update(
                 intervention=facts.name, intervention_kind=facts.kind, library_id=facts.library_id, approval_status=facts.approval, evidence_level=f"E{entry['e_level']}",
                 study_design=entry["design"], direction="mixed" if all(r["direction"] == groups_v5.MIXED for r in support) else "benefit",
-                outcome_kind=next((r["outcome_kind"] for r in support if r["outcome_kind"]), "none"),
+                outcome_kind=outcome_kind,
                 number_treated=next((r["n_treated"] for r in support if r["n_treated"] and level_number(r["e_level"]) == entry["e_level"]), ""), variants_concerned="; ".join(sorted({v.strip() for r in support for v in r["variants"].split(";") if v.strip()})),
                 scope=SYMPTOM if group == 4 else CAUSE, evidence_records=";".join(ids), evidence_quote=next((r["quote"] for r in support if r["quote"]), ""),
                 evidence_basis=basis_word(basis, ids, states), k1_score=k1_text, negative_note=" ".join(NEGATIVE_NOTES[n] for n in split_cell(entry["notes"])),
                 conflicting_evidence=str(any("direction_conflict" in r["regrade"] for r in pair_rows)),
-                caveats=evidence_caveats(support, group, ids, states, facts.approval_note, notes))
+                caveats=evidence_caveats(support, group, ids, states, facts.approval_note, notes, outcome_kind=outcome_kind))
             apply_grade(row, grade)
             items.append({"row": row, "group": group, "gene": unit.gene, "form": unit.form, "key": key, "grade": grade, "level": entry["e_level"], "design": entry["design"], "k1": k1_text, "name": facts.name})
             pairs.append({"gene": unit.gene, "form": unit.form, "key": key, "library_id": facts.library_id, "group": group, "rows": sorted(r["row_id"] for r in pair_rows),
@@ -1899,6 +1907,10 @@ Each choice is the more conservative reading.
     Only `GNE-CDG(ad)` (sialuria, which lacks feedback inhibition and makes too much sialic acid) is such a form in the catalog, so the rule names that form and no other dominant form.
     The hidden lead is a tried-or-avoid row with the reason "documented mechanistic reason", no record, and the sentence that this is a rule of this project and not a published report.
     The rule is a display rule of 1 Dec 2026: it changes no model, score, label, engine output or evidence row.
+21. A row of group 2 whose outcome kind is clinical says that the clinical outcome was measured in an animal model, not in people.
+    The design of a laboratory model is one word for patient cells and for an animal, so the builder cannot tell them apart from the design.
+    The grader defines a clinical outcome as a change in the signs, symptoms, function, growth, survival or events of patients, which cells do not have, so such a row is an outcome of a whole animal.
+    The sentence is added to the caveats of the row and changes no group, level, order or score.
 """
 
 
