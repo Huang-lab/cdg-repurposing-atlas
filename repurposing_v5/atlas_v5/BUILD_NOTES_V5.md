@@ -6,10 +6,10 @@ This file is written by `build_atlas_v5.py` and lists the choices of the build a
 
 ## What was built
 
-The lists table has 275 rows for 102 of the 209 disease forms and 99 of the 198 genes.
-Group 1 has 44 rows, group 2 has 114, group 3 has 22 and the symptom block has 95.
-The tried-or-avoid table has 38 rows (14 conflicting evidence; 13 documented mechanistic reason; 4 futility in a controlled trial; 7 harm).
-99 genes have no row in any group and 185 genes have no predicted lead that meets the bar.
+The lists table has 274 rows for 101 of the 209 disease forms and 99 of the 198 genes.
+Group 1 has 44 rows, group 2 has 114, group 3 has 21 and the symptom block has 95.
+The tried-or-avoid table has 39 rows (14 conflicting evidence; 14 documented mechanistic reason; 4 futility in a controlled trial; 7 harm).
+99 genes have no row in any group and 186 genes have no predicted lead that meets the bar.
 The sources table lists 366 records: 364 checked, 2 flagged because the title or abstract names neither the gene nor its disorder, 0 not found or retracted and 0 not yet checked.
 Block D is scored and the scorecard holds the scorer output.
 The graded harvest is used.
@@ -90,3 +90,8 @@ Each choice is the more conservative reading.
     A library drug whose ChEMBL record does not show phase 4 keeps the older sentence that ChEMBL does not confirm the approval.
     A combination of library medicines that all have phase 4 has the status `approved for humans (ChEMBL phase 4)`, because each medicine is approved.
     Denosumab was looked up by hand in ChEMBL (CHEMBL1237023, phase 4) and has that status, and the list `APPROVALS_LOOKED_UP` names it.
+20. A predicted lead of the family `supply` is not shown in group 3 for a form that the rescue map calls a gain of function.
+    Giving the product of a gene restores a missing activity, which is the wrong idea for an enzyme that is already overactive, and the donor module holds the same for donor loading.
+    Only `GNE-CDG(ad)` (sialuria, which lacks feedback inhibition and makes too much sialic acid) is such a form in the catalog, so the rule names that form and no other dominant form.
+    The hidden lead is a tried-or-avoid row with the reason "documented mechanistic reason", no record, and the sentence that this is a rule of this project and not a published report.
+    The rule is a display rule of 1 Dec 2026: it changes no model, score, label, engine output or evidence row.

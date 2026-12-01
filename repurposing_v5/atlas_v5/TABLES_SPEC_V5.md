@@ -36,7 +36,7 @@ One row per gene, disease form and intervention.
 | `intervention` | The name a reader knows (L-fucose, not 6-deoxy-L-galactose). |
 | `intervention_kind` | `approved drug`, `investigational`, `nutrient`, `diet`, `biologic`, `gene or cell therapy` or `combination`. |
 | `library_id` | Identifier in the version 4 libraries, or the item's own identifier if it is not in them. |
-| `approval_status` | `approved for humans (ChEMBL phase 4)`, `approved somewhere, not confirmed`, `dietary supplement`, `investigational` or `not a medicine`. |
+| `approval_status` | `approved for humans (ChEMBL phase 4)`, `approved somewhere, not confirmed`, `dietary supplement`, `investigational` or `not a medicine`. A combination of medicines of the drug library that all have phase 4 has phase 4. The status approved somewhere, not confirmed says that this project has no ChEMBL phase for the item, and the caveat says why: the item or a part of it is not in the drug library and was not looked up, or ChEMBL does not show phase 4. |
 | `evidence_level` | `E0` to `E5` of the rubric of the literature check; empty for group 3. |
 | `study_design` | `guideline or consensus`, `trial with results`, `cohort of 5 or more`, `case report or small series`, `trial without results` (a registered interventional trial with no reported results, E4 in the rubric), `patient cells or disease model`, `mechanism only`, `review or hypothesis` or `none`. |
 | `direction` | `benefit`, `no benefit`, `harm`, `mixed` or `not stated`. |
@@ -44,7 +44,7 @@ One row per gene, disease form and intervention.
 | `number_treated` | Number of patients treated, where a record states it. |
 | `variants_concerned` | Variants or alleles the evidence applies to, where a record states them. |
 | `scope` | `aimed at the cause`, `aimed at a symptom in genotyped patients` or `general care` (general care is never scored). |
-| `evidence_records` | Cited identifiers, `PMID:` and `NCT:` joined by `;`. Every record stays in each row that cites it, and the sources table gives the result of its check. |
+| `evidence_records` | Cited identifiers, `PMID:` and `NCT:` joined by `;`. Every record stays in each row that cites it, and the sources table gives the result of its check. A row that carries a sentence of the second reading also lists the records of that sentence. |
 | `evidence_quote` | A quote of at most 25 words that a script found in the record. |
 | `evidence_basis` | `graded literature`, `curated record of version 3`, `curated record of version 3, records not confirmed` (a curated row whose cited records all fail the script check, which keeps its place and says so) or `both`. |
 | `rule` | For group 3, the rule that produced the lead (an engine rule, a cofactor evidence kind, or `donor loading of a transporter`). |
@@ -60,7 +60,7 @@ One row per gene, disease form and intervention.
 | `label_ids` | Identifiers of the single-substance US labels that the grade rests on, or `no US label found`. |
 | `negative_note` | Typed notes that do not move the pair to the avoid table: non-response in some patients, no effect on one organ, and mixed results (a source whose direction is mixed counts as benefit for the group that it earns, with this note). |
 | `conflicting_evidence` | `True` when sources disagree. |
-| `caveats` | Plain-English limits of this row. |
+| `caveats` | Plain-English limits of this row. A sentence of the second reading, written after a reader opened the records, states one fact of them in at most 45 words and ends with the identifiers of its records in brackets. |
 | `hypothesis_statement` | The constant sentence "A hypothesis for laboratory testing, not a recommendation." |
 
 ## `cdg_198_tried_or_avoid_v5.csv`
@@ -73,7 +73,7 @@ Only harm, futility in a controlled trial and a documented mechanistic reason pu
 | `gene`, `disease_form`, `intervention`, `library_id` | As above. |
 | `reason_type` | `harm`, `futility in a controlled trial`, `documented mechanistic reason`, `does not transfer between forms` or `conflicting evidence`. |
 | `evidence_records`, `evidence_quote` | As above. |
-| `note` | The reason in plain English, for example "galactose is restricted in this deficiency"; a record that a script flagged adds the one fixed sentence that says so. |
+| `note` | The reason in plain English, for example "galactose is restricted in this deficiency"; a record that a script flagged adds the one fixed sentence that says so. A sentence of the second reading is added as for the caveats. A row that rests on a rule of this project and cites no record (the donor module, or the rule that hides a supply lead for a gain-of-function form) says that it is a rule of this project and not a published report. |
 
 ## `cdg_198_per_gene_summary_v5.csv`
 

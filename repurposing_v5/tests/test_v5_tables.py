@@ -1242,7 +1242,8 @@ def test_the_registered_trial_of_acetazolamide_is_cited_as_what_it_is_and_the_re
 def test_a_tried_or_avoid_row_that_cites_no_record_rests_on_the_donor_module_or_says_that_no_record_is_stored(tables):
     avoid = tables["avoid"]
     none = avoid[avoid["evidence_records"] == ""]
-    donor_phrases = ("donor-loading idea", "lies on the route", "is a catalytically inactive paralog", "is restricted in this deficiency", "is not expected to help")
+    donor_phrases = ("donor-loading idea", "lies on the route", "is a catalytically inactive paralog", "is restricted in this deficiency", "is not expected to help",
+                     "is not applied to a gain-of-function form")      # the last is the display rule for a supply lead in a gain-of-function form
     for row in none.itertuples(index=False):
         assert "No PubMed or trial number is stored" in row.note or any(p in row.note for p in donor_phrases), f"{row.gene} {row.intervention}: no record and no reason"
     piga = avoid[(avoid["gene"] == "PIGA") & (avoid["intervention"] == "quetiapine")]
@@ -1720,6 +1721,80 @@ def test_every_row_of_the_real_table_with_an_unconfirmed_approval_says_why_and_n
     assert (lists[(lists["gene"] == "GALNT3") & (lists["intervention"] == "denosumab")]["approval_status"] == B.APPROVAL_PHASE4).all()
     named = lists[lists["intervention"].isin(["corticosteroids", "heparin", "Eculizumab", "ixekizumab", "romiplostim"])]
     assert len(named) >= 5 and set(named["approval_status"]) == {B.APPROVAL_UNCONFIRMED} and named["caveats"].str.contains(new, regex=False).all(), "plainly approved medicines that no library holds say that they were not looked up"
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- a supply lead for a gain-of-function form
+def test_the_display_rule_names_the_one_form_that_the_rescue_map_calls_a_gain_of_function_and_the_family_that_it_hides(ctx):
+    assert B.GAIN_OF_FUNCTION_FAMILIES == ("supply",) and set(B.GAIN_OF_FUNCTION_FORMS) == {("GNE", "GNE-CDG(ad)")}
+    entry = B.GAIN_OF_FUNCTION_FORMS[("GNE", "GNE-CDG(ad)")]
+    assert entry["decided"] == "1 Dec 2026, second reader" and "sialuria" in entry["why"] and any("Q9Y223" in r for r in entry["records_checked"]) and all(r.isascii() and EM_DASH not in r for r in entry["records_checked"])
+    rescue = pd.read_csv(REPO / "repurposing_v3" / "shared" / "cdg_gene_rescue_map.csv", dtype=str, keep_default_na=False)
+    dominant = rescue[rescue["inheritance"].str.contains("ad|MONOALLELIC", case=False, regex=True) & ~rescue["inheritance"].str.contains("X-LINKED")]
+    gain = {(g, f) for g, f, mechanism in zip(dominant["gene"], dominant["mechanism_label"], dominant["disease_mechanism_assessment"]) if re.search(r"superactivity|gain.of.function", mechanism, re.I)}
+    assert len(dominant) == 13 and gain == set(B.GAIN_OF_FUNCTION_FORMS), "the rule names the forms that the catalog calls a gain of function, and a new one in the catalog fails here until it is read"
+    forms = {(u.gene, u.form): u.cls for u in ctx.units}
+    assert forms[("GNE", "GNE-CDG(ad)")] == "dominant" and forms[("GNE", "GNE-CDG(ar)")] == "recessive"
+
+
+def test_a_supply_lead_for_a_gain_of_function_form_is_not_in_group_3_and_is_a_tried_or_avoid_row_that_says_it_is_a_rule_of_this_project(tables, facts):
+    lists, avoid = tables["lists"], tables["avoid"]
+    dominant3 = lists[(lists["inheritance"] == "dominant") & (lists["group"] == "3")]
+    assert dominant3.empty, "before the rule the one group 3 row of a dominant form was N-acetyl-D-mannosamine for GNE-CDG(ad); no dominant form has a predicted lead now"
+    assert not ((lists["disease_form"] == "GNE-CDG(ad)") & (lists["intervention"] == "N-acetyl-D-mannosamine")).any()
+    row = avoid[(avoid["gene"] == "GNE") & (avoid["disease_form"] == "GNE-CDG(ad)") & (avoid["intervention"] == "N-acetyl-D-mannosamine")]
+    assert len(row) == 1
+    row = row.iloc[0]
+    assert row["reason_type"] == "documented mechanistic reason" and row["evidence_records"] == "" and row["evidence_quote"] == "" and row["library_id"] == "T4:06265"
+    assert row["note"].startswith("N-acetyl-D-mannosamine is not offered for GNE-CDG(ad): it was predicted as a supply of the product of GNE")
+    assert "gain-of-function form" in row["note"] and "sialuria" in row["note"] and "lacks feedback inhibition" in row["note"] and row["note"].endswith(B.RULE_OF_THIS_PROJECT)
+    recessive = lists[(lists["disease_form"] == "GNE-CDG(ar)") & (lists["intervention"] == "N-acetyl-D-mannosamine")]
+    assert list(recessive["group"]) == ["1"], "the recessive form keeps its evidence row: the rule touches no evidence"
+    stages = facts["counts"]["predicted_stages"]["value"]
+    assert stages["dropped: a supply lead for a gain-of-function form is not shown in group 3 (a display rule of the second reading) and the pair is a tried-or-avoid row"] == 1
+    assert facts["counts"]["predicted_leads_hidden_for_gain_of_function_forms"]["value"] == [{"gene": "GNE", "form": "GNE-CDG(ad)", "item": "N-acetyl-D-mannosamine"}]
+    assert facts["counts"]["gain_of_function_forms"]["value"][0]["form"] == "GNE-CDG(ad)" and facts["counts"]["gain_of_function_forms"]["limit"]
+    genes = tables["genes"].set_index("gene")
+    assert genes.loc["GNE", "n_group3"] == "0" and genes.loc["GNE", "n_avoid"] == "3" and genes.loc["GNE", "first_group3"] == ""
+
+
+def test_the_display_rule_is_what_hides_the_lead_it_hides_only_the_family_and_the_form_that_it_names_and_it_counts_each_candidate_once(ctx, monkeypatch):
+    def run():
+        accounting: Counter = Counter()
+        hidden: list = []
+        items = B.predicted_group_rows(ctx, B.predicted_candidates(ctx, accounting), [], set(), accounting, [], None, hidden)
+        return {(i["gene"], i["form"], i["row"]["intervention"]) for i in items}, hidden, accounting, len(items)
+    shown, hidden, accounting, n_items = run()
+    key = ("GNE", "GNE-CDG(ad)", "N-acetyl-D-mannosamine")
+    assert key not in shown and [(c["gene"], c["form"], c["tid"]) for c in hidden] == [("GNE", "GNE-CDG(ad)", "T4:06265")]
+    stage = "dropped: a supply lead for a gain-of-function form is not shown in group 3 (a display rule of the second reading) and the pair is a tried-or-avoid row"
+    assert accounting[stage] == 1 and accounting["candidates (gene, form, track, item)"] - sum(n for k, n in accounting.items() if k.startswith(("dropped", "collapsed", "left the main list"))) == n_items
+    rows = B.gain_of_function_avoid_rows(ctx, hidden + hidden)
+    assert len(rows) == 1 and rows[0]["intervention"] == "N-acetyl-D-mannosamine", "a pair predicted in two tracks is one row"
+    monkeypatch.setattr(B, "GAIN_OF_FUNCTION_FORMS", {})
+    without, none, counted, _ = run()
+    assert key in without and none == [] and counted[stage] == 0, "without the rule the lead is shown"
+    assert without - {key} == shown, "and the rule changes nothing else"
+    monkeypatch.undo()
+    monkeypatch.setattr(B, "GAIN_OF_FUNCTION_FAMILIES", ("reduce",))
+    other_family, _, _, _ = run()
+    assert key in other_family, "a lead of another family is not hidden: the rule names the family supply"
+    monkeypatch.undo()
+    monkeypatch.setattr(B, "GAIN_OF_FUNCTION_FORMS", {("GNE", "GNE-CDG(ar)"): B.GAIN_OF_FUNCTION_FORMS[("GNE", "GNE-CDG(ad)")]})
+    other_form, _, _, _ = run()
+    assert key in other_form, "a lead of another form is not hidden: the rule names the form"
+
+
+def test_a_build_without_evidence_makes_the_avoid_row_of_the_hidden_lead_and_the_row_is_not_repeated_in_a_group(ctx):
+    result = build_from(ctx, [])
+    row = result.avoid[(result.avoid["gene"] == "GNE") & (result.avoid["disease_form"] == "GNE-CDG(ad)") & (result.avoid["intervention"] == "N-acetyl-D-mannosamine")]
+    assert len(row) == 1 and row.iloc[0]["note"].endswith(B.RULE_OF_THIS_PROJECT)
+    assert not ((result.lists["disease_form"] == "GNE-CDG(ad)") & (result.lists["group"] == "3")).any(), "the gain-of-function form has no predicted lead left"
+    assert ((result.lists["disease_form"] == "GNE-CDG(ar)") & (result.lists["group"] == "3") & (result.lists["intervention"] == "N-acetyl-D-mannosamine")).any(), "the recessive form keeps the lead when no evidence row replaces it"
+    assert result.facts["counts"]["predicted_leads_hidden_for_gain_of_function_forms"]["value"] == [{"gene": "GNE", "form": "GNE-CDG(ad)", "item": "N-acetyl-D-mannosamine"}]
+    evidence = build_from(ctx, [ev("G1", "GNE", "N-acetyl-D-mannosamine", library_id="T4:06265", form_label="GNE-CDG(ad)", form="dominant", kind="nutrient", record_ids="12345678")])
+    kept = table_row(evidence, "GNE", "GNE-CDG(ad)", "N-acetyl-D-mannosamine")
+    assert kept and kept["group"] == "1", "evidence is never touched by the display rule: a pair with an evidence row stays in its group"
+    assert evidence.avoid[(evidence.avoid["gene"] == "GNE") & (evidence.avoid["intervention"] == "N-acetyl-D-mannosamine")].empty
 
 
 HORMONE_LEADS = {"dehydroepiandrosterone", "progesterone", "4-androstene-3,17-dione", "5-alpha-dihydrotestosterone", "5alpha-androstane-3,17-dione", "testosterone"}

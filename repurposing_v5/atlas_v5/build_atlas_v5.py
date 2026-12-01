@@ -206,6 +206,19 @@ DONOR_AVOID_NOTES = {      # {Item} opens a sentence, {item} does not
     "dominant_or_gain_of_function": "{Item} is not offered for {form}: the donor-loading idea (giving the sugar precursor to restore a missing donor) is not applied to dominant or gain-of-function forms.",
 }
 DONOR_REASON_ORDER = ("own_activation_route", "regulator_of_donor_pathway", "dominant_or_gain_of_function")
+# A display rule of the second reading of 1 Dec 2026 for the predicted leads of a form that is a gain of function. The leads of the family `supply` give the product or a cofactor of the gene's
+# reaction, which restores a missing activity; in a form whose enzyme is already overactive the idea points the wrong way, as the donor module already holds for donor loading (METHODS section 2:
+# raising the activity of GNE is the wrong idea for its dominant form). The rule is limited to the forms below, because the rescue map of version 3 calls only this dominant form a gain of function
+# (`disease_mechanism_assessment` says superactivity); every other dominant form of the catalog is a reduced function, an unresolved or an altered function, and has no such rule. A hidden lead is not
+# shown in group 3 and is a tried-or-avoid row with the reason `documented mechanistic reason` and the sentence that it is a rule of this project. It changes no model, score, label or evidence row.
+GAIN_OF_FUNCTION_FAMILIES = ("supply",)
+GAIN_OF_FUNCTION_FORMS = {
+    ("GNE", "GNE-CDG(ad)"): {
+        "why": "the enzyme makes too much sialic acid because it lacks feedback inhibition (sialuria)", "decided": "1 Dec 2026, second reader",
+        "records_checked": ("UniProt Q9Y223 (GNE), disease Sialuria: lack of feedback inhibition of UDP-GlcNAc 2-epimerase by CMP-Neu5Ac, constitutive overproduction of free Neu5Ac, autosomal dominant",
+                            "the rescue map of version 3, form GNE-CDG(ad): superactivity / loss of feedback regulation; reduce excess sialic-acid synthesis, do NOT activate GNE")},
+}
+GAIN_OF_FUNCTION_NOTE = ("{Item} is not offered for {form}: it was predicted as a supply of the product of {gene}, and a supply of the product is not applied to a gain-of-function form, where {why}.")
 # Donor avoids withdrawn after the second reading of 1 Dec 2026 (a list of pairs of the donor module, which is frozen and not edited). The module puts a gene on the route that makes a donor from
 # a sugar when one of its reactions has a phosphate of the sugar among its participants on either side; a gene that only MAKES that phosphate lies above the entry of the sugar, which the sugar
 # bypasses. A withdrawn pair is in no table, is not promoted to a lead in group 3, and is counted in the accounting. `records_checked` are the entries of UniProt that the reader opened.
@@ -266,6 +279,7 @@ FACT_LIMITS = {
     "set_aside": "Evidence rows that name no single gene of the 198, and record identifiers that are not PubMed or trial numbers or are retired; they are counted so that nothing is dropped without a trace.",
     "excluded": "Shown leads of the frozen ranker that the exclusion policy removed before any row was made, with the reason; a hormone is never offered as a supplement, whatever the ranker says.",
     "distinct": "Two different items that a reader would call by one name in one gene and form; the later one gets its library identifier added to its name.",
+    "gain_of_function": "Predicted supply leads that a display rule hides for a form that the rescue map calls a gain of function; each is a tried-or-avoid row of this project's own rule, and no model, score or label changes.",
     "approval_lookups": "Items that no library holds and whose approval was looked up by hand in ChEMBL by identifier; every other such item says that its approval was not looked up.",
     "donor_withdrawn": "Disqualified pairs of the donor module that the second reader found wrong against the entries of UniProt; they are in no table, are not promoted to a lead, and the module itself is not edited.",
     "audit_notes": "Sentences that a second reader wrote after reading the records, each stating one fact of its records; they are added to a row and change no group, level or order.",
@@ -1228,6 +1242,7 @@ class Result:
     left_out: list = field(default_factory=list)
     excluded: list = field(default_factory=list)
     citations: Citations = field(default_factory=Citations)
+    hidden_for_gain_of_function: list = field(default_factory=list)
     audit_applied: dict = field(default_factory=dict)
     audit_used: list = field(default_factory=list)
     audit_exclusions: list = field(default_factory=list)
@@ -1468,10 +1483,28 @@ def avoid_rows(ctx: Context, merged: list[dict]) -> list[dict]:
     return rows
 
 
-def predicted_group_rows(ctx: Context, candidates: list[dict], avoid_pairs: list[dict], evidence_pairs: set, accounting: Counter, left_out: list[dict], withdrawn: list[dict] | None = None) -> list[dict]:
+def gain_of_function_avoid_rows(ctx: Context, hidden: list[dict]) -> list[dict]:
+    """One tried-or-avoid row for each pair (gene, form, item) of the supply leads that the display rule hides: the reason `documented mechanistic reason`, no record, the note and the sentence that
+    this is a rule of this project and not a published report."""
+    rows, seen = [], set()
+    for c in sorted(hidden, key=lambda c: (c["gene"], c["form"], c["intervention_key"], c["track"])):
+        key = (c["gene"], c["form"], c["intervention_key"])
+        if key in seen:
+            continue
+        seen.add(key)
+        name = ctx.catalog.name_of(c["tid"], c["lib_name"])
+        note = GAIN_OF_FUNCTION_NOTE.format(Item=capital(name), form=c["form"], gene=c["gene"], why=GAIN_OF_FUNCTION_FORMS[(c["gene"], c["form"])]["why"])
+        rows.append({"gene": c["gene"], "disease_form": c["form"], "intervention": name, "library_id": c["tid"], "reason_type": "documented mechanistic reason", "evidence_records": "", "evidence_quote": "",
+                     "note": f"{note} {RULE_OF_THIS_PROJECT}"})
+    return rows
+
+
+def predicted_group_rows(ctx: Context, candidates: list[dict], avoid_pairs: list[dict], evidence_pairs: set, accounting: Counter, left_out: list[dict], withdrawn: list[dict] | None = None,
+                         hidden_out: list[dict] | None = None) -> list[dict]:
     """Group 3: the candidates that are not avoided and not already evidence, one row per gene, form and item, graded, without the rows that leave the main list.
 
-    A donor avoid pair that the second reading withdrew (`withdrawn`) is in no table and is not promoted to a lead either: its candidates are dropped and counted."""
+    A donor avoid pair that the second reading withdrew (`withdrawn`) is in no table and is not promoted to a lead either: its candidates are dropped and counted.
+    A supply lead for a form that is a gain of function (`GAIN_OF_FUNCTION_FORMS`) is not shown in group 3: it is dropped, counted and added to `hidden_out`, for which the caller makes a tried-or-avoid row."""
     kept = groups_v5.drop_predicted_that_are_avoided(candidates, avoid_pairs)
     accounting["dropped: the pair is a tried-or-avoid pair of the same gene and form"] += len(candidates) - len(kept)
     if withdrawn:
@@ -1480,6 +1513,11 @@ def predicted_group_rows(ctx: Context, candidates: list[dict], avoid_pairs: list
         kept = still
     fresh = [c for c in kept if (c["gene"], c["form"], c["intervention_key"]) not in evidence_pairs]
     accounting["dropped: the item has evidence in a group of the same gene and form"] += len(kept) - len(fresh)
+    hidden = [c for c in fresh if c["family"] in GAIN_OF_FUNCTION_FAMILIES and (c["gene"], c["form"]) in GAIN_OF_FUNCTION_FORMS]
+    accounting["dropped: a supply lead for a gain-of-function form is not shown in group 3 (a display rule of the second reading) and the pair is a tried-or-avoid row"] += len(hidden)
+    if hidden_out is not None:
+        hidden_out.extend(hidden)
+    fresh = [c for c in fresh if not any(c is h for h in hidden)]
     # the same item predicted in both tracks is one row: the higher score wins, the nutrient track on a tie
     best: dict[tuple, dict] = {}
     for c in sorted(fresh, key=lambda c: (c["gene"], c["form"], c["intervention_key"], -to_float(c["k1"]), c["track"] != "nutrient")):
@@ -1640,8 +1678,11 @@ def build_tables(ctx: Context, evidence: pd.DataFrame, evidence_sources: list[di
     distinct = name_the_pairs_apart(avoid_list, "intervention", "library_id", ("gene", "disease_form"))
     left_out: list[dict] = []
     excluded: list[dict] = []
+    hidden: list[dict] = []
     predicted_items = predicted_group_rows(ctx, predicted_candidates(ctx, accounting, excluded), [{"gene": a["gene"], "form": a["form"], "intervention_key": a["key"]} for a in merged], group_pairs, accounting,
-                                           left_out, withdrawn)
+                                           left_out, withdrawn, hidden)
+    avoid_list += gain_of_function_avoid_rows(ctx, hidden)
+    distinct += name_the_pairs_apart(avoid_list, "intervention", "library_id", ("gene", "disease_form"))
     every = sorted(evidence_items + predicted_items, key=lambda i: (i["gene"], i["form"], i["group"], i["key"]))
     distinct += name_the_pairs_apart([i["row"] for i in every], "intervention", "library_id", ("gene", "disease_form"))
     for i in every:
@@ -1656,7 +1697,7 @@ def build_tables(ctx: Context, evidence: pd.DataFrame, evidence_sources: list[di
     avoid = avoid.assign(_u=[unit_order[(g, f)] for g, f in zip(avoid["gene"], avoid["disease_form"])]).sort_values(["_u", "intervention"]).drop(columns="_u").reset_index(drop=True)
     result = Result(lists, avoid, gene_summary(units, lists, avoid), load_scorecard() if scorecard is None else scorecard, sources_table(lists, avoid, ctx, cites), {}, "",
                     pairs=pairs, left_out=left_out, citations=cites, excluded=sorted(excluded, key=lambda e: (e["reason"], e["gene"], e["track"], e["item"], e["library_id"])),
-                    audit_applied=audit_applied, audit_used=audit.used, audit_exclusions=[{k: e[k] for k in ("gene", "record_id", "intervention")} for e in audit.exclusions])
+                    hidden_for_gain_of_function=sorted({(c["gene"], c["form"], ctx.catalog.name_of(c["tid"], c["lib_name"])) for c in hidden}), audit_applied=audit_applied, audit_used=audit.used, audit_exclusions=[{k: e[k] for k in ("gene", "record_id", "intervention")} for e in audit.exclusions])
     flagged = {"from_curated_truth_set": int((evidence["from_curated_truth_set"] == "True").sum()), "matches_curated_truth_pair": int((evidence["matches_curated_truth_pair"] == "True").sum())}
     result.facts = build_facts(ctx, result, evidence_sources, accounting, aside, unplaced, flagged, distinct)
     result.notes = render_notes(result)
@@ -1717,6 +1758,8 @@ def build_facts(ctx: Context, result: Result, evidence_sources: list[dict], acco
             "predicted_leads_excluded": fact(result.excluded, "excluded"),
             "evidence_rows_read": fact(int(sum(s["rows"] for s in evidence_sources)), "evidence_read"),
             "evidence_rows_set_aside": fact(dict(sorted(aside.items())), "set_aside"),
+            "gain_of_function_forms": fact([{"gene": g, "form": f, "families": list(GAIN_OF_FUNCTION_FAMILIES), **{k: v for k, v in e.items()}} for (g, f), e in sorted(GAIN_OF_FUNCTION_FORMS.items())], "gain_of_function"),
+            "predicted_leads_hidden_for_gain_of_function_forms": fact([{"gene": g, "form": f, "item": i} for g, f, i in result.hidden_for_gain_of_function], "gain_of_function"),
             "approval_looked_up_by_hand": fact([{"item": k, **v} for k, v in sorted(APPROVALS_LOOKED_UP.items())], "approval_lookups"),
             "donor_avoids_withdrawn": fact([{k: w[k] for k in ("gene", "item", "reason", "finding", "records_checked", "withdrawn")} for w in DONOR_AVOIDS_WITHDRAWN], "donor_withdrawn"),
             "audit_notes_applied": fact(dict(sorted(result.audit_applied.items())), "audit_notes"),
@@ -1830,6 +1873,11 @@ Each choice is the more conservative reading.
     A library drug whose ChEMBL record does not show phase 4 keeps the older sentence that ChEMBL does not confirm the approval.
     A combination of library medicines that all have phase 4 has the status `approved for humans (ChEMBL phase 4)`, because each medicine is approved.
     Denosumab was looked up by hand in ChEMBL (CHEMBL1237023, phase 4) and has that status, and the list `APPROVALS_LOOKED_UP` names it.
+20. A predicted lead of the family `supply` is not shown in group 3 for a form that the rescue map calls a gain of function.
+    Giving the product of a gene restores a missing activity, which is the wrong idea for an enzyme that is already overactive, and the donor module holds the same for donor loading.
+    Only `GNE-CDG(ad)` (sialuria, which lacks feedback inhibition and makes too much sialic acid) is such a form in the catalog, so the rule names that form and no other dominant form.
+    The hidden lead is a tried-or-avoid row with the reason "documented mechanistic reason", no record, and the sentence that this is a rule of this project and not a published report.
+    The rule is a display rule of 1 Dec 2026: it changes no model, score, label, engine output or evidence row.
 """
 
 

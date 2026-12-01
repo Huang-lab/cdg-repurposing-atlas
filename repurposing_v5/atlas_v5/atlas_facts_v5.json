@@ -66,13 +66,13 @@
     },
     "avoid_rows": {
       "limit": "Pairs that were tried and did not help, may harm, or must be restricted, from the evidence tables and from the donor-loading rules; absence of a pair does not make a treatment safe.",
-      "value": 38
+      "value": 39
     },
     "avoid_rows_by_reason": {
       "limit": "Pairs that were tried and did not help, may harm, or must be restricted, from the evidence tables and from the donor-loading rules; absence of a pair does not make a treatment safe.",
       "value": {
         "conflicting evidence": 14,
-        "documented mechanistic reason": 13,
+        "documented mechanistic reason": 14,
         "futility in a controlled trial": 4,
         "harm": 7
       }
@@ -176,7 +176,7 @@
       "value": {
         "1": 29,
         "2": 66,
-        "3": 13,
+        "3": 12,
         "4": 49
       }
     },
@@ -191,7 +191,25 @@
     },
     "forms_without_any_row": {
       "limit": "A form is counted once per group; evidence is attached to the form that its source names.",
-      "value": 107
+      "value": 108
+    },
+    "gain_of_function_forms": {
+      "limit": "Predicted supply leads that a display rule hides for a form that the rescue map calls a gain of function; each is a tried-or-avoid row of this project's own rule, and no model, score or label changes.",
+      "value": [
+        {
+          "decided": "1 Dec 2026, second reader",
+          "families": [
+            "supply"
+          ],
+          "form": "GNE-CDG(ad)",
+          "gene": "GNE",
+          "records_checked": [
+            "UniProt Q9Y223 (GNE), disease Sialuria: lack of feedback inhibition of UDP-GlcNAc 2-epimerase by CMP-Neu5Ac, constitutive overproduction of free Neu5Ac, autosomal dominant",
+            "the rescue map of version 3, form GNE-CDG(ad): superactivity / loss of feedback regulation; reduce excess sialic-acid synthesis, do NOT activate GNE"
+          ],
+          "why": "the enzyme makes too much sialic acid because it lacks feedback inhibition (sialuria)"
+        }
+      ]
     },
     "genes": {
       "limit": "The 198 genes of the version 3 CDG gene catalog; a gene is called established when the gene panels of the catalog rate it high evidence and candidate otherwise.",
@@ -202,7 +220,7 @@
       "value": {
         "1": 29,
         "2": 64,
-        "3": 13,
+        "3": 12,
         "4": 48
       }
     },
@@ -227,7 +245,7 @@
     },
     "genes_without_group3": {
       "limit": "A gene is counted once per group; it measures what the evidence tables hold, not how well a gene is understood.",
-      "value": 185
+      "value": 186
     },
     "group3_by_rule_family": {
       "limit": "Leads of the frozen ranker that block D tests, after the display policy; the rule record is a past record on other diseases and not the chance that a lead works in CDG.",
@@ -235,7 +253,7 @@
         "direct": 1,
         "donor loading": 4,
         "indirect": 3,
-        "supply": 14
+        "supply": 13
       }
     },
     "group3_donor_loading_rows": {
@@ -413,6 +431,16 @@
         }
       ]
     },
+    "predicted_leads_hidden_for_gain_of_function_forms": {
+      "limit": "Predicted supply leads that a display rule hides for a form that the rescue map calls a gain of function; each is a tried-or-avoid row of this project's own rule, and no model, score or label changes.",
+      "value": [
+        {
+          "form": "GNE-CDG(ad)",
+          "gene": "GNE",
+          "item": "N-acetyl-D-mannosamine"
+        }
+      ]
+    },
     "predicted_left_out_of_main_list": {
       "limit": "Leads of the frozen ranker that block D tests, after the display policy; the rule record is a past record on other diseases and not the chance that a lead works in CDG.",
       "value": []
@@ -423,6 +451,7 @@
         "candidates (gene, form, track, item)": 27,
         "donor-disqualified pairs that stay in an evidence group (noted on the row)": 1,
         "donor-disqualified pairs withdrawn after the second reading (in no table)": 1,
+        "dropped: a supply lead for a gain-of-function form is not shown in group 3 (a display rule of the second reading) and the pair is a tried-or-avoid row": 1,
         "dropped: the item has evidence in a group of the same gene and form": 4,
         "dropped: the pair is a donor avoid pair that was withdrawn after the second reading, and a withdrawn pair is not promoted to a lead": 1,
         "dropped: the pair is a tried-or-avoid pair of the same gene and form": 0,
@@ -450,7 +479,7 @@
       "value": {
         "1": 44,
         "2": 114,
-        "3": 22,
+        "3": 21,
         "4": 95
       }
     },
@@ -458,8 +487,8 @@
       "limit": "The number of rows of each table of this build; the sources table has one row for each record that the other tables cite.",
       "value": {
         "cdg_198_per_gene_summary_v5.csv": 198,
-        "cdg_198_treatment_hypotheses_v5.csv": 275,
-        "cdg_198_tried_or_avoid_v5.csv": 38,
+        "cdg_198_treatment_hypotheses_v5.csv": 274,
+        "cdg_198_tried_or_avoid_v5.csv": 39,
         "cdg_v5_evidence_sources.csv": 366,
         "cdg_v5_method_scorecard.csv": 22
       }
@@ -481,7 +510,7 @@
         },
         "3": {
           "S2": 1,
-          "S3": 21
+          "S3": 20
         },
         "4": {
           "S1": 2,
@@ -538,15 +567,15 @@
   "tables": {
     "cdg_198_per_gene_summary_v5.csv": {
       "rows": 198,
-      "sha256": "b6610ea00e707e0b1cacf6626bd149a0520ef344ab6df91bde952999ddf59ed7"
+      "sha256": "c0ac16b6077f48f5337ffd41bafa27f2ebdc8bab96408fbb0e2a82a589345096"
     },
     "cdg_198_treatment_hypotheses_v5.csv": {
-      "rows": 275,
-      "sha256": "50662d645a4c1181a0d1c9d72448a9f3d563efa038aee811785092437134d79c"
+      "rows": 274,
+      "sha256": "06881bb64d286dc484b3f123b8e401c802addafd5403df6f790477b7ec927bc9"
     },
     "cdg_198_tried_or_avoid_v5.csv": {
-      "rows": 38,
-      "sha256": "83db010ee1754981d9bdb106b16ad8a47c134ff8e5b0bc0f6992ab732e2d5122"
+      "rows": 39,
+      "sha256": "ecb33a551630d199f5e311c20e4cc71808c8c45b220e4a242d78b033890489c4"
     },
     "cdg_v5_evidence_sources.csv": {
       "rows": 366,
