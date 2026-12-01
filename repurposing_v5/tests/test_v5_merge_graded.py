@@ -403,9 +403,12 @@ def test_the_listed_names_of_an_intervention(text, expected):
     assert M.listed_names(text) == expected
 
 
-def test_the_schema_splitter_of_combinations_is_the_one_that_this_step_uses():
-    assert M.COMBINATION_SPLIT is S._COMBINATION_SPLIT_RE
+def test_the_splitter_of_combinations_of_this_step_is_the_one_of_the_schema_except_for_the_charge_of_an_ion():
+    assert M.COMBINATION_SPLIT is not S._COMBINATION_SPLIT_RE, "this step has its own splitter, because the schema splits the charge of an ion"
     assert list(M.COMBINATION_SPLIT.split("A plus B and C + D & E")) == ["A", "B", "C", "D", "E"]
+    for text in ("A plus B", "A and B and C", "A + B", "A+B", "A & B", "pyridostigmine plus albuterol", "vitamin D3 plus calcium", "oral mannose", "galactose", "N-acetyl-D-mannosamine", "a plus b plus c"):
+        assert list(M.COMBINATION_SPLIT.split(text)) == list(S._COMBINATION_SPLIT_RE.split(text)), text
+    assert list(S._COMBINATION_SPLIT_RE.split("Mn2+")) != ["Mn2+"] and list(M.COMBINATION_SPLIT.split("Mn2+")) == ["Mn2+"]
 
 
 def test_items_map_with_the_functions_of_the_consolidation_and_an_item_that_no_library_holds_is_kept(mapper):
@@ -762,14 +765,7 @@ def test_the_preview_says_how_many_pairs_the_builder_would_place(work, capsys):
 # ---------------------------------------------------------------------------------------------
 @needs_real_rows
 def test_every_quote_of_the_real_rows_is_found_in_its_packet_record(mapper):
-    passes = M.load_passes()
-    first = passes[1]
-    second = M.PassData(2, present=True)             # pretend that every second grader confirmed the first, so that every row of pass 1 reaches the table
-    for task, line in first.records.items():
-        if first.reviewed(task) and MA.second_pass_reason(line):
-            second.records[task] = dict(line)
-            second.rows[task] = [dict(r, **{"pass": 2}) for r in first.rows.get(task, [])]
-    passes[2] = second
+    passes = M.load_passes()                         # the real passes that exist: the rows of every pass that reached the table are checked against the packet of their own pass
     merge = M.merge_passes(passes)
     table = M.table_rows(merge.chosen, mapper)
     assert len(table) == len(merge.chosen) and table["consolidated_row_id"].is_unique and list(table.columns) == list(C.COLUMNS)
@@ -778,7 +774,7 @@ def test_every_quote_of_the_real_rows_is_found_in_its_packet_record(mapper):
     for r in table.itertuples():
         batch = r.source_row_id.split(":")[0]
         if batch not in cache:
-            _, units = S.read_batch(REAL_PACKETS / f"{batch}.jsonl.gz")
+            _, units = S.read_batch(REAL_PACKETS.parent / f"pass{int(batch[1])}" / f"{batch}.jsonl.gz")
             cache[batch] = {(S.unit_key(u["gene"], u["form"]), rec["id"]): rec for u in units for rec in u["records"]}
         record = cache[batch][(S.unit_key(r.gene, r.form_label), r.record_ids)]
         assert re.fullmatch(r"PMID:\d+|NCT\d{8}", r.record_ids)
@@ -868,9 +864,11 @@ def test_the_alias_table_holds_only_exact_synonyms_whose_target_reaches_a_librar
     frame = pd.read_csv(M.ALIASES_FILE, dtype=str, keep_default_na=False)
     assert list(frame.columns) == ["alias", "target", "note"] and len(frame) == len(set(M.C.norm_name(a) for a in frame["alias"])), "one line per alias"
     mapper = M.Mapper()
+    concepts = M.load_concepts()
     for alias, target, note in zip(frame["alias"], frame["target"], frame["note"]):
-        item, _ = mapper.map_name([target])
+        item = M.C.map_item(target, "", mapper.aliases.get(M.C.norm_name(target), []), mapper.lib)
         assert item.library_id or item.equivalence_group, f"{alias}: the target {target} reaches no library item"
+        assert M.C.norm_name(alias) not in concepts, f"{alias} is in the table of concepts too, which is tried first, so this line would never be used"
         assert note.strip() and chr(0x2014) not in alias + target + note
         assert M.C.norm_name(alias) != M.C.norm_name(target)
         assert not any(word in alias.lower().split() for word in ("inhibitor", "inhibitors", "agents", "therapy", "diet", "steroids", "corticosteroids")), f"{alias} is a class or a regimen, not one compound"
@@ -890,3 +888,163 @@ def test_a_dose_form_or_an_alias_reaches_the_library_item_of_the_compound_and_a_
     assert reaches("Mn2+ supplementation") == reaches("manganese sulfate") == reaches("manganese") and reaches("manganese").startswith("EQ4:")
     for unmapped in ("G-CSF", "granulocyte colony-stimulating factor", "intravenous immunoglobulin", "ketogenic diet", "corticosteroid therapy", "bisphosphonates", "cholinesterase inhibitors"):
         assert reaches(unmapped) == "", f"{unmapped} must stay unmapped"
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- concepts: the names of one measure are one item
+POOLS_LIBRARY_ITEMS = {"magnesium"}       # the one concept whose aliases reach library items on purpose: the salts of one metal, which no library holds as the ion
+
+
+def test_the_concept_table_is_well_formed_and_holds_what_no_library_holds_as_one_item():
+    import pandas as pd
+    frame = pd.read_csv(M.CONCEPTS_FILE, dtype=str, keep_default_na=False)
+    assert list(frame.columns) == ["alias", "concept", "note"] and len(frame) == len(set(M.C.norm_name(a) for a in frame["alias"])), "one line per alias"
+    mapper = M.Mapper()
+    aliases = {M.C.norm_name(a) for a in M.load_aliases()}
+    by_concept = {c: set() for c in frame["concept"]}
+    for alias, concept, note in zip(frame["alias"], frame["concept"], frame["note"]):
+        by_concept[concept].add(M.C.norm_name(alias))
+        assert note.strip() and chr(0x2014) not in alias + concept + note
+        assert M.C.norm_name(alias) not in aliases, f"{alias} is in the table of aliases too, and one table must hold it"
+        item = M.C.map_item(alias, "", mapper.aliases.get(M.C.norm_name(alias), []), mapper.lib)
+        assert concept in POOLS_LIBRARY_ITEMS or not (item.library_id or item.equivalence_group), f"{alias} reaches a library item, so it is a synonym of the alias table and not a concept"
+    for concept, names in by_concept.items():
+        assert M.C.norm_name(concept) in names and len(names) >= 2, f"{concept}: the concept itself is one of its names, and a concept has at least two"
+        item = M.C.map_item(concept, "", [], mapper.lib)
+        assert concept in POOLS_LIBRARY_ITEMS or not (item.library_id or item.equivalence_group), f"{concept} is held by a library"
+
+
+def test_the_names_of_one_measure_are_one_item_and_a_concept_comes_before_the_libraries():
+    mapper = M.Mapper()
+
+    def key(name, kind="diet"):
+        return mapper.map_item(name, kind).item
+    diet = {key(n).item_key for n in ("galactose-restricted diet", "dietary restriction of lactose", "dairy restriction treatment", "lactose-free diet", "Galactose restricted diet",
+                                       "foods that contain galactose should be eliminated from the diet", "diet with a reduced content of galactose and lactose")}
+    assert diet == {"name:galactose-restricted diet"}
+    item = key("lactose-restricted diet")
+    assert item.library_basis == M.CONCEPT_BASIS and item.library_name == "galactose-restricted diet" and item.library_id == "" and item.equivalence_group == "" and item.unmapped_id == item.item_key
+    assert {key(n, "nutrient").item_key for n in ("magnesium", "Magnesium supplementation", "magnesium chloride", "MgCl2", "magnesium sulfate", "MgSO4", "Mg2+ supplementation",
+                                                  "magnesium supplementation; magnesium L-threonate; magnesium sulfate", "oral magnesium")} == {"name:magnesium"}, "every salt is the ion"
+    assert {key(n, "biologic").item_key for n in ("HSCT", "allo-HSCT", "bone marrow transplantation", "bone marrow transplant", "allogeneic stem cell transplantation",
+                                                  "hematopoietic stem cell transplantation")} == {"name:hematopoietic stem cell transplantation"}
+    assert {key(n, "biologic").item_key for n in ("G-CSF", "granulocyte colony stimulating factor", "Granulocyte colony-stimulating factor")} == {"name:granulocyte colony-stimulating factor"}
+    assert {key(n, "approved drug").item_key for n in ("steroids", "high dose steroids", "corticosteroid therapy", "glucocorticoids")} == {"name:corticosteroids"}, "a dose form is stripped before the concept is looked up"
+    assert key("SLGT2-inhibitor", "approved drug").library_name == "SGLT2 inhibitors"
+    # a list of names is settled by its first name that is a concept or reaches a library, as before
+    assert key("uridine; magnesium chloride", "nutrient").item_key == mapper.map_item("uridine", "nutrient").item.item_key != "name:magnesium"
+    # what is not the same measure stays apart
+    for apart in ("lactose-free powdered milk", "pamidronate", "zoledronic acid", "prednisolone", "pegfilgrastim", "pyridostigmine", "empagliflozin", "uridine triacetate", "ketogenic diet"):
+        assert key(apart, "approved drug").library_basis != M.CONCEPT_BASIS, apart
+    assert key("lactose-supported diet").item_key == key("Lactose-rich diet").item_key == "name:lactose-rich diet"
+    combo = mapper.map_item("magnesium chloride plus zinc sulfate", "combination")
+    assert "name:magnesium" in combo.item.item_key and combo.item.item_key.startswith("combo:"), "a part of a combination is a concept too"
+
+
+def test_a_name_that_says_no_measure_is_general_care_and_a_named_measure_is_not():
+    for generic in ("Dietary measures", "dietary management", "supportive care", "Treatment", "standard of care", "medical therapy", "supplementation"):
+        assert M.is_generic(generic), generic
+    for named in ("dietary restriction of galactose", "diet plus sevelamer", "high-dose pyridoxine", "ketogenic diet", "mannose", "dietary mannose restriction", "pyridostigmine; salbutamol"):
+        assert not M.is_generic(named), named
+    assert M.is_generic("treatment; therapy") is False, "a list of names is not one generic name"
+    assert all(M.C.norm_name(n) == n for n in M.GENERIC_NAMES) and all(chr(0x2014) not in n for n in M.GENERIC_NAMES)
+
+
+def test_the_written_table_gives_every_concept_alias_the_key_of_its_concept_and_no_generic_name_a_scope():
+    path = M.Path(M.__file__).resolve().parents[1] / "evidence_graded_v5.csv.gz"
+    if not path.exists():
+        pytest.skip("the graded table has not been written")
+    table = M.pd.read_csv(path, dtype=str, keep_default_na=False)
+    concepts = M.load_concepts()
+    single = table[~table["item_key"].str.startswith("combo:")]
+    for row in single.itertuples(index=False):
+        names = [M.C.norm_name(n) for n in M.listed_names(row.intervention_as_written)]
+        hit = next((concepts[n] for n in names if n in concepts), None)
+        if hit and len(M.split_listed(row.intervention_as_written)) == 1:
+            assert row.item_key == "name:" + M.C.norm_name(hit), f"{row.gene} {row.intervention_as_written}: the key is {row.item_key}"
+    assert set(table[table["intervention_as_written"].map(M.is_generic)]["scope"]) <= {M.GENERAL_CARE}, "a generic name is general care"
+    assert "concept" in set(table["library_basis"]) and (table["library_name"].where(table["library_basis"] == "concept", "x") != "").all()
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------- the two forms of a gene
+def form_frame(rows):
+    columns = ["gene", "record_ids", "item_key", "forms_of_gene", "form", "form_label", "form_basis", "e_level_derived"]
+    return M.pd.DataFrame(rows, columns=columns)
+
+
+FORMS = "G1-CDG(ad):dominant;G1-CDG(ar):recessive"
+
+
+def test_a_record_stays_under_the_form_it_is_about_and_an_undecided_record_is_kept_once_with_no_form():
+    frame = form_frame([
+        ("G1", "PMID:1", "T4:1", FORMS, "dominant", "G1-CDG(ad)", M.FORM_BASIS, "E4"), ("G1", "PMID:1", "T4:1", FORMS, "recessive", "G1-CDG(ar)", M.FORM_BASIS, "E4"),     # about the recessive form
+        ("G1", "PMID:2", "T4:2", FORMS, "recessive", "G1-CDG(ar)", M.FORM_BASIS, "E3"),                                                                                  # about the dominant form, graded under the other
+        ("G1", "PMID:3", "T4:3", FORMS, "dominant", "G1-CDG(ad)", M.FORM_BASIS, "E3"), ("G1", "PMID:3", "T4:3", FORMS, "recessive", "G1-CDG(ar)", M.FORM_BASIS, "E4"),     # says nothing
+        ("G1", "PMID:4", "T4:4", FORMS, "dominant", "G1-CDG(ad)", M.FORM_BASIS, "E4"),                                                                                   # says nothing, graded under one unit
+        ("G2", "PMID:5", "T4:5", "G2-CDG:recessive", "recessive", "G2-CDG", M.FORM_BASIS, "E4"),                                                                         # a gene with one form
+    ])
+    assignments = {("G1", "PMID:1"): ("recessive", "biallelic"), ("G1", "PMID:2"): ("dominant", "de novo")}
+    out = M.settle_forms(frame, assignments)
+    by_record = {r: g for r, g in out.groupby("record_ids")}
+    assert list(by_record["PMID:1"]["form_label"]) == ["G1-CDG(ar)"] and "the record says: biallelic" in by_record["PMID:1"]["form_basis"].iloc[0]
+    assert list(by_record["PMID:2"]["form_label"]) == ["G1-CDG(ad)"] and list(by_record["PMID:2"]["form"]) == ["dominant"] and "de novo" in by_record["PMID:2"]["form_basis"].iloc[0]
+    three = by_record["PMID:3"]
+    assert len(three) == 1 and three["form"].iloc[0] == "" and three["form_label"].iloc[0] == "" and three["form_basis"].iloc[0] == M.FORM_BASIS_UNRESOLVED and three["e_level_derived"].iloc[0] == "E4", "one copy, the stronger"
+    four = by_record["PMID:4"]
+    assert len(four) == 1 and four["form_label"].iloc[0] == "" and four["form_basis"].iloc[0] == M.FORM_BASIS_UNRESOLVED
+    five = by_record["PMID:5"]
+    assert len(five) == 1 and five["form_label"].iloc[0] == "G2-CDG" and five["form_basis"].iloc[0] == M.FORM_BASIS, "a gene with one form is left as it is"
+    assert list(out.index) == list(range(len(out))) and M.settle_forms(frame, assignments).equals(out), "deterministic"
+    assert M.settle_forms(form_frame([]), assignments).empty
+
+
+def packet_texts():
+    import gzip
+    import json
+    folder = M.paths_v5.work_dir() / "grading" / "packets" / "pass1"
+    texts = {}
+    for path in sorted(folder.glob("P1-*.jsonl.gz")):
+        with gzip.open(path, "rt", encoding="utf-8") as handle:
+            for line in handle:
+                d = json.loads(line)
+                for unit in d.get("units") or [d]:
+                    for rec in unit.get("records", []):
+                        texts[(unit.get("gene"), rec["id"])] = " ".join(v for _, v in rec["fields"])
+    return texts
+
+
+def test_every_assignment_of_a_record_to_a_form_quotes_words_that_the_record_has():
+    if not (M.paths_v5.work_dir() / "grading" / "packets" / "pass1").is_dir():
+        pytest.skip("the packets are not in the work folder")
+    frame = M.pd.read_csv(M.FORM_ASSIGNMENTS_FILE, dtype=str, keep_default_na=False)
+    assert list(frame.columns) == ["gene", "record_id", "form_class", "phrase", "note"] and not frame.duplicated(["gene", "record_id"]).any()
+    texts = packet_texts()
+    forms = M.C.load_forms()
+    for r in frame.itertuples(index=False):
+        assert r.form_class in {cls for _, cls in forms[r.gene]} and len(forms[r.gene]) > 1, f"{r.gene} is not a gene with two forms"
+        assert r.phrase.lower() in texts[(r.gene, r.record_id)].lower(), f"{r.gene} {r.record_id}: the record does not say {r.phrase!r}"
+        assert chr(0x2014) not in r.phrase + r.note
+
+
+def test_the_written_table_gives_no_record_to_both_forms_and_empagliflozin_only_to_the_recessive_form_of_slc37a4():
+    path = M.Path(M.__file__).resolve().parents[1] / "evidence_graded_v5.csv.gz"
+    if not path.exists():
+        pytest.skip("the graded table has not been written")
+    table = M.pd.read_csv(path, dtype=str, keep_default_na=False)
+    named = table[table["form_label"] != ""]
+    for (gene, record, key), group in named.groupby(["gene", "record_ids", "item_key"]):
+        assert group["form_label"].nunique() == 1 or len(set(group["form"])) == 1, f"{gene} {record} {key} sits under two forms"
+    spot = table[(table["gene"] == "SLC37A4") & table["intervention_as_written"].str.contains("empagliflozin", case=False)]
+    assert set(spot["form_label"]) == {"SLC37A4-CDG(ar)"}, "empagliflozin only under the recessive form"
+    unresolved = table[table["form_label"] == ""]
+    assert (unresolved["form_basis"] == M.FORM_BASIS_UNRESOLVED).all() and len(unresolved) > 0
+
+
+def test_the_plus_sign_of_an_ion_is_part_of_a_name_and_a_combination_is_still_split():
+    split = lambda text: [p for p in M.COMBINATION_SPLIT.split(text) if p.strip()]   # noqa: E731
+    assert split("D-Gal plus Mn2+") == ["D-Gal", "Mn2+"] and split("Mn2+") == ["Mn2+"] and split("Mn2+ plus Mg2+") == ["Mn2+", "Mg2+"]
+    assert split("A + B") == ["A", "B"] and split("A+B") == ["A", "B"] and split("A & B") == ["A", "B"] and split("A and B") == ["A", "B"] and split("A plus B plus C") == ["A", "B", "C"]
+    assert split("vitamin D3+calcium") == ["vitamin D3", "calcium"] and split("Zn2+ + Cu2+") == ["Zn2+", "Cu2+"]
+    mapper = M.Mapper()
+    mapped = mapper.map_item("D-Gal plus Mn2+", "combination")
+    curated = mapper.map_item("manganese plus D-galactose", "combination")
+    assert mapped.item.item_key == curated.item.item_key == "combo:EQ4:EQ:metal:manganese+EQ4:EQ:sugar:D-galactose", "the same combination under two spellings has one key"

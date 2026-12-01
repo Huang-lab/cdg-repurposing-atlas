@@ -81,12 +81,34 @@ Those aliases serve the mapping of names only, as in the consolidation, and no c
 The step tries each name that the grader listed, in this order: the name as written, the text outside its brackets, the words inside them, then the next name after a semicolon.
 After those names it tries each of them without the words of a dose form or of a way of giving at its start and its end (supplementation, therapy, treatment, oral, high-dose, extended-release, tablets and a few more), so that "oral mannose" and "high-dose pyridoxine" reach mannose and pyridoxine.
 A name that still reaches no library is looked up in `evidence/graded_name_aliases_v5.csv`, a short table of exact synonyms that the owner curated (an abbreviation, a chemical name, a salt or an ion of the same compound), and the target of an alias must itself reach a library item, which a test checks.
-A class (corticosteroids, bisphosphonates, cholinesterase inhibitors), a diet, a gene or cell therapy and a biologic that no library holds are not aliased and stay unmapped.
+A class (corticosteroids, bisphosphonates, cholinesterase inhibitors), a diet, a gene or cell therapy and a biologic that no library holds are not aliased.
+The names of one such measure are pooled by the table of concepts that follows, and a name that is in neither table stays unmapped.
 The first name that reaches a library identifier or an equivalence group wins, and `mapping_basis` says which one when it is not the first name.
 An item that reaches none keeps `name:` and its first name in lower case as `unmapped_id`, and it is never dropped.
+
+### The names of one measure
+
+A name that `evidence/graded_concepts_v5.csv` lists stands for its concept, and a concept is tried before the libraries, name by name, in the order of the names that the grader listed.
+The table holds the measures that records name in several ways and that no library holds as one item.
+They are the diet of galactosemia (galactose-restricted, lactose-restricted, dairy-free and some thirty more names), the diet of hereditary fructose intolerance, the lactose-rich diet of `PGM1-CDG`, a hematopoietic stem cell transplantation (HSCT, bone marrow transplantation, allogeneic stem cell transplantation), G-CSF, the classes of drugs that records name in the singular and in the plural (corticosteroids, bisphosphonates, cholinesterase inhibitors, SGLT2 inhibitors), the immunoglobulin that is given into a vein, growth hormone, three rescues of a laboratory model by the wild-type gene (`LARGE`, `EXTL3`, `SEC23A`) and the ion of magnesium.
+A concept has the key `name:` and its own name in lower case, its `library_name` is the name that readers see, and its `library_basis` is `concept`.
+A class and one member of the class are different items: pamidronate is not in bisphosphonates, prednisolone is not in corticosteroids and pegfilgrastim is not in G-CSF.
+Lactose-free milk is not in the diet of galactosemia, because the lactose of lactase-treated milk is split into glucose and galactose and the galactose is still there.
+The salts of magnesium are the one concept whose names reach library items, on purpose: a controlled trial of one salt and a rescue in cells with another salt are about the same ion, and the libraries hold the salts apart.
+A test keeps every other name of the table away from the libraries, so that a compound that a library holds goes to the alias table and keeps the key of its library item, which the curated rows use too (hydroxypropyl-beta-cyclodextrin is such a compound).
+A name that says no measure ("dietary measures", "supportive care", "treatment") is general care, whatever the grader wrote, and `mapping_basis` says so.
+No group counts a row of general care, and the row stays in the table.
 `intervention_as_written` is the first name that the grader listed.
 A `combination` of the grader is split at `plus`, `and`, `+` and `&`, each part is mapped alone, and the row has the key `combo:` and the sorted keys of the parts, as the combinations of the consolidation have.
 When a part reaches no library, `combination_components` stays empty, so that the builder names the combination by its text and does not grade it.
+
+### The two forms of a gene
+
+The five genes that have two forms in the rescue map and graded rows (`COG4`, `DHDDS`, `GNE`, `NUS1`, `SLC37A4`) have the same names for both forms, so the packets of the two forms held the same records and the graders wrote the same rows twice.
+`evidence/graded_form_assignments_v5.csv` is a table that the owner curated: for a gene and a record it gives the form that the record is about (recessive or dominant) and the words of the record that say so (for example "biallelic", "de novo", "Saul-Wilson", "GNE myopathy", "glycogen storage disease type Ib").
+A test checks that every phrase is in the text of its record.
+A record in the table keeps the rows of its form only; a record that is not in the table says nothing about the form, so it is kept once, with no form, and the builder shows it under every form of the gene with the warning that the source does not say which form it means.
+A gene with one form is not touched.
 
 ## 6 Choices where the notes of the grading were silent or disagree
 
@@ -104,11 +126,12 @@ When a part reaches no library, `combination_components` stays empty, so that th
 7. When two rows of one pass fall in one group, the stronger row is used, and the count of the rows left behind is printed.
 8. A record that waits for a grader gives no row, and `--write` refuses to write while any record waits or a file of grades is newer than its validated rows, unless `--allow-incomplete` says so.
 9. The graded records have no check mark, because the protocol makes `verify_cited_records_v5.py` the check of a cited record and that script reads only the consolidated table and the curated additions.
-10. The first name of the grader is the name of an unmapped item, so two names of one compound that no library holds stay two items (G-CSF and granulocyte colony-stimulating factor, ManNAc and N-acetylmannosamine, fucose and L-fucose).
+10. The first name of the grader is the name of an unmapped item that is in neither table, so two names of one compound that no library holds stay two items unless a line of the alias table or of the table of concepts joins them.
     Pooling rows by the synonyms that the graders list was tried on the rows of pass 1, and it chains classes and different drugs together (prednisone, prednisolone and corticosteroids; a drug and its class), so it was not done.
-    The alias table of section 5 is the way to pool exact synonyms, and a row that is not pooled keeps all of its own evidence.
+    The alias table and the table of concepts of section 5 are the way to pool synonyms, each line curated and each with its note, and a row that is not pooled keeps all of its own evidence.
 11. A grader that lists several salts of one compound (magnesium L-threonate and magnesium sulfate for one record) maps to the first listed name that reaches a library, which can be a salt that the record did not study.
-    The row is then pooled with the curated row of the same library item, which is what makes a controlled trial of one salt count against the lead of the other, and the table keeps the name as written in `intervention_as_written`.
+    For magnesium the table of concepts makes every salt one item, so a controlled trial of one salt counts against a rescue in cells with another salt (magnesium for `MAGT1`).
+    For the salts of other compounds the first listed name still decides, and the table keeps the name as written in `intervention_as_written`.
 
 ## 7 What the table cannot say
 
@@ -116,6 +139,8 @@ When a part reaches no library, `combination_components` stays empty, so that th
 - A record that was not harvested or not graded is not in the table, and a gene with no row may simply be unstudied here.
 - The agreement of two graders does not make a row true, and the third grader sees the two earlier sets by design.
 - A name that no library holds exactly (a class, a diet, a gene therapy, a salt that the libraries spell differently) stays unmapped, so the builder gives it no safety grade and cannot pool it with a library item of the same compound.
+- A concept has no library item either, so it has no safety grade, and its row says that no grade could be built.
+- The two tables of names hold what the owner could see in the rows of this version, and a name of a later round that they do not hold stays a separate item until a line is added.
 - Every row is evidence about a treatment idea and never a recommendation.
 
 ## 8 How to run it

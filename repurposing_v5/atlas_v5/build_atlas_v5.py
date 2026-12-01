@@ -135,6 +135,7 @@ NEGATIVE_NOTES = {
     "non-response in some patients": "Not every patient responded to this treatment.",
     "no effect on one organ": "The treatment had no effect on one organ of the condition.",
     groups_v5.MIXED_NOTE: "At least one source reports mixed results for this treatment, and it is counted as a benefit here.",
+    groups_v5.OUTWEIGHED_NOTE: "At least one record of a weaker kind than the evidence of benefit reports harm or no benefit from this treatment in this condition; its sources are listed with the others.",
 }
 CAVEATS = {
     "form_unresolved": "The source does not say which form of this gene the evidence applies to, so it is shown under every form of the gene.",
@@ -172,6 +173,12 @@ AVOID_NOTES = {
     "documented mechanistic reason": "A record documents a reason why {item} is not expected to work, or is expected to harm, in {form}.",
     "conflicting evidence": "Sources disagree about {item} in {form}: some report a benefit and others report harm or no benefit, so the pair is kept here and not in the lists.",
 }
+AGAINST_NOTE = "The strongest record against it is {design}, which {finding}."      # the second sentence of a conflict: what the strongest negative row of the pair is
+AGAINST_DESIGN_WORDS = {"trial with results": "a clinical trial", "cohort of 5 or more": "a cohort of patients", "guideline or consensus": "a guideline or consensus statement",
+                        "case report or small series": "a report of patients", "patient cells or disease model": "a laboratory model", "mechanism only": "a mechanistic argument",
+                        "review or hypothesis": "a review", "trial without results": "a registered trial"}
+AGAINST_FINDING_WORDS = {"harm": "reports harm", "futility in a controlled trial": "found no benefit", "documented mechanistic reason": "documents a reason why it should not work or may do harm",
+                         groups_v5.CONFLICTING: "reports a result that conflicts with the benefit reported before"}
 DONOR_AVOID_NOTES = {      # {Item} opens a sentence, {item} does not
     "own_activation_route": "{Item} is not expected to help in {form}: the gene lies on the route that makes the sugar donor from {item}, so the extra {item} does not bypass the defect.",
     "own_activation_route_galactose": "{Item} is restricted in this deficiency: the gene lies on the route that handles {item}.",
@@ -187,7 +194,7 @@ STATUS_STATEMENTS = {
     "none": "no lead meets the bar yet",
 }
 AVOID_SUFFIX = "; some treatments are on the tried-or-avoid list"
-READER_NAMES = {"T4:10042": "sialic acid (N-acetylneuraminate)"}      # the few library names that a reader does not know; the equivalence groups already carry reader names (L-fucose, D-galactose, manganese)
+READER_NAMES = {"T4:10042": "sialic acid (N-acetylneuraminate)", "T4:01901": "uridine monophosphate (UMP)"}      # the few library names that a reader does not know or that read badly in lower case; the equivalence groups already carry reader names (L-fucose, D-galactose, manganese)
 
 # the limit that every headline count of the facts file carries
 FACT_LIMITS = {
@@ -240,9 +247,10 @@ def reader_name(name: str) -> str:
 
 
 def source_name(name: str) -> str:
-    """The name of an item that no library holds, as its source wrote it: a short name in capitals is an acronym (ACTH, G-CSF, IVIG, NMN) and keeps its case, and a long one is set in lower case like a library name."""
+    """The name of an item that no library holds, as its source wrote it: a name in capitals whose words are all short is an acronym or a code (ACTH, G-CSF, IVIG, NMN, AAV-FKRP, AAV2/8-GNPTAB) and
+    keeps its case, and one with a word of seven letters or more is set in lower case like a library name."""
     text = plain(name)
-    if text.isupper() and sum(ch.isalpha() for ch in text) > 6:
+    if text.isupper() and max((len(run) for run in re.findall(r"[^\W\d_]+", text)), default=0) >= 7:
         text = text.lower()
     return re.sub(r" atom$", "", text)
 
@@ -1030,11 +1038,12 @@ def evidence_group_rows(ctx: Context, rows: list[dict], assigned: dict, k1: dict
         for entry in assigned[name]:
             key = entry["intervention_key"]
             pair_rows = pooled[(entry["gene"], entry["form"], key)]
-            support = strongest_first(groups_v5.classify(pair_rows)["supporting"])
+            state = groups_v5.classify(pair_rows)
+            support = strongest_first(state["supporting"])
             unit = unit_of[(entry["gene"], entry["form"])]
             facts = item_facts(ctx.catalog, ctx.safety, key, pair_rows)
             ids = split_cell(entry["record_ids"])
-            states = row_states(ctx, support, ids, cites)
+            states = row_states(ctx, [*support, *state.get("outweighed", [])], ids, cites)
             notes = gene_item_notes(unit.gene, [facts.name, *[r["library_name"] for r in support]])
             if not facts.kind_known:
                 notes.insert(0, CAVEATS["kind_unknown"])
@@ -1065,7 +1074,7 @@ def evidence_group_rows(ctx: Context, rows: list[dict], assigned: dict, k1: dict
         negative = [r for r in pair_rows if r["direction"] in NEGATIVE_DIRECTIONS and r["design"] in groups_v5.PATIENT_DESIGNS + groups_v5.MODEL_DESIGNS and r not in support]
         records = sorted(set(split_cell(entry["record_ids"])) | {i for r in negative for i in split_cell(r["record_ids"])})
         avoids.append({"gene": entry["gene"], "form": entry["form"], "key": key, "facts": item_facts(ctx.catalog, ctx.safety, key, pair_rows), "reason": entry["reason_type"],
-                       "evidence_reason": entry["reason_type"], "records": records, "quote": next((r["quote"] for r in support if r["quote"]), ""), "source": "evidence",
+                       "evidence_reason": entry["reason_type"], "against": strongest_against(pair_rows), "records": records, "quote": next((r["quote"] for r in support if r["quote"]), ""), "source": "evidence",
                        "record_states": row_states(ctx, [*support, *negative], records, cites)})
     return items, avoids, pairs
 
@@ -1120,6 +1129,19 @@ def merge_avoid(ctx: Context, evidence_avoids: list[dict], donor_entries: list[d
     return [merged[k] for k in sorted(merged)]
 
 
+def strongest_against(pair_rows: list[dict]) -> str:
+    """The sentence that says what the strongest negative row of a pair is (the strongest design, and the more serious kind on a tie), or nothing when the pair has no typed negative row."""
+    kinds = (*groups_v5.AVOID_KINDS, groups_v5.CONFLICTING)
+    typed = [r for r in pair_rows if r.get("negative_evidence_type") in kinds or r.get("direction") == "harm"]
+    if not typed:
+        return ""
+
+    def kind_of(row: dict) -> str:
+        return row["negative_evidence_type"] if row.get("negative_evidence_type") in kinds else "harm"
+    best = max(typed, key=lambda r: (groups_v5.DESIGN_STRENGTH.get(r["design"], 0), -kinds.index(kind_of(r)) if kind_of(r) in kinds else 0))
+    return AGAINST_NOTE.format(design=AGAINST_DESIGN_WORDS.get(best["design"], "a record"), finding=AGAINST_FINDING_WORDS[kind_of(best)])
+
+
 def avoid_rows(ctx: Context, merged: list[dict]) -> list[dict]:
     unit_of = {(u.gene, u.form): u for u in ctx.units}
     rows = []
@@ -1133,6 +1155,8 @@ def avoid_rows(ctx: Context, merged: list[dict]) -> list[dict]:
         parts = [a["donor_note"]] if a.get("donor_note") else []
         if a["source"] != "donor":
             parts.append(AVOID_NOTES[a["evidence_reason"]].format(item=name, form=unit.form))
+            if a["evidence_reason"] == "conflicting evidence" and a.get("against"):
+                parts.append(a["against"])
             parts += record_sentences(a.get("record_states", {}))
         rows.append({"gene": unit.gene, "disease_form": unit.form, "intervention": name, "library_id": library_id, "reason_type": a["reason"], "evidence_records": ";".join(a["records"]),
                      "evidence_quote": a["quote"], "note": " ".join(dict.fromkeys(parts))})

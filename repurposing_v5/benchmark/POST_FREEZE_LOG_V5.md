@@ -10,7 +10,8 @@ The rule, which `tests/test_v5_freeze.py` enforces:
 - A file that defines a model, a score, a label, a rule, an engine output or the test itself never changes after the freeze.
   That is every file of the record except the ones in the next point.
 - Only these files may change, and only with an entry in this log that names the file: `atlas_v5/build_atlas_v5.py` and `atlas_v5/TABLES_SPEC_V5.md` (how the public tables are written), every file of `evidence/` (the harvest, the checks of cited records and the grading pipeline, whose inputs grow when the graded harvest arrives), and every file of `shared/safety_v5/` (the safety layer, which no model reads).
-- `atlas_v5/groups_v5.py` and `atlas_v5/ordering_v5.py` decide which group a row is in and in what order, so they are in the first class: a change to either needs a change to the test that lists the files, which shows in git.
+- `atlas_v5/groups_v5.py` and `atlas_v5/ordering_v5.py` decide which group a row is in and in what order, so they were in the first class: a change to either needs a change to the test that lists the files, which shows in git.
+  `groups_v5.py` was moved to the list of files that may change on 1 Dec 2026, with the approval of the owner, for the one change in entry 7; `ordering_v5.py` is still in the first class.
 - The protocol itself is in the first class.
   A decision taken after block D was scored is written here, never into the protocol.
 
@@ -77,6 +78,8 @@ Without the change every citation of a graded row would show "not yet checked" i
 Why: the graded rows were made after the freeze and cite records that the earlier files do not hold.
 The check is the same one that the version 3 and curated rows get, and only identifiers go out, with the generic client name.
 
+Its two outputs, `repurposing_v5/evidence/cited_records_v5.csv.gz` and `repurposing_v5/evidence/cited_rows_check_v5.csv.gz`, were written again and now also hold the graded records, so they changed too.
+
 What it cannot affect: no registered model, no score, no label, no rule and no order of any list.
 It does not change a row; it only decides which cited records the builder may keep in a row, as it does for every other source.
 
@@ -92,3 +95,42 @@ Why: graded rows name many items that no library holds (biologics, diets, codes 
 
 What it cannot affect: no registered model, no score, no label, no rule, no group and no order of any list.
 It changes only the text of a name, and a test pins it.
+
+## Entry 7 (1 Dec 2026, after the graded evidence existed): a harm that the benefit outweighs no longer removes a pair from its group
+
+File: `repurposing_v5/atlas_v5/groups_v5.py`, function `classify`, and in `repurposing_v5/atlas_v5/build_atlas_v5.py` the sentence of the new note and the records that a group row cites.
+
+Who decided: the owner, on 1 Dec 2026, when asked.
+The rule had been written for the curated records and was wrong for graded evidence, and an automatic check blocked the edit of a file of the freeze record until the owner approved it.
+
+What changed: before, any row of typed harm, futility or mechanistic reason against a pair that also had benefit put the pair in the tried-or-avoid table as `conflicting evidence` and in no group.
+Now the pair is a conflict only if the strongest design among its negative rows is at least as strong as the strongest design of the benefit that the pair would earn (a trial with results is stronger than a cohort or a guideline, which are stronger than a report of patients, which is stronger than a model).
+Otherwise the pair keeps its group and its level, the row says "harm or no benefit also reported", and the records of the negative rows are cited with the others.
+The negative type `conflicting` still makes a conflict by itself.
+
+Why: the known-answer check of the plan (the 12 curated treatments are in group 1 or 2) failed on the graded evidence.
+Mannose for MPI-CDG has more than 20 patient reports of benefit, among them a guideline-level source and a cohort, and two records of harm (a result in a mouse or cell model, and one case of hemolytic jaundice), and the old rule removed it from the lists.
+The controlled trials that found no benefit still make a conflict (magnesium for MAGT1, epalrestat for PMM2).
+
+What it cannot affect: no registered model, no score, no label, no rule, no engine output, no block D result and no order of any list.
+It changes which group a pair is in when graded evidence exists, and nothing that block D tested.
+New tests pin the rule, and the known-answer checks run again on the rebuilt tables.
+
+## Entry 8 (1 Dec 2026, after the graded evidence existed): the names of one measure are one item
+
+Files: `repurposing_v5/evidence/grading/merge_graded_v5.py`, the new table `repurposing_v5/evidence/graded_concepts_v5.csv`, the table `repurposing_v5/evidence/graded_name_aliases_v5.csv`, and in `repurposing_v5/atlas_v5/build_atlas_v5.py` the reader name of one library item and one sentence of the note of a conflict.
+
+What changed: the merge of the graded rows now joins the names that records give to one measure.
+A curated table of concepts (a diet that galactosemia and hereditary fructose intolerance call by many names, the salts of magnesium as one ion, a hematopoietic stem cell transplantation under its abbreviations, G-CSF, a few classes of drugs named in the singular and the plural, and three rescues of a laboratory model by the wild-type gene) is tried before the libraries.
+The alias table gained the names of hydroxypropyl-beta-cyclodextrin and of fucose, and "dietary" joined the words of a dose form that are stripped from a name.
+A row whose whole intervention says no measure ("dietary measures", "treatment") is general care and is counted by no group.
+The note of a conflict now says what its strongest negative record is, for example "The strongest record against it is a clinical trial, which found no benefit."
+The name "UMP" of one library item is shown as "uridine monophosphate (UMP)", because the builder sets library names in capitals in lower case.
+
+Why: the first lists of graded evidence showed the same measure on several rows of one gene (seven rows of the galactose-restricted diet for `GALT`, five of the fructose-restricted diet for `ALDOB`, three stem cell transplantations for `SEC23B`), which hides the evidence of the measure behind its wording.
+The known-answer check of magnesium for `MAGT1` failed for the same reason: a cell rescue with magnesium chloride sat in group 2 while a controlled trial of magnesium sulfate that found no benefit sat in the tried-or-avoid table, as two items.
+With one item the pair is a conflict, because its strongest record against it (a trial) is as strong as its benefit.
+
+What it cannot affect: no registered model, no score, no label, no rule, no engine output, no block D result, `groups_v5.py` and `ordering_v5.py` are untouched, and the lists are still ordered by the frozen order.
+It changes which row a record is pooled under, and so which group a pair is in when graded evidence exists, and nothing that block D tested.
+A test pins the tables and the pooling, and the known-answer checks run again on the rebuilt tables.

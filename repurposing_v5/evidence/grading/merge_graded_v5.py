@@ -27,7 +27,9 @@ The decisions below are also written in `MERGE_NOTES_V5.md`.
    (`consolidate_v3_records_v5.load_forms`) by the gene and the disease form of the unit.  Items map to the version 4 libraries with `consolidate_v3_records_v5.map_item` on each name that the
    grader listed (the name as written, the text outside and inside its brackets, then the next name after a semicolon; the aliases that the curated truth set lists for a written name serve the
    mapping only, as in the consolidation); the first name that reaches a library identifier or an equivalence group wins, and an item that reaches neither keeps `name:<its first name>`
-   in `unmapped_id` and is never dropped.  A grader's `combination` is split into its parts and keyed like the
+   in `unmapped_id` and is never dropped.  A name that the curated table of concepts lists (`graded_concepts_v5.csv`: the salts of magnesium, the names of the diet of galactosemia and of
+   hereditary fructose intolerance, the names of a stem cell transplantation, and a few more) stands for its concept, which no library holds as one item; a concept is tried before the
+   libraries, its key is `name:<the concept>` and its `library_name` is the concept's name.  A grader's `combination` is split into its parts and keyed like the
    combinations of the consolidation (`combo:` and the sorted keys of the parts).
 4. Output.  The default is a dry run that prints the counts and writes nothing.  `--write` writes `evidence_graded_v5.csv.gz` (or the file of `--out`) with `io_v5.write_csv`: sorted rows and
    the same bytes on every run.  `--preview` also says how many pairs of the graded rows alone the builder would place in each group.
@@ -69,10 +71,13 @@ DESIGN_BASIS_STATED, DESIGN_BASIS_MENTION = "stated_in_row", "capped_to_mention"
 PASSES = (1, 2, 3)
 AGREE_MAX_LEVEL_GAP = 1                      # pass 1 and pass 2 agree when their levels differ by at most this much (see the docstring)
 SCOPE_ORDER = ("general care", "symptom", "cause")      # the lowest first: what a scope earns in the groups of the builder
+GENERAL_CARE = SCOPE_ORDER[0]
 MENTION_DESIGNS = {"E1": "review or hypothesis", "E0": "none"}
 QUOTE_REASONS = frozenset({"quote_missing", "quote_too_long", "quote_not_found", "quote_does_not_name_intervention"})   # a quote that failed one of these is not carried
 LONG_DASH = chr(0x2014)
-COMBINATION_SPLIT = S._COMBINATION_SPLIT_RE   # the splitter of 'A plus B' of the schema (a private name, pinned by a test)
+# the parts of a combination ("A plus B", "A and B", "A + B", "A+B", "A & B"); the plus sign of an ion charge ("Mn2+", "Zn2+") is part of a name and does not separate two parts,
+# so this splitter differs from the one of the schema, which the graders had in their kit and which stays as it was
+COMBINATION_SPLIT = re.compile(r"\s*(?:(?<!\d)\+|(?<=\d)\+(?=[A-Za-z0-9(])|&|\sand\s|\splus\s)\s*", re.IGNORECASE)
 BRACKETED = re.compile(r"[(\[]([^()\[\]]*)[)\]]")
 
 # the provenance of a merged row, in the words of `mapping_basis` (the lists of the dry run follow this order)
@@ -343,11 +348,20 @@ def split_listed(text: str) -> list[str]:
 
 
 # words of a dose form or of a way of giving that do not change which compound is meant ("oral mannose", "mannose supplementation", "high-dose pyridoxine")
-QUALIFIERS = ("supplementation", "supplements", "supplement", "therapy", "treatment", "oral", "high-dose", "high dose", "low-dose", "low dose", "extended-release", "extended release",
+QUALIFIERS = ("supplementation", "supplements", "supplement", "therapy", "treatment", "oral", "dietary", "high-dose", "high dose", "low-dose", "low dose", "extended-release", "extended release",
               "tablets", "tablet", "capsules", "capsule", "powder", "solution")
 QUALIFIER_END = re.compile(r"(?:\s+|^)(?:" + "|".join(re.escape(q) for q in QUALIFIERS) + r")$", re.I)
 QUALIFIER_START = re.compile(r"^(?:" + "|".join(re.escape(q) for q in QUALIFIERS) + r")(?:\s+|$)", re.I)
 ALIASES_FILE = Path(__file__).resolve().parents[1] / "graded_name_aliases_v5.csv"
+CONCEPTS_FILE = Path(__file__).resolve().parents[1] / "graded_concepts_v5.csv"
+CONCEPT_BASIS = "concept"
+# names that say no measure: a reader cannot act on them, so a row whose whole intervention is one of them is general care (a scope that no group counts), whatever the grader wrote
+GENERIC_NAMES = frozenset({
+    "dietary measures", "dietary management", "dietary treatment", "dietary therapy", "diet", "diet therapy", "diet treatment", "supportive care", "supportive treatment", "supportive therapy",
+    "supportive measures", "symptomatic treatment", "symptomatic therapy", "conservative treatment", "conservative management", "conservative therapy", "medical treatment", "medical therapy",
+    "medical management", "standard treatment", "standard therapy", "standard care", "standard of care", "treatment", "therapy", "management", "measures", "drug therapy", "drug treatment",
+    "pharmacotherapy", "supplementation", "supplements", "supplement"})
+GENERIC_NOTE = "scope<-general care: the intervention is too general to act on"
 
 
 def strip_qualifiers(name: str) -> str:
@@ -366,6 +380,27 @@ def load_aliases(path: Path = ALIASES_FILE) -> dict[str, str]:
         return {}
     frame = pd.read_csv(path, dtype=str, keep_default_na=False)
     return {C.norm_name(a): t for a, t in zip(frame["alias"], frame["target"])}
+
+
+def is_generic(intervention: str) -> bool:
+    """Whether the whole intervention is a name that says no measure (`GENERIC_NAMES`), as written or without the words of a dose form."""
+    names = listed_names(intervention)
+    return len(split_listed(intervention)) == 1 and any(C.norm_name(n) in GENERIC_NAMES for n in names)
+
+
+def load_concepts(path: Path = CONCEPTS_FILE) -> dict[str, str]:
+    """The measures that records name in several ways and that the owner curated into one: a normalised name and the name of the concept that it stands for (a diet, the ion of a metal,
+    a procedure, a class of drugs, a gene transfer).  An alias of the table above stands for a compound that a library holds; a concept is something that no library holds as one item."""
+    if not path.exists():
+        return {}
+    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return {C.norm_name(a): c for a, c in zip(frame["alias"], frame["concept"])}
+
+
+def concept_item(concept: str) -> C.Item:
+    """The item of a concept: no library holds it, so its key is its normalised name, and the name that readers see is the concept's own."""
+    key = f"name:{C.norm_name(concept)}"
+    return C.Item(library_name=concept, library_basis=CONCEPT_BASIS, unmapped_id=key, item_key=key)
 
 
 def listed_names(intervention: str) -> list[str]:
@@ -405,6 +440,7 @@ class Mapper:
         self.universe = C.load_universe()
         self.aliases = C.truth_aliases(C.read_table(C.SOURCES["truth_set"]["path"], C.READ_COLUMNS["truth_set"]))
         self.name_aliases = load_aliases()
+        self.concepts = load_concepts()
         self.consolidated = pd.read_csv(C.OUT, dtype=str, keep_default_na=False)
 
     def form_of(self, gene: str, label: str) -> tuple[str, str]:
@@ -415,9 +451,13 @@ class Mapper:
         return dict(options)[label], ";".join(f"{lab}:{cls}" for lab, cls in options)
 
     def map_name(self, candidates: list[str]) -> tuple[C.Item, str]:
-        """`map_item` on each candidate name; the first that reaches a library identifier or an equivalence group wins, else the item of the first name (unmapped)."""
+        """The first candidate name that is a concept, or that reaches a library identifier or an equivalence group, wins (a concept before the library, so that the salts of one metal and the
+        names of one diet are one item); else the item of the first name (unmapped)."""
         first = None
         for name in candidates:
+            concept = self.concepts.get(C.norm_name(name))
+            if concept:
+                return concept_item(concept), f"{name} (concept {concept})"
             item = C.map_item(name, "", self.aliases.get(C.norm_name(name), []), self.lib)
             first = first or item
             if item.library_id or item.equivalence_group:
@@ -446,6 +486,8 @@ class Mapper:
             notes.append(f"library<-{item.library_basis}: {matched}")
         elif item.equivalence_group and not item.library_id and matched != names[0]:
             notes.append(f"equivalence_group<-name: {matched}")
+        elif item.library_basis == CONCEPT_BASIS:
+            notes.append(f"concept<-{matched}")
         return ItemMapping(item, "", notes)
 
     def curated_flags(self, frame: pd.DataFrame) -> list[str]:
@@ -482,6 +524,10 @@ def table_rows(chosen: list[Chosen], mapper: Mapper) -> pd.DataFrame:
         text = strip_long_dash(e["intervention"])
         mapping = mapper.map_item(text, e["kind"])
         item = mapping.item
+        scope = e["scope"]
+        if is_generic(text) and scope != GENERAL_CARE:
+            scope = GENERAL_CARE
+            mapping.notes.append(GENERIC_NOTE)
         names = listed_names(text)
         gene = e["gene"]
         in_universe = gene in mapper.universe.index
@@ -493,7 +539,7 @@ def table_rows(chosen: list[Chosen], mapper: Mapper) -> pd.DataFrame:
             "form": cls, "form_label": e["form"], "forms_of_gene": listed, "form_basis": FORM_BASIS,
             "intervention_as_written": names[0], "library_id": item.library_id, "library_name": item.library_name, "library_basis": item.library_basis,
             "library_track": mapper.lib.track(item.library_id) if item.library_id else "", "equivalence_group": item.equivalence_group, "combination_components": mapping.components,
-            "unmapped_id": item.unmapped_id, "item_key": item.item_key, "kind": e["kind"], "scope": e["scope"], "design": e["design"],
+            "unmapped_id": item.unmapped_id, "item_key": item.item_key, "kind": e["kind"], "scope": scope, "design": e["design"],
             "design_basis": DESIGN_BASIS_MENTION if e["mention"] else DESIGN_BASIS_STATED, "direction": e["direction"], "outcome_kind": e["outcome_kind"],
             "n_treated": "" if e["n_treated"] is None else str(int(e["n_treated"])), "variants_concerned": strip_long_dash(e["variants"]), "negative_evidence_type": e["negative"],
             "contra_as_written": e["contra"], "record_ids": e["record_id"], "quote": strip_long_dash(e["quote"]), "e_level_derived": e["level"], "needs_regrade": "False",
@@ -516,8 +562,54 @@ def table_rows(chosen: list[Chosen], mapper: Mapper) -> pd.DataFrame:
     return frame[list(C.COLUMNS)]
 
 
+FORM_ASSIGNMENTS_FILE = Path(__file__).resolve().parents[1] / "graded_form_assignments_v5.csv"
+FORM_BASIS_UNRESOLVED = "the record does not say which form"
+
+
+def load_form_assignments(path: Path = FORM_ASSIGNMENTS_FILE) -> dict[tuple[str, str], tuple[str, str]]:
+    """(gene, record) -> (form class, the phrase of the record that says it), from the table that the owner curated for the genes that have two forms."""
+    if not path.exists():
+        return {}
+    frame = pd.read_csv(path, dtype=str, keep_default_na=False)
+    return {(g, r): (c, p) for g, r, c, p in zip(frame["gene"], frame["record_id"], frame["form_class"], frame["phrase"])}
+
+
+def settle_forms(frame: pd.DataFrame, assignments: dict[tuple[str, str], tuple[str, str]]) -> pd.DataFrame:
+    """Give every row of a gene with two forms to the form that its record is about.
+
+    The two forms of such a gene have the same names, so the packets of the two forms hold the same records and the graders wrote the same rows twice.
+    A record that says which form it is about (a table of records with the words of the record, checked by a test) keeps the rows of that form only.
+    A record that does not say gets one copy with no form, so that the builder shows it under every form with the warning that the source does not say which form.
+    A gene with one form is left as it is."""
+    if frame.empty:
+        return frame
+    frame = frame.copy()
+    keep = []
+    for (gene, record, _), group in frame.groupby(["gene", "record_ids", "item_key"], sort=False):
+        forms = [f for f in group["forms_of_gene"].iloc[0].split(";") if f]
+        if len(forms) < 2:
+            keep.extend(group.index)
+            continue
+        label_of = {cls: label for label, cls in (f.rsplit(":", 1) for f in forms)}
+        assigned = assignments.get((gene, record))
+        if assigned and assigned[0] in label_of:
+            cls, phrase = assigned
+            rows = group[group["form"] == cls]
+            if rows.empty:
+                rows = group
+                frame.loc[rows.index, ["form", "form_label"]] = [cls, label_of[cls]]
+            frame.loc[rows.index, "form_basis"] = f"{FORM_BASIS}; the record says: {phrase}"
+            keep.extend(rows.index)
+        else:
+            order = {lvl: n for n, lvl in enumerate(S.E_LEVELS)}
+            best = group.sort_values("e_level_derived", key=lambda col: col.map(lambda v: -order.get(v, -1)), kind="stable").index[0]
+            frame.loc[best, ["form", "form_label", "form_basis"]] = ["", "", FORM_BASIS_UNRESOLVED]
+            keep.append(best)
+    return frame.loc[sorted(keep)].reset_index(drop=True)
+
+
 def build_table(merge: Merge, mapper: Mapper | None = None) -> pd.DataFrame:
-    return table_rows(merge.chosen, mapper or Mapper())
+    return settle_forms(table_rows(merge.chosen, mapper or Mapper()), load_form_assignments())
 
 
 # ---------------------------------------------------------------------------------------------

@@ -84,7 +84,8 @@ def test_the_freeze_needs_every_required_file_and_names_the_real_inputs():
 
 
 SOFT_AFTER_THE_FREEZE = (   # how the public tables are written, the evidence layer and the safety layer: no registered model reads them
-    "repurposing_v5/atlas_v5/build_atlas_v5.py", "repurposing_v5/atlas_v5/TABLES_SPEC_V5.md", "repurposing_v5/evidence/", "repurposing_v5/shared/safety_v5/")
+    "repurposing_v5/atlas_v5/build_atlas_v5.py", "repurposing_v5/atlas_v5/TABLES_SPEC_V5.md", "repurposing_v5/evidence/", "repurposing_v5/shared/safety_v5/",
+    "repurposing_v5/atlas_v5/groups_v5.py")   # groups_v5.py joined this list on 1 Dec 2026 with the approval of the owner (entry 7 of the log): the rule for a pair with benefit and harm
 
 
 def test_a_frozen_file_changes_after_the_freeze_only_if_it_is_a_presentation_or_evidence_file_and_the_log_names_it():
@@ -95,7 +96,7 @@ def test_a_frozen_file_changes_after_the_freeze_only_if_it_is_a_presentation_or_
     for path in changed:
         assert path.startswith(SOFT_AFTER_THE_FREEZE), f"{path} defines a model, a score, a group, an order or the test and may not change after the freeze"
         assert path in log, f"{path} changed after the freeze and POST_FREEZE_LOG_V5.md does not name it"
-    for path in ("repurposing_v5/atlas_v5/groups_v5.py", "repurposing_v5/atlas_v5/ordering_v5.py", "repurposing_v5/benchmark/PROTOCOL_V5.md", "repurposing_v5/benchmark/stack_v5/rules_v5.json",
+    for path in ("repurposing_v5/atlas_v5/ordering_v5.py", "repurposing_v5/benchmark/PROTOCOL_V5.md", "repurposing_v5/benchmark/stack_v5/rules_v5.json",
                  "repurposing_v5/benchmark/stack_v5/stack_v5.py", "repurposing_v5/benchmark/freeze_and_score_sealed_D.py", "repurposing_v5/benchmark/stack_v5/cdg_predictions_v5.csv"):
         assert path in record and path not in changed, path
     assert "\u2014" not in log, "no em dash"

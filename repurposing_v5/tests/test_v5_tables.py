@@ -307,12 +307,24 @@ SEEDS_WITH_A_SOURCE = {("PMM2", "epalrestat"), ("PMM2", "mannose"), ("EXT1", "pa
                        ("GALM", "galactose"), ("GALE", "lactose"), ("FCSK", "fucose"), ("MAGT1", "magnesium"), ("GALT", "lactose"), ("GALM", "lactose")}
 
 
+RESTRICTION_MARKERS = ("restrict", "free", "eliminat", "exclu", "avoid", "reduc", "without", "remov", "limit")
+
+
+def supplies(name: str, words) -> bool:
+    """True when the name of an item gives the substance and does not take it away: a restriction diet is the treatment of galactosemia, and the seed of the avoid table is the supply."""
+    n = name.casefold()
+    activated_donor = n.startswith(("gdp-", "udp-", "cmp-"))   # the product that the precursor is turned into: giving it bypasses the block and is not the seed
+    return any(w in n for w in words) and not any(m in n for m in RESTRICTION_MARKERS) and not activated_donor
+
+
 def test_no_seed_of_the_tried_or_avoid_table_is_in_a_main_list(tables):
     lists, avoid = tables["lists"], tables["avoid"]
+    assert supplies("galactose supplementation", ("galactose",)) and supplies("D-galactose", ("galactose",)) and supplies("lactose-rich diet", ("lactose",))
+    assert not supplies("GDP-L-fucose", ("fucose",)) and supplies("L-fucose", ("fucose",)) and not supplies("galactose-restricted diet", ("galactose",)) and not supplies("lactose-free powdered milk", ("lactose",)) and not supplies("foods that contain galactose should be eliminated", ("galactose",))
     for gene, items in SEEDS.items():
         names = [n.casefold() for n in lists[lists["gene"] == gene]["intervention"]]
         for item in items:
-            assert not any(w in n for n in names for w in SEED_WORDS[item]), (gene, item, names)
+            assert not any(supplies(n, SEED_WORDS[item]) for n in names), (gene, item, names)
     for gene, item in sorted(SEEDS_WITH_A_SOURCE):
         names = [n.casefold() for n in avoid[avoid["gene"] == gene]["intervention"]]
         assert any(w in n for n in names for w in SEED_WORDS[item]), f"{item} for {gene} is not in the tried-or-avoid table although an input names it"
@@ -344,7 +356,7 @@ def test_no_by_product_waste_or_non_absorbed_item_is_in_a_main_list_and_no_produ
             chebi = catalog.drug_chebi.get(tid) or catalog.nutrient_chebi.get(tid, "")
             assert not curated.is_by_product(chebi) and (catalog.library_name(tid) or "x").casefold() not in waste, (r["gene"], r["intervention"])
     names = lists["intervention"].str.casefold()
-    assert not names.str.contains("acetate|acetic acid|hydrogen peroxide|^urea$").any(), "no leaving group or waste anywhere"
+    assert not names.str.contains(r"(?:^|[\s-])acetate\b|\bacetic acid\b|hydrogen peroxide|^urea$").any(), "no leaving group or waste anywhere (the drug uridine triacetate is not the leaving group)"
     assert not ((lists["gene"] == "G6PC3") & names.str.contains("glucose")).any() and not ((lists["gene"] == "MAN2B2") & names.str.contains("mannose")).any()
     degradative = lists[(lists["gene"].isin(curated.DEGRADATIVE_GENES)) & (lists["group"] == "3")]
     assert "supply" not in set(degradative["rule_family"]), "no product row for a gene whose enzyme degrades its substrate"
@@ -659,15 +671,21 @@ def test_a_donor_disqualified_pair_is_an_avoid_row_with_its_own_note_and_never_a
     assert len(disqualified) > 0
     keys = {(r["gene"], r["form"], ctx.catalog.key_of(r["therapeutic_id"])) for r in disqualified.to_dict("records")}
     in_avoid = {(g, f, ctx.catalog.key_of(i)) for g, f, i in zip(avoid["gene"], avoid["disease_form"], avoid["library_id"])}
-    assert keys <= in_avoid
+    evidence_groups = lists[lists["group"].isin(["1", "2", "4"])]
+    in_evidence = {(g, f, ctx.catalog.key_of(i)) for g, f, i in zip(evidence_groups["gene"], evidence_groups["disease_form"], evidence_groups["library_id"])}
+    assert keys <= in_avoid | in_evidence, "a disqualified pair is an avoid row, or it has an evidence row of its own, which a class rule never deletes"
     group3 = lists[lists["group"] == "3"]
-    assert not {(g, f, ctx.catalog.key_of(i)) for g, f, i in zip(group3["gene"], group3["disease_form"], group3["library_id"])} & in_avoid
+    predicted = {(g, f, ctx.catalog.key_of(i)) for g, f, i in zip(group3["gene"], group3["disease_form"], group3["library_id"])}
+    assert not predicted & (in_avoid | keys), "a disqualified pair is never a predicted lead"
     for r in disqualified[disqualified["reasons"] == "dominant_or_gain_of_function"].to_dict("records"):
+        if (r["gene"], r["form"], ctx.catalog.key_of(r["therapeutic_id"])) in in_evidence:
+            continue
         row = avoid[(avoid["gene"] == r["gene"]) & (avoid["disease_form"] == r["form"]) & (avoid["library_id"] == r["therapeutic_id"])]
         assert len(row) == 1 and "dominant or gain-of-function" in row.iloc[0]["note"] and row.iloc[0]["reason_type"] == "documented mechanistic reason"
     for r in disqualified[disqualified["reasons"] == "regulator_of_donor_pathway"].to_dict("records"):
         row = avoid[(avoid["gene"] == r["gene"]) & (avoid["disease_form"] == r["form"])]
-        assert curated.DONOR_REGULATOR_GENES[r["gene"]][1] in " ".join(row["note"])
+        if (r["gene"], r["form"], ctx.catalog.key_of(r["therapeutic_id"])) not in in_evidence:
+            assert curated.DONOR_REGULATOR_GENES[r["gene"]][1] in " ".join(row["note"])
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- facts, notes and the other tables
@@ -1056,7 +1074,7 @@ def test_a_record_is_checked_only_when_a_script_says_so_and_the_worst_mark_wins(
 
 
 def test_the_graded_harvest_is_used_when_its_file_exists_and_the_facts_say_which_sources_were_used(ctx, tmp_path):
-    assert not B.GRADED.exists(), "the graded harvest does not exist yet: the tests of this loader use a synthetic table"
+    # the loader is tested on synthetic tables and explicit paths, so it does not matter whether the real graded harvest exists
     curated_rows = [ev("C1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", record_ids="11111111")]
     graded_rows = [ev("G1", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", record_ids="22222222", design="cohort of 5 or more", e_level_derived="E5"),
                    ev("G2", "MAGT1", "magnesium(2+)", library_id="T4:04846", form_label="MAGT1-CDG", form="X-linked", kind="nutrient", design="trial with results", direction="no benefit",
@@ -1152,9 +1170,11 @@ def test_the_builder_reads_both_checked_lists_and_the_additions_with_the_identif
         B.load_evidence(twice, None, additions=twice)
 
 
-# the pairs of the curated additions, with the reason that the tried-or-avoid table gives them and the records of the brief that its row must cite
+# the pairs of the curated additions, with the reason that the tried-or-avoid table gives them and the records of the brief that its row must cite;
+# the curated entry of magnesium for MAGT1 is a trial that found no benefit, and the graded rows add a rescue in cells and a patient report with mixed results to the same pair
+# (every salt of magnesium is one item), so the pair is a conflict whose strongest record against it is that trial
 ADDED_PAIRS = {
-    ("MAGT1", "MAGT1-CDG", "magnesium"): ("futility in a controlled trial", {"PMID:34655400", "NCT:NCT02496676", "PMID:35182234"}),
+    ("MAGT1", "MAGT1-CDG", "magnesium"): ("conflicting evidence", {"PMID:34655400", "NCT:NCT02496676", "PMID:35182234"}),
     ("GALE", "GALE-CDG", "D-galactose"): ("documented mechanistic reason", {"PMID:21290786"}),
     ("GALE", "GALE-CDG", "lactose"): ("harm", {"PMID:21290786"}),
     ("GALM", "GALM-CDG", "D-galactose"): ("harm", {"PMID:38762772"}),
@@ -1170,13 +1190,15 @@ def test_the_curated_pairs_are_in_the_tried_or_avoid_table_and_in_no_main_list_a
         row = avoid[(avoid["gene"] == gene) & (avoid["disease_form"] == form) & (avoid["intervention"] == item)]
         assert len(row) == 1, (gene, item)
         assert row.iloc[0]["reason_type"] == reason and records <= set(B.split_cell(row.iloc[0]["evidence_records"])), (gene, item, row.iloc[0]["reason_type"])
+        if reason == "conflicting evidence":
+            assert "The strongest record against it is a clinical trial, which found no benefit." in row.iloc[0]["note"], "a conflict says what its strongest negative record is"
         mine = lists[(lists["gene"] == gene) & (lists["disease_form"] == form)]
         assert not (mine["library_id"] == row.iloc[0]["library_id"]).any() and not mine["intervention"].str.casefold().eq(item.casefold()).any(), f"{item} is in a main list of {gene}"
     magt1 = lists[lists["gene"] == "MAGT1"]
     assert not magt1["intervention"].str.casefold().str.contains("magnesium").any(), "magnesium for MAGT1 has no row in any group, the predicted one included"
     for gene in ("GALE", "GALM", "GALT"):
-        names = " ".join(lists[lists["gene"] == gene]["intervention"]).casefold()
-        assert "galactose" not in names and "lactose" not in names, gene
+        assert not any(supplies(n, ("galactose", "lactose")) for n in lists[lists["gene"] == gene]["intervention"]), f"{gene}: no row gives galactose or lactose"
+        assert lists[(lists["gene"] == gene) & lists["intervention"].str.casefold().str.contains("restrict|reduced|eliminat")]["group"].isin(["1", "2"]).any(), f"{gene}: the restriction diet is a treatment"
 
 
 HORMONE_LEADS = {"dehydroepiandrosterone", "progesterone", "4-androstene-3,17-dione", "5-alpha-dihydrotestosterone", "5alpha-androstane-3,17-dione", "testosterone"}
@@ -1286,8 +1308,9 @@ def test_the_curated_rows_are_flagged_so_that_no_test_of_a_model_can_use_them(bu
     flagged = [p for p in result.pairs if p["any_flagged"]]
     only = set(result.facts["counts"]["pairs_resting_only_on_flagged_curated_rows"]["value"])
     assert len(flagged) >= 20 and only, "the known treatments are shown and flagged"
-    assert (evidence["from_curated_truth_set"] == "True").sum() == 33 and (evidence["matches_curated_truth_pair"] == "True").sum() == 81
-    assert result.facts["counts"]["evidence_rows_flagged_curated"]["value"] == {"from_curated_truth_set": 33, "matches_curated_truth_pair": 81}
+    matches = int((evidence["matches_curated_truth_pair"] == "True").sum())
+    assert (evidence["from_curated_truth_set"] == "True").sum() == 33 and matches >= 81, "the 33 curated rows, and at least the 81 rows of the curated records and additions that match a curated pair"
+    assert result.facts["counts"]["evidence_rows_flagged_curated"]["value"] == {"from_curated_truth_set": 33, "matches_curated_truth_pair": matches}
     for p in result.pairs:
         assert (f"{p['gene']}|{p['form']}|{p['library_id']}" in only) == p["only_flagged"]
 
@@ -1299,7 +1322,11 @@ def test_the_evidence_that_reaches_no_group_is_listed_with_its_reason_and_nothin
     unplaced = result.facts["counts"]["evidence_pairs_not_placed"]["value"]
     assert all(unplaced[k] == sorted(unplaced[k]) for k in unplaced)
     assert any("pyridostigmine" in t for t in unplaced["symptom evidence with no study design"]), "the symptom rows of the congenital myasthenic syndrome wait for a study design"
-    assert (result.lists["group"] == "4").sum() == 0
+    symptom = result.lists[result.lists["group"] == "4"]
+    if B.GRADED.exists():
+        assert len(symptom) > 0 and set(symptom["scope"]) == {"aimed at a symptom in genotyped patients"} and (symptom["study_design"] != "").all(), "the symptom block holds graded rows, each with a design"
+    else:
+        assert len(symptom) == 0
     placed = {(p["gene"], p["form"], p["key"]) for p in result.pairs}
     for text in unplaced["patient evidence with an open scope"]:
         gene, form, name, _ = text.split("|")
@@ -1307,8 +1334,8 @@ def test_the_evidence_that_reaches_no_group_is_listed_with_its_reason_and_nothin
     assert len(placed) == len(result.pairs)
 
 
-def test_a_name_that_no_library_holds_keeps_its_acronym_and_a_long_name_in_capitals_is_set_in_lower_case():
-    for acronym in ("ACTH", "IVIG", "NMN", "G-CSF", "L-DOPA", "GLM101", "ZX-4410"):
+def test_a_name_that_no_library_holds_keeps_its_acronym_and_a_name_with_a_long_word_in_capitals_is_set_in_lower_case():
+    for acronym in ("ACTH", "IVIG", "NMN", "G-CSF", "L-DOPA", "GLM101", "ZX-4410", "AAV-FKRP", "AAV2/8-GNPTAB", "AAV9-LARGE", "GM-CSF"):
         assert B.source_name(acronym) == acronym, acronym
     assert B.source_name("PYRIDOSTIGMINE BROMIDE") == "pyridostigmine bromide" and B.source_name("N-ACETYLMANNOSAMINE") == "n-acetylmannosamine"
     assert B.source_name("ManNAc") == "ManNAc" and B.source_name("granulocyte colony-stimulating factor") == "granulocyte colony-stimulating factor"

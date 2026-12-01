@@ -9,7 +9,9 @@ An evidence row is one (record, intervention) extraction for a gene and a diseas
 - block 4: aimed at a symptom, reported in genotyped patients with benefit;
 - the direction `mixed` counts as benefit for the group that it earns, and the row then carries the note `mixed results`;
 - tried or avoid: only harm, futility in a controlled trial and a documented mechanistic reason (typed negative evidence); where such a row meets a benefit row of the
-  same pair the pair is a conflict, which is its own state, is in the tried-or-avoid table as `conflicting evidence` and is in no group;
+  same pair and its design is at least as strong as the best design of the benefit that the pair would earn, the pair is a conflict, which is its own state, is in the
+  tried-or-avoid table as `conflicting evidence` and is in no group; where the benefit is the stronger evidence (a cohort or a guideline against one case report of harm, patient
+  reports against a result in a model) the pair keeps its group, carries the note `harm or no benefit also reported`, and cites the records of the negative rows;
   the negative type `conflicting` is a conflict by itself, whatever the other rows of the pair say;
 - notes only: non-response in some patients and no effect on one organ stay notes on the row and move nothing.
 Evidence does not cross disease forms: rows of another form never support a pair. A class rule never deletes an evidence row: the safety grade is applied elsewhere and
@@ -28,12 +30,20 @@ SYMPTOM = "aimed at a symptom in genotyped patients"
 CONFLICTING = "conflicting"              # a negative type that puts the pair in the conflict state by itself
 MIXED = "mixed"                          # a direction that counts as benefit for the group that it earns
 MIXED_NOTE = "mixed results"             # the note that such a row carries
+OUTWEIGHED_NOTE = "harm or no benefit also reported"   # the note of a pair that keeps its group because its benefit is the stronger evidence
+# how much a design shows when two rows of one pair point in opposite directions: a trial with results is the strongest, then a cohort or a guideline, then a report of patients, then a model
+DESIGN_STRENGTH = {"trial with results": 5, "cohort of 5 or more": 4, "guideline or consensus": 4, "case report or small series": 3, "patient cells or disease model": 2,
+                   "mechanism only": 1, "review or hypothesis": 1, "trial without results": 1}
 BENEFIT = ("benefit", MIXED)
 
 
 def _level(row: dict) -> int:
     value = str(row.get("e_level", "") or "0").upper().lstrip("E")
     return int(value) if value.isdigit() else 0
+
+
+def _strength(row: dict) -> int:
+    return DESIGN_STRENGTH.get(row.get("design", ""), 0)
 
 
 def _key(row: dict) -> tuple[str, str, str]:
@@ -65,18 +75,21 @@ def classify(pair_rows: list[dict]) -> dict:
     symptom = [r for r in pair_rows if r.get("design") in PATIENT_DESIGNS and r.get("scope") == SYMPTOM and r.get("direction") in BENEFIT]
     benefit_rows = patient + model + symptom
 
+    earned = next((rows for rows in (patient, model, symptom) if rows), [])      # the rows of the group that the pair would earn
+    outweighed = bool(typed and earned) and max(_strength(r) for r in typed) < max(_strength(r) for r in earned)
+
     def result(state: dict) -> dict:
         mixed = {MIXED_NOTE} if any(r.get("direction") == MIXED for r in state["supporting"]) else set()
-        return {**state, "notes": sorted(notes | mixed)}
-    if conflicting or (typed and benefit_rows):
+        return {**state, "notes": sorted(notes | mixed | ({OUTWEIGHED_NOTE} if state.get("outweighed") else set()))}
+    if conflicting or (typed and benefit_rows and not outweighed):
         return result({"state": "conflict", "reason_type": "conflicting evidence", "supporting": _once(conflicting + typed + benefit_rows)})
-    if typed:
+    if typed and not outweighed:
         kinds = [r.get("negative_evidence_type") for r in typed if r.get("negative_evidence_type") in AVOID_KINDS] or ["harm"]
         reason = sorted(set(kinds), key=AVOID_KINDS.index)[0]
         return result({"state": "avoid", "reason_type": reason, "supporting": typed})
     for group, supporting in ((1, patient), (2, model), (4, symptom)):
         if supporting:
-            return result({"state": "group", "group": group, "supporting": supporting, "e_level": max(_level(r) for r in supporting)})
+            return result({"state": "group", "group": group, "supporting": supporting, "e_level": max(_level(r) for r in supporting), "outweighed": typed if outweighed else []})
     return result({"state": "none", "supporting": []})
 
 
@@ -85,7 +98,7 @@ def assign(rows: list[dict]) -> dict[str, list[dict]]:
     out: dict[str, list[dict]] = {"group1": [], "group2": [], "block4": [], "avoid": []}
     for key, pair_rows in sorted(pool(rows).items()):
         state = classify(pair_rows)
-        record_ids = sorted({rid for r in state["supporting"] for rid in str(r.get("record_ids", "")).split(";") if rid})
+        record_ids = sorted({rid for r in [*state["supporting"], *state.get("outweighed", [])] for rid in str(r.get("record_ids", "")).split(";") if rid})
         entry = {"gene": key[0], "form": key[1], "intervention_key": key[2], "record_ids": ";".join(record_ids), "notes": ";".join(state["notes"]),
                  "intervention": next((r.get("intervention", key[2]) for r in pair_rows), key[2])}
         if state["state"] == "group":
