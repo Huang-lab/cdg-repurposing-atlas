@@ -163,6 +163,7 @@ CAVEATS = {
     "prediction_one": "Predictions are made for the gene as a whole, not for a single disease form.",
     "no_study": "No study of this item in patients or in a laboratory model of this condition is in the evidence tables of this version.",
     "approval_unconfirmed": "Approval is not confirmed by ChEMBL, so a current human product may not exist.",
+    "approval_not_looked_up": "This project did not look up the approval of this item, or of a part of it, because it is not in its drug library; check that a human product exists.",
     "donor_override": "The donor-loading rule would not offer this item for this form: {note}",
     "flagged_record": "A record that an earlier round cited for this item does not name this gene or its disorder in its title or abstract (a script check); it may use another name.",
     "record_not_found": "A record that an earlier round cited for this item was not found in PubMed or in the trial registry (a script check).",
@@ -238,6 +239,11 @@ STATUS_STATEMENTS = {
     "none": "no lead meets the bar yet",
 }
 AVOID_SUFFIX = "; some treatments are on the tried-or-avoid list"
+# The approval of an item that no library holds (the drug library has small molecules only: no antibody, no heparin, no class of drugs), looked up by hand in ChEMBL by its identifier on 1 Dec 2026,
+# keyed by the pooling key of the item. Only an item whose ChEMBL record was read is here; every other item that no library holds says that its approval was not looked up.
+APPROVALS_LOOKED_UP = {
+    "name:denosumab": {"chembl_id": "CHEMBL1237023", "max_phase": 4, "looked_up": "1 Dec 2026, second reader"},
+}
 READER_NAMES = {"T4:10042": "sialic acid (N-acetylneuraminate)", "T4:01901": "uridine monophosphate (UMP)"}      # the few library names that a reader does not know or that read badly in lower case; the equivalence groups already carry reader names (L-fucose, D-galactose, manganese)
 
 # the limit that every headline count of the facts file carries
@@ -260,6 +266,7 @@ FACT_LIMITS = {
     "set_aside": "Evidence rows that name no single gene of the 198, and record identifiers that are not PubMed or trial numbers or are retired; they are counted so that nothing is dropped without a trace.",
     "excluded": "Shown leads of the frozen ranker that the exclusion policy removed before any row was made, with the reason; a hormone is never offered as a supplement, whatever the ranker says.",
     "distinct": "Two different items that a reader would call by one name in one gene and form; the later one gets its library identifier added to its name.",
+    "approval_lookups": "Items that no library holds and whose approval was looked up by hand in ChEMBL by identifier; every other such item says that its approval was not looked up.",
     "donor_withdrawn": "Disqualified pairs of the donor module that the second reader found wrong against the entries of UniProt; they are in no table, are not promoted to a lead, and the module itself is not edited.",
     "audit_notes": "Sentences that a second reader wrote after reading the records, each stating one fact of its records; they are added to a row and change no group, level or order.",
     "audit_exclusions": "Evidence rows that the second reader set aside because the record is about a different disease; they are counted in the rows set aside and reach no group.",
@@ -863,19 +870,37 @@ def pick_kind(rows: list[dict], catalog: ItemCatalog, ids: list[str]) -> tuple[s
     return UNKNOWN_KIND, False
 
 
-def approval_for(kind: str, catalog: ItemCatalog, ids: list[str], component_status: list[str] | None = None) -> str:
+def approval_and_note(kind: str, catalog: ItemCatalog, ids: list[str], component_status: list[str] | None = None, parts_unknown: bool = False) -> tuple[str, str]:
+    """(the approval status of an item, the key of the caveat about it or an empty string).
+
+    An approved drug has ChEMBL phase 4 when a library drug of the item has it. An item that is in no drug library cannot have a ChEMBL phase, so its status is not confirmed and the caveat
+    says that this project did not look the approval up (a combination with a part that no library holds says the same). A library drug whose ChEMBL record does not show phase 4 says that
+    ChEMBL does not confirm it. A combination of library medicines that all have phase 4 has phase 4 (each medicine is approved), and a part that is a supplement is a supplement."""
     if kind == "nutrient":
-        return APPROVAL_SUPPLEMENT
+        return APPROVAL_SUPPLEMENT, ""
     if kind in ("investigational", "biologic", "gene or cell therapy"):
-        return APPROVAL_INVESTIGATIONAL
+        return APPROVAL_INVESTIGATIONAL, ""
     if kind == "diet":
-        return APPROVAL_NOT_MEDICINE
+        return APPROVAL_NOT_MEDICINE, ""
     if kind == "combination":
         status = set(component_status or [])
         if APPROVAL_INVESTIGATIONAL in status:
-            return APPROVAL_INVESTIGATIONAL
-        return APPROVAL_SUPPLEMENT if status and status <= {APPROVAL_SUPPLEMENT} else APPROVAL_UNCONFIRMED
-    return APPROVAL_PHASE4 if any(catalog.approval_of(i) == APPROVAL_PHASE4 for i in ids if catalog.in_drug(i)) else APPROVAL_UNCONFIRMED
+            return APPROVAL_INVESTIGATIONAL, ""
+        if parts_unknown or not status:
+            return APPROVAL_UNCONFIRMED, "approval_not_looked_up"
+        if status <= {APPROVAL_SUPPLEMENT}:
+            return APPROVAL_SUPPLEMENT, ""
+        if status <= {APPROVAL_PHASE4, APPROVAL_SUPPLEMENT}:
+            return APPROVAL_PHASE4, ""
+        return APPROVAL_UNCONFIRMED, "approval_unconfirmed"
+    drugs = [i for i in ids if catalog.in_drug(i)]
+    if not drugs:
+        return APPROVAL_UNCONFIRMED, "approval_not_looked_up"
+    return (APPROVAL_PHASE4, "") if any(catalog.approval_of(i) == APPROVAL_PHASE4 for i in drugs) else (APPROVAL_UNCONFIRMED, "approval_unconfirmed")
+
+
+def approval_for(kind: str, catalog: ItemCatalog, ids: list[str], component_status: list[str] | None = None) -> str:
+    return approval_and_note(kind, catalog, ids, component_status)[0]
 
 
 @dataclass
@@ -888,6 +913,7 @@ class ItemFacts:
     members: list[str] = field(default_factory=list)
     complete: bool = True
     kind_known: bool = True
+    approval_note: str = ""        # the key of the caveat about the approval, or empty
 
 
 def item_facts(catalog: ItemCatalog, safety: Safety, key: str, rows: list[dict]) -> ItemFacts:
@@ -898,20 +924,26 @@ def item_facts(catalog: ItemCatalog, safety: Safety, key: str, rows: list[dict])
         component_ids = [catalog.representative_id(c, []) for c in components]
         names = [catalog.name_of_key(c, c) for c in components]
         members, complete = safety.member_ids(key, ids, components)
-        statuses = []
+        statuses, unknown = [], False
         for c, cid in zip(components, component_ids):
             if c in catalog.group_members or catalog.in_nutrient(cid):
                 statuses.append(APPROVAL_SUPPLEMENT)
             elif catalog.in_drug(cid):
                 statuses.append(catalog.approval_of(cid))
+            else:
+                unknown = True          # a part that no library holds: its approval was not looked up
         name = " plus ".join(names) if names else source_name(next((r["written"] for r in rows), key))
-        return ItemFacts(name, "+".join(component_ids) if component_ids else key, "combination", approval_for("combination", catalog, members, statuses), "nutrient", members, complete)
+        approval, note = approval_and_note("combination", catalog, members, statuses, unknown)
+        return ItemFacts(name, "+".join(component_ids) if component_ids else key, "combination", approval, "nutrient", members, complete, approval_note=note)
     kind, kind_known = pick_kind(rows, catalog, ids)
     library_id = catalog.representative_id(key, ids)
     fallback = next((r["library_name"] or r["written"] for r in strongest_first(rows)), key)
     name = catalog.name_of_key(key, fallback) if key in catalog.group_name else catalog.name_of(library_id, fallback) if library_id.startswith("T4:") else source_name(fallback)
     members, complete = safety.member_ids(key, ids)
-    return ItemFacts(name, library_id, kind, approval_for(kind, catalog, members or ids), {"approved drug": "drug", "nutrient": "nutrient"}.get(kind), members, complete, kind_known)
+    approval, note = approval_and_note(kind, catalog, members or ids)
+    if key in APPROVALS_LOOKED_UP and kind == "approved drug" and note == "approval_not_looked_up":      # an item that no library holds and whose ChEMBL record was read by hand
+        approval, note = APPROVAL_PHASE4 if APPROVALS_LOOKED_UP[key]["max_phase"] == 4 else APPROVAL_UNCONFIRMED, ""
+    return ItemFacts(name, library_id, kind, approval, {"approved drug": "drug", "nutrient": "nutrient"}.get(kind), members, complete, kind_known, note)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- the context: everything that is read once
@@ -1229,7 +1261,7 @@ def basis_word(basis: set, ids: list[str], states: dict[str, str]) -> str:
     return BASIS_UNCONFIRMED if word == BASIS_CURATED and ids and all(states.get(i) in CHECK_PROBLEMS for i in ids) else word
 
 
-def evidence_caveats(support: list[dict], group: int, ids: list[str], states: dict[str, str], approval: str, notes: list[str]) -> str:
+def evidence_caveats(support: list[dict], group: int, ids: list[str], states: dict[str, str], approval_note: str, notes: list[str]) -> str:
     """The limits of an evidence row, each from the fixed table of sentences."""
     out = [CAVEATS[key] for key in ("form_unresolved", "form_ambiguous", "form_unmatched") if any(r["form_caveat"] == key for r in support)]
     if group == 2 and support and not any(r["scope_basis"] == "stated" for r in support):
@@ -1247,8 +1279,8 @@ def evidence_caveats(support: list[dict], group: int, ids: list[str], states: di
         out += record_sentences({i: states.get(i, CHECK_NOT_YET) for i in ids})
         if all(states.get(i) in CHECK_PROBLEMS for i in ids):
             out.append(CAVEATS["records_failed"])
-    if approval == APPROVAL_UNCONFIRMED:
-        out.append(CAVEATS["approval_unconfirmed"])
+    if approval_note:
+        out.append(CAVEATS[approval_note])
     return " ".join(dict.fromkeys(out + notes))
 
 
@@ -1287,7 +1319,7 @@ def evidence_group_rows(ctx: Context, rows: list[dict], assigned: dict, k1: dict
                 scope=SYMPTOM if group == 4 else CAUSE, evidence_records=";".join(ids), evidence_quote=next((r["quote"] for r in support if r["quote"]), ""),
                 evidence_basis=basis_word(basis, ids, states), k1_score=k1_text, negative_note=" ".join(NEGATIVE_NOTES[n] for n in split_cell(entry["notes"])),
                 conflicting_evidence=str(any("direction_conflict" in r["regrade"] for r in pair_rows)),
-                caveats=evidence_caveats(support, group, ids, states, facts.approval, notes))
+                caveats=evidence_caveats(support, group, ids, states, facts.approval_note, notes))
             apply_grade(row, grade)
             items.append({"row": row, "group": group, "gene": unit.gene, "form": unit.form, "key": key, "grade": grade, "level": entry["e_level"], "design": entry["design"], "k1": k1_text, "name": facts.name})
             pairs.append({"gene": unit.gene, "form": unit.form, "key": key, "library_id": facts.library_id, "group": group, "rows": sorted(r["row_id"] for r in pair_rows),
@@ -1685,6 +1717,7 @@ def build_facts(ctx: Context, result: Result, evidence_sources: list[dict], acco
             "predicted_leads_excluded": fact(result.excluded, "excluded"),
             "evidence_rows_read": fact(int(sum(s["rows"] for s in evidence_sources)), "evidence_read"),
             "evidence_rows_set_aside": fact(dict(sorted(aside.items())), "set_aside"),
+            "approval_looked_up_by_hand": fact([{"item": k, **v} for k, v in sorted(APPROVALS_LOOKED_UP.items())], "approval_lookups"),
             "donor_avoids_withdrawn": fact([{k: w[k] for k in ("gene", "item", "reason", "finding", "records_checked", "withdrawn")} for w in DONOR_AVOIDS_WITHDRAWN], "donor_withdrawn"),
             "audit_notes_applied": fact(dict(sorted(result.audit_applied.items())), "audit_notes"),
             "audit_exclusions": fact(result.audit_exclusions, "audit_exclusions"),
@@ -1791,6 +1824,12 @@ Each choice is the more conservative reading.
     The sugar is phosphorylated by N-acetylglucosamine kinase to the product of `GNPNAT1`, so it enters below the step of the gene.
     The pair is in no table and is not promoted to a lead, the builder counts it, and the donor module is not edited.
     Every other pair that the module disqualifies for lying on a route or for regulating one was checked against UniProt and kept.
+19. The approval status `approved somewhere, not confirmed` has two causes, and each has its own sentence.
+    An item that no drug library holds (the library has small molecules only: no antibody, no heparin, no class of drugs, no combination with such a part) cannot have a ChEMBL phase.
+    Its caveat says that this project did not look the approval up because the item is not in its library, and that the reader should check that a human product exists.
+    A library drug whose ChEMBL record does not show phase 4 keeps the older sentence that ChEMBL does not confirm the approval.
+    A combination of library medicines that all have phase 4 has the status `approved for humans (ChEMBL phase 4)`, because each medicine is approved.
+    Denosumab was looked up by hand in ChEMBL (CHEMBL1237023, phase 4) and has that status, and the list `APPROVALS_LOOKED_UP` names it.
 """
 
 

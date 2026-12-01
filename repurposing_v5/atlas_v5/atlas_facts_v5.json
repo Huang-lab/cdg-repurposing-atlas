@@ -21,6 +21,17 @@
   },
   "built_utc": "2026-11-28T00:00:00Z",
   "counts": {
+    "approval_looked_up_by_hand": {
+      "limit": "Items that no library holds and whose approval was looked up by hand in ChEMBL by identifier; every other such item says that its approval was not looked up.",
+      "value": [
+        {
+          "chembl_id": "CHEMBL1237023",
+          "item": "name:denosumab",
+          "looked_up": "1 Dec 2026, second reader",
+          "max_phase": 4
+        }
+      ]
+    },
     "audit_exclusions": {
       "limit": "Evidence rows that the second reader set aside because the record is about a different disease; they are counted in the rows set aside and reach no group.",
       "value": [
@@ -531,7 +542,7 @@
     },
     "cdg_198_treatment_hypotheses_v5.csv": {
       "rows": 275,
-      "sha256": "3271183e8da0058d7484d2d4a6188b5222d40143c69420f503135204075339ee"
+      "sha256": "50662d645a4c1181a0d1c9d72448a9f3d563efa038aee811785092437134d79c"
     },
     "cdg_198_tried_or_avoid_v5.csv": {
       "rows": 38,

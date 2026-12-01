@@ -84,3 +84,9 @@ Each choice is the more conservative reading.
     The sugar is phosphorylated by N-acetylglucosamine kinase to the product of `GNPNAT1`, so it enters below the step of the gene.
     The pair is in no table and is not promoted to a lead, the builder counts it, and the donor module is not edited.
     Every other pair that the module disqualifies for lying on a route or for regulating one was checked against UniProt and kept.
+19. The approval status `approved somewhere, not confirmed` has two causes, and each has its own sentence.
+    An item that no drug library holds (the library has small molecules only: no antibody, no heparin, no class of drugs, no combination with such a part) cannot have a ChEMBL phase.
+    Its caveat says that this project did not look the approval up because the item is not in its library, and that the reader should check that a human product exists.
+    A library drug whose ChEMBL record does not show phase 4 keeps the older sentence that ChEMBL does not confirm the approval.
+    A combination of library medicines that all have phase 4 has the status `approved for humans (ChEMBL phase 4)`, because each medicine is approved.
+    Denosumab was looked up by hand in ChEMBL (CHEMBL1237023, phase 4) and has that status, and the list `APPROVALS_LOOKED_UP` names it.

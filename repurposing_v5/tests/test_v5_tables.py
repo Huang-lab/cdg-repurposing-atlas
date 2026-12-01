@@ -1645,6 +1645,83 @@ def test_a_withdrawn_donor_avoid_is_dropped_from_the_entries_and_its_lead_is_dro
     assert with_drop == without - {("GNPNAT1", "N-acetylglucosamine")} and counted["dropped: the pair is a donor avoid pair that was withdrawn after the second reading, and a withdrawn pair is not promoted to a lead"] == 1
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------- the approval of an item
+def test_the_approval_of_an_item_is_phase_4_when_a_library_drug_has_it_and_otherwise_says_whether_the_item_was_not_looked_up_or_not_confirmed(ctx):
+    catalog = ctx.catalog
+    phase4 = "T4:07432"
+    nutrient_only = next(t for t in sorted(catalog.nutrient_name) if not catalog.in_drug(t))
+    not_phase_4 = next(t for t, m in sorted(catalog.drug_meta.items()) if m["approval_basis"] != "chembl_35_max_phase_4")
+    assert catalog.in_drug(phase4) and catalog.approval_of(phase4) == B.APPROVAL_PHASE4 and catalog.approval_of(not_phase_4) == B.APPROVAL_UNCONFIRMED and not catalog.in_drug("T4:11708")
+    one = lambda kind, ids: B.approval_and_note(kind, catalog, ids)   # noqa: E731
+    assert one("approved drug", [phase4]) == (B.APPROVAL_PHASE4, "")
+    assert one("approved drug", ["name:heparin"]) == (B.APPROVAL_UNCONFIRMED, "approval_not_looked_up"), "an item that no library holds cannot have a ChEMBL phase"
+    assert one("approved drug", []) == (B.APPROVAL_UNCONFIRMED, "approval_not_looked_up")
+    assert one("approved drug", ["T4:11708"]) == (B.APPROVAL_UNCONFIRMED, "approval_not_looked_up"), "an identifier of the master library that is in neither scored library"
+    assert one("approved drug", [nutrient_only]) == (B.APPROVAL_UNCONFIRMED, "approval_not_looked_up"), "an item that only the nutrient library holds has no drug record"
+    assert one("approved drug", [not_phase_4]) == (B.APPROVAL_UNCONFIRMED, "approval_unconfirmed"), "a library drug whose record does not show phase 4"
+    assert one("approved drug", ["name:heparin", phase4]) == (B.APPROVAL_PHASE4, "")
+    assert [one(k, ["name:x"]) for k in ("nutrient", "diet", "biologic", "investigational", "gene or cell therapy")] == [
+        (B.APPROVAL_SUPPLEMENT, ""), (B.APPROVAL_NOT_MEDICINE, ""), (B.APPROVAL_INVESTIGATIONAL, ""), (B.APPROVAL_INVESTIGATIONAL, ""), (B.APPROVAL_INVESTIGATIONAL, "")]
+    p4, sup, unc, inv = B.APPROVAL_PHASE4, B.APPROVAL_SUPPLEMENT, B.APPROVAL_UNCONFIRMED, B.APPROVAL_INVESTIGATIONAL
+    combo = lambda status, unknown=False: B.approval_and_note("combination", catalog, [], status, unknown)   # noqa: E731
+    assert combo([p4, p4]) == (p4, "") and combo([p4, sup]) == (p4, "") and combo([sup, sup]) == (sup, ""), "every medicine of a combination is phase 4, and a supplement is a supplement"
+    assert combo([p4, p4], True) == (unc, "approval_not_looked_up") and combo([sup], True) == (unc, "approval_not_looked_up") and combo([]) == (unc, "approval_not_looked_up")
+    assert combo([unc, p4]) == (unc, "approval_unconfirmed") and combo([inv, p4]) == (inv, "") and combo([inv, p4], True) == (inv, "")
+    assert B.approval_for("approved drug", catalog, [phase4]) == p4 and B.CAVEATS["approval_not_looked_up"] != B.CAVEATS["approval_unconfirmed"]
+    assert B.CAVEATS["approval_not_looked_up"] == "This project did not look up the approval of this item, or of a part of it, because it is not in its drug library; check that a human product exists."
+
+
+def test_a_row_says_in_its_caveats_why_its_approval_is_not_confirmed_and_a_combination_of_phase_4_medicines_has_phase_4(ctx):
+    rows = [ev("A1", "GALNT3", "heparin", unmapped_id="name:heparin", item_key="name:heparin", form_label="GALNT3-CDG", form="recessive", kind="approved drug"),
+            ev("A2", "GALNT3", "denosumab", unmapped_id="name:denosumab", item_key="name:denosumab", form_label="GALNT3-CDG", form="recessive", kind="approved drug"),
+            ev("A3", "GFPT1", "albuterol plus pyridostigmine bromide", item_key="combo:T4:06882+T4:11236", combination_components="T4:06882;T4:11236", kind="combination", form_label="GFPT1-CDG", form="recessive"),
+            ev("A4", "PIGA", "carbamazepine plus ketogenic diet", item_key="combo:T4:02371+name:ketogenic diet", combination_components="T4:02371;ketogenic diet", kind="combination", form_label="PIGA-CDG", form="recessive"),
+            ev("A5", "MPI", "empagliflozin", library_id="T4:07432", form_label="MPI-CDG", form="recessive", kind="approved drug")]
+    result = build_from(ctx, rows)
+    heparin, denosumab = table_row(result, "GALNT3", "GALNT3-CDG", "heparin"), table_row(result, "GALNT3", "GALNT3-CDG", "denosumab")
+    assert heparin["approval_status"] == B.APPROVAL_UNCONFIRMED and B.CAVEATS["approval_not_looked_up"] in heparin["caveats"] and B.CAVEATS["approval_unconfirmed"] not in heparin["caveats"]
+    assert denosumab["approval_status"] == B.APPROVAL_PHASE4 and "did not look up" not in denosumab["caveats"], "denosumab was looked up by hand in ChEMBL"
+    both = table_row(result, "GFPT1", "GFPT1-CDG", "albuterol plus pyridostigmine bromide")
+    assert both["approval_status"] == B.APPROVAL_PHASE4 and "approval" not in both["caveats"].casefold() and both["intervention_kind"] == "combination"
+    part = table_row(result, "PIGA", "PIGA-CDG", "carbamazepine plus ketogenic diet")
+    assert part["approval_status"] == B.APPROVAL_UNCONFIRMED and B.CAVEATS["approval_not_looked_up"] in part["caveats"], "a part that no library holds"
+    assert table_row(result, "MPI", "MPI-CDG", "empagliflozin")["approval_status"] == B.APPROVAL_PHASE4
+
+
+def test_the_items_whose_approval_was_looked_up_by_hand_are_named_with_their_chembl_record(facts):
+    assert set(B.APPROVALS_LOOKED_UP) == {"name:denosumab"}
+    for key, entry in B.APPROVALS_LOOKED_UP.items():
+        assert key.startswith("name:") and re.fullmatch(r"CHEMBL[0-9]+", entry["chembl_id"]) and entry["max_phase"] == 4 and entry["looked_up"] == "1 Dec 2026, second reader"
+    assert B.APPROVALS_LOOKED_UP["name:denosumab"]["chembl_id"] == "CHEMBL1237023"
+    value = facts["counts"]["approval_looked_up_by_hand"]
+    assert value["value"] == [{"item": "name:denosumab", **B.APPROVALS_LOOKED_UP["name:denosumab"]}] and value["limit"]
+
+
+def test_every_row_of_the_real_table_with_an_unconfirmed_approval_says_why_and_no_row_with_phase_4_or_another_status_carries_the_sentence(tables, ctx):
+    lists = tables["lists"]
+    old, new = B.CAVEATS["approval_unconfirmed"], B.CAVEATS["approval_not_looked_up"]
+    unconfirmed = lists[lists["approval_status"] == B.APPROVAL_UNCONFIRMED]
+    assert len(unconfirmed) >= 30
+    for r in unconfirmed.to_dict("records"):
+        parts = [i for i in r["library_id"].split("+") if i]
+        in_library = [i for i in parts if ctx.catalog.in_drug(i)]
+        if len(in_library) == len(parts) and parts:
+            assert old in r["caveats"] and new not in r["caveats"], (r["gene"], r["intervention"], "every part is a library drug whose record does not show phase 4")
+        else:
+            assert new in r["caveats"] and old not in r["caveats"], (r["gene"], r["intervention"], "an item or a part that no drug library holds was not looked up")
+    others = lists[lists["approval_status"] != B.APPROVAL_UNCONFIRMED]
+    assert not others["caveats"].str.contains(old, regex=False).any() and not others["caveats"].str.contains(new, regex=False).any()
+    combinations = lists[(lists["approval_status"] == B.APPROVAL_PHASE4) & (lists["intervention_kind"] == "combination")]
+    assert len(combinations) >= 8, "the combinations of library medicines that all have phase 4"
+    for r in combinations.to_dict("records"):
+        parts = r["library_id"].split("+")
+        assert all(p.startswith("T4:") for p in parts) and all(ctx.catalog.in_nutrient(p) or (ctx.catalog.in_drug(p) and ctx.catalog.approval_of(p) == B.APPROVAL_PHASE4) for p in parts), (r["gene"], r["intervention"])
+    assert not (lists["caveats"].str.contains(old, regex=False) & lists["caveats"].str.contains(new, regex=False)).any(), "a row says one thing about its approval"
+    assert (lists[(lists["gene"] == "GALNT3") & (lists["intervention"] == "denosumab")]["approval_status"] == B.APPROVAL_PHASE4).all()
+    named = lists[lists["intervention"].isin(["corticosteroids", "heparin", "Eculizumab", "ixekizumab", "romiplostim"])]
+    assert len(named) >= 5 and set(named["approval_status"]) == {B.APPROVAL_UNCONFIRMED} and named["caveats"].str.contains(new, regex=False).all(), "plainly approved medicines that no library holds say that they were not looked up"
+
+
 HORMONE_LEADS = {"dehydroepiandrosterone", "progesterone", "4-androstene-3,17-dione", "5-alpha-dihydrotestosterone", "5alpha-androstane-3,17-dione", "testosterone"}
 
 
