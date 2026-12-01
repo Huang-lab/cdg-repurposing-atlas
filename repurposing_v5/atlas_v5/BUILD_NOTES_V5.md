@@ -76,6 +76,7 @@ Each choice is the more conservative reading.
     Four curated additions cite the phase 3 trial of aceneuramic acid, the registered palovarotene trial and the registered acetazolamide trial.
     The audit notes (`evidence/audit_notes_v5.csv`) are sentences of at most 45 words, each with its records in brackets and a quote that the citation check found in one of them.
     A note is added to the caveats of one row of the lists or to the note of one row of the tried-or-avoid table, and its records are added to the records of the row.
+    A predicted row has no record of its own, so a predicted row that carries a note lists only the records of the note.
     A note that matches no row, or whose sentence the row already carries, stops the build, and so does a record that is on no checked list.
     The audit exclusions (`evidence/audit_exclusions_v5.csv`) name an evidence row that its record does not bear out.
     Each has one of five reasons: the record is about another disease, no gene test is reported, it is not a model of this condition, it does not show the effect that the row claims, or the item names no drug.
