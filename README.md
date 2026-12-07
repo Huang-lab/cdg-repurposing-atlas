@@ -50,12 +50,13 @@ Every figure below comes directly from the public tables in [`repurposing_v6/atl
 ```
 standalone_reports/   what is served: landing page, v6 explorer and tables, progression page, archived v5/v4/v3 pages and tables
 site/                 what is published: site/latest.json names the folder of finished pages, site/publish.py copies it into standalone_reports/, and site/tests checks the live site
-repurposing_v6/       latest package: bug-fixed engines, two-track tables, explorer builder, frozen protocol and regression scorecard
+repurposing_v7/       the version being built: stands on its own, reads nothing outside its own folder (see repurposing_v7/README.md)
+repurposing_v6/       latest released package: bug-fixed engines, two-track tables, explorer builder, frozen protocol and regression scorecard
 repurposing_v5/       archived package: conservative per-form evidence lists, safety layer, frozen protocol and one-shot blind test
 repurposing_v4/       archived package: earlier approved-drug and clean-nutrient engines, frozen protocol and Block C scorecard
 repurposing_v3/       archived package: earlier nutrient and baseline methods, frozen hashes, shared inputs and pathway atlas
 site_v6/              the site as it stood for version 6, kept whole and no longer served: builder, templates, Chrome check, tests, page-copy scripts and served/ with every page as it was served
-scripts/, tests/      hygiene checks, secret-pattern tests and manifest tool
+scripts/, tests/      hygiene checks, secret-pattern tests, the manifest tool and the one script that copies the inputs of version 7 out of the archives
 ```
 
 ## Rebuild and verify

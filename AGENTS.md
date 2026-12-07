@@ -13,7 +13,8 @@ Add no agent as co-author unless the person who asked for the change says so.
 
 `repurposing_v6/` is the latest version (version 6, released on 2 Dec 2026): two-track approved-human-drug and clean-supplementable-nutrient lists across all 198 CDG genes, combining verified CDG clinical and laboratory evidence (Tier E), structured S1 to S4 safety grades, a 68-pair tried-or-avoid safeguard table, and bug-fixed metabolic, chaperone, suppressor, backup-isoenzyme and nutrient/donor-loading engines.
 Read `repurposing_v6/README.md`, `repurposing_v6/METHODS.md` and `repurposing_v6/benchmark/PROTOCOL_V6.md` before changing anything in version 6.
-`repurposing_v5/`, `repurposing_v4/` and `repurposing_v3/` are archives, and so is `site_v6/`, which keeps the public site as it stood for version 6.
+`repurposing_v7/` is the version being built: it stands on its own, reading nothing outside its own folder, and `repurposing_v7/README.md` says what it is for and how to run it.
+`repurposing_v6/`, `repurposing_v5/`, `repurposing_v4/` and `repurposing_v3/` are archives, and so is `site_v6/`, which keeps the public site as it stood for version 6.
 [`ARCHIVES.md`](ARCHIVES.md) is the one place that describes every archive and the rules that keep it reproducible, and it holds the command that rebuilds each one.
 Read it before touching anything in an archive: an archive stays frozen, and any change to one is a documented correction recorded in that package's `KNOWN_DEFECTS.md`.
 `standalone_reports/` is what is served, and everything in it is public once deployed.
@@ -41,8 +42,10 @@ The work is for non-commercial research use only: keep that statement on the lan
 Everything, from the repository root:
 
 ```sh
+python3 -I scripts/vendor_v7_inputs.py --check
+CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests
 repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests repurposing_v5/tests repurposing_v4/tests site_v6/tests site/tests
-repurposing_v6/.venv/bin/python -I -m ruff check .
+repurposing_v7/.venv/bin/python -I -m ruff check .
 python3 -I site/publish.py --check
 python3 scripts/update_manifest.py --check
 bash scripts/check_hygiene.sh

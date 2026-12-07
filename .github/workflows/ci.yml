@@ -4,6 +4,8 @@ name: CI
 # The v4 job checks the v4 tests (which include the hash check of the 31 files frozen before sealed block C was scored and of the sealed truth file), the v4 file manifest and the copies of the v4 explorer and tables in standalone_reports/.
 # The v5 job checks the v5 tests (the protocol, the order of the freeze and of block D, the engines, the tables and the public pages: the facts of the site, the served copies of the explorer and of the
 # five tables, the links, the plain words and the routes), that the facts of the site equal what the tables give, and the v5 file manifest.
+# The v7 job checks the tests of the latest package and its file manifest; the v7-standalone job copies repurposing_v7/ on its own into an empty folder and runs its tests there with no network,
+# which is what proves the claim that the package reads nothing outside itself.
 # The v6 job checks the v6 tests (the scaffold and its read guards, the engines, the freeze record and the stack, and the public pages), that the 52 files frozen before the benchmark was scored still hash the same,
 # and the v6 file manifest.
 # The site_v6 job checks the site as it stood for version 6, which is kept whole in site_v6/ and is no longer served: that its two built pages equal their templates and the facts of versions 4, 5 and 6,
@@ -136,6 +138,51 @@ jobs:
       - name: v6 file manifest (every file listed, every hash equal)
         run: python scripts/update_manifest.py --check --package repurposing_v6
 
+  v7:
+    name: v7 package (tests, inputs, manifest)
+    runs-on: ubuntu-latest
+    env:
+      CDG_REQUIRE_ARCHIVES: "1"
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: repurposing_v7/requirements.lock.txt
+      - name: Install the pinned environment of v7
+        run: python -m pip install --require-hashes -r repurposing_v7/requirements.lock.txt
+      - name: Every copied input is the file it came from
+        run: python3 -I scripts/vendor_v7_inputs.py --check
+      - name: v7 tests (self-containment, write guards, inputs and their provenance)
+        run: python -m pytest -q repurposing_v7/tests
+      - name: v7 file manifest (every file listed, every hash equal)
+        run: python scripts/update_manifest.py --check --package repurposing_v7
+
+  v7-standalone:
+    name: v7 package on its own (no archives, no network)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: repurposing_v7/requirements.lock.txt
+      - name: Install the pinned environment of v7
+        run: python -m pip install --require-hashes -r repurposing_v7/requirements.lock.txt
+      - name: Copy the package on its own into an empty folder
+        run: |
+          mkdir -p "$RUNNER_TEMP/alone"
+          cp -R repurposing_v7 "$RUNNER_TEMP/alone/"
+          find "$RUNNER_TEMP/alone" -name __pycache__ -prune -exec rm -rf {} +
+          ls "$RUNNER_TEMP/alone"
+      - name: It runs and its tests pass with nothing else present
+        working-directory: ${{ runner.temp }}/alone
+        run: |
+          python -I repurposing_v7/run.py inputs
+          python -m pytest -q repurposing_v7/tests
+
   site_v6:
     name: site of version 6 (build, files kept as served)
     runs-on: ubuntu-latest
@@ -176,7 +223,7 @@ jobs:
     # One status check for branch protection: red when a job failed or was cancelled.
     name: CI OK
     if: always()
-    needs: [hygiene, package, v4, v5, v6, site_v6, site, atlas]
+    needs: [hygiene, package, v4, v5, v6, v7, v7-standalone, site_v6, site, atlas]
     runs-on: ubuntu-latest
     steps:
       - name: Check results

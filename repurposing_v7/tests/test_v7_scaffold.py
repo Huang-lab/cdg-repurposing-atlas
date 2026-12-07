@@ -1,0 +1,103 @@
+"""Version 7 stands on its own, writes only where it may, and keeps away from the answer keys that have been opened.
+
+Run from the repository root: repurposing_v7/.venv/bin/python -I -m pytest -q repurposing_v7/tests
+
+These are the tests that have to hold before any method is written, because each of them is a claim the rest of the package relies on:
+that the package can be read and run without the archived packages, that a run cannot quietly rewrite what it was given, and that nothing but the scorer can see the blocks that have been opened.
+"""
+from __future__ import annotations
+
+import ast
+import json
+from pathlib import Path
+
+import pytest
+
+from rp7 import io, paths, stages
+
+PACKAGE = paths.PACKAGE
+OLDER_PACKAGES = ("repurposing_v3", "repurposing_v4", "repurposing_v5", "repurposing_v6")
+OUTSIDE = OLDER_PACKAGES + ("standalone_reports", "site_v6/", "site/")
+
+
+def python_files() -> list[Path]:
+    return sorted(p for p in PACKAGE.rglob("*.py") if ".venv" not in p.parts and "__pycache__" not in p.parts)
+
+
+def test_no_code_of_version_7_names_a_folder_outside_the_package():
+    """A package that names another package cannot be read, run or checked on its own, whatever its documents claim."""
+    for path in python_files():
+        if path.name == "test_v7_scaffold.py":
+            continue
+        text = path.read_text(encoding="utf-8")
+        for name in OUTSIDE:
+            assert name not in text, f"{path.relative_to(PACKAGE)} names {name}, which is outside the package"
+
+
+def test_only_the_paths_module_works_out_where_the_package_is():
+    """One module owns every path. Anywhere else, climbing out of a file's folder is how a package quietly grows a second idea of where things are."""
+    for path in python_files():
+        if path.relative_to(PACKAGE).as_posix() in ("rp7/paths.py", "run.py", "tests/conftest.py", "tests/test_v7_scaffold.py"):
+            continue
+        text = path.read_text(encoding="utf-8")
+        assert "__file__" not in text, f"{path.relative_to(PACKAGE)} builds a path from __file__; ask rp7.paths instead"
+        assert "parents[" not in text, f"{path.relative_to(PACKAGE)} climbs out of its own folder; ask rp7.paths instead"
+
+
+def test_only_the_scorer_may_name_a_block_that_has_been_opened():
+    """Blocks C and D were opened in earlier versions. An engine or a page that could read one could fit to it without anyone noticing."""
+    allowed = set(paths.MAY_READ_USED_BLOCKS)
+    assert allowed == {"paths.py", "score.py"}
+    for path in python_files():
+        if path.name in allowed or path.name.startswith("test_v7_"):
+            continue
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                for forbidden in ("used_blocks", "block_c", "block_d"):
+                    assert forbidden not in node.value.lower(), f"{path.relative_to(PACKAGE)} names {node.value!r}"
+
+
+def test_the_guard_refuses_a_block_that_has_been_opened():
+    for name in ("block_c.csv", "block_d.csv", "block_c_hashes.txt"):
+        with pytest.raises(paths.NotForYou):
+            paths.assert_not_used_block(paths.USED_BLOCKS / name)
+    paths.assert_not_used_block(paths.TRUTH / "development.csv")
+
+
+def test_the_package_writes_only_where_it_may():
+    for allowed in (paths.OUTPUTS / "x.csv", paths.PUBLIC / "x.html", paths.work_dir() / "x.json", PACKAGE / "METHODS.md"):
+        assert paths.check_writable(allowed) == allowed.resolve()
+    refused = (
+        paths.INPUTS / "library" / "drug_library.csv",   # what was copied in is read-only
+        paths.INPUTS / "anything.csv",
+        paths.CODE / "io.py",                            # a run never rewrites the code that is running
+        PACKAGE.parent / "README.md",                    # nothing above the package
+        PACKAGE / "release.json",
+    )
+    for path in refused:
+        with pytest.raises(paths.NotForYou):
+            paths.check_writable(path)
+
+
+def test_a_file_kept_in_the_package_stays_under_the_size_limit():
+    big = "x" * (io.MAX_COMMITTED_BYTES + 1)
+    with pytest.raises(ValueError, match="stays under"):
+        io.write_text(paths.OUTPUTS / "too_big.txt", big)
+    assert not (paths.OUTPUTS / "too_big.txt").exists()
+
+
+def test_the_stages_are_in_an_order_that_can_be_run():
+    seen: set[str] = set()
+    for stage in stages.STAGES:
+        for need in stage.needs:
+            assert need in seen, f"{stage.name} needs {need}, which comes later"
+        seen.add(stage.name)
+    assert stages.RUN_BY_NAME_ONLY == ("freeze", "score"), "freezing and scoring are run by a person, by name, and never as part of a sweep"
+
+
+def test_the_release_is_described_in_one_place():
+    release = json.loads(paths.RELEASE.read_text(encoding="utf-8"))
+    for field in ("version", "name", "date", "source_date_epoch", "status", "terms"):
+        assert release[field], field
+    assert "non-commercial research use only" in release["terms"].lower()
+    assert "never a clinical recommendation" in release["terms"]

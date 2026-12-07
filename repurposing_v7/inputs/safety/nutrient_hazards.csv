@@ -1,0 +1,25 @@
+flag_id,key,kind,sentence
+NOT_ABSORBED:chitobiose,chitobiose,reason,Not absorbed intact; the canonical chitobiase is lysosomal.
+NOT_ABSORBED:galactitol,galactitol,reason,Not a nutrient; it is the toxic dead-end polyol of galactose.
+NOT_ABSORBED:galactosylglycerol,galactosylglycerol,reason,Not an absorbable nutrient.
+NOT_ABSORBED:lactose,lactose,reason,"Hydrolysed in the gut: its glucose and galactose halves, not lactose, reach cells."
+NOT_ABSORBED:lactose-6-phosphate,lactose-6-phosphate,reason,"A bacterial intermediate, not a human metabolite; it is not absorbed."
+NUTRIENT_HAZARD:5-formyl-THF,5-formyl-THF,reason,High-dose folate can mask vitamin B12 deficiency.
+NUTRIENT_HAZARD:L-dopa,L-dopa,reason,"L-dopa is a drug rather than a nutrient: nausea, dyskinesia and low blood pressure limit the dose."
+NUTRIENT_HAZARD:calcium,calcium,reason,Excess calcium causes hypercalcaemia and kidney stones.
+NUTRIENT_HAZARD:cobalt,cobalt,reason,"Inorganic cobalt is toxic (heart, thyroid and nerve effects) and has no nutrient role outside vitamin B12."
+NUTRIENT_HAZARD:copper,copper,reason,Excess copper is hepatotoxic.
+NUTRIENT_HAZARD:folate,folate,reason,High-dose folic acid can mask vitamin B12 deficiency.
+NUTRIENT_HAZARD:galactitol,galactitol,reason,Galactitol is the toxic polyol of galactosemia (it causes cataract) and a dead end in human metabolism.
+NUTRIENT_HAZARD:iodine,iodine,reason,Excess iodide disturbs thyroid function (hypothyroidism and hyperthyroidism).
+NUTRIENT_HAZARD:iron,iron,reason,Iron overload damages the liver and the heart; iron is given against a documented deficiency.
+NUTRIENT_HAZARD:manganese,manganese,reason,Excess manganese is neurotoxic and is retained when bile flow is impaired.
+NUTRIENT_HAZARD:nickel,nickel,reason,"Nickel is a contact allergen, some nickel compounds are carcinogenic, and it has no established nutrient role in humans."
+NUTRIENT_HAZARD:nicotinate,nicotinate,reason,High doses of nicotinic acid cause flushing and liver toxicity.
+NUTRIENT_HAZARD:oxalate,oxalate,reason,"Oxalate is a toxic end product (kidney stones, systemic oxalosis); it competes with sulfate at SLC26A2 and is not a nutrient that the cell lacks."
+NUTRIENT_HAZARD:pyridoxine (vitamin B6),pyridoxine (vitamin B6),reason,Chronic high doses of pyridoxine cause sensory neuropathy.
+NUTRIENT_HAZARD:selenium,selenium,reason,"Excess selenium causes selenosis (hair and nail loss, nerve effects)."
+NUTRIENT_HAZARD:sulfite,sulfite,reason,"Sulfite is toxic (sulfite oxidase deficiency, sulfite sensitivity)."
+NUTRIENT_HAZARD:vitamin D3 (cholecalciferol),vitamin D3 (cholecalciferol),reason,Excess vitamin D causes hypercalcaemia.
+NUTRIENT_HAZARD:vitamin E (alpha-tocopherol),vitamin E (alpha-tocopherol),reason,High-dose vitamin E raises the risk of bleeding.
+NUTRIENT_HAZARD:zinc,zinc,reason,"Excess zinc causes copper deficiency (anaemia, neutropenia)."

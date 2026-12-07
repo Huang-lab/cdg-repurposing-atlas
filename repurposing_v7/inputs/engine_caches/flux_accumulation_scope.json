@@ -1,0 +1,11 @@
+{
+  "genes_file": "universe_genes.txt",
+  "libraries": [
+    "L_drug_approved_v4"
+  ],
+  "mechanism_classes": [
+    "substrate_reduction_or_blocking"
+  ],
+  "notes": "Forced accumulation and inhibitor levers of version 3 (accumulation_v2, strict-rule file): stored scores projected onto L_drug_approved_v4 by the column v3_ids of L_therapeutics_v4, no solver rerun. Layer FA_lever; the score is the version 3 lever score (benefit, tolerance, closeness of the lever, phase). Pairs without a beneficial lever are unscored. motivated_by_cdg_truth marks the pairs that rest on the reactions that MOTIVATED_BY_TRUTH.csv ties to curated CDG treatments.",
+  "unlisted_score": null
+}
