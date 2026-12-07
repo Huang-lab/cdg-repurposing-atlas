@@ -4,7 +4,9 @@ name: CI
 # The v4 job checks the v4 tests (which include the hash check of the 31 files frozen before sealed block C was scored and of the sealed truth file), the v4 file manifest and the copies of the v4 explorer and tables in standalone_reports/.
 # The v5 job checks the v5 tests (the protocol, the order of the freeze and of block D, the engines, the tables and the public pages: the facts of the site, the served copies of the explorer and of the
 # five tables, the links, the plain words and the routes), that the facts of the site equal what the tables give, and the v5 file manifest.
-# The site job checks that the two pages of the site folder that belong to no single version equal their templates and the facts of versions 4 and 5, and the tests of what is served
+# The v6 job checks the v6 tests (the scaffold and its read guards, the engines, the freeze record and the stack, and the public pages), that the 52 files frozen before the benchmark was scored still hash the same,
+# and the v6 file manifest.
+# The site job checks that the two pages of the site folder that belong to no single version equal their templates and the facts of versions 4, 5 and 6, and the tests of what is served
 # (the files, the routes of vercel.json, the landing page, the progression page and the archived explorer of version 4).
 # The layout of the pages is checked in Chrome by hand (node repurposing_v5/atlas_v5/qa/check_pages_v5.mjs and node site/qa/check_site_pages.mjs, see AGENTS.md), because a browser result depends on the machine.
 # The atlas job lints and tests the maintained code (the atlas and deck builder). The byte-identical rebuild of the atlas and of the v4 explorer is checked by hand
@@ -113,6 +115,25 @@ jobs:
       - name: v5 file manifest (every file listed, every hash equal)
         run: python scripts/update_manifest.py --check --package repurposing_v5
 
+  v6:
+    name: v6 package (tests, frozen hashes, manifest)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: repurposing_v6/requirements.lock.txt
+      - name: Install the pinned environment of v6
+        run: python -m pip install --require-hashes -r repurposing_v6/requirements.lock.txt
+      - name: v6 tests (read guards, engines, freeze and stack, public pages)
+        run: python -I -m pytest -q repurposing_v6/tests
+      - name: The 52 files frozen before the benchmark was scored still hash the same
+        run: python -I repurposing_v6/benchmark/score_v6.py --verify
+      - name: v6 file manifest (every file listed, every hash equal)
+        run: python scripts/update_manifest.py --check --package repurposing_v6
+
   site:
     name: site pages (build, served files)
     runs-on: ubuntu-latest
@@ -134,7 +155,7 @@ jobs:
     # One status check for branch protection: red when a job failed or was cancelled.
     name: CI OK
     if: always()
-    needs: [hygiene, package, v4, v5, site, atlas]
+    needs: [hygiene, package, v4, v5, v6, site, atlas]
     runs-on: ubuntu-latest
     steps:
       - name: Check results
