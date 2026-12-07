@@ -29,11 +29,13 @@ SALT_WORDS_RX = re.compile(
     r"sulfate|sulphate|phosphate|tartrate|ditartrate|maleate|fumarate|mesylate|besylate|"
     r"tosylate|citrate|acetate|diacetate|succinate|bromide|chloride|nitrate|lactate|"
     r"benzoate|gluconate|malate|oxalate|pamoate|napsylate|esylate|edisylate|hydrate|"
-    r"monohydrate|dihydrate|trihydrate|anhydrous|tromethamine|meglumine|olamine|"
-    r"carbonate|bicarbonate|atom)\b",
+    r"monohydrate|dihydrate|trihydrate|tetrahydrate|pentahydrate|hexahydrate|heptahydrate|anhydrous|"
+    r"tromethamine|meglumine|olamine|carbonate|bicarbonate|atom)\b",
     re.I,
 )
 MINERAL_CATION_RX = re.compile(r"\b(calcium|magnesium|sodium|potassium|zinc|manganese|copper|iron|lithium|selenium)\b", re.I)
+# A charge written after the element, as in `magnesium(2+)` or `iron(3+)`. It says nothing about which product is in the bottle.
+CHARGE_RX = re.compile(r"\(\s*\d+\s*[+-]\s*\)")
 
 ACTIVATOR_TOKENS = frozenset({"ACTIVATOR", "AGONIST", "PARTIAL AGONIST", "OPENER", "POSITIVE ALLOSTERIC MODULATOR", "POSITIVE MODULATOR"})
 INHIBITOR_TOKENS = frozenset({"INHIBITOR", "ANTAGONIST", "BLOCKER", "INVERSE AGONIST", "ALLOSTERIC ANTAGONIST", "NEGATIVE ALLOSTERIC MODULATOR", "NEGATIVE MODULATOR", "DEGRADER"})
@@ -69,7 +71,7 @@ def clean_text(text: str) -> str:
 
 
 def plain_name(name: str) -> str:
-    text = strip_html(name).lower().replace("-", " ")
+    text = CHARGE_RX.sub(" ", strip_html(name)).lower().replace("-", " ")
     text = re.sub(r"[^a-z0-9\s]", " ", text)
     return re.sub(r"\s+", " ", text).strip()
 
@@ -77,10 +79,12 @@ def plain_name(name: str) -> str:
 def base_name(name: str) -> str:
     """The name with salt, hydrate and carbonate words taken off, which is how two spellings of one drug are recognised as one.
 
-    A pure mineral salt such as magnesium carbonate has nothing left once those words are gone, so the metal itself is the base name.
+    A pure mineral salt leaves nothing behind once those words are gone, so the metal itself is the base name.
+    `magnesium carbonate` leaves nothing and `magnesium(2+)` leaves only a charge, and both have to come back as `magnesium`,
+    or a safeguard written about magnesium reaches the carbonate and not the ion.
     """
     stripped = re.sub(r"\s+", " ", SALT_WORDS_RX.sub(" ", plain_name(name))).strip()
-    if stripped:
+    if any(character.isalpha() for character in stripped):
         return stripped
     found = MINERAL_CATION_RX.search(plain_name(name))
     return found.group(1) if found else plain_name(name)
