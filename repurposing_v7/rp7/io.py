@@ -103,10 +103,12 @@ def write_csv(path: str | Path, frame: pd.DataFrame) -> Path:
     return _put(path, _csv_bytes(frame, str(path).endswith(".gz")))
 
 
-def write_table(path: str | Path, frame: pd.DataFrame, sort_by: list[str] | None = None, rows_per_shard: int = 400_000) -> Path:
+def write_table(path: str | Path, frame: pd.DataFrame, sort_by: list[str] | None = None) -> Path:
     """One table, in one file when it fits and in shards when it does not.
 
     The rows are sorted first, so which row lands in which shard depends only on the table and never on the order a builder happened to produce.
+    How many rows go in a shard is worked out from how large the whole table turns out to be, not fixed in advance: a table of long sentences and a table of numbers
+    do not have the same number of rows in 4.8 MB, and a shard that is itself too large to keep would be no use at all.
     The index beside the shards carries the hash of each shard and the hash of the whole table, so the freeze record can name the table and not its pieces.
     """
     target = Path(path)
@@ -114,18 +116,30 @@ def write_table(path: str | Path, frame: pd.DataFrame, sort_by: list[str] | None
     ordered = frame.sort_values(sort_by, kind="mergesort").reset_index(drop=True) if sort_by else frame
     whole = _csv_bytes(ordered, gzipped)
     index_path = Path(str(target) + SHARD_INDEX_SUFFIX)
-    if len(whole) <= MAX_COMMITTED_BYTES or not paths.in_package(paths.check_writable(target)):
+
+    def clear_shards() -> None:
         if index_path.is_file():
             index_path.unlink()
         for stale in sorted(target.parent.glob(_shard_glob(target))):
             stale.unlink()
+
+    if len(whole) <= MAX_COMMITTED_BYTES or not paths.in_package(paths.check_writable(target)):
+        clear_shards()
         return _put(target, whole)
 
-    shards: list[dict] = []
-    for number, start in enumerate(range(0, len(ordered), rows_per_shard), 1):
-        piece = ordered.iloc[start:start + rows_per_shard]
-        name = _shard_name(target, number)
-        data = _csv_bytes(piece, gzipped)
+    # Start from the share of the limit the whole table needs, then halve until every shard really does fit.
+    # Compression means a shard's size cannot be worked out from its row count exactly, so it is measured rather than assumed.
+    rows_per_shard = max(1, len(ordered) * MAX_COMMITTED_BYTES // (len(whole) * 2))
+    while True:
+        pieces = [ordered.iloc[start:start + rows_per_shard] for start in range(0, len(ordered), rows_per_shard)]
+        written = [(_shard_name(target, number), piece, _csv_bytes(piece, gzipped)) for number, piece in enumerate(pieces, 1)]
+        if all(len(data) <= MAX_COMMITTED_BYTES for _name, _piece, data in written) or rows_per_shard == 1:
+            break
+        rows_per_shard = max(1, rows_per_shard // 2)
+
+    clear_shards()
+    shards = []
+    for name, piece, data in written:
         _put(target.parent / name, data)
         shards.append({"name": name, "rows": int(len(piece)), "sha256": sha256_bytes(data)})
     if target.is_file():

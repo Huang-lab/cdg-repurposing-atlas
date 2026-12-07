@@ -6,30 +6,53 @@ That separation is what lets a reader see a lead and the reason it was lowered s
 from __future__ import annotations
 
 from .. import io, paths
-from . import bypass, donor, supply
+from . import borrowed, bypass, donor, supply, transcription
 
-ALL = (supply, bypass, donor)
+ALL = (supply, bypass, donor, borrowed, transcription)
 
 
 def run() -> dict:
-    """Every method over every gene it can reach, written out so the result can be read without running anything."""
-    from ..universe import scored_genes
+    """Every method over every gene it can reach, written out so the result can be read without running anything.
 
-    genes = list(scored_genes())
-    rows = []
-    for module in ALL:
-        for candidate in module.for_all(genes):
-            rows.append({
-                "gene": candidate.gene, "track": candidate.track, "item": candidate.item,
-                "method": candidate.method, "grade": candidate.grade, "strength": round(candidate.strength, 6),
-                "because": candidate.because, "via": candidate.via,
-            })
-    rows.sort(key=lambda r: (r["gene"], r["method"], r["grade"], r["item"]))
+    Two different things are wanted here and they are kept apart.
+
+    What is **kept** is the candidates for the genes that are actually used: the 198 CDG genes, which the release is about, and the genes of the answer keys, which the benchmark is about.
+    That is a few hundred genes and a table anyone can open.
+
+    What is **counted** is the sweep over every gene any method reaches, which is how the claim that a method is not built around CDG is checked.
+    That sweep is around nine hundred thousand candidates, almost all of them from the method with no measured record, and keeping it in the repository would be
+    seventeen megabytes of a weak method's output. It goes to the work folder outside the repository, and the counts come back here.
+    """
     import pandas as pd
 
-    io.write_table(paths.ENGINE_OUTPUTS / "candidates.csv.gz", pd.DataFrame(rows), sort_by=["gene", "method", "grade", "item"])
-    return {
-        "candidates": len(rows),
-        "genes": len({r["gene"] for r in rows}),
-        "per_method": {module.METHOD: sum(1 for r in rows if r["method"] == module.METHOD) for module in ALL},
+    from .. import io, known, paths
+    from ..universe import cdg_genes, scored_genes
+
+    def rows_for(genes):
+        rows = []
+        for module in ALL:
+            for candidate in module.for_all(list(genes)):
+                rows.append({
+                    "gene": candidate.gene, "track": candidate.track, "item": candidate.item,
+                    "method": candidate.method, "grade": candidate.grade, "strength": round(candidate.strength, 6),
+                    "because": candidate.because, "via": candidate.via,
+                })
+        return rows
+
+    used = sorted(set(cdg_genes()) | set(known.established_for_other_diseases()) | {row["gene"] for row in known._answer_keys()})
+    kept = rows_for(used)
+    io.write_table(paths.ENGINE_OUTPUTS / "candidates.csv.gz", pd.DataFrame(kept), sort_by=["gene", "method", "grade", "item"])
+
+    everywhere = rows_for(scored_genes())
+    io.write_table(paths.work_dir() / "candidates_every_gene.csv.gz", pd.DataFrame(everywhere), sort_by=["gene", "method", "grade", "item"])
+    coverage = {
+        "genes_used": len(used),
+        "candidates_for_the_genes_used": len(kept),
+        "genes_swept": len(scored_genes()),
+        "candidates_everywhere": len(everywhere),
+        "genes_with_a_candidate_everywhere": len({row["gene"] for row in everywhere}),
+        "per_method_everywhere": {module.METHOD: sum(1 for row in everywhere if row["method"] == module.METHOD) for module in ALL},
+        "the_sweep_is_written_to": str(paths.work_dir() / "candidates_every_gene.csv.gz"),
     }
+    io.write_json(paths.ENGINE_OUTPUTS / "coverage.json", coverage)
+    return {"candidates_kept": len(kept), "genes_kept": len({row["gene"] for row in kept}), "candidates_everywhere": len(everywhere)}

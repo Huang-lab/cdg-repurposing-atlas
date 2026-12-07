@@ -10,7 +10,7 @@ import csv
 import pytest
 
 from rp7 import library, nominate, paths, rules
-from rp7.engines import bypass, donor, supply
+from rp7.engines import borrowed, bypass, donor, supply, transcription
 
 
 def cdg_genes() -> list[str]:
@@ -18,23 +18,24 @@ def cdg_genes() -> list[str]:
         return [row["gene"] for row in csv.DictReader(handle)]
 
 
-def lead_for(gene: str, name_part: str):
+def lead_for(gene: str, name: str):
+    """The lead for one gene whose item is exactly this one. Matching on part of a name would confuse galactose with 6-deoxy-L-galactose."""
     for nomination in nominate.shown_for(gene):
-        if name_part.lower() in library.items(nomination.candidate.track)[nomination.candidate.item].name.lower():
+        if library.items(nomination.candidate.track)[nomination.candidate.item].name.lower() == name.lower():
             return nomination
     return None
 
 
-@pytest.mark.parametrize("gene, name_part, bin_name", [
+@pytest.mark.parametrize("gene, name, bin_name", [
     ("MPI", "mannose", "bypass/B1"),                 # swallowed mannose enters the pathway past the block
     ("PGM1", "galactose", "bypass/B1"),
     ("SLC35C1", "6-deoxy-L-galactose", "donor/D1"),  # fucose under its catalogue name, for the carrier of the fucose donor
     ("CAD", "uridine", "bypass/B2"),
     ("SLC35A2", "galactose", "donor/D1"),
 ])
-def test_a_treatment_that_is_already_known_is_found_by_a_method(gene, name_part, bin_name):
-    found = lead_for(gene, name_part)
-    assert found is not None, f"no method proposed {name_part} for {gene}"
+def test_a_treatment_that_is_already_known_is_found_by_a_method(gene, name, bin_name):
+    found = lead_for(gene, name)
+    assert found is not None, f"no method proposed {name} for {gene}"
     assert found.candidate.bin == bin_name, f"{gene}: {found.candidate.bin} ({found.candidate.because[:90]})"
 
 
@@ -58,7 +59,7 @@ def test_a_thing_that_can_be_eaten_is_offered_once():
 
 
 def test_every_method_grades_its_leads_from_the_most_direct_down():
-    for module in (supply, bypass, donor):
+    for module in (supply, bypass, donor, borrowed, transcription):
         assert module.GRADES == tuple(sorted(module.GRADES)), module.METHOD
         assert set(module.MEANING) == set(module.GRADES), module.METHOD
         for grade in module.GRADES:
@@ -77,9 +78,23 @@ def test_what_the_methods_say_about_the_cdg_genes_is_what_was_measured():
     """A count, so that a change to any method or rule shows up here rather than quietly changing what is nominated."""
     found = nominate.summary(cdg_genes())
     assert found["genes"] == 198
-    assert (found["genes_with_a_lead"], found["leads_shown"]) == (154, 372), found
-    assert found["genes_per_method"] == {"bypass": 10, "donor": 32, "supply": 146}, found["genes_per_method"]
-    assert set(found["shown_by_bin"]) == {"bypass/B1", "bypass/B2", "donor/D1", "donor/D2", "supply/S1", "supply/S2", "supply/S4"}
+    assert (found["genes_with_a_lead"], found["leads_shown"]) == (189, 9561), found
+    assert found["genes_per_method"] == {"borrowed": 103, "bypass": 10, "donor": 28, "supply": 145, "transcription": 146}, found["genes_per_method"]
+    assert set(found["shown_by_bin"]) == {
+        "borrowed/R1", "borrowed/R2", "borrowed/R3", "bypass/B1", "bypass/B2", "donor/D1", "donor/D2",
+        "supply/S1", "supply/S2", "supply/S4", "transcription/T1", "transcription/T2", "transcription/T3", "transcription/T4",
+    }
+
+
+def test_the_weakest_method_still_produces_most_of_what_is_proposed():
+    """Stated as a measured fact rather than left for a reader to discover.
+
+    Raising the amount of a gene in a cancer cell line is the method with no measured record, and it proposes more than nine of every ten leads for the CDG genes.
+    Nothing here hides that or deletes it; what the public tables do with it is a matter of caps and of showing the track record beside every lead.
+    """
+    found = nominate.summary(cdg_genes())
+    from_transcription = sum(count for name, count in found["shown_by_bin"].items() if name.startswith("transcription/"))
+    assert from_transcription / found["leads_shown"] > 0.9, from_transcription / found["leads_shown"]
 
 
 def test_what_was_removed_is_counted_by_the_rule_that_removed_it():
@@ -97,7 +112,7 @@ def test_a_method_either_speaks_beyond_the_cdg_genes_or_says_that_it_cannot():
     The method that raises a sugar donor is in that position: the table it reads was built for the 198 genes and for no others.
     It has found a treatment that is already known, and it has no measured record, and both of those have to be shown together rather than one of them quietly.
     """
-    for module in (supply, bypass, donor):
+    for module in (supply, bypass, donor, borrowed, transcription):
         beyond = module.reachable_genes() - set(cdg_genes())
         if module.CAN_BE_TESTED:
             assert len(beyond) > 10, f"{module.METHOD} claims it can be tested but says nothing beyond the CDG genes"

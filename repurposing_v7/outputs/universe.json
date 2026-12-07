@@ -1,21 +1,27 @@
 {
   "cdg_genes": 198,
   "cdg_genes_each_method_reaches": {
+    "borrowed": 109,
     "bypass": 11,
     "donor": 38,
-    "supply": 194
+    "supply": 194,
+    "transcription": 140
   },
-  "cdg_genes_no_method_reaches": 4,
+  "cdg_genes_no_method_reaches": 2,
   "drug_items": 3232,
   "genes_each_method_reaches": {
+    "borrowed": 1666,
     "bypass": 76,
     "donor": 38,
-    "supply": 3718
+    "supply": 3718,
+    "transcription": 11240
   },
-  "genes_scored": 3722,
+  "genes_scored": 12302,
   "methods_that_can_be_tested": [
+    "borrowed",
     "bypass",
-    "supply"
+    "supply",
+    "transcription"
   ],
   "methods_that_cannot_be_tested": [
     "donor"

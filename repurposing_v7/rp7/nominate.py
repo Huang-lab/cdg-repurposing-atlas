@@ -14,9 +14,9 @@ from collections import defaultdict
 
 from . import library, rules
 from .candidates import Candidate, Nomination, merge
-from .engines import bypass, donor, supply
+from .engines import borrowed, bypass, donor, supply, transcription
 
-METHODS = (supply, bypass, donor)
+METHODS = (supply, bypass, donor, borrowed, transcription)
 BY_NAME = {module.METHOD: module for module in METHODS}
 
 
@@ -107,18 +107,22 @@ def summary(genes: list[str]) -> dict:
 
 
 def run() -> dict:
-    """Every lead for every gene, and every candidate a rule removed, written out side by side.
+    """Every lead, and every candidate a rule removed, written out side by side.
 
     Two tables, not one. A reader who wants to know what is proposed reads the first; a reader who wants to know what was taken away, and by which rule, reads the second.
     Version 6 had only the first, so the second question had no answer at all.
+
+    These cover the genes that are used: the 198 CDG genes, which the release is about, and the genes of the answer keys, which the benchmark is about.
+    The sweep over every gene a method reaches is a coverage statistic and lives in the work folder; `outputs/engines/coverage.json` carries its counts.
     """
     import pandas as pd
 
-    from . import io, paths
-    from .universe import cdg_genes, scored_genes
+    from . import io, known, paths
+    from .universe import cdg_genes
 
+    used = sorted(set(cdg_genes()) | {row["gene"] for row in known._answer_keys()})
     shown_rows, removed_rows = [], []
-    for gene in scored_genes():
+    for gene in used:
         for nomination in nominate(gene):
             candidate = nomination.candidate
             common = {
@@ -139,7 +143,7 @@ def run() -> dict:
 
     cdg = summary(list(cdg_genes()))
     io.write_json(paths.RANK_OUTPUTS / "summary.json", {
-        "every_gene": {"leads": len(shown_rows), "removed": len(removed_rows), "genes": len({r["gene"] for r in shown_rows})},
+        "genes_used": {"genes": len(used), "leads": len(shown_rows), "removed": len(removed_rows), "genes_with_a_lead": len({r["gene"] for r in shown_rows})},
         "cdg_genes": cdg,
         "rules": len(rules.RULES),
     })

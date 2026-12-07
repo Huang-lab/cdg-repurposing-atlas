@@ -86,6 +86,31 @@ def test_a_file_kept_in_the_package_stays_under_the_size_limit():
     assert not (paths.OUTPUTS / "too_big.txt").exists()
 
 
+def test_a_table_too_large_to_keep_is_written_in_shards_that_each_fit():
+    """How many rows fit in 4.8 MB depends on what is in them, so the shard size is measured rather than fixed: a shard that is itself too large would be no use at all."""
+    import random
+
+    import pandas as pd
+
+    random.seed(0)
+    words = ["alpha", "beta", "gamma", "delta", "epsilon", "zeta", "eta", "theta"]
+    rows = [{"gene": f"G{i:07d}", "because": " ".join(random.choice(words) for _ in range(40)), "n": i} for i in range(400_000)]
+    target = paths.OUTPUTS / "shard_test.csv.gz"
+    written = Path(io.write_table(target, pd.DataFrame(rows), sort_by=["gene"]))
+    try:
+        assert written.name.endswith(io.SHARD_INDEX_SUFFIX), "a table this large needs shards"
+        index = json.loads(written.read_text(encoding="utf-8"))
+        assert len(index["shards"]) > 1
+        for shard in index["shards"]:
+            assert (paths.OUTPUTS / shard["name"]).stat().st_size <= io.MAX_COMMITTED_BYTES, shard["name"]
+        back = io.read_table(target)
+        assert len(back) == len(rows) and list(back["gene"][:2]) == ["G0000000", "G0000001"], "the table comes back whole and in order"
+    finally:
+        for shard in json.loads(written.read_text(encoding="utf-8"))["shards"]:
+            (paths.OUTPUTS / shard["name"]).unlink(missing_ok=True)
+        written.unlink(missing_ok=True)
+
+
 def test_the_stages_are_in_an_order_that_can_be_run():
     seen: set[str] = set()
     for stage in stages.STAGES:

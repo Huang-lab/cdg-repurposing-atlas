@@ -15,9 +15,9 @@ import csv
 from functools import lru_cache
 
 from . import io, library, paths
-from .engines import bypass, donor, supply
+from .engines import borrowed, bypass, donor, supply, transcription
 
-METHODS = (supply, bypass, donor)
+METHODS = (supply, bypass, donor, borrowed, transcription)
 
 
 @lru_cache(maxsize=1)
