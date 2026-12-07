@@ -225,6 +225,17 @@ def key_of_entry(track: str) -> dict[str, str]:
     return {entry: item.key for item in items(track).values() for entry in item.entries}
 
 
+def one_track(track: str, key: str) -> tuple[str, str]:
+    """Where a thing belongs when it is in both catalogues: on the nutrient track.
+
+    Mannose is in both, and offering it twice, once as a drug and once as something to eat, is offering one answer as two.
+    A method says what it found; this says where the finding belongs, so that no method has to think about it.
+    """
+    if track == DRUG and key in same_item_across_tracks():
+        return NUTRIENT, same_item_across_tracks()[key]
+    return track, key
+
+
 @lru_cache(maxsize=1)
 def same_item_across_tracks() -> dict[str, str]:
     """Items of the drug track that are also in the nutrient track, matched by base name.

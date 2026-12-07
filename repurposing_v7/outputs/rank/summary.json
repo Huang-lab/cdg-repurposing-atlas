@@ -1,0 +1,34 @@
+{
+  "cdg_genes": {
+    "genes": 198,
+    "genes_per_method": {
+      "bypass": 10,
+      "donor": 32,
+      "supply": 146
+    },
+    "genes_with_a_lead": 154,
+    "leads_shown": 372,
+    "removed_by_rule": {
+      "artefact.leaving_group": 17,
+      "artefact.product_of_a_degrading_enzyme": 61,
+      "harm.already_tried_or_to_be_avoided": 15,
+      "harm.makes_the_block_worse": 16,
+      "unobtainable.not_a_supplement": 162
+    },
+    "shown_by_bin": {
+      "bypass/B1": 12,
+      "bypass/B2": 16,
+      "donor/D1": 6,
+      "donor/D2": 28,
+      "supply/S1": 1,
+      "supply/S2": 295,
+      "supply/S4": 14
+    }
+  },
+  "every_gene": {
+    "genes": 3163,
+    "leads": 19225,
+    "removed": 3803
+  },
+  "rules": 19
+}

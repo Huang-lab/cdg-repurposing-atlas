@@ -45,8 +45,8 @@ class Stage:
 STAGES: tuple[Stage, ...] = (
     Stage("inputs", "check that every copied input is the file the manifest records", "rp7.inputs"),
     Stage("universe", "the genes and the two candidate libraries, as the methods see them", "rp7.universe", needs=("inputs",)),
-    Stage("engines", "every method proposes candidates for every gene", "rp7.engines.run_all", needs=("universe",)),
-    Stage("nominate", "apply the rule register, grade what is kept, record what is not", "rp7.rank.nominate", needs=("engines",)),
+    Stage("engines", "every method proposes candidates for every gene", "rp7.engines", needs=("universe",)),
+    Stage("nominate", "apply the rule register, grade what is kept, record what is not", "rp7.nominate", needs=("engines",)),
     Stage("freeze", "write down the hash of everything the benchmark will be scored on", "rp7.benchmark.freeze", once=True, needs=("nominate",)),
     Stage("score", "score the benchmark, once", "rp7.benchmark.score", once=True, needs=("freeze",)),
     Stage("reportcard", "what each method's track record is, in counts", "rp7.benchmark.report_card", needs=("score",)),

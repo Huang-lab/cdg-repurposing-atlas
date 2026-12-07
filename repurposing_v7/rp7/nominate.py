@@ -1,0 +1,146 @@
+#!/usr/bin/env python3
+"""The one path from a gene to a list of leads.
+
+Everything a reader ever sees comes through here, and so does everything the benchmark ever scores.
+That is the whole point: in version 6 the public tables were built from files the engines wrote under rules that only applied to the 198 CDG genes, while the benchmark scored a different thing entirely,
+so no number on the pages had ever been tested and no number from the benchmark described what was shown.
+
+`nominate(gene)` runs every method, merges what two methods say about one thing into one lead with two reasons, puts each lead to the rule register, and returns everything:
+what is shown, at what grade, and what was removed, with the rule that removed it. Nothing disappears silently; a caller that wants only the shown leads asks for those.
+"""
+from __future__ import annotations
+
+from collections import defaultdict
+
+from . import library, rules
+from .candidates import Candidate, Nomination, merge
+from .engines import bypass, donor, supply
+
+METHODS = (supply, bypass, donor)
+BY_NAME = {module.METHOD: module for module in METHODS}
+
+
+def _how_direct(candidate: Candidate) -> int:
+    """Where a lead's grade sits in its own method's order, counting from the most direct. The one number that is comparable between methods."""
+    return BY_NAME[candidate.method].GRADES.index(candidate.grade)
+
+
+def _to_one_track(candidate: Candidate) -> Candidate:
+    track, key = library.one_track(candidate.track, candidate.item)
+    if (track, key) == (candidate.track, candidate.item):
+        return candidate
+    return Candidate(**{**candidate.__dict__, "track": track, "item": key})
+
+
+def candidates_for(gene: str) -> list[Candidate]:
+    """What every method has to say about one gene, with two methods saying the same thing counted once."""
+    found: dict[tuple[str, str, str], Candidate] = {}
+    for module in METHODS:
+        for candidate in module.for_gene(gene):
+            candidate = _to_one_track(candidate)
+            at = (candidate.gene, candidate.track, candidate.item)
+            found[at] = merge(found[at], candidate, _how_direct) if at in found else candidate
+    return sorted(found.values(), key=lambda c: (c.track, c.method, c.grade, -c.strength, c.item))
+
+
+def nominate(gene: str) -> list[Nomination]:
+    """Every lead for one gene, each with its grade, what the register said, and whether it is shown."""
+    out: list[Nomination] = []
+    for candidate in candidates_for(gene):
+        item = library.items(candidate.track)[candidate.item]
+        decisions = rules.judge(
+            gene, item,
+            because=candidate.because,
+            lowers_a_supply=candidate.lowers_a_supply,
+            supplies_a_product=candidate.supplies_a_product,
+            metal_element=candidate.metal_element,
+            chebi_ids=candidate.chebi_ids,
+        )
+        removed = rules.removed_by(decisions)
+        lowered = rules.lowered_by(decisions)
+        out.append(Nomination(
+            candidate=candidate,
+            grade=_lower(candidate, len(lowered)),
+            removed_because=[d.says for d in removed],
+            lowered_because=[d.says for d in lowered],
+            marks=[d.says for d in rules.marked_by(decisions)],
+            rules_fired=[d.rule.id for d in decisions],
+        ))
+    return out
+
+
+def _lower(candidate: Candidate, steps: int) -> str:
+    """A lead the register has something against keeps its place in the order of its own method, one grade lower for each thing said against it."""
+    grades = BY_NAME[candidate.method].GRADES
+    at = grades.index(candidate.grade)
+    return grades[min(at + steps, len(grades) - 1)]
+
+
+def shown_for(gene: str) -> list[Nomination]:
+    return [nomination for nomination in nominate(gene) if nomination.shown]
+
+
+def summary(genes: list[str]) -> dict:
+    """What the methods between them say about a list of genes, in counts, which is what the coverage figures on the pages are."""
+    shown: dict[str, int] = defaultdict(int)
+    removed: dict[str, int] = defaultdict(int)
+    genes_with_a_lead: set[str] = set()
+    per_method: dict[str, set[str]] = defaultdict(set)
+    for gene in genes:
+        for nomination in nominate(gene):
+            if nomination.shown:
+                shown[nomination.candidate.bin] += 1
+                genes_with_a_lead.add(gene)
+                per_method[nomination.candidate.method].add(gene)
+            else:
+                for rule_id in nomination.rules_fired:
+                    if rules.BY_ID[rule_id].does == rules.REMOVES:
+                        removed[rule_id] += 1
+    return {
+        "genes": len(genes),
+        "genes_with_a_lead": len(genes_with_a_lead),
+        "leads_shown": sum(shown.values()),
+        "shown_by_bin": dict(sorted(shown.items())),
+        "removed_by_rule": dict(sorted(removed.items())),
+        "genes_per_method": {method: len(genes) for method, genes in sorted(per_method.items())},
+    }
+
+
+def run() -> dict:
+    """Every lead for every gene, and every candidate a rule removed, written out side by side.
+
+    Two tables, not one. A reader who wants to know what is proposed reads the first; a reader who wants to know what was taken away, and by which rule, reads the second.
+    Version 6 had only the first, so the second question had no answer at all.
+    """
+    import pandas as pd
+
+    from . import io, paths
+    from .universe import cdg_genes, scored_genes
+
+    shown_rows, removed_rows = [], []
+    for gene in scored_genes():
+        for nomination in nominate(gene):
+            candidate = nomination.candidate
+            common = {
+                "gene": gene, "track": candidate.track, "item": candidate.item,
+                "name": library.items(candidate.track)[candidate.item].name,
+                "method": candidate.method, "grade_from_the_method": candidate.grade, "grade": nomination.grade,
+                "because": candidate.because, "also_proposed_by": ";".join(candidate.also_by),
+            }
+            if nomination.shown:
+                shown_rows.append({**common, "lowered_because": " | ".join(nomination.lowered_because), "shown_with": " | ".join(nomination.marks)})
+            else:
+                removed_rows.append({**common, "removed_by": ";".join(r for r in nomination.rules_fired if rules.BY_ID[r].does == rules.REMOVES),
+                                     "removed_because": " | ".join(nomination.removed_because)})
+
+    io.write_table(paths.RANK_OUTPUTS / "leads.csv.gz", pd.DataFrame(shown_rows), sort_by=["gene", "track", "method", "grade", "item"])
+    io.write_table(paths.RANK_OUTPUTS / "removed.csv.gz", pd.DataFrame(removed_rows), sort_by=["gene", "track", "method", "grade", "item"])
+    io.write_csv(paths.RANK_OUTPUTS / "rule_register.csv", pd.DataFrame(rules.register_rows()))
+
+    cdg = summary(list(cdg_genes()))
+    io.write_json(paths.RANK_OUTPUTS / "summary.json", {
+        "every_gene": {"leads": len(shown_rows), "removed": len(removed_rows), "genes": len({r["gene"] for r in shown_rows})},
+        "cdg_genes": cdg,
+        "rules": len(rules.RULES),
+    })
+    return {"leads": len(shown_rows), "removed": len(removed_rows), "cdg_genes_with_a_lead": cdg["genes_with_a_lead"]}
