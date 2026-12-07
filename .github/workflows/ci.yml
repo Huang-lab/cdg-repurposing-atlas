@@ -4,8 +4,8 @@ name: CI
 # The v4 job checks the v4 tests (which include the hash check of the 31 files frozen before sealed block C was scored and of the sealed truth file), the v4 file manifest and the copies of the v4 explorer and tables in standalone_reports/.
 # The v5 job checks the v5 tests (the protocol, the order of the freeze and of block D, the engines, the tables and the public pages: the facts of the site, the served copies of the explorer and of the
 # five tables, the links, the plain words and the routes), that the facts of the site equal what the tables give, and the v5 file manifest.
-# The v7 job checks the tests of the latest package and its file manifest; the v7-standalone job copies repurposing_v7/ on its own into an empty folder and runs its tests there with no network,
-# which is what proves the claim that the package reads nothing outside itself.
+# The v7 job checks the tests of the latest package, that every input is the file it was copied from, and its file manifest; the v7-standalone job copies repurposing_v7/ on its own
+# into an empty folder and runs its tests there, which is what proves the claim that the package reads nothing outside itself.
 # The v6 job checks the v6 tests (the scaffold and its read guards, the engines, the freeze record and the stack, and the public pages), that the 52 files frozen before the benchmark was scored still hash the same,
 # and the v6 file manifest.
 # The site_v6 job checks the site as it stood for version 6, which is kept whole in site_v6/ and is no longer served: that its two built pages equal their templates and the facts of versions 4, 5 and 6,
@@ -216,7 +216,7 @@ jobs:
         run: python -m pip install --require-hashes -r repurposing_v4/requirements.lock.txt
       - name: standalone_reports/ is the folder of pages that site/latest.json names
         run: python3 -I site/publish.py --check
-      - name: Live site tests (served files, Vercel addresses, the documents at the root)
+      - name: Live site tests (served files, every address that was ever published, the documents at the root)
         run: python -I -m pytest -q site/tests
 
   ci-ok:

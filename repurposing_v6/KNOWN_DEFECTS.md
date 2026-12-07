@@ -48,3 +48,6 @@ No table, row, rank, score, safety grade, source check or frozen file changed, a
 5. The entries for the `README.md` and the `AGENTS.md` at the root of the repository were withdrawn from `test_markdown_docs_follow_one_sentence_per_line_and_no_em_dash_or_machine_path`, because those two documents describe the repository and the site that is served rather than this package.
    `site/tests/test_site.py` asks the same of them, word for word, and of `ARCHIVES.md` as well.
    The nine documents of this package are unchanged in that test.
+
+The redirects described above went live on 7 Dec 2026, when version 7 was published and `standalone_reports/` came to hold the pages of the latest version only.
+Every file this package once served is answered by one of them, which `site/tests/test_site.py` checks.

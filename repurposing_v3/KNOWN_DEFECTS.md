@@ -177,3 +177,6 @@ No table, row, rank, score, source check or frozen file changed.
 1. The atlas, the deck and the five tables of version 3 that were served from `standalone_reports/` are now in `site_v6/served/`, byte for byte, and nothing in that folder is served.
 2. The addresses `/atlas` and `/deck-v3` and the names of those seven files will send a reader to the latest version.
 3. `test_standalone_reports_equal_the_atlas_dist` reads the same seven files in `site_v6/served/` and requires of each exactly what it required before, that it is byte for byte the file of `atlas/dist/`.
+
+The redirects described above went live on 7 Dec 2026, when version 7 was published and `standalone_reports/` came to hold the pages of the latest version only.
+Every file this package once served is answered by one of them, which `site/tests/test_site.py` checks.

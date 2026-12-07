@@ -74,6 +74,25 @@ def test_every_address_of_vercel_json_opens_a_file_that_is_served():
         assert r["source"] not in served, f"{r['source']} is both a served file and a redirect"
 
 
+def test_every_address_an_earlier_version_published_still_leads_somewhere():
+    """A link somebody kept, or a bookmark, or a citation in a paper, must not become a dead end because a new version was published.
+
+    Every file the site of version 6 served, and every short address it answered, is either served again under the same name or redirected to the page that replaces it.
+    """
+    served = {("/" + str(p.relative_to(SERVED))) for p in SERVED.rglob("*") if p.is_file()}
+    answered = served | {r["source"] for r in vercel().get("rewrites", [])} | {r["source"] for r in vercel().get("redirects", [])}
+    old_site = REPO / "site_v6" / "served"
+    missing = []
+    for path in sorted(old_site.iterdir()):
+        if not path.is_file() or path.name in ("index.html", "robots.txt"):
+            continue
+        if "/" + path.name not in answered:
+            missing.append(path.name)
+    assert not missing, f"these files were served before and now lead nowhere: {missing}"
+    for address in ("/explorer", "/drugs", "/v6", "/v5", "/v4", "/deck", "/deck-v6", "/deck-v3", "/atlas", "/progression"):
+        assert address in answered, f"{address} was published once and now leads nowhere"
+
+
 def test_the_documents_at_the_root_describe_the_site_that_is_served():
     """What `repurposing_v4/tests/test_v4_review.py` and `repurposing_v5/tests/test_v5_public_pages.py` asked of the root documents, asked here where the live site is known."""
     for name in ROOT_DOCUMENTS:

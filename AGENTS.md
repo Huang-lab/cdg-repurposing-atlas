@@ -13,7 +13,9 @@ Add no agent as co-author unless the person who asked for the change says so.
 
 `repurposing_v6/` is the latest version (version 6, released on 2 Dec 2026): two-track approved-human-drug and clean-supplementable-nutrient lists across all 198 CDG genes, combining verified CDG clinical and laboratory evidence (Tier E), structured S1 to S4 safety grades, a 68-pair tried-or-avoid safeguard table, and bug-fixed metabolic, chaperone, suppressor, backup-isoenzyme and nutrient/donor-loading engines.
 Read `repurposing_v6/README.md`, `repurposing_v6/METHODS.md` and `repurposing_v6/benchmark/PROTOCOL_V6.md` before changing anything in version 6.
-`repurposing_v7/` is the version being built: it stands on its own, reading nothing outside its own folder, and `repurposing_v7/README.md` says what it is for and how to run it.
+`repurposing_v7/` is the latest version: it stands on its own, reading nothing outside its own folder, and `repurposing_v7/README.md` says what it is for and how to run it.
+`repurposing_v7/PROTOCOL.md` says how it was tested and was written before it was tested; `repurposing_v7/KNOWN_DEFECTS.md` says what is wrong with the result.
+Read all three before changing anything in version 7.
 `repurposing_v6/`, `repurposing_v5/`, `repurposing_v4/` and `repurposing_v3/` are archives, and so is `site_v6/`, which keeps the public site as it stood for version 6.
 [`ARCHIVES.md`](ARCHIVES.md) is the one place that describes every archive and the rules that keep it reproducible, and it holds the command that rebuilds each one.
 Read it before touching anything in an archive: an archive stays frozen, and any change to one is a documented correction recorded in that package's `KNOWN_DEFECTS.md`.
@@ -43,16 +45,20 @@ Everything, from the repository root:
 
 ```sh
 python3 -I scripts/vendor_v7_inputs.py --check
-CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests
-repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests repurposing_v5/tests repurposing_v4/tests site_v6/tests site/tests
+CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests site/tests
+repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests repurposing_v5/tests repurposing_v4/tests site_v6/tests
 repurposing_v7/.venv/bin/python -I -m ruff check .
 python3 -I site/publish.py --check
 python3 scripts/update_manifest.py --check
 bash scripts/check_hygiene.sh
 ```
 
+`repurposing_v7/run.py all` rebuilds everything that may be rebuilt; it never freezes and never scores.
+Those two stages are run by name, by a person, and refuse a second time, because a benchmark that can be scored again until it looks good measures the person running it.
+
 `python3 -I site/publish.py` is the only thing that writes into `standalone_reports/`; it copies in the folder of finished pages that `site/latest.json` names, and `--check` writes nothing and reports any difference.
-The layout of the pages is checked in Chrome by hand, because a browser result depends on the machine: `node site_v6/qa/check_site_pages.mjs`.
+The layout of the pages is checked in Chrome by hand, because a browser result depends on the machine: `node site/qa/check_pages.mjs`.
+The same check for the pages kept in `site_v6/` is `node site_v6/qa/check_site_pages.mjs`.
 [`ARCHIVES.md`](ARCHIVES.md) holds the command that rebuilds each archived version; rebuild one only for a documented correction.
 
 ## Never commit

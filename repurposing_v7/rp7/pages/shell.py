@@ -54,6 +54,12 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(
 .figure{font-size:2rem;font-weight:600;line-height:1.1;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0}
 .chip{display:inline-block;padding:.12rem .5rem;border-radius:999px;border:1px solid var(--line);background:var(--shelf);font-size:.86rem}
+a.chip{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .85rem;text-decoration:none;color:var(--ink);background:var(--card)}
+.links{list-style:none;padding:0;margin:.5rem 0}
+.links li{margin:.25rem 0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .85rem;border:1px solid var(--line);border-radius:.4rem;background:var(--card);text-decoration:none;color:var(--ink)}
+.cards h3 a{display:inline-flex;align-items:center;min-height:44px}
+p.go a{display:inline-flex;align-items:center;min-height:44px}
 .chip.good{color:var(--good);border-color:var(--good)}
 .chip.warn{color:var(--warn);border-color:var(--warn)}
 .chip.stop{color:var(--stop);border-color:var(--stop)}
@@ -86,6 +92,7 @@ def page(title: str, body: str, here: str, data: dict | None = None) -> str:
         f'<a href="{esc(target)}"{" class=\"here\"" if target == here else ""}>{esc(label)}</a>'
         for target, label in links
     )
+    # The data goes in before the page's own script runs, not after it: a script that looks for an element further down the page finds nothing.
     embedded = f'<script id="data" type="application/json">{json.dumps(data, separators=(",", ":"))}</script>' if data else ""
     return f"""<!DOCTYPE html>
 <html lang="en">
@@ -97,6 +104,7 @@ def page(title: str, body: str, here: str, data: dict | None = None) -> str:
 <style>{fonts()}{STYLE}</style>
 </head>
 <body>
+{embedded}
 <div class="wrap">
 <nav class="strip" aria-label="Pages">{strip}</nav>
 {body}
@@ -105,7 +113,6 @@ def page(title: str, body: str, here: str, data: dict | None = None) -> str:
 <p class="quiet">Built from the tables published beside this page. Every figure here is counted from them, and none is typed by hand.</p>
 </footer>
 </div>
-{embedded}
 </body>
 </html>
 """

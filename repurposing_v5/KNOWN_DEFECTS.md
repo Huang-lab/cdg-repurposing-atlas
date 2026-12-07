@@ -209,3 +209,6 @@ No table, row, rank, score, safety grade, source check, frozen file or blind-tes
    The bodies are now built with `mtime=0` and the five cases are named; what each case asserts is unchanged.
 6. The explorer of version 5 still says in its banner that version 6 is the latest, because the page is kept exactly as it was served and was not rebuilt; the address in that banner is one of the addresses that is sent on.
 7. The documents of this package name `standalone_reports/` and `scripts/copy_v5_pages.sh` where they were written, which is a record of what was true then; the script is now `site_v6/scripts/copy_v5_pages.sh` and writes into `site_v6/served/`.
+
+The redirects described above went live on 7 Dec 2026, when version 7 was published and `standalone_reports/` came to hold the pages of the latest version only.
+Every file this package once served is answered by one of them, which `site/tests/test_site.py` checks.

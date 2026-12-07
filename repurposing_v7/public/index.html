@@ -41,6 +41,12 @@ a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid var(
 .figure{font-size:2rem;font-weight:600;line-height:1.1;display:block}
 .chips{display:flex;flex-wrap:wrap;gap:.35rem;margin:.3rem 0}
 .chip{display:inline-block;padding:.12rem .5rem;border-radius:999px;border:1px solid var(--line);background:var(--shelf);font-size:.86rem}
+a.chip{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .85rem;text-decoration:none;color:var(--ink);background:var(--card)}
+.links{list-style:none;padding:0;margin:.5rem 0}
+.links li{margin:.25rem 0}
+.links a{display:inline-flex;align-items:center;min-height:44px;padding:.35rem .85rem;border:1px solid var(--line);border-radius:.4rem;background:var(--card);text-decoration:none;color:var(--ink)}
+.cards h3 a{display:inline-flex;align-items:center;min-height:44px}
+p.go a{display:inline-flex;align-items:center;min-height:44px}
 .chip.good{color:var(--good);border-color:var(--good)}
 .chip.warn{color:var(--warn);border-color:var(--warn)}
 .chip.stop{color:var(--stop);border-color:var(--stop)}
@@ -58,6 +64,7 @@ footer{border-top:1px solid var(--line);margin-top:2.5rem;padding:1rem 0 2rem;co
 </style>
 </head>
 <body>
+
 <div class="wrap">
 <nav class="strip" aria-label="Pages"><a href="index.html" class="here">Start</a><a href="explorer.html">Genes</a><a href="benchmark.html">How well it works</a><a href="deck.html">Slides</a></nav>
 
@@ -82,7 +89,7 @@ and says for every one of them how often that kind of reasoning has turned out r
 <h2>How well it works</h2>
 <p>On neither track did the methods together clearly beat a list of the treatments that other diseases use. Three of the 5 methods have a measured track record, one is weak, and one cannot be tested here at all.</p>
 <p class="limit">Measured on other genetic diseases, never on CDG, and on lists that had all been opened before this version was designed, so every figure is an upper limit.</p>
-<p><a href="benchmark.html">See what each method is worth, in counts</a>.</p>
+<p class="go"><a class="chip" href="benchmark.html">See what each method is worth, in counts</a></p>
 
 <h2>The three pages</h2>
 <div class="cards">
@@ -93,7 +100,7 @@ and says for every one of them how often that kind of reasoning has turned out r
 
 <h2>The tables</h2>
 <p>Everything on these pages is in these files, uncapped.</p>
-<ul><li><a href="tables/approved_drug_leads.csv" download>approved drug leads</a></li><li><a href="tables/evidence_sources.csv" download>evidence sources</a></li><li><a href="tables/gene_summary.csv" download>gene summary</a></li><li><a href="tables/method_report_card.csv" download>method report card</a></li><li><a href="tables/nutrient_leads.csv" download>nutrient leads</a></li><li><a href="tables/rule_register.csv" download>rule register</a></li><li><a href="tables/tried_or_avoid.csv" download>tried or avoid</a></li></ul>
+<ul class="links"><li><a href="tables/approved_drug_leads.csv" download>approved drug leads</a></li><li><a href="tables/evidence_sources.csv" download>evidence sources</a></li><li><a href="tables/gene_summary.csv" download>gene summary</a></li><li><a href="tables/method_report_card.csv" download>method report card</a></li><li><a href="tables/nutrient_leads.csv" download>nutrient leads</a></li><li><a href="tables/rule_register.csv" download>rule register</a></li><li><a href="tables/tried_or_avoid.csv" download>tried or avoid</a></li></ul>
 
 <h2>What this cannot tell you</h2>
 <ul><li>No answer key contains a CDG gene, so nothing measured here is about CDG itself; every figure comes from other genetic diseases.</li><li>Every list of answers had been opened before this version was designed, so every figure is an upper limit and none of it is blind.</li><li>An answer key lists what somebody has written down, so a lead that is not in it is not known to be wrong. Every share of leads that turned out right is therefore a lower bound.</li><li>Most known treatments are used by more than one disease, so a list that simply knows which treatments are common does well. That list, and not chance, is what every method is compared with.</li></ul>
@@ -111,6 +118,5 @@ and says for every one of them how often that kind of reasoning has turned out r
 <p class="quiet">Built from the tables published beside this page. Every figure here is counted from them, and none is typed by hand.</p>
 </footer>
 </div>
-
 </body>
 </html>

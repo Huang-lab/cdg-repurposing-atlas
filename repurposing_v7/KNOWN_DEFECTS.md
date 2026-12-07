@@ -52,7 +52,23 @@ So the order stands, and the figure for each kind of lead is printed on every ro
 
 The next release scores the list already ordered by those figures, which is what section 7 of this release's protocol described and what it should have done.
 
-## 4. Most of what is proposed comes from the weakest method
+## 4. A committed file holds the path of the machine it was built on, and cannot be corrected without re-scoring
+
+`outputs/engines/coverage.json` records where the sweep over every gene was written, and it records it as an absolute path beginning with the home folder of whoever ran the build.
+That breaks this repository's rule against machine-local paths, which exists because such a path is unrunnable anywhere else and tells a reader something about the person who ran it.
+`scripts/check_hygiene.sh` reports it.
+
+It cannot be corrected in this release.
+The file is named by the freeze record, so the writers refuse to change it, which is the guard working as intended.
+Correcting it means taking the freeze again and scoring again, and a score taken a second time is exactly what the one-score rule forbids, whatever the reason.
+
+What is known about the consequence: the file is a count of the sweep and is read by nothing.
+It is not an input to the score, and the one line that writes it formats a string.
+No figure anywhere in this package depends on it.
+
+The next release writes the work folder by name instead of by path, and this file goes with it.
+
+## 5. Most of what is proposed comes from the weakest method
 
 Of the leads for the 198 CDG genes, more than nine in ten come from the method that raises the amount of a gene in cancer cell lines.
 
@@ -70,13 +86,13 @@ protein made is not always folded, and folded protein is not always where it is 
 That sentence is on every one of those leads.
 They are shown because deleting them is what version 6 did to defensible leads as well, and because the number beside them says what they are worth.
 
-## 5. One method cannot be tested at all
+## 6. One method cannot be tested at all
 
 The method that raises a sugar donor reads a table built for the 198 CDG genes and for no others, so there is no other disease to test it on.
 It speaks for 28 genes and it found a treatment that is already known, the fucose for SLC35C1.
 Both facts are shown together on every lead it produces: it found something real, and it has no measured record.
 
-## 6. Nothing measured here is about CDG, and none of it is blind
+## 7. Nothing measured here is about CDG, and none of it is blind
 
 No answer key contains a CDG gene.
 Every figure in this package comes from other genetic diseases, and transfers to CDG only as far as the reasoning transfers.
@@ -87,7 +103,7 @@ Every figure is therefore an upper limit, and no figure is blind.
 Adding a list of answers that nobody has opened was considered for this release and not done.
 Until one exists, no number here can say how these methods do on something new.
 
-## 7. The answer keys are incomplete, and mostly weak
+## 8. The answer keys are incomplete, and mostly weak
 
 An answer key lists what somebody has written down.
 A lead that is not in a key is not known to be wrong, which is why every share of leads that turned out right is stated as "at least".
@@ -97,13 +113,13 @@ Three quarters of the drug answers are treatments that some other disease also u
 and why the same measures are also computed on only the answers particular to their own disease.
 On that harder measure the numbers are small: 1 of 71 genes on the drug track and 9 of 40 on the nutrient track.
 
-## 8. Eight of the nineteen rules were written after seeing a known answer
+## 9. Eight of the nineteen rules were written after seeing a known answer
 
 The register records for every rule whether it was written after seeing a treatment that is already known.
 Eight of nineteen were.
 A rule of that kind cannot also be evidence that a method found the answer, and the methods are not credited for what those rules produce.
 
-## 9. Two ideas from version 6 are not in this release
+## 10. Two ideas from version 6 are not in this release
 
 Version 6 had a method that matched a drug to its recorded target, and one that worked through measured interactions between proteins.
 Neither is here.
@@ -116,7 +132,7 @@ They are left out rather than carried over as empty, and they are not added now 
 and a method added after a score has no score.
 They belong to the next release, with the benchmark run again around them.
 
-## 10. What has not been checked by anyone
+## 11. What has not been checked by anyone
 
 No lead in this package has been tested at a bench by this project.
 No clinical specialist in CDG and no glycosylation biochemist has read these lists.

@@ -51,7 +51,7 @@ has turned out right on other genetic diseases.</p>
 <p>The best kind of lead is right about 1 in {esc(best['about_one_in'])}: {esc(best['means'])}.</p>
 <p>The weakest that can be judged at all is right about 1 in {esc(worst['about_one_in'])}: {esc(worst['means'])}.</p>
 <p class="limit">{esc(methods['limit'])}</p>
-<p><a href="benchmark.html">Every method and every kind of lead, in counts</a></p>"""),
+<p class="go"><a class="chip" href="benchmark.html">Every method and every kind of lead, in counts</a></p>"""),
         ("How it was tested", f"""
 <p>The same code that builds a gene page was scored, with the published records switched off and the disease being asked about held out.</p>
 <p>It was scored against {number(bench['answer_key']['answers'])} recorded answers for other genetic diseases, from four lists.</p>
@@ -80,7 +80,7 @@ than a plain list of the treatments that other diseases use?</p>
 <p>Start from the gene. Read what is already published before reading anything proposed.</p>
 <p>Take the figure beside a lead for what it is: how often that kind of reasoning matched a known treatment in other diseases, not a probability that this lead works.</p>
 <p>Check the tried-or-avoid list for that gene before planning anything.</p>"""),
-        ("The tables", "<ul>" + "".join(f'<li><a href="tables/{esc(name)}" download>{esc(name.replace(".csv", "").replace("_", " "))}</a></li>' for name in facts["tables"]) + "</ul>"),
+        ("The tables", '<ul class="links">' + "".join(f'<li><a href="tables/{esc(name)}" download>{esc(name.replace(".csv", "").replace("_", " "))}</a></li>' for name in facts["tables"]) + "</ul>"),
     ]
     body = ('<h1>Treatment hypotheses for the CDG genes</h1>'
             '<p class="lede">The whole thing in order. Every figure comes from the published tables.</p>'

@@ -310,3 +310,6 @@ No table, row, rank, score, safety grade, source check or frozen file changed.
    `test_documents_and_pages_say_that_block_c_was_not_blind_and_where_the_library_is_weak` required the sentence "not blind" in the `README.md` at the root of the repository, which describes the site that is served and not this package; the successor requires that sentence of the same file, where the live site is known.
    Every other assertion of that test, including the same sentence in the four documents of this package, is unchanged.
 5. The explorer of version 4 still says in its banner that version 6 is the latest, because the page is kept exactly as it was served and was not rebuilt; the address in that banner is one of the addresses that is sent on.
+
+The redirects described above went live on 7 Dec 2026, when version 7 was published and `standalone_reports/` came to hold the pages of the latest version only.
+Every file this package once served is answered by one of them, which `site/tests/test_site.py` checks.

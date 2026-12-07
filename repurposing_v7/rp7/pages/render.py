@@ -56,7 +56,7 @@ and says for every one of them how often that kind of reasoning has turned out r
 <h2>How well it works</h2>
 <p>{esc(verdict)} Three of the {esc(methods["all"])} methods have a measured track record, one is weak, and one cannot be tested here at all.</p>
 <p class="limit">{esc(bench["limit"])}</p>
-<p><a href="benchmark.html">See what each method is worth, in counts</a>.</p>
+<p class="go"><a class="chip" href="benchmark.html">See what each method is worth, in counts</a></p>
 
 <h2>The three pages</h2>
 <div class="cards">
@@ -67,7 +67,7 @@ and says for every one of them how often that kind of reasoning has turned out r
 
 <h2>The tables</h2>
 <p>Everything on these pages is in these files, uncapped.</p>
-<ul>{''.join(f'<li><a href="tables/{esc(name)}" download>{esc(name.replace(".csv", "").replace("_", " "))}</a></li>' for name in facts["tables"])}</ul>
+<ul class="links">{''.join(f'<li><a href="tables/{esc(name)}" download>{esc(name.replace(".csv", "").replace("_", " "))}</a></li>' for name in facts["tables"])}</ul>
 
 <h2>What this cannot tell you</h2>
 <ul>{''.join(f'<li>{esc(line)}</li>' for line in bench["limits"])}</ul>
@@ -164,4 +164,9 @@ def run() -> dict:
 
     written["explorer.html"] = len(io.write_text(paths.PUBLIC / "explorer.html", explorer.build(facts)).read_bytes())
     written["deck.html"] = len(io.write_text(paths.PUBLIC / "deck.html", deck.build(facts)).read_bytes())
-    return {"pages": len(written), **{name: f"{size:,} bytes" for name, size in sorted(written.items())}}
+
+    # `public/` is the whole of what is served, so the two small files a served folder needs are written here too.
+    io.write_text(paths.PUBLIC / "robots.txt", "User-agent: *\nDisallow: /\n")
+    io.write_json(paths.PUBLIC / "release.json", {k: v for k, v in facts["release"].items() if k != "comment"})
+    return {"pages": len(written), "files": sum(1 for _ in paths.PUBLIC.rglob("*") if _.is_file()),
+            **{name: f"{size:,} bytes" for name, size in sorted(written.items())}}
