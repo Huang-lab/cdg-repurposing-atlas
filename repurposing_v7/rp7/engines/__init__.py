@@ -5,7 +5,6 @@ That separation is what lets a reader see a lead and the reason it was lowered s
 """
 from __future__ import annotations
 
-from .. import io, paths
 from . import borrowed, bypass, donor, supply, transcription
 
 ALL = (supply, bypass, donor, borrowed, transcription)
