@@ -18,7 +18,7 @@ import pytest
 REPO = Path(__file__).resolve().parents[2]
 V4 = REPO / "repurposing_v4"
 ATLAS = V4 / "atlas_v4"
-SITE = REPO / "standalone_reports"
+SITE = REPO / "site_v6" / "served"   # the pages of version 6 and the archived pages beside them, kept exactly as they were served
 SCORECARD = V4 / "benchmark" / "results" / "v4_confirmatory_scorecard.csv"
 CHECKED_SOURCES = V4 / "methods" / "curation_v4" / "checked_sources_v4.csv"
 
@@ -209,7 +209,8 @@ def test_layer_hit_rates_are_reproducible_never_read_block_c_and_reach_the_table
 def test_documents_and_pages_say_that_block_c_was_not_blind_and_where_the_library_is_weak():
     for name in ("README.md", "METHODS.md", "KNOWN_DEFECTS.md", "CHANGES_FROM_V3.md"):
         assert "not blind" in read(V4 / name), name
-    assert "not blind" in read(REPO / "README.md")
+    # The same sentence was required of the README at the root of the repository, which describes the site that is served and no longer belongs to this package;
+    # `site/tests/test_site.py` asks for it there (KNOWN_DEFECTS.md, "Changes made on 7 Dec 2026").
     html = read(SITE / "CDG_v4_drug_repurposing_explorer.html")
     prog = read(SITE / "CDG_progression.html")
     # Since 1 Dec 2026 the landing page shows version 5 and says this in its own words (site/tests/test_site.py and repurposing_v5/tests/test_v5_public_pages.py);
@@ -279,7 +280,7 @@ def test_every_paper_and_trial_named_on_the_public_pages_was_checked_and_the_ret
     known = set(checked["id"])
     shown = [
         ATLAS / "cdg_198_approved_drug_hypotheses_v4.csv", ATLAS / "cdg_198_clean_nutrient_hypotheses_v4.csv",
-        ATLAS / "CDG_v4_drug_repurposing_explorer.html", REPO / "site" / "templates" / "progression_template.html",
+        ATLAS / "CDG_v4_drug_repurposing_explorer.html", REPO / "site_v6" / "templates" / "progression_template.html",
         SITE / "cdg_198_approved_drug_hypotheses_v4.csv", SITE / "cdg_198_clean_nutrient_hypotheses_v4.csv",
         SITE / "CDG_v4_drug_repurposing_explorer.html", SITE / "CDG_progression.html", SITE / "index.html", ATLAS / "build_atlas_v4.py",
     ]

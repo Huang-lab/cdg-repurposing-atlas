@@ -166,3 +166,14 @@ Each item says what was wrong or missing, what it affects, and what was done.
     The weighing rule was not tested: it uses tiers, roles and evidence levels that were written by rules or taken from the earlier shortlist, and no expert has read them.
     The other five flagged statements of item 48 do not change the weighing, because the truth set already gives the pairs P34 and P36 their evidence and the grades of P38 and P44 are E2.
     The gene-level shares are computed from the pair files of the sealed blocks, and the scorer itself reports recall per true treatment.
+
+## Changes made on 7 Dec 2026: the public site serves only the latest version
+
+On 7 Dec 2026 the owner of the repository decided that the public site serves only the latest version, and that the pages and tables of earlier versions stay in the repository and are no longer served.
+This is a change of a requirement and not the repair of a failing check: every check named here passed before the change and passes after it, and none was loosened to make another pass.
+These changes touch `atlas/tests/test_repository.py`, `MANIFEST.sha256` and this file only.
+No table, row, rank, score, source check or frozen file changed.
+
+1. The atlas, the deck and the five tables of version 3 that were served from `standalone_reports/` are now in `site_v6/served/`, byte for byte, and nothing in that folder is served.
+2. The addresses `/atlas` and `/deck-v3` and the names of those seven files will send a reader to the latest version.
+3. `test_standalone_reports_equal_the_atlas_dist` reads the same seven files in `site_v6/served/` and requires of each exactly what it required before, that it is byte for byte the file of `atlas/dist/`.

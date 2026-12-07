@@ -17,11 +17,11 @@ import pandas as pd
 REPO = Path(__file__).resolve().parents[2]
 V4 = REPO / "repurposing_v4"
 ATLAS = V4 / "atlas_v4"
-SITE = REPO / "standalone_reports"
+SITE = REPO / "site_v6" / "served"   # the pages of version 6 and the archived pages beside them, kept exactly as they were served
 EXPLORER = SITE / "CDG_v4_drug_repurposing_explorer.html"
 TEMPLATE = ATLAS / "explorer_v4_template.html"
 PROGRESSION = SITE / "CDG_progression.html"
-PROG_TEMPLATE = REPO / "site" / "templates" / "progression_template.html"   # the page belongs to no single version: site/build_site.py builds it
+PROG_TEMPLATE = REPO / "site_v6" / "templates" / "progression_template.html"   # the page belongs to no single version: site_v6/build_site.py builds it
 
 sys.path.insert(0, str(V4 / "benchmark" / "harness"))
 import layer_hit_rates as lhr  # noqa: E402

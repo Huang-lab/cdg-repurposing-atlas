@@ -147,7 +147,7 @@ def test_atlas_v4_safety_curation_dedup_and_offline_html_hygiene():
 
     # Offline HTML explorer & progression page hygiene + standalone_reports sync checks
     for html_name in ("CDG_v4_drug_repurposing_explorer.html", "CDG_progression.html"):
-        html_p = (V4_ATLAS if html_name.startswith("CDG_v4_") else REPO / "standalone_reports") / html_name   # the progression page is built by site/build_site.py
+        html_p = (V4_ATLAS if html_name.startswith("CDG_v4_") else REPO / "site_v6" / "served") / html_name   # the progression page is built by site_v6/build_site.py
         assert html_p.stat().st_size < 5 * 1024 * 1024
         html = html_p.read_text(encoding="utf-8")
         assert "Non-Commercial Research Use Only" in html
@@ -158,8 +158,8 @@ def test_atlas_v4_safety_curation_dedup_and_offline_html_hygiene():
     assert "applyHash" in (V4_ATLAS / "CDG_v4_drug_repurposing_explorer.html").read_text(encoding="utf-8")
     assert not (V4 / "repurposing_v4").exists(), "Accidental nested repurposing_v4/repurposing_v4 directory exists"
 
-    site_dir = REPO / "standalone_reports"
+    site_dir = REPO / "site_v6" / "served"
     manifest = json.loads((V4_ATLAS / "ATLAS_V4_MANIFEST.json").read_text(encoding="utf-8"))
     for fn in manifest["sha256"]:
-        assert (site_dir / fn).exists(), f"Missing v4 companion deliverable in standalone_reports/: {fn}"
-        assert (site_dir / fn).read_bytes() == (V4_ATLAS / fn).read_bytes(), f"standalone_reports/{fn} out of sync with atlas_v4/{fn}"
+        assert (site_dir / fn).exists(), f"Missing v4 companion deliverable in site_v6/served/: {fn}"
+        assert (site_dir / fn).read_bytes() == (V4_ATLAS / fn).read_bytes(), f"site_v6/served/{fn} out of sync with atlas_v4/{fn}"

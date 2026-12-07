@@ -2,16 +2,19 @@
 """Build the two public pages that belong to no single version: the landing page and the progression page.
 
 Each version package writes one small facts file (`repurposing_v4/atlas_v4/site_facts_v4.json`, `repurposing_v5/atlas_v5/site_facts_v5.json`, `repurposing_v6/atlas_v6/site_facts_v6.json`).
-This builder merges the facts files with the templates in `site/templates/` and writes the two pages into `standalone_reports/`.
+This builder merges the facts files with the templates in `site_v6/templates/` and writes the two pages into `site_v6/served/`.
 A new version therefore never edits an older package: it adds its facts file here.
+
+This folder is the site of version 6, kept whole and no longer served.
+`site_v6/served/` holds the pages and tables exactly as they were served, and `site/publish.py` is what copies a folder of pages into `standalone_reports/`.
 
 The landing page shows the latest version only (version 6), and every figure of it is a placeholder `{{path.to.value|format}}` that this builder fills from the facts file of that version;
 the progression page keeps the full version history (versions 3, 4, 5 and 6) and fills every placeholder from the facts files of versions 5 and 6.
 A placeholder that the facts cannot fill stops the build, so no figure of a page is typed by hand.
 
 Usage, from the repository root:
-    python -I site/build_site.py            write standalone_reports/index.html and standalone_reports/CDG_progression.html
-    python -I site/build_site.py --check    write nothing; exit 1 when a page differs from what the templates and facts give
+    python -I site_v6/build_site.py            write site_v6/served/index.html and site_v6/served/CDG_progression.html
+    python -I site_v6/build_site.py --check    write nothing; exit 1 when a page differs from what the templates and facts give
 
 The builder needs only the standard library.
 Every page is one offline file: the fonts and the data are embedded, and nothing is loaded from outside.
@@ -27,7 +30,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 TEMPLATES = Path(__file__).resolve().parent / "templates"
-OUT = REPO / "standalone_reports"
+OUT = Path(__file__).resolve().parent / "served"
 FONTS = REPO / "repurposing_v3" / "atlas" / "assets" / "fonts_embed.css"
 ATLAS_JSON = REPO / "repurposing_v3" / "atlas" / "data" / "atlas.json"
 FACTS_V4 = REPO / "repurposing_v4" / "atlas_v4" / "site_facts_v4.json"
@@ -163,8 +166,8 @@ def main(argv: list[str] | None = None) -> int:
             print(f"wrote {path.relative_to(REPO)} ({len(data):,} bytes)")
     if args.check:
         for name in different:
-            print(f"differs from the templates and facts: standalone_reports/{name}")
-        print("site pages are up to date" if not different else "run: python -I site/build_site.py")
+            print(f"differs from the templates and facts: {(OUT / name).relative_to(REPO)}")
+        print("site pages are up to date" if not different else "run: python -I site_v6/build_site.py")
     return 1 if different else 0
 
 

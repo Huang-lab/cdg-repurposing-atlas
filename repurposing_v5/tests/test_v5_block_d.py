@@ -1422,13 +1422,14 @@ def test_the_bridge_builder_pauses_between_files_retries_a_failure_and_stops_on_
     assert not (work / "out4").exists()
 
 
+# `gzip.compress` writes the time of the run into the header, so without `mtime=0` the bytes of these four bodies, and with them the name pytest gives each case, differ from run to run.
 @pytest.mark.parametrize("body, message", [
-    (gzip.compress(b"From src:'9'\tTo src:'2'\n" + b"CHEMBL1\tDB00001\n" * 1200), "header"),
-    (gzip.compress(b"From src:'1'\tTo src:'2'\nCHEMBL1\n" + b"CHEMBL1\tDB00001\n" * 1200), "not a pair"),
-    (gzip.compress(b"From src:'1'\tTo src:'2'\n" + b"CHEMBL1\tDB1\n" * 1200), "unexpected shape"),
-    (gzip.compress(b"From src:'1'\tTo src:'2'\n" + b"CHEMBL1\tDB00001\n" * 10), "only 10 pairs"),
+    (gzip.compress(b"From src:'9'\tTo src:'2'\n" + b"CHEMBL1\tDB00001\n" * 1200, mtime=0), "header"),
+    (gzip.compress(b"From src:'1'\tTo src:'2'\nCHEMBL1\n" + b"CHEMBL1\tDB00001\n" * 1200, mtime=0), "not a pair"),
+    (gzip.compress(b"From src:'1'\tTo src:'2'\n" + b"CHEMBL1\tDB1\n" * 1200, mtime=0), "unexpected shape"),
+    (gzip.compress(b"From src:'1'\tTo src:'2'\n" + b"CHEMBL1\tDB00001\n" * 10, mtime=0), "only 10 pairs"),
     (b"not gzip", "not a gzip"),
-])
+], ids=["wrong_header", "a_line_that_is_not_a_pair", "an_identifier_of_the_wrong_shape", "too_few_pairs", "not_a_gzip_file"])
 def test_a_table_that_is_not_the_expected_one_is_never_cached(tmp_path, body, message):
     source = bridge.SOURCES[0]
     folder = tmp_path / "cache"

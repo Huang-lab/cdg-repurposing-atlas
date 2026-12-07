@@ -12,7 +12,7 @@ import pytest
 
 ATLAS = Path(__file__).resolve().parent.parent
 REPO = ATLAS.parent.parent
-SITE = REPO / "standalone_reports"
+SITE = REPO / "site_v6" / "served"   # the pages of version 6 and the archived pages beside them, kept exactly as they were served
 here = pytest.mark.skipif(not (REPO / "vercel.json").exists(), reason="the package is used without its repository")
 SERVED = ["CDG_treatment_hypothesis_atlas.html", "CDG_results_review.html", "cdg_nutrient_leads.csv", "cdg_other_methods_top_results.csv", "cdg_sources.csv", "cdg_method_confidence.csv", "cdg_compound_weights.csv"]
 
@@ -21,7 +21,7 @@ SERVED = ["CDG_treatment_hypothesis_atlas.html", "CDG_results_review.html", "cdg
 @pytest.mark.skipif(not (ATLAS / "dist" / "cdg_sources.csv").exists(), reason="atlas not built")
 @pytest.mark.parametrize("name", SERVED)
 def test_standalone_reports_equal_the_atlas_dist(name):
-    assert (SITE / name).read_bytes() == (ATLAS / "dist" / name).read_bytes(), f"{name}: copy the file of atlas/dist to standalone_reports after a rebuild"
+    assert (SITE / name).read_bytes() == (ATLAS / "dist" / name).read_bytes(), f"{name}: copy the file of atlas/dist to site_v6/served after a rebuild"
 
 
 @here

@@ -32,7 +32,9 @@ From the repository root:
 ```sh
 repurposing_v6/.venv/bin/python -I repurposing_v6/benchmark/score_v6.py --verify
 SOURCE_DATE_EPOCH=1796169600 repurposing_v6/.venv/bin/python -I repurposing_v6/atlas_v6/build_atlas_v6.py
-bash scripts/copy_v6_pages.sh
-repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests site/tests
+bash site_v6/scripts/copy_v6_pages.sh
+repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests site_v6/tests
 python3 scripts/update_manifest.py --check --package repurposing_v6
 ```
+
+The pages and tables of version 6 are no longer served; `site_v6/` keeps them exactly as they were served, and `ARCHIVES.md` at the root of the repository says how to read them (see `KNOWN_DEFECTS.md`, "Changes made on 7 Dec 2026").

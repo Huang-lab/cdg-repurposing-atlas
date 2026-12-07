@@ -2,10 +2,10 @@
 /* Layout and behaviour check of the public pages of the site folder, run in the installed Chrome (headless), with no package to install.
 
 usage (repository root):
-  node site/qa/check_site_pages.mjs [--out DIR] [--chrome PATH] [--site DIR] [--only NAME] [--width PX] [--theme light|dark] [--slices] [--self-test]
+  node site_v6/qa/check_site_pages.mjs [--out DIR] [--chrome PATH] [--site DIR] [--only NAME] [--width PX] [--theme light|dark] [--slices] [--self-test]
 
-It checks the landing page, the progression page, the archived explorers of versions 4 and 5, and the latest explorer of version 6, as they are served from
-`standalone_reports/` (--site gives another folder), at 1440 px and 390 px (the page is laid out at that width with the DevTools emulation) in the light and in the dark theme.
+It checks the landing page, the progression page, the archived explorers of versions 4 and 5, and the explorer of version 6, as they were served, from
+`site_v6/served/` (--site gives another folder), at 1440 px and 390 px (the page is laid out at that width with the DevTools emulation) in the light and in the dark theme.
 For every page, width and theme it checks:
   - no sideways scroll of the page, no element that leaves its card, no text that is cut off (a scrolling table region that a reader can focus is allowed),
   - the contrast of every text against its background (4.5 to 1, or 3 to 1 for large text) and, at 600 px and less, the size of every tap target (44 px; for the archived explorer of version 4,
@@ -35,7 +35,7 @@ const value = (name, fallback = null) => (args.includes(name) ? args[args.indexO
 
 const WORK = process.env.CDG_V6_WORK || process.env.CDG_V5_WORK || path.join(os.homedir(), '.cache', 'cdg_v6_work');
 const OUT = path.resolve(value('--out', path.join(WORK, 'qa_site')));
-const SITE = path.resolve(value('--site', path.join(REPO, 'standalone_reports')));
+const SITE = path.resolve(value('--site', path.join(REPO, 'site_v6', 'served')));
 const WIDTHS = value('--width') ? [Number(value('--width'))] : [1440, 390];
 const THEMES = value('--theme') ? [value('--theme')] : ['light', 'dark'];
 const ONLY = value('--only');

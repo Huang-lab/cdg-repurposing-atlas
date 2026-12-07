@@ -294,3 +294,19 @@ No table, row, rank, score, tier, count, frozen file or benchmark result changed
 
 1. The archive banner and footer note of `CDG_v4_drug_repurposing_explorer.html` now name version 6 as the latest version and link to `CDG_v6_drug_repurposing_explorer.html`.
 2. All four CSV tables of version 4 remain byte for byte unchanged.
+
+## Changes made on 7 Dec 2026: the public site serves only the latest version
+
+On 7 Dec 2026 the owner of the repository decided that the public site serves only the latest version, and that the pages and tables of earlier versions stay in the repository and are no longer served.
+This is a change of a requirement and not the repair of a failing check: every check named here passed before the change and passes after it, and none was loosened to make another pass.
+These changes touch `tests/test_v4_public_pages.py`, `tests/test_v4_review.py`, `tests/test_v4_phase4.py`, `MANIFEST.sha256` and this file only.
+No table, row, rank, score, safety grade, source check or frozen file changed.
+
+1. The explorer and the four tables of version 4 that were served from `standalone_reports/` are now in `site_v6/served/`, byte for byte, together with the progression page that carries the version 4 history; the template of that page is in `site_v6/templates/`, and nothing in that folder is served.
+2. The addresses `/v4` and `CDG_v4_drug_repurposing_explorer.html` will send a reader to the explorer of the latest version, and the names of the four tables to the landing page, which lists the tables of the latest version.
+3. Every check that read a served copy or the template of the progression page now reads the same file in `site_v6/`, and requires of it exactly what it required before.
+   This covers the progression headings, the archive banner, the link checks and the byte-for-byte copies in `test_v4_public_pages.py`, the served files of `test_v4_phase4.py`, and the pages read by `test_v4_review.py`.
+4. One requirement about the live site was withdrawn from this package, and it has a successor in `site/tests/test_site.py`.
+   `test_documents_and_pages_say_that_block_c_was_not_blind_and_where_the_library_is_weak` required the sentence "not blind" in the `README.md` at the root of the repository, which describes the site that is served and not this package; the successor requires that sentence of the same file, where the live site is known.
+   Every other assertion of that test, including the same sentence in the four documents of this package, is unchanged.
+5. The explorer of version 4 still says in its banner that version 6 is the latest, because the page is kept exactly as it was served and was not rebuilt; the address in that banner is one of the addresses that is sent on.

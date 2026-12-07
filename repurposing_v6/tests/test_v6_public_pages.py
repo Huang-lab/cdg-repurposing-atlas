@@ -14,8 +14,8 @@ import pandas as pd
 V6 = Path(__file__).resolve().parents[1]
 REPO = V6.parent
 ATLAS = V6 / "atlas_v6"
-SITE = REPO / "standalone_reports"
-TEMPLATES = REPO / "site" / "templates"
+SITE = REPO / "site_v6" / "served"   # the pages of version 6, kept exactly as they were served
+TEMPLATES = REPO / "site_v6" / "templates"
 EM_DASH = chr(0x2014)
 MACHINE_PATHS = ("/" + "Users/", "/" + "home/")
 
@@ -195,9 +195,9 @@ def test_v6_results_deck_is_offline_verified_plain_english_and_deterministic():
 
 
 def test_markdown_docs_follow_one_sentence_per_line_and_no_em_dash_or_machine_path():
+    # `README.md` and `AGENTS.md` at the root of the repository describe the site that is served and the repository as a whole, not this package;
+    # `site/tests/test_site.py` asks the same of them, and of `ARCHIVES.md` as well (KNOWN_DEFECTS.md, "Changes made on 7 Dec 2026").
     docs = [
-        REPO / "README.md",
-        REPO / "AGENTS.md",
         V6 / "README.md",
         V6 / "METHODS.md",
         V6 / "TABLES.md",

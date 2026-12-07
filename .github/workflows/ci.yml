@@ -6,9 +6,11 @@ name: CI
 # five tables, the links, the plain words and the routes), that the facts of the site equal what the tables give, and the v5 file manifest.
 # The v6 job checks the v6 tests (the scaffold and its read guards, the engines, the freeze record and the stack, and the public pages), that the 52 files frozen before the benchmark was scored still hash the same,
 # and the v6 file manifest.
-# The site job checks that the two pages of the site folder that belong to no single version equal their templates and the facts of versions 4, 5 and 6, and the tests of what is served
-# (the files, the routes of vercel.json, the landing page, the progression page and the archived explorer of version 4).
-# The layout of the pages is checked in Chrome by hand (node repurposing_v5/atlas_v5/qa/check_pages_v5.mjs and node site/qa/check_site_pages.mjs, see AGENTS.md), because a browser result depends on the machine.
+# The site_v6 job checks the site as it stood for version 6, which is kept whole in site_v6/ and is no longer served: that its two built pages equal their templates and the facts of versions 4, 5 and 6,
+# that site_v6/served/ holds exactly the files that were served, and that each of them is byte for byte the file its builder makes.
+# The site job checks the live site: that standalone_reports/ is the folder of finished pages that site/latest.json names, that every address of vercel.json opens a file that is served,
+# and that the documents at the root of the repository describe it.
+# The layout of the pages is checked in Chrome by hand (node repurposing_v5/atlas_v5/qa/check_pages_v5.mjs and node site_v6/qa/check_site_pages.mjs, see AGENTS.md), because a browser result depends on the machine.
 # The atlas job lints and tests the maintained code (the atlas and deck builder). The byte-identical rebuild of the atlas and of the v4 explorer is checked by hand
 # (repurposing_v3/README.md, Reproduce; repurposing_v4/README.md, Reproduce), because floating-point results of the pinned environment are only guaranteed on the machine that built them.
 
@@ -110,7 +112,7 @@ jobs:
         run: python -m pip install --require-hashes -r repurposing_v5/requirements.lock.txt
       - name: v5 tests (protocol, freeze order, engines, tables, public pages)
         run: python -I -m pytest -q repurposing_v5/tests
-      - name: The facts of the site pages equal what the tables give (run bash scripts/copy_v5_pages.sh when this fails)
+      - name: The facts of the site pages equal what the tables give (run bash site_v6/scripts/copy_v5_pages.sh when this fails)
         run: python -I repurposing_v5/atlas_v5/write_site_facts_v5.py --check
       - name: v5 file manifest (every file listed, every hash equal)
         run: python scripts/update_manifest.py --check --package repurposing_v5
@@ -134,8 +136,8 @@ jobs:
       - name: v6 file manifest (every file listed, every hash equal)
         run: python scripts/update_manifest.py --check --package repurposing_v6
 
-  site:
-    name: site pages (build, served files)
+  site_v6:
+    name: site of version 6 (build, files kept as served)
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
@@ -147,15 +149,34 @@ jobs:
       - name: Install the pinned environment of v4 (pytest)
         run: python -m pip install --require-hashes -r repurposing_v4/requirements.lock.txt
       - name: The landing page and the progression page equal their templates and facts
-        run: python -I site/build_site.py --check
-      - name: Site tests (served files, Vercel routes, landing and progression pages)
+        run: python -I site_v6/build_site.py --check
+      - name: Tests of the site of version 6 (the files kept as served, the landing page and the progression page)
+        run: python -I -m pytest -q site_v6/tests
+      - name: site_v6 file manifest (every file listed, every hash equal)
+        run: python scripts/update_manifest.py --check --package site_v6
+
+  site:
+    name: live site (what is published, how it is served)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: repurposing_v4/requirements.lock.txt
+      - name: Install the pinned environment of v4 (pytest)
+        run: python -m pip install --require-hashes -r repurposing_v4/requirements.lock.txt
+      - name: standalone_reports/ is the folder of pages that site/latest.json names
+        run: python3 -I site/publish.py --check
+      - name: Live site tests (served files, Vercel addresses, the documents at the root)
         run: python -I -m pytest -q site/tests
 
   ci-ok:
     # One status check for branch protection: red when a job failed or was cancelled.
     name: CI OK
     if: always()
-    needs: [hygiene, package, v4, v5, v6, site, atlas]
+    needs: [hygiene, package, v4, v5, v6, site_v6, site, atlas]
     runs-on: ubuntu-latest
     steps:
       - name: Check results

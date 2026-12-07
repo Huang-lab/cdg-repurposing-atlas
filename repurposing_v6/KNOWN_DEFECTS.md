@@ -33,3 +33,18 @@ Every lead in version 6 is an unvalidated bench hypothesis and never medical adv
 3. **Safety grades (`S1` to `S3`) summarize United States DailyMed labels, ChEMBL boxed warnings, DILIrank, and NAM upper intake limits only.**
    Grade `S1` or `S2` means no automated trigger fired in those specific US tables, never that an intervention is safe in pediatric or multisystem CDG patients; no dose, route, or clinical schedule is implied anywhere in this package.
 4. **20 of the 198 CDG genes still have zero rows across Track A, Track B, and published CDG interventions** (including poorly characterized structural/trafficking genes such as `C18orf32`).
+
+## Changes made on 7 Dec 2026: the public site serves only the latest version
+
+On 7 Dec 2026 the owner of the repository decided that the public site serves only the latest version, and that the pages and tables of earlier versions stay in the repository and are no longer served.
+This is a change of a requirement and not the repair of a failing check: every check named here passed before the change and passes after it, and none was loosened to make another pass.
+These changes touch `README.md`, `tests/test_v6_public_pages.py`, `MANIFEST.sha256` and this file only.
+No table, row, rank, score, safety grade, source check or frozen file changed, and the 52 files named by `benchmark/PROTOCOL_FROZEN_V6.json` still hash the same.
+
+1. The explorer, the slide deck and the six tables of version 6 that were served from `standalone_reports/` are now in `site_v6/served/`, byte for byte, together with the landing page and the progression page; the builder, the templates and the Chrome check of those pages are in `site_v6/`, and nothing in that folder is served.
+2. The addresses `/explorer`, `/drugs`, `/v6`, `/deck` and `/deck-v6` and the names of those eight files will send a reader to the latest version.
+3. Every check that read a served copy or a template of the site now reads the same file in `site_v6/`, and requires of it exactly what it required before.
+4. The `README.md` of this package named `scripts/copy_v6_pages.sh` and `site/tests`, which have moved, so its rebuild command would no longer run; it now names them where they are and points at `ARCHIVES.md`.
+5. The entries for the `README.md` and the `AGENTS.md` at the root of the repository were withdrawn from `test_markdown_docs_follow_one_sentence_per_line_and_no_em_dash_or_machine_path`, because those two documents describe the repository and the site that is served rather than this package.
+   `site/tests/test_site.py` asks the same of them, word for word, and of `ARCHIVES.md` as well.
+   The nine documents of this package are unchanged in that test.

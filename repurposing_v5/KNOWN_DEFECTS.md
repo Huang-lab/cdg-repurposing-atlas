@@ -191,3 +191,21 @@ No table, row, rank, score, safety grade, source check, frozen file or blind-tes
 2. All five CSV tables of version 5 remain byte for byte unchanged.
 3. The landing page and short routes (`/explorer`, `/drugs`, `/v6`, `/deck`, `/deck-v6`) now open version 6, while `/v5` opens the deprecated and archived explorer of version 5 and `CDG_progression.html` links all archived version 5 pages and tables.
 4. `tests/test_v5_public_pages.py` keeps every check on the facts, literature test, progression narrative, plain words, links and tables of version 5, and updates its latest-versus-archived assertions to verify version 5 in its deprecated and archived role.
+
+## Changes made on 7 Dec 2026: the public site serves only the latest version
+
+On 7 Dec 2026 the owner of the repository decided that the public site serves only the latest version, and that the pages and tables of earlier versions stay in the repository and are no longer served.
+This is a change of a requirement and not the repair of a failing check: every check named here passed before the change and passes after it, and none was loosened to make another pass.
+These changes touch `tests/test_v5_public_pages.py`, `tests/test_v5_block_d.py`, `MANIFEST.sha256` and this file only.
+No table, row, rank, score, safety grade, source check, frozen file or blind-test result changed.
+
+1. The explorer and the five tables of version 5 that were served from `standalone_reports/` are now in `site_v6/served/`, byte for byte, together with the landing page and the progression page of 2 Dec 2026; the builder, the templates and the Chrome check of those pages are in `site_v6/`, and nothing in that folder is served.
+2. The addresses `/v5` and `CDG_v5_treatment_hypothesis_explorer.html` will send a reader to the explorer of the latest version, and the names of the five tables to the landing page, which lists the tables of the latest version.
+3. Every check that read a served copy, a page of the site or a template of the site now reads the same file in `site_v6/`, and requires of it exactly what it required before.
+4. Two requirements about the live site were withdrawn from this package, and each has a successor in `site/tests/test_site.py`.
+   `test_the_routes_of_vercel_json_point_at_files_that_exist` required `/explorer`, `/drugs`, `/v6`, `/deck`, `/deck-v6`, `/v5`, `/v4`, `/progression`, `/atlas` and `/deck-v3` to open pages that exist; its successor requires every address of `vercel.json` to open a file that is served, and every retired address to be sent to the latest version.
+   The lines of `test_the_root_readme_and_the_agent_instructions_keep_the_rules_of_version_5` that required `README.md` to name version 6 as the latest and to list the routes were withdrawn; the rules of version 5 themselves are kept, word for word, and are now read from `ARCHIVES.md`, which is where the rules of the archives live.
+5. `test_a_table_that_is_not_the_expected_one_is_never_cached` built four of its five bodies with `gzip.compress`, which writes the time of the run into the header, so the name pytest gave each case differed from run to run and no case could be selected by name.
+   The bodies are now built with `mtime=0` and the five cases are named; what each case asserts is unchanged.
+6. The explorer of version 5 still says in its banner that version 6 is the latest, because the page is kept exactly as it was served and was not rebuilt; the address in that banner is one of the addresses that is sent on.
+7. The documents of this package name `standalone_reports/` and `scripts/copy_v5_pages.sh` where they were written, which is a record of what was true then; the script is now `site_v6/scripts/copy_v5_pages.sh` and writes into `site_v6/served/`.

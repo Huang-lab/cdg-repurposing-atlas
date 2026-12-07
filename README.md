@@ -49,12 +49,13 @@ Every figure below comes directly from the public tables in [`repurposing_v6/atl
 
 ```
 standalone_reports/   what is served: landing page, v6 explorer and tables, progression page, archived v5/v4/v3 pages and tables
-site/                 builder, templates, tests and Chrome check of the landing page and the progression page
+site/                 what is published: site/latest.json names the folder of finished pages, site/publish.py copies it into standalone_reports/, and site/tests checks the live site
 repurposing_v6/       latest package: bug-fixed engines, two-track tables, explorer builder, frozen protocol and regression scorecard
 repurposing_v5/       archived package: conservative per-form evidence lists, safety layer, frozen protocol and one-shot blind test
 repurposing_v4/       archived package: earlier approved-drug and clean-nutrient engines, frozen protocol and Block C scorecard
 repurposing_v3/       archived package: earlier nutrient and baseline methods, frozen hashes, shared inputs and pathway atlas
-scripts/, tests/      hygiene checks, page-copy scripts (copy_v6_pages.sh, copy_v5_pages.sh), secret-pattern tests and manifest tool
+site_v6/              the site as it stood for version 6, kept whole and no longer served: builder, templates, Chrome check, tests, page-copy scripts and served/ with every page as it was served
+scripts/, tests/      hygiene checks, secret-pattern tests and manifest tool
 ```
 
 ## Rebuild and verify
@@ -62,19 +63,21 @@ scripts/, tests/      hygiene checks, page-copy scripts (copy_v6_pages.sh, copy_
 For the latest package (v6), from the repository root:
 
 ```sh
-bash scripts/copy_v6_pages.sh
-repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests repurposing_v5/tests repurposing_v4/tests site/tests
-node site/qa/check_site_pages.mjs
+bash site_v6/scripts/copy_v6_pages.sh
+python3 -I site/publish.py
+repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests repurposing_v5/tests repurposing_v4/tests site_v6/tests site/tests
+node site_v6/qa/check_site_pages.mjs
 python3 scripts/update_manifest.py --check
 ```
 
-`bash scripts/copy_v6_pages.sh` rebuilds `repurposing_v6/atlas_v6/`, copies `CDG_v6_drug_repurposing_explorer.html`, `CDG_v6_results_deck.html` and the six CSV tables byte for byte into `standalone_reports/`, and rebuilds `index.html` and `CDG_progression.html`.
-For archived version 5, `scripts/copy_v5_pages.sh` and `node repurposing_v5/atlas_v5/qa/check_pages_v5.mjs --page standalone_reports/CDG_v5_treatment_hypothesis_explorer.html --no-sweep --no-variants` remain intact.
+`bash site_v6/scripts/copy_v6_pages.sh` rebuilds `repurposing_v6/atlas_v6/`, copies the explorer, the slide deck and the six CSV tables byte for byte into `site_v6/served/`, and rebuilds `index.html` and `CDG_progression.html` there.
+`python3 -I site/publish.py` then copies that folder into `standalone_reports/`, which is what is served; `python3 -I site/publish.py --check` writes nothing and reports any difference.
+[`ARCHIVES.md`](ARCHIVES.md) holds the rebuild commands of every archived version.
 Also run `ruff check .`, `bash scripts/check_hygiene.sh`, and `bash tests/test_secret_patterns.sh`.
 
 ## Rules that protect the benchmarks and archives
 
-[`AGENTS.md`](AGENTS.md) holds the full rules for people and coding agents:
+[`AGENTS.md`](AGENTS.md) holds the full rules for people and coding agents, and [`ARCHIVES.md`](ARCHIVES.md) describes every archived version and the rules that keep it reproducible:
 
 - In version 6, the 52 pre-benchmark inputs in `repurposing_v6/benchmark/PROTOCOL_FROZEN_V6.json` are hash-checked, and `repurposing_v6/benchmark/results/V6_SCORED_MARKER.json` prevents re-running the benchmark suite.
 - In archived version 5, Block D was built once and scored once (`repurposing_v5/benchmark/results/BLOCK_D_SCORED_V5.json` makes a second run refuse, so it is never scored again), and files in `repurposing_v5/benchmark/PROTOCOL_FROZEN_V5.json` change only with an entry in `repurposing_v5/benchmark/POST_FREEZE_LOG_V5.md`.

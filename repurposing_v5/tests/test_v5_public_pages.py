@@ -1,13 +1,13 @@
-"""The public pages of version 5: the landing page, the progression page, the explorer and the archived explorer of version 4, as they are served from `standalone_reports/`.
+"""The public pages of version 5: the landing page, the progression page, the explorer and the archived explorer of version 4, as they were served, kept in `site_v6/served/`.
 
 The pages are read by people who are not data scientists, so these tests guard what the tests of `repurposing_v4/tests/test_v4_public_pages.py` guarded for version 4, now for the latest version:
 - every figure of a page is counted from the tables: the facts of the pages are what the writer makes from the tables, the landing page and the new sections of the progression page say exactly the
   figures of the facts, and no figure of their templates is typed by hand;
 - the visible text uses plain words and not the names of files, columns, models and score codes, and every internal link and every part of a page that a link names exists;
 - nothing is loaded from outside, and links leave a page only for PubMed, a DOI, a trial registry and the repository;
-- what is served is what the builders make: the five tables are byte for byte those of `atlas_v5/`, the explorer is what `render_explorer_v5.py` makes from them, the routes of `vercel.json` open files
-  that exist, and the archived explorer of version 4 carries its banner.
-No browser is needed here; the layout, the contrast, the size of a tap target and the behaviour of the pages are checked in Chrome by `site/qa/check_site_pages.mjs` and by `atlas_v5/qa/check_pages_v5.mjs`.
+- what was served is what the builders make: the five tables are byte for byte those of `atlas_v5/`, the explorer is what `render_explorer_v5.py` makes from them, and the archived explorer of
+  version 4 carries its banner.
+No browser is needed here; the layout, the contrast, the size of a tap target and the behaviour of the pages are checked in Chrome by `site_v6/qa/check_site_pages.mjs` and by `atlas_v5/qa/check_pages_v5.mjs`.
 Run from the repository root: repurposing_v5/.venv/bin/python -I -m pytest -q repurposing_v5/tests/test_v5_public_pages.py
 """
 from __future__ import annotations
@@ -26,8 +26,8 @@ import pytest
 V5 = Path(__file__).resolve().parents[1]
 REPO = V5.parent
 ATLAS = V5 / "atlas_v5"
-SITE = REPO / "standalone_reports"
-TEMPLATES = REPO / "site" / "templates"
+SITE = REPO / "site_v6" / "served"   # the pages of version 6 and the archived pages beside them, kept exactly as they were served
+TEMPLATES = REPO / "site_v6" / "templates"
 FACTS_FILE = ATLAS / "site_facts_v5.json"
 EXPLORER = "CDG_v5_treatment_hypothesis_explorer.html"
 EXPLORER_V6 = "CDG_v6_drug_repurposing_explorer.html"
@@ -37,7 +37,7 @@ EM_DASH = chr(0x2014)
 MACHINE_PATHS = ("/" + "Users/", "/" + "home/")                       # written in two parts: scripts/check_hygiene.sh refuses a machine path in a code file
 
 sys.path.insert(0, str(ATLAS))
-sys.path.insert(0, str(REPO / "site"))
+sys.path.insert(0, str(REPO / "site_v6"))
 import build_site as B  # noqa: E402
 import render_explorer_v5 as R  # noqa: E402
 import write_site_facts_v5 as W  # noqa: E402
@@ -114,7 +114,7 @@ def explorer() -> str:
 # ---------------------------------------------------------------------------------------------------------------------------------- the facts
 def test_the_site_facts_of_version_5_are_what_the_writer_makes_from_the_tables():
     built = W.build()
-    assert json.loads(read(FACTS_FILE)) == built, "run: bash scripts/copy_v5_pages.sh (it rewrites the facts first)"
+    assert json.loads(read(FACTS_FILE)) == built, "run: bash site_v6/scripts/copy_v5_pages.sh (it rewrites the facts first)"
     assert read(FACTS_FILE) == json.dumps(built, indent=2, sort_keys=True, ensure_ascii=True) + "\n", "the file is written by io_v5.write_json: the same facts give the same bytes"
 
 
@@ -396,9 +396,9 @@ def test_the_visible_text_of_the_explorer_uses_plain_words(explorer):
     assert not jargon_in(drawn), jargon_in(drawn)       # the name of the ranking model ("K1") is not a word that a reader needs: the views say "the primary model"
     assert EM_DASH not in explorer and not any(path in explorer for path in MACHINE_PATHS)
     # the browser check of every view includes all underscored columns of version 5 alongside version 6
-    qa = read(REPO / "site" / "qa" / "check_site_pages.mjs")
+    qa = read(REPO / "site_v6" / "qa" / "check_site_pages.mjs")
     listed = re.search(r"const COLUMN_NAMES = \[(.*?)\];", qa, re.S)
-    assert listed and {c for c in COLUMN_NAMES if c != "e_level"} <= set(re.findall(r"'([^']+)'", listed.group(1))), "site/qa/check_site_pages.mjs must include the columns of the v5 tables that have an underscore"
+    assert listed and {c for c in COLUMN_NAMES if c != "e_level"} <= set(re.findall(r"'([^']+)'", listed.group(1))), "site_v6/qa/check_site_pages.mjs must include the columns of the v5 tables that have an underscore"
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- links
@@ -494,26 +494,15 @@ def test_nothing_is_loaded_from_outside_and_links_leave_only_for_the_allowed_hos
         assert "noopener" in tag, tag
 
 
-# ---------------------------------------------------------------------------------------------------------------------------------- what is served
-def test_the_routes_of_vercel_json_point_at_files_that_exist():
-    config = json.loads(read(REPO / "vercel.json"))
-    routes = {r["source"]: r["destination"] for r in config["rewrites"]}
-    assert routes == {
-        "/explorer": "/" + EXPLORER_V6, "/drugs": "/" + EXPLORER_V6, "/v6": "/" + EXPLORER_V6,
-        "/deck": "/CDG_v6_results_deck.html", "/deck-v6": "/CDG_v6_results_deck.html",
-        "/v5": "/" + EXPLORER, "/v4": "/" + EXPLORER_V4,
-        "/progression": "/CDG_progression.html", "/atlas": "/CDG_treatment_hypothesis_atlas.html", "/deck-v3": "/CDG_results_review.html",
-    }
-    for destination in routes.values():
-        assert (SITE / destination.lstrip("/")).is_file(), destination
-    assert config["outputDirectory"] == "standalone_reports" and (SITE / "index.html").is_file()
-    headers = {h["key"]: h["value"] for block in config["headers"] for h in block["headers"]}
-    assert headers["X-Robots-Tag"] == "noindex, nofollow" and headers["X-Content-Type-Options"] == "nosniff" and "Referrer-Policy" in headers and "X-Frame-Options" in headers
+# ---------------------------------------------------------------------------------------------------------------------------------- what was served
+# `test_the_routes_of_vercel_json_point_at_files_that_exist` asked that /explorer, /drugs, /v6, /deck, /deck-v6, /v5, /v4, /progression, /atlas and /deck-v3 open the pages of this folder.
+# The public site now serves the latest version only and sends those addresses to it, so the question belongs to the live site and is asked by `site/tests/test_site.py`
+# (KNOWN_DEFECTS.md, "Changes made on 7 Dec 2026"). The pages themselves are still checked here, byte for byte, below.
 
 
 @pytest.mark.parametrize("name", TABLES)
 def test_the_tables_in_standalone_reports_are_byte_for_byte_those_of_the_atlas_folder(name):
-    assert (SITE / name).read_bytes() == (ATLAS / name).read_bytes(), f"{name}: run bash scripts/copy_v5_pages.sh"
+    assert (SITE / name).read_bytes() == (ATLAS / name).read_bytes(), f"{name}: run bash site_v6/scripts/copy_v5_pages.sh"
 
 
 def facts_epoch() -> str:
@@ -526,7 +515,7 @@ def test_the_explorer_in_standalone_reports_is_what_the_renderer_makes_from_the_
     env = {**os.environ, "SOURCE_DATE_EPOCH": facts_epoch()}
     done = subprocess.run([sys.executable, "-I", str(ATLAS / "render_explorer_v5.py"), "--tables", str(ATLAS), "--out", str(tmp_path), "--site-links"], capture_output=True, text=True, env=env, cwd=REPO)
     assert done.returncode == 0, done.stdout + done.stderr
-    assert (tmp_path / EXPLORER).read_bytes() == (SITE / EXPLORER).read_bytes(), "run: bash scripts/copy_v5_pages.sh"
+    assert (tmp_path / EXPLORER).read_bytes() == (SITE / EXPLORER).read_bytes(), "run: bash site_v6/scripts/copy_v5_pages.sh"
     for name in TABLES:
         assert (tmp_path / name).read_bytes() == (SITE / name).read_bytes() == (ATLAS / name).read_bytes(), name
     page = read(SITE / EXPLORER)
@@ -552,39 +541,40 @@ def test_the_archived_explorer_of_version_4_carries_its_banner_in_the_copy_that_
 
 
 def test_the_copy_script_is_one_command_that_writes_the_facts_then_the_explorer_then_the_two_pages():
-    path = REPO / "scripts" / "copy_v5_pages.sh"
+    path = REPO / "site_v6" / "scripts" / "copy_v5_pages.sh"
     script = read(path)
     assert os.access(path, os.X_OK) and "set -euo pipefail" in script
     commands = [line for line in script.splitlines() if line.strip() and not line.lstrip().startswith("#")]
     order = [next(i for i, line in enumerate(commands) if word in line) for word in ("write_site_facts_v5.py", "render_explorer_v5.py", "build_site.py")]
     assert order == sorted(order) and len(set(order)) == 3, "the facts first, then the explorer, then the two pages that are built from the facts"
-    assert "--out standalone_reports" in script and "--site-links" in script and "--tables repurposing_v5/atlas_v5" in script and "SOURCE_DATE_EPOCH" in script
+    assert "--out site_v6/served" in script and "--site-links" in script and "--tables repurposing_v5/atlas_v5" in script and "SOURCE_DATE_EPOCH" in script
     assert EM_DASH not in script and not any(path in script for path in MACHINE_PATHS)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- the documents of the repository
 def test_the_root_readme_and_the_agent_instructions_keep_the_rules_of_version_5():
-    readme, agents = read(REPO / "README.md"), read(REPO / "AGENTS.md")
-    for text in (readme, agents):
+    """Every rule that keeps version 5 reproducible is written where a reader and a coding agent will meet it, which is `ARCHIVES.md`.
+
+    This test used to read the rules from `README.md` and `AGENTS.md`, and to require of them that the landing page shows version 6 and that /explorer, /drugs, /v6, /v5, /v4 and /progression
+    are listed. Those sentences describe the site that is served, which changes with every release and no longer belongs to this package; `site/tests/test_site.py` asks about it instead
+    (KNOWN_DEFECTS.md, "Changes made on 7 Dec 2026"). The rules of version 5 below are unchanged, and `ARCHIVES.md` is now where they live.
+    """
+    archives = read(REPO / "ARCHIVES.md")
+    for text in (archives, read(REPO / "README.md"), read(REPO / "AGENTS.md")):
         assert EM_DASH not in text and not any(path in text for path in MACHINE_PATHS)
-    assert "**Latest version:** version 6" in readme and "repurposing_v5/" in readme and "archive" in readme.lower()
-    for route in ("/explorer", "/drugs", "/v6", "/v5", "/v4", "/progression", "scripts/copy_v5_pages.sh"):
-        assert route in readme, route
-    assert "non-commercial research use only" in readme.lower() and "not blind" in readme and "never a clinical recommendation" in readme
-    for rule in ("BLOCK_D_SCORED_V5.json", "never scored again", "used, not blind", "checked record", "`python -I` ignores `PYTHONHASHSEED`", "CDG_V5_WORK", "PROTOCOL_FROZEN_V5.json", "POST_FREEZE_LOG_V5.md"):
-        assert rule in readme, f"the root README does not carry the rule: {rule}"
-    flat_agents = flat(agents)
-    for rule in ("`repurposing_v6/` is the latest version", "`repurposing_v5/`, `repurposing_v4/` and `repurposing_v3/` are archives", "BLOCK_D_SCORED_V5.json", "never rebuild or re-score", "used, not blind",
-                 "No citation is written from memory", "`python -I` ignores `PYTHONHASHSEED`", "CDG_V5_WORK", "PROTOCOL_FROZEN_V5.json", "POST_FREEZE_LOG_V5.md", "scripts/copy_v5_pages.sh"):
-        assert rule in flat_agents, f"AGENTS.md does not carry the rule: {rule}"
-    for path in (REPO / "README.md", REPO / "AGENTS.md"):
+    flat_archives = flat(archives)
+    for rule in ("BLOCK_D_SCORED_V5.json", "never scored again", "never rebuild or re-score", "used, not blind", "checked record", "No citation is written from memory",
+                 "`python -I` ignores `PYTHONHASHSEED`", "CDG_V5_WORK", "PROTOCOL_FROZEN_V5.json", "POST_FREEZE_LOG_V5.md", "site_v6/scripts/copy_v5_pages.sh"):
+        assert rule in flat_archives, f"ARCHIVES.md does not carry the rule: {rule}"
+    assert "repurposing_v5/" in flat_archives and "archive" in flat_archives.lower()
+    for path in (REPO / "ARCHIVES.md", REPO / "README.md", REPO / "AGENTS.md"):
         for target in re.findall(r"\]\(([^)#:]+)\)", read(path)):
             assert (REPO / target).exists(), f"{path.name} links to {target}"
 
 
 def test_the_files_of_the_pages_hold_no_em_dash_and_no_path_of_a_machine():
-    for path in (ATLAS / "write_site_facts_v5.py", ATLAS / "site_facts_v5.json", REPO / "site" / "build_site.py", REPO / "site" / "qa" / "check_site_pages.mjs", TEMPLATES / "index_template.html",
-                 TEMPLATES / "progression_template.html", REPO / "scripts" / "copy_v5_pages.sh", Path(__file__)):
+    for path in (ATLAS / "write_site_facts_v5.py", ATLAS / "site_facts_v5.json", REPO / "site_v6" / "build_site.py", REPO / "site_v6" / "qa" / "check_site_pages.mjs", TEMPLATES / "index_template.html",
+                 TEMPLATES / "progression_template.html", REPO / "site_v6" / "scripts" / "copy_v5_pages.sh", Path(__file__)):
         text = read(path)
         assert EM_DASH not in text, path.name
         assert not any(machine in text for machine in MACHINE_PATHS), path.name
