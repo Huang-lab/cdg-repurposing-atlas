@@ -1,0 +1,548 @@
+{
+  "benchmark": {
+    "answer_key": {
+      "answers": 1209,
+      "by_block": {
+        "block_b": 312,
+        "block_c": 57,
+        "block_d": 36,
+        "development": 804
+      },
+      "disease_groups": {
+        "drug": 101,
+        "nutrient": 107
+      },
+      "genes": {
+        "drug": 140,
+        "nutrient": 183
+      },
+      "harmful_or_failed": {
+        "drug": 142,
+        "nutrient": 140
+      },
+      "known_treatments": {
+        "drug": 259,
+        "nutrient": 352
+      },
+      "named_but_not_in_the_catalogue": 97,
+      "particular_to_their_disease": {
+        "drug": 106,
+        "nutrient": 42
+      }
+    },
+    "blocks": {
+      "block_b": "used to judge the fixes between versions",
+      "block_c": "opened in version 4",
+      "block_d": "opened in version 5",
+      "development": "used to build the methods"
+    },
+    "limit": "Measured on other genetic diseases, never on CDG, and on lists that had all been opened before this version was designed, so every figure is an upper limit.",
+    "limits": [
+      "No answer key contains a CDG gene, so nothing measured here is about CDG itself; every figure comes from other genetic diseases.",
+      "Every list of answers had been opened before this version was designed, so every figure is an upper limit and none of it is blind.",
+      "An answer key lists what somebody has written down, so a lead that is not in it is not known to be wrong. Every share of leads that turned out right is therefore a lower bound.",
+      "Most known treatments are used by more than one disease, so a list that simply knows which treatments are common does well. That list, and not chance, is what every method is compared with."
+    ],
+    "passed": {
+      "drug": false,
+      "nutrient": false
+    },
+    "registered_test": {
+      "drug": {
+        "difference": -0.00297,
+        "p": 0.58884
+      },
+      "nutrient": {
+        "difference": 0.05776,
+        "p": 0.23418
+      }
+    }
+  },
+  "genes": {
+    "all": 198,
+    "limit": "A lead is a hypothesis for a laboratory, not a treatment, and a gene having one says nothing about whether it works.",
+    "with_a_drug_lead": 162,
+    "with_a_nutrient_lead": 176,
+    "with_a_published_record": 77,
+    "with_anything": 190,
+    "with_nothing": 8
+  },
+  "leads": {
+    "all": 9546,
+    "drug": 8828,
+    "limit": "A lead is a hypothesis for a laboratory, not a treatment, and a gene having one says nothing about whether it works.",
+    "nutrient": 718,
+    "published_records": 55,
+    "removed_by_a_rule": 507,
+    "shown_first": 1169
+  },
+  "methods": {
+    "all": 5,
+    "cards": [
+      {
+        "by_track": {
+          "drug": {
+            "disease_groups": 101,
+            "genes_tested": 140,
+            "genes_with_a_lead": 1,
+            "genes_with_one_in_the_first_ten": 0,
+            "genes_with_such_a_treatment": 71,
+            "harmful_pairs": 142,
+            "harmful_pairs_shown": 0,
+            "known_treatments": 259,
+            "leads_shown": 1,
+            "leads_that_are_known_treatments": 0,
+            "share_by_chance": 0.00571,
+            "share_for_the_common_treatments": 0.2788,
+            "share_high": 0.0,
+            "share_low": 0.0,
+            "share_of_genes": 0.0,
+            "treatments_no_other_disease_uses": 0
+          },
+          "nutrient": {
+            "disease_groups": 107,
+            "genes_tested": 183,
+            "genes_with_a_lead": 166,
+            "genes_with_one_in_the_first_ten": 47,
+            "genes_with_such_a_treatment": 40,
+            "harmful_pairs": 140,
+            "harmful_pairs_shown": 5,
+            "known_treatments": 352,
+            "leads_shown": 809,
+            "leads_that_are_known_treatments": 51,
+            "share_by_chance": 0.0183,
+            "share_for_the_common_treatments": 0.5043,
+            "share_high": 0.3478,
+            "share_low": 0.1799,
+            "share_of_genes": 0.3144,
+            "treatments_no_other_disease_uses": 7
+          }
+        },
+        "can_be_tested": true,
+        "kinds_of_lead": [
+          {
+            "about_one_in": 6,
+            "disease_groups": 45,
+            "enough_to_tell": true,
+            "estimate": 0.16592,
+            "grade": "S1",
+            "known_treatments_among_them": 15,
+            "leads": 86,
+            "low": 0.09422,
+            "means": "what the gene's own reaction makes, or something it carries"
+          },
+          {
+            "about_one_in": 12,
+            "disease_groups": 105,
+            "enough_to_tell": true,
+            "estimate": 0.08358,
+            "grade": "S2",
+            "known_treatments_among_them": 31,
+            "leads": 372,
+            "low": 0.05525,
+            "means": "a cofactor the gene needs in order to work at all"
+          },
+          {
+            "about_one_in": 6,
+            "disease_groups": 1,
+            "enough_to_tell": false,
+            "estimate": 0.17529,
+            "grade": "S3",
+            "known_treatments_among_them": 1,
+            "leads": 1,
+            "low": null,
+            "means": "something that would raise a substrate a weakened enzyme is struggling to bind"
+          },
+          {
+            "about_one_in": 18,
+            "disease_groups": 44,
+            "enough_to_tell": true,
+            "estimate": 0.05679,
+            "grade": "S4",
+            "known_treatments_among_them": 6,
+            "leads": 112,
+            "low": 0.01187,
+            "means": "something that takes part in a small pathway the gene is in"
+          }
+        ],
+        "label": "tested",
+        "label_says": "has a track record",
+        "method": "supply",
+        "of_cdg_genes": 198,
+        "speaks_for_cdg_genes": 145,
+        "what_it_does": "Gives the cell what the broken step would have made: the product of its reaction, a cofactor it needs, or something it carries.",
+        "why_not": ""
+      },
+      {
+        "by_track": {
+          "drug": {
+            "disease_groups": 101,
+            "genes_tested": 140,
+            "genes_with_a_lead": 0,
+            "genes_with_one_in_the_first_ten": 0,
+            "genes_with_such_a_treatment": 71,
+            "harmful_pairs": 142,
+            "harmful_pairs_shown": 0,
+            "known_treatments": 259,
+            "leads_shown": 0,
+            "leads_that_are_known_treatments": 0,
+            "share_by_chance": 0.00571,
+            "share_for_the_common_treatments": 0.2788,
+            "share_high": 0.0,
+            "share_low": 0.0,
+            "share_of_genes": 0.0,
+            "treatments_no_other_disease_uses": 0
+          },
+          "nutrient": {
+            "disease_groups": 107,
+            "genes_tested": 183,
+            "genes_with_a_lead": 19,
+            "genes_with_one_in_the_first_ten": 9,
+            "genes_with_such_a_treatment": 40,
+            "harmful_pairs": 140,
+            "harmful_pairs_shown": 0,
+            "known_treatments": 352,
+            "leads_shown": 62,
+            "leads_that_are_known_treatments": 9,
+            "share_by_chance": 0.0183,
+            "share_for_the_common_treatments": 0.5043,
+            "share_high": 0.1094,
+            "share_low": 0.0061,
+            "share_of_genes": 0.0385,
+            "treatments_no_other_disease_uses": 2
+          }
+        },
+        "can_be_tested": true,
+        "kinds_of_lead": [
+          {
+            "about_one_in": 4,
+            "disease_groups": 13,
+            "enough_to_tell": true,
+            "estimate": 0.24291,
+            "grade": "B1",
+            "known_treatments_among_them": 9,
+            "leads": 36,
+            "low": 0.10855,
+            "means": "feeds a route that reaches the whole of what the blocked step would have made"
+          },
+          {
+            "about_one_in": 6,
+            "disease_groups": 2,
+            "enough_to_tell": false,
+            "estimate": 0.1587,
+            "grade": "B2",
+            "known_treatments_among_them": 1,
+            "leads": 10,
+            "low": null,
+            "means": "feeds a route that reaches part of it"
+          }
+        ],
+        "label": "tested",
+        "label_says": "has a track record",
+        "method": "bypass",
+        "of_cdg_genes": 198,
+        "speaks_for_cdg_genes": 10,
+        "what_it_does": "Feeds a route around the blocked step, so the cell reaches the same end another way.",
+        "why_not": ""
+      },
+      {
+        "by_track": {
+          "drug": {
+            "disease_groups": 101,
+            "genes_tested": 140,
+            "genes_with_a_lead": 0,
+            "genes_with_one_in_the_first_ten": 0,
+            "genes_with_such_a_treatment": 71,
+            "harmful_pairs": 142,
+            "harmful_pairs_shown": 0,
+            "known_treatments": 259,
+            "leads_shown": 0,
+            "leads_that_are_known_treatments": 0,
+            "share_by_chance": 0.00571,
+            "share_for_the_common_treatments": 0.2788,
+            "share_high": 0.0,
+            "share_low": 0.0,
+            "share_of_genes": 0.0,
+            "treatments_no_other_disease_uses": 0
+          },
+          "nutrient": {
+            "disease_groups": 107,
+            "genes_tested": 183,
+            "genes_with_a_lead": 0,
+            "genes_with_one_in_the_first_ten": 0,
+            "genes_with_such_a_treatment": 40,
+            "harmful_pairs": 140,
+            "harmful_pairs_shown": 0,
+            "known_treatments": 352,
+            "leads_shown": 0,
+            "leads_that_are_known_treatments": 0,
+            "share_by_chance": 0.0183,
+            "share_for_the_common_treatments": 0.5043,
+            "share_high": 0.0,
+            "share_low": 0.0,
+            "share_of_genes": 0.0,
+            "treatments_no_other_disease_uses": 0
+          }
+        },
+        "can_be_tested": false,
+        "kinds_of_lead": [
+          {
+            "about_one_in": null,
+            "disease_groups": 0,
+            "enough_to_tell": false,
+            "grade": "D1",
+            "known_treatments_among_them": 0,
+            "leads": 0,
+            "means": "the gene carries the donor into the compartment where it is used"
+          },
+          {
+            "about_one_in": null,
+            "disease_groups": 0,
+            "enough_to_tell": false,
+            "grade": "D2",
+            "known_treatments_among_them": 0,
+            "leads": 0,
+            "means": "the gene is a transferase that uses the donor"
+          }
+        ],
+        "label": "untestable",
+        "label_says": "cannot be tested here",
+        "method": "donor",
+        "of_cdg_genes": 198,
+        "speaks_for_cdg_genes": 28,
+        "what_it_does": "Raises the sugar donor that a weakened transferase or carrier is short of, so the enzyme that is left can work harder.",
+        "why_not": "the table this method reads was built for the 198 CDG genes and for no others, so there is no other disease to test it on"
+      },
+      {
+        "by_track": {
+          "drug": {
+            "disease_groups": 101,
+            "genes_tested": 140,
+            "genes_with_a_lead": 64,
+            "genes_with_one_in_the_first_ten": 38,
+            "genes_with_such_a_treatment": 71,
+            "harmful_pairs": 142,
+            "harmful_pairs_shown": 0,
+            "known_treatments": 259,
+            "leads_shown": 247,
+            "leads_that_are_known_treatments": 58,
+            "share_by_chance": 0.00571,
+            "share_for_the_common_treatments": 0.2788,
+            "share_high": 0.3651,
+            "share_low": 0.1875,
+            "share_of_genes": 0.3047,
+            "treatments_no_other_disease_uses": 0
+          },
+          "nutrient": {
+            "disease_groups": 107,
+            "genes_tested": 183,
+            "genes_with_a_lead": 106,
+            "genes_with_one_in_the_first_ten": 63,
+            "genes_with_such_a_treatment": 40,
+            "harmful_pairs": 140,
+            "harmful_pairs_shown": 17,
+            "known_treatments": 352,
+            "leads_shown": 585,
+            "leads_that_are_known_treatments": 116,
+            "share_by_chance": 0.0183,
+            "share_for_the_common_treatments": 0.5043,
+            "share_high": 0.4437,
+            "share_low": 0.2553,
+            "share_of_genes": 0.3918,
+            "treatments_no_other_disease_uses": 0
+          }
+        },
+        "can_be_tested": true,
+        "kinds_of_lead": [
+          {
+            "about_one_in": 4,
+            "disease_groups": 28,
+            "enough_to_tell": true,
+            "estimate": 0.26431,
+            "grade": "R1",
+            "known_treatments_among_them": 17,
+            "leads": 66,
+            "low": 0.15207,
+            "means": "established for a gene in the same complex, or one that runs the same reaction"
+          },
+          {
+            "about_one_in": 3,
+            "disease_groups": 79,
+            "enough_to_tell": true,
+            "estimate": 0.35835,
+            "grade": "R2",
+            "known_treatments_among_them": 108,
+            "leads": 300,
+            "low": 0.30568,
+            "means": "established for a gene that shares a specific metabolite"
+          },
+          {
+            "about_one_in": 4,
+            "disease_groups": 49,
+            "enough_to_tell": true,
+            "estimate": 0.23325,
+            "grade": "R3",
+            "known_treatments_among_them": 34,
+            "leads": 149,
+            "low": 0.1608,
+            "means": "established for a gene on the same short pathway"
+          }
+        ],
+        "label": "tested",
+        "label_says": "has a track record",
+        "method": "borrowed",
+        "of_cdg_genes": 198,
+        "speaks_for_cdg_genes": 103,
+        "what_it_does": "Takes a treatment that is established for a gene close by: a partner in the same complex, one running the same reaction, or one on the same short pathway.",
+        "why_not": ""
+      },
+      {
+        "by_track": {
+          "drug": {
+            "disease_groups": 101,
+            "genes_tested": 140,
+            "genes_with_a_lead": 123,
+            "genes_with_one_in_the_first_ten": 1,
+            "genes_with_such_a_treatment": 71,
+            "harmful_pairs": 142,
+            "harmful_pairs_shown": 1,
+            "known_treatments": 259,
+            "leads_shown": 986,
+            "leads_that_are_known_treatments": 1,
+            "share_by_chance": 0.00571,
+            "share_for_the_common_treatments": 0.2788,
+            "share_high": 0.0238,
+            "share_low": 0.0,
+            "share_of_genes": 0.0096,
+            "treatments_no_other_disease_uses": 1
+          },
+          "nutrient": {
+            "disease_groups": 107,
+            "genes_tested": 183,
+            "genes_with_a_lead": 86,
+            "genes_with_one_in_the_first_ten": 2,
+            "genes_with_such_a_treatment": 40,
+            "harmful_pairs": 140,
+            "harmful_pairs_shown": 0,
+            "known_treatments": 352,
+            "leads_shown": 338,
+            "leads_that_are_known_treatments": 2,
+            "share_by_chance": 0.0183,
+            "share_for_the_common_treatments": 0.5043,
+            "share_high": 0.0299,
+            "share_low": 0.0,
+            "share_of_genes": 0.0171,
+            "treatments_no_other_disease_uses": 1
+          }
+        },
+        "can_be_tested": true,
+        "kinds_of_lead": [
+          {
+            "about_one_in": 103,
+            "disease_groups": 6,
+            "enough_to_tell": false,
+            "estimate": 0.00974,
+            "grade": "T1",
+            "known_treatments_among_them": 0,
+            "leads": 6,
+            "low": null,
+            "means": "raises the gene itself, and two sources of cell-line measurements agree"
+          },
+          {
+            "about_one_in": 62,
+            "disease_groups": 119,
+            "enough_to_tell": true,
+            "estimate": 0.01615,
+            "grade": "T2",
+            "known_treatments_among_them": 7,
+            "leads": 433,
+            "low": 0.00429,
+            "means": "raises the gene itself, on one source of cell-line measurements"
+          },
+          {
+            "about_one_in": 62,
+            "disease_groups": 56,
+            "enough_to_tell": true,
+            "estimate": 0.01623,
+            "grade": "T3",
+            "known_treatments_among_them": 4,
+            "leads": 246,
+            "low": 0.00046,
+            "means": "raises a gene that can stand in for the broken one"
+          },
+          {
+            "about_one_in": 199,
+            "disease_groups": 6,
+            "enough_to_tell": false,
+            "estimate": 0.00503,
+            "grade": "T4",
+            "known_treatments_among_them": 0,
+            "leads": 21,
+            "low": null,
+            "means": "raises a gene that partly covers for the broken one"
+          }
+        ],
+        "label": "weak",
+        "label_says": "has a weak track record",
+        "method": "transcription",
+        "of_cdg_genes": 198,
+        "speaks_for_cdg_genes": 146,
+        "what_it_does": "Raises the amount of the broken gene in cells, or of a gene that can cover for it, using measurements made in cancer cell lines.",
+        "why_not": ""
+      }
+    ],
+    "limit": "Counted on leads for other genetic diseases with the disease being asked about held out, and stated as at least, because an answer key lists only what somebody wrote down.",
+    "that_cannot_be_tested": 1,
+    "with_a_track_record": 3,
+    "with_a_weak_record": 1
+  },
+  "release": {
+    "comment": "The one place a release number or a date is typed. Every document, page, slide and table takes them from here through the facts file, so no number is written twice.",
+    "date": "7 December 2026",
+    "name": "version 7",
+    "source_date_epoch": 1796601600,
+    "status": "in preparation",
+    "terms": "For non-commercial research use only. Every row is a hypothesis for laboratory evaluation and never a clinical recommendation, dose, or treatment guideline.",
+    "version": 7
+  },
+  "rules": {
+    "all": 19,
+    "limit": "A candidate is removed only for harm, for a known artefact of the reasoning, or because nobody can obtain the thing; everything else is shown one grade down.",
+    "removals_by_rule": {
+      "artefact.borrowed_record": 6,
+      "artefact.leaving_group": 17,
+      "artefact.product_of_a_degrading_enzyme": 61,
+      "harm.already_tried_or_to_be_avoided": 17,
+      "harm.chemotherapy": 44,
+      "harm.makes_the_block_worse": 16,
+      "unobtainable.not_a_human_medicine": 184,
+      "unobtainable.not_a_supplement": 162
+    },
+    "that_lower": 6,
+    "that_mark": 2,
+    "that_remove": 11,
+    "written_after_seeing_a_known_answer": 8
+  },
+  "safeguards": {
+    "a_method_could_have_proposed": 44,
+    "genes": 27,
+    "limit": "A pair recorded as tried without benefit, harmful or to be avoided is never proposed; not being on that list does not mean a thing is safe.",
+    "pairs": 55
+  },
+  "shown_first_by_method": {
+    "borrowed": 236,
+    "bypass": 17,
+    "donor": 25,
+    "supply": 303,
+    "transcription": 533
+  },
+  "tables": [
+    "approved_drug_leads.csv",
+    "evidence_sources.csv",
+    "gene_summary.csv",
+    "method_report_card.csv",
+    "nutrient_leads.csv",
+    "rule_register.csv",
+    "tried_or_avoid.csv"
+  ]
+}

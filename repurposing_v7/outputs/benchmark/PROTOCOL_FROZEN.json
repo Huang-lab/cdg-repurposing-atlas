@@ -1,0 +1,89 @@
+{
+  "commit": "a4d1adc5100ed52c03f5ba12695b2cb36af05a26",
+  "files": 33,
+  "nothing_was_uncommitted": true,
+  "sha256": {
+    "PROTOCOL.md": "8b0710bc8d72d911645e5e1dc852094db105ffc8ca8053e8a5580f0748f406d1",
+    "inputs/INPUTS_MANIFEST.json": "0e6ac6769ecd5e301a71aaa26fb7e8cb6848acaaaa566dd657ebc9a7014f9b82",
+    "outputs/engines/candidates.csv.gz": "cdb95b0133df08db51f30c11349358420477d99eb219da840eefbe58a00e1194",
+    "outputs/engines/coverage.json": "b9214b0ac2250ca2e958df9073441cd56a93a70429a9cf5cbe791a2d0b11ea55",
+    "outputs/rank/leads.csv.gz": "bd31c6663423810b01f8dcefa0285648f1b1c14ce2d7a0ad137e34ff4dd1f07f",
+    "outputs/rank/removed.csv.gz": "8b9107ca9717415396824e08e19007641d044f8e41f059101a293e238774b554",
+    "outputs/rank/rule_register.csv": "88e85d5288a97e662b9d00e10a000cdb44a0e49df101ab1ad91737b75a6b24c1",
+    "outputs/rank/summary.json": "97186bd7fcf1669db89bfa7f48b9a256f940fc4f3b4a85b26bf2c95d00d4bb53",
+    "release.json": "2bce56cd653df2c16132d26fe51c33939aef202780a4a4e9ae9653262005ce6e",
+    "rp7/__init__.py": "2ba1f74830dd8c827b75525eead9d1d815b8f3e012d5d3dbbeded1d6da15898b",
+    "rp7/benchmark/__init__.py": "0435507e081111175ca7100e3a742808cee875ea7b3264049a2e59316809639c",
+    "rp7/benchmark/freeze.py": "804480af3ae58868daafd12cea09e9bac40ac44228d3c1b578caf3f0f4f977cd",
+    "rp7/benchmark/score.py": "8ff7cfe3c262da9916d3041c13b0718b776d843dadf09f0028127322987db049",
+    "rp7/benchmark/truth.py": "107e003f92274e9ecd1e8493054fdca2c8547b94ed730dca5b6487200ec76f01",
+    "rp7/candidates.py": "4d81c7debff3d1e81640d6ca2bf5815ffe2e0e9848a7f5c52fc13b87b76e959a",
+    "rp7/curation.py": "5d1693b3929cc883da571b3b2ff9e82fae5d7002a3296422e7f480074985585f",
+    "rp7/engines/__init__.py": "b6687c7698b7b23d10250c5562b05ab7c922cdf9ca55c65bbba4ca2b7966060a",
+    "rp7/engines/borrowed.py": "0fe6895c57134fd099d71cc642ba372e9ee3cbbedd44b07629654807a0b2ecd5",
+    "rp7/engines/bypass.py": "693c8e4d6c77f7278f28d21183599dafe309680fbedb7053aa9e6dc7865e3e71",
+    "rp7/engines/donor.py": "4dc89b876b0dc3918e481080433291d2a006c98c48173e9a65311c80a485736f",
+    "rp7/engines/supply.py": "773e61abb14e1f81167579a7869e35bb60618e7516344fed88ab53300d8a32b5",
+    "rp7/engines/transcription.py": "85682ea7b621c8c24fc4f5dd0cdb70c75bf0a7f258b32e18f4a2262283a8649c",
+    "rp7/humangem.py": "b5946c299ca3f0db35a5f044a67e66fa362c0d875b7cd13aca99b8ce05dc0e49",
+    "rp7/inputs.py": "5ed2fffdbee02ce10ab2631a4a2a5c43bdf7664d56d9655d4dcb600febdec80f",
+    "rp7/io.py": "b81a167ee5540790a0608e2145dd4eaddcd5dc0f4c6c0851fe8a5bd8a1a9f72f",
+    "rp7/known.py": "c0635c9185b25a04dc67504e01911cb8a0d7f22452c2ba46e1bfc29643737040",
+    "rp7/library.py": "d453aff7ab5e701c0de8bca1b5fde911e1b24e00cb26849e13f067a226da4f5d",
+    "rp7/nominate.py": "50da362a950fe29eafd4463697e477418209455fe0bed85f004af8da5fdf95bb",
+    "rp7/paths.py": "5a1e62698699681c9d8ea5248339eb559b27e5587780eb6bfd39e0cd2bd820d7",
+    "rp7/relations.py": "685468e3a151e6d41f583e6414e7b63384f051ffa57ac6289959aa3a8dde07ae",
+    "rp7/rules.py": "f3531d7134ff1d24dcb28dff6ccf3a00123c62dea9b38b9b2ea5034b9c8bf0a1",
+    "rp7/stages.py": "db70e338cf4c467fbcee1c68488d34394fab57e639620fac53fd82c0b8bf5e05",
+    "rp7/universe.py": "bbeb242a53f3d41287b0b8b5ad1228e14ce15a95590b86f18701dd85c8780e3a"
+  },
+  "sha256_of_the_record": "0a6445b48de2cebcd1d333ce9ffb044f171eea79ca37e921caf632c7f0b2544d",
+  "what_is_frozen": {
+    "the code": [
+      "rp7/__init__.py",
+      "rp7/benchmark/__init__.py",
+      "rp7/benchmark/freeze.py",
+      "rp7/benchmark/score.py",
+      "rp7/benchmark/truth.py",
+      "rp7/candidates.py",
+      "rp7/curation.py",
+      "rp7/engines/__init__.py",
+      "rp7/engines/borrowed.py",
+      "rp7/engines/bypass.py",
+      "rp7/engines/donor.py",
+      "rp7/engines/supply.py",
+      "rp7/engines/transcription.py",
+      "rp7/humangem.py",
+      "rp7/inputs.py",
+      "rp7/io.py",
+      "rp7/known.py",
+      "rp7/library.py",
+      "rp7/nominate.py",
+      "rp7/paths.py",
+      "rp7/relations.py",
+      "rp7/rules.py",
+      "rp7/stages.py",
+      "rp7/universe.py"
+    ],
+    "the protocol": [
+      "PROTOCOL.md"
+    ],
+    "the release": [
+      "release.json"
+    ],
+    "what is nominated": [
+      "outputs/rank/leads.csv.gz",
+      "outputs/rank/removed.csv.gz",
+      "outputs/rank/rule_register.csv",
+      "outputs/rank/summary.json"
+    ],
+    "what the methods proposed": [
+      "outputs/engines/candidates.csv.gz",
+      "outputs/engines/coverage.json"
+    ],
+    "what the package reads": [
+      "inputs/INPUTS_MANIFEST.json"
+    ]
+  },
+  "when": "2026-12-07T22:21:57Z"
+}
