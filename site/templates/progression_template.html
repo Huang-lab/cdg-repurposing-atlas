@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Project progression of the CDG treatment hypothesis program: timeline from Stage 1 to Version 5, what changed from Version 4 to Version 5, the one blind test, side-by-side comparison of Version 3 and Version 4, audit corrections, and the archive of earlier versions. For non-commercial research use only.">
+<meta name="description" content="Project progression of the CDG treatment hypothesis program: timeline from Stage 1 to Version 6, what changed from Version 5 and Version 4 to Version 6, the Version 5 blind test, side-by-side comparison of Version 3 and Version 4, audit corrections, and the archive of earlier versions. For non-commercial research use only.">
 <title>CDG Repurposing Program: Project Progression</title>
 <style>
 /*FONTS*/
@@ -146,18 +146,20 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
   <header class="top">
     <div class="top-links">
       <a href="index.html">&larr; Home</a>
-      <a href="CDG_v5_treatment_hypothesis_explorer.html">Open the latest explorer (version 5) &rarr;</a>
+      <a href="CDG_v6_drug_repurposing_explorer.html">Open the latest explorer (version 6) &rarr;</a>
+      <a href="CDG_v6_results_deck.html">Open version 6 slide deck &rarr;</a>
       <span class="sp"></span>
       <button type="button" id="btn-theme" aria-label="Toggle dark mode">Dark / light</button>
     </div>
     <h1>Project Progression &amp; Version History</h1>
-    <p class="lede">How the CDG treatment-hypothesis program evolved from initial exploration through frozen benchmarks to the latest release (version 5), what the check of version 4 found, what version 5 changed and what that did to the results, the one blind test, what independent reviews corrected, and where to find the archived earlier versions.</p>
-    <div class="banner" role="note"><b>Non-Commercial Research Use Only.</b> This page records how the project changed over time. To look up CDG genes or read the current results, use the <a href="CDG_v5_treatment_hypothesis_explorer.html">latest explorer (version 5)</a>. Every lead in every version is a hypothesis for bench testing, never medical advice.</div>
+    <p class="lede">How the CDG treatment-hypothesis program evolved from initial exploration through frozen benchmarks to the latest release (version 6), how version 6 unites the two-track breadth of version 4 with the source verification and safety rigor of version 5, what the earlier blind test showed, what independent reviews corrected, and where to open the archived versions 5, 4 and 3.</p>
+    <div class="banner" role="note"><b>Non-Commercial Research Use Only.</b> This page records how the project changed over time. To look up CDG genes or read the current results, use the <a href="CDG_v6_drug_repurposing_explorer.html">latest explorer (version 6)</a>. Every lead in every version is a hypothesis for bench testing, never medical advice.</div>
   </header>
 </div>
 <nav class="jump" aria-label="Page sections">
   <div class="wrap">
     <a href="#timeline">Timeline</a>
+    <a href="#v5-vs-v6">Version 5 to 6</a>
     <a href="#v4-vs-v5">Version 4 to 5</a>
     <a href="#blind-test">The blind test</a>
     <a href="#cdg-literature">CDG literature</a>
@@ -170,6 +172,30 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
 </nav>
 <main class="wrap" id="prog-main">
   <div class="stack" id="prog-timeline"></div>
+
+  <section class="card" id="v5-vs-v6">
+    <h2>What changed from Version 4 and Version 5 to Version 6</h2>
+    <p class="muted">Version 5 fixed citation checks, safety grades and negative-evidence tracking, yet its strict display bar left {{lists.genes_without_group3}} of the {{lists.genes}} CDG genes without any computational prediction and {{lists.genes_without_any_row}} genes completely empty. Version 5 is now deprecated and archived. Version 6 ({{v6.dates.release}}) keeps versions 3, 4 and 5 frozen as archives, repairs the underlying biochemical, target, suppressor, backup-gene and nutrient engines, restores full two-track coverage across {{v6.lists.genes_any_lead}} of the {{v6.lists.genes}} CDG genes, and adds a {{v6.deck.slides}}-slide plain-English-to-in-depth <a href="CDG_v6_results_deck.html">results deck</a>.</p>
+    <div class="cols2" style="margin-top:12px">
+      <div>
+        <h3>Bugs fixed in the computational methods</h3>
+        <ul class="clean ink">
+          <li><b>Metabolic pathway method:</b> filtered promiscuous lumped reactions in the metabolic map that had falsely linked unrelated N-glycan and O-fucose transferases to glycosphingolipid inhibitors, stopped upstream substrate-reduction rules from starving shared nucleotide-sugar donors or dolichol carriers, and excluded feeder enzymes from competing-branch shunts.</li>
+          <li><b>Target, stabilizer and suppressor methods:</b> excluded withdrawn and non-systemic drugs at the candidate source, removed pathway co-annotation links from physical-complex suppressor scoring, and restored missing gene-symbol coverage so all {{v6.benchmarks.block_c_drug_covered}} of {{v6.benchmarks.block_c_drug_covered}} Block C cases are ranked.</li>
+          <li><b>Cell-line RNA and backup-gene method:</b> restored exploratory Tier C coverage ({{v6.lists.genes_only_c}} genes rely on Tier C alone on the drug track), while restricting backup-gene transfers to functionally compensating isoenzymes that share enzyme class or pathway rather than unrelated distant family members.</li>
+          <li><b>Clean nutrients and sugar-donor loading:</b> split organic cofactors and flux bypasses from generic divalent metal keywords so known monosaccharide and nucleoside therapies (mannose for MPI, galactose for PGM1 and SLC35A2, fucose for SLC35C1, uridine for CAD) rank first naturally, removed leaving-group by-products and degradative-enzyme substrates, and restored both transporter and transferase donor-loading tiers.</li>
+        </ul>
+      </div>
+      <div>
+        <h3>What version 6 delivers and how it scored</h3>
+        <ul class="clean ink">
+          <li><b>Evidence-first two-track tables:</b> Track A provides {{v6.lists.track_a_rows}} approved-drug rows across {{v6.lists.genes_any_drug}} genes ({{v6.lists.genes_mech_or_ev_drug}} genes with Tier E, A or B support), and Track B provides {{v6.lists.track_b_rows}} clean supplementable nutrient rows across {{v6.lists.genes_nutr}} genes, with {{v6.lists.genes_cdg_evidence}} genes carrying checked CDG patient or laboratory evidence ({{v6.lists.sources_checked}} of {{v6.lists.sources_cited}} cited records verified).</li>
+          <li><b>Expanded safeguard table and S1 to S4 safety grades:</b> {{v6.lists.avoid_rows}} pairs across {{v6.lists.avoid_genes}} genes are withheld from predictions (uniting trial futility, clinical harm, dietary sugar restrictions, conflicting reports and {{v6.lists.quarantined_self_sabotage}} quarantined self-sabotage pairs), and every Track A and Track B row carries a structured S1 to S4 safety grade.</li>
+          <li><b>Regression checks across Blocks B, C and D (not blind):</b> on Block B, both combined rankers (drugs: {{v6.benchmarks.block_b_drug_top10}} of {{v6.benchmarks.block_b_drug_covered}} in top ten; nutrients: {{v6.benchmarks.block_b_nutr_top10}} of {{v6.benchmarks.block_b_nutr_covered}} in top ten) pass every validation check. On Block C, the gene-specific drug ranker places {{v6.benchmarks.block_c_drug_top10}} of {{v6.benchmarks.block_c_drug_covered}} true drugs in the top ten. On Block D (opened once in version 5), gene-specific drug top-ten hits rise to {{v6.benchmarks.block_d_drug_top10}} of {{v6.benchmarks.block_d_drug_covered}} and nutrient top-ten hits reach {{v6.benchmarks.block_d_nutr_top10}} of {{v6.benchmarks.block_d_nutr_covered}}, though Block D remains low-power and not freshly blind.</li>
+        </ul>
+      </div>
+    </div>
+  </section>
 
   <section class="card" id="v4-vs-v5">
     <h2>2. What changed from Version 4 to Version 5</h2>
@@ -261,7 +287,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
 
   <div class="stack" id="prog-history"></div>
   <div class="stack" id="prog-log"></div>
-  <noscript><div class="card" id="noscript-note"><h2>The rest of this page needs its script</h2><p class="muted">The timeline, the charts, the corrections log and the archive are drawn by a small script that is part of this page, and nothing is loaded from outside. Without it the two sections on version 5 above are still here, and the archived pages open from these links: <a href="CDG_v4_drug_repurposing_explorer.html">the explorer of version 4</a>, <a href="CDG_treatment_hypothesis_atlas.html">the atlas of version 3</a> and <a href="CDG_results_review.html">the deck of version 3</a>.</p></div></noscript>
+  <noscript><div class="card" id="noscript-note"><h2>The rest of this page needs its script</h2><p class="muted">The timeline, the charts, the corrections log and the archive are drawn by a small script that is part of this page, and nothing is loaded from outside. Without it the static sections above are still here, and the archived pages open from these links: <a href="CDG_v5_treatment_hypothesis_explorer.html">the explorer of version 5</a>, <a href="CDG_v4_drug_repurposing_explorer.html">the explorer of version 4</a>, <a href="CDG_treatment_hypothesis_atlas.html">the atlas of version 3</a> and <a href="CDG_results_review.html">the deck of version 3</a>.</p></div></noscript>
 </main>
 <div class="wrap">
   <footer class="foot">
@@ -422,7 +448,7 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
     var bDev = pick(D.blockB, 'v4_D_dev_B'), v3D2 = pick(D.blockB, 'v3_D2_B'), bNutr = pick(D.blockB, 'v4_N_dev_B'), v3N1 = pick(D.blockB, 'v3_N1_B');
     var cGs = pick(D.sealedC, 'v4_D_gs_C');
 
-    var v5 = D.v5, hTimeline = '', hHistory = '', hLog = '';
+    var v5 = D.v5, v6 = D.v6, hTimeline = '', hHistory = '', hLog = '';
 
     /* 1. Timeline */
     hTimeline += '<section class="card" id="timeline"><h2>1. How the project evolved</h2>' +
@@ -435,7 +461,8 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
       '<div class="tstep"><div class="dt">28 Nov 2026<br>Version 4</div><div><div class="ttl">Approved human drugs, clean nutrients, sign-constrained ranker, and Block C</div><p class="small muted">Built as a separate package so all v3 hashes stay intact. Narrowed the drug library to 4,355 approved-drug items, cleaned the nutrient library to 1,045 supplementable items, added four new drug methods, added sign constraints so the ranker cannot learn inverted penalties, and scored once on block C (24 non-metabolic disease groups).</p></div></div>' +
       '<div class="tstep"><div class="dt">28 to 29 Nov 2026<br>Audits &amp; polish</div><div><div class="ttl">Independent audit corrections, table hygiene fixes, and plain-English release of version 4</div><p class="small muted">Tightened all test claims (noting block C is not blind and block B is spent), enforced oncology, immunosuppressant, withdrawn, non-human, and topical exclusions, removed non-supplementable endogenous intermediates from Track B, fixed salt-duplicate and approval-tag bugs, documented all key results in plain English, and moved project progression onto this dedicated page.</p></div></div>' +
       '<div class="tstep"><div class="dt">30 Nov 2026<br>Check of version 4</div><div><div class="ttl">Source check and audit of version 4, after its pages were public</div><p class="small muted">' + esc(wordCap(v5.version_4.wrong_identifiers)) + ' of the ' + esc(word(v5.version_4.identifiers_shown_for_hand_written_leads)) + ' paper identifiers shown for hand-written leads pointed to papers about something else, known treatments were not at the top of the lists, and ' + fmtN(v5.version_4.drug_rows_from_the_paralog_method) + ' of the ' + fmtN(v5.version_4.drug_rows) + ' drug rows came from a method that had shown no skill. The public pages of version 4 were corrected the same day (section 7), and the findings led to version 5 (section 2).</p></div></div>' +
-      '<div class="tstep current"><div class="dt">30 Nov to 1 Dec 2026<br>Version 5</div><div><div class="ttl">Evidence first: one list per gene and disease form, a table of what failed, and one blind test <span class="tag tag-ok">Current</span></div><p class="small muted">Treatments used in patients come before laboratory rescues, and predictions come last. ' + fmtN(v5.lists.rows_by_group['1']) + ' rows for ' + fmtN(v5.lists.genes_by_group['1']) + ' genes were used in patients, ' + fmtN(v5.lists.avoid_rows) + ' pairs are on the tried-or-avoid table, and every cited source was checked by a script. The blind test on unseen metabolic diseases was scored once on ' + esc(v5.blind_test.scored_on) + ' and not passed, so the strength of this version is its evidence layer and not its ranker (sections 2 to 4). A description of its leads against the CDG literature confirmed no family of rules (section 4).</p></div></div>' +
+      '<div class="tstep"><div class="dt">30 Nov to 1 Dec 2026<br>Version 5</div><div><div class="ttl">Evidence first: one list per gene and disease form, a table of what failed, and one blind test <span class="tag">Deprecated</span></div><p class="small muted">Deprecated and archived in favor of version 6. Treatments used in patients come before laboratory rescues, and predictions come last. ' + fmtN(v5.lists.rows_by_group['1']) + ' rows for ' + fmtN(v5.lists.genes_by_group['1']) + ' genes were used in patients, ' + fmtN(v5.lists.avoid_rows) + ' pairs are on the tried-or-avoid table, and every cited source was checked by a script. The blind test on unseen metabolic diseases was scored once on ' + esc(v5.blind_test.scored_on) + ' and not passed, and its strict display bar left ' + fmtN(v5.lists.genes_without_group3) + ' genes without any predicted row (sections 2 to 4).</p></div></div>' +
+      '<div class="tstep current"><div class="dt">' + esc(v6.dates.release) + '<br>Version 6</div><div><div class="ttl">Two-track breadth restored on bug-fixed engines, with checked CDG evidence, safety grades, and results deck <span class="tag tag-ok">Current</span></div><p class="small muted">Repaired reaction-dump, donor-starvation, chaperone, suppressor, backup-isoenzyme, and cofactor-separation bugs while keeping versions 3, 4 and 5 frozen as archives. Restores two-track hypotheses across ' + fmtN(v6.lists.genes_any_lead) + ' of ' + fmtN(v6.lists.genes) + ' CDG genes (' + fmtN(v6.lists.track_a_rows) + ' approved-drug rows and ' + fmtN(v6.lists.track_b_rows) + ' clean nutrient rows), ranks known CDG sugar and nucleoside therapies first naturally, carries ' + fmtN(v6.lists.avoid_rows) + ' tried-or-avoid safeguards, and includes a standalone ' + v6.deck.slides + '-slide plain-English-to-in-depth results deck.</p></div></div>' +
       '</div></section>';
 
     /* 2. Side-by-side v3 to v4 */
@@ -499,17 +526,28 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 30px; padding: 1
       '<li><b>Found, and left as it is in version 4:</b> its files are frozen, so the two wrong identifiers in the hand-written development labels, the missing hazard note of the nutrient table, the cut in the exported scores of the combined ranker and the documented rebuild commands that did not fix the order in which a frozen engine reads its data (so that its output differed between runs) are listed in its known defects and are not changed. The findings are what version 5 started from (section 2).</li>' +
       '</ul></div>' +
       '<div><h3>1 December 2026 (version 5 release)</h3><ul class="clean ink">' +
-      '<li><b>Version 5 became the latest version.</b> The landing page and the addresses of the explorer now open version 5, and the links to version 4 and version 3 moved to the archive section of this page.</li>' +
-      '<li><b>Version 4 was archived.</b> Its explorer now shows a banner at the top that says it is archived and that version 5 is the latest, with a link to the explorer of version 5; its title and the words that called it the latest now say version 4. Its four tables, every row, rank, score and test result are unchanged.</li>' +
-      '<li><b>What stayed the same.</b> The shared links to the explorer of version 4 still work, and its lists can still be compared with version 5.</li>' +
+      '<li><b>Version 5 became the latest version on 1 Dec 2026.</b> It introduced per-form evidence grading, automated citation verification, structured safety grades and the one-shot blind test on Block D.</li>' +
+      '<li><b>Version 4 was archived.</b> Its explorer gained an archive banner while its four CSV tables, ranks, scores and test verdicts stayed byte for byte unchanged.</li>' +
+      '</ul></div>' +
+      '<div><h3>2 December 2026 (version 6 release)</h3><ul class="clean ink">' +
+      '<li><b>Version 6 became the latest version.</b> Built in a separate frozen package so versions 3, 4 and 5 stay untouched, restoring two-track approved-drug and clean-nutrient breadth across ' + fmtN(v6.lists.genes_any_lead) + ' of ' + fmtN(v6.lists.genes) + ' CDG genes while preserving checked CDG evidence, S1 to S4 safety grades, tried-or-avoid safeguards, and a standalone ' + v6.deck.slides + '-slide results deck.</li>' +
+      '<li><b>Version 5 was deprecated and archived.</b> Its explorer opens at /v5 with a deprecation and archive banner linking to version 6, and all five of its CSV tables stay byte for byte unchanged below.</li>' +
       '</ul></div></div>' +
-      '<p class="small muted" style="margin-top:12px"><b>Still open:</b> for version 4, the new test labels were written by hand and not independently re-checked; for every version, no glycosylation biochemist has reviewed the CDG leads or assays yet, and nothing has been tested prospectively in CDG cells or patients. The open limits of version 5 are on the landing page and in its list of known defects.</p></section>';
+      '<p class="small muted" style="margin-top:12px"><b>Still open:</b> for every version, no glycosylation biochemist has reviewed the CDG leads or assays yet, and nothing has been tested prospectively in CDG cells or patients by this project. The open limits of version 6 are on the landing page and in its list of known defects.</p></section>';
 
     /* 6. Earlier version archive */
-    hLog += '<section class="card" id="archive"><h2>8. Earlier version archive (Version 4, 28 to 29 Nov 2026, and Version 3, 20 to 22 Nov 2026)</h2>' +
-      '<p class="muted">The landing page and the main explorer present only version 5. The earlier pages and tables stay here for readers who want to compare, check an earlier result or open a link that was shared. They are not updated, and the explorer of version 4 carries a banner that says so.</p>' +
+    hLog += '<section class="card" id="archive"><h2>8. Earlier version archive (Version 5 deprecated, 1 Dec 2026; Version 4, 28 to 29 Nov 2026; Version 3, 20 to 22 Nov 2026)</h2>' +
+      '<p class="muted">The landing page, the main explorer and the /deck route present only version 6. Deprecated version 5 and earlier versions 4 and 3 stay here as frozen archives so readers can compare, inspect historical results or follow shared links. None of their tables is modified, and the archived explorers of versions 5 and 4 carry banners linking to version 6.</p>' +
       '<div class="cards">' +
-      '<div class="subcard"><h3>Archived v4 explorer</h3><p class="small muted">The explorer of version 4: approved-drug and clean-nutrient leads for all ' + v3.genes + ' CDG genes, the one-shot test on block C and the regression check on block B, with the corrections of 30 Nov 2026. Version 5 replaces it.</p><a class="btn" href="CDG_v4_drug_repurposing_explorer.html">Open archived v4 explorer</a></div>' +
+      '<div class="subcard"><h3>Deprecated &amp; archived v5 explorer</h3><p class="small muted">The conservative evidence-first explorer of version 5 (1 Dec 2026, deprecated in favor of version 6): per-form lists across ' + fmtN(v5.lists.forms) + ' disease forms of ' + fmtN(v5.lists.genes) + ' genes, ' + fmtN(v5.lists.avoid_rows) + ' tried-or-avoid pairs, and the one-shot blind test on Block D.</p><a class="btn" href="CDG_v5_treatment_hypothesis_explorer.html">Open deprecated v5 explorer</a></div>' +
+      '<div class="subcard"><h3>Archived v5 CSV tables</h3><div class="links-col">' +
+      '<a href="cdg_198_treatment_hypotheses_v5.csv">v5 lists by gene and form (' + fmtN(v5.lists.table_rows.lists) + ' rows)</a>' +
+      '<a href="cdg_198_tried_or_avoid_v5.csv">v5 tried or avoid (' + fmtN(v5.lists.table_rows.avoid) + ' rows)</a>' +
+      '<a href="cdg_198_per_gene_summary_v5.csv">v5 summary of all ' + fmtN(v5.lists.genes) + ' genes</a>' +
+      '<a href="cdg_v5_method_scorecard.csv">v5 method scorecard (' + fmtN(v5.lists.table_rows.scorecard) + ' rows)</a>' +
+      '<a href="cdg_v5_evidence_sources.csv">v5 cited sources (' + fmtN(v5.lists.table_rows.sources) + ' rows)</a>' +
+      '</div></div>' +
+      '<div class="subcard"><h3>Archived v4 explorer</h3><p class="small muted">The explorer of version 4: approved-drug and clean-nutrient leads for all ' + v3.genes + ' CDG genes, the one-shot test on block C and the regression check on block B, with the corrections of 30 Nov 2026. Version 6 replaces it.</p><a class="btn" href="CDG_v4_drug_repurposing_explorer.html">Open archived v4 explorer</a></div>' +
       '<div class="subcard"><h3>Archived v4 CSV tables</h3><div class="links-col">' +
       '<a href="cdg_198_approved_drug_hypotheses_v4.csv">v4 approved-drug leads (' + fmtN(v4.rows) + ' rows)</a>' +
       '<a href="cdg_198_clean_nutrient_hypotheses_v4.csv">v4 clean nutrient leads (' + fmtN(v4.track_b_rows) + ' rows)</a>' +

@@ -1,0 +1,109 @@
+{
+  "config": {
+    "C_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "dev_truth": [
+      "repurposing_v4/benchmark/truth_v4/truth_v4_dev.csv",
+      "repurposing_v4/benchmark/truth_v4/truth_v4_v3B_regression.csv"
+    ],
+    "equivalence_file": "equivalence_v4.csv",
+    "folds": 8,
+    "lambda_contra_ratio": 0.5,
+    "lambda_safe_grid": [
+      0.5,
+      1.0,
+      3.0
+    ],
+    "libraries": [
+      "L_drug_approved_v4"
+    ],
+    "library_dir": "repurposing_v4/shared/library_v4",
+    "library_id_col": "therapeutic_id",
+    "max_prior_only_per_gene": 60,
+    "methods": [
+      {
+        "layer_prefixes": [
+          "M3_"
+        ],
+        "name": "metabolic_supply_M3",
+        "scope": "repurposing_v6/methods/metabolic_drug_v6/scope.json",
+        "scores": "repurposing_v6/methods/metabolic_drug_v6/layer_scores_long.csv.gz"
+      },
+      {
+        "layer_prefixes": [
+          "M1_",
+          "M2_"
+        ],
+        "name": "metabolic_upstream_M1M2",
+        "scope": "repurposing_v6/methods/metabolic_drug_v6/scope.json",
+        "scores": "repurposing_v6/methods/metabolic_drug_v6/layer_scores_long.csv.gz"
+      },
+      {
+        "name": "flux_accumulation_v5",
+        "scope": "repurposing_v5/methods/flux_v5/flux_accumulation/scope.json",
+        "scores": "repurposing_v5/methods/flux_v5/flux_accumulation/scores_long.csv.gz"
+      },
+      {
+        "layer_prefixes": [
+          "T1a_",
+          "T2_",
+          "T1_contra"
+        ],
+        "name": "target_direct_T1aT2",
+        "scope": "repurposing_v6/methods/target_chaperone_v6/scope.json",
+        "scores": "repurposing_v6/methods/target_chaperone_v6/layer_scores_long.csv.gz"
+      },
+      {
+        "layer_prefixes": [
+          "T1c_",
+          "T1_mixed",
+          "T1_unresolved",
+          "T3_"
+        ],
+        "name": "target_indirect_T1cT3",
+        "scope": "repurposing_v6/methods/target_chaperone_v6/scope.json",
+        "scores": "repurposing_v6/methods/target_chaperone_v6/layer_scores_long.csv.gz"
+      },
+      {
+        "name": "suppressor_drug_v6",
+        "scope": "repurposing_v6/methods/suppressor_drug_v6/scope.json",
+        "scores": "repurposing_v6/methods/suppressor_drug_v6/scores_long.csv.gz"
+      },
+      {
+        "name": "paralog_tx_v6",
+        "scope": "repurposing_v6/methods/paralog_tx_v6/scope.json",
+        "scores": "repurposing_v6/methods/paralog_tx_v6/scores_long.csv.gz",
+        "upper_bound": 0.6
+      }
+    ],
+    "name": "D_v6_approved_release",
+    "prior_popularity_max_weight": 0.8,
+    "score_universe_file": "repurposing_v6/shared/mendelian_druggable_universe_v6.txt",
+    "seed": 20261201,
+    "signed_adjacency": "repurposing_v4/shared/library_v4/signed_adjacency_v4.csv.gz",
+    "signed_adjacency_id_col": "therapeutic_id"
+  },
+  "files": {
+    "coefficients.csv": "dc24dc3902fd6e8a7096a13db1daa785e42d7a13bf729e888b864be46ffc81b1",
+    "scope.json": "0c852b306c16dbeeb3803dd130fb99fd1dc13dc70bf8e4b6ece9feef64b2d122",
+    "scores_gene_specific.csv.gz": "0342b8999350d3b2acc2e5207a9d31e415e867b5b5f08dbb8a3468da8e31d9c5",
+    "scores_long.csv.gz": "a7c2e17972839bb4d13931b62b6e5727dbb494e5c6bc16798a8d90e8393ed5a7",
+    "universe_genes.txt": "baad87e61f83a6293301d24667521b0b14eab369f5cb3dabd1384a27f9f3ab2a"
+  },
+  "inputs": {
+    "flux_accumulation_v5": "d5899ff018000e61fdc33decaadcc732dc91aa34b86a92d482234833536eb8ae",
+    "metabolic_supply_M3": "35975712af2362872523403b4857ad8f12adf9b11992943f944ff18a165596ab",
+    "metabolic_upstream_M1M2": "35975712af2362872523403b4857ad8f12adf9b11992943f944ff18a165596ab",
+    "paralog_tx_v6": "3361e9d927eb60f662c330d2f5a449c791555c1ebe36b20830ab188199ee4746",
+    "suppressor_drug_v6": "670d1099c148b2d4a1b84ace282493b393473bf6eaf842b48c75f76db0fb1210",
+    "target_direct_T1aT2": "0d2a5fe963bb4328e38371c8b8e54bb1177417060effa2753901c86fb1e53615",
+    "target_indirect_T1cT3": "0d2a5fe963bb4328e38371c8b8e54bb1177417060effa2753901c86fb1e53615"
+  }
+}

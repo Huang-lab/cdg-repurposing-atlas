@@ -1,5 +1,9 @@
 # CDG treatment lists, version 5 (`repurposing_v5`)
 
+**Status: Deprecated and archived (2 Dec 2026).**
+Version 5 has been superseded by version 6 (`repurposing_v6/`), which restores two-track approved-drug and clean-nutrient breadth across all 198 CDG genes while carrying forward version 5's verified CDG literature, structured safety grades, and tried-or-avoid safeguards.
+This package stays frozen and reproducible so earlier links, tables, and the one-shot Block D blind-test record can always be verified.
+
 This folder is the version 5 package: treatment lists for the 198 genes behind congenital disorders of glycosylation (CDG), built on the branch `v5-round`.
 It sits next to `repurposing_v3/` and `repurposing_v4/`, which stay frozen and reproducible.
 This work is for non-commercial research use only.

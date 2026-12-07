@@ -4,7 +4,6 @@ Run from the repository root: python -I -m pytest -q site/tests
 
 These tests used to live in `repurposing_v3/atlas/tests/test_repository.py` and were edited, together with that package, whenever a version was added.
 They are here so that a new version changes only this folder: the lists of served files below are the one place that names them.
-The assertions are those of the earlier tests; only the paths and the file lists changed.
 """
 import json
 import re
@@ -19,6 +18,7 @@ SITE = REPO / "standalone_reports"
 V3_ATLAS = REPO / "repurposing_v3" / "atlas"
 V4_ATLAS = REPO / "repurposing_v4" / "atlas_v4"
 V5_ATLAS = REPO / "repurposing_v5" / "atlas_v5"
+V6_ATLAS = REPO / "repurposing_v6" / "atlas_v6"
 EM_DASH = chr(0x2014)
 
 # The files of the site folder, by the package or the builder that makes them.
@@ -38,9 +38,19 @@ SERVED_V5 = [
     "cdg_v5_method_scorecard.csv",
     "cdg_v5_evidence_sources.csv",
 ]
+SERVED_V6 = [
+    "CDG_v6_drug_repurposing_explorer.html",
+    "CDG_v6_results_deck.html",
+    "cdg_198_approved_drug_hypotheses_v6.csv",
+    "cdg_198_clean_nutrient_hypotheses_v6.csv",
+    "cdg_198_tried_or_avoid_v6.csv",
+    "cdg_198_per_gene_summary_v6.csv",
+    "cdg_v6_method_scorecard.csv",
+    "cdg_v6_evidence_sources.csv",
+]
 SITE_BUILT = ["index.html", "CDG_progression.html"]
-LATEST_FILES = SERVED_V5 + ["CDG_progression.html"]   # what the landing page links: the latest (v5) explorer, its tables and the progression page
-ARCHIVED_FILES = SERVED + SERVED_V4                   # what only the progression page links: version 3 and, since 1 Dec 2026, version 4
+LATEST_FILES = SERVED_V6 + ["CDG_progression.html"]          # what the landing page links: the latest (v6) explorer, its tables and the progression page
+ARCHIVED_FILES = SERVED + SERVED_V4 + SERVED_V5              # what only the progression page links: versions 3, 4 and 5
 
 sys.path.insert(0, str(SITE_DIR))
 import build_site  # noqa: E402
@@ -62,6 +72,11 @@ def test_standalone_v5_tables_equal_atlas_v5(name):
     assert (SITE / name).read_bytes() == (V5_ATLAS / name).read_bytes(), f"{name}: run bash scripts/copy_v5_pages.sh after a rebuild of the tables of version 5"
 
 
+@pytest.mark.parametrize("name", SERVED_V6)
+def test_standalone_v6_reports_equal_atlas_v6(name):
+    assert (SITE / name).read_bytes() == (V6_ATLAS / name).read_bytes(), f"{name}: run bash scripts/copy_v6_pages.sh after a rebuild of version 6"
+
+
 def test_vercel_config_serves_the_site_folder_and_its_rewrites_exist():
     v = json.loads((REPO / "vercel.json").read_text(encoding="utf-8"))
     out = REPO / v["outputDirectory"]
@@ -74,34 +89,36 @@ def test_vercel_config_serves_the_site_folder_and_its_rewrites_exist():
     assert "Disallow: /" in (SITE / "robots.txt").read_text(encoding="utf-8")
 
 
-def test_the_latest_version_opens_at_the_short_addresses_and_the_archive_keeps_its_own():
-    """Since 1 Dec 2026 version 5 is the latest: /explorer, /drugs and /v5 open its explorer, /v4 opens the archived explorer of version 4, and the older routes stay."""
+def test_the_latest_version_opens_at_the_short_addresses_and_the_archives_keep_their_own():
+    """Since 2 Dec 2026 version 6 is the latest: /explorer, /drugs and /v6 open its explorer, /deck and /deck-v6 open its slide deck, /v5 and /v4 open the archived explorers, and /deck-v3 keeps the archived v3 deck."""
     routes = {r["source"]: r["destination"] for r in json.loads((REPO / "vercel.json").read_text(encoding="utf-8"))["rewrites"]}
-    latest, archive = "/" + SERVED_V5[0], "/" + SERVED_V4[0]
-    assert {routes[k] for k in ("/explorer", "/drugs", "/v5")} == {latest}, "the short addresses of the explorer open the explorer of the latest version"
-    assert routes["/v4"] == archive, "/v4 opens the archived explorer of version 4"
-    assert (routes["/progression"], routes["/atlas"], routes["/deck"]) == ("/CDG_progression.html", "/CDG_treatment_hypothesis_atlas.html", "/CDG_results_review.html")
+    latest, latest_deck, archive_v5, archive_v4 = "/" + SERVED_V6[0], "/" + SERVED_V6[1], "/" + SERVED_V5[0], "/" + SERVED_V4[0]
+    assert {routes[k] for k in ("/explorer", "/drugs", "/v6")} == {latest}, "the short addresses of the explorer open the explorer of the latest version"
+    assert {routes[k] for k in ("/deck", "/deck-v6")} == {latest_deck}, "/deck and /deck-v6 open the slide deck of the latest version"
+    assert routes["/v5"] == archive_v5, "/v5 opens the deprecated and archived explorer of version 5"
+    assert routes["/v4"] == archive_v4, "/v4 opens the archived explorer of version 4"
+    assert (routes["/progression"], routes["/atlas"], routes["/deck-v3"]) == ("/CDG_progression.html", "/CDG_treatment_hypothesis_atlas.html", "/CDG_results_review.html")
 
 
 def test_landing_page_links_exist_and_its_numbers_are_the_decks_and_the_atlas():
     html = (SITE / "index.html").read_text(encoding="utf-8")
     assert 'name="robots" content="noindex, nofollow"' in html and EM_DASH not in html
     assert not re.search(r"<script[^>]+src=|<link[^>]+href=|src=\"http", html), "the landing page needs nothing outside itself (its one script is inline)"
-    local = {m for m in re.findall(r'href="((?![a-z]+:)[^"#]+)', re.sub(r"<script>.*?</script>", "", html, flags=re.S))}   # the links of the markup, not the strings of the script
-    assert set(LATEST_FILES) <= local, "the landing page links the latest (v5) explorer, progression page and tables"
-    assert not (set(ARCHIVED_FILES) & local), "archived v3 and v4 files belong on the separate Progression page, not the latest-only landing page"
+    local = {m for m in re.findall(r'href="((?![a-z]+:)[^"#]+)', re.sub(r"<script>.*?</script>", "", html, flags=re.S))}
+    assert set(LATEST_FILES) <= local, "the landing page links the latest (v6) explorer, progression page and tables"
+    assert not (set(ARCHIVED_FILES) & local), "archived v3, v4 and v5 files belong on the separate Progression page, not the latest-only landing page"
     for name in local:
         assert (SITE / name).exists(), name
     atlas = json.loads((V3_ATLAS / "data" / "atlas.json").read_text(encoding="utf-8"))
     assert f"{atlas['meta']['genes']} CDG genes" in html
 
-    # Archived v3 links and deck/atlas figures live on the separate Progression page
+    # Archived v3, v4 and v5 links live on the separate Progression page
     prog = (SITE / "CDG_progression.html").read_text(encoding="utf-8")
     assert 'name="robots" content="noindex, nofollow"' in prog and EM_DASH not in prog
     assert not re.search(r"<script[^>]+src=|<link[^>]+href=|src=\"http", prog), "the progression page needs nothing outside itself"
     prog_links = {m for m in re.findall(r'href="((?![a-z]+:)[^"#]+)', prog)}
-    assert set(ARCHIVED_FILES) <= prog_links, "the progression page archives and links all v3 and v4 pages and tables"
-    assert "CDG_v5_treatment_hypothesis_explorer.html" in prog_links and "index.html" in prog_links
+    assert set(ARCHIVED_FILES) <= prog_links, "the progression page archives and links all v3, v4 and v5 pages and tables"
+    assert "CDG_v6_drug_repurposing_explorer.html" in prog_links and "index.html" in prog_links
     for name in prog_links:
         assert (SITE / name).exists(), name
     m = re.search(r'<script id="progdata" type="application/json">(.*?)</script>', prog, re.S)
@@ -122,8 +139,8 @@ def test_the_root_readme_names_files_that_exist():
 
 
 def test_only_the_intended_files_are_served():
-    """Everything in the site folder is public once it is deployed: the landing page, the v3, v4 and v5 pages and tables and robots.txt, nothing else."""
-    assert sorted(p.name for p in SITE.iterdir()) == sorted(SERVED + SERVED_V4 + SERVED_V5 + SITE_BUILT + ["robots.txt"])
+    """Everything in the site folder is public once it is deployed: the landing page, the v3, v4, v5 and v6 pages and tables and robots.txt, nothing else."""
+    assert sorted(p.name for p in SITE.iterdir()) == sorted(SERVED + SERVED_V4 + SERVED_V5 + SERVED_V6 + SITE_BUILT + ["robots.txt"])
 
 
 def test_the_gene_finder_of_the_landing_page_lists_the_genes_of_the_atlas():
@@ -133,13 +150,14 @@ def test_the_gene_finder_of_the_landing_page_lists_the_genes_of_the_atlas():
     assert sorted(listed) == sorted(g["g"] for g in atlas["genes"]), "the datalist of index.html is generated from repurposing_v3/atlas/data/atlas.json by site/build_site.py"
     for sym in re.findall(r'class="chip" href="[^"#]+#/gene/([^"]+)"', html):
         assert sym in listed, sym
-    assert "CDG_v5_treatment_hypothesis_explorer.html#/gene/" in html, "the finder opens a gene page of the latest (v5) explorer"
-    assert "CDG_v4_drug_repurposing_explorer.html" not in html, "the finder of the latest-only landing page never opens the archived explorer"
+    assert "CDG_v6_drug_repurposing_explorer.html#/gene/" in html, "the finder opens a gene page of the latest (v6) explorer"
+    assert "CDG_v5_treatment_hypothesis_explorer.html" not in html and "CDG_v4_drug_repurposing_explorer.html" not in html, "the finder of the latest-only landing page never opens an archived explorer"
 
 
 def test_the_terms_of_use_are_stated_where_a_visitor_and_a_reader_look():
-    for path in (SITE / "index.html", REPO / "README.md", SITE / "CDG_v5_treatment_hypothesis_explorer.html", SITE / "CDG_v4_drug_repurposing_explorer.html", SITE / "CDG_progression.html",
-                 REPO / "repurposing_v5" / "README.md", REPO / "repurposing_v4" / "README.md"):
+    for path in (SITE / "index.html", REPO / "README.md", SITE / "CDG_v6_drug_repurposing_explorer.html", SITE / "CDG_v6_results_deck.html",
+                 SITE / "CDG_v5_treatment_hypothesis_explorer.html", SITE / "CDG_v4_drug_repurposing_explorer.html", SITE / "CDG_progression.html",
+                 REPO / "repurposing_v6" / "README.md", REPO / "repurposing_v5" / "README.md", REPO / "repurposing_v4" / "README.md"):
         assert "non-commercial research use only" in path.read_text(encoding="utf-8").lower(), path
 
 

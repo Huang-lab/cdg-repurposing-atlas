@@ -30,6 +30,7 @@ SITE = REPO / "standalone_reports"
 TEMPLATES = REPO / "site" / "templates"
 FACTS_FILE = ATLAS / "site_facts_v5.json"
 EXPLORER = "CDG_v5_treatment_hypothesis_explorer.html"
+EXPLORER_V6 = "CDG_v6_drug_repurposing_explorer.html"
 EXPLORER_V4 = "CDG_v4_drug_repurposing_explorer.html"
 TABLES = ("cdg_198_treatment_hypotheses_v5.csv", "cdg_198_tried_or_avoid_v5.csv", "cdg_198_per_gene_summary_v5.csv", "cdg_v5_method_scorecard.csv", "cdg_v5_evidence_sources.csv")
 EM_DASH = chr(0x2014)
@@ -222,42 +223,19 @@ def test_the_figures_about_version_4_are_recounted_from_its_tables_and_its_docum
         assert sentence in flat(changes), f"CHANGES_FROM_V4.md does not say: {sentence}"
 
 
-# ---------------------------------------------------------------------------------------------------------------------------------- the landing page
-def test_the_landing_page_says_the_figures_of_the_facts(landing):
-    f, text = facts(), visible_text(landing)
-    L, b, c = f["lists"], f["blind_test"], f["block_c"]
-    for sentence in (
-        f"One treatment list for each of the {L['genes']} genes behind congenital disorders of glycosylation (CDG)",
-        f"each of the {L['forms']} disease forms of the {L['genes']} genes has its own list. {L['genes_with_two_forms']} genes have two forms.",
-        f"{L['genes_by_group']['1']} of {L['genes']} genes have a treatment used in patients on record (group 1)",
-        f"{L['group1_by_level']['E4']} of the {L['rows_by_group']['1']} group 1 rows rest on patient reports",
-        f"{L['genes_group2_only']} more genes have a laboratory rescue only (group 2, none aimed at the cause in patients)",
-        f"{L['genes_by_group']['3']} of {L['genes']} genes have a predicted lead (group 3)",
-        f"{L['avoid_rows']} pairs are on the tried-or-avoid table ({L['genes_with_avoid_rows']} genes)",
-        f"{L['genes_without_any_row']} of {L['genes']} genes have no row in any group",
-        f"{L['sources_checked']} of {L['sources_cited']} cited papers and trials passed the automatic check",
-        f"A separate table lists {L['avoid_rows']} pairs of a treatment and a gene, on {L['genes_with_avoid_rows']} genes",
-        f"On the drug track the true treatments sat on average {b['drug']['mean_position']:.2f} of the way down the list",
-        f"Only {b['drug']['covered']} known drug treatments in {b['drug']['groups_of_diseases']} groups of related diseases could be tested",
-        f"On the nutrient track only {b['nutrient']['covered']} treatments in {b['nutrient']['groups_of_diseases']} groups could be tested, too few to judge",
-        f"The {L['rows_by_group']['3']} predicted rows ({L['genes_by_group']['3']} genes)",
-        f"The primary model put {c['top_10_hits']} of {c['covered']} known drug treatments in the top ten",
-        f"{L['group1_safety_grades']['S3']} of the {L['rows_by_group']['1']} rows of group 1 carry the grade for caution",
-        f"{L['avoid_conflicts']} pairs of the tried-or-avoid table are conflicts",
-        f"Lists by gene and disease form ({L['table_rows']['lists']} rows)",
-        f"Tried or avoid ({L['table_rows']['avoid']} rows)",
-        f"Summary of all {L['genes']} genes",
-        f"Scores of every model on every test block ({L['table_rows']['scorecard']} rows)",
-        f"Cited papers and trials with their check ({L['table_rows']['sources']} rows)",
-        f"Latest release: version 5 ({f['dates']['release']})",
-        f"Of the {f['cdg_literature']['retrodiction']['items']} items of the treatments that the project curated as positive, the ranker would have listed {f['cdg_literature']['retrodiction']['leads']} as leads and the display rule would show {f['cdg_literature']['retrodiction']['shown']} of them",
-        f"The search of the literature found no record for {B.FORMATS['word'](f['cdg_literature']['genes_without_any_record'])} of the {L['genes']} genes",
-        "No family showed it, and the test has almost nothing to compare",
-    ):
-        assert sentence in text, f"the landing page does not say: {sentence}"
-    assert f"{B.FORMATS['word'](b['drug']['top_10_hits'])} of {b['drug']['covered']} known treatments was in the top ten" in text, "the top ten of the blind test, in words"
-    assert "It was not passed." in text and "not shown to find treatments on diseases that it has not seen" in text and "evidence layer" in text
-    assert "not blind" in text and "written before the methods were finished" in text, "block C is not blind, and the page says why"
+# ---------------------------------------------------------------------------------------------------------------------------------- the landing page and archived v5 explorer
+def test_version_5_is_archived_cleanly_while_the_landing_page_shows_the_latest_version(landing, progression, explorer):
+    """Since 2 Dec 2026 (KNOWN_DEFECTS.md, 'Changes made on 2 Dec 2026'), version 6 is the latest version on index.html and version 5 is archived on CDG_progression.html and /v5."""
+    assert EXPLORER not in landing and all(t not in landing for t in TABLES), "the landing page shows only the latest version (v6)"
+    assert EXPLORER_V6 in landing and "CDG_progression.html" in landing
+    for archived in (EXPLORER, *TABLES):
+        assert archived in progression, f"the progression page links {archived}"
+    banner = re.search(r'<div class="archive-banner" id="archive-banner" role="note">(.*?)</div></div>', explorer, re.S)
+    assert banner and explorer.index('id="archive-banner"') < explorer.index('<div class="strip">'), "the archive banner is the first visible element on the served v5 explorer"
+    btxt = visible_text(banner.group(1))
+    assert "Deprecated and archived version." in btxt and "version 5" in btxt.lower() and "Version 6 is the latest." in btxt
+    assert f'href="{EXPLORER_V6}"' in banner.group(1) and (SITE / EXPLORER_V6).is_file()
+    assert "<title>CDG Treatment Hypothesis Explorer (v5, deprecated and archived)</title>" in explorer
 
 
 def test_the_landing_page_carries_the_limits_the_notice_and_the_hypothesis_statement(landing):
@@ -265,18 +243,22 @@ def test_the_landing_page_carries_the_limits_the_notice_and_the_hypothesis_state
     assert "non-commercial research use only" in text.lower() and "For non-commercial research use only." in text
     for sentence in ("Every lead is a hypothesis for laboratory testing, never a clinical recommendation or medical advice",
                      "Nothing here was tested at the bench by this project", "no glycosylation biochemist has reviewed the lists",
-                     "The evidence levels come from abstracts read by model graders", "Every lead is a hypothesis for the bench"):
+                     "The evidence levels come from abstracts read by model graders", "Every lead is a hypothesis for the bench", "not blind"):
         assert sentence in text, sentence
     assert 'name="robots" content="noindex, nofollow"' in landing and EM_DASH not in landing and not any(path in landing for path in MACHINE_PATHS)
     assert "Limit:" in text and text.count("Limit:") >= 6, "every number of the first block says what limits it"
-    assert "CDG_v4_drug_repurposing_explorer.html" not in landing and "CDG_treatment_hypothesis_atlas.html" not in landing, "the links to versions 4 and 3 moved to the progression page"
+    assert EXPLORER not in landing and "CDG_v4_drug_repurposing_explorer.html" not in landing and "CDG_treatment_hypothesis_atlas.html" not in landing, "archived versions live on the progression page"
 
 
 # What may carry a digit in a template: the number of a version, of a group, of a section, the name of an evidence level or of a gene (a code, not a figure), and the ends of a scale.
 GENE_OR_LEVEL = r"\b[A-Z][A-Z0-9-]*\d[A-Z0-9]*\b"
-TYPED_OK_LANDING = (r"(?i)\bversions 4 and 3\b", r"(?i)\bversions? [345]\b", r"(?i)\bgroup [123]\b", GENE_OR_LEVEL, r"\(0 is the top, 1 is the bottom and random guessing gives 0\.5\)")
-TYPED_OK_PROGRESSION = (r"(?i)\bversions 3 and 4\b", r"(?i)\bversions? [345]\b", r"(?i)\bgroup [123]\b", r"\bsection [2-7]\b", r"\b1 in\b", r"\b50 percent is chance\b", r"\b1 divided by the rank\b",
-                        r"\(0 is the top, 1 is the bottom and 0\.5 is chance\)", r"\b[234]\. (?=[A-Z])", GENE_OR_LEVEL)
+TYPED_OK_LANDING = (
+    r"(?i)\bversions 5, 4 and 3\b", r"(?i)\bversions 3, 4, 5 and 6\b", r"(?i)\bversions 4 and 5\b", r"(?i)\bversions 4 and 3\b",
+    r"(?i)\bversions? [3456]\b", r"(?i)\bgroup [123]\b", r"\bStage 1\b", r"\bS1 to S4\b", GENE_OR_LEVEL,
+    r"where 0 is the top, 1 is the bottom and random guessing gives 0\.5\)", r"\(0 is the top, 1 is the bottom and random guessing gives 0\.5\)",
+)
+TYPED_OK_PROGRESSION = (r"(?i)\bversions 3, 4 and 5\b", r"(?i)\bversions 3 and 4\b", r"(?i)\bversions? [3456]\b", r"(?i)\bgroup [123]\b", r"\bsection [2-7]\b", r"\b1 in\b", r"\b50 percent is chance\b", r"\b1 divided by the rank\b",
+                        r"\(0 is the top, 1 is the bottom and 0\.5 is chance\)", r"\b[234]\. (?=[A-Z])", r"\bS1 to S4\b", GENE_OR_LEVEL)
 
 
 def without_allowed(text: str, allowed: tuple[str, ...]) -> str:
@@ -370,7 +352,7 @@ def test_the_progression_page_carries_the_step_to_version_5_the_blind_test_the_c
                      "CDG_treatment_hypothesis_atlas.html", "CDG_results_review.html"):
         assert archived in source, archived
     assert "Non-Commercial Research Use Only" in progression and "non-commercial research use only" in progression.lower() and 'name="robots" content="noindex, nofollow"' in progression
-    assert EXPLORER in progression and "Current" in source and source.count('<span class="tag tag-ok">Current</span>') == 1, "one step of the timeline is current: version 5"
+    assert EXPLORER in progression and EXPLORER_V6 in progression and "Current" in source and source.count('<span class="tag tag-ok">Current</span>') == 1, "one step of the timeline is current: version 6"
 
 
 def test_the_retired_identifiers_of_version_4_are_not_named_on_the_new_pages(landing, progression):
@@ -413,10 +395,10 @@ def test_the_visible_text_of_the_explorer_uses_plain_words(explorer):
     drawn = js_strings(re.sub(r'<script id="v5data".*?</script>', " ", explorer, flags=re.S))
     assert not jargon_in(drawn), jargon_in(drawn)       # the name of the ranking model ("K1") is not a word that a reader needs: the views say "the primary model"
     assert EM_DASH not in explorer and not any(path in explorer for path in MACHINE_PATHS)
-    # the browser check of every view uses the same list of columns
+    # the browser check of every view includes all underscored columns of version 5 alongside version 6
     qa = read(REPO / "site" / "qa" / "check_site_pages.mjs")
     listed = re.search(r"const COLUMN_NAMES = \[(.*?)\];", qa, re.S)
-    assert listed and set(re.findall(r"'([^']+)'", listed.group(1))) == {c for c in COLUMN_NAMES if c != "e_level"}, "site/qa/check_site_pages.mjs must list the columns of the tables that have an underscore"
+    assert listed and {c for c in COLUMN_NAMES if c != "e_level"} <= set(re.findall(r"'([^']+)'", listed.group(1))), "site/qa/check_site_pages.mjs must include the columns of the v5 tables that have an underscore"
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- links
@@ -453,6 +435,9 @@ def test_every_internal_link_and_part_of_a_page_that_a_link_names_exists(name):
         if target == EXPLORER and fragment:
             parts = fragment.strip("/").split("/")
             assert parts[0] in routes or (parts[0] == "gene" and len(parts) >= 2 and parts[1] in genes), f"{name}: {href} is no address that the explorer opens"
+        elif target == EXPLORER_V6 and fragment:
+            parts = fragment.strip("/").split("/")
+            assert parts[0] in {"overview", "start", "results", "genes", "avoid", "bench", "tests", "safety", "methods"} or (parts[0] == "gene" and len(parts) >= 2 and parts[1] in genes), f"{name}: {href} is no address that the v6 explorer opens"
         elif target == EXPLORER_V4 and fragment:
             assert fragment.strip("/").split("/")[0] in {"overview", "results", "genes", "bench", "methods"}, href
         elif fragment and target.endswith(".html"):
@@ -475,14 +460,13 @@ def test_every_internal_link_of_the_explorer_opens_a_view_or_a_file_that_is_serv
         assert (SITE / name).is_file(), f"the explorer links {name}, which is not served"
 
 
-def test_the_gene_finder_of_the_landing_page_opens_the_gene_pages_of_the_explorer_of_version_5(landing):
+def test_the_gene_finder_of_the_landing_page_opens_the_gene_pages_of_the_latest_explorer(landing):
     genes = sorted(r["gene"] for r in rows(ATLAS / TABLES[2]))
     assert sorted(re.findall(r'<option value="([^"]+)">', landing)) == genes and len(genes) == 198
-    chips = re.findall(r'class="chip" href="' + re.escape(EXPLORER) + r'#/gene/([^"]+)"', landing)
+    chips = re.findall(r'class="chip" href="' + re.escape(EXPLORER_V6) + r'#/gene/([^"]+)"', landing)
     assert len(chips) >= 6 and set(chips) <= set(genes)
-    assert f"var EXPLORER = '{EXPLORER}';" in landing and "EXPLORER + '#/gene/' + encodeURIComponent(sym)" in landing and "EXPLORER + '#/genes" in landing
-    assert (SITE / EXPLORER).is_file()
-    # the options carry the disorder and the disease forms, so that a name such as "PMM2-CDG" or "NGLY1-CDDG" finds its gene
+    assert f"var EXPLORER = '{EXPLORER_V6}';" in landing and "EXPLORER + '#/gene/' + encodeURIComponent(sym)" in landing and "EXPLORER + '#/genes" in landing
+    assert (SITE / EXPLORER_V6).is_file()
     forms = {r["gene"]: r["disease_forms"].split(";") for r in rows(ATLAS / TABLES[2])}
     for gene in ("PMM2", "NGLY1", "GNE"):
         option = re.search(rf'<option value="{gene}">([^<]*)</option>', landing).group(1)
@@ -515,8 +499,10 @@ def test_the_routes_of_vercel_json_point_at_files_that_exist():
     config = json.loads(read(REPO / "vercel.json"))
     routes = {r["source"]: r["destination"] for r in config["rewrites"]}
     assert routes == {
-        "/explorer": "/" + EXPLORER, "/drugs": "/" + EXPLORER, "/v5": "/" + EXPLORER, "/v4": "/" + EXPLORER_V4,
-        "/progression": "/CDG_progression.html", "/atlas": "/CDG_treatment_hypothesis_atlas.html", "/deck": "/CDG_results_review.html",
+        "/explorer": "/" + EXPLORER_V6, "/drugs": "/" + EXPLORER_V6, "/v6": "/" + EXPLORER_V6,
+        "/deck": "/CDG_v6_results_deck.html", "/deck-v6": "/CDG_v6_results_deck.html",
+        "/v5": "/" + EXPLORER, "/v4": "/" + EXPLORER_V4,
+        "/progression": "/CDG_progression.html", "/atlas": "/CDG_treatment_hypothesis_atlas.html", "/deck-v3": "/CDG_results_review.html",
     }
     for destination in routes.values():
         assert (SITE / destination.lstrip("/")).is_file(), destination
@@ -556,8 +542,8 @@ def test_the_archived_explorer_of_version_4_carries_its_banner_in_the_copy_that_
     banner = re.search(r'<div class="archive-banner" id="archive-banner" role="note">(.*?)</div>\s*</div>', page, re.S)
     assert banner and page.index("archive-banner\" id") < page.index('<header class="top">'), "the banner is the first thing on the page"
     text = visible_text(banner.group(1))
-    assert "Archived version." in text and "version 4" in text and "Version 5 is the latest." in text
-    assert f'href="{EXPLORER}"' in banner.group(1) and (SITE / EXPLORER).is_file()
+    assert "Archived version." in text and "version 4" in text and "Version 6 is the latest." in text
+    assert f'href="{EXPLORER_V6}"' in banner.group(1) and (SITE / EXPLORER_V6).is_file()
     assert "<title>CDG Treatment Hypothesis Explorer (v4, archived)</title>" in page
     assert not re.search(r"(?i)\blatest (version|release) \((v4|version 4)\)", visible_text(page)), "no visible text still calls version 4 the latest"
     manifest = json.loads(read(REPO / "repurposing_v4" / "atlas_v4" / "ATLAS_V4_MANIFEST.json"))["sha256"]
@@ -577,26 +563,18 @@ def test_the_copy_script_is_one_command_that_writes_the_facts_then_the_explorer_
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------- the documents of the repository
-def test_the_root_readme_and_the_agent_instructions_name_version_5_as_the_latest_and_carry_its_rules():
+def test_the_root_readme_and_the_agent_instructions_keep_the_rules_of_version_5():
     readme, agents = read(REPO / "README.md"), read(REPO / "AGENTS.md")
     for text in (readme, agents):
         assert EM_DASH not in text and not any(path in text for path in MACHINE_PATHS)
-    f = facts()
-    L, b, r = f["lists"], f["blind_test"], f["cdg_literature"]["retrodiction"]
-    assert "**Latest version:** version 5" in readme and "repurposing_v5/" in readme and "archive" in readme.lower()
-    for route in ("/explorer", "/drugs", "/v5", "/v4", "/progression", "scripts/copy_v5_pages.sh"):
+    assert "**Latest version:** version 6" in readme and "repurposing_v5/" in readme and "archive" in readme.lower()
+    for route in ("/explorer", "/drugs", "/v6", "/v5", "/v4", "/progression", "scripts/copy_v5_pages.sh"):
         assert route in readme, route
-    assert "non-commercial research use only" in readme.lower() and "not blind" in readme and "never a recommendation" in readme
+    assert "non-commercial research use only" in readme.lower() and "not blind" in readme and "never a clinical recommendation" in readme
     for rule in ("BLOCK_D_SCORED_V5.json", "never scored again", "used, not blind", "checked record", "`python -I` ignores `PYTHONHASHSEED`", "CDG_V5_WORK", "PROTOCOL_FROZEN_V5.json", "POST_FREEZE_LOG_V5.md"):
         assert rule in readme, f"the root README does not carry the rule: {rule}"
-    text = flat(readme)
-    for sentence in (f"{L['rows_by_group']['1']} rows for {L['genes_by_group']['1']} genes", f"{L['rows_by_group']['2']} rows for {L['genes_by_group']['2']} genes", f"{L['avoid_rows']} pairs for {L['genes_with_avoid_rows']} genes",
-                     f"{L['genes_without_any_row']} of the {L['genes']} genes", f"{b['drug']['covered']} known drug treatments", f"{b['nutrient']['covered']} known nutrient treatments",
-                     f"Of the {r['items']} items of the treatments that the project curated as positive, the ranker would have listed {r['leads']} as leads and the display rule would show {r['shown']} of them, and {r['shown_only_through_donor_loading']} of those {r['shown']} come from donor loading",
-                     f"The search of the literature found no record for {f['cdg_literature']['genes_without_any_record']} of the {L['genes']} genes"):
-        assert sentence in text, f"the root README does not say: {sentence}"
     flat_agents = flat(agents)
-    for rule in ("`repurposing_v5/` is the latest version", "`repurposing_v4/` and `repurposing_v3/` are archives", "BLOCK_D_SCORED_V5.json", "never rebuild or re-score", "used, not blind",
+    for rule in ("`repurposing_v6/` is the latest version", "`repurposing_v5/`, `repurposing_v4/` and `repurposing_v3/` are archives", "BLOCK_D_SCORED_V5.json", "never rebuild or re-score", "used, not blind",
                  "No citation is written from memory", "`python -I` ignores `PYTHONHASHSEED`", "CDG_V5_WORK", "PROTOCOL_FROZEN_V5.json", "POST_FREEZE_LOG_V5.md", "scripts/copy_v5_pages.sh"):
         assert rule in flat_agents, f"AGENTS.md does not carry the rule: {rule}"
     for path in (REPO / "README.md", REPO / "AGENTS.md"):

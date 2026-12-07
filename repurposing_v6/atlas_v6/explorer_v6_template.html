@@ -1,0 +1,1011 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; font-src data:; img-src data:; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Two-track approved human drug and clean supplementable nutrient repurposing hypotheses for all 198 congenital disorders of glycosylation (CDG) genes, combining verified CDG clinical and laboratory evidence, structured safety grades, tried-or-avoid warnings, and bug-fixed computational methods tested on four benchmark blocks. For non-commercial research use only.">
+<title>CDG Treatment Hypothesis Explorer (Version 6)</title>
+<style>
+/*FONTS*/
+:root {
+  --bg: #F5F3EC; --panel: #FBFAF6; --panel-2: #ECE8DC; --ink: #14232F; --muted: #4A5865; --line: #D8D3C4;
+  --accent: #1F6C8C; --accent-ink: #F5F3EC; --warn: #A24B0B; --soft: #D6E6EE; --weak: #E8E3D4;
+  --ok-bg: #DCEEE8; --ok-fg: #125645; --bad-bg: #F6E2DA; --bad-fg: #9B2C16; --caution-bg: #F6E8C4; --caution-fg: #5E4200;
+  --tierE-bg: #125645; --tierE-fg: #F5F3EC;
+  --tierA-bg: #1F6C8C; --tierA-fg: #F5F3EC;
+  --tierB-bg: #D6E6EE; --tierB-fg: #14232F;
+  --tierC-bg: #E8E3D4; --tierC-fg: #14232F;
+  --font-display: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  --font-body: 'Public Sans', system-ui, -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #101C25; --panel: #162630; --panel-2: #1D303C; --ink: #EDEAE0; --muted: #A9B7C2; --line: #2E4452;
+    --accent: #6DB6D4; --accent-ink: #101C25; --warn: #E8A15B; --soft: #24475A; --weak: #26394A;
+    --ok-bg: #193B34; --ok-fg: #7DD3BC; --bad-bg: #44231D; --bad-fg: #F4A592; --caution-bg: #4A3A12; --caution-fg: #F2D58A;
+    --tierE-bg: #7DD3BC; --tierE-fg: #101C25;
+    --tierA-bg: #6DB6D4; --tierA-fg: #101C25;
+    --tierB-bg: #24475A; --tierB-fg: #EDEAE0;
+    --tierC-bg: #26394A; --tierC-fg: #EDEAE0;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #101C25; --panel: #162630; --panel-2: #1D303C; --ink: #EDEAE0; --muted: #A9B7C2; --line: #2E4452;
+  --accent: #6DB6D4; --accent-ink: #101C25; --warn: #E8A15B; --soft: #24475A; --weak: #26394A;
+  --ok-bg: #193B34; --ok-fg: #7DD3BC; --bad-bg: #44231D; --bad-fg: #F4A592; --caution-bg: #4A3A12; --caution-fg: #F2D58A;
+  --tierE-bg: #7DD3BC; --tierE-fg: #101C25;
+  --tierA-bg: #6DB6D4; --tierA-fg: #101C25;
+  --tierB-bg: #24475A; --tierB-fg: #EDEAE0;
+  --tierC-bg: #26394A; --tierC-fg: #EDEAE0;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: 76px; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--font-body); font-size: 15px; line-height: 1.55; }
+a { color: var(--accent); text-underline-offset: 2px; }
+h1, h2, h3, h4 { margin: 0; font-weight: 600; text-wrap: balance; }
+h1, h2, h3 { font-family: var(--font-display); }
+h1 { font-size: clamp(28px, 4.4vw, 42px); line-height: 1.08; }
+h2 { font-size: clamp(22px, 3vw, 29px); line-height: 1.14; }
+h3 { font-size: 20px; line-height: 1.2; }
+h4 { font-size: 16px; line-height: 1.3; }
+p { margin: 0; }
+.muted { color: var(--muted); }
+.small { font-size: 13px; }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+.skip { position: absolute; left: 8px; top: -60px; z-index: 50; background: var(--accent); color: var(--accent-ink); padding: 10px 14px; border-radius: 8px; font-weight: 600; }
+.skip:focus { top: 8px; }
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 max(16px, env(safe-area-inset-left, 0px)); }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+#view:focus { outline: none; }
+
+/* top strip & header */
+.strip { border-bottom: 1px solid var(--line); background: var(--panel-2); font-size: 13px; }
+.strip .wrap { display: flex; flex-wrap: wrap; gap: 4px 20px; align-items: center; justify-content: space-between; padding-top: 7px; padding-bottom: 7px; }
+.strip .terms { font-weight: 600; }
+.site-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
+.site-links a { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 36px; padding: 0 4px; }
+.site-links a:hover { text-decoration: underline; }
+header.top { padding: 18px 0 12px; }
+.lede { max-width: 78ch; color: var(--muted); margin-top: 6px; font-size: 15.5px; }
+.banner { background: var(--panel-2); border: 1px solid var(--line); border-left: 6px solid var(--warn); border-radius: 10px; padding: 11px 15px; font-size: 13.5px; margin-top: 12px; overflow-wrap: anywhere; }
+.banner b { color: var(--warn); }
+
+/* sticky nav */
+nav.tabs { position: sticky; top: 0; z-index: 30; background: var(--bg); border-bottom: 1px solid var(--line); }
+nav.tabs .wrap { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; padding-top: 8px; padding-bottom: 8px; }
+nav.tabs a { display: inline-flex; align-items: center; min-height: 40px; padding: 0 13px; border-radius: 999px; text-decoration: none; color: var(--ink); font-weight: 600; font-size: 14px; border: 1px solid transparent; }
+nav.tabs a:hover { background: var(--panel-2); }
+nav.tabs a[aria-current="page"] { background: var(--accent); color: var(--accent-ink); }
+nav.tabs .sp { flex: 1; }
+
+/* controls */
+button, .btn { font: inherit; font-size: 13.5px; color: var(--ink); background: var(--panel); border: 1px solid var(--line); border-radius: 999px; padding: 0 15px; min-height: 40px; min-width: 44px; display: inline-flex; align-items: center; justify-content: center; gap: 6px; cursor: pointer; text-decoration: none; font-weight: 600; }
+button:hover, .btn:hover { background: var(--panel-2); }
+button:disabled { background: var(--weak); color: var(--muted); border-style: dashed; cursor: not-allowed; }
+button:disabled:hover { background: var(--weak); }
+button.primary, .btn.primary, a.go { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); border: 1px solid var(--accent); font-weight: 600; font-size: 14px; text-decoration: none; cursor: pointer; }
+button.primary:hover, .btn.primary:hover, a.go:hover { filter: brightness(1.08); }
+button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+input[type="search"], input[type="text"], select { font: inherit; font-size: 15px; color: var(--ink); background: var(--bg); border: 1px solid var(--line); border-radius: 10px; padding: 0 12px; min-height: 44px; width: 100%; min-width: 0; }
+input::placeholder { color: var(--muted); opacity: 1; }
+.chip { display: inline-flex; align-items: center; justify-content: center; min-height: 36px; min-width: 44px; padding: 2px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); text-decoration: none; font-size: 13.5px; font-weight: 600; cursor: pointer; }
+.chip:hover { background: var(--panel-2); }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.seg { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+/* main view & cards */
+main#view { padding-top: 22px; padding-bottom: 12px; display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.card { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 18px 20px; min-width: 0; overflow-wrap: anywhere; }
+.card > h2 + *, .card > h3 + * { margin-top: 8px; }
+.card.trust { border-left: 6px solid var(--warn); }
+.card.accent-left { border-left: 6px solid var(--accent); }
+.card.ok-left { border-left: 6px solid var(--ok-fg); }
+.starttop { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+.cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+.kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+.kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; display: flex; flex-direction: column; gap: 5px; min-width: 0; overflow-wrap: anywhere; }
+.kpi .val { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
+.kpi .lbl { font-size: 13.5px; font-weight: 650; color: var(--ink); }
+.kpi .sub { font-size: 12.5px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 6px; margin-top: 2px; }
+.kpi .sub b { color: var(--ink); }
+ul.clean, ol.clean { margin: 8px 0 0; padding-left: 20px; display: grid; gap: 7px; font-size: 14px; }
+ul.clean b, ol.clean b { color: var(--ink); }
+.findgene .row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 6px; }
+.findgene input { flex: 1 1 210px; }
+.findgene .msg { margin-top: 6px; min-height: 1.3em; }
+
+/* badges & tiers */
+.tag { display: inline-flex; align-items: center; font-size: 12px; font-weight: 650; line-height: 1.25; padding: 3px 9px; border-radius: 999px; background: var(--weak); color: var(--muted); white-space: normal; overflow-wrap: break-word; }
+.tag-ok { background: var(--ok-bg); color: var(--ok-fg); }
+.tag-soft { background: var(--soft); color: var(--ink); }
+.tag-bad { background: var(--bad-bg); color: var(--bad-fg); }
+.tag-caution { background: var(--caution-bg); color: var(--caution-fg); }
+.tier { display: inline-flex; align-items: center; justify-content: center; min-width: 28px; min-height: 24px; padding: 1px 8px; border-radius: 6px; font-weight: 750; font-size: 12px; flex-shrink: 0; }
+.t-E { background: var(--tierE-bg); color: var(--tierE-fg); }
+.t-A { background: var(--tierA-bg); color: var(--tierA-fg); }
+.t-B { background: var(--tierB-bg); color: var(--tierB-fg); }
+.t-C { background: var(--tierC-bg); color: var(--tierC-fg); }
+
+/* funnel & weight bars */
+.funnel { display: grid; gap: 8px; margin-top: 10px; }
+.funnel .row { display: grid; grid-template-columns: minmax(150px, 260px) 1fr 64px; gap: 10px; align-items: center; font-size: 13.5px; }
+.funnel .track { background: var(--panel-2); border-radius: 5px; height: 16px; overflow: hidden; }
+.funnel .bar { display: block; height: 100%; border-radius: 5px; background: var(--accent); min-width: 3px; }
+.funnel .bar.ok { background: var(--ok-fg); }
+.funnel .bar.alt { background: var(--muted); }
+.funnel .bar.neg { background: var(--warn); }
+.funnel .val { font-variant-numeric: tabular-nums; font-weight: 650; text-align: right; }
+.wrow { display: grid; grid-template-columns: minmax(150px, 225px) 1fr 60px; gap: 10px; align-items: center; font-size: 13px; }
+.wtrack { position: relative; height: 16px; background: var(--panel-2); border-radius: 5px; overflow: hidden; }
+.wtrack .wzero { position: absolute; top: 0; bottom: 0; left: 50%; border-left: 1px solid var(--muted); opacity: .6; }
+.wtrack .wfill { position: absolute; top: 2px; bottom: 2px; border-radius: 3px; }
+.wtrack .wfill.pos { background: var(--accent); }
+.wtrack .wfill.neg { background: var(--warn); }
+.wtrack .wfill.cap { background: var(--muted); }
+
+/* gene split browser */
+.split { display: grid; grid-template-columns: 310px minmax(0, 1fr); gap: 20px; align-items: start; }
+.side { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 12px; display: flex; flex-direction: column; gap: 8px; position: sticky; top: 68px; min-width: 0; }
+.list { list-style: none; margin: 0; padding: 0; max-height: 62vh; overflow-y: auto; display: flex; flex-direction: column; gap: 3px; }
+.list a { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; align-items: center; text-decoration: none; color: var(--ink); border-radius: 8px; padding: 8px 10px; min-height: 44px; overflow-wrap: anywhere; }
+.list a:hover { background: var(--panel-2); }
+.list a[aria-current="true"] { background: var(--accent); color: var(--accent-ink); }
+.list .sym { font-weight: 650; font-size: 14.5px; display: block; }
+.list .sub { font-size: 12px; color: var(--muted); display: block; overflow-wrap: anywhere; }
+.list a[aria-current="true"] .sub { color: var(--accent-ink); }
+.count { font-variant-numeric: tabular-nums; font-size: 11.5px; font-weight: 650; padding: 2px 8px; border-radius: 999px; background: var(--soft); color: var(--ink); white-space: nowrap; }
+.count.ev { background: var(--ok-bg); color: var(--ok-fg); }
+.count.dim { background: var(--weak); color: var(--muted); }
+.list a[aria-current="true"] .count { background: var(--accent-ink); color: var(--accent); }
+.main { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 175px), 1fr)); gap: 10px 18px; font-size: 13.5px; margin: 12px 0 0; }
+.facts dt { font-weight: 700; color: var(--muted); font-size: 11.5px; text-transform: uppercase; letter-spacing: .04em; }
+.facts dd { margin: 2px 0 0; overflow-wrap: anywhere; }
+.assay { margin-top: 12px; padding: 10px 13px; background: var(--bg); border: 1px solid var(--line); border-radius: 8px; font-size: 13.5px; color: var(--muted); overflow-wrap: anywhere; }
+.assay b { color: var(--ink); }
+
+/* hypothesis cards */
+details.lead { border: 1px solid var(--line); border-radius: 10px; background: var(--panel); min-width: 0; }
+details.lead > summary { list-style: none; cursor: pointer; padding: 11px 14px; min-height: 44px; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; gap: 6px 12px; align-items: center; }
+details.lead > summary::-webkit-details-marker { display: none; }
+details.lead > summary:hover { background: var(--panel-2); border-radius: 10px; }
+details.lead[open] > summary:hover { border-radius: 10px 10px 0 0; }
+details.lead .head-row { display: flex; flex-wrap: wrap; gap: 5px 7px; align-items: center; min-width: 0; }
+details.lead .nm { font-weight: 650; font-size: 15.5px; overflow-wrap: anywhere; }
+details.lead .rk { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+details.lead .why { grid-column: 2 / -1; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.lbody { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); min-width: 0; }
+.kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 8px 16px; font-size: 13px; }
+.kv b { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
+blockquote.quote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--accent); background: var(--panel-2); border-radius: 0 8px 8px 0; font-size: 13.5px; overflow-wrap: anywhere; }
+.cavlist { margin: 0; padding-left: 18px; font-size: 13px; color: var(--warn); display: grid; gap: 4px; overflow-wrap: anywhere; }
+.srcs { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
+.srcs a { display: inline-flex; align-items: center; min-height: 36px; font-weight: 600; font-size: 13px; font-family: var(--font-mono); }
+details.tech { font-size: 13px; border-top: 1px dashed var(--line); padding-top: 6px; }
+details.tech > summary { cursor: pointer; list-style: none; display: inline-flex; align-items: center; min-height: 38px; min-width: 44px; font-weight: 600; color: var(--accent); }
+details.tech > summary::-webkit-details-marker { display: none; }
+details.tech dl { margin: 6px 0 0; display: grid; gap: 4px; }
+details.tech dl > div { display: grid; grid-template-columns: minmax(110px, 32%) minmax(0, 1fr); gap: 2px 12px; }
+details.tech dt { color: var(--muted); font-weight: 600; }
+details.tech dd { margin: 0; font-family: var(--font-mono); font-size: 12.5px; overflow-wrap: anywhere; }
+.empty { color: var(--muted); padding: 16px; border: 1px dashed var(--line); border-radius: 10px; font-size: 14px; }
+
+/* benchmark plots & tables */
+.cf-ctl { display: flex; flex-wrap: wrap; gap: 8px 18px; align-items: center; }
+.cf-ctl .lab { font-size: 11.5px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: .05em; }
+.cf-group { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: .05em; color: var(--muted); margin: 12px 0 6px; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+.cf-rows { display: grid; gap: 9px; }
+.cf-row { display: grid; grid-template-columns: minmax(175px, 245px) minmax(0, 1fr) minmax(150px, 215px); gap: 4px 14px; align-items: center; font-size: 13px; }
+.cf-row .nm { display: flex; flex-wrap: wrap; gap: 4px 7px; align-items: center; }
+.cf-row .nm .sub { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+.cf-plot { position: relative; height: 28px; overflow: hidden; background-image: linear-gradient(to right, var(--line) 1px, transparent 1px); background-size: 20% 100%; border-left: 1px solid var(--line); border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+.cf-whisk { position: absolute; top: 13px; height: 2px; background: var(--ink); opacity: .5; }
+.cf-dot { position: absolute; top: 6px; width: 15px; height: 15px; margin-left: -7.5px; border-radius: 50%; border: 2px solid var(--panel); box-shadow: 0 0 0 1px var(--ink); background: var(--accent); }
+.cf-pop { position: absolute; top: 9px; width: 10px; height: 10px; margin-left: -5px; transform: rotate(45deg); border: 2px solid var(--muted); background: var(--panel); }
+.cf-axis { display: grid; grid-template-columns: minmax(175px, 245px) minmax(0, 1fr) minmax(150px, 215px); gap: 4px 14px; font-size: 11.5px; color: var(--muted); margin-top: 4px; }
+.cf-axis .ticks { position: relative; height: 18px; }
+.cf-axis .ticks span { position: absolute; top: 0; transform: translateX(-50%); white-space: nowrap; }
+.cf-axis .ticks span:first-child { transform: none; }
+.cf-axis .ticks span:last-child { transform: translateX(-100%); }
+.vt { display: inline-block; font-size: 11.5px; font-weight: 700; padding: 2px 9px; border-radius: 999px; white-space: nowrap; }
+.vt-val { background: var(--ok-bg); color: var(--ok-fg); }
+.vt-part { background: var(--soft); color: var(--ink); }
+.vt-no { background: var(--weak); color: var(--muted); }
+.gt-y { color: var(--accent); font-weight: 650; }
+.gt-n { color: var(--warn); font-weight: 650; }
+table.t { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
+table.t th, table.t td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
+table.t th { font-weight: 650; color: var(--muted); font-size: 12px; }
+table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tablewrap { overflow-x: auto; min-width: 0; }
+.dl-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
+.dl-list a { display: inline-flex; align-items: center; min-height: 40px; font-weight: 600; font-family: var(--font-mono); font-size: 13px; overflow-wrap: anywhere; }
+footer.foot { color: var(--muted); font-size: 13px; margin-top: 28px; padding: 18px 0 34px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+
+@media (max-width: 900px) {
+  .starttop, .split { grid-template-columns: minmax(0, 1fr); }
+  .side { position: static; }
+  .list { max-height: 240px; }
+  .cf-row, .cf-axis { grid-template-columns: minmax(0, 1fr); }
+  .cf-row { padding: 0 9px; }
+  .cf-axis > :first-child, .cf-axis > :last-child { display: none; }
+  .funnel .row, .wrow { grid-template-columns: minmax(0, 1fr) 60px; }
+  .funnel .track, .wtrack { grid-column: 1 / -1; order: 3; }
+}
+@media (max-width: 600px) {
+  html { scroll-padding-top: 16px; }
+  nav.tabs { position: static; }
+  nav.tabs a, button, button.primary, .btn, .btn.primary, a.go, .chip, .site-links a, .srcs a, .dl-list a, details.tech > summary, details.lead > summary { min-height: 44px; min-width: 44px; }
+  nav.tabs .sp { display: none; }
+}
+@media print { nav.tabs, .side, button { display: none !important; } }
+</style>
+</head>
+<body>
+<a class="skip" href="#view">Skip to main content</a>
+<div class="strip">
+  <div class="wrap">
+    <span class="terms">For non-commercial research use only. Every row is a bench hypothesis, never medical advice.</span>
+    <div class="site-links">
+      <a href="index.html">&larr; Home</a>
+      <a href="CDG_v6_results_deck.html">Results deck</a>
+      <a href="CDG_progression.html">Progression &amp; history &rarr;</a>
+    </div>
+  </div>
+</div>
+<div class="wrap">
+  <header class="top">
+    <h1>CDG Treatment Hypothesis Explorer <span class="muted" style="font-weight:400;font-size:0.6em">Version 6</span></h1>
+    <p class="lede">Two-track approved human drug and clean supplementable nutrient hypotheses across all 198 congenital disorders of glycosylation (CDG) genes, uniting verified CDG patient and laboratory evidence, structured safety grades, tried-or-avoid exclusions, and bug-fixed computational ranking.</p>
+    <div class="banner" role="note">
+      <b>For non-commercial research use only.</b> Every entry is a hypothesis for laboratory testing, never a clinical recommendation, dose, or schedule. Published CDG patient and laboratory reports appear first (Tier E) with checked PubMed and trial links, followed by biochemical and target hypotheses (Tiers A and B) and exploratory cell-line leads (Tier C).
+    </div>
+  </header>
+</div>
+<nav class="tabs" aria-label="Explorer sections">
+  <div class="wrap">
+    <a href="#/overview" data-tab="overview">Overview</a>
+    <a href="#/results" data-tab="results">Key results</a>
+    <a href="#/genes" data-tab="genes">Genes (198)</a>
+    <a href="#/avoid" data-tab="avoid">Tried or avoid</a>
+    <a href="#/bench" data-tab="bench">Test results</a>
+    <a href="#/safety" data-tab="safety">Safety grades</a>
+    <a href="#/methods" data-tab="methods">Methods &amp; tables</a>
+    <span class="sp"></span>
+    <button type="button" id="btn-csv">Download table</button>
+    <button type="button" id="btn-theme" aria-label="Toggle dark or light mode">Dark / light</button>
+  </div>
+</nav>
+<main class="wrap" id="view" tabindex="-1"></main>
+<div class="wrap">
+  <footer class="foot">
+    <span><b>For non-commercial research use only.</b> Computational and literature-curated hypotheses for laboratory evaluation only; never medical advice or a clinical recommendation.</span>
+    <span>Release version 6. Earlier releases (versions 5, 4, and 3) remain frozen and reproducible on the <a href="CDG_progression.html">Progression page</a>.</span>
+  </footer>
+</div>
+<script id="v6data" type="application/json">__DATA__</script>
+<script>
+(function () {
+  'use strict';
+  var DATA = JSON.parse(document.getElementById('v6data').textContent);
+  var GENES = DATA.genes || [];
+  var B = DATA.bench || {};
+  var KR = DATA.keyResults || {};
+  var SOURCES = DATA.sources || {};
+  var AVOID = DATA.avoid || [];
+  var geneMap = {};
+  GENES.forEach(function (g) { geneMap[g.gene] = g; });
+
+  var state = {
+    tab: 'overview',
+    gene: geneMap.PMM2 ? 'PMM2' : (GENES.length ? GENES[0].gene : ''),
+    q: '',
+    arch: '',
+    tier: '',
+    track: 'drug',
+    split: 'blockD',
+    k: '10',
+    unit: 'pair',
+    wtrack: 'drug',
+    avoidQ: ''
+  };
+
+  var ENGINE_LABEL = {
+    verified_cdg_evidence: 'Published CDG evidence',
+    metabolic_drug_v6: 'Metabolic pathway method',
+    target_chaperone_v6: 'Target and stabilizer method',
+    suppressor_drug_v6: 'Pathway-suppressor method',
+    paralog_tx_v6: 'Cell-line RNA and backup-gene method',
+    flux_accumulation_v5: 'Metabolic buildup lever',
+    cofactors_organic_v6: 'Organic cofactor and vitamin channel',
+    cofactors_metal_v6: 'Divalent and trace metal channel',
+    flux_bypass_v6: 'Metabolic flux bypass channel'
+  };
+  var ARCH_LABEL = {
+    soluble_enzyme: 'Soluble enzyme',
+    membrane_glycosyltransferase_or_enzyme: 'Membrane enzyme (such as a glycosyltransferase)',
+    er_membrane_complex_enzyme: 'Enzyme in an ER membrane complex',
+    transporter_or_flippase: 'Transporter or flippase',
+    trafficking_tether_or_coat: 'Trafficking tether or coat protein',
+    golgi_ph_or_ion_homeostasis: 'Golgi acidity and ion balance',
+    glycan_degradation_or_erqc: 'Glycan breakdown or ER quality control',
+    other_structural_or_uncharacterized: 'Other or poorly characterized'
+  };
+  var ROLE_LABEL = {
+    verified_cdg_patient_benefit: 'Used in CDG patients with reported benefit',
+    verified_cdg_lab_rescue: 'Worked in a CDG cell or animal model',
+    donor_transporter_loading: 'Sugar precursor for a nucleotide-sugar transporter',
+    donor_transferase_loading: 'Sugar precursor for a glycosyltransferase donor',
+    metabolic_flux_bypass: 'Metabolic bypass around the deficient step',
+    reaction_product: 'Reaction product replacing what the broken step makes',
+    cofactor_or_transport: 'Cofactor or transported molecule',
+    'reaction_product+cofactor_or_transport': 'Reaction product and cofactor',
+    organic_cofactor_or_vitamin: 'Organic cofactor or vitamin annotation',
+    divalent_or_trace_metal: 'Divalent or trace metal cofactor'
+  };
+  var LAYER_NAME = {
+    CDG_patient: ['Published CDG patient report', 'was given to genotyped CDG patients with benefit reported'],
+    CDG_lab: ['Published CDG laboratory model', 'rescued glycosylation or cellular function in patient cells or an animal model'],
+    CDG_symptom: ['Symptom-directed CDG report', 'was reported for symptom management in genotyped CDG patients'],
+    M1_humangem: ['Upstream inhibitor (metabolic map)', 'blocks an enzyme upstream of an accumulating metabolite'],
+    M1_reactome: ['Co-pathway inhibitor (Reactome)', 'inhibits another enzyme in the same catabolic or sphingolipid pathway'],
+    M2_humangem: ['Competing branch shunt', 'inhibits a competing enzyme that consumes a shared precursor'],
+    M3_approved: ['Direct product or cofactor supply', 'supplies a reaction product or essential vitamin cofactor'],
+    M3_reactome: ['Pathway small-molecule participant', 'participates as a small molecule in the same pathway'],
+    FA_lever: ['Metabolic accumulation lever', 'reduces forced accumulation in the metabolic network'],
+    T1a: ['Direct target activator or stabilizer', 'activates or stabilizes the protein encoded by the gene'],
+    T1c: ['Orthosteric binder', 'binds the protein and may act as a pharmacological stabilizer'],
+    T1_mixed: ['Direct binder (mixed direction)', 'binds the protein where gain or loss of function varies'],
+    T2: ['Complex partner modulator', 'modulates a physical complex partner'],
+    T3: ['Downstream signaling cascade', 'acts on a downstream signaling target'],
+    S0: ['Known repressor blocker', 'inhibits a curated repressor of the gene'],
+    S1: ['Physical complex activator', 'activates a physical binding partner of the protein'],
+    TX1: ['Raises own gene RNA (cell lines)', 'increases mRNA expression of the gene itself in cell-line screens'],
+    TX2: ['Raises backup isoenzyme RNA (cell lines)', 'increases mRNA expression of a functionally compensating paralog in cell-line screens'],
+    cofactors_organic_v6: ['Organic cofactor or vitamin supply', 'supplies an organic cofactor, cosubstrate, or vitamin used by the enzyme'],
+    cofactors_metal_v6: ['Divalent or trace metal cofactor', 'supplies a catalytic or structural metal ion annotated on the protein'],
+    flux_bypass_v6: ['Metabolic flux bypass', 'restores downstream flux around a blocked reaction in the metabolic network']
+  };
+  var LAYER_KEYS = ['CDG_patient', 'CDG_lab', 'CDG_symptom', 'M1_humangem', 'M1_reactome', 'M2_humangem', 'M3_approved', 'M3_reactome', 'FA_lever', 'T1a', 'T1c', 'T1_mixed', 'T2', 'T3', 'S0', 'S1', 'TX1', 'TX2', 'cofactors_organic_v6', 'cofactors_metal_v6', 'flux_bypass_v6'];
+  var FEAT_LABEL = {
+    'metabolic_supply_M3:excess_pos': 'Direct metabolic product or cofactor (+)',
+    'metabolic_upstream_M1M2:excess_pos': 'Upstream inhibitor or branch shunt (+)',
+    'flux_accumulation_v5:excess_pos': 'Metabolic buildup lever (+)',
+    'target_direct_T1aT2:excess_pos': 'Direct protein target or partner (+)',
+    'target_indirect_T1cT3:excess_pos': 'Ligand binder or signaling cascade (+)',
+    'suppressor_drug_v6:excess_pos': 'Physical complex suppressor (+)',
+    'paralog_tx_v6:excess_pos': 'Cell-line RNA and backup isoenzyme (+, capped)',
+    'cofactors_organic_v6:excess_pos': 'Organic cofactor or vitamin (+)',
+    'flux_bypass_v6:excess_pos': 'Metabolic flux bypass (+)',
+    'cofactors_metal_v6:excess_pos': 'Divalent or trace metal (+, capped)',
+    'cofactors_metal_v6:excess_neg': 'Metal mismatch penalty (-)',
+    'sadj:product': 'Reaction product role (+)',
+    'sadj:cofactor_transport': 'Cofactor or transport role (+)',
+    'sadj:pathway_substrate': 'Blocked-step substrate penalty (-)',
+    'sadj:unsigned_only': 'Nearby reaction participant (+)',
+    'prior:popularity': 'Well-known treatment boost (off in CDG lists)',
+    'prior:contraindicated': 'Penalty for drugs harmful in other diseases (-)'
+  };
+
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function pct(x) {
+    if (x == null || x === '' || isNaN(x)) return '-';
+    var n = Number(x);
+    return n === 0 ? '0%' : n >= 0.1 ? Math.round(100 * n) + '%' : n >= 0.01 ? (100 * n).toFixed(1) + '%' : (100 * n).toFixed(2) + '%';
+  }
+  function pct1(x) { return (100 * Number(x || 0)).toFixed(1) + '%'; }
+  function fmtN(n) { return Number(n || 0).toLocaleString('en-US'); }
+  function sgn(x) { var n = Number(x || 0); return (n >= 0 ? '+' : '') + n.toFixed(3); }
+  function fmtP(p) {
+    if (p == null || p === '' || isNaN(p)) return '-';
+    var v = Number(p);
+    return v < 0.0001 ? 'below 0.0001' : (v < 0.01 ? v.toFixed(4) : v.toFixed(3));
+  }
+  function prettyArch(a) { return ARCH_LABEL[a] || String(a || '').replace(/_/g, ' '); }
+  function prettyRole(r) { return ROLE_LABEL[r] || String(r || '').replace(/_/g, ' '); }
+  function prettyName(s) {
+    var t = String(s || '').trim();
+    if (!t) return '';
+    if (t === t.toUpperCase() && t.length > 4) return t.charAt(0) + t.slice(1).toLowerCase();
+    return t;
+  }
+  function layerGroup(l) {
+    var s = String(l || '');
+    for (var i = 0; i < LAYER_KEYS.length; i++) if (s.indexOf(LAYER_KEYS[i]) === 0) return LAYER_KEYS[i];
+    return '';
+  }
+  function tierCode(t) {
+    var s = String(t || '');
+    if (!s || s === 'None_Uncovered') return '';
+    if (s.indexOf('Tier_E') === 0) return 'E';
+    if (s.indexOf('Tier_A') === 0) return 'A';
+    if (s.indexOf('Tier_B') === 0) return 'B';
+    return 'C';
+  }
+  function tierBadge(t) {
+    var c = tierCode(t);
+    if (!c) return '<span class="tag">No lead</span>';
+    var labels = {
+      E: 'Tier E: published report in CDG patients or a CDG laboratory model',
+      A: 'Tier A: strong biochemical bypass, cofactor supply, or multi-method agreement',
+      B: 'Tier B: single biochemical pathway, donor-loading, or target hypothesis',
+      C: 'Tier C: exploratory cell-line RNA or structural-metal hypothesis'
+    };
+    return '<span class="tier t-' + c + '" title="' + esc(labels[c]) + '">' + c + '</span>';
+  }
+  function safetyBadge(g) {
+    var s = String(g || 'S3');
+    var cls = s === 'S1' ? 'tag-ok' : (s === 'S2' ? 'tag-soft' : (s === 'S4' ? 'tag-bad' : 'tag-caution'));
+    var desc = s === 'S1' ? 'Grade S1: supplement with human intake data and no flagged hazard'
+      : s === 'S2' ? 'Grade S2: approved medicine with a US label and no organ-overlap or boxed trigger'
+      : s === 'S4' ? 'Grade S4: excluded class'
+      : 'Grade S3: caution (boxed warning, organ overlap, intake limit, or missing US label)';
+    return '<span class="tag ' + cls + '" title="' + esc(desc) + '">Safety ' + esc(s) + '</span>';
+  }
+  function verdictTag(v) {
+    var low = String(v || '').toLowerCase();
+    if (low === 'validated') return '<span class="vt vt-val">Passed all checks</span>';
+    if (low.indexOf('validated on') === 0) return '<span class="vt vt-val">Partial pass (top-end rank)</span>';
+    if (low.indexOf('partly') === 0) return '<span class="vt vt-part">Some checks passed</span>';
+    if (low.indexOf('inconclusive') === 0) return '<span class="vt vt-no">Too few cases to judge</span>';
+    return '<span class="vt vt-no">Did not pass</span>';
+  }
+  function sourceLinksHtml(recStr) {
+    if (!recStr) return '';
+    var ids = String(recStr).split(';').map(function (x) { return x.trim(); }).filter(Boolean);
+    if (!ids.length) return '';
+    return '<div class="srcs">' + ids.map(function (id) {
+      var meta = SOURCES[id] || {};
+      var url = id.indexOf('PMID:') === 0 ? 'https://pubmed.ncbi.nlm.nih.gov/' + id.slice(5) + '/'
+        : (id.indexOf('NCT:') === 0 ? 'https://clinicaltrials.gov/study/' + id.slice(4) : '');
+      var label = id.replace(':', ' ');
+      var yr = meta.y ? ' (' + meta.y + ')' : '';
+      return url ? '<a href="' + esc(url) + '" target="_blank" rel="noopener noreferrer" title="' + esc(meta.t || label) + '">' + esc(label + yr) + '</a>' : '<span>' + esc(label) + '</span>';
+    }).join(' ') + '</div>';
+  }
+
+  function enhanceTables() {
+    document.querySelectorAll('.tablewrap').forEach(function (w) {
+      w.setAttribute('tabindex', '0');
+      w.setAttribute('role', 'region');
+      var card = w.closest('.card');
+      var hd = card && card.querySelector('h2, h3');
+      w.setAttribute('aria-label', (hd ? hd.textContent : 'Data table') + ' (scrollable table)');
+    });
+  }
+
+  /* ---------- Overview ---------- */
+  function renderOverview() {
+    var F = DATA.facts;
+    var examples = ['MPI', 'PMM2', 'PGM1', 'CAD', 'SLC35A2', 'SLC35C1', 'DHDDS', 'NGLY1'].filter(function (s) { return !!geneMap[s]; });
+    var funnelRows = [
+      ['All CDG genes in catalog', F.total_genes, ''],
+      ['Any hypothesis or published CDG report', F.genes_any_lead, ''],
+      ['Published CDG patient or lab evidence (Tier E)', F.genes_cdg_evidence, 'ok'],
+      ['Approved-drug hypothesis (Track A)', F.genes_any_drug, ''],
+      ['Clean supplementable nutrient (Track B)', F.genes_nutr, ''],
+      ['Mechanistic or CDG-backed drug (Tier E, A, or B)', F.genes_mech_or_ev_drug, ''],
+      ['Exploratory cell-line drug only (Tier C)', F.genes_only_c, 'alt']
+    ];
+    var funnelHtml = funnelRows.map(function (r) {
+      var w = Math.max(1.5, 100 * r[1] / F.total_genes);
+      return '<div class="row"><span>' + esc(r[0]) + '</span><span class="track"><span class="bar ' + r[2] + '" style="width:' + w + '%"></span></span><span class="val">' + r[1] + '</span></div>';
+    }).join('');
+
+    var h = '<div class="starttop">' +
+      '<div class="card"><h2>What version 6 provides</h2>' +
+      '<p>Version 6 restores full two-track breadth across all <b>' + F.total_genes + ' CDG genes</b> while keeping the checked literature, structured safety grading, and tried-or-avoid safeguards introduced in version 5, and fixing the underlying graph, paralog, and cofactor bugs of version 4.</p>' +
+      '<p class="muted" style="margin-top:8px"><b>Track A</b> ranks up to 15 eligible approved human drugs per gene (' + fmtN(F.track_a_rows) + ' rows across ' + F.genes_any_drug + ' genes). <b>Track B</b> ranks up to 12 clean supplementable nutrients, metabolic bypasses, and sugar-donor precursors per gene (' + fmtN(F.track_b_rows) + ' rows across ' + F.genes_nutr + ' genes).</p>' +
+      '<div class="chips" style="margin-top:12px"><a class="go" href="#/genes">Browse 198 genes</a><a class="chip" href="#/results">Key results</a><a class="chip" href="#/avoid">Tried or avoid (' + F.avoid_rows + ')</a><a class="chip" href="#/bench">Test results</a></div></div>' +
+      '<div class="card"><h2>Look up a CDG gene</h2>' +
+      '<form class="findgene" id="ov-form" autocomplete="off"><label class="small muted" for="ov-q">Gene symbol, disorder name, drug, or nutrient</label>' +
+      '<div class="row"><input id="ov-q" list="ov-list" type="search" placeholder="for example PMM2, MPI, PGM1, or CAD"><button type="submit" class="primary">Open gene</button></div>' +
+      '<datalist id="ov-list">' + GENES.map(function (g) { return '<option value="' + esc(g.gene) + '">' + esc(g.defect || prettyArch(g.architecture_class)) + '</option>'; }).join('') + '</datalist>' +
+      '<p class="small muted msg" id="ov-msg" role="status"></p></form>' +
+      '<div class="chips" style="margin-top:8px"><span class="small muted">Examples:</span>' +
+      examples.map(function (s) { return '<a class="chip" href="#/gene/' + encodeURIComponent(s) + '">' + esc(s) + '</a>'; }).join('') + '</div></div></div>';
+
+    h += '<div class="kpis">' +
+      '<div class="kpi"><div class="val">' + F.genes_any_lead + ' of ' + F.total_genes + '</div><div class="lbl">CDG genes with a drug, nutrient, or published report</div><div class="sub"><b>Limit:</b> ' + F.genes_only_c + ' of these genes have only exploratory cell-line RNA leads (Tier C) on the drug track, which showed no standalone benchmark skill.</div></div>' +
+      '<div class="kpi"><div class="val">' + F.genes_cdg_evidence + ' genes</div><div class="lbl">carry checked CDG patient or laboratory evidence</div><div class="sub"><b>Limit:</b> graded from titles, abstracts, and trial registries (' + F.sources_checked + ' of ' + F.sources_cited + ' cited records verified automatically), not full-text clinical review.</div></div>' +
+      '<div class="kpi"><div class="val">' + F.genes_nutr + ' genes</div><div class="lbl">have a clean supplementable nutrient lead (Track B)</div><div class="sub"><b>Limit:</b> includes both transporter and transferase donor-loading hypotheses; oral absorption, dose, and upper intake limits still require clinical review.</div></div>' +
+      '<div class="kpi"><div class="val">' + F.avoid_rows + ' pairs</div><div class="lbl">listed on the tried-or-avoid safeguard table</div><div class="sub"><b>Limit:</b> covers trial futility, reported harm, restricted dietary sugars, conflicting reports, and quarantined pathway-starving rules across ' + F.avoid_genes + ' genes.</div></div>' +
+      '</div>';
+
+    h += '<div class="cols2">' +
+      '<div class="card"><h3>Coverage across the 198 CDG genes</h3><p class="small muted">Every count comes directly from the version 6 tables after hygiene and self-sabotage exclusions.</p><div class="funnel">' + funnelHtml + '</div></div>' +
+      '<div class="card trust"><h3>How to read the four evidence tiers</h3>' +
+      '<ul class="clean">' +
+      '<li><b>Tier E (Published CDG report):</b> reported in genotyped CDG patients or rescued a CDG cellular or animal model, with checked PubMed or trial links.</li>' +
+      '<li><b>Tier A (Strong mechanistic):</b> direct product or cofactor supply, validated metabolic bypass, or two independent mechanistic methods agreeing.</li>' +
+      '<li><b>Tier B (Single mechanistic or donor loading):</b> one metabolic, target, suppressor, or nucleotide-sugar donor-loading rule. Upstream inhibitors carry lower historical precision than direct product supply.</li>' +
+      '<li><b>Tier C (Exploratory cell-line or metal support):</b> cell-line transcriptional upregulation of the gene or a true compensating isoenzyme, or structural/keyword metal cofactor support. Treat strictly as low-prior screening ideas.</li>' +
+      '</ul></div></div>';
+
+    $('view').removeAttribute('data-gene');
+    $('view').innerHTML = h;
+    enhanceTables();
+    $('ov-form').addEventListener('submit', function (e) {
+      e.preventDefault();
+      var q = $('ov-q').value.trim(), ql = q.toLowerCase().replace(/([a-z0-9])[-\s]*cd?dg$/, '$1'), msg = $('ov-msg');
+      if (!q) { msg.textContent = 'Type a gene symbol such as PMM2.'; return; }
+      var exact = GENES.filter(function (g) { return g.gene.toLowerCase() === ql; })[0];
+      if (exact) { location.hash = '#/gene/' + encodeURIComponent(exact.gene); return; }
+      var hits = GENES.filter(function (g) {
+        if (g.gene.toLowerCase().indexOf(ql) >= 0 || (g.defect || '').toLowerCase().indexOf(ql) >= 0) return true;
+        if ((DATA.trackA[g.gene] || []).some(function (x) { return x.n.toLowerCase().indexOf(ql) >= 0; })) return true;
+        return (DATA.trackB[g.gene] || []).some(function (x) { return x.n.toLowerCase().indexOf(ql) >= 0; });
+      });
+      if (hits.length === 1) { location.hash = '#/gene/' + encodeURIComponent(hits[0].gene); return; }
+      if (hits.length > 1) {
+        msg.innerHTML = hits.length + ' genes match: ' + hits.slice(0, 8).map(function (g) { return '<a class="chip" href="#/gene/' + encodeURIComponent(g.gene) + '">' + esc(g.gene) + '</a>'; }).join(' ');
+        return;
+      }
+      msg.textContent = 'No CDG gene, disorder, drug, or nutrient matched "' + q + '".';
+    });
+  }
+
+  /* ---------- Key Results ---------- */
+  function renderResultsPage() {
+    var F = DATA.facts;
+    var h = '<div class="card accent-left"><h2>Key findings and repairs in version 6</h2>' +
+      '<ol class="clean">' +
+      '<li><b>Why version 4 and version 5 differed so sharply:</b> version 4 achieved broad coverage (177 of 198 genes) by pooling all rules and including cell-line transcriptional leads, but suffered from false paralog pairs, pathway-starving upstream inhibitors, and generic metal cofactors outranking true sugar bypasses. Version 5 fixed provenance and ran a strict blind metabolic test, but dropped transcriptional leads and transferase donor-loading and hid rules below a 5% bar, leaving only 8 genes with computational predictions.</li>' +
+      '<li><b>What version 6 fixes in the engines:</b> removes promiscuous 22-to-28-gene reaction dumps in the metabolic map (which falsely suggested glucosylceramide inhibitors on N-glycan and O-fucose genes), stops upstream substrate-reduction rules from starving shared sugar donors or dolichol carriers, restricts pathway-suppressor activation to physical complexes, restricts backup-gene upregulation to functionally compensating isoenzymes, and splits organic bypasses from divalent metal keywords.</li>' +
+      '<li><b>Known CDG treatments now rank first without hand-coded score boosts:</b> separating organic cofactors and flux bypasses from generic metal keywords places mannose first on MPI, D-galactose first on PGM1 and SLC35A2, L-fucose first on SLC35C1, and uridine plus uridine triacetate first on CAD, backed by checked CDG literature records.</li>' +
+      '<li><b>Honest benchmark status across four blocks:</b> on spent regression Block B, both combined rankers (drugs and nutrients) pass every validation gate. On Block C (used before in version 4, 44 of 44 cases now covered including SMN1), the gene-specific drug ranker places 8 of 44 true drugs in the top 10. On Block D (opened once in version 5, 21 metabolic drug cases and 16 nutrient cases), gene-specific drug top-10 hits double from 1 to 2 and combined nutrient top-10 hits reach 2 of 16, though Block D remains low-power and unvalidated for blind discovery.</li>' +
+      '</ol></div>';
+
+    var drugRows = (KR.highlights_drug || []).map(function (r) {
+      return '<tr><td><a class="chip" href="#/gene/' + encodeURIComponent(r.gene) + '">' + esc(r.gene) + '</a></td><td><b>' + esc(prettyName(r.drug)) + '</b> ' + tierBadge(r.tier) + '</td><td>' + safetyBadge(r.safety) + '</td><td class="small">' + esc(r.note) + '</td></tr>';
+    }).join('');
+    var nutrRows = (KR.highlights_nutr || []).map(function (r) {
+      return '<tr><td><a class="chip" href="#/gene/' + encodeURIComponent(r.gene) + '">' + esc(r.gene) + '</a></td><td><b>' + esc(prettyName(r.nutrient)) + '</b> ' + tierBadge(r.tier) + '</td><td>' + safetyBadge(r.safety) + '</td><td class="small">' + esc(r.note) + '</td></tr>';
+    }).join('');
+
+    h += '<div class="card"><h3>Selected Track A approved-drug leads across CDG pathways</h3>' +
+      '<p class="small muted">Illustrates how version 6 orders published CDG evidence (Tier E) ahead of bug-fixed biochemical and branch-shunt hypotheses (Tiers A and B). Every entry is for laboratory evaluation only.</p>' +
+      '<div class="tablewrap"><table class="t"><thead><tr><th>Gene</th><th>Approved drug &amp; tier</th><th>Safety grade</th><th>Basis and key limit</th></tr></thead><tbody>' + drugRows + '</tbody></table></div></div>';
+
+    h += '<div class="card"><h3>Selected Track B clean nutrient and donor-loading leads</h3>' +
+      '<p class="small muted">Illustrates verified monosaccharide therapies, metabolic bypasses, and both transporter and transferase sugar-donor loading hypotheses.</p>' +
+      '<div class="tablewrap"><table class="t"><thead><tr><th>Gene</th><th>Nutrient &amp; tier</th><th>Safety grade</th><th>Basis and key limit</th></tr></thead><tbody>' + nutrRows + '</tbody></table></div></div>';
+
+    var archRows = (KR.arch_breakdown || []).map(function (a) {
+      return '<tr><td><b>' + esc(prettyArch(a.arch)) + '</b></td><td class="num">' + a.total + '</td><td class="num">' + a.ev + '</td><td class="num">' + a.mech_drug + '</td><td class="num">' + a.any_drug + '</td><td class="num">' + a.nutr + '</td></tr>';
+    }).join('');
+    h += '<div class="card"><h3>Coverage across the 198 CDG genes by protein class</h3>' +
+      '<div class="tablewrap"><table class="t"><thead><tr><th>Protein class</th><th class="num">Genes</th><th class="num">CDG evidence</th><th class="num">Tier E/A/B drug</th><th class="num">Any drug</th><th class="num">Clean nutrient</th></tr></thead><tbody>' + archRows + '</tbody></table></div></div>';
+
+    $('view').removeAttribute('data-gene');
+    $('view').innerHTML = h;
+    enhanceTables();
+  }
+
+  /* ---------- Genes ---------- */
+  function filteredGenes() {
+    var q = state.q.trim().toLowerCase();
+    return GENES.filter(function (g) {
+      if (state.arch && g.architecture_class !== state.arch) return false;
+      if (state.tier === 'ev' && !(g.n_cdg_evidence > 0)) return false;
+      if (state.tier === 'mech' && !(g.n_mech_or_ev_drugs > 0)) return false;
+      if (state.tier === 'tx' && !(g.n_mech_or_ev_drugs === 0 && g.n_tx_drugs > 0)) return false;
+      if (state.tier === 'nutr' && !(g.n_nutrients > 0)) return false;
+      if (state.tier === 'none' && !(g.n_total_drugs === 0 && g.n_nutrients === 0 && g.n_context === 0)) return false;
+      if (!q) return true;
+      if (g.gene.toLowerCase().indexOf(q) >= 0 || (g.defect || '').toLowerCase().indexOf(q) >= 0) return true;
+      if ((DATA.trackA[g.gene] || []).some(function (x) { return x.n.toLowerCase().indexOf(q) >= 0; })) return true;
+      return (DATA.trackB[g.gene] || []).some(function (x) { return x.n.toLowerCase().indexOf(q) >= 0; });
+    });
+  }
+
+  function drugCard(x, open) {
+    var engChips = String(x.eng || '').split(';').filter(Boolean).map(function (e) {
+      return '<span class="tag tag-soft">' + esc(ENGINE_LABEL[e] || e) + '</span>';
+    }).join(' ');
+    var confirmed = x.ab === 'chembl_35_max_phase_4' || x.ab === 'verified_cdg_literature';
+    var pkChips = safetyBadge(x.sg) + ' ' +
+      (x.or ? '<span class="tag tag-ok">Oral</span>' : '<span class="tag">Non-oral or unspecified</span>') +
+      (x.mpo !== '' && x.mpo != null ? ' <span class="tag' + (Number(x.mpo) >= 3.5 ? ' tag-ok' : '') + '">Brain entry score ' + Number(x.mpo).toFixed(1) + '</span>' : '') +
+      (confirmed ? '' : ' <span class="tag tag-caution">Older catalog approval</span>');
+    var ln = LAYER_NAME[layerGroup(x.lay)];
+    var hrText = (x.lhr !== '' && x.lhr != null)
+      ? 'On development and Block B genetic diseases, this rule matched a known treatment in ' + pct1(x.lhr) + ' of scored pairs (historical rule rate, not CDG probability).'
+      : 'Backed by curated CDG clinical or laboratory literature.';
+
+    return '<details class="lead"' + (open ? ' open' : '') + '>' +
+      '<summary>' + tierBadge(x.t) +
+      '<span class="head-row"><span class="nm">' + esc(prettyName(x.n)) + '</span> ' + pkChips + ' ' + engChips + '</span>' +
+      '<span class="rk">#' + x.rk + (x.evl ? ' &middot; ' + esc(x.evl) : ' &middot; ' + Number(x.gs).toFixed(2)) + '</span>' +
+      '<span class="why">' + esc(x.rat) + '</span></summary>' +
+      '<div class="lbody">' +
+      (x.evq ? '<blockquote class="quote">' + esc(x.evq) + '</blockquote>' : '') +
+      (x.evr ? sourceLinksHtml(x.evr) : '') +
+      '<div class="kv">' +
+      '<div><b>Basis of hypothesis</b>' + (ln ? esc(ln[0]) + ': ' + esc(ln[1]) + '.' : esc(x.rat)) + '</div>' +
+      '<div><b>Historical rule record</b>' + esc(hrText) + '</div>' +
+      '<div><b>Variant applicability</b>' + esc(x.al) + '</div>' +
+      '<div><b>Safety summary</b>' + esc(x.ss || 'Review clinical label and organ risks before any test.') + '</div>' +
+      '</div>' +
+      (x.cav ? '<ul class="cavlist"><li>' + esc(x.cav) + '</li></ul>' : '') +
+      '<details class="tech"><summary>Technical identifiers</summary><dl>' +
+      '<div><dt>Library identifier</dt><dd>' + esc(x.id) + '</dd></div>' +
+      '<div><dt>Chemical identifier</dt><dd>' + esc(x.cid) + '</dd></div>' +
+      '<div><dt>Gene-specific score</dt><dd>' + Number(x.gs).toFixed(4) + '</dd></div>' +
+      (x.of ? '<div><dt>Organ overlap flags</dt><dd>' + esc(x.of) + '</dd></div>' : '') +
+      '</dl></details>' +
+      '</div></details>';
+  }
+
+  function nutrCard(x, open) {
+    var roleText = prettyRole(x.role);
+    return '<details class="lead"' + (open ? ' open' : '') + '>' +
+      '<summary>' + tierBadge(x.t) +
+      '<span class="head-row"><span class="nm">' + esc(prettyName(x.n)) + '</span> ' + safetyBadge(x.sg) + ' <span class="tag tag-soft">' + esc(roleText) + '</span>' +
+      (x.dr ? ' <span class="tag tag-ok">Also approved medicine</span>' : '') + '</span>' +
+      '<span class="rk">#' + x.rk + (x.evl ? ' &middot; ' + esc(x.evl) : ' &middot; ' + Number(x.gs).toFixed(2)) + '</span>' +
+      '<span class="why">' + esc(x.rat) + '</span></summary>' +
+      '<div class="lbody">' +
+      (x.evq ? '<blockquote class="quote">' + esc(x.evq) + '</blockquote>' : '') +
+      (x.evr ? sourceLinksHtml(x.evr) : '') +
+      '<div class="kv">' +
+      '<div><b>Biochemical link</b>' + esc(roleText) + '</div>' +
+      '<div><b>Safety summary</b>' + esc(x.ss || 'Check age-specific tolerable upper intake limits before use.') + '</div>' +
+      '</div>' +
+      (x.cav ? '<ul class="cavlist"><li>' + esc(x.cav) + '</li></ul>' : '') +
+      '<details class="tech"><summary>Technical identifiers</summary><dl>' +
+      '<div><dt>Library identifier</dt><dd>' + esc(x.id) + '</dd></div>' +
+      '<div><dt>Gene-specific score</dt><dd>' + Number(x.gs).toFixed(4) + '</dd></div>' +
+      '</dl></details>' +
+      '</div></details>';
+  }
+
+  function renderGeneDetail() {
+    var g = geneMap[state.gene];
+    var el = $('g-main');
+    if (!g || !el) return;
+    $('view').setAttribute('data-gene', g.gene);
+
+    var allA = DATA.trackA[g.gene] || [];
+    var allB = DATA.trackB[g.gene] || [];
+    var ctx = DATA.context[g.gene] || [];
+    var av = AVOID.filter(function (r) { return r.gene === g.gene; });
+
+    var view = state.track;
+    if (view === 'drug' && !allA.length && allB.length) view = 'nutr';
+    if (view === 'nutr' && !allB.length && allA.length) view = 'drug';
+
+    var h = '<div class="card">' +
+      '<h2>' + esc(g.gene) + ' <span class="muted" style="font-weight:400;font-size:0.68em">' + esc(g.forms || (g.gene + '-CDG')) + '</span></h2>' +
+      (g.defect ? '<p class="muted" style="margin-top:4px">' + esc(g.defect) + '</p>' : '') +
+      '<dl class="facts">' +
+      '<div><dt>Pathway</dt><dd>' + esc(g.pathway || 'Glycosylation pathway') + '</dd></div>' +
+      '<div><dt>Protein class</dt><dd>' + esc(prettyArch(g.architecture_class)) + '</dd></div>' +
+      '<div><dt>Disease missense variants</dt><dd>' + esc(g.n_known_missense) + ' (' + (g.chaperone_eligible === 'True' ? 'stabilizer approach plausible' : 'stabilizer unlikely primary route') + ')</dd></div>' +
+      '<div><dt>Version 6 coverage</dt><dd><b>' + g.n_mech_or_ev_drugs + '</b> Tier E/A/B drugs, ' + g.n_tx_drugs + ' Tier C drugs, <b>' + allB.length + '</b> clean nutrients</dd></div>' +
+      '</dl>' +
+      '<div class="assay"><b>Suggested first laboratory readout:</b> ' + esc(g.recommended_bench_assay) + '</div></div>';
+
+    if (av.length) {
+      h += '<div class="card trust"><h3>Tried without clear benefit, restricted, or quarantined for ' + esc(g.gene) + ' (' + av.length + ')</h3>' +
+        '<ul class="clean">' + av.map(function (r) {
+          return '<li><b>' + esc(r.intervention) + '</b> (' + esc(r.reason_type) + '): ' + esc(r.note) + (r.records ? ' ' + sourceLinksHtml(r.records) : '') + '</li>';
+        }).join('') + '</ul></div>';
+    }
+
+    if (ctx.length) {
+      h += '<div class="card ok-left"><h3>Other published CDG interventions (diets, transplants, gene or investigational therapy)</h3>' +
+        '<ul class="clean">' + ctx.map(function (c) {
+          return '<li><b>' + esc(c.name) + '</b> (' + esc(c.kind) + ', ' + esc(c.level) + ' - ' + esc(c.scope) + '): ' + esc(c.quote || c.note) + ' ' + sourceLinksHtml(c.records) + '</li>';
+        }).join('') + '</ul></div>';
+    }
+
+    h += '<div class="seg" role="group" aria-label="Hypothesis track">' +
+      '<button type="button" data-tr="drug" aria-pressed="' + (view === 'drug') + '"' + (allA.length ? '' : ' disabled') + '>Track A: Approved drugs (' + allA.length + ')</button>' +
+      '<button type="button" data-tr="nutr" aria-pressed="' + (view === 'nutr') + '"' + (allB.length ? '' : ' disabled') + '>Track B: Clean nutrients (' + allB.length + ')</button>' +
+      '</div>';
+
+    if (!allA.length && !allB.length) {
+      h += '<div class="empty">No approved small-molecule drug or clean nutrient passed all version 6 eligibility and self-sabotage filters for <b>' + esc(g.gene) + '</b>.</div>';
+    } else if (view === 'drug') {
+      h += allA.map(function (x, i) { return drugCard(x, i === 0); }).join('');
+    } else {
+      h += allB.map(function (x, i) { return nutrCard(x, i === 0); }).join('');
+    }
+
+    el.innerHTML = h;
+    el.querySelectorAll('button[data-tr]').forEach(function (b) {
+      b.addEventListener('click', function () { state.track = b.getAttribute('data-tr'); renderGeneDetail(); });
+    });
+    labelCsvButton();
+  }
+
+  function renderGeneList() {
+    var rows = filteredGenes();
+    var ul = $('g-list');
+    if (!ul) return;
+    if (!rows.length) {
+      ul.innerHTML = '<li class="empty">No matching genes.</li>';
+      $('g-main').innerHTML = '<div class="empty">Clear or broaden the search filter to inspect a CDG gene.</div>';
+      return;
+    }
+    if (!rows.some(function (r) { return r.gene === state.gene; })) state.gene = rows[0].gene;
+    ul.innerHTML = rows.map(function (g) {
+      var badge = g.n_cdg_evidence > 0
+        ? '<span class="count ev">' + g.n_cdg_evidence + ' CDG</span>'
+        : (g.n_mech_or_ev_drugs > 0
+          ? '<span class="count">' + g.n_mech_or_ev_drugs + ' A/B</span>'
+          : (g.n_nutrients > 0
+            ? '<span class="count">' + g.n_nutrients + ' nutr</span>'
+            : (g.n_tx_drugs > 0 ? '<span class="count dim">' + g.n_tx_drugs + ' C</span>' : '<span class="count dim">0</span>')));
+      return '<li><a href="#/gene/' + encodeURIComponent(g.gene) + '"' + (g.gene === state.gene ? ' aria-current="true"' : '') + '><span><span class="sym">' + esc(g.gene) + '</span><span class="sub">' + esc(g.defect || prettyArch(g.architecture_class)) + '</span></span>' + badge + '</a></li>';
+    }).join('');
+    renderGeneDetail();
+  }
+
+  function renderGenesPage() {
+    var arches = [];
+    var seen = {};
+    GENES.forEach(function (g) { if (!seen[g.architecture_class]) { seen[g.architecture_class] = 1; arches.push(g.architecture_class); } });
+    arches.sort();
+    var side = '<div class="side" role="group" aria-label="Filter CDG genes">' +
+      '<label class="sr-only" for="g-q">Search genes</label>' +
+      '<input id="g-q" type="search" placeholder="Search gene, disorder, drug, nutrient" autocomplete="off" value="' + esc(state.q) + '">' +
+      '<label class="sr-only" for="g-tier">Filter by tier</label>' +
+      '<select id="g-tier">' +
+      '<option value="">All 198 CDG genes</option>' +
+      '<option value="ev"' + (state.tier === 'ev' ? ' selected' : '') + '>Has published CDG evidence (Tier E)</option>' +
+      '<option value="mech"' + (state.tier === 'mech' ? ' selected' : '') + '>Has Tier E, A, or B drug</option>' +
+      '<option value="nutr"' + (state.tier === 'nutr' ? ' selected' : '') + '>Has clean nutrient lead (Track B)</option>' +
+      '<option value="tx"' + (state.tier === 'tx' ? ' selected' : '') + '>Exploratory Tier C drug only</option>' +
+      '<option value="none"' + (state.tier === 'none' ? ' selected' : '') + '>No small-molecule lead yet</option>' +
+      '</select>' +
+      '<label class="sr-only" for="g-arch">Filter by protein class</label>' +
+      '<select id="g-arch"><option value="">All protein classes</option>' +
+      arches.map(function (a) { return '<option value="' + esc(a) + '"' + (state.arch === a ? ' selected' : '') + '>' + esc(prettyArch(a)) + '</option>'; }).join('') +
+      '</select>' +
+      '<ul class="list" id="g-list"></ul></div>';
+
+    $('view').innerHTML = '<div class="split">' + side + '<div class="main" id="g-main"></div></div>';
+    $('g-q').addEventListener('input', function (e) { state.q = e.target.value; renderGeneList(); });
+    $('g-tier').addEventListener('change', function (e) { state.tier = e.target.value; renderGeneList(); });
+    $('g-arch').addEventListener('change', function (e) { state.arch = e.target.value; renderGeneList(); });
+    renderGeneList();
+  }
+
+  /* ---------- Tried or Avoid ---------- */
+  function renderAvoidPage() {
+    var q = state.avoidQ.trim().toLowerCase();
+    var rows = AVOID.filter(function (r) {
+      if (!q) return true;
+      return r.gene.toLowerCase().indexOf(q) >= 0 || r.intervention.toLowerCase().indexOf(q) >= 0 || r.reason_type.toLowerCase().indexOf(q) >= 0 || r.note.toLowerCase().indexOf(q) >= 0;
+    });
+    var h = '<div class="card trust"><h2>Tried without clear benefit, restricted, or quarantined (' + AVOID.length + ' pairs)</h2>' +
+      '<p class="muted">Every pair below is withheld from computational predictions in Track A and Track B. It unites controlled trials that showed no benefit, clinical or laboratory harm reports, dietary sugars restricted in enzyme blocks, conflicting literature reports, and pathway-starving self-sabotage rules.</p>' +
+      '<div style="max-width:420px;margin-top:10px"><label class="sr-only" for="av-q">Filter tried or avoid rows</label><input id="av-q" type="search" placeholder="Filter by gene, compound, or reason" value="' + esc(state.avoidQ) + '"></div></div>';
+
+    h += '<div class="card"><h3>Safeguard table (' + rows.length + ' shown)</h3>' +
+      '<div class="tablewrap"><table class="t"><thead><tr><th>Gene</th><th>Form</th><th>Compound or intervention</th><th>Reason</th><th>Explanation and checked sources</th></tr></thead><tbody>' +
+      rows.map(function (r) {
+        return '<tr><td><a class="chip" href="#/gene/' + encodeURIComponent(r.gene) + '">' + esc(r.gene) + '</a></td><td class="small muted">' + esc(r.form) + '</td><td><b>' + esc(r.intervention) + '</b></td><td><span class="tag tag-bad">' + esc(r.reason_type) + '</span></td><td class="small">' + esc(r.note) + (r.records ? '<div style="margin-top:4px">' + sourceLinksHtml(r.records) + '</div>' : '') + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+
+    $('view').removeAttribute('data-gene');
+    $('view').innerHTML = h;
+    enhanceTables();
+    $('av-q').addEventListener('input', function (e) { state.avoidQ = e.target.value; renderAvoidPage(); $('av-q').focus(); });
+  }
+
+  /* ---------- Benchmarks / Test Results ---------- */
+  function renderBenchPage() {
+    var list = B[state.split] || B.blockD || [];
+    var k = state.k;
+    var mx = 0.2;
+    list.forEach(function (m) { if (m.topk && m.topk[k]) mx = Math.max(mx, m.topk[k].hi || m.topk[k].r, m.topk[k].pop || 0); });
+    var top = Math.min(1, Math.max(0.2, Math.ceil(mx * 10) / 10));
+    var x = function (v) { return Math.min(100, Math.max(0, 100 * Number(v || 0) / top)); };
+
+    var splitNote = state.split === 'blockD'
+      ? 'Block D (metabolic diseases from an external metabolic treatment database): opened once in version 5, so for version 6 it is a used regression check rather than a fresh blind test. Low statistical power (21 covered drug pairs across 12 disease groups; 16 nutrient pairs across 6 groups).'
+      : (state.split === 'blockC'
+        ? 'Block C (24 non-metabolic rare-disease groups, 44 known drug treatments; all 44 covered in version 6 after restoring SMN1): opened in version 4, so it is a used regression check with 0 nutrient treatments.'
+        : 'Block B (51 disease groups, 99 covered drug pairs and 90 covered nutrient pairs): spent in version 3 and used here as an out-of-sample regression check for the development-trained rankers.');
+
+    var rowsHtml = list.map(function (m) {
+      var tk = (m.topk && m.topk[k]) || { r: 0, lo: 0, hi: 0, pop: 0, n: 0 };
+      return '<div class="cf-row">' +
+        '<div class="nm"><b>' + esc(m.short) + '</b><span class="sub">' + tk.n + ' of ' + m.covered + ' cases (' + esc(m.track_label) + ')</span></div>' +
+        '<div class="cf-plot" role="img" aria-label="' + esc(m.name + ' ' + pct(tk.r)) + '">' +
+        '<span class="cf-whisk" style="left:' + x(tk.lo) + '%;width:' + Math.max(0.5, x(tk.hi) - x(tk.lo)) + '%"></span>' +
+        '<span class="cf-pop" style="left:' + x(tk.pop) + '%" title="Well-known treatment baseline: ' + pct(tk.pop) + '"></span>' +
+        '<span class="cf-dot" style="left:' + x(tk.r) + '%" title="' + esc(m.name) + ': ' + pct(tk.r) + '"></span></div>' +
+        '<div class="small"><b>' + pct(tk.r) + '</b> <span class="muted">(' + pct(tk.lo) + ' to ' + pct(tk.hi) + ')</span><br>' + verdictTag(m.verdict) + '</div></div>';
+    }).join('');
+
+    var h = '<div class="card"><h2>Benchmark test results on other genetic diseases</h2>' +
+      '<p class="muted">Because proven CDG drug treatments are scarce, the development-only rankers (trained solely on the development split without seeing Block B, Block C, or Block D) were scored on three held-out rare-disease blocks. None of these blocks is freshly blind in version 6: Block B was opened in version 3, Block C in version 4, and Block D in version 5.</p>' +
+      '<div class="cf-ctl" style="margin-top:12px"><span class="lab">Test block</span><span class="seg">' +
+      '<button type="button" data-sp="blockD" aria-pressed="' + (state.split === 'blockD') + '">Block D (metabolic check)</button>' +
+      '<button type="button" data-sp="blockC" aria-pressed="' + (state.split === 'blockC') + '">Block C (target check)</button>' +
+      '<button type="button" data-sp="blockB" aria-pressed="' + (state.split === 'blockB') + '">Block B (regression check)</button>' +
+      '</span><span class="lab">Top k</span><span class="seg">' +
+      [['1', 'Top 1'], ['5', 'Top 5'], ['10', 'Top 10'], ['25', 'Top 25']].map(function (o) {
+        return '<button type="button" data-k="' + o[0] + '" aria-pressed="' + (k === o[0]) + '">' + o[1] + '</button>';
+      }).join('') + '</span></div>' +
+      '<p class="small muted" style="margin-top:10px">' + esc(splitNote) + '</p></div>';
+
+    h += '<div class="card"><h3>Share of known treatments ranked in the top ' + esc(k) + '</h3>' +
+      '<p class="small muted">Filled circle: version 6 method (line shows 95% bootstrap interval). Open diamond: baseline table of well-known treatments.</p>' +
+      '<div class="cf-rows" style="margin-top:12px">' + rowsHtml + '</div></div>';
+
+    h += '<div class="card"><h3>Summary table for selected block</h3>' +
+      '<div class="tablewrap"><table class="t"><thead><tr><th>Method</th><th>Track</th><th>Result</th><th class="num">Covered</th><th class="num">In top 10</th><th class="num">Average position (0 top, 0.5 chance)</th><th class="num">Shuffle test p</th><th class="num">Harmful lower p</th></tr></thead><tbody>' +
+      list.map(function (m) {
+        return '<tr><td><b>' + esc(m.name) + '</b></td><td class="small muted">' + esc(m.track_label) + '</td><td>' + verdictTag(m.verdict) + '</td><td class="num">' + m.covered + ' / ' + m.total + '</td><td class="num"><b>' + m.topk['10'].n + '</b> (' + pct(m.topk['10'].r) + ')</td><td class="num">' + Number(m.mpr).toFixed(3) + '</td><td class="num">' + esc(fmtP(m.shuffle_p)) + '</td><td class="num">' + esc(fmtP(m.contra_p)) + '</td></tr>';
+      }).join('') + '</tbody></table></div></div>';
+
+    $('view').removeAttribute('data-gene');
+    $('view').innerHTML = h;
+    enhanceTables();
+    $('view').querySelectorAll('button[data-sp]').forEach(function (b) {
+      b.addEventListener('click', function () { state.split = b.getAttribute('data-sp'); renderBenchPage(); });
+    });
+    $('view').querySelectorAll('button[data-k]').forEach(function (b) {
+      b.addEventListener('click', function () { state.k = b.getAttribute('data-k'); renderBenchPage(); });
+    });
+  }
+
+  /* ---------- Safety Grades ---------- */
+  function renderSafetyPage() {
+    var S = DATA.safetySummary || {};
+    var h = '<div class="card"><h2>How safety grades (S1 to S4) work in version 6</h2>' +
+      '<p class="muted">Every approved drug row in Track A and every clean nutrient row in Track B carries a structured safety grade computed from US FDA drug labels, ChEMBL boxed warnings, FDA liver-injury classifications, disease organ-involvement profiles, and National Academy of Medicine nutrient upper intake limits. A safety grade summarizes public label cautions and never implies clinical safety or dosing.</p></div>';
+
+    h += '<div class="kpis">' +
+      '<div class="kpi"><div class="val">S1</div><div class="lbl">Nutrient with established intake reference and no hazard flag</div><div class="sub">' + fmtN(S.S1 || 0) + ' rows across Track A and Track B.</div></div>' +
+      '<div class="kpi"><div class="val">S2</div><div class="lbl">Approved single-ingredient medicine with a US label and no organ or boxed trigger</div><div class="sub">' + fmtN(S.S2 || 0) + ' rows across Track A and Track B.</div></div>' +
+      '<div class="kpi"><div class="val">S3</div><div class="lbl">Caution: boxed warning, disease-organ overlap, upper intake limit, or missing US label</div><div class="sub">' + fmtN(S.S3 || 0) + ' rows. Missing label or missing intake reference is always marked S3 rather than assumed safe.</div></div>' +
+      '<div class="kpi"><div class="val">S4</div><div class="lbl">Excluded classes withheld from blind predictions</div><div class="sub">Cytotoxic oncology drugs, immunosuppressants, withdrawn drugs, systemic sex/corticosteroid hormones, and non-human reagents are excluded from blind predictions.</div></div>' +
+      '</div>';
+
+    $('view').removeAttribute('data-gene');
+    $('view').innerHTML = h;
+  }
+
+  /* ---------- Methods & Downloads ---------- */
+  function renderMethodsPage() {
+    var F = DATA.facts;
+    var wrows = (B.weights && B.weights[state.wtrack]) || [];
+    var mx = 0.85;
+    wrows.forEach(function (r) { mx = Math.max(mx, Math.abs(r.w)); });
+    var bars = wrows.map(function (r) {
+      var isPrior = r.feat === 'prior:popularity';
+      var cls = isPrior ? 'cap' : (r.w >= 0 ? 'pos' : 'neg');
+      var pctW = Math.max(1.2, 48 * Math.abs(r.w) / mx);
+      var style = r.w >= 0 ? ('left:50%;width:' + pctW + '%') : ('left:' + (50 - pctW) + '%;width:' + pctW + '%');
+      return '<div class="wrow"><span>' + esc(FEAT_LABEL[r.feat] || r.feat) + '</span><span class="wtrack"><span class="wzero"></span><span class="wfill ' + cls + '" style="' + style + '"></span></span><span class="val">' + sgn(r.w) + '</span></div>';
+    }).join('');
+
+    var layerRows = (DATA.layers || []).map(function (r) {
+      var nm = LAYER_NAME[r.layer_group] || [prettyRole(r.layer_group), ''];
+      return '<tr><td><b>' + esc(nm[0]) + '</b></td><td class="small muted">' + esc(ENGINE_LABEL[r.engine] || prettyRole(r.engine)) + '</td><td class="num">' + fmtN(r.scored_pairs) + '</td><td class="num">' + r.true_treatment_pairs + '</td><td class="num"><b>' + pct1(r.hit_rate) + '</b></td></tr>';
+    }).join('');
+
+    var h = '<div class="card"><h2>Methods, learned weights, and downloadable tables</h2>' +
+      '<p class="muted">Version 6 combines five bug-fixed computational channels with a sign-constrained pairwise ranker, then layers verified CDG clinical and laboratory evidence on top and removes tried-or-avoid and pathway-starving pairs. All 52 frozen benchmark inputs were hashed before running the evaluation suite.</p></div>';
+
+    h += '<div class="cols2">' +
+      '<div class="card"><h3>Learned combination weights</h3>' +
+      '<p class="small muted">Sign bounds ensure positive mechanistic evidence never receives a negative weight and harmful-elsewhere priors never boost a candidate. Well-known treatment popularity is set to zero when ordering CDG lists.</p>' +
+      '<div class="seg" style="margin:10px 0"><button type="button" data-wt="drug" aria-pressed="' + (state.wtrack === 'drug') + '">Track A: Approved drugs</button><button type="button" data-wt="nutr" aria-pressed="' + (state.wtrack === 'nutr') + '">Track B: Clean nutrients</button></div>' +
+      '<div class="funnel">' + bars + '</div></div>' +
+      '<div class="card"><h3>Download version 6 data tables</h3>' +
+      '<p class="small muted">All six standalone CSV tables behind this explorer:</p>' +
+      '<ul class="dl-list">' +
+      (DATA.downloads || []).map(function (d) {
+        return '<li><a href="' + esc(d.file) + '" download>' + esc(d.file) + ' &middot; ' + fmtN(d.rows) + ' rows</a></li>';
+      }).join('') +
+      '</ul></div></div>';
+
+    h += '<div class="card"><h3>Historical rule hit rates on development and Block B genetic diseases</h3>' +
+      '<p class="small muted">Descriptive diagnostic (not a blind test) showing why direct metabolic supply and direct protein-target rules receive much higher weight than upstream inhibitors, generic metal keywords, or cell-line RNA signatures.</p>' +
+      '<div class="tablewrap"><table class="t"><thead><tr><th>Rule group</th><th>Method</th><th class="num">Pairs scored</th><th class="num">Known treatments</th><th class="num">Historical hit rate</th></tr></thead><tbody>' + layerRows + '</tbody></table></div></div>';
+
+    $('view').removeAttribute('data-gene');
+    $('view').innerHTML = h;
+    enhanceTables();
+    $('view').querySelectorAll('button[data-wt]').forEach(function (b) {
+      b.addEventListener('click', function () { state.wtrack = b.getAttribute('data-wt'); renderMethodsPage(); });
+    });
+  }
+
+  /* ---------- Router, CSV & Theme ---------- */
+  function labelCsvButton() {
+    var btn = $('btn-csv');
+    if (!btn) return;
+    btn.textContent = state.tab === 'bench' ? 'Download scorecard'
+      : (state.tab === 'avoid' ? 'Download avoid list'
+        : (state.tab === 'genes' && state.track === 'nutr' ? 'Download nutrients' : 'Download drugs'));
+  }
+
+  function showTab(which) {
+    state.tab = which;
+    document.querySelectorAll('nav.tabs a[data-tab]').forEach(function (a) {
+      if (a.getAttribute('data-tab') === which) a.setAttribute('aria-current', 'page');
+      else a.removeAttribute('aria-current');
+    });
+    if (which === 'overview') renderOverview();
+    else if (which === 'results') renderResultsPage();
+    else if (which === 'genes') renderGenesPage();
+    else if (which === 'avoid') renderAvoidPage();
+    else if (which === 'bench') renderBenchPage();
+    else if (which === 'safety') renderSafetyPage();
+    else if (which === 'methods') renderMethodsPage();
+    labelCsvButton();
+  }
+
+  function applyHash() {
+    var h = (window.location.hash || '').replace(/^#\/?/, '');
+    if (h === 'start' || h === 'overview' || h === '') { showTab('overview'); return; }
+    if (h === 'results' || h === 'key-results') { showTab('results'); return; }
+    if (h === 'avoid') { showTab('avoid'); return; }
+    if (h === 'tests' || h === 'bench' || h === 'performance') { showTab('bench'); return; }
+    if (h === 'safety') { showTab('safety'); return; }
+    if (h === 'methods') { showTab('methods'); return; }
+    if (h === 'genes') { showTab('genes'); return; }
+    if (h.indexOf('gene/') === 0) {
+      var want = decodeURIComponent(h.slice(5)).trim().toUpperCase();
+      var hit = GENES.filter(function (g) { return g.gene.toUpperCase() === want; })[0];
+      if (hit) {
+        state.gene = hit.gene;
+        state.q = '';
+        state.arch = '';
+        state.tier = '';
+      }
+      showTab('genes');
+      return;
+    }
+    showTab('overview');
+  }
+
+  $('btn-csv').addEventListener('click', function () {
+    var href = state.tab === 'bench' ? 'cdg_v6_method_scorecard.csv'
+      : (state.tab === 'avoid' ? 'cdg_198_tried_or_avoid_v6.csv'
+        : (state.tab === 'genes' && state.track === 'nutr' ? 'cdg_198_clean_nutrient_hypotheses_v6.csv' : 'cdg_198_approved_drug_hypotheses_v6.csv'));
+    var a = document.createElement('a');
+    a.href = href;
+    a.download = href;
+    document.body.appendChild(a);
+    a.click();
+    setTimeout(function () { a.remove(); }, 250);
+  });
+
+  $('btn-theme').addEventListener('click', function () {
+    var cur = document.documentElement.getAttribute('data-theme');
+    var dark = cur ? cur === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    document.documentElement.setAttribute('data-theme', next);
+    try { localStorage.setItem('cdg-atlas-theme', next); } catch (e) { /* ignore */ }
+  });
+  try { var th = localStorage.getItem('cdg-atlas-theme'); if (th) document.documentElement.setAttribute('data-theme', th); } catch (e) { /* ignore */ }
+
+  window.addEventListener('hashchange', applyHash);
+  applyHash();
+})();
+</script>
+</body>
+</html>

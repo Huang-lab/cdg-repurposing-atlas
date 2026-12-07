@@ -1,12 +1,12 @@
 #!/usr/bin/env python3
 """Build the two public pages that belong to no single version: the landing page and the progression page.
 
-Each version package writes one small facts file (`repurposing_v4/atlas_v4/site_facts_v4.json`, `repurposing_v5/atlas_v5/site_facts_v5.json`).
+Each version package writes one small facts file (`repurposing_v4/atlas_v4/site_facts_v4.json`, `repurposing_v5/atlas_v5/site_facts_v5.json`, `repurposing_v6/atlas_v6/site_facts_v6.json`).
 This builder merges the facts files with the templates in `site/templates/` and writes the two pages into `standalone_reports/`.
 A new version therefore never edits an older package: it adds its facts file here.
 
-The landing page shows the latest version only (version 5), and every figure of it is a placeholder `{{path.to.value|format}}` that this builder fills from the facts file of that version;
-the progression page keeps the history (the facts of version 4 are embedded as data for its charts) and takes the figures of its version 5 sections from the same facts file.
+The landing page shows the latest version only (version 6), and every figure of it is a placeholder `{{path.to.value|format}}` that this builder fills from the facts file of that version;
+the progression page keeps the full version history (versions 3, 4, 5 and 6) and fills every placeholder from the facts files of versions 5 and 6.
 A placeholder that the facts cannot fill stops the build, so no figure of a page is typed by hand.
 
 Usage, from the repository root:
@@ -32,11 +32,12 @@ FONTS = REPO / "repurposing_v3" / "atlas" / "assets" / "fonts_embed.css"
 ATLAS_JSON = REPO / "repurposing_v3" / "atlas" / "data" / "atlas.json"
 FACTS_V4 = REPO / "repurposing_v4" / "atlas_v4" / "site_facts_v4.json"
 FACTS_V5 = REPO / "repurposing_v5" / "atlas_v5" / "site_facts_v5.json"
+FACTS_V6 = REPO / "repurposing_v6" / "atlas_v6" / "site_facts_v6.json"
 EM_DASH = chr(0x2014)
 
 PLACEHOLDER = re.compile(r"\{\{\s*([A-Za-z0-9_.]+)(?:\s*\|\s*([a-z0-9_]+))?\s*\}\}")
 ORDINALS = {1: "first", 2: "second", 3: "third", 4: "fourth", 5: "fifth", 6: "sixth", 7: "seventh", 8: "eighth", 9: "ninth", 10: "tenth"}
-NUMBER_WORDS = {1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
+NUMBER_WORDS = {0: "zero", 1: "one", 2: "two", 3: "three", 4: "four", 5: "five", 6: "six", 7: "seven", 8: "eight", 9: "nine", 10: "ten", 11: "eleven", 12: "twelve"}
 
 
 def read(path: Path) -> str:
@@ -70,12 +71,12 @@ FORMATS = {
 }
 
 
-def gene_options(facts_v5: dict) -> str:
+def gene_options(facts_latest: dict) -> str:
     """The options of the gene finder of the landing page: one per CDG gene of the latest version, sorted by symbol, named by the disorder of the catalog and its disease forms."""
     names = {g["g"]: g["defect"] for g in json.loads(read(ATLAS_JSON))["genes"]}
-    finder = sorted(facts_v5["gene_finder"], key=lambda g: g["gene"])
+    finder = sorted(facts_latest["gene_finder"], key=lambda g: g["gene"])
     if sorted(names) != [g["gene"] for g in finder]:
-        raise SystemExit("the genes of the finder (facts of version 5) and the genes of the catalog (atlas.json of version 3) are not the same set")
+        raise SystemExit("the genes of the finder (facts of the latest version) and the genes of the catalog (atlas.json of version 3) are not the same set")
     return "".join(
         f'<option value="{html.escape(g["gene"], quote=True)}">{html.escape(names[g["gene"]] + " (" + ", ".join(g["forms"]) + ")", quote=True)}</option>'
         for g in finder
@@ -91,7 +92,7 @@ def lookup(facts: dict, path: str):
     node = facts
     for part in path.split("."):
         if not isinstance(node, dict) or part not in node:
-            raise SystemExit(f"the facts of version 5 hold no value for the placeholder {{{{{path}}}}}")
+            raise SystemExit(f"the facts hold no value for the placeholder {{{{{path}}}}}")
         node = node[part]
     return node
 
@@ -129,11 +130,15 @@ def build_pages() -> dict[str, str]:
     fonts = read(FONTS)
     facts_v4 = json.loads(read(FACTS_V4))
     facts_v5 = json.loads(read(FACTS_V5))
+    facts_v6 = json.loads(read(FACTS_V6))
     payload = dict(facts_v4["progression_payload"])
     payload["v5"] = {key: value for key, value in facts_v5.items() if key != "gene_finder"}
+    payload["v6"] = {key: value for key, value in facts_v6.items() if key != "gene_finder"}
+    prog_facts = dict(facts_v5)
+    prog_facts["v6"] = facts_v6
     pages = {
-        "index.html": fill(render(read(TEMPLATES / "index_template.html"), facts_v5), fonts=fonts, gene_options=gene_options(facts_v5)),
-        "CDG_progression.html": fill(render(read(TEMPLATES / "progression_template.html"), facts_v5), fonts=fonts, data=embed_json(payload)),
+        "index.html": fill(render(read(TEMPLATES / "index_template.html"), facts_v6), fonts=fonts, gene_options=gene_options(facts_v6)),
+        "CDG_progression.html": fill(render(read(TEMPLATES / "progression_template.html"), prog_facts), fonts=fonts, data=embed_json(payload)),
     }
     for name, page in pages.items():
         if EM_DASH in page:

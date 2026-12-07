@@ -1,0 +1,60 @@
+{
+  "name": "D_v6_approved_devonly",
+  "library_dir": "repurposing_v4/shared/library_v4",
+  "library_id_col": "therapeutic_id",
+  "equivalence_file": "equivalence_v4.csv",
+  "libraries": ["L_drug_approved_v4"],
+  "score_universe_file": "repurposing_v6/shared/mendelian_druggable_universe_v6.txt",
+  "max_prior_only_per_gene": 120,
+  "dev_truth": ["repurposing_v4/benchmark/truth_v4/truth_v4_dev.csv"],
+  "signed_adjacency": "repurposing_v4/shared/library_v4/signed_adjacency_v4.csv.gz",
+  "signed_adjacency_id_col": "therapeutic_id",
+  "methods": [
+    {
+      "name": "metabolic_supply_M3",
+      "scores": "repurposing_v6/methods/metabolic_drug_v6/layer_scores_long.csv.gz",
+      "scope": "repurposing_v6/methods/metabolic_drug_v6/scope.json",
+      "layer_prefixes": ["M3_"]
+    },
+    {
+      "name": "metabolic_upstream_M1M2",
+      "scores": "repurposing_v6/methods/metabolic_drug_v6/layer_scores_long.csv.gz",
+      "scope": "repurposing_v6/methods/metabolic_drug_v6/scope.json",
+      "layer_prefixes": ["M1_", "M2_"]
+    },
+    {
+      "name": "flux_accumulation_v5",
+      "scores": "repurposing_v5/methods/flux_v5/flux_accumulation/scores_long.csv.gz",
+      "scope": "repurposing_v5/methods/flux_v5/flux_accumulation/scope.json"
+    },
+    {
+      "name": "target_direct_T1aT2",
+      "scores": "repurposing_v6/methods/target_chaperone_v6/layer_scores_long.csv.gz",
+      "scope": "repurposing_v6/methods/target_chaperone_v6/scope.json",
+      "layer_prefixes": ["T1a_", "T2_", "T1_contra"]
+    },
+    {
+      "name": "target_indirect_T1cT3",
+      "scores": "repurposing_v6/methods/target_chaperone_v6/layer_scores_long.csv.gz",
+      "scope": "repurposing_v6/methods/target_chaperone_v6/scope.json",
+      "layer_prefixes": ["T1c_", "T1_mixed", "T1_unresolved", "T3_"]
+    },
+    {
+      "name": "suppressor_drug_v6",
+      "scores": "repurposing_v6/methods/suppressor_drug_v6/scores_long.csv.gz",
+      "scope": "repurposing_v6/methods/suppressor_drug_v6/scope.json"
+    },
+    {
+      "name": "paralog_tx_v6",
+      "scores": "repurposing_v6/methods/paralog_tx_v6/scores_long.csv.gz",
+      "scope": "repurposing_v6/methods/paralog_tx_v6/scope.json",
+      "upper_bound": 0.6
+    }
+  ],
+  "folds": 8,
+  "prior_popularity_max_weight": 0.8,
+  "C_grid": [0.01, 0.03, 0.1, 0.3, 1.0, 3.0, 10.0],
+  "lambda_safe_grid": [0.5, 1.0, 3.0],
+  "lambda_contra_ratio": 0.5,
+  "seed": 20261201
+}

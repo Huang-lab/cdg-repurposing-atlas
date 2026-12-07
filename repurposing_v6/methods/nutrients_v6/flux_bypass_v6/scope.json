@@ -1,0 +1,13 @@
+{
+  "genes_file": "universe_genes.txt",
+  "libraries": [
+    "L_nutr_clean_v4"
+  ],
+  "mechanism_classes": [
+    "cofactor_or_vitamin_responsive",
+    "product_replacement_or_bypass",
+    "transport_or_uptake_support"
+  ],
+  "notes": "Bug-fixed Human-GEM flux-bypass nutrient scores on L_nutr_clean_v4 (by-products and degradative-gene artifacts removed).",
+  "unlisted_score": 0.0
+}

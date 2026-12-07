@@ -285,3 +285,12 @@ No table, row, rank, score, tier, count, frozen file or benchmark result changed
    In `tests/test_v4_public_pages.py` the landing page used to link the key results and the methods of the explorer of version 4; the assertion now requires that the landing page does not link it, that the progression page does, that the explorer still opens on those two views, and that it carries the banner and the word "Archived".
    In `tests/test_v4_review.py` the sentence that block C is not blind and that its answers were written before the methods were finished was checked on the landing page; it is now checked in the archived explorer, which carries the same sentence.
 5. The text of the documents of this package still calls version 4 the latest where it was written (`README.md`, `TABLES.md` and `CHANGES_FROM_V3.md`), because those documents record version 4 as it was released; the banner of the explorer and the progression page say what is current.
+
+## Changes made on 2 Dec 2026
+
+Version 6 is now the latest version, and version 5 is also an archive alongside version 4.
+These changes touch the archive banner and footer note of `atlas_v4/explorer_v4_template.html`, the rebuilt explorer HTML, `tests/test_v4_public_pages.py` and this file only.
+No table, row, rank, score, tier, count, frozen file or benchmark result changed.
+
+1. The archive banner and footer note of `CDG_v4_drug_repurposing_explorer.html` now name version 6 as the latest version and link to `CDG_v6_drug_repurposing_explorer.html`.
+2. All four CSV tables of version 4 remain byte for byte unchanged.

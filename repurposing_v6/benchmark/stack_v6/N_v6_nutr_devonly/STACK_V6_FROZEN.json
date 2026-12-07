@@ -1,0 +1,67 @@
+{
+  "config": {
+    "C_grid": [
+      0.01,
+      0.03,
+      0.1,
+      0.3,
+      1.0,
+      3.0,
+      10.0
+    ],
+    "dev_truth": [
+      "repurposing_v4/benchmark/truth_v4/truth_v4_dev.csv"
+    ],
+    "equivalence_file": "equivalence_v4.csv",
+    "folds": 8,
+    "lambda_contra_ratio": 0.5,
+    "lambda_safe_grid": [
+      0.5,
+      1.0,
+      3.0
+    ],
+    "libraries": [
+      "L_nutr_clean_v4"
+    ],
+    "library_dir": "repurposing_v4/shared/library_v4",
+    "library_id_col": "therapeutic_id",
+    "max_prior_only_per_gene": 120,
+    "methods": [
+      {
+        "name": "cofactors_organic_v6",
+        "scope": "repurposing_v6/methods/nutrients_v6/cofactors_organic_v6/scope.json",
+        "scores": "repurposing_v6/methods/nutrients_v6/cofactors_organic_v6/scores_long.csv.gz"
+      },
+      {
+        "drop_nonpositive_when_no_unlisted": true,
+        "name": "flux_bypass_v6",
+        "scope": "repurposing_v6/methods/nutrients_v6/flux_bypass_v6/scope.json",
+        "scores": "repurposing_v6/methods/nutrients_v6/flux_bypass_v6/scores_long.csv.gz"
+      },
+      {
+        "name": "cofactors_metal_v6",
+        "scope": "repurposing_v6/methods/nutrients_v6/cofactors_metal_v6/scope.json",
+        "scores": "repurposing_v6/methods/nutrients_v6/cofactors_metal_v6/scores_long.csv.gz",
+        "upper_bound": 1.2
+      }
+    ],
+    "name": "N_v6_nutr_devonly",
+    "prior_popularity_max_weight": 0.8,
+    "score_universe_file": "repurposing_v6/shared/mendelian_druggable_universe_v6.txt",
+    "seed": 20261201,
+    "signed_adjacency": "repurposing_v4/shared/library_v4/signed_adjacency_v4.csv.gz",
+    "signed_adjacency_id_col": "therapeutic_id"
+  },
+  "files": {
+    "coefficients.csv": "00349f234ffcb36ab70d19dd52185258ed551f4b877cad14038bfa37e2995cf1",
+    "scope.json": "d29b37d9818a2baf5fbaf94b389781f9a5b998b7964f0368701f6fefbe16c28e",
+    "scores_gene_specific.csv.gz": "3e6e49001231bfab8db83ce96e7c0de5a5ccd9df73c5ebaa4bdc771d6309e76c",
+    "scores_long.csv.gz": "b92a9e29cab6b375e9be230abef9373c36f5816a1a0e5776c556775716c3bc37",
+    "universe_genes.txt": "baad87e61f83a6293301d24667521b0b14eab369f5cb3dabd1384a27f9f3ab2a"
+  },
+  "inputs": {
+    "cofactors_metal_v6": "610ba1753610b05e61725dc02025ad22ba921750c590763ab4d749ef442ebfd5",
+    "cofactors_organic_v6": "d9cfc130d305e6e86d93d3844827418d80ef7eff15c36af786eab9c22ebc2082",
+    "flux_bypass_v6": "39bdc87b6cbdbd55b97d74835bde0b16c59071e671c50674ea38c1664f206df3"
+  }
+}

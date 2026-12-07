@@ -1,0 +1,1255 @@
+{
+  "benchmarks": {
+    "block_b_drug_covered": 99,
+    "block_b_drug_mpr": 0.1355,
+    "block_b_drug_top10": 27,
+    "block_b_nutr_covered": 90,
+    "block_b_nutr_mpr": 0.1006,
+    "block_b_nutr_top10": 40,
+    "block_c_drug_covered": 44,
+    "block_c_drug_mpr": 0.3339,
+    "block_c_drug_top10": 8,
+    "block_c_target_top10": 8,
+    "block_d_drug_covered": 21,
+    "block_d_drug_mpr": 0.4092,
+    "block_d_drug_top10": 2,
+    "block_d_nutr_covered": 16,
+    "block_d_nutr_mpr": 0.0941,
+    "block_d_nutr_top10": 2
+  },
+  "dates": {
+    "release": "2 December 2026"
+  },
+  "deck": {
+    "file": "CDG_v6_results_deck.html",
+    "sections": 6,
+    "slides": 26
+  },
+  "gene_finder": [
+    {
+      "forms": [
+        "A4GALT-CDG"
+      ],
+      "gene": "A4GALT"
+    },
+    {
+      "forms": [
+        "ALDOB-CDG"
+      ],
+      "gene": "ALDOB"
+    },
+    {
+      "forms": [
+        "ALG1-CDG"
+      ],
+      "gene": "ALG1"
+    },
+    {
+      "forms": [
+        "ALG10-CDG"
+      ],
+      "gene": "ALG10"
+    },
+    {
+      "forms": [
+        "ALG11-CDG"
+      ],
+      "gene": "ALG11"
+    },
+    {
+      "forms": [
+        "ALG12-CDG"
+      ],
+      "gene": "ALG12"
+    },
+    {
+      "forms": [
+        "ALG13-CDG"
+      ],
+      "gene": "ALG13"
+    },
+    {
+      "forms": [
+        "ALG14-CDG"
+      ],
+      "gene": "ALG14"
+    },
+    {
+      "forms": [
+        "ALG2-CDG"
+      ],
+      "gene": "ALG2"
+    },
+    {
+      "forms": [
+        "ALG3-CDG"
+      ],
+      "gene": "ALG3"
+    },
+    {
+      "forms": [
+        "ALG5-CDG"
+      ],
+      "gene": "ALG5"
+    },
+    {
+      "forms": [
+        "ALG6-CDG"
+      ],
+      "gene": "ALG6"
+    },
+    {
+      "forms": [
+        "ALG8-CDG(ad)",
+        "ALG8-CDG(ar)"
+      ],
+      "gene": "ALG8"
+    },
+    {
+      "forms": [
+        "ALG9-CDG(ad)",
+        "ALG9-CDG(ar)"
+      ],
+      "gene": "ALG9"
+    },
+    {
+      "forms": [
+        "ARV1-CDG"
+      ],
+      "gene": "ARV1"
+    },
+    {
+      "forms": [
+        "ATP6AP1-CDG"
+      ],
+      "gene": "ATP6AP1"
+    },
+    {
+      "forms": [
+        "ATP6AP2-CDG"
+      ],
+      "gene": "ATP6AP2"
+    },
+    {
+      "forms": [
+        "ATP6V0A2-CDG"
+      ],
+      "gene": "ATP6V0A2"
+    },
+    {
+      "forms": [
+        "ATP6V1A-CDG"
+      ],
+      "gene": "ATP6V1A"
+    },
+    {
+      "forms": [
+        "ATP6V1E1-CDG"
+      ],
+      "gene": "ATP6V1E1"
+    },
+    {
+      "forms": [
+        "B3GALNT2-CDG"
+      ],
+      "gene": "B3GALNT2"
+    },
+    {
+      "forms": [
+        "B3GALT6-CDG"
+      ],
+      "gene": "B3GALT6"
+    },
+    {
+      "forms": [
+        "B3GAT3-CDG"
+      ],
+      "gene": "B3GAT3"
+    },
+    {
+      "forms": [
+        "B3GLCT-CDG"
+      ],
+      "gene": "B3GLCT"
+    },
+    {
+      "forms": [
+        "B4GALNT1-CDG"
+      ],
+      "gene": "B4GALNT1"
+    },
+    {
+      "forms": [
+        "B4GALT1-CDG"
+      ],
+      "gene": "B4GALT1"
+    },
+    {
+      "forms": [
+        "B4GALT5-CDG (provisional)"
+      ],
+      "gene": "B4GALT5"
+    },
+    {
+      "forms": [
+        "B4GALT7-CDG"
+      ],
+      "gene": "B4GALT7"
+    },
+    {
+      "forms": [
+        "B4GAT1-CDG"
+      ],
+      "gene": "B4GAT1"
+    },
+    {
+      "forms": [
+        "BPNT2-CDG"
+      ],
+      "gene": "BPNT2"
+    },
+    {
+      "forms": [
+        "C18ORF32-CDG"
+      ],
+      "gene": "C18orf32"
+    },
+    {
+      "forms": [
+        "C1GALT1C-CDG"
+      ],
+      "gene": "C1GALT1C1"
+    },
+    {
+      "forms": [
+        "CAD-CDG"
+      ],
+      "gene": "CAD"
+    },
+    {
+      "forms": [
+        "CAMLG-CDG"
+      ],
+      "gene": "CAMLG"
+    },
+    {
+      "forms": [
+        "CANT1-CDG"
+      ],
+      "gene": "CANT1"
+    },
+    {
+      "forms": [
+        "CHST11-CDG"
+      ],
+      "gene": "CHST11"
+    },
+    {
+      "forms": [
+        "CHST14-CDG"
+      ],
+      "gene": "CHST14"
+    },
+    {
+      "forms": [
+        "CHST3-CDG"
+      ],
+      "gene": "CHST3"
+    },
+    {
+      "forms": [
+        "CHST6-CDG"
+      ],
+      "gene": "CHST6"
+    },
+    {
+      "forms": [
+        "CHST8 (panel-only phenotype)"
+      ],
+      "gene": "CHST8"
+    },
+    {
+      "forms": [
+        "CHSY1-CDG"
+      ],
+      "gene": "CHSY1"
+    },
+    {
+      "forms": [
+        "COG1-CDG"
+      ],
+      "gene": "COG1"
+    },
+    {
+      "forms": [
+        "COG2-CDG"
+      ],
+      "gene": "COG2"
+    },
+    {
+      "forms": [
+        "COG3-CDG"
+      ],
+      "gene": "COG3"
+    },
+    {
+      "forms": [
+        "COG4-CDG(ad)",
+        "COG4-CDG(ar)"
+      ],
+      "gene": "COG4"
+    },
+    {
+      "forms": [
+        "COG5-CDG"
+      ],
+      "gene": "COG5"
+    },
+    {
+      "forms": [
+        "COG6-CDG"
+      ],
+      "gene": "COG6"
+    },
+    {
+      "forms": [
+        "COG7-CDG"
+      ],
+      "gene": "COG7"
+    },
+    {
+      "forms": [
+        "COG8-CDG"
+      ],
+      "gene": "COG8"
+    },
+    {
+      "forms": [
+        "COLGALT1-CDG"
+      ],
+      "gene": "COLGALT1"
+    },
+    {
+      "forms": [
+        "CRPPA-CDG"
+      ],
+      "gene": "CRPPA"
+    },
+    {
+      "forms": [
+        "CSGALNACT1-CDG"
+      ],
+      "gene": "CSGALNACT1"
+    },
+    {
+      "forms": [
+        "DDOST-CDG"
+      ],
+      "gene": "DDOST"
+    },
+    {
+      "forms": [
+        "DHDDS-CDG(ad)",
+        "DHDDS-CDG(ar)"
+      ],
+      "gene": "DHDDS"
+    },
+    {
+      "forms": [
+        "DHRSX (panel-only phenotype)"
+      ],
+      "gene": "DHRSX"
+    },
+    {
+      "forms": [
+        "DOLK-CDG"
+      ],
+      "gene": "DOLK"
+    },
+    {
+      "forms": [
+        "DPAGT1-CDG"
+      ],
+      "gene": "DPAGT1"
+    },
+    {
+      "forms": [
+        "DPM1-CDG"
+      ],
+      "gene": "DPM1"
+    },
+    {
+      "forms": [
+        "DPM2-CDG"
+      ],
+      "gene": "DPM2"
+    },
+    {
+      "forms": [
+        "DPM3-CDG"
+      ],
+      "gene": "DPM3"
+    },
+    {
+      "forms": [
+        "DSE-CDG"
+      ],
+      "gene": "DSE"
+    },
+    {
+      "forms": [
+        "EDEM3-CDG"
+      ],
+      "gene": "EDEM3"
+    },
+    {
+      "forms": [
+        "EOGT-CDG"
+      ],
+      "gene": "EOGT"
+    },
+    {
+      "forms": [
+        "EXT1-CDG"
+      ],
+      "gene": "EXT1"
+    },
+    {
+      "forms": [
+        "EXT2-CDG(ad)",
+        "EXT2-CDG(ar)"
+      ],
+      "gene": "EXT2"
+    },
+    {
+      "forms": [
+        "EXTL3-CDG"
+      ],
+      "gene": "EXTL3"
+    },
+    {
+      "forms": [
+        "FAM20B-CDG"
+      ],
+      "gene": "FAM20B"
+    },
+    {
+      "forms": [
+        "FCSK-CDG"
+      ],
+      "gene": "FCSK"
+    },
+    {
+      "forms": [
+        "FKRP-CDG"
+      ],
+      "gene": "FKRP"
+    },
+    {
+      "forms": [
+        "FKTN-CDG"
+      ],
+      "gene": "FKTN"
+    },
+    {
+      "forms": [
+        "FUT8-CDG"
+      ],
+      "gene": "FUT8"
+    },
+    {
+      "forms": [
+        "G6PC3-CDG"
+      ],
+      "gene": "G6PC3"
+    },
+    {
+      "forms": [
+        "GALE-CDG"
+      ],
+      "gene": "GALE"
+    },
+    {
+      "forms": [
+        "GALK1-CDG"
+      ],
+      "gene": "GALK1"
+    },
+    {
+      "forms": [
+        "GALM-CDG"
+      ],
+      "gene": "GALM"
+    },
+    {
+      "forms": [
+        "GALNT12 (panel-only phenotype)"
+      ],
+      "gene": "GALNT12"
+    },
+    {
+      "forms": [
+        "GALNT14-CDG"
+      ],
+      "gene": "GALNT14"
+    },
+    {
+      "forms": [
+        "GALNT2-CDG"
+      ],
+      "gene": "GALNT2"
+    },
+    {
+      "forms": [
+        "GALNT3-CDG"
+      ],
+      "gene": "GALNT3"
+    },
+    {
+      "forms": [
+        "GALT-CDG"
+      ],
+      "gene": "GALT"
+    },
+    {
+      "forms": [
+        "GANAB-CDG"
+      ],
+      "gene": "GANAB"
+    },
+    {
+      "forms": [
+        "GET3-CDG"
+      ],
+      "gene": "GET3"
+    },
+    {
+      "forms": [
+        "GET4-CDG"
+      ],
+      "gene": "GET4"
+    },
+    {
+      "forms": [
+        "GFPT1-CDG"
+      ],
+      "gene": "GFPT1"
+    },
+    {
+      "forms": [
+        "GFUS-CDG"
+      ],
+      "gene": "GFUS"
+    },
+    {
+      "forms": [
+        "GLS (panel-only phenotype)"
+      ],
+      "gene": "GLS"
+    },
+    {
+      "forms": [
+        "GMPPA-CDG"
+      ],
+      "gene": "GMPPA"
+    },
+    {
+      "forms": [
+        "GMPPB-CDG"
+      ],
+      "gene": "GMPPB"
+    },
+    {
+      "forms": [
+        "GNE-CDG(ad)",
+        "GNE-CDG(ar)"
+      ],
+      "gene": "GNE"
+    },
+    {
+      "forms": [
+        "GNPNAT1-CDG"
+      ],
+      "gene": "GNPNAT1"
+    },
+    {
+      "forms": [
+        "GNPTAB-CDG"
+      ],
+      "gene": "GNPTAB"
+    },
+    {
+      "forms": [
+        "GNPTG-CDG"
+      ],
+      "gene": "GNPTG"
+    },
+    {
+      "forms": [
+        "GM130-CDG"
+      ],
+      "gene": "GOLGA2"
+    },
+    {
+      "forms": [
+        "GORAB (panel-only phenotype)"
+      ],
+      "gene": "GORAB"
+    },
+    {
+      "forms": [
+        "GOSR2-CDG"
+      ],
+      "gene": "GOSR2"
+    },
+    {
+      "forms": [
+        "GPAA1-CDG"
+      ],
+      "gene": "GPAA1"
+    },
+    {
+      "forms": [
+        "HS2ST1-CDG"
+      ],
+      "gene": "HS2ST1"
+    },
+    {
+      "forms": [
+        "HS6ST1-CDG"
+      ],
+      "gene": "HS6ST1"
+    },
+    {
+      "forms": [
+        "HS6ST2-CDG"
+      ],
+      "gene": "HS6ST2"
+    },
+    {
+      "forms": [
+        "JAGN1-CDG"
+      ],
+      "gene": "JAGN1"
+    },
+    {
+      "forms": [
+        "LARGE1-CDG"
+      ],
+      "gene": "LARGE1"
+    },
+    {
+      "forms": [
+        "LFNG-CDG"
+      ],
+      "gene": "LFNG"
+    },
+    {
+      "forms": [
+        "LYSET-CDG"
+      ],
+      "gene": "LYSET"
+    },
+    {
+      "forms": [
+        "MAGT1-CDG"
+      ],
+      "gene": "MAGT1"
+    },
+    {
+      "forms": [
+        "MAN1B1-CDG"
+      ],
+      "gene": "MAN1B1"
+    },
+    {
+      "forms": [
+        "MAN2A2-CDG"
+      ],
+      "gene": "MAN2A2"
+    },
+    {
+      "forms": [
+        "MAN2B2-CDG"
+      ],
+      "gene": "MAN2B2"
+    },
+    {
+      "forms": [
+        "MAN2C1-CDG"
+      ],
+      "gene": "MAN2C1"
+    },
+    {
+      "forms": [
+        "MGAT2-CDG"
+      ],
+      "gene": "MGAT2"
+    },
+    {
+      "forms": [
+        "MOGS-CDG"
+      ],
+      "gene": "MOGS"
+    },
+    {
+      "forms": [
+        "MPDU1-CDG"
+      ],
+      "gene": "MPDU1"
+    },
+    {
+      "forms": [
+        "MPI-CDG"
+      ],
+      "gene": "MPI"
+    },
+    {
+      "forms": [
+        "NANS-CDG"
+      ],
+      "gene": "NANS"
+    },
+    {
+      "forms": [
+        "NDST1-CDG"
+      ],
+      "gene": "NDST1"
+    },
+    {
+      "forms": [
+        "NGLY1-CDDG"
+      ],
+      "gene": "NGLY1"
+    },
+    {
+      "forms": [
+        "NPL-CDG"
+      ],
+      "gene": "NPL"
+    },
+    {
+      "forms": [
+        "NUS1-CDG(ad)",
+        "NUS1-CDG(ar)"
+      ],
+      "gene": "NUS1"
+    },
+    {
+      "forms": [
+        "OGT-CDG"
+      ],
+      "gene": "OGT"
+    },
+    {
+      "forms": [
+        "OSTC-CDG"
+      ],
+      "gene": "OSTC"
+    },
+    {
+      "forms": [
+        "PAPSS2-CDG"
+      ],
+      "gene": "PAPSS2"
+    },
+    {
+      "forms": [
+        "PGAP1-CDG"
+      ],
+      "gene": "PGAP1"
+    },
+    {
+      "forms": [
+        "PGAP2-CDG"
+      ],
+      "gene": "PGAP2"
+    },
+    {
+      "forms": [
+        "PGAP3-CDG"
+      ],
+      "gene": "PGAP3"
+    },
+    {
+      "forms": [
+        "PGM1-CDG"
+      ],
+      "gene": "PGM1"
+    },
+    {
+      "forms": [
+        "PGM3-CDG"
+      ],
+      "gene": "PGM3"
+    },
+    {
+      "forms": [
+        "PIGA-CDG"
+      ],
+      "gene": "PIGA"
+    },
+    {
+      "forms": [
+        "PIGB-CDG"
+      ],
+      "gene": "PIGB"
+    },
+    {
+      "forms": [
+        "PIGC-CDG"
+      ],
+      "gene": "PIGC"
+    },
+    {
+      "forms": [
+        "PIGF-CDG"
+      ],
+      "gene": "PIGF"
+    },
+    {
+      "forms": [
+        "PIGG-CDG"
+      ],
+      "gene": "PIGG"
+    },
+    {
+      "forms": [
+        "PIGH-CDG"
+      ],
+      "gene": "PIGH"
+    },
+    {
+      "forms": [
+        "PIGK-CDG"
+      ],
+      "gene": "PIGK"
+    },
+    {
+      "forms": [
+        "PIGL-CDG"
+      ],
+      "gene": "PIGL"
+    },
+    {
+      "forms": [
+        "PIGM-CDG"
+      ],
+      "gene": "PIGM"
+    },
+    {
+      "forms": [
+        "PIGN-CDG"
+      ],
+      "gene": "PIGN"
+    },
+    {
+      "forms": [
+        "PIGO-CDG"
+      ],
+      "gene": "PIGO"
+    },
+    {
+      "forms": [
+        "PIGP-CDG"
+      ],
+      "gene": "PIGP"
+    },
+    {
+      "forms": [
+        "PIGQ-CDG"
+      ],
+      "gene": "PIGQ"
+    },
+    {
+      "forms": [
+        "PIGS-CDG"
+      ],
+      "gene": "PIGS"
+    },
+    {
+      "forms": [
+        "PIGT-CDG"
+      ],
+      "gene": "PIGT"
+    },
+    {
+      "forms": [
+        "PIGU-CDG"
+      ],
+      "gene": "PIGU"
+    },
+    {
+      "forms": [
+        "PIGV-CDG"
+      ],
+      "gene": "PIGV"
+    },
+    {
+      "forms": [
+        "PIGW-CDG"
+      ],
+      "gene": "PIGW"
+    },
+    {
+      "forms": [
+        "PIGY-CDG"
+      ],
+      "gene": "PIGY"
+    },
+    {
+      "forms": [
+        "PMM2-CDG"
+      ],
+      "gene": "PMM2"
+    },
+    {
+      "forms": [
+        "POFUT1-CDG(ad)",
+        "POFUT1-CDG(ar)"
+      ],
+      "gene": "POFUT1"
+    },
+    {
+      "forms": [
+        "POGLUT1-CDG(ad)",
+        "POGLUT1-CDG(ar)"
+      ],
+      "gene": "POGLUT1"
+    },
+    {
+      "forms": [
+        "POMGNT1-CDG"
+      ],
+      "gene": "POMGNT1"
+    },
+    {
+      "forms": [
+        "POMGNT2-CDG"
+      ],
+      "gene": "POMGNT2"
+    },
+    {
+      "forms": [
+        "POMK-CDG"
+      ],
+      "gene": "POMK"
+    },
+    {
+      "forms": [
+        "POMT1-CDG"
+      ],
+      "gene": "POMT1"
+    },
+    {
+      "forms": [
+        "POMT2-CDG"
+      ],
+      "gene": "POMT2"
+    },
+    {
+      "forms": [
+        "PRKCSH-CDG"
+      ],
+      "gene": "PRKCSH"
+    },
+    {
+      "forms": [
+        "RFT1-CDG"
+      ],
+      "gene": "RFT1"
+    },
+    {
+      "forms": [
+        "RPN1-CDG"
+      ],
+      "gene": "RPN1"
+    },
+    {
+      "forms": [
+        "RXYLT1-CDG"
+      ],
+      "gene": "RXYLT1"
+    },
+    {
+      "forms": [
+        "SEC23A (panel-only phenotype)"
+      ],
+      "gene": "SEC23A"
+    },
+    {
+      "forms": [
+        "SEC23B-CDG"
+      ],
+      "gene": "SEC23B"
+    },
+    {
+      "forms": [
+        "SEC63-CDG"
+      ],
+      "gene": "SEC63"
+    },
+    {
+      "forms": [
+        "SLC10A7-CDG"
+      ],
+      "gene": "SLC10A7"
+    },
+    {
+      "forms": [
+        "SLC26A2-CDG"
+      ],
+      "gene": "SLC26A2"
+    },
+    {
+      "forms": [
+        "SLC35A1-CDG"
+      ],
+      "gene": "SLC35A1"
+    },
+    {
+      "forms": [
+        "SLC35A2-CDG"
+      ],
+      "gene": "SLC35A2"
+    },
+    {
+      "forms": [
+        "SLC35A3-CDG"
+      ],
+      "gene": "SLC35A3"
+    },
+    {
+      "forms": [
+        "SLC35B2-CDG"
+      ],
+      "gene": "SLC35B2"
+    },
+    {
+      "forms": [
+        "SLC35C1-CDG"
+      ],
+      "gene": "SLC35C1"
+    },
+    {
+      "forms": [
+        "SLC35D1-CDG"
+      ],
+      "gene": "SLC35D1"
+    },
+    {
+      "forms": [
+        "SLC37A4-CDG(ad)",
+        "SLC37A4-CDG(ar)"
+      ],
+      "gene": "SLC37A4"
+    },
+    {
+      "forms": [
+        "SLC39A8-CDG"
+      ],
+      "gene": "SLC39A8"
+    },
+    {
+      "forms": [
+        "SLC9A7-CDG"
+      ],
+      "gene": "SLC9A7"
+    },
+    {
+      "forms": [
+        "SRD5A3-CDG"
+      ],
+      "gene": "SRD5A3"
+    },
+    {
+      "forms": [
+        "SSR3-CDG"
+      ],
+      "gene": "SSR3"
+    },
+    {
+      "forms": [
+        "SSR4-CDG"
+      ],
+      "gene": "SSR4"
+    },
+    {
+      "forms": [
+        "ST3GAL3-CDG"
+      ],
+      "gene": "ST3GAL3"
+    },
+    {
+      "forms": [
+        "ST3GAL5-CDG"
+      ],
+      "gene": "ST3GAL5"
+    },
+    {
+      "forms": [
+        "STT3A-CDG(ad)",
+        "STT3A-CDG(ar)"
+      ],
+      "gene": "STT3A"
+    },
+    {
+      "forms": [
+        "STT3B-CDG"
+      ],
+      "gene": "STT3B"
+    },
+    {
+      "forms": [
+        "STX5-CDG"
+      ],
+      "gene": "STX5"
+    },
+    {
+      "forms": [
+        "TGDS-CDG"
+      ],
+      "gene": "TGDS"
+    },
+    {
+      "forms": [
+        "TMEM165-CDG"
+      ],
+      "gene": "TMEM165"
+    },
+    {
+      "forms": [
+        "TMEM260-CDG"
+      ],
+      "gene": "TMEM260"
+    },
+    {
+      "forms": [
+        "TMTC3-CDG"
+      ],
+      "gene": "TMTC3"
+    },
+    {
+      "forms": [
+        "TRAPPC11-CDG"
+      ],
+      "gene": "TRAPPC11"
+    },
+    {
+      "forms": [
+        "TRAPPC9-CDG"
+      ],
+      "gene": "TRAPPC9"
+    },
+    {
+      "forms": [
+        "TREX1-CDG"
+      ],
+      "gene": "TREX1"
+    },
+    {
+      "forms": [
+        "TRIP11-CDG"
+      ],
+      "gene": "TRIP11"
+    },
+    {
+      "forms": [
+        "TUSC3-CDG"
+      ],
+      "gene": "TUSC3"
+    },
+    {
+      "forms": [
+        "UGDH-CDG"
+      ],
+      "gene": "UGDH"
+    },
+    {
+      "forms": [
+        "UGGT1 (panel-only phenotype)"
+      ],
+      "gene": "UGGT1"
+    },
+    {
+      "forms": [
+        "UGP2-CDG"
+      ],
+      "gene": "UGP2"
+    },
+    {
+      "forms": [
+        "TMEM199-CDG"
+      ],
+      "gene": "VMA12"
+    },
+    {
+      "forms": [
+        "VMA21-CDG"
+      ],
+      "gene": "VMA21"
+    },
+    {
+      "forms": [
+        "CCDC115-CDG"
+      ],
+      "gene": "VMA22"
+    },
+    {
+      "forms": [
+        "VPS13B-CDG"
+      ],
+      "gene": "VPS13B"
+    },
+    {
+      "forms": [
+        "VPS51-CDG"
+      ],
+      "gene": "VPS51"
+    },
+    {
+      "forms": [
+        "VPS53-CDG"
+      ],
+      "gene": "VPS53"
+    },
+    {
+      "forms": [
+        "XYLT1-CDG"
+      ],
+      "gene": "XYLT1"
+    },
+    {
+      "forms": [
+        "XYLT2-CDG"
+      ],
+      "gene": "XYLT2"
+    }
+  ],
+  "lists": {
+    "avoid_genes": 32,
+    "avoid_rows": 68,
+    "forms": 209,
+    "genes": 198,
+    "genes_any_drug": 144,
+    "genes_any_lead": 178,
+    "genes_cdg_evidence": 91,
+    "genes_mech_or_ev_drug": 43,
+    "genes_no_small_molecule": 30,
+    "genes_nutr": 123,
+    "genes_only_c": 101,
+    "genes_with_two_forms": 11,
+    "genes_without_any_row": 20,
+    "quarantined_self_sabotage": 29,
+    "safety_s1_rows": 3,
+    "safety_s2_rows": 188,
+    "safety_s3_rows": 1420,
+    "scorecard_rows": 44,
+    "sources_checked": 344,
+    "sources_cited": 345,
+    "total_rows": 1611,
+    "track_a_rows": 1376,
+    "track_b_rows": 235
+  },
+  "version": "v6"
+}

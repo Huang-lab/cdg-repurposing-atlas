@@ -11,66 +11,61 @@ Add no agent as co-author unless the person who asked for the change says so.
 
 ## What is here
 
-`repurposing_v5/` is the latest version (version 5, released on 1 Dec 2026, built on the branch `v5-round`): one treatment list per gene and disease form, evidence first, a table of what was tried or must be avoided, and one blind test that the ranker did not pass.
-Read `repurposing_v5/README.md` for the index of the package and `repurposing_v5/benchmark/PROTOCOL_V5.md` before anything else, because the protocol fixes the label blocks, the ranker, the build of block D and the order of the freeze before any result existed.
-`repurposing_v4/` and `repurposing_v3/` are archives: they stay frozen and reproducible, and a change to either is a correction that is written in its `KNOWN_DEFECTS.md`.
-`repurposing_v3/` is the v3 package: the nutrient and baseline methods, their frozen protocols, the sealed-test results and the builder of the pathway atlas and the deck (`atlas/`).
-`repurposing_v3/README.md` is its index, `METHODS.md` says how every v3 method works and `KNOWN_DEFECTS.md` lists the limits.
-`repurposing_v4/` is the v4 approved-human-drug and clean-nutrient package: its pre-sealed-C freeze record (`benchmark/PROTOCOL_FROZEN_V4.json`), one-shot sealed-C confirmatory scorecard (`benchmark/results/v4_confirmatory_scorecard.csv`), explorer builder (`atlas_v4/`), and the facts file that the site builder merges into the progression page (`atlas_v4/site_facts_v4.json`).
-Its explorer carries a banner that says it is archived and links to the explorer of version 5 (added on 1 Dec 2026 and recorded in its `KNOWN_DEFECTS.md`; its four tables did not change).
-`repurposing_v4/README.md` is its index, with `CHANGES_FROM_V3.md` (what changed), `METHODS.md` (how it works, in plain English), `TABLES.md` (what each column means) and `KNOWN_DEFECTS.md` (the limits).
-The libraries and benchmark scores of v4 keep every drug; the exclusion policy of the CDG drug table (oncology and immunosuppressant classes, withdrawn, non-human and skeleton-only entries) lives in `repurposing_v4/atlas_v4/build_atlas_v4.py` and is described in `repurposing_v4/METHODS.md` section 4.
-`repurposing_v4/benchmark/harness/layer_hit_rates.py` reads only the development and block B labels; never point it at block C.
-`standalone_reports/` holds what is served: the landing page (`index.html`, latest version only), the v5 explorer and its five CSV tables, the separate progression page (`CDG_progression.html`, `/progression`), the archived v4 explorer (`/v4`) and its four CSV tables, the archived v3 atlas, deck and CSVs (the progression page links them), and `robots.txt`.
-`vercel.json` serves that folder: `/explorer`, `/drugs` and `/v5` open the v5 explorer, `/v4` opens the archived v4 explorer, and `/progression`, `/atlas` and `/deck` open the progression page and the archived v3 pages.
-`site/` builds the two pages that belong to no single version, the landing page (`index.html`) and the progression page (`CDG_progression.html`), from its templates and one facts file per version (`repurposing_v4/atlas_v4/site_facts_v4.json` and `repurposing_v5/atlas_v5/site_facts_v5.json`).
-Every figure of those pages is a placeholder that the builder fills from a facts file, so no number is typed into a template.
-Edit the two pages in `site/templates/` or in the facts of a version and run `python3 -I site/build_site.py`; never edit them by hand in `standalone_reports/`, and a new version adds its facts file and does not edit an older package.
-Everything in `standalone_reports/` is public once it is deployed, so `site/tests/test_site.py` lists the files that may be there; put nothing else in it.
-Public pages are written in plain English for readers who are not data scientists: no file names, column names or score codes in visible text, and every number says what limits it.
-The work is for non-commercial research use only: keep that statement on the landing page, in the footer of the atlas and in the README.
+`repurposing_v6/` is the latest version (version 6, released on 2 Dec 2026): two-track approved-human-drug and clean-supplementable-nutrient lists across all 198 CDG genes, combining verified CDG clinical and laboratory evidence (Tier E), structured S1 to S4 safety grades, a 68-pair tried-or-avoid safeguard table, and bug-fixed metabolic, chaperone, suppressor, backup-isoenzyme and nutrient/donor-loading engines.
+Read `repurposing_v6/README.md`, `repurposing_v6/METHODS.md` and `repurposing_v6/benchmark/PROTOCOL_V6.md` before changing anything in version 6.
+`repurposing_v5/`, `repurposing_v4/` and `repurposing_v3/` are archives: they stay frozen and reproducible, and any change to an archive is a documented correction recorded in its `KNOWN_DEFECTS.md`.
+`repurposing_v5/` is the deprecated and archived v5 package (released 1 Dec 2026): one conservative treatment list per gene and disease form, evidence first, a table of what was tried or must be avoided, and the one-shot blind test on Block D (`repurposing_v5/README.md`, `repurposing_v5/benchmark/PROTOCOL_V5.md`, `repurposing_v5/KNOWN_DEFECTS.md`).
+`repurposing_v4/` is the archived v4 approved-human-drug and clean-nutrient package (`repurposing_v4/README.md`, `repurposing_v4/METHODS.md`, `repurposing_v4/KNOWN_DEFECTS.md`).
+`repurposing_v3/` is the archived v3 nutrient, baseline and pathway-atlas package (`repurposing_v3/README.md`, `repurposing_v3/METHODS.md`, `repurposing_v3/KNOWN_DEFECTS.md`).
+Both archived explorers (`CDG_v5_treatment_hypothesis_explorer.html` when rendered with `--site-links`, and `CDG_v4_drug_repurposing_explorer.html`) carry `#archive-banner` at the top linking to the explorer of version 6; none of the CSV tables of v3, v4 or v5 changed when they were archived.
+`standalone_reports/` holds what is served: the landing page (`index.html`, latest version 6 only), the v6 explorer, the v6 26-slide results deck (`CDG_v6_results_deck.html`), its six CSV tables, the separate progression page (`CDG_progression.html`, `/progression`), the deprecated and archived v5 explorer (`/v5`) and its five CSV tables, the archived v4 explorer (`/v4`) and its four CSV tables, the archived v3 atlas, deck and five CSVs, and `robots.txt`.
+`vercel.json` serves that folder: `/explorer`, `/drugs` and `/v6` open the v6 explorer, `/deck` and `/deck-v6` open the v6 slide deck, `/v5` opens the deprecated and archived v5 explorer, `/v4` opens the archived v4 explorer, and `/progression`, `/atlas` and `/deck-v3` open the progression page and the archived v3 pages.
+`site/` builds `index.html` and `CDG_progression.html` from `site/templates/` and the per-version facts files (`repurposing_v4/atlas_v4/site_facts_v4.json`, `repurposing_v5/atlas_v5/site_facts_v5.json` and `repurposing_v6/atlas_v6/site_facts_v6.json`).
+Every figure of those pages is a placeholder filled from a facts file, so no number is typed into a template; edit `site/templates/` or a version's facts builder and run `python3 -I site/build_site.py`.
+Everything in `standalone_reports/` is public once deployed, so `site/tests/test_site.py` enforces the exact list of served files.
+Public pages are written in plain English for readers who are not data scientists: no file names, column names or score codes in visible text, and every headline number states what limits it.
+The work is for non-commercial research use only: keep that statement on the landing page, in the footer of every explorer and in the README.
 
-## Version 5: the rules
+## Version 6 and Version 5: the rules
 
-- Block D (`sealed_D`) is built once by `repurposing_v5/benchmark/truth_v5/build_block_D_v5.py` after the freeze and scored once by `repurposing_v5/benchmark/freeze_and_score_sealed_D.py --run`, which writes the marker `benchmark/results/BLOCK_D_SCORED_V5.json`; a second run is refused, so never rebuild or re-score it.
-- Never read block C or block D from a module that the protocol does not name (`paths_v5.MAY_READ_BLOCK_C`; a test lists the modules that may name block D in code).
-- Block C is a used, not blind, regression check for version 5; the version 4 verdicts on it stay as they are.
-- No citation is written from memory: every identifier comes from a record that a script checked (`repurposing_v4/methods/curation_v4/checked_sources_v4.csv`, the harvest and the grading pipeline), and a class rule never deletes an evidence row.
-- `python -I` ignores `PYTHONHASHSEED`, so the order of every set iteration in an engine or a builder is fixed by sorting; the tests of version 5 run the engines under two seeds without `-I`.
-- The work folder (`CDG_V5_WORK`, default `~/.cache/cdg_v5_work`) stays outside the repository: downloads, caches, the Chrome check screenshots and large intermediate files go there, because the manifest lists every file of a package and every tracked file must stay under 5 MB.
-- A file that `repurposing_v5/benchmark/PROTOCOL_FROZEN_V5.json` names changes only with an entry in `repurposing_v5/benchmark/POST_FREEZE_LOG_V5.md` that says what changed, why, and what it cannot affect; a test enforces the list of files that may change at all.
-- Each engine fix has its own commit, a regression test and a before-and-after table in `repurposing_v5/methods/ENGINE_CHANGES_V5.md`; every deviation from the plan is an amendment of `repurposing_v5/benchmark/PROTOCOL_V5.md`.
+- In version 6, the 52 pre-evaluation artifacts in `repurposing_v6/benchmark/PROTOCOL_FROZEN_V6.json` are verified by `repurposing_v6/benchmark/score_v6.py --verify`, and `repurposing_v6/benchmark/results/V6_SCORED_MARKER.json` prevents re-running `score_v6.py --run`.
+- Block D (`sealed_D`) in `repurposing_v5/` was built once after the v5 freeze and scored once by `repurposing_v5/benchmark/freeze_and_score_sealed_D.py --run`, which wrote `BLOCK_D_SCORED_V5.json`; a second run is refused, so never rebuild or re-score it.
+- Blocks B, C and D are used, not blind, regression checks for version 6; never read them from any module outside `paths_v6.MAY_READ_USED_BLOCKS` (or `paths_v5.MAY_READ_BLOCK_C` in v5).
+- No citation is written from memory: every identifier in a public table comes from a record verified by script (`cdg_v6_evidence_sources.csv`, `cdg_v5_evidence_sources.csv` and `checked_sources_v4.csv`).
+- `python -I` ignores `PYTHONHASHSEED`, so every set iteration in an engine or builder is sorted deterministically; tests run engines and builders under two hash seeds without `-I`.
+- Work folders (`CDG_V6_WORK` default `~/.cache/cdg_v6_work` and `CDG_V5_WORK` default `~/.cache/cdg_v5_work`) stay outside the repository for caches and Chrome QA screenshots, keeping every tracked file under 5 MB.
+- In archived `repurposing_v5/`, any file named in `PROTOCOL_FROZEN_V5.json` changes only with an entry in `POST_FREEZE_LOG_V5.md` and must satisfy `test_v5_freeze.py`.
 
 ## Frozen files: do not edit
 
-A file named by a freeze record is hash-checked: `repurposing_v3/benchmark/B_FREEZE.json`, each `methods/*/PROTOCOL_FROZEN.json`, `shared/SEALED_HASHES.txt`, `repurposing_v4/benchmark/PROTOCOL_FROZEN_V4.json`, `repurposing_v4/shared/SEALED_C_HASHES.txt`, `repurposing_v5/benchmark/PROTOCOL_FROZEN_V5.json` and `repurposing_v5/shared/SEALED_D_HASHES.txt`.
+A file named by any freeze record is hash-checked: `repurposing_v3/benchmark/B_FREEZE.json`, each `methods/*/PROTOCOL_FROZEN.json`, `shared/SEALED_HASHES.txt`, `repurposing_v4/benchmark/PROTOCOL_FROZEN_V4.json`, `repurposing_v4/shared/SEALED_C_HASHES.txt`, `repurposing_v5/benchmark/PROTOCOL_FROZEN_V5.json`, `repurposing_v5/shared/SEALED_D_HASHES.txt`, and `repurposing_v6/benchmark/PROTOCOL_FROZEN_V6.json`.
 From `repurposing_v3/`, `python -I benchmark/harness/verify_freeze.py methods/<method>` must keep reporting 0 mismatches.
-Everything else under `repurposing_v3/` and `repurposing_v4/` may be edited when a correction needs it; run `python3 scripts/update_manifest.py` afterwards, because each package's `MANIFEST.sha256` lists every file.
-Never re-score `sealed_C`: `repurposing_v4/benchmark/freeze_and_score_sealed_C.py` skips a block C result that exists, and the scorecard can be rewritten from the stored outputs with `--scorecard-only`.
-No line-ending conversion is allowed (`.gitattributes`): 71 files have CRLF line endings and their hashes are frozen.
+Run `python3 scripts/update_manifest.py` whenever a non-frozen file in a package is updated so every `MANIFEST.sha256` stays exact.
+No line-ending conversion is allowed (`.gitattributes`).
 
 ## Rebuild and check
 
-For v5, from the repository root (`repurposing_v5/.venv` comes from `repurposing_v5/requirements.lock.txt`, see `repurposing_v5/README.md`):
+For v6 (latest), from the repository root:
+
+```sh
+bash scripts/copy_v6_pages.sh
+repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests repurposing_v5/tests repurposing_v4/tests site/tests
+repurposing_v6/.venv/bin/python -I -m ruff check .
+node site/qa/check_site_pages.mjs
+python3 scripts/update_manifest.py --check
+bash scripts/check_hygiene.sh
+```
+
+`bash scripts/copy_v6_pages.sh` rebuilds `repurposing_v6/atlas_v6/`, copies `CDG_v6_drug_repurposing_explorer.html`, `CDG_v6_results_deck.html` and the six `cdg_*v6*.csv` tables byte for byte into `standalone_reports/`, and runs `python3 -I site/build_site.py`.
+
+For archived v5 (rebuild only for a documented archive correction; `scripts/copy_v5_pages.sh` rewrites the v5 facts, explorer and site pages):
 
 ```sh
 repurposing_v5/.venv/bin/python -I -m pytest -q repurposing_v5/tests
-repurposing_v5/.venv/bin/python -I -m ruff check .
-SOURCE_DATE_EPOCH=1796083200 repurposing_v5/.venv/bin/python -I repurposing_v5/atlas_v5/build_atlas_v5.py
-bash scripts/copy_v5_pages.sh
-python3 scripts/update_manifest.py --check --package repurposing_v5
+node repurposing_v5/atlas_v5/qa/check_pages_v5.mjs --page standalone_reports/CDG_v5_treatment_hypothesis_explorer.html --no-sweep --no-variants
 ```
 
-`bash scripts/copy_v5_pages.sh` is the one command that writes the public pages of version 5: the facts file of the site (`atlas_v5/write_site_facts_v5.py`), the explorer and a byte-exact copy of the five tables in `standalone_reports/` (`atlas_v5/render_explorer_v5.py --site-links`), and the landing page and the progression page (`site/build_site.py`).
-Run it after every rebuild of the tables, then `python3 scripts/update_manifest.py`, because the manifest of version 5 lists the facts file.
-The pages are checked in Chrome (headless, nothing to install) by `node repurposing_v5/atlas_v5/qa/check_pages_v5.mjs --page standalone_reports/CDG_v5_treatment_hypothesis_explorer.html --no-sweep --no-variants` and by `node site/qa/check_site_pages.mjs`; both write their screenshots into the work folder, and both must report no failure.
-Engines write their outputs into their own package folders.
-
-For the site, from the repository root: `python3 -I site/build_site.py --check` says whether the two site pages equal their templates and facts, and `repurposing_v4/.venv/bin/python -I -m pytest -q site/tests` checks what is served.
-
-From the repository root, for every package: `ruff check .`, `bash scripts/check_hygiene.sh` (it checks tracked files only, so run it again after `git add`) and `python3 scripts/update_manifest.py --check`.
-
-For v4 (an archive; rebuild only to make a correction), from the repository root (`repurposing_v4/.venv` comes from `repurposing_v4/requirements.lock.txt`, see `repurposing_v4/README.md`):
+For archived v4 (rebuild only for a documented archive correction):
 
 ```sh
 repurposing_v4/.venv/bin/python -I -m pytest -q repurposing_v4/tests site/tests
@@ -79,17 +74,12 @@ cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/
 python3 -I site/build_site.py
 ```
 
-After a v4 rebuild, check with `git status` that only what the correction touches changed (an unchanged rebuild gives identical bytes) and run `python3 scripts/update_manifest.py`; a test fails when a page, a table and the data disagree.
-When a document of `repurposing_v4/` quotes a number, a test compares it with the scorecard; change the document and the scorecard together.
-
-For v3, from `repurposing_v3/` (`atlas/.venv` comes from `atlas/requirements.lock.txt`: `uv venv atlas/.venv --python 3.12 && uv pip install --python atlas/.venv/bin/python --require-hashes -r atlas/requirements.lock.txt`):
+For archived v3, from `repurposing_v3/`:
 
 ```sh
 PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1795132800 PY=atlas/.venv/bin/python bash atlas/run_atlas.sh
 atlas/.venv/bin/python -I -m pytest -q atlas/tests
 ```
-
-After a rebuild copy the two HTML pages and the five CSV tables of `atlas/dist/` to `standalone_reports/`; a test fails when a page, a table and the data disagree.
 
 ## Never commit
 

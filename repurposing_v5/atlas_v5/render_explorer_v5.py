@@ -957,6 +957,12 @@ def build_date() -> str | None:
 
 
 SITE_LINKS_HTML = '<a href="index.html">&larr; Home</a><a href="CDG_progression.html">Project progression and history &rarr;</a>'
+ARCHIVE_BANNER_HTML = (
+    '<div class="archive-banner" id="archive-banner" role="note"><div class="wrap">'
+    '<span><b>Deprecated and archived version.</b> Version 5 (1 December 2026) is deprecated in favor of version 6 and kept only as a frozen historical archive so earlier links and blind-test records can be checked; it is no longer updated. <b>Version 6 is the latest.</b></span>'
+    '<a class="go" href="CDG_v6_drug_repurposing_explorer.html">Open the version 6 explorer</a>'
+    '</div></div>'
+)
 FIXTURE_BANNER_HTML = (
     '<div class="fixture-banner" role="note"><b>Fixture data.</b> Every gene row, treatment, number, source and result on this page is synthetic and was made up to test the page. '
     'Nothing here is a finding. The real tables replace it without any change to the page.</div>'
@@ -978,9 +984,12 @@ def render_page(tables: Tables, site_links: bool = False, built: str | None = No
     template = TEMPLATE.read_text(encoding="utf-8")
     fonts = FONTS_CSS.read_text(encoding="utf-8") if FONTS_CSS.exists() else ""
     payload = build_payload(tables, built, findings, literature)
+    archived = site_links and not tables.fixture
+    title = ("CDG Treatment Hypothesis Explorer (v5, deprecated and archived)" if archived else "CDG Treatment Hypothesis Explorer (v5)") + (" - fixture data" if tables.fixture else "")
+    banner = FIXTURE_BANNER_HTML if tables.fixture else (ARCHIVE_BANNER_HTML if archived else "")
     html = fill(
-        template, fonts=fonts, data=embed_json(payload), title="CDG Treatment Hypothesis Explorer (v5)" + (" - fixture data" if tables.fixture else ""),
-        banner=FIXTURE_BANNER_HTML if tables.fixture else "", site_links=SITE_LINKS_HTML if site_links else "",
+        template, fonts=fonts, data=embed_json(payload), title=title,
+        banner=banner, site_links=SITE_LINKS_HTML if site_links else "",
     )
     if EM_DASH in html or "\\u2014" in html:
         raise SystemExit("an em dash leaked into the page")

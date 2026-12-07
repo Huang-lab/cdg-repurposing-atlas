@@ -68,7 +68,13 @@ h1:focus { outline: none; }
 .site-links { display: flex; flex-wrap: wrap; gap: 4px 18px; }
 .site-links a { font-weight: 600; text-decoration: none; display: inline-flex; align-items: center; min-height: 32px; }
 .site-links a:hover { text-decoration: underline; }
-.fixture-banner { max-width: 1148px; margin: 14px auto 0; width: calc(100% - 32px); background: var(--fx-bg); color: var(--fx-fg); border: 1px dashed var(--fx-line); border-radius: 10px; padding: 11px 16px; font-size: 14px; overflow-wrap: anywhere; }
+.archive-banner { background: var(--panel-2); border-bottom: 3px solid var(--warn); font-size: 14.5px; }
+.archive-banner .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px 20px; padding-top: 10px; padding-bottom: 10px; }
+.archive-banner .wrap > span { flex: 1 1 480px; min-width: 0; overflow-wrap: anywhere; }
+.archive-banner b { color: var(--warn); }
+.archive-banner a.go { display: inline-flex; align-items: center; justify-content: center; min-height: 40px; min-width: 44px; padding: 0 18px; border-radius: 999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; text-decoration: none; white-space: nowrap; }
+.archive-banner a.go:hover { filter: brightness(1.08); }
+.fixture-banner { max-width: 1148px; margin: 14px auto; width: calc(100% - 32px); background: var(--fx-bg); color: var(--fx-fg); border: 1px dashed var(--fx-line); border-radius: 10px; padding: 11px 16px; font-size: 14px; overflow-wrap: anywhere; }
 .brand { padding: 18px 0 10px; }
 .brand-name { font-family: var(--font-display); font-size: 24px; font-weight: 600; display: flex; flex-wrap: wrap; gap: 4px 12px; align-items: center; line-height: 1.2; }
 
@@ -313,7 +319,7 @@ footer.foot b { color: var(--ink); }
   .kv > div, details.tech dl > div { grid-template-columns: minmax(0, 1fr); }
   details.item > summary { grid-template-columns: 32px minmax(0, 1fr) 22px; padding: 12px; }
   .item-body { padding: 12px; }
-  .chip, a.src, button, .btn, .site-links a, details.tech > summary, details.card > summary { min-height: 44px; }
+  .chip, a.src, button, .btn, .site-links a, .archive-banner a.go, details.tech > summary, details.card > summary { min-height: 44px; }
   .dl-list li { grid-template-columns: minmax(0, 1fr); }
   .verdict-list > div { grid-template-columns: minmax(0, 1fr); }
   .kpi .val { font-size: 32px; }
@@ -324,13 +330,13 @@ footer.foot b { color: var(--ink); }
 </head>
 <body>
 <a class="skip" href="#view">Skip to the content</a>
+__FIXTURE_BANNER__
 <div class="strip">
   <div class="wrap">
     <p class="terms">This work is for non-commercial research use only.</p>
     <div class="site-links">__SITE_LINKS__</div>
   </div>
 </div>
-__FIXTURE_BANNER__
 <header class="brand">
   <div class="wrap">
     <p class="brand-name">CDG Treatment Hypothesis Explorer <span class="tag soft">Version 5</span></p>
@@ -1204,6 +1210,7 @@ __FIXTURE_BANNER__
 
   /* ---------- router, menu and theme ---------- */
   var ROUTES = { start: viewStart, genes: viewGenes, avoid: viewAvoid, tests: viewTests, safety: viewSafety, methods: viewMethods };
+  var BASE_TITLE = document.title;
   var first = true, nav = document.getElementById('site-nav');
   function safe(s) { try { return decodeURIComponent(s); } catch (e) { return s; } }
   function render() {
@@ -1217,7 +1224,7 @@ __FIXTURE_BANNER__
     view.setAttribute('data-view', out.name);
     ['data-gene', 'data-form'].forEach(function (a) { view.removeAttribute(a); });
     Object.keys(out.attrs || {}).forEach(function (a) { view.setAttribute(a, out.attrs[a]); });
-    document.title = out.title + ' - CDG Treatment Hypothesis Explorer (v5)' + (META.fixture ? ' - fixture data' : '');
+    document.title = out.title + ' - ' + BASE_TITLE;
     nav.querySelectorAll('a[data-route]').forEach(function (a) { if (a.getAttribute('data-route') === out.nav) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
     document.getElementById('nav-now').textContent = out.nav ? (nav.querySelector('a[data-route="' + out.nav + '"]') || { textContent: '' }).textContent : out.title;
     setMenu(false);

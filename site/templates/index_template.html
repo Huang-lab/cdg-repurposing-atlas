@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
-<meta name="description" content="Treatment lists for the {{lists.genes}} genes behind congenital disorders of glycosylation (CDG), evidence first, with a table of what was tried or must be avoided and the results of a blind test in plain English. For non-commercial research use only.">
-<title>CDG Treatment Hypothesis Explorer (Latest Version 5)</title>
+<meta name="description" content="Two-track approved human drug and clean supplementable nutrient hypotheses for all {{lists.genes}} congenital disorders of glycosylation (CDG) genes, combining checked CDG literature, structured safety grades, tried-or-avoid safeguards, and bug-fixed computational ranking. For non-commercial research use only.">
+<title>CDG Treatment Hypothesis Explorer (Latest Version 6)</title>
 <style>
 /*FONTS*/
 :root {
@@ -27,12 +27,11 @@ h3 { font-size: 23px; line-height: 1.15; margin-bottom: 6px; }
 p { margin: 0; }
 main { max-width: 1080px; margin: 0 auto; padding: 44px max(16px, env(safe-area-inset-left, 0px)) 56px; display: flex; flex-direction: column; gap: 34px; }
 main > * { min-width: 0; }
-.lede { max-width: 66ch; color: var(--muted); font-size: 18px; margin-top: 12px; }
+.lede { max-width: 68ch; color: var(--muted); font-size: 18px; margin-top: 12px; }
 .status { background: var(--panel-2); border: 1px solid var(--line); border-left: 6px solid var(--warn); border-radius: 10px; padding: 14px 18px; }
 .status b { color: var(--warn); }
 .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 16px; }
 .card { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 22px; display: flex; flex-direction: column; gap: 10px; min-width: 0; }
-/* Where subgrid is supported the title, text, button and links of the cards share four rows, so the buttons and the links line up across the cards. */
 @supports (grid-template-rows: subgrid) {
   .cards.pair .card { display: grid; grid-row: span 2; grid-template-rows: subgrid; row-gap: 10px; align-content: start; }
   .cards.rows .card { display: grid; grid-row: span 4; grid-template-rows: subgrid; row-gap: 10px; align-content: start; }
@@ -56,7 +55,7 @@ section > p { color: var(--muted); max-width: 70ch; }
 @media (max-width: 560px) { .find .row { grid-template-columns: 1fr; } .find button { min-width: 0; } }
 .find .msg { margin-top: 8px; min-height: 1.4em; color: var(--muted); }
 .find .examples { max-width: none; margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px 8px; align-items: center; }
-.chip { display: inline-flex; align-items: center; min-height: 36px; padding: 2px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; font-size: 14px; }
+.chip { display: inline-flex; align-items: center; min-height: 36px; min-width: 44px; justify-content: center; padding: 2px 13px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); text-decoration: none; font-size: 14px; }
 .chip:hover { background: var(--panel-2); }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 12px; }
 .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
@@ -86,75 +85,71 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; display: grid; ga
 <main>
   <header>
     <h1>CDG Treatment Hypothesis Explorer</h1>
-    <p class="lede">One treatment list for each of the {{lists.genes}} genes behind congenital disorders of glycosylation (CDG), and for each disease form of a gene. Evidence comes first: what was used in patients, then what worked in a laboratory model, then what a rule predicts, with a separate table of what was tried and did not help. This page shows the latest version, version 5.</p>
+    <p class="lede">Two-track approved human drug and clean supplementable nutrient lists for all {{lists.genes}} genes behind congenital disorders of glycosylation (CDG), across {{lists.forms}} disease forms. Published CDG patient and laboratory evidence comes first (Tier E), followed by bug-fixed biochemical and target hypotheses (Tiers A and B), exploratory cell-line leads (Tier C), structured safety grades (S1 to S4), and a safeguard table of what was tried or must be avoided. This page shows the latest release, version 6.</p>
   </header>
 
-  <div class="status" role="note"><b>For non-commercial research use only.</b> Every lead is a hypothesis for laboratory testing, never a clinical recommendation or medical advice. Nothing here was tested at the bench by this project, and no glycosylation biochemist has reviewed the lists. For earlier versions, how the project changed and the corrections log, open the separate <a href="CDG_progression.html">Progression page</a>.</div>
+  <div class="status" role="note"><b>For non-commercial research use only.</b> Every lead is a hypothesis for laboratory testing, never a clinical recommendation or medical advice. Nothing here was tested at the bench by this project, and no glycosylation biochemist has reviewed the lists. For how version 6 compares with versions 5, 4 and 3, open the separate <a href="CDG_progression.html">Progression page</a>.</div>
 
   <section class="find" aria-labelledby="find-h">
     <h2 id="find-h">Look up your CDG gene</h2>
     <form id="find" autocomplete="off">
       <label for="gene" class="small">Gene symbol or disorder name ({{lists.genes}} CDG genes)</label>
-      <div class="row"><input id="gene" list="genes" type="search" placeholder="for example PMM2 or MPI" enterkeyhint="go"><button type="submit" class="btn">Open gene</button></div>
+      <div class="row"><input id="gene" list="genes" type="search" placeholder="for example PMM2, MPI, PGM1 or CAD" enterkeyhint="go"><button type="submit" class="btn">Open gene</button></div>
       <datalist id="genes">__GENE_OPTIONS__</datalist>
       <p class="msg small" id="msg" role="status" aria-live="polite"></p>
     </form>
-    <p class="examples small"><span class="muted">Examples:</span> <a class="chip" href="CDG_v5_treatment_hypothesis_explorer.html#/gene/MPI">MPI</a> <a class="chip" href="CDG_v5_treatment_hypothesis_explorer.html#/gene/PMM2">PMM2</a> <a class="chip" href="CDG_v5_treatment_hypothesis_explorer.html#/gene/PGM1">PGM1</a> <a class="chip" href="CDG_v5_treatment_hypothesis_explorer.html#/gene/SLC35A2">SLC35A2</a> <a class="chip" href="CDG_v5_treatment_hypothesis_explorer.html#/gene/MAGT1">MAGT1</a> <a class="chip" href="CDG_v5_treatment_hypothesis_explorer.html#/gene/NGLY1">NGLY1</a> <a class="chip" href="CDG_v5_treatment_hypothesis_explorer.html#/gene/A4GALT">A4GALT</a></p>
+    <p class="examples small"><span class="muted">Examples:</span> <a class="chip" href="CDG_v6_drug_repurposing_explorer.html#/gene/MPI">MPI</a> <a class="chip" href="CDG_v6_drug_repurposing_explorer.html#/gene/PMM2">PMM2</a> <a class="chip" href="CDG_v6_drug_repurposing_explorer.html#/gene/PGM1">PGM1</a> <a class="chip" href="CDG_v6_drug_repurposing_explorer.html#/gene/CAD">CAD</a> <a class="chip" href="CDG_v6_drug_repurposing_explorer.html#/gene/SLC35A2">SLC35A2</a> <a class="chip" href="CDG_v6_drug_repurposing_explorer.html#/gene/SLC35C1">SLC35C1</a> <a class="chip" href="CDG_v6_drug_repurposing_explorer.html#/gene/DHDDS">DHDDS</a> <a class="chip" href="CDG_v6_drug_repurposing_explorer.html#/gene/NGLY1">NGLY1</a></p>
   </section>
 
   <section aria-labelledby="what-h">
-    <h2 id="what-h">What the lists are</h2>
+    <h2 id="what-h">What version 6 provides</h2>
     <div class="cards pair">
       <article class="card">
-        <h3>One list per gene and disease form</h3>
-        <p>Evidence does not carry over from one form of a disease to another, so each of the {{lists.forms}} disease forms of the {{lists.genes}} genes has its own list. {{lists.genes_with_two_forms}} genes have two forms.</p>
+        <h3>Two clean tracks across {{lists.genes}} genes</h3>
+        <p>Track A lists {{lists.track_a_rows}} approved human drug rows across {{lists.genes_any_drug}} genes, and Track B lists {{lists.track_b_rows}} clean supplementable nutrient, bypass and sugar-donor rows across {{lists.genes_nutr}} genes, after excluding cytotoxic, immunosuppressant, withdrawn and non-human entries.</p>
       </article>
       <article class="card">
-        <h3>Evidence first, in a fixed order</h3>
-        <p>Group 1 was used in patients with the condition, aimed at its cause, with benefit reported. Group 2 worked in a laboratory model of the condition. Group 3 is predicted, by a rule with a past record on other genetic diseases or by supplying a sugar to a nucleotide-sugar transporter. Treatments aimed at a symptom are kept in a separate block. A prediction never sits above something that was used in patients.</p>
+        <h3>Checked CDG evidence first, then bug-fixed ranking</h3>
+        <p>Published CDG clinical and laboratory reports sit at the top as Tier E with checked PubMed and trial links, ahead of biochemical product, cofactor and donor-loading leads (Tiers A and B) and capped cell-line RNA or backup-gene leads (Tier C). Known sugar and nucleoside therapies (mannose for MPI, galactose for PGM1 and SLC35A2, fucose for SLC35C1, uridine for CAD) rank first on their genes without hand-coded score boosts.</p>
       </article>
       <article class="card">
-        <h3>What was tried or must be avoided</h3>
-        <p>A separate table lists {{lists.avoid_rows}} pairs of a treatment and a gene, on {{lists.genes_with_avoid_rows}} genes: treatments that did not help in a controlled trial, may harm or must be restricted (galactose in the diet for galactosemia), and the pairs on which the sources disagree.</p>
+        <h3>Safeguards and structured safety grades</h3>
+        <p>A separate safeguard table withholds {{lists.avoid_rows}} pairs across {{lists.avoid_genes}} genes: treatments that failed in controlled trials, caused harm, are restricted in the diet, have conflicting clinical reports, or broke {{lists.quarantined_self_sabotage}} pathway self-sabotage rules. Every drug and nutrient row carries a structured S1 to S4 safety grade.</p>
       </article>
     </div>
-    <p style="margin-top:14px">Every row of the lists shows its study design in words, a safety grade with its reasons and the sentence that it is a hypothesis. A row that rests on a record also shows its level of evidence (six levels, E0 to E5), the cited papers or trials with the result of an automatic check and a short quote, and a predicted row shows the past record of its rule instead.</p>
   </section>
 
   <section aria-labelledby="num-h">
     <h2 id="num-h">The numbers, each with what limits it</h2>
-    <p style="margin-bottom:14px">A script counts every number on this page from the tables of this project and the results of its tests. None is typed by hand.</p>
+    <p style="margin-bottom:14px">Every figure on this page is counted automatically from the version 6 tables and benchmark scorecards. None is typed by hand.</p>
     <div class="kpis">
-      <div class="kpi"><div class="val">{{lists.genes_by_group.1}} of {{lists.genes}}</div><div class="lbl">genes have a treatment used in patients on record (group 1)</div><div class="limit"><b>Limit:</b> this counts genes, not patients or cures. {{lists.group1_by_level.E4}} of the {{lists.rows_by_group.1}} group 1 rows rest on patient reports (a case report, a small series or a registered trial without results), and every row was read from titles and abstracts by model graders.</div></div>
-      <div class="kpi"><div class="val">{{lists.genes_group2_only}} more</div><div class="lbl">genes have a laboratory rescue only (group 2, none aimed at the cause in patients)</div><div class="limit"><b>Limit:</b> a laboratory model is not a patient. Cells and animals can respond in ways that people do not.</div></div>
-      <div class="kpi"><div class="val">{{lists.genes_by_group.3}} of {{lists.genes}}</div><div class="lbl">genes have a predicted lead (group 3)</div><div class="limit"><b>Limit:</b> a prediction comes from a rule and not from a study of CDG. The past record of the rule on other genetic diseases is not the chance that the lead works in CDG.</div></div>
-      <div class="kpi"><div class="val">{{lists.avoid_rows}} pairs</div><div class="lbl">are on the tried-or-avoid table ({{lists.genes_with_avoid_rows}} genes)</div><div class="limit"><b>Limit:</b> only harm, no benefit in a controlled trial, a documented mechanistic reason and sources that disagree put a pair there. A pair that is not there has not been shown to be safe.</div></div>
-      <div class="kpi"><div class="val">{{lists.genes_without_any_row}} of {{lists.genes}}</div><div class="lbl">genes have no row in any group</div><div class="limit"><b>Limit:</b> this says that nothing meeting the rules is on record in these tables, not that nothing exists. The search of the literature is bounded and can miss a paper.</div></div>
-      <div class="kpi"><div class="val">{{lists.sources_checked}} of {{lists.sources_cited}}</div><div class="lbl">cited papers and trials passed the automatic check</div><div class="limit"><b>Limit:</b> the check shows that the record exists, is not retracted and names the gene or its disorder in its title or abstract. It does not show that the record says what a row claims.</div></div>
+      <div class="kpi"><div class="val">{{lists.genes_any_lead}} of {{lists.genes}}</div><div class="lbl">CDG genes have a drug lead, a clean nutrient lead or a published CDG report</div><div class="limit"><b>Limit:</b> {{lists.genes_only_c}} of these genes have only exploratory cell-line RNA leads (Tier C) on the drug track, which showed no standalone benchmark skill.</div></div>
+      <div class="kpi"><div class="val">{{lists.genes_cdg_evidence}} of {{lists.genes}}</div><div class="lbl">genes carry checked CDG patient or laboratory evidence</div><div class="limit"><b>Limit:</b> the evidence levels come from abstracts read by model graders under a fixed rubric ({{lists.sources_checked}} of {{lists.sources_cited}} cited records passed automatic verification), not full-text clinical review.</div></div>
+      <div class="kpi"><div class="val">{{lists.genes_mech_or_ev_drug}} genes</div><div class="lbl">have a Tier E, Tier A or Tier B approved-drug lead ({{lists.track_a_rows}} Track A rows in all)</div><div class="limit"><b>Limit:</b> upstream inhibitors and branch shunts have much lower historical precision than direct product supply or direct protein-target drugs.</div></div>
+      <div class="kpi"><div class="val">{{lists.genes_nutr}} genes</div><div class="lbl">have a clean supplementable nutrient lead ({{lists.track_b_rows}} Track B rows)</div><div class="limit"><b>Limit:</b> includes both nucleotide-sugar transporter and glycosyltransferase donor-loading hypotheses; oral absorption, dose and upper intake limits require clinical review.</div></div>
+      <div class="kpi"><div class="val">{{lists.avoid_rows}} pairs</div><div class="lbl">are withheld on the tried-or-avoid safeguard table ({{lists.avoid_genes}} genes)</div><div class="limit"><b>Limit:</b> absence from this table does not mean a compound is safe; {{lists.safety_s3_rows}} of the {{lists.total_rows}} drug and nutrient rows carry grade S3 caution.</div></div>
+      <div class="kpi"><div class="val">{{lists.genes_without_any_row}} of {{lists.genes}}</div><div class="lbl">genes have no drug lead, nutrient lead or graded CDG report</div><div class="limit"><b>Limit:</b> this means no candidate passed the eligibility and self-sabotage filters in our sources, not that no biological intervention is possible.</div></div>
     </div>
   </section>
 
   <section class="card trust" aria-labelledby="test-h">
-    <h2 id="test-h">What was tested, and what it showed</h2>
-    <p>The rules that predict leads were tested once, on metabolic diseases that they had never seen. The rules, and the test that they would be held to, were written down before the test data existed, and the test was run one time. <b>It was not passed.</b></p>
+    <h2 id="test-h">How the methods were tested, and why these tests are not blind</h2>
+    <p>Because proven CDG treatments are scarce, the development-trained rankers were evaluated on three external genetic-disease test blocks. In version 6 all three blocks had already been opened in earlier versions, so they serve as out-of-sample regression checks and are <b>not blind</b> confirmatory trials.</p>
     <ul>
-      <li><b>The result.</b> On the drug track the true treatments sat on average {{blind_test.drug.mean_position|f2}} of the way down the list (0 is the top, 1 is the bottom and random guessing gives 0.5), and {{blind_test.drug.top_10_hits|word}} of {{blind_test.drug.covered}} known treatments was in the top ten. The model did not beat a table of well-known drugs and nutrients.</li>
-      <li><b>Its limits.</b> Only {{blind_test.drug.covered}} known drug treatments in {{blind_test.drug.groups_of_diseases}} groups of related diseases could be tested, which is a low-power test. On the nutrient track only {{blind_test.nutrient.covered}} treatments in {{blind_test.nutrient.groups_of_diseases}} groups could be tested, too few to judge. The test holds metabolic diseases only, so it says nothing about rules that match a drug to the protein of the gene.</li>
-      <li><b>What it means.</b> The ranker is not shown to find treatments on diseases that it has not seen. The strength of version 5 is the evidence layer: what was used in patients and what worked in a laboratory model, each with checked sources. The {{lists.rows_by_group.3}} predicted rows ({{lists.genes_by_group.3}} genes) say that they are predictions and quote the past record of their rule.</li>
-      <li><b>An earlier test block</b> (block C) was used again as a regression check. The primary model put {{block_c.top_10_hits}} of {{block_c.covered}} known drug treatments in the top ten, and on a secondary measure it did better than a table of well-known drugs. But block C is not blind: its answer list was written before the methods were finished. It shows that the model still does what it did before, not that it works on new diseases.</li>
-      <li><b>A test on the CDG literature</b> (a description and not a blind test) asked whether the leads of a family of rules have more support in the graded literature on CDG genes than the same items have on other CDG genes. No family showed it, and the test has almost nothing to compare. Of the {{cdg_literature.retrodiction.items}} items of the treatments that the project curated as positive, the ranker would have listed {{cdg_literature.retrodiction.leads}} as leads and the display rule would show {{cdg_literature.retrodiction.shown}} of them; {{cdg_literature.retrodiction.shown_only_through_donor_loading|word}} of those {{cdg_literature.retrodiction.shown|word}} come from a layer that was written from those same treatments, and none of them is a predicted row in the final lists, because each has a treatment in patients in group 1.</li>
+      <li><b>Block B regression check (metabolic and target diseases, opened in version 3):</b> both combined rankers pass every validation check, placing {{benchmarks.block_b_drug_top10}} of {{benchmarks.block_b_drug_covered}} known drug treatments (average position {{benchmarks.block_b_drug_mpr|f2}}, where 0 is the top, 1 is the bottom and random guessing gives 0.5) and {{benchmarks.block_b_nutr_top10}} of {{benchmarks.block_b_nutr_covered}} known nutrient treatments (average position {{benchmarks.block_b_nutr_mpr|f2}}) in the top ten.</li>
+      <li><b>Block C regression check (non-metabolic target diseases, opened in version 4, not blind):</b> after restoring full gene coverage ({{benchmarks.block_c_drug_covered}} of {{benchmarks.block_c_drug_covered}} cases), the gene-specific drug ranker places {{benchmarks.block_c_drug_top10}} of {{benchmarks.block_c_drug_covered}} true drugs in the top ten (average position {{benchmarks.block_c_drug_mpr|f2}}), and the target and stabilizer method alone places {{benchmarks.block_c_target_top10}} of {{benchmarks.block_c_drug_covered}} in the top ten. Block C holds no metabolic diseases and no nutrient treatments.</li>
+      <li><b>Block D regression check (inborn errors of metabolism, opened once as a blind test in version 5):</b> the gene-specific drug ranker doubles top-ten hits from version 5 to {{benchmarks.block_d_drug_top10}} of {{benchmarks.block_d_drug_covered}} (average position {{benchmarks.block_d_drug_mpr|f2}}), and the combined nutrient ranker reaches {{benchmarks.block_d_nutr_top10}} of {{benchmarks.block_d_nutr_covered}} in the top ten (average position {{benchmarks.block_d_nutr_mpr|f2}}). Both sample sizes remain low-power, so computational ranking is still unproven as a standalone blind discovery engine on unseen metabolic disorders.</li>
     </ul>
-    <div class="links"><a href="CDG_v5_treatment_hypothesis_explorer.html#/tests">Read the test results in the explorer</a> <a href="CDG_progression.html#blind-test">The blind test in plain words</a> <a href="CDG_progression.html#cdg-literature">The test on the CDG literature in plain words</a></div>
+    <div class="links"><a href="CDG_v6_drug_repurposing_explorer.html#/bench">Inspect all {{lists.scorecard_rows}} benchmark scorecard rows</a> <a href="CDG_progression.html#v5-vs-v6">What changed from version 4 and version 5 to version 6</a> <a href="CDG_progression.html#blind-test">Version 5 blind-test history</a></div>
   </section>
 
   <section class="card" aria-labelledby="limits-h">
     <h2 id="limits-h">What limits all of this</h2>
     <ul>
-      <li><b>Nothing was tested at the bench.</b> This project tried no row in CDG cells, animals or patients.</li>
+      <li><b>Nothing here was tested at the bench by this project.</b> No candidate was tested in CDG patient cells, animal models or clinical trials by the authors.</li>
       <li><b>No glycosylation biochemist has reviewed the lists.</b></li>
-      <li><b>The search of the literature found no record for {{cdg_literature.genes_without_any_record|word}} of the {{lists.genes}} genes.</b> Each has a symbol with other meanings, which was searched only together with its protein and disease names, so the lists of these genes can only hold predictions.</li>
-      <li><b>The evidence levels come from abstracts read by model graders.</b> The graders read titles, abstracts and trial records under a fixed rubric, a second grader reads every record that has a level of E3 or higher or a negative row, and a third settles disagreements. Full texts are not read, so a finding that only a full text shows is missed.</li>
-      <li><b>A safety grade summarizes label information from the United States.</b> It implies no dose, and it never says that something is safe. {{lists.group1_safety_grades.S3}} of the {{lists.rows_by_group.1}} rows of group 1 carry the grade for caution, because a missing label counts as caution.</li>
+      <li><b>The evidence levels come from abstracts read by model graders.</b> Full texts were not read, and automatic record verification checks existence, non-retraction and gene/disorder mention rather than clinical efficacy.</li>
+      <li><b>Most drug coverage on structural and trafficking genes is exploratory (Tier C).</b> Cell-line RNA upregulation and paralog backup rules are kept as low-prior ideas so researchers do not face empty pages, but they showed near-zero standalone hit rates on other diseases.</li>
       <li><b>Every lead is a hypothesis for the bench.</b> It is never a recommendation, and no dose, route or schedule is given or implied.</li>
     </ul>
   </section>
@@ -162,81 +157,68 @@ footer { border-top: 1px solid var(--line); padding-top: 18px; display: grid; ga
   <section aria-label="Open the explorer and the tables">
     <div class="cards rows">
       <article class="card">
-        <h3>Explore the lists</h3>
-        <p>Look up a gene and its disease forms, read each treatment with its evidence, quote, sources and safety grade, and see what was tried or must be avoided.</p>
-        <a class="btn" href="CDG_v5_treatment_hypothesis_explorer.html">Open the explorer</a>
+        <h3>Explore the hypotheses</h3>
+        <p>Browse all {{lists.genes}} CDG genes across Track A approved drugs and Track B clean nutrients, with Tier E literature quotes, safety grades and bench readout suggestions.</p>
+        <a class="btn" href="CDG_v6_drug_repurposing_explorer.html">Open the explorer</a>
         <div class="links">
-          <a href="CDG_v5_treatment_hypothesis_explorer.html#/start">Start here: what the lists are and are not</a>
-          <a href="CDG_v5_treatment_hypothesis_explorer.html#/genes">Browse and filter {{lists.genes}} genes</a>
-          <a href="CDG_v5_treatment_hypothesis_explorer.html#/avoid">Tried or avoid</a>
+          <a href="CDG_v6_drug_repurposing_explorer.html#/results">Key findings and pathway highlights</a>
+          <a href="CDG_v6_drug_repurposing_explorer.html#/genes">Browse and filter {{lists.genes}} genes</a>
+          <a href="CDG_v6_drug_repurposing_explorer.html#/avoid">Tried or avoid ({{lists.avoid_rows}} pairs)</a>
         </div>
       </article>
       <article class="card">
-        <h3>Test results and methods</h3>
-        <p>The blind test first, then the block that was used before and the blocks that the methods were built on, how the safety grades are made, and the methods and sources in words.</p>
-        <a class="btn" href="CDG_v5_treatment_hypothesis_explorer.html#/tests">See the test results</a>
+        <h3>Benchmarks, safety and methods</h3>
+        <p>Inspect top-ten recall across Blocks D, C and B, learned combination weights, historical rule hit rates, and how S1 to S4 safety grades are built.</p>
+        <a class="btn" href="CDG_v6_drug_repurposing_explorer.html#/bench">See benchmark results</a>
         <div class="links">
-          <a href="CDG_v5_treatment_hypothesis_explorer.html#/safety">Safety grades</a>
-          <a href="CDG_v5_treatment_hypothesis_explorer.html#/methods">Methods and sources</a>
+          <a href="CDG_v6_drug_repurposing_explorer.html#/safety">Safety grades (S1 to S4)</a>
+          <a href="CDG_v6_drug_repurposing_explorer.html#/methods">Methods, weights and downloads</a>
         </div>
       </article>
       <article class="card">
-        <h3>Download the tables</h3>
-        <p>The five tables behind the explorer, ready for spreadsheets or analysis scripts.</p>
+        <h3>Download version 6 tables</h3>
+        <p>All six standalone CSV tables behind the version 6 explorer:</p>
         <div class="links tall">
-          <a href="cdg_198_treatment_hypotheses_v5.csv">Lists by gene and disease form ({{lists.table_rows.lists}} rows)</a>
-          <a href="cdg_198_tried_or_avoid_v5.csv">Tried or avoid ({{lists.table_rows.avoid}} rows)</a>
-          <a href="cdg_198_per_gene_summary_v5.csv">Summary of all {{lists.genes}} genes</a>
-          <a href="cdg_v5_method_scorecard.csv">Scores of every model on every test block ({{lists.table_rows.scorecard}} rows)</a>
-          <a href="cdg_v5_evidence_sources.csv">Cited papers and trials with their check ({{lists.table_rows.sources}} rows)</a>
+          <a href="cdg_198_approved_drug_hypotheses_v6.csv">Track A approved drugs ({{lists.track_a_rows}} rows)</a>
+          <a href="cdg_198_clean_nutrient_hypotheses_v6.csv">Track B clean nutrients ({{lists.track_b_rows}} rows)</a>
+          <a href="cdg_198_tried_or_avoid_v6.csv">Tried or avoid safeguards ({{lists.avoid_rows}} rows)</a>
+          <a href="cdg_198_per_gene_summary_v6.csv">Summary of all {{lists.genes}} genes</a>
+          <a href="cdg_v6_method_scorecard.csv">Benchmark scorecard ({{lists.scorecard_rows}} rows)</a>
+          <a href="cdg_v6_evidence_sources.csv">Cited papers and trials ({{lists.sources_cited}} records)</a>
         </div>
       </article>
     </div>
   </section>
 
+  <section class="prog-bar" aria-labelledby="deck-h">
+    <div>
+      <h2 id="deck-h" style="margin-bottom:0">Version 6 results slide deck ({{deck.slides}} slides)</h2>
+      <p>Walks through the entire version 6 release from plain-English overview to in-depth engine repairs, worked biological case studies, learned weights, benchmark regression checks, safety grades and open limits.</p>
+    </div>
+    <a class="btn" href="CDG_v6_results_deck.html">Open slide deck</a>
+  </section>
+
   <section class="prog-bar" aria-labelledby="prog-h">
     <div>
-      <h2 id="prog-h" style="margin-bottom:0">Project progression &amp; version history</h2>
-      <p>The timeline up to version 5, what the check of version 4 found and what version 5 did about it, the blind test, the corrections log, and links to the archived versions 4 and 3.</p>
+      <h2 id="prog-h" style="margin-bottom:0">Project progression &amp; archived versions</h2>
+      <p>How the program evolved from Stage 1 through versions 3, 4, 5 and 6, why version 6 reconciled the breadth of version 4 with the rigor of version 5, and links to deprecated version 5 and archived versions 4 and 3.</p>
     </div>
     <a class="btn" href="CDG_progression.html">Open progression page</a>
   </section>
 
   <section>
-    <h2>How to review in ten minutes</h2>
-    <ol>
-      <li>Open <a href="CDG_v5_treatment_hypothesis_explorer.html#/start">Start here</a> and read what the lists are and are not.</li>
-      <li>Look up two or three genes you know well (for example <a href="CDG_v5_treatment_hypothesis_explorer.html#/gene/MPI">MPI</a>, <a href="CDG_v5_treatment_hypothesis_explorer.html#/gene/PMM2">PMM2</a> or <a href="CDG_v5_treatment_hypothesis_explorer.html#/gene/SLC35A2">SLC35A2</a>). Are the groups, the quotes and the sources right?</li>
-      <li>Open <a href="CDG_v5_treatment_hypothesis_explorer.html#/avoid">Tried or avoid</a>. Do the pairs match what you know?</li>
-      <li>Open the <a href="CDG_v5_treatment_hypothesis_explorer.html#/tests">test results</a>, with the blind test first.</li>
-      <li>Report anything wrong or unclear: <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/issues">open an issue</a>.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h2>What we most want expert biochemists to check</h2>
-    <ul>
-      <li><b>The rows of group 1.</b> Does each cited source say what its row claims? The automatic check shows only that a record exists and names the gene or its disorder.</li>
-      <li><b>The pairs with conflicting evidence.</b> {{lists.avoid_conflicts}} pairs of the tried-or-avoid table are conflicts. Is the strongest record against each treatment as strong as it looks, and can a conflict be settled?</li>
-      <li><b>The genes with no row.</b> {{lists.genes_without_any_row}} genes have none. Is a treatment known that the search of the literature missed?</li>
-      <li><b>The disease forms.</b> {{lists.genes_with_two_forms}} genes have two forms. For the genes with graded records, the evidence was assigned to a form by words that the records say, and no second person has read that assignment.</li>
-      <li><b>The safety grades.</b> They come from United States labels and public tables only. Do they match what you know of each treatment in this condition?</li>
-    </ul>
-  </section>
-
-  <section>
     <h2>Documentation and code</h2>
-    <p>Plain-English methods, the meaning of every column and the full list of known defects live in the repository: <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/blob/main/repurposing_v5/README.md">version 5 README</a>, <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/blob/main/repurposing_v5/METHODS.md">how it works</a>, <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/blob/main/repurposing_v5/TABLES.md">what every column means</a>, <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/blob/main/repurposing_v5/CHANGES_FROM_V4.md">what changed from version 4</a> and <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/blob/main/repurposing_v5/KNOWN_DEFECTS.md">known defects</a>. Code and frozen protocols: <a href="https://github.com/Huang-lab/cdg-repurposing-atlas">github.com/Huang-lab/cdg-repurposing-atlas</a>.</p>
+    <p>Plain-English methods, column definitions, engine bug fixes and known defects live in the repository: <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/blob/main/repurposing_v6/README.md">version 6 README</a>, <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/blob/main/repurposing_v6/METHODS.md">how it works</a>, <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/blob/main/repurposing_v6/TABLES.md">table columns</a>, <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/blob/main/repurposing_v6/CHANGES_FROM_V4_AND_V5.md">changes from versions 4 and 5</a> and <a href="https://github.com/Huang-lab/cdg-repurposing-atlas/blob/main/repurposing_v6/KNOWN_DEFECTS.md">known defects</a>. Repository: <a href="https://github.com/Huang-lab/cdg-repurposing-atlas">github.com/Huang-lab/cdg-repurposing-atlas</a>.</p>
   </section>
 
   <footer>
-    <span class="small">Huang Lab, Icahn School of Medicine at Mount Sinai. Latest release: version 5 ({{dates.release}}). Version 4 and version 3 are archived on the progression page.</span>
+    <span class="small">Huang Lab, Icahn School of Medicine at Mount Sinai. Latest release: version 6 ({{dates.release}}). Version 5 is deprecated and archived alongside versions 4 and 3 on the progression page.</span>
     <span class="small"><b>For non-commercial research use only.</b> Code and documents are MIT licensed. Results and tables built from third-party databases keep the terms of those resources.</span>
   </footer>
 </main>
 <script>
 (function () {
-  var EXPLORER = 'CDG_v5_treatment_hypothesis_explorer.html';
+  var EXPLORER = 'CDG_v6_drug_repurposing_explorer.html';
   var form = document.getElementById('find'), input = document.getElementById('gene'), msg = document.getElementById('msg');
   var genes = Array.prototype.map.call(document.querySelectorAll('#genes option'), function (o) { return { sym: o.value, name: o.textContent }; });
   function esc(s) { return String(s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }

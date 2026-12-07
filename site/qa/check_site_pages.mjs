@@ -4,7 +4,7 @@
 usage (repository root):
   node site/qa/check_site_pages.mjs [--out DIR] [--chrome PATH] [--site DIR] [--only NAME] [--width PX] [--theme light|dark] [--slices] [--self-test]
 
-It checks the landing page, the progression page, the archived explorer of version 4 (its banner) and the top strip of the explorer of version 5, as they are served from
+It checks the landing page, the progression page, the archived explorers of versions 4 and 5, and the latest explorer of version 6, as they are served from
 `standalone_reports/` (--site gives another folder), at 1440 px and 390 px (the page is laid out at that width with the DevTools emulation) in the light and in the dark theme.
 For every page, width and theme it checks:
   - no sideways scroll of the page, no element that leaves its card, no text that is cut off (a scrolling table region that a reader can focus is allowed),
@@ -13,9 +13,10 @@ For every page, width and theme it checks:
   - nothing is requested from outside the page (only file, data and about addresses), no script error and no policy violation is raised, no em dash in the text,
   - every link of the page: a file that exists next to it, a part of the page (#id) that exists, an address inside an explorer that the explorer opens, and an outside link only to PubMed,
     a DOI, a trial registry or the repository, with rel noopener noreferrer when it opens a new window.
-What a reader does is checked too: the gene finder of the landing page opens a gene page of the explorer of version 5, lists several matches and says when nothing matches;
-the progression page re-draws its charts from their buttons and switches its theme; the banner of the archived explorer links to the explorer of version 5 and says that it is archived.
-Screenshots of every page, width and theme are saved to <out> (default: $CDG_V5_WORK/qa_site or ~/.cache/cdg_v5_work/qa_site), outside git; with --slices every screenshot is also saved in
+What a reader does is checked too: the gene finder of the landing page opens a gene page of the explorer of version 6, lists several matches and says when nothing matches;
+the progression page re-draws its charts from their buttons and switches its theme; the banners of the archived explorers link to the explorer of version 6 and say that they are archived;
+and every tab and sample gene page of the version 5 and version 6 explorers renders in plain English without layout or contrast defects.
+Screenshots of every page, width and theme are saved to <out> (default: $CDG_V6_WORK/qa_site or ~/.cache/cdg_v6_work/qa_site), outside git; with --slices every screenshot is also saved in
 pieces of 1100 px (narrow) or 1300 px (wide), for looking at a tall page closely.
 With --self-test it puts five faults into the landing page on purpose (a wide element, sideways scroll, cut text, low contrast, a small tap target) and fails when a check does not see one.
 Exit code 1 when anything fails; the report is <out>/qa_report.json. Without a Chrome the check is skipped (exit code 0, nothing written).
@@ -32,7 +33,7 @@ const args = process.argv.slice(2);
 const flag = (name) => args.includes(name);
 const value = (name, fallback = null) => (args.includes(name) ? args[args.indexOf(name) + 1] : fallback);
 
-const WORK = process.env.CDG_V5_WORK || path.join(os.homedir(), '.cache', 'cdg_v5_work');
+const WORK = process.env.CDG_V6_WORK || process.env.CDG_V5_WORK || path.join(os.homedir(), '.cache', 'cdg_v6_work');
 const OUT = path.resolve(value('--out', path.join(WORK, 'qa_site')));
 const SITE = path.resolve(value('--site', path.join(REPO, 'standalone_reports')));
 const WIDTHS = value('--width') ? [Number(value('--width'))] : [1440, 390];
@@ -40,25 +41,30 @@ const THEMES = value('--theme') ? [value('--theme')] : ['light', 'dark'];
 const ONLY = value('--only');
 const SLICES = flag('--slices');
 const HEIGHT = { 1440: 900, 390: 844 };
+const EXPLORER_V6 = 'CDG_v6_drug_repurposing_explorer.html';
+const DECK_V6 = 'CDG_v6_results_deck.html';
 const EXPLORER_V5 = 'CDG_v5_treatment_hypothesis_explorer.html';
 const EXPLORER_V4 = 'CDG_v4_drug_repurposing_explorer.html';
-const ROUTES = { [EXPLORER_V5]: ['start', 'genes', 'avoid', 'tests', 'safety', 'methods'], [EXPLORER_V4]: ['overview', 'results', 'genes', 'bench', 'methods'] };
+const ROUTES = {
+  [EXPLORER_V6]: ['overview', 'start', 'results', 'genes', 'avoid', 'bench', 'tests', 'safety', 'methods'],
+  [EXPLORER_V5]: ['start', 'genes', 'avoid', 'tests', 'safety', 'methods'],
+  [EXPLORER_V4]: ['overview', 'results', 'genes', 'bench', 'methods'],
+};
 const ALLOWED_OUTSIDE = [/^https:\/\/pubmed\.ncbi\.nlm\.nih\.gov\//, /^https:\/\/doi\.org\//, /^https:\/\/clinicaltrials\.gov\//, /^https:\/\/github\.com\/Huang-lab\/cdg-repurposing-atlas(\/|$)/];
-// The names that a reader must never see: the columns of the five tables of version 5 (the ones with an underscore are not words), the names of the models, the blocks and the files.
-// `repurposing_v5/tests/test_v5_public_pages.py` checks that the first list is the list of those columns.
-const COLUMN_NAMES = ['disease_form', 'cdg_status_of_gene', 'group_label', 'rank_in_group', 'intervention_kind', 'library_id', 'approval_status', 'evidence_level', 'study_design', 'outcome_kind', 'number_treated', 'variants_concerned', 'evidence_records', 'evidence_quote', 'evidence_basis', 'rule_family', 'rule_track_record', 'rule_tested', 'k1_score', 'donor_loading_note', 'safety_grade', 'safety_reasons', 'safety_sentences', 'organ_flags', 'label_ids', 'negative_note', 'conflicting_evidence', 'hypothesis_statement', 'reason_type', 'disease_forms', 'n_group1', 'n_group2', 'n_group3', 'n_symptom', 'n_avoid', 'first_group1', 'first_group2', 'first_group3', 'status_statement', 'block_role', 'top10_hits', 'mean_percentile_rank', 'reciprocal_rank', 'gene_shuffle_p', 'power_class', 'registered_test_passed', 'record_id', 'record_type', 'check_result', 'rows_citing'];
-const SCORE_CODES = ['e_level', 'MRR', 'Mann-Whitney', 'sealed_C', 'sealed_D', 'dev_v4', 'v3_B_regression', 'blockB', 'pChEMBL', 'ordinal stack', 'K1_without', 'ENGINE__', 'stack_v5', 'PROTOCOL_FROZEN', 'library_v4', 'V4_devonly', 'V4_genespec', 'NOT_GRADED', '.csv', '.json', '.py', 'cdg_198_', 'cdg_v5_'];
-// What the explorer of version 5 shows on purpose: the scorer's own verdict words, each with a plain reading next to them, and the list of the five tables on its methods view, which names each
-// file with its rows, its size and its fingerprint so that a reader knows what was downloaded.
+// The names that a reader must never see: all underscored columns across the tables of versions 5 and 6, plus the names of internal models, blocks and files.
+const COLUMN_NAMES = ['G1_power', 'G2_skill', 'G3_adjacency', 'G3_beats_baselines', 'G3_popularity', 'G3b_mrr_vs_popularity', 'G4_enrichment', 'G5_safety', 'allele_stratum', 'also_approved_drug', 'approval_basis', 'approval_status', 'architecture_class', 'biochemical_role', 'black_box_warning', 'block_role', 'cdg_evidence_level', 'cdg_evidence_quote', 'cdg_evidence_records', 'cdg_literature_status', 'cdg_status_of_gene', 'chaperone_eligible', 'check_result', 'chembl_id', 'cns_mpo_5', 'conflicting_evidence', 'contra_covered', 'contra_mw_p', 'diff_vs_adj', 'diff_vs_pop', 'disease_form', 'disease_forms', 'donor_loading_note', 'drug_name', 'evidence_basis', 'evidence_level', 'evidence_quote', 'evidence_records', 'evidence_tier', 'first_group1', 'first_group2', 'first_group3', 'gain_drop_top2', 'gain_jackknife_min', 'gain_vs_shuffle', 'gene_shuffle_p', 'gene_specific_score', 'group_label', 'hypothesis_statement', 'intervention_kind', 'k1_score', 'label_ids', 'library_id', 'mean_percentile_rank', 'mechanism_rationale', 'mpr_cluster_balanced', 'mrr_diff_vs_pop', 'n_avoid', 'n_group1', 'n_group2', 'n_group3', 'n_known_missense', 'n_library', 'n_supporting_engines', 'n_symptom', 'n_tried_or_avoid', 'n_verified_cdg_interventions', 'negative_note', 'number_treated', 'nutrient_name', 'organ_flags', 'outcome_kind', 'overall_priority_score', 'p_beats_adj', 'p_beats_pop', 'p_mrr_vs_pop', 'pos_covered', 'pos_total', 'power_class', 'primary_engine', 'primary_layer', 'primary_layer_hit_rate', 'rank_in_group', 'rank_within_gene', 'reason_type', 'reciprocal_rank', 'recommended_bench_assay', 'record_id', 'record_type', 'registered_test_passed', 'rows_citing', 'rule_family', 'rule_tested', 'rule_track_record', 'safety_grade', 'safety_reasons', 'safety_sentences', 'safety_summary', 'shuffle_p', 'split_role', 'status_statement', 'strict_covered', 'study_design', 'supporting_engines', 'therapeutic_id', 'top10_fold', 'top10_hits', 'top10_recall', 'top1_recall', 'top25_recall', 'top5_recall', 'top_approved_drug', 'top_approved_drug_safety', 'top_approved_drug_tier', 'top_clean_nutrient', 'top_clean_nutrient_safety', 'top_clean_nutrient_tier', 'v6_clean_nutrients', 'v6_exploratory_tx_drugs', 'v6_mechanistic_or_ev_drugs', 'v6_total_approved_drugs', 'variants_concerned'];
+const SCORE_CODES = ['e_level', 'MRR', 'Mann-Whitney', 'sealed_C', 'sealed_D', 'dev_v4', 'v3_B_regression', 'blockB', 'pChEMBL', 'ordinal stack', 'K1_without', 'ENGINE__', 'stack_v5', 'stack_v6', 'PROTOCOL_FROZEN', 'library_v4', 'V4_devonly', 'V4_genespec', 'D_v6_approved', 'N_v6_nutr', 'NOT_GRADED', '.csv', '.json', '.py', 'cdg_198_', 'cdg_v5_', 'cdg_v6_'];
 const SHOWN_AS_GIVEN = ['validated on the secondary endpoint (MRR against popularity)'];
 const DOWNLOAD_LINE = /^cdg_[a-z0-9_]+\.csv \u00b7 /;
 const CODE_WORDS = [/\bK1\b/, /\bP1\b/, /\bP2\b/, /\bG2 /, /\bG5 /];
 const PAGES = [
   { name: 'landing', file: 'index.html' },
   { name: 'progression', file: 'CDG_progression.html' },
-  { name: 'v4_archive', file: EXPLORER_V4, tapScope: '#archive-banner' },     // the archived page is frozen: only the banner that was added to it is held to the size of a tap target
-  { name: 'v5_explorer', file: EXPLORER_V5 },
+  { name: 'v4_archive', file: EXPLORER_V4, tapScope: '#archive-banner' },
+  { name: 'v5_archive', file: EXPLORER_V5 },
+  { name: 'v6_explorer', file: EXPLORER_V6 },
 ].filter((p) => !ONLY || p.name === ONLY);
+const CHECK_V6_DECK = !ONLY || ONLY === 'v6_deck';
 
 fs.mkdirSync(OUT, { recursive: true });
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -141,7 +147,6 @@ const IN_PAGE = String.raw`
     return bad.slice(0, 12);
   }
   function scrollRegions() {
-    // a region that scrolls sideways must be reachable and named for a reader who uses a keyboard
     const bad = [];
     document.querySelectorAll('body *').forEach((el) => {
       if (!visible(el) || !scrolls(el) || el.scrollWidth <= el.clientWidth + 1) return;
@@ -183,7 +188,7 @@ const IN_PAGE = String.raw`
     (scope ? document.querySelectorAll(scope + ' a[href], ' + scope + ' button') : document.querySelectorAll('a[href], button, input:not([type=hidden]), select, summary, [role=button]')).forEach((el) => {
       if (!visible(el) || srOnly(el)) return;
       const cs = getComputedStyle(el);
-      if (el.tagName === 'A' && cs.display === 'inline') return;       // a link inside a sentence
+      if (el.tagName === 'A' && cs.display === 'inline') return;
       const r = el.getBoundingClientRect();
       if (r.height < 43.5 || r.width < 43.5) bad.push({ element: desc(el), text: textOf(el), size: [Math.round(r.width), Math.round(r.height)] });
     });
@@ -267,7 +272,7 @@ class Tab {
 }
 
 /* ------------------------------------------------------------------ the checks of one page */
-function checkLinks(page, w, t, file, linkList, ids, ownText) {
+function checkLinks(page, w, t, file, linkList, ids) {
   const missing = [], badOutside = [], badRoute = [], noRel = [];
   for (const l of linkList) {
     const h = l.href;
@@ -278,7 +283,7 @@ function checkLinks(page, w, t, file, linkList, ids, ownText) {
     }
     if (/^(mailto|javascript|data):/i.test(h)) { badOutside.push({ href: h }); continue; }
     const [target, hash] = h.split('#');
-    if (!target) {      // a part of this page
+    if (!target) {
       if (hash && !ids.includes(hash) && !hash.startsWith('/')) missing.push({ href: h, why: 'no element with that id' });
       continue;
     }
@@ -312,7 +317,7 @@ async function layoutChecks(tab, name, file, tapScope) {
   const outside = tab.requests.filter((u) => !/^(file|data|about|blob):/.test(u));
   record(name, w, t, 'nothing is requested from outside the page', outside.map((u) => ({ url: u })));
   record(name, w, t, 'no script error and no policy violation', tab.errors.map((e) => ({ error: String(e).slice(0, 200) })));
-  checkLinks(name, w, t, file, await tab.eval('window.__qa.links()'), await tab.eval('window.__qa.ids()'), text);
+  checkLinks(name, w, t, file, await tab.eval('window.__qa.links()'), await tab.eval('window.__qa.ids()'));
 }
 
 /* what a reader does */
@@ -336,7 +341,7 @@ async function landingBehaviour(tab, file) {
     await sleep(500);
     const href = await tab.eval('location.href');
     const sym = q.split('-')[0].toUpperCase();
-    expect(name, w, t, `the finder opens the gene page of the explorer of version 5 for "${q}"`, href.endsWith(`${EXPLORER_V5}#/gene/${sym}`), href);
+    expect(name, w, t, `the finder opens the gene page of the explorer of version 6 for "${q}"`, href.endsWith(`${EXPLORER_V6}#/gene/${sym}`), href);
     const shown = await tab.eval("(() => { const v = document.getElementById('view'); return v ? v.getAttribute('data-gene') : null; })()");
     expect(name, w, t, `the explorer shows the gene page of ${sym}`, shown === sym, String(shown));
   }
@@ -361,37 +366,42 @@ async function progressionBehaviour(tab, file) {
   expect(name, w, t, 'the theme switch changes the theme', after === (now ? 'light' : 'dark'), `${now} -> ${after}`);
   await tab.eval("document.getElementById('btn-theme').click()");
   await tab.eval("(() => { try { localStorage.removeItem('cdg-atlas-theme'); } catch (e) {} document.documentElement.removeAttribute('data-theme'); })()");
-  // every part of the jump bar is on the page
   const jump = await tab.eval("Array.from(document.querySelectorAll('nav.jump a')).map((a) => a.getAttribute('href').slice(1))");
   const ids = await tab.eval('window.__qa.ids()');
-  expect(name, w, t, 'every entry of the jump bar leads to a section', jump.length >= 6 && jump.every((j) => ids.includes(j)), JSON.stringify(jump.filter((j) => !ids.includes(j))));
+  expect(name, w, t, 'every entry of the jump bar leads to a section', jump.length >= 9 && jump.every((j) => ids.includes(j)), JSON.stringify(jump.filter((j) => !ids.includes(j))));
 }
 
-async function archiveBehaviour(tab, file) {
-  const w = tab.width, t = tab.theme, name = 'v4_archive';
+async function archiveBehaviour(tab, file, name, verNumber) {
+  const w = tab.width, t = tab.theme;
   await tab.load(file);
   const banner = await tab.eval("(() => { const b = document.getElementById('archive-banner'); if (!b) return null; const a = b.querySelector('a'); const r = b.getBoundingClientRect(); return { text: b.innerText, href: a && a.getAttribute('href'), top: r.top, visible: r.height > 20 }; })()");
   expect(name, w, t, 'the banner is the first thing on the page and says that the page is archived', !!banner && banner.visible && banner.top <= 1 && /archived/i.test(banner.text), JSON.stringify(banner));
-  expect(name, w, t, 'the banner says that version 5 is the latest', !!banner && /version 5 is the latest/i.test(banner.text), JSON.stringify(banner));
-  expect(name, w, t, 'the banner links to the explorer of version 5', !!banner && banner.href === EXPLORER_V5, JSON.stringify(banner));
+  expect(name, w, t, 'the banner says that version 6 is the latest', !!banner && /version 6 is the latest/i.test(banner.text), JSON.stringify(banner));
+  expect(name, w, t, 'the banner links to the explorer of version 6', !!banner && banner.href === EXPLORER_V6, JSON.stringify(banner));
   const title = await tab.eval('document.title');
   expect(name, w, t, 'the title says that the page is archived', /archived/i.test(title), title);
   const visibleText = await tab.eval('window.__qa.text()');
-  expect(name, w, t, 'no visible text still calls version 4 the latest', !/\blatest (version|release) \(v(ersion )?4\)/i.test(visibleText), (visibleText.match(/.{0,40}\blatest\b.{0,40}/gi) || []).slice(0, 4).join(' | '));
+  const latestRe = new RegExp(`\\blatest (version|release) \\(v(ersion )?${verNumber}\\)`, 'i');
+  expect(name, w, t, `no visible text still calls version ${verNumber} the latest`, !latestRe.test(visibleText), (visibleText.match(/.{0,40}\blatest\b.{0,40}/gi) || []).slice(0, 4).join(' | '));
 }
 
-async function explorerStripBehaviour(tab, file) {
-  const w = tab.width, t = tab.theme, name = 'v5_explorer';
+async function explorerViewsCheck(tab, file, name, hashes, checkAllLayouts) {
+  const w = tab.width, t = tab.theme;
   await tab.load(file);
   const strip = await tab.eval("Array.from(document.querySelectorAll('.site-links a')).map((a) => a.getAttribute('href'))");
   expect(name, w, t, 'the strip links to the landing page and the progression page', strip.includes('index.html') && strip.includes('CDG_progression.html'), JSON.stringify(strip));
-  // the words that a reader sees on every view, as the browser shows them with every folded part opened (the explorer draws its views from data, so the page text alone says nothing)
-  for (const hash of ['#/start', '#/genes', '#/avoid', '#/tests', '#/safety', '#/methods', '#/gene/MPI', '#/gene/PMM2', '#/gene/A4GALT', '#/gene/CAD', '#/gene/TMEM165', '#/gene/SLC26A2', '#/gene/GALE']) {
+  for (const hash of hashes) {
     await tab.eval(`location.hash = ${JSON.stringify(hash)}`);
     await sleep(120);
-    await tab.eval("document.querySelectorAll('details').forEach((d) => { d.open = true; })");       // the text of a folded row is words that a reader can open
-    // The technical details of a row show the identifiers that tie it to the tables (library and label identifiers, the codes of the safety reasons) and are labelled as technical: their labels
-    // must be plain, their values are data.
+    if (checkAllLayouts) {
+      record(name, w, t, `no sideways scroll on ${hash}`, await tab.eval('window.__qa.pageOverflow()'));
+      record(name, w, t, `no element leaves its card on ${hash}`, await tab.eval('window.__qa.cardOverflow()'));
+      record(name, w, t, `no text is cut off on ${hash}`, await tab.eval('window.__qa.cutText()'));
+      record(name, w, t, `scroll regions accessible on ${hash}`, await tab.eval('window.__qa.scrollRegions()'));
+      record(name, w, t, `contrast on ${hash}`, await tab.eval('window.__qa.contrast()'));
+      if (w <= 600) record(name, w, t, `tap targets on ${hash}`, await tab.eval('window.__qa.tapTargets(null)'));
+    }
+    await tab.eval("document.querySelectorAll('details').forEach((d) => { d.open = true; })");
     const techLabels = await tab.eval("Array.from(document.querySelectorAll('details.tech dt')).map((e) => e.textContent).join('\\n')");
     await tab.eval("document.querySelectorAll('details.tech').forEach((d) => { d.style.display = 'none'; })");
     await sleep(40);
@@ -401,6 +411,81 @@ async function explorerStripBehaviour(tab, file) {
     record(name, w, t, `plain words on ${hash}`, seen);
     record(name, w, t, `no em dash on ${hash}`, text.includes(String.fromCharCode(0x2014)) ? [{ found: true }] : []);
   }
+}
+
+async function v6DeckCheck(browser, file) {
+  const name = 'v6_deck';
+  if (!fs.existsSync(file)) { record(name, 1920, 'light', 'the slide deck exists', [{ file }]); return; }
+  console.log('checking v6_deck across all slides at 1920x1080 and interactive controls at 1440px');
+  const tab = new Tab(browser);
+  await tab.open(1920, 'light');
+  await tab.send('Emulation.setDeviceMetricsOverride', { width: 1920, height: 1080, deviceScaleFactor: 1, mobile: false });
+  await tab.load(file, '?qa');
+  const n = await tab.eval('window.__n');
+  expect(name, 1920, 'light', 'deck has slides and exposes QA harness', typeof n === 'number' && n >= 20, String(n));
+  const overflowIssues = [], contrastIssues = [], svgIssues = [], jargonIssues = [], emDashSlides = [];
+  for (let i = 0; i < n; i++) {
+    await tab.eval(`window.__show(${i}, false)`);
+    const rep = await tab.eval(`(() => {
+      const f = document.querySelector('.frame.on');
+      const sec = f.querySelector('section');
+      const sr = sec.getBoundingClientRect();
+      const foot = sec.querySelector('.refs') || sec.querySelector('.src') || sec.querySelector('.pg');
+      const footTop = foot ? foot.getBoundingClientRect().top : sr.bottom;
+      const ov = [], sv = [];
+      if (sec.scrollHeight > sec.clientHeight + 2) ov.push({ slide: ${i + 1}, id: f.getAttribute('data-id'), scrollH: sec.scrollHeight, clientH: sec.clientHeight });
+      if (sec.scrollWidth > sec.clientWidth + 2) ov.push({ slide: ${i + 1}, id: f.getAttribute('data-id'), scrollW: sec.scrollWidth, clientW: sec.clientWidth });
+      for (const ch of sec.children) {
+        if (ch.matches('.src, .refs, .pg')) continue;
+        const r = ch.getBoundingClientRect();
+        if (r.bottom > footTop - 4) ov.push({ slide: ${i + 1}, id: f.getAttribute('data-id'), overlap: Math.round(r.bottom - footTop) });
+        if (r.right > sr.right + 1 || r.left < sr.left - 1) ov.push({ slide: ${i + 1}, id: f.getAttribute('data-id'), hEscape: [Math.round(r.left), Math.round(r.right)] });
+      }
+      sec.querySelectorAll('svg').forEach((svg) => {
+        const svr = svg.getBoundingClientRect();
+        if (svr.right > sr.right + 1 || svr.bottom > footTop - 2) sv.push({ slide: ${i + 1}, id: f.getAttribute('data-id'), bounds: true });
+        svg.querySelectorAll('text').forEach((t) => {
+          const tr = t.getBoundingClientRect();
+          if (tr.right > svr.right + 4 || tr.left < svr.left - 4) sv.push({ slide: ${i + 1}, id: f.getAttribute('data-id'), text: t.textContent.trim().slice(0, 30) });
+        });
+      });
+      return { id: f.getAttribute('data-id'), ov, sv, text: sec.innerText || '' };
+    })()`);
+    overflowIssues.push(...rep.ov);
+    svgIssues.push(...rep.sv);
+    const con = await tab.eval('window.__qa.contrast()');
+    if (con.length) contrastIssues.push({ slide: i + 1, id: rep.id, first: con[0] });
+    if (rep.text.includes(String.fromCharCode(0x2014))) emDashSlides.push({ slide: i + 1, id: rep.id });
+    const seenJ = [...COLUMN_NAMES, ...SCORE_CODES].filter((w) => rep.text.includes(w)).concat(CODE_WORDS.filter((re) => re.test(rep.text)).map((re) => String(re)));
+    if (seenJ.length) jargonIssues.push({ slide: i + 1, id: rep.id, words: seenJ });
+  }
+  record(name, 1920, 'light', 'no slide overflow or footer collision across all slides', overflowIssues);
+  record(name, 1920, 'light', 'no SVG text clipping across all slides', svgIssues);
+  record(name, 1920, 'light', 'contrast across all slides', contrastIssues);
+  record(name, 1920, 'light', 'plain words across all slides', jargonIssues);
+  record(name, 1920, 'light', 'no em dash across all slides', emDashSlides);
+  const outside = tab.requests.filter((u) => !/^(file|data|about|blob):/.test(u));
+  record(name, 1920, 'light', 'nothing is requested from outside the deck', outside.map((u) => ({ url: u })));
+  record(name, 1920, 'light', 'no script error and no policy violation in deck', tab.errors.map((e) => ({ error: String(e).slice(0, 200) })));
+  checkLinks(name, 1920, 'light', file, await tab.eval('window.__qa.links()'), await tab.eval('window.__qa.ids()'));
+  await tab.close();
+
+  // Interactive toolbar & overview grid check at 1440x900
+  const ui = new Tab(browser);
+  await ui.open(1440, 'light');
+  await ui.load(file);
+  const c1 = await ui.eval("document.getElementById('count').textContent");
+  expect(name, 1440, 'light', 'starts at slide 1', c1.startsWith('1 / '), c1);
+  await ui.eval("document.getElementById('next').click()");
+  const c2 = await ui.eval("document.getElementById('count').textContent");
+  expect(name, 1440, 'light', 'next button advances to slide 2', c2.startsWith('2 / '), c2);
+  await ui.eval("const s = document.getElementById('sections'); s.value = '3'; s.dispatchEvent(new Event('change'));");
+  const cJump = await ui.eval("document.getElementById('count').textContent");
+  expect(name, 1440, 'light', 'section selector jumps forward', !cJump.startsWith('2 / '), cJump);
+  await ui.eval("document.getElementById('gridbtn').click()");
+  const inGrid = await ui.eval("document.body.classList.contains('grid')");
+  expect(name, 1440, 'light', 'overview button opens thumbnail grid', inGrid === true);
+  await ui.close();
 }
 
 /* faults that the checks must see */
@@ -455,12 +540,19 @@ try {
           await again.open(width, theme);
           if (page.name === 'landing') await landingBehaviour(again, file);
           if (page.name === 'progression') await progressionBehaviour(again, file);
-          if (page.name === 'v4_archive') await archiveBehaviour(again, file);
-          if (page.name === 'v5_explorer') await explorerStripBehaviour(again, file);
+          if (page.name === 'v4_archive') await archiveBehaviour(again, file, 'v4_archive', 4);
+          if (page.name === 'v5_archive') {
+            await archiveBehaviour(again, file, 'v5_archive', 5);
+            await explorerViewsCheck(again, file, 'v5_archive', ['#/start', '#/genes', '#/avoid', '#/tests', '#/safety', '#/methods', '#/gene/MPI', '#/gene/PMM2', '#/gene/A4GALT', '#/gene/CAD', '#/gene/TMEM165', '#/gene/SLC26A2', '#/gene/GALE'], false);
+          }
+          if (page.name === 'v6_explorer') {
+            await explorerViewsCheck(again, file, 'v6_explorer', ['#/overview', '#/results', '#/genes', '#/avoid', '#/bench', '#/safety', '#/methods', '#/gene/MPI', '#/gene/PMM2', '#/gene/PGM1', '#/gene/CAD', '#/gene/SLC35A2', '#/gene/SLC35C1', '#/gene/DHDDS', '#/gene/NGLY1', '#/gene/GALE'], true);
+          }
           await again.close();
         }
       }
     }
+    if (CHECK_V6_DECK) await v6DeckCheck(browser, path.join(SITE, DECK_V6));
     const failed = results.filter((r) => r.count > 0).length;
     fs.writeFileSync(path.join(OUT, 'qa_report.json'), JSON.stringify({ chrome, site: SITE, widths: WIDTHS, themes: THEMES, checks: results.length, failed, seconds: Math.round((Date.now() - started) / 1000), results }, null, 1));
     console.log(`\n${results.length} checks, ${failed} failed; screenshots and report in ${OUT}`);

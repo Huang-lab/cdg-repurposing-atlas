@@ -180,3 +180,14 @@ Nothing here was tested at the bench by this project, and no glycosylation bioch
 45. The table of the protocol that lists who may read block D names the block D builder and the scoring runner, while its section 7 asks for side analyses after the scoring.
     The two modules that make them read block D only after the scoring marker exists, and the log records the clarification.
 46. The explorer is checked in headless Chrome at two widths and two themes (488 checks) and not in other browsers.
+
+## Changes made on 2 Dec 2026
+
+Version 6 is now the latest version, and version 5 is deprecated and archived.
+These changes touch `README.md`, `atlas_v5/explorer_v5_template.html`, `atlas_v5/render_explorer_v5.py`, the public pages of the site, `tests/test_v5_public_pages.py` and this file only.
+No table, row, rank, score, safety grade, source check, frozen file or blind-test result changed.
+
+1. When rendered with `--site-links` for `standalone_reports/`, `CDG_v5_treatment_hypothesis_explorer.html` carries a deprecation and archive banner at the top of every view stating that version 5 is deprecated and archived in favor of version 6 and linking to the version 6 explorer (`CDG_v6_drug_repurposing_explorer.html`), and its title says `(v5, deprecated and archived)`.
+2. All five CSV tables of version 5 remain byte for byte unchanged.
+3. The landing page and short routes (`/explorer`, `/drugs`, `/v6`, `/deck`, `/deck-v6`) now open version 6, while `/v5` opens the deprecated and archived explorer of version 5 and `CDG_progression.html` links all archived version 5 pages and tables.
+4. `tests/test_v5_public_pages.py` keeps every check on the facts, literature test, progression narrative, plain words, links and tables of version 5, and updates its latest-versus-archived assertions to verify version 5 in its deprecated and archived role.

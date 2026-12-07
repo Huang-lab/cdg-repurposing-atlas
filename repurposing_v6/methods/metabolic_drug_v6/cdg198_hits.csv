@@ -1,0 +1,63 @@
+gene,therapeutic_id,chembl_id,drug_name,score,layer,oral,cns_mpo_5,black_box_warning,detail
+A4GALT,T4:02471,CHEMBL2110588,ELIGLUSTAT,0.6587,M1_humangem_substrate_reduction,True,3.767,False,upstream 2-step enzyme UGCG feeding glucosylceramide pool; ChEMBL INHIBITOR on UGCG
+A4GALT,T4:10746,CHEMBL1029,MIGLUSTAT,0.6587,M1_humangem_substrate_reduction,True,3.317,False,upstream 2-step enzyme UGCG feeding glucosylceramide pool; ChEMBL INHIBITOR on UGCG
+ALDOB,T4:07526,CHEMBL1431,metformin hydrochloride,0.965,M1_humangem_substrate_reduction,True,3.657,True,upstream 2-step enzyme GPD2 feeding DHAP; ChEMBL INHIBITOR on GPD2
+ALDOB,T4:00500,CHEMBL964,DISULFIRAM,0.4919,M2_humangem_branch_shunt,True,3.69,True,competing enzyme ALDH2 consumes shared precursor glyceraldehyde; ChEMBL INHIBITOR on ALDH2
+ALDOB,T4:01313,CHEMBL56337,EPALRESTAT,0.447,M1_humangem_substrate_reduction,True,4.833,False,upstream 3-step enzyme AKR1B1 feeding xylitol; ChEMBL INHIBITOR on AKR1B1
+ALDOB,T4:03355,CHEMBL254328,ABIRATERONE,0.3645,M1_humangem_substrate_reduction,False,3.489,False,upstream 3-step enzyme CYP17A1 feeding acetaldehyde; ChEMBL INHIBITOR on CYP17A1
+ALDOB,T4:10847,CHEMBL271227,ABIRATERONE ACETATE,0.3645,M1_humangem_substrate_reduction,True,3.734,False,upstream 3-step enzyme CYP17A1 feeding acetaldehyde; ChEMBL INHIBITOR on CYP17A1
+ALDOB,T4:09291,CHEMBL1308,FOMEPIZOLE,0.2402,M1_humangem_substrate_reduction,False,4.267,False,upstream 3-step enzyme ADH1A feeding acetaldehyde; ChEMBL INHIBITOR on ADH1A
+ALDOB,T4:06461,CHEMBL184,ACYCLOVIR,0.1185,M1_humangem_substrate_reduction,True,2.155,False,upstream 3-step enzyme PNP feeding 2-deoxy-D-ribose-1-phosphate; ChEMBL bioactivity on PNP (pChEMBL=7.00)
+B4GALNT1,T4:02471,CHEMBL2110588,ELIGLUSTAT,0.6587,M1_humangem_substrate_reduction,True,3.767,False,upstream 2-step enzyme UGCG feeding glucosylceramide pool; ChEMBL INHIBITOR on UGCG
+B4GALNT1,T4:10746,CHEMBL1029,MIGLUSTAT,0.6587,M1_humangem_substrate_reduction,True,3.317,False,upstream 2-step enzyme UGCG feeding glucosylceramide pool; ChEMBL INHIBITOR on UGCG
+B4GALNT1,T4:00398,CHEMBL222813,ZANAMIVIR,0.1384,M1_humangem_substrate_reduction,False,1.4,False,upstream 1-step enzyme NEU3 feeding GM3; ChEMBL bioactivity on NEU3 (pChEMBL=6.21)
+B4GALT1,T4:02471,CHEMBL2110588,ELIGLUSTAT,0.4977,M1_humangem_substrate_reduction,True,3.767,False,upstream 3-step enzyme UGCG feeding glucosylceramide pool; ChEMBL INHIBITOR on UGCG
+B4GALT1,T4:10746,CHEMBL1029,MIGLUSTAT,0.4977,M1_humangem_substrate_reduction,True,3.317,False,upstream 3-step enzyme UGCG feeding glucosylceramide pool; ChEMBL INHIBITOR on UGCG
+B4GALT5,T4:02471,CHEMBL2110588,ELIGLUSTAT,0.9737,M1_humangem_substrate_reduction,True,3.767,False,upstream 1-step enzyme UGCG feeding glucosylceramide pool; ChEMBL INHIBITOR on UGCG
+B4GALT5,T4:10746,CHEMBL1029,MIGLUSTAT,0.9737,M1_humangem_substrate_reduction,True,3.317,False,upstream 1-step enzyme UGCG feeding glucosylceramide pool; ChEMBL INHIBITOR on UGCG
+DHDDS,T4:01862,CHEMBL298734,LONAFARNIB,0.7067,M2_humangem_branch_shunt,True,2.833,False,competing enzyme FNTA consumes shared precursor farnesyl-PP; ChEMBL INHIBITOR on FNTA
+DHRSX,T4:01828,CHEMBL1140,nicotinamide,3.4,M3_approved_product_or_cofactor,True,4.833,False,approved drug matching cofactor/transport of DHRSX
+DHRSX,T4:08433,CHEMBL573,nicotinate,3.4,M3_approved_product_or_cofactor,True,4.833,False,approved drug matching cofactor/transport of DHRSX
+FAM20B,T4:12581,CHEMBL404271,acarbose,0.5571,M1_humangem_substrate_reduction,True,0.0,False,upstream 2-step enzyme AMY2A feeding fructose; ChEMBL INHIBITOR on AMY2A
+FAM20B,T4:03989,CHEMBL1561,MIGLITOL,0.4977,M1_humangem_substrate_reduction,True,2.12,False,upstream 3-step enzyme GAA feeding maltose; ChEMBL INHIBITOR on GAA
+FAM20B,T4:02799,CHEMBL476960,VOGLIBOSE,0.3583,M1_humangem_substrate_reduction,True,1.2,False,upstream 3-step enzyme GAA feeding maltose; ChEMBL INHIBITOR on GAA
+GALE,T4:01828,CHEMBL1140,nicotinamide,3.4,M3_approved_product_or_cofactor,True,4.833,False,approved drug matching cofactor/transport of GALE
+GALE,T4:08433,CHEMBL573,nicotinate,3.4,M3_approved_product_or_cofactor,True,4.833,False,approved drug matching cofactor/transport of GALE
+GALE,T4:01313,CHEMBL56337,EPALRESTAT,0.3611,M1_reactome_pathway_inhibitor,True,4.833,False,Reactome metabolic pathway 'Galactose catabolism': inhibits co-pathway target AKR1B1 [ChEMBL INHIBITOR on AKR1B1]
+GALK1,T4:01313,CHEMBL56337,EPALRESTAT,0.8511,M2_humangem_branch_shunt,True,4.833,False,competing enzyme AKR1B1 consumes shared precursor galactose; ChEMBL INHIBITOR on AKR1B1
+GALM,T4:01313,CHEMBL56337,EPALRESTAT,0.8511,M2_humangem_branch_shunt,True,4.833,False,competing enzyme AKR1B1 consumes shared precursor galactose; ChEMBL INHIBITOR on AKR1B1
+GALT,T4:01313,CHEMBL56337,EPALRESTAT,0.3611,M1_reactome_pathway_inhibitor,True,4.833,False,Reactome metabolic pathway 'Galactose catabolism': inhibits co-pathway target AKR1B1 [ChEMBL INHIBITOR on AKR1B1]
+GFUS,T4:01828,CHEMBL1140,nicotinamide,3.4,M3_approved_product_or_cofactor,True,4.833,False,approved drug matching cofactor/transport of GFUS
+GFUS,T4:08433,CHEMBL573,nicotinate,3.4,M3_approved_product_or_cofactor,True,4.833,False,approved drug matching cofactor/transport of GFUS
+NANS,T4:03927,CHEMBL3545313,BEMPEDOIC ACID,0.965,M1_humangem_substrate_reduction,True,3.271,False,upstream 2-step enzyme ACLY feeding OAA; ChEMBL INHIBITOR on ACLY
+NUS1,T4:01862,CHEMBL298734,LONAFARNIB,0.7067,M2_humangem_branch_shunt,True,2.833,False,competing enzyme FNTA consumes shared precursor farnesyl-PP; ChEMBL INHIBITOR on FNTA
+PGM1,T4:01313,CHEMBL56337,EPALRESTAT,0.3611,M1_reactome_pathway_inhibitor,True,4.833,False,Reactome metabolic pathway 'Galactose catabolism': inhibits co-pathway target AKR1B1 [ChEMBL INHIBITOR on AKR1B1]
+PGM1,T4:11905,CHEMBL1222250,glucose,0.2185,M3_reactome_pathway_metabolite,False,1.921,False,Reactome metabolic pathway 'Glycogen breakdown (glycogenolysis)': approved small-molecule participant
+SLC37A4,T4:11905,CHEMBL1222250,glucose,0.1858,M3_reactome_pathway_metabolite,False,1.921,False,Reactome metabolic pathway 'Gluconeogenesis': approved small-molecule participant
+SRD5A3,T4:13340,CHEMBL2095208,COBICISTAT,0.792,M2_humangem_branch_shunt,True,0.167,False,competing enzyme CYP3A7 consumes shared precursor testosterone; ChEMBL INHIBITOR on CYP3A7
+SRD5A3,T4:06854,CHEMBL163,RITONAVIR,0.792,M2_humangem_branch_shunt,True,0.0,True,competing enzyme CYP3A7 consumes shared precursor testosterone; ChEMBL INHIBITOR on CYP3A7
+SRD5A3,T4:03355,CHEMBL254328,ABIRATERONE,0.7132,M1_humangem_substrate_reduction,False,3.489,False,"upstream 1-step enzyme CYP17A1 feeding 4-androstene-3,17-dione; ChEMBL INHIBITOR on CYP17A1"
+SRD5A3,T4:10847,CHEMBL271227,ABIRATERONE ACETATE,0.7132,M1_humangem_substrate_reduction,True,3.734,False,"upstream 1-step enzyme CYP17A1 feeding 4-androstene-3,17-dione; ChEMBL INHIBITOR on CYP17A1"
+SRD5A3,T4:09416,CHEMBL488,AMINOGLUTETHIMIDE,0.6623,M2_humangem_branch_shunt,True,4.5,False,"competing enzyme CYP19A1 consumes shared precursor 4-androstene-3,17-dione; ChEMBL INHIBITOR on CYP19A1"
+SRD5A3,T4:12754,CHEMBL1399,ANASTROZOLE,0.6623,M2_humangem_branch_shunt,True,4.8,False,"competing enzyme CYP19A1 consumes shared precursor 4-androstene-3,17-dione; ChEMBL INHIBITOR on CYP19A1"
+SRD5A3,T4:00737,CHEMBL1200374,EXEMESTANE,0.6623,M2_humangem_branch_shunt,True,4.192,False,"competing enzyme CYP19A1 consumes shared precursor 4-androstene-3,17-dione; ChEMBL INHIBITOR on CYP19A1"
+SRD5A3,T4:01388,CHEMBL9298,FADROZOLE,0.6623,M2_humangem_branch_shunt,False,,False,"competing enzyme CYP19A1 consumes shared precursor 4-androstene-3,17-dione; ChEMBL INHIBITOR on CYP19A1"
+SRD5A3,T4:03728,CHEMBL1444,LETROZOLE,0.6623,M2_humangem_branch_shunt,True,4.8,False,"competing enzyme CYP19A1 consumes shared precursor 4-androstene-3,17-dione; ChEMBL INHIBITOR on CYP19A1"
+SRD5A3,T4:00945,CHEMBL1571,TESTOLACTONE,0.6623,M2_humangem_branch_shunt,True,4.705,False,"competing enzyme CYP19A1 consumes shared precursor 4-androstene-3,17-dione; ChEMBL INHIBITOR on CYP19A1"
+SRD5A3,T4:00686,CHEMBL1238,azelaic acid,0.5797,M3_reactome_pathway_metabolite,False,4.5,False,Reactome metabolic pathway 'Androgen biosynthesis': approved small-molecule participant
+SRD5A3,T4:07821,CHEMBL132530,FORMESTANE,0.1602,M2_humangem_branch_shunt,False,,False,"competing enzyme CYP19A1 consumes shared precursor 4-androstene-3,17-dione; ChEMBL bioactivity on CYP19A1 (pChEMBL=7.27)"
+SRD5A3,T4:12849,CHEMBL121626,TOLFENAMIC ACID,0.0897,M1_humangem_substrate_reduction,False,,False,upstream 1-step enzyme AKR1C3 feeding testosterone; ChEMBL bioactivity on AKR1C3 (pChEMBL=8.10)
+SRD5A3,T4:05799,CHEMBL1201193,LEVOBUPIVACAINE,0.0828,M2_humangem_branch_shunt,False,4.0,True,"competing enzyme CYP2D6 consumes shared precursor 4-androstene-3,17-dione; ChEMBL bioactivity on CYP2D6 (pChEMBL=6.71)"
+SRD5A3,T4:12252,CHEMBL1754,DOXAPRAM,0.0814,M2_humangem_branch_shunt,False,4.422,False,"competing enzyme CYP2D6 consumes shared precursor 4-androstene-3,17-dione; ChEMBL bioactivity on CYP2D6 (pChEMBL=7.00)"
+SRD5A3,T4:05994,CHEMBL1294,QUINIDINE,0.08,M2_humangem_branch_shunt,True,4.748,True,"competing enzyme CYP2D6 consumes shared precursor 4-androstene-3,17-dione; ChEMBL bioactivity on CYP2D6 (pChEMBL=8.05)"
+ST3GAL3,T4:02471,CHEMBL2110588,ELIGLUSTAT,0.2745,M1_reactome_pathway_inhibitor,True,3.767,False,Reactome metabolic pathway 'Glycosphingolipid biosynthesis': inhibits co-pathway target UGCG [ChEMBL INHIBITOR on UGCG]
+ST3GAL3,T4:10746,CHEMBL1029,MIGLUSTAT,0.2745,M1_reactome_pathway_inhibitor,True,3.317,False,Reactome metabolic pathway 'Glycosphingolipid biosynthesis': inhibits co-pathway target UGCG [ChEMBL INHIBITOR on UGCG]
+ST3GAL5,T4:02471,CHEMBL2110588,ELIGLUSTAT,0.6587,M1_humangem_substrate_reduction,True,3.767,False,upstream 2-step enzyme UGCG feeding glucosylceramide pool; ChEMBL INHIBITOR on UGCG
+ST3GAL5,T4:10746,CHEMBL1029,MIGLUSTAT,0.6587,M1_humangem_substrate_reduction,True,3.317,False,upstream 2-step enzyme UGCG feeding glucosylceramide pool; ChEMBL INHIBITOR on UGCG
+ST3GAL5,T4:00398,CHEMBL222813,ZANAMIVIR,0.1384,M1_humangem_substrate_reduction,False,1.4,False,upstream 1-step enzyme NEU3 feeding GA1; ChEMBL bioactivity on NEU3 (pChEMBL=6.21)
+TGDS,T4:01828,CHEMBL1140,nicotinamide,3.4,M3_approved_product_or_cofactor,True,4.833,False,approved drug matching cofactor/transport of TGDS
+TGDS,T4:08433,CHEMBL573,nicotinate,3.4,M3_approved_product_or_cofactor,True,4.833,False,approved drug matching cofactor/transport of TGDS
+TMEM165,T4:07952,CHEMBL1200496,calcium atom,3.4,M3_approved_product_or_cofactor,False,,False,approved drug matching cofactor/transport of TMEM165
+TMEM165,T4:06900,CHEMBL2106119,calcium gluconate,3.4,M3_approved_product_or_cofactor,False,,False,approved drug matching cofactor/transport of TMEM165
+UGDH,T4:01828,CHEMBL1140,nicotinamide,3.4,M3_approved_product_or_cofactor,True,4.833,False,approved drug matching cofactor/transport of UGDH
+UGDH,T4:08433,CHEMBL573,nicotinate,3.4,M3_approved_product_or_cofactor,True,4.833,False,approved drug matching cofactor/transport of UGDH
