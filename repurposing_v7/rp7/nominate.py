@@ -20,7 +20,7 @@ METHODS = (supply, bypass, donor, borrowed, transcription)
 BY_NAME = {module.METHOD: module for module in METHODS}
 
 
-def _how_direct(candidate: Candidate) -> int:
+def how_direct(candidate: Candidate) -> int:
     """Where a lead's grade sits in its own method's order, counting from the most direct. The one number that is comparable between methods."""
     return BY_NAME[candidate.method].GRADES.index(candidate.grade)
 
@@ -32,21 +32,26 @@ def _to_one_track(candidate: Candidate) -> Candidate:
     return Candidate(**{**candidate.__dict__, "track": track, "item": key})
 
 
-def candidates_for(gene: str) -> list[Candidate]:
-    """What every method has to say about one gene, with two methods saying the same thing counted once."""
+def candidates_for(gene: str, established=None) -> list[Candidate]:
+    """What every method has to say about one gene, with two methods saying the same thing counted once.
+
+    `established` is for the benchmark: it says what the one method that reads the answer keys is allowed to have seen, so a disease group can be held out.
+    Left out, every method sees what a release sees.
+    """
     found: dict[tuple[str, str, str], Candidate] = {}
     for module in METHODS:
-        for candidate in module.for_gene(gene):
+        extra = {"established": established} if established is not None and module is borrowed else {}
+        for candidate in module.for_gene(gene, **extra):
             candidate = _to_one_track(candidate)
             at = (candidate.gene, candidate.track, candidate.item)
-            found[at] = merge(found[at], candidate, _how_direct) if at in found else candidate
+            found[at] = merge(found[at], candidate, how_direct) if at in found else candidate
     return sorted(found.values(), key=lambda c: (c.track, c.method, c.grade, -c.strength, c.item))
 
 
-def nominate(gene: str) -> list[Nomination]:
+def nominate(gene: str, established=None) -> list[Nomination]:
     """Every lead for one gene, each with its grade, what the register said, and whether it is shown."""
     out: list[Nomination] = []
-    for candidate in candidates_for(gene):
+    for candidate in candidates_for(gene, established=established):
         item = library.items(candidate.track)[candidate.item]
         decisions = rules.judge(
             gene, item,
