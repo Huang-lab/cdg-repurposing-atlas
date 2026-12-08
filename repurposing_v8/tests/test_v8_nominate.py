@@ -228,7 +228,11 @@ def test_what_every_method_says_about_the_cdg_genes_is_what_was_measured():
 
 def test_the_methods_added_take_nothing_away_from_the_cdg_genes_and_only_add():
     """No lead that the five carried methods showed is lost, and every other lead is one that only the added methods propose. Where an added method and a carried one propose the same lead it is credited to the more direct
-    of the two (which the grades decide, and not which method is newer), so a few move to the added method; they are still shown."""
+    of the two (which the grades decide, and not which method is newer), so a few move to the added method; they are still shown, with both reasons, and each method is still measured on everything it proposed.
+
+    80 of the 9,561 are credited to the MATRIX method: a lead that supply or the raising of a gene proposes and that MATRIX puts first for one of the gene's diseases, in a grade that is more direct than theirs.
+    That is the rule of `candidates.merge` for every method, and it was checked, and chosen to be kept, that it is not applied differently to a method that reads a model's score and not a mechanism: the lead is still
+    shown with the reason of the method of mechanism beside it, and the benchmark counts that method's figures on it all the same (`benchmark/measure.py`). The number is asserted so that a change to it is seen."""
     carried, everything, credited = set(), set(), {}
     for gene in cdg_genes():
         carried |= {(gene, n.candidate.track, n.candidate.item) for n in nominate.nominate(gene, methods=nominate.CARRIED_FROM_VERSION_7) if n.shown}

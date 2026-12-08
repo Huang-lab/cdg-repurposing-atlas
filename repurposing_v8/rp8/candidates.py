@@ -63,7 +63,8 @@ def merge(one: Candidate, other: Candidate, rank_of_grade) -> Candidate:
 
     Which method the lead is attributed to cannot be settled by comparing the two methods' own numbers: they are on different scales and mean different things.
     It is settled by how direct each method's reasoning is, which is what that method's grades are ordered by, so a first grade from any method beats a fourth grade from any other.
-    Once the benchmark has run, the ranking stage overrides this with the measured record of each grade; until then this is a statement about reasoning and not about evidence.
+    This is a statement about reasoning and not about evidence, and it only says which method is named beside the lead: both reasons are kept, `also_by` names the other, and the benchmark measures each method on
+    everything it proposed, credited or not (`benchmark/measure.py`). The order a reader sees the leads of a gene in is a separate matter, fixed once from the development list (`order.py`).
     """
     if (one.gene, one.track, one.item) != (other.gene, other.track, other.item):
         raise ValueError("these are not the same lead")

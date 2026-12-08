@@ -124,15 +124,41 @@ def test_the_record_of_a_made_up_run_says_what_each_place_answered_and_keeps_no_
     assert record["releases"] == {"status": 200, "count": 0, "assets": 0}
     assert record["report_of_others"] == {"status": 200, "url": ISSUE["html_url"], "title": ISSUE["title"], "state": "open", "opened": "2026-04-02"}
     assert "a-private-name" not in json.dumps(record) and "a long text" not in json.dumps(record), "the title, the state and the day are kept, and not who wrote it or what it says"
-    assert not script.can_be_had(record)
+    assert script.verdict(record) == (script.CANNOT, [])
     assert session.asked.count(script.DRIVE_DOWNLOAD.format(FIRST)) == 1, "a file that two pages link to is asked for once"
 
 
-def test_a_trained_model_can_be_had_if_a_drive_file_is_an_archive_or_a_release_has_a_file(script):
-    assert not script.can_be_had(script.check_access(world(script), "2026-12-08"))
+def test_a_trained_model_can_be_had_where_a_drive_file_is_an_archive_and_cannot_where_every_place_answered_and_every_answer_is_a_refusal(script):
+    assert script.verdict(script.check_access(world(script), "2026-12-08")) == (script.CANNOT, [])
     one = script.check_access(world(script, model=True), "2026-12-08")
-    assert script.can_be_had(one) and [d["kind"] for d in one["drive_files"]] == ["a sign-in page", "a zip archive"]
-    assert script.can_be_had(script.check_access(world(script, assets=1), "2026-12-08"))
+    assert script.verdict(one) == (script.CAN, []) and [d["kind"] for d in one["drive_files"]] == ["a sign-in page", "a zip archive"]
+
+
+def scan_warning() -> Answer:
+    """What Drive gives for a large file: a page that asks for a confirmation, and behind it the file."""
+    return Answer(url="https://drive.usercontent.google.com/download?id=x", body=b"<!DOCTYPE html><html><head><title>Google Drive - Virus scan warning</title>")
+
+
+@pytest.mark.parametrize("what, why", [
+    ("a release holds a file", ["the releases hold files (1) that this script cannot tell from a model"]),
+    ("a README does not answer", ["README.md answered 404"]),
+    ("the list of releases does not answer", ["the list of releases answered 403"]),
+    ("neither README links to a file", ["no README gave a link to follow"]),
+    ("a Drive file asks for a confirmation", [f"Drive file {SECOND} answered 200 with a web page"]),
+    ("a Drive file answers with an error", [f"Drive file {SECOND} answered 503 with a web page"]),
+])
+def test_a_place_that_did_not_answer_or_an_answer_that_is_not_a_refusal_decides_nothing(script, what, why):
+    """An answer that is not a refusal is not evidence that there is no model: a large file is given behind a page that asks for a confirmation, and a place that is down says nothing about what it holds."""
+    session = world(script, assets=1 if what == "a release holds a file" else 0, readme_status=404 if what == "a README does not answer" else 200,
+                    releases_status=403 if what == "the list of releases does not answer" else 200)
+    if what == "neither README links to a file":
+        session.answers[f"{script.RAW}/README.md"] = Answer(text="no link here")
+        session.answers[f"{script.RAW}/reproduce/README.md"] = Answer(text="none here either")
+    if what == "a Drive file asks for a confirmation":
+        session.answers[script.DRIVE_DOWNLOAD.format(SECOND)] = scan_warning()
+    if what == "a Drive file answers with an error":
+        session.answers[script.DRIVE_DOWNLOAD.format(SECOND)] = Answer(status=503, url="https://drive.google.com/uc", body=b"")
+    assert script.verdict(script.check_access(session, "2026-12-08")) == (script.UNDECIDED, why)
 
 
 def test_only_the_first_kilobyte_of_an_answer_is_read(script):
@@ -154,6 +180,7 @@ def test_a_place_that_cannot_be_read_is_kept_with_its_status_and_the_run_goes_on
     assert [d["id"] for d in record["drive_files"]] == [SECOND, FIRST], "the links of the page that could not be read are not guessed"
     assert record["releases"] == {"status": 403, "count": 0, "assets": 0}
     assert record["report_of_others"] == {"status": 404, "url": "", "title": "", "state": "", "opened": ""}
+    assert script.verdict(record) == (script.UNDECIDED, ["README.md answered 404", "the list of releases answered 403"]), "what it could not read decides nothing"
 
 
 def test_the_command_line_writes_the_record_and_check_reads_it_without_asking(script, monkeypatch, tmp_path, capsys):
@@ -172,6 +199,52 @@ def test_the_command_line_writes_the_record_and_check_reads_it_without_asking(sc
     assert "2 Drive files (a sign-in page)" in out and "0 releases" in out and "a trained model cannot be had" in out
 
 
+def test_a_record_is_not_written_where_nothing_could_be_told_and_the_record_that_is_kept_is_left_as_it_is(script, monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(script, "RECORD", tmp_path / "record.json")
+    (tmp_path / "record.json").write_text("kept\n", encoding="utf-8")
+    session = world(script, releases_status=403)
+    monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(Session=lambda: session))
+    assert script.main([]) == 1
+    assert (tmp_path / "record.json").read_text(encoding="utf-8") == "kept\n"
+    out = capsys.readouterr().out
+    assert "not written" in out and "the list of releases answered 403" in out and "it cannot be told whether a trained model can be had" in out
+
+
+def test_a_record_is_written_where_a_model_can_be_had_and_says_that_the_decision_has_to_be_taken_again(script, monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(script, "RECORD", tmp_path / "record.json")
+    session = world(script, model=True)
+    monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(Session=lambda: session))
+    assert script.main([]) == 0
+    out = capsys.readouterr().out
+    assert "a trained model can be had" in out and "the decision in repurposing_v8/README.md has to be taken again" in out
+    assert json.loads((tmp_path / "record.json").read_text(encoding="utf-8"))["drive_files"][1]["kind"] == "a zip archive"
+
+
+def test_check_fails_where_the_record_says_a_model_can_be_had_or_that_nothing_could_be_told_because_the_decision_in_the_readme_rests_on_neither(script, monkeypatch, tmp_path, capsys):
+    monkeypatch.setattr(script, "RECORD", tmp_path / "record.json")
+    for session, said in ((world(script, model=True), "a trained model can be had"), (world(script, releases_status=403), "it cannot be told whether a trained model can be had")):
+        (tmp_path / "record.json").write_text(json.dumps(script.check_access(session, "2026-12-08")), encoding="utf-8")
+        assert script.main(["--check"]) == 1
+        out = capsys.readouterr().out
+        assert said in out and "the decision in repurposing_v8/README.md rests on a record that says a model cannot be had: take it again" in out
+    (tmp_path / "record.json").write_text(json.dumps(script.check_access(world(script), "2026-12-08")), encoding="utf-8")
+    assert script.main(["--check"]) == 0 and "a trained model cannot be had" in capsys.readouterr().out
+
+
+def test_a_record_is_held_to_its_shape_so_that_a_hand_edit_or_a_record_of_another_kind_is_found(script, monkeypatch, tmp_path, capsys):
+    good = script.check_access(world(script), "2026-12-08")
+    assert script.problems_with(good) == []
+    without = lambda name: {key: value for key, value in good.items() if key != name}      # noqa: E731
+    for broken, said in (({**good, "asked_on": "8 December"}, "asked_on"), (without("releases"), "releases"), (without("report_of_others"), "report_of_others"), ({**good, "readmes": []}, "readmes"),
+                         ({**good, "drive_files": [{"id": "x"}]}, "drive_files has an entry without asked, status, answered_by, content_type, kind"), ({**good, "releases": {"status": 200}}, "releases has no count, assets")):
+        assert any(said in problem for problem in script.problems_with(broken)), (said, script.problems_with(broken))
+    assert script.problems_with({}) and script.problems_with({"asked_on": 3})
+    assert script.problems_with([]) == ["the record is not an object"] == script.problems_with("a record")
+    monkeypatch.setattr(script, "RECORD", tmp_path / "record.json")
+    (tmp_path / "record.json").write_text(json.dumps({"asked_on": "not a day"}), encoding="utf-8")
+    assert script.main(["--check"]) == 1 and "asked_on" in capsys.readouterr().out
+
+
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 # What was found, and what the README says of it
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -180,7 +253,7 @@ def test_the_record_that_was_made_says_that_neither_link_gives_a_model_and_the_r
     record = json.loads(THE_RECORD.read_text(encoding="utf-8"))
     assert record["client"] == script.CLIENT and record["repository"] == f"https://github.com/{script.REPOSITORY}"
     assert [d["kind"] for d in record["drive_files"]] == ["a sign-in page"] * 2 and {d["answered_by"] for d in record["drive_files"]} == {"accounts.google.com"}
-    assert record["releases"] == {"status": 200, "count": 0, "assets": 0} and not script.can_be_had(record), "if this changes, the decision in the README has to be taken again"
+    assert record["releases"] == {"status": 200, "count": 0, "assets": 0} and script.verdict(record) == (script.CANNOT, []), "if this changes, the decision in the README has to be taken again"
     assert all(r["status"] == 200 and len(r["drive_files_linked"]) == 1 for r in record["readmes"]), "each README links to one file"
     assert [d["id"] for d in record["drive_files"]] == [i for r in record["readmes"] for i in r["drive_files_linked"]], "and the files that were asked for are the files the READMEs link to"
     assert datetime.date.fromisoformat(record["asked_on"]) >= datetime.date(2026, 12, 8)

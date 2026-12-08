@@ -12,12 +12,13 @@ import gzip
 import inspect
 import random
 import types
+from unittest import mock
 
 import pytest
 
-from rp8 import library, paths, pharmacology as pharm, resources
+from rp8 import library, nominate, paths, pharmacology as pharm, resources
 from rp8 import matrix as reader
-from rp8.benchmark import ancestry
+from rp8.benchmark import ancestry, score
 from rp8.engines import ADDED_IN_VERSION_8
 from rp8.engines import matrix as engine
 
@@ -188,6 +189,22 @@ def test_a_drug_recorded_against_another_gene_is_not_held_against_this_one(world
     assert graded() == {a: "X1"}
 
 
+@pytest.mark.parametrize("entries", ["the drug entry", "the nutrient entry", "both"])
+def test_an_item_on_both_catalogues_that_acts_the_wrong_way_round_is_not_offered_whichever_entry_of_it_matrix_has(world, entries):
+    """The records of what a drug does are kept under the drug's key, and an item that is on both catalogues is offered under its nutrient key (`library.one_track`), so the rule has to see through the move.
+    It is a move of the key for 41 of the 149 items that are on both (for the other 108 the two keys are the same string), so the test takes one of the 41."""
+    drug_key, nutrient_key = next((drug, nutrient) for drug, nutrient in sorted(library.same_item_across_tracks().items()) if drug != nutrient)
+    world.directions["GENE"] = "LoF"
+    world.drug("GENE", drug_key, "INHIBITOR")
+    if entries in ("the drug entry", "both"):
+        world.place("MONDO:1", drug_key, 1, 5, drug="EC:AS_A_DRUG")
+    if entries in ("the nutrient entry", "both"):
+        world.place("MONDO:1", nutrient_key, 2, 5, drug="EC:AS_A_NUTRIENT", track=NUTRIENT)
+    assert engine.for_gene("GENE") == []
+    world.directions["GENE"] = "mixed"
+    assert [(c.track, c.item) for c in engine.for_gene("GENE")] == [(NUTRIENT, nutrient_key)], "where the direction is not known the item is offered, once, on the nutrient track"
+
+
 def test_every_reason_says_it_does_not_judge_the_direction_and_that_the_drug_may_help_or_harm(world):
     world.place("MONDO:1", world.items[0], 1, 5)
     world.place("MONDO:1", world.items[1], 5, 15_000)
@@ -280,6 +297,35 @@ def test_an_item_that_is_on_both_catalogues_is_one_lead_on_the_nutrient_track(wo
     world.place("MONDO:1", nutrient_key, 2, 5, drug="EC:BOTH", track=NUTRIENT)
     found = engine.for_gene("GENE")
     assert [(c.track, c.item) for c in found] == [(NUTRIENT, nutrient_key)]
+
+
+def places_the_cap_leaves_empty(genes: list[str]) -> tuple[int, int]:
+    """For genes: how many places a cap applied after the register would fill, and how many of those the cap applied before it leaves empty (chemotherapy and withdrawn drugs held them, and the register removed them)."""
+    def shown(gene: str) -> collections.Counter:
+        return collections.Counter(n.candidate.grade for n in nominate.nominate(gene, methods=[engine]) if n.shown)
+
+    empty = filled = 0
+    for gene in genes:
+        with_the_cap = shown(gene)
+        with mock.patch.object(engine, "MOST_PER_GRADE", 10 ** 9):
+            without = shown(gene)
+        for grade in engine.GRADES:
+            places = min(engine.MOST_PER_GRADE, without.get(grade, 0))
+            empty += places - with_the_cap.get(grade, 0)
+            filled += places
+    return empty, filled
+
+
+def test_the_thirty_are_chosen_before_the_register_and_that_leaves_under_one_place_in_a_hundred_empty_for_the_genes_that_are_shown_or_scored():
+    """What the docstring of the method says of the cap, measured. The register removes chemotherapy and withdrawn drugs after the thirty are chosen, so a gene can show fewer than thirty in a grade."""
+    from rp8.universe import cdg_genes
+
+    key, _popularity = score.answer_key(score.BY_NAME["development"])
+    development = sorted(set(key.genes(DRUG)) | set(key.genes(NUTRIENT)))
+    for genes in (sorted(cdg_genes()), development):
+        empty, filled = places_the_cap_leaves_empty([gene for gene in genes if gene in reader.diseases()])
+        assert filled > 4000 and 0 < empty / filled < 0.01, (empty, filled)
+    assert "under one place in a hundred empty" in inspect.getsource(engine)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -382,7 +428,7 @@ def the_grades_worked_out_again(gene: str, diseases: dict, scores: dict, entries
     """The grade of every item for a gene, worked out from the three files read as plain rows, with the thresholds written out as numbers and no use of the reader or of the method."""
     keys = {track: library.key_of_entry(track) for track in (DRUG, NUTRIENT)}
     direction = pharm.directions().get(gene)
-    worse = {r.item for r in pharm.records().get(gene, ()) if (direction == "LoF" and r.lowers) or (direction == "GoF" and r.raises)}
+    worse = {library.one_track(DRUG, r.item) for r in pharm.records().get(gene, ()) if (direction == "LoF" and r.lowers) or (direction == "GoF" and r.raises)}
     best: dict[tuple[str, str], tuple[int, float]] = {}
     for disease in diseases.get(gene, ()):
         for row in scores[disease["disease_id"]]:
@@ -396,7 +442,7 @@ def the_grades_worked_out_again(gene: str, diseases: dict, scores: dict, entries
                 if key is None:
                     continue
                 at = library.one_track(entry["track"], key)
-                if at[1] in worse:
+                if at in worse:
                     continue
                 strength = round(1.0 - ((rank / int(disease["scored_drugs"])) * share) ** 0.5, 6)
                 if at not in best or (grade, -strength) < best[at]:
@@ -440,13 +486,13 @@ def test_a_lead_is_never_a_drug_recorded_as_acting_on_the_genes_own_protein_the_
     removed = 0
     for gene, diseases in reader.diseases().items():
         direction = pharm.directions().get(gene)
-        wrong = {r.item for r in pharm.records().get(gene, ()) if (direction == "LoF" and r.lowers) or (direction == "GoF" and r.raises)}
+        wrong = {library.one_track(DRUG, r.item) for r in pharm.records().get(gene, ()) if (direction == "LoF" and r.lowers) or (direction == "GoF" and r.raises)}
         if not wrong:
             continue
-        offered = {c.item for c in engine.for_gene(gene)}
+        offered = {(c.track, c.item) for c in engine.for_gene(gene)}
         assert not (offered & wrong), gene
         keys = {track: library.key_of_entry(track) for track in (DRUG, NUTRIENT)}
-        placed = {library.one_track(e.track, keys[e.track][e.therapeutic_id])[1] for d in diseases for p in reader.placings()[d.disease_id] if engine.grade_of(p)
+        placed = {library.one_track(e.track, keys[e.track][e.therapeutic_id]) for d in diseases for p in reader.placings()[d.disease_id] if engine.grade_of(p)
                   for e in reader.entries().get(p.drug_id, ())}
         removed += len(placed & wrong)
     assert removed > 0, "the real tables have a case the guard removes, so that this test is not one that nothing can fail"

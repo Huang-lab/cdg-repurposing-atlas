@@ -9,9 +9,14 @@ The places are the two links to Google Drive that the authors give (the one in t
 the list of releases of the repository, and the report that others made of running the authors' trained models (an issue of the repository, of which the title, the state and the day it was opened are kept).
 A person's name is never kept.
 
+**What an answer decides.** A trained model *can be had* where a Drive file begins as an archive. It *cannot be had* only where every place answered, every Drive file is a plain refusal (a sign-in page), and no release
+holds a file. Anything else decides nothing: a place that did not answer (a status other than 200), a page that is not a sign-in page (a large file is given behind a page that asks for a confirmation), a release
+with a file of a kind this script cannot tell from a model, no link to follow. An answer that is not a refusal is not evidence that there is no model, so where nothing can be told no record is written, and the one
+that is kept stays as it is.
+
 usage, from the repository root:
-    python3 -I scripts/check_txgnn_access.py            ask, and write scripts/v8_txgnn_access.json
-    python3 -I scripts/check_txgnn_access.py --check    ask nothing; say what the record holds
+    python3 -I scripts/check_txgnn_access.py            ask, and write scripts/v8_txgnn_access.json where something can be told
+    python3 -I scripts/check_txgnn_access.py --check    ask nothing; check the shape of the record, say what it holds, and fail unless it says a model cannot be had
 """
 from __future__ import annotations
 
@@ -38,6 +43,9 @@ PEEK = 1024
 TIMEOUT = 60
 # The first bytes of the kinds of file a trained model is shipped in: a zip (which is what a PyTorch checkpoint is), a gzip, a pickle.
 ARCHIVE_SIGNATURES = {b"PK\x03\x04": "a zip archive", b"\x1f\x8b": "a gzip file", b"\x80\x04": "a pickle", b"\x80\x05": "a pickle"}
+SIGN_IN = "a sign-in page"
+CAN, CANNOT, UNDECIDED = "can be had", "cannot be had", "cannot be told"
+SAID = {CAN: "a trained model can be had", CANNOT: "a trained model cannot be had", UNDECIDED: "it cannot be told whether a trained model can be had"}
 
 
 def sha256_bytes(data: bytes) -> str:
@@ -50,7 +58,7 @@ def what_came(first: bytes, content_type: str, host: str) -> str:
         if first.startswith(signature):
             return name
     if host == "accounts.google.com":
-        return "a sign-in page"
+        return SIGN_IN
     if content_type.lower().startswith("text/html") or first.lstrip().lower().startswith((b"<!doctype html", b"<html")):
         return "a web page"
     return "something else"
@@ -102,9 +110,49 @@ def check_access(session, today: str) -> dict:
     }
 
 
-def can_be_had(record: dict) -> bool:
-    """Whether any of the places gave a model: a Drive file that is an archive, or a release with a file."""
-    return any(item["kind"] in ARCHIVE_SIGNATURES.values() for item in record["drive_files"]) or record["releases"]["assets"] > 0
+def problems_with(record) -> list[str]:
+    """What is wrong with a record as a record, so that a hand edit, or a record of another kind, is found by `--check` before anything is read from it."""
+    if not isinstance(record, dict):
+        return ["the record is not an object"]
+    out: list[str] = []
+    try:
+        datetime.date.fromisoformat(record["asked_on"])
+    except (KeyError, TypeError, ValueError):
+        out.append("asked_on is not a day")
+    for name, keys, at_least_one in (("readmes", ("file", "status", "sha256", "drive_files_linked"), True), ("drive_files", ("id", "asked", "status", "answered_by", "content_type", "kind"), False)):
+        found = record.get(name)
+        if not isinstance(found, list) or (at_least_one and not found):
+            out.append(f"{name} is not a list of what was asked")
+            continue
+        for item in found:
+            missing = [key for key in keys if not isinstance(item, dict) or key not in item]
+            if missing:
+                out.append(f"{name} has an entry without {', '.join(missing)}")
+    for name, keys in (("releases", ("status", "count", "assets")), ("report_of_others", ("status", "url", "title", "state", "opened"))):
+        found = record.get(name)
+        missing = [key for key in keys if not isinstance(found, dict) or key not in found]
+        if missing:
+            out.append(f"{name} has no {', '.join(missing)}" if isinstance(found, dict) else f"{name} is missing")
+    return out
+
+
+def verdict(record: dict) -> tuple[str, list[str]]:
+    """Whether a trained model can be had, and what stops anyone from telling where it cannot be told.
+
+    "can be had" is a Drive file that begins as an archive. "cannot be had" is every place answered, every Drive file a sign-in page, and no release with a file. Anything else decides nothing and is said:
+    a place that did not answer, a page that is not a refusal (a large file is given behind a page that asks for a confirmation), no link to follow, a release with a file this script cannot tell from a model.
+    """
+    if any(item["kind"] in ARCHIVE_SIGNATURES.values() for item in record["drive_files"]):
+        return CAN, []
+    open_questions = [f"{readme['file']} answered {readme['status']}" for readme in record["readmes"] if readme["status"] != 200]
+    if not any(readme["drive_files_linked"] for readme in record["readmes"]):
+        open_questions.append("no README gave a link to follow")
+    open_questions += [f"Drive file {item['id']} answered {item['status']} with {item['kind']}" for item in record["drive_files"] if item["kind"] != SIGN_IN]
+    if record["releases"]["status"] != 200:
+        open_questions.append(f"the list of releases answered {record['releases']['status']}")
+    elif record["releases"]["assets"] > 0:
+        open_questions.append(f"the releases hold files ({record['releases']['assets']}) that this script cannot tell from a model")
+    return (UNDECIDED, open_questions) if open_questions else (CANNOT, [])
 
 
 def main(argv: list[str] | None = None) -> int:
@@ -116,16 +164,27 @@ def main(argv: list[str] | None = None) -> int:
             print(f"no record: run python3 -I scripts/{Path(__file__).name}")
             return 1
         record = json.loads(RECORD.read_text(encoding="utf-8"))
+        problems = problems_with(record)
+        if problems:
+            print(f"scripts/{RECORD.name} is not a record this script wrote: " + "; ".join(problems))
+            return 1
+        said, why = verdict(record)
         print(f"asked on {record['asked_on']}: {len(record['drive_files'])} Drive files ({', '.join(sorted({item['kind'] for item in record['drive_files']}))}), "
-              f"{record['releases']['count']} releases, {record['releases']['assets']} release files; a trained model {'can' if can_be_had(record) else 'cannot'} be had")
-        return 0
+              f"{record['releases']['count']} releases, {record['releases']['assets']} release files; {SAID[said]}" + (f" ({'; '.join(why)})" if why else ""))
+        if said != CANNOT:
+            print("the decision in repurposing_v8/README.md rests on a record that says a model cannot be had: take it again")
+        return 0 if said == CANNOT else 1
     import requests     # only a fetch needs it, so that `--check` runs with nothing installed
 
     session = requests.Session()
     session.headers["User-Agent"] = CLIENT
     record = check_access(session, datetime.date.today().isoformat())
+    said, why = verdict(record)
+    if said == UNDECIDED:
+        print(f"not written: {SAID[said]} ({'; '.join(why)}). The record that is kept stays as it is; look at what each place answers, by hand.")
+        return 1
     RECORD.write_text(json.dumps(record, indent=2, sort_keys=True, ensure_ascii=True) + "\n", encoding="utf-8")
-    print(f"wrote scripts/{RECORD.name}: a trained model {'can' if can_be_had(record) else 'cannot'} be had")
+    print(f"wrote scripts/{RECORD.name}: {SAID[said]}" + ("; the decision in repurposing_v8/README.md has to be taken again" if said == CAN else ""))
     return 0
 
 

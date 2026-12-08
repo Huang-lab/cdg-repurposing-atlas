@@ -27,6 +27,15 @@ nutrient as a class, and a disease that has no list (a disease of a gene that Mo
 | `X3` | is among the first ten of the disease, and the disease is not among the first twentieth of the drug's: MATRIX puts the drug first for a great many diseases |
 
 The strongest thirty leads of each grade are kept for a gene, by the geometric mean of the two shares (the place among the disease's drugs over their number, and the place among the drug's diseases over theirs).
+
+**The thirty are chosen before the register.** As for every method added in version 8, the cap is applied before the register removes anything. The first places of many diseases are held by chemotherapy and by
+withdrawn drugs, which the register removes, so a gene can show fewer than thirty in a grade although more were available. For the 198 CDG genes and for the genes of the development list that have a known
+treatment this leaves under one place in a hundred empty; for genes of cancer, whose first drugs are mostly chemotherapy, it leaves more, and nothing here is shown or scored for them.
+
+**Where another method proposes the same lead.** This method says nothing about mechanism, but its grades are in the order of how direct they are like those of every method, so a lead that a method of mechanism
+proposes too is credited to the more direct of the two grades (`candidates.merge`), and a small share of what the carried methods show for the CDG genes (under one lead in a hundred) is credited to a grade of
+this method. Nothing is lost by it: both reasons are shown, and each method is measured on everything it proposed, credited or not (`benchmark/measure.py`); only the kind of lead that is counted and shown
+beside the lead is the one it is credited to.
 """
 from __future__ import annotations
 
@@ -111,8 +120,9 @@ def for_gene(gene: str) -> list[Candidate]:
     if not diseases:
         return []
     direction = pharm.directions().get(gene)
-    # A drug recorded as acting on the gene's own protein the wrong way round would make the disease worse: lowering a protein that is lost, or raising one that is overactive.
-    worse = {r.item for r in pharm.records().get(gene, ()) if (direction == "LoF" and r.lowers) or (direction == "GoF" and r.raises)}
+    # A drug recorded as acting on the gene's own protein the wrong way round would make the disease worse: lowering a protein that is lost, or raising one that is overactive. The records are kept under
+    # the drug's key and a lead under the key of the one track it belongs to, which for an item on both catalogues is another key, so both are put to one track before they are compared.
+    worse = {library.one_track(library.DRUG, r.item) for r in pharm.records().get(gene, ()) if (direction == "LoF" and r.lowers) or (direction == "GoF" and r.raises)}
     keys = {track: library.key_of_entry(track) for track in (library.DRUG, library.NUTRIENT)}
     found: dict[tuple[str, str], Candidate] = {}
     for disease in diseases:
@@ -125,7 +135,7 @@ def for_gene(gene: str) -> list[Candidate]:
                 if key is None:
                     continue
                 at = library.one_track(entry.track, key)
-                if at[1] in worse:
+                if at in worse:
                     continue
                 name = library.items(at[0])[at[1]].name
                 shown = name if name.lower() == entry.drug.lower() else f"{name} (MATRIX's name for it is {entry.drug})"
