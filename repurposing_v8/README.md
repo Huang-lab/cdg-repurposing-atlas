@@ -4,7 +4,8 @@ For non-commercial research use only.
 Every row this package produces is a hypothesis for laboratory evaluation and never a clinical recommendation, dose, or treatment guideline.
 
 **In preparation.**
-The package is scaffolded: the inputs are copied in, the five methods carried over from the previous release run and write what that release wrote, and nothing has been frozen or scored.
+The package is being built.
+The inputs are in, the five methods carried over from the previous release write what that release wrote, four methods have been added (target matching, the interaction-based suppressor, network proximity and look-alikes of what an enzyme makes or acts on), and nothing has been frozen or scored.
 `python3 -I repurposing_v8/run.py status` says what each stage does and whether it has been built.
 
 ## What version 8 is for
@@ -23,6 +24,7 @@ Four things.
 4. **Stand on its own.**
    This package reads nothing outside its own folder.
    Everything it needs was copied into `inputs/` once, and `inputs/INPUTS_MANIFEST.json` records for each file what it is for, where it came from and the hash of both the copy and the original.
+   What the previous release did not hold was fetched once by a script that is kept, and the manifest records for each such file the address asked, the release, the day, and how many of the entries asked for were answered.
 
 ## Running it
 
@@ -47,12 +49,13 @@ Use `python -I`: it ignores `PYTHONHASHSEED`, which is what keeps a set in a met
 run.py          the one entry point; run.py status lists every stage
 release.json    the one place a release number or a date is typed
 rp8/            the code: paths, writers, stages, methods, ranking
-inputs/         everything this package reads, copied in once, with INPUTS_MANIFEST.json
+inputs/         everything this package reads, copied in or fetched once, with INPUTS_MANIFEST.json
 outputs/        what each stage writes
 tests/          the checks
 ```
 
 `scripts/vendor_v8_inputs.py`, at the root of the repository, is the one piece of code that touches both the previous release and this one; it is what put `inputs/` there, and `--check` proves each copy is still the file it came from.
+`scripts/fetch_v8_inputs.py` is the script that fetched the structure keys of PubChem, which the look-alike method compares compounds by; `--check` says whether the two files are the ones recorded in `scripts/v8_fetched_inputs.json`.
 `tests/test_v8_faithful_port.py` runs the carried methods again and shows that they write what the previous release wrote, byte for byte.
 
 ## Earlier versions

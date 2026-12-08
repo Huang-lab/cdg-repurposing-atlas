@@ -200,6 +200,8 @@ jobs:
         run: python -m pip install --require-hashes -r repurposing_v8/requirements.lock.txt
       - name: Every copied input is the file it came from
         run: python3 -I scripts/vendor_v8_inputs.py --check
+      - name: Every fetched input is the file that was fetched (nothing is fetched here)
+        run: python3 -I scripts/fetch_v8_inputs.py structures --check
       - name: v8 tests (self-containment, write guards, inputs and their provenance, the carried methods run again)
         run: python -m pytest -q repurposing_v8/tests
       - name: v8 file manifest (every file listed, every hash equal)

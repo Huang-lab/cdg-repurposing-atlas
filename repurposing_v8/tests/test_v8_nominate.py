@@ -6,10 +6,12 @@ Version 6 showed mannose first for MPI because its evidence overlay put it there
 from __future__ import annotations
 
 import csv
+from types import SimpleNamespace
 
 import pytest
 
-from rp8 import engines, library, nominate, paths, rules, universe
+from rp8 import curation, engines, library, nominate, paths, rules, universe
+from rp8.candidates import Candidate
 
 
 def cdg_genes() -> list[str]:
@@ -50,6 +52,107 @@ def test_which_method_a_shared_lead_belongs_to_is_decided_by_how_direct_it_is():
     assert found.candidate.method == "bypass" and "supply/S4" in found.candidate.also_by
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# A reason is judged on its own, and a lead stands while one of its reasons does
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+@pytest.fixture
+def made_up_methods(monkeypatch):
+    """B4GALT1 has a rule that removes a lead whose sentence says lactose. Three made-up methods propose the same nutrient for it, each saying what a test puts in its mouth.
+
+    `says` maps a method's name to the sentence it gives (or to nothing, for a method that proposes nothing), `gives_a_product` holds the names of the methods whose reason is that the item is what the
+    enzyme makes, and `metal` maps a method's name to the element it says the item is. The first method's grades are more direct than the second's, and the third's are as direct as the first's.
+    """
+    nutrient = next(key for key, item in sorted(library.items(library.NUTRIENT).items()) if "lactose" not in item.name.lower() and "glucosamine" not in item.name.lower())
+    says: dict[str, str] = {}
+    gives_a_product: set[str] = set()
+    metal: dict[str, str] = {}
+
+    def method(name: str, grades: tuple[str, ...]):
+        def for_gene(gene: str):
+            return [Candidate(gene=gene, track=library.NUTRIENT, item=nutrient, method=name, grade=grades[0], because=says[name], strength=1.0,
+                              supplies_a_product=name in gives_a_product, metal_element=metal.get(name, ""))] if name in says else []
+        module = SimpleNamespace(METHOD=name, GRADES=grades, for_gene=for_gene)
+        monkeypatch.setitem(nominate.BY_NAME, name, module)
+        return module
+
+    one, two, three = method("madeupone", ("X1", "X2")), method("madeuptwo", ("Y1", "Y2")), method("madeupthree", ("Z1", "Z2"))
+    return SimpleNamespace(says=says, gives_a_product=gives_a_product, metal=metal, one=one, two=two, three=three, methods=(one, two), nutrient=nutrient)
+
+
+def test_a_reason_that_a_rule_removes_does_not_remove_the_other_reason_for_the_same_lead(made_up_methods):
+    made_up_methods.says.update({"madeupone": "it raises a donor that the enzyme uses", "madeuptwo": "it is a look-alike of lactose, which the enzyme makes"})
+    found = nominate.nominate("B4GALT1", methods=made_up_methods.methods)
+    shown = [n for n in found if n.shown]
+    removed = [n for n in found if not n.shown]
+    assert len(shown) == 1 and shown[0].candidate.method == "madeupone" and shown[0].candidate.also_by == (), "the lead stands on the reason no rule removed, and does not carry the other's words"
+    assert "lactose" not in shown[0].candidate.because and not shown[0].rules_fired
+    assert len(removed) == 1 and removed[0].candidate.method == "madeuptwo" and "harm.makes_the_block_worse" in removed[0].rules_fired, "the reason that was removed is written as a removal of its own"
+    assert "lactose" in removed[0].candidate.because
+
+
+def test_the_lead_is_credited_to_the_reason_that_stands_even_when_the_one_removed_was_the_more_direct(made_up_methods):
+    made_up_methods.says.update({"madeupone": "it is a look-alike of lactose, which the enzyme makes", "madeuptwo": "it raises a donor that the enzyme uses"})
+    found = nominate.nominate("B4GALT1", methods=made_up_methods.methods)
+    assert [(n.candidate.method, n.shown) for n in found] == [("madeupone", False), ("madeuptwo", True)]
+
+
+def test_a_lead_all_of_whose_reasons_are_removed_is_one_removal_with_both_reasons(made_up_methods):
+    made_up_methods.says.update({"madeupone": "a look-alike of lactose", "madeuptwo": "lactose, which the enzyme makes"})
+    found = nominate.nominate("B4GALT1", methods=made_up_methods.methods)
+    assert len(found) == 1 and not found[0].shown and found[0].candidate.method == "madeupone" and found[0].candidate.also_by == ("madeuptwo/Y1",)
+    assert "a look-alike of lactose" in found[0].candidate.because and "which the enzyme makes" in found[0].candidate.because
+
+
+def test_two_reasons_that_no_rule_removes_are_one_lead_as_before(made_up_methods):
+    made_up_methods.says.update({"madeupone": "the first reason", "madeuptwo": "the second reason"})
+    found = nominate.nominate("B4GALT1", methods=made_up_methods.methods)
+    assert len(found) == 1 and found[0].shown and found[0].candidate.method == "madeupone"
+    assert found[0].candidate.also_by == ("madeuptwo/Y1",) and found[0].candidate.because.endswith("and the method that looks for madeuptwo says: the second reason")
+
+
+def test_what_is_known_of_the_lead_as_a_whole_is_shared_so_that_a_rule_that_rests_on_it_removes_every_reason(made_up_methods):
+    """GANAB breaks down glucose-trimmed glycans, so what it makes is too much and not too little. That the item is what the enzyme makes is a fact about the lead, whichever method said so, and it removes the reason
+    of the method that did not say it too, as it did in version 7. A sentence is each method's own; this is not."""
+    made_up_methods.says.update({"madeupone": "it is what a reaction of the gene makes", "madeuptwo": "it is established for a gene that shares a metabolite"})
+    made_up_methods.gives_a_product.add("madeupone")
+    found = nominate.nominate("GANAB", methods=made_up_methods.methods)
+    assert len(found) == 1 and not found[0].shown and "artefact.product_of_a_degrading_enzyme" in found[0].rules_fired
+    assert found[0].candidate.also_by == ("madeuptwo/Y1",), "one removal with both reasons, and not a lead on the second reason alone"
+
+
+def test_what_a_dropped_reason_found_about_the_item_is_still_known_of_the_lead(made_up_methods, monkeypatch):
+    """The metal an item is belongs to the item and not to the sentence that said so. If the reason that named it is removed, the lead that stands on another reason is still a lead on that metal,
+    and a register that lowers a lead in that metal for that gene lowers it."""
+    monkeypatch.setitem(curation.STRUCTURAL_METAL, ("B4GALT1", "zinc"), "the zinc is held in the fold")
+    made_up_methods.says.update({"madeupone": "the first reason", "madeuptwo": "a look-alike of lactose"})
+    made_up_methods.metal["madeuptwo"] = "zinc"
+    shown = [n for n in nominate.nominate("B4GALT1", methods=made_up_methods.methods) if n.shown]
+    assert len(shown) == 1 and shown[0].candidate.method == "madeupone"
+    assert shown[0].lowered_because == ["the zinc is held in the fold"] and shown[0].grade == "X2", "one step down in its own method's order"
+
+
+def test_three_reasons_are_merged_in_the_order_the_methods_were_given(made_up_methods):
+    """The first two are merged, and the result with the third, as version 7 merged what several methods said: so what is said, in which order, is fixed by the order of the methods."""
+    made_up_methods.says.update({"madeupone": "the first reason", "madeuptwo": "the second reason", "madeupthree": "the third reason"})
+    found = nominate.nominate("B4GALT1", methods=(made_up_methods.two, made_up_methods.one, made_up_methods.three))
+    assert len(found) == 1
+    assert found[0].candidate.method == "madeupone" and found[0].candidate.also_by == ("madeupthree/Z1", "madeuptwo/Y1")
+    assert found[0].candidate.because == ("the first reason; and the method that looks for madeuptwo says: the second reason; and the method that looks for madeupthree says: the third reason")
+
+
+def test_a_reason_removed_for_a_gene_that_has_no_such_rule_is_not_removed(made_up_methods):
+    made_up_methods.says.update({"madeupone": "the first reason", "madeuptwo": "a look-alike of lactose"})
+    assert all(n.shown for n in nominate.nominate("MPI", methods=made_up_methods.methods)), "the rule is about B4GALT1 and is read for no other gene"
+
+
+def test_on_the_real_pipeline_the_sugar_that_raises_the_donor_is_not_removed_for_a_look_alike_of_lactose():
+    """B4GALT1 uses the donor UDP-galactose, so galactose raises it. The look-alike method also finds galactose alike to lactose, which the model says B4GALT1 makes, and the register removes that reason
+    (lactose is not what is missing). Version 8's first run had it remove the donor's reason for galactose with it, because the two sentences were read as one."""
+    found = {(n.candidate.method, n.shown) for n in nominate.nominate("B4GALT1") if library.items(n.candidate.track)[n.candidate.item].name.lower() == "galactose"}
+    assert ("donor", True) in found and ("lookalike", False) in found, found
+
+
 def test_a_thing_that_can_be_eaten_is_offered_once():
     for gene in ("MPI", "PGM1", "GALE"):
         shown = [(n.candidate.track, library.base_name(library.items(n.candidate.track)[n.candidate.item].name)) for n in nominate.shown_for(gene)]
@@ -88,27 +191,47 @@ def test_what_the_five_carried_methods_say_about_the_cdg_genes_is_what_version_7
     assert set(found["shown_by_bin"]) == CARRIED_BINS
 
 
+ADDED_BINS = {"lookalike/L1", "lookalike/L2", "lookalike/L3", "proximity/N1", "proximity/N2"}
+
+
 def test_what_every_method_says_about_the_cdg_genes_is_what_was_measured():
-    """The same count with the methods version 8 added. They reach few of the 198 genes, which is a finding about them and not a defect: they reason from drugs and proteins that are recorded,
-    and these genes are mostly enzymes of glycosylation that no drug is recorded against the right way round. Target matching and the interaction-based suppressor reach none of the 198.
-    Network proximity reaches four and adds every lead that is added: three genes get leads shown, and the one lead for the fourth is removed by the register (a drug withdrawn from the market)."""
+    """The same count with the methods version 8 added. Target matching and the interaction-based suppressor reach none of the 198 genes, which is a finding about them and not a defect: they reason from
+    drugs and proteins that are recorded, and these genes are mostly enzymes of glycosylation that no drug is recorded against the right way round. Network proximity reaches four, and three get leads shown
+    (the one lead for the fourth is removed by the register: a drug withdrawn from the market). The look-alike method reaches 111 and shows leads for 108, which is most of what the added methods add."""
     found = nominate.summary(cdg_genes())
     assert found["genes"] == 198
-    assert (found["genes_with_a_lead"], found["leads_shown"]) == (189, 9601), found
-    assert found["genes_per_method"] == {"borrowed": 103, "bypass": 10, "donor": 28, "proximity": 3, "supply": 145, "transcription": 146}, found["genes_per_method"]
-    assert set(found["shown_by_bin"]) == CARRIED_BINS | {"proximity/N1", "proximity/N2"}
-    assert found["leads_shown"] - 9561 == found["shown_by_bin"]["proximity/N1"] + found["shown_by_bin"]["proximity/N2"], "every lead added is a lead of a method version 8 added"
+    assert (found["genes_with_a_lead"], found["leads_shown"]) == (192, 10554), found
+    assert found["genes_per_method"] == {"borrowed": 103, "bypass": 10, "donor": 28, "lookalike": 108, "proximity": 3, "supply": 145, "transcription": 146}, found["genes_per_method"]
+    assert set(found["shown_by_bin"]) == CARRIED_BINS | ADDED_BINS
+
+
+def test_the_methods_added_take_nothing_away_from_the_cdg_genes_and_only_add():
+    """No lead that the five carried methods showed is lost, and every other lead is one that only the added methods propose. Where an added method and a carried one propose the same lead it is credited to the more direct
+    of the two (which the grades decide, and not which method is newer), so a few move to the added method; they are still shown."""
+    carried, everything, credited = set(), set(), {}
+    for gene in cdg_genes():
+        carried |= {(gene, n.candidate.track, n.candidate.item) for n in nominate.nominate(gene, methods=nominate.CARRIED_FROM_VERSION_7) if n.shown}
+        for n in nominate.nominate(gene):
+            if n.shown:
+                everything.add((gene, n.candidate.track, n.candidate.item))
+                credited[(gene, n.candidate.track, n.candidate.item)] = n.candidate.bin
+    assert len(carried) == 9561 and carried <= everything, f"{len(carried - everything)} leads the carried methods showed are gone"
+    assert len(everything - carried) == 993 and {credited[lead] for lead in everything - carried} <= ADDED_BINS
+    assert sum(1 for lead in carried if credited[lead] in ADDED_BINS) == 4
 
 
 def test_the_weakest_method_still_produces_most_of_what_is_proposed():
     """Stated as a measured fact rather than left for a reader to discover.
 
-    Raising the amount of a gene in a cancer cell line is the method with no measured record, and it proposes more than nine of every ten leads for the CDG genes.
-    Nothing here hides that or deletes it; what the public tables do with it is a matter of caps and of showing the track record beside every lead.
+    Raising the amount of a gene in a cancer cell line is the method with no measured record. It proposes more than nine of every ten leads that the five carried methods show for the CDG genes,
+    and more than eight of every ten with the methods version 8 added, which show 993 more. Nothing here hides that or deletes it; what the public tables do with it is a matter of caps and of showing
+    the track record beside every lead.
     """
-    found = nominate.summary(cdg_genes())
-    from_transcription = sum(count for name, count in found["shown_by_bin"].items() if name.startswith("transcription/"))
-    assert from_transcription / found["leads_shown"] > 0.9, from_transcription / found["leads_shown"]
+    def share(found: dict) -> float:
+        return sum(count for name, count in found["shown_by_bin"].items() if name.startswith("transcription/")) / found["leads_shown"]
+
+    assert share(nominate.summary(cdg_genes(), methods=nominate.CARRIED_FROM_VERSION_7)) > 0.9
+    assert share(nominate.summary(cdg_genes())) > 0.8
 
 
 def test_what_was_removed_is_counted_by_the_rule_that_removed_it():

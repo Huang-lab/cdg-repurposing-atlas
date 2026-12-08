@@ -58,6 +58,7 @@ class Model:
     metabolite_name: dict[str, str]
     metabolite_inchi: dict[str, str]
     metabolite_chebi: dict[str, str]
+    metabolite_pubchem: dict[str, str]
     producers: dict[str, frozenset[str]]
     consumers: dict[str, frozenset[str]]
     rules_too_large: tuple[str, ...]
@@ -145,6 +146,7 @@ def read() -> Model:
     name_of: dict[str, str] = {}
     inchi_of: dict[str, str] = {}
     chebi_of: dict[str, str] = {}
+    pubchem_of: dict[str, str] = {}
     for species in root.iter(SBML + "species"):
         identifier = species.get("id") or ""
         if not identifier:
@@ -159,6 +161,8 @@ def read() -> Model:
             resource = ref.get("{http://www.w3.org/1999/02/22-rdf-syntax-ns#}resource") or ""
             if "chebi/CHEBI:" in resource:
                 chebi_of.setdefault(identifier, "CHEBI:" + resource.rsplit("CHEBI:", 1)[1])
+            if "pubchem.compound/" in resource:
+                pubchem_of.setdefault(identifier, resource.rsplit("/", 1)[1])
 
     reactions: dict[str, Reaction] = {}
     gene_reactions: dict[str, set[str]] = defaultdict(set)
@@ -204,6 +208,7 @@ def read() -> Model:
         metabolite_name=name_of,
         metabolite_inchi=inchi_of,
         metabolite_chebi=chebi_of,
+        metabolite_pubchem=pubchem_of,
         producers={species: frozenset(rids) for species, rids in sorted(producers.items())},
         consumers={species: frozenset(rids) for species, rids in sorted(consumers.items())},
         rules_too_large=tuple(sorted(too_large)),

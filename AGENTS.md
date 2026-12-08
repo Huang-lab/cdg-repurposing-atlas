@@ -18,6 +18,7 @@ Read `repurposing_v6/README.md`, `repurposing_v6/METHODS.md` and `repurposing_v6
 Read all three before changing anything in version 7.
 `repurposing_v8/` is in preparation on the branch `v8-round` and is not published: it stands on its own in the same way, `repurposing_v8/README.md` says what it is for, and the site keeps serving version 7 until `site/latest.json` names the pages of version 8.
 Its inputs are copied from those of version 7 by `scripts/vendor_v8_inputs.py`, and `repurposing_v8/tests/test_v8_faithful_port.py` shows that the methods it carried over write what version 7 wrote.
+What version 7 did not hold is fetched once by `scripts/fetch_v8_inputs.py`, which records the address, the release and the day of each file in `scripts/v8_fetched_inputs.json`; nothing is fetched while the package runs.
 `repurposing_v6/`, `repurposing_v5/`, `repurposing_v4/` and `repurposing_v3/` are archives, and so is `site_v6/`, which keeps the public site as it stood for version 6.
 [`ARCHIVES.md`](ARCHIVES.md) is the one place that describes every archive and the rules that keep it reproducible, and it holds the command that rebuilds each one.
 Read it before touching anything in an archive: an archive stays frozen, and any change to one is a documented correction recorded in that package's `KNOWN_DEFECTS.md`.
@@ -49,6 +50,7 @@ Everything, from the repository root:
 ```sh
 python3 -I scripts/vendor_v7_inputs.py --check
 python3 -I scripts/vendor_v8_inputs.py --check
+python3 -I scripts/fetch_v8_inputs.py structures --check
 CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests site/tests
 CDG_REQUIRE_ARCHIVES=1 repurposing_v8/.venv/bin/python -m pytest -q repurposing_v8/tests
 repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests repurposing_v5/tests repurposing_v4/tests site_v6/tests

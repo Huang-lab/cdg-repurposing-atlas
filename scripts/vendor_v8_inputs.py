@@ -21,6 +21,7 @@ usage, from the repository root:
 It does not ask git which commit last touched version 7's inputs, because a shallow clone cannot answer that: the commit is read from the manifest, and git is asked only whether the commit is in this clone.
 
 Inputs that version 8 fetches itself are not copied from anywhere, and each one is recorded in the manifest with its address, its release, the day it was taken and its hash (kind "fetched").
+`scripts/fetch_v8_inputs.py` fetches them and writes the records this script adds; `--check` finds a fetched file that is not the one recorded.
 """
 from __future__ import annotations
 
@@ -62,8 +63,9 @@ COVERAGE_WHY = (
     "Version 8 records the work folder by name. Every other key is the same."
 )
 
-# Entries that version 8 fetches itself are added here, with their address, release and day, when a method needs one. None yet.
-FETCHED: list[dict] = []
+# Entries that version 8 fetches itself, with their address, release, day and hash, as `scripts/fetch_v8_inputs.py` recorded them. A fetched file is not copied from anywhere: it is in `inputs/` already.
+FETCHED_RECORDS = REPO / "scripts" / "v8_fetched_inputs.json"
+FETCHED: list[dict] = json.loads(FETCHED_RECORDS.read_text(encoding="utf-8")) if FETCHED_RECORDS.is_file() else []
 
 
 def sha256_file(path: Path) -> str:
@@ -224,6 +226,12 @@ def check() -> int:
         listed = entries(commit)
         for entry in listed:
             copy = INPUTS / entry["path"]
+            if entry["kind"] == "fetched":
+                if not copy.is_file():
+                    problems.append(f"missing fetched file: inputs/{entry['path']}")
+                elif sha256_file(copy) != entry["sha256"] or copy.stat().st_size != entry["bytes"]:
+                    problems.append(f"not the file that was fetched: inputs/{entry['path']}")
+                continue
             if entry["kind"] != "copied":
                 continue
             if not copy.is_file():

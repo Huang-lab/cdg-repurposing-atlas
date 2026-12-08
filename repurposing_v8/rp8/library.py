@@ -188,6 +188,18 @@ def _borrowed(frame: pd.DataFrame) -> set[str]:
     }
 
 
+@lru_cache(maxsize=2)
+def inchikeys_of_items(track: str) -> dict[str, tuple[str, ...]]:
+    """The InChIKey of every catalogue entry of every item, by item key: an item that groups several entries (the salts of a metal, the ring forms of a sugar) has one key for each."""
+    frame = _read(track)
+    keys = _item_keys(frame)
+    found: dict[str, set[str]] = defaultdict(set)
+    for row in frame.itertuples(index=False):
+        if row.inchikey:
+            found[keys[row.therapeutic_id]].add(row.inchikey)
+    return {item: tuple(sorted(inchikeys)) for item, inchikeys in sorted(found.items())}
+
+
 @lru_cache(maxsize=1)
 def entries_that_borrow() -> frozenset[str]:
     """The catalogue rows of the drug catalogue that carry another approved drug's identifier while being a different structure, so that none of the records under that identifier are theirs.

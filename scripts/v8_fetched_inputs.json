@@ -1,0 +1,44 @@
+[
+  {
+    "bytes": 293174,
+    "kind": "fetched",
+    "origin": {
+      "answered": 5153,
+      "asked_for": 5324,
+      "release": "PubChem, rolling release as taken on the day recorded",
+      "retrieved": "2026-12-08",
+      "script": "scripts/fetch_v8_inputs.py",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/inchikey/property/Fingerprint2D,InChIKey/CSV"
+    },
+    "path": "library/catalogue_structure_keys.csv.gz",
+    "role": "the 2D structure keys that PubChem gives each entry of the two candidate catalogues, by InChIKey, so that the look-alike method can say how alike a candidate is to a compound the body makes",
+    "sha256": "ed745736a187e4f637b1dfc0a121357e35c3af9358d17bcec36ca59dce97b498",
+    "upstream": {
+      "record": "scripts/fetch_v8_inputs.py",
+      "release": "PubChem, rolling release as taken on the day recorded",
+      "retrieved": "2026-12-08",
+      "source": "PubChem, 2D structure keys"
+    }
+  },
+  {
+    "bytes": 53054,
+    "kind": "fetched",
+    "origin": {
+      "answered": 2509,
+      "asked_for": 2509,
+      "release": "PubChem, rolling release as taken on the day recorded",
+      "retrieved": "2026-12-08",
+      "script": "scripts/fetch_v8_inputs.py",
+      "url": "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/<compound numbers>/property/Fingerprint2D/CSV"
+    },
+    "path": "model/metabolite_structure_keys.csv.gz",
+    "role": "the 2D structure keys that PubChem gives each metabolite of the human metabolic model that has a PubChem compound number, so that the look-alike method can compare a candidate with what an enzyme makes or uses",
+    "sha256": "0f42ce604bf5ad4cedfe95c42972c70d45aa3cfa6ed1f2622953c7d1e6025ec9",
+    "upstream": {
+      "record": "scripts/fetch_v8_inputs.py",
+      "release": "PubChem, rolling release as taken on the day recorded",
+      "retrieved": "2026-12-08",
+      "source": "PubChem, 2D structure keys"
+    }
+  }
+]

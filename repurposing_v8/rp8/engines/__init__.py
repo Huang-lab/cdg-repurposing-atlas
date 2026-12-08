@@ -7,11 +7,11 @@ from __future__ import annotations
 
 from pathlib import Path
 
-from . import borrowed, bypass, donor, proximity, supply, suppressor, target, transcription
+from . import borrowed, bypass, donor, lookalike, proximity, supply, suppressor, target, transcription
 
 # The five methods of version 7, which version 8 carried over unchanged, and the methods version 8 added, in the order a reader meets them. This is the one list of methods: `nominate`, `universe` and the scorer read it.
 CARRIED_FROM_VERSION_7 = (supply, bypass, donor, borrowed, transcription)
-ADDED_IN_VERSION_8 = (target, suppressor, proximity)
+ADDED_IN_VERSION_8 = (target, suppressor, proximity, lookalike)
 ALL = CARRIED_FROM_VERSION_7 + ADDED_IN_VERSION_8
 SWEEP = "candidates_every_gene.csv.gz"   # the file of the sweep over every gene, in the work folder; a record names it by this and never by where the work folder is
 

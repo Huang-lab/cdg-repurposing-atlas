@@ -7,10 +7,20 @@ so no number on the pages had ever been tested and no number from the benchmark 
 
 `nominate(gene)` runs every method, merges what two methods say about one thing into one lead with two reasons, puts each lead to the rule register, and returns everything:
 what is shown, at what grade, and what was removed, with the rule that removed it. Nothing disappears silently; a caller that wants only the shown leads asks for those.
+
+**A sentence is judged on its own, and a lead stands while one of its reasons does.** Some rules read the sentence a method gives for a lead, because a drug that blocks the enzyme before the broken one
+rarely says so in its name. If the sentences of two methods were read as one, a method that names a compound it is comparing the item with (a look-alike of lactose) would remove another method's lead for
+the same item for a reason that has nothing to do with that lead. So each reason is read alone. A reason that a rule removes is not part of the lead and is written as a removal of its own, with its rule;
+the others are merged, and the lead is shown if any is left.
+
+The facts about a lead are another matter and are shared: that the item is what the enzyme makes, which metabolite it is, which metal. They are true whichever method proposed it, and a rule that rests on one
+(the product of an enzyme that breaks down, which is too much and not too little) removes every reason for the item, as it did in version 7. This changes nothing for a lead that has one reason,
+nor for reasons that no rule reads differently.
 """
 from __future__ import annotations
 
 from collections import defaultdict
+from functools import reduce
 
 from . import library, rules
 from .candidates import Candidate, Nomination, merge
@@ -36,46 +46,65 @@ def _to_one_track(candidate: Candidate) -> Candidate:
     return Candidate(**{**candidate.__dict__, "track": track, "item": key})
 
 
-def candidates_for(gene: str, established=None, methods=None) -> list[Candidate]:
-    """What every method has to say about one gene, with two methods saying the same thing counted once.
+def reasons_for(gene: str, established=None, methods=None) -> dict[tuple[str, str, str], list[Candidate]]:
+    """What every method has to say about one gene, by lead, with each method's reason kept apart: the leads in the order they were first proposed, the reasons of a lead in the order of the methods.
 
     `established` is for the benchmark: it says what the one method that reads the answer keys is allowed to have seen, so a disease group can be held out.
     Left out, every method sees what a release sees. `methods` is for a test that needs only some of the methods; left out, it is all of them.
     """
-    found: dict[tuple[str, str, str], Candidate] = {}
+    found: dict[tuple[str, str, str], list[Candidate]] = {}
     for module in (METHODS if methods is None else methods):
         extra = {"established": established} if established is not None and module is borrowed else {}
         for candidate in module.for_gene(gene, **extra):
             candidate = _to_one_track(candidate)
-            at = (candidate.gene, candidate.track, candidate.item)
-            found[at] = merge(found[at], candidate, how_direct) if at in found else candidate
-    return sorted(found.values(), key=lambda c: (c.track, c.method, c.grade, -c.strength, c.item))
+            found.setdefault((candidate.gene, candidate.track, candidate.item), []).append(candidate)
+    return found
+
+
+def _merged(reasons: list[Candidate]) -> Candidate:
+    """Two methods proposing the same thing counted once, in the order the reasons were given."""
+    return reduce(lambda one, other: merge(one, other, how_direct), reasons)
+
+
+def _judged(gene: str, because: str, facts: Candidate) -> list[rules.Decision]:
+    """What the register says about offering this item for this gene on the strength of one sentence, with what is known of the lead as a whole: what it is, and what it is to the gene's enzyme."""
+    return rules.judge(
+        gene, library.items(facts.track)[facts.item],
+        because=because,
+        lowers_a_supply=facts.lowers_a_supply,
+        supplies_a_product=facts.supplies_a_product,
+        metal_element=facts.metal_element,
+        chebi_ids=facts.chebi_ids,
+    )
+
+
+def _nomination(candidate: Candidate, decisions: list[rules.Decision]) -> Nomination:
+    removed = rules.removed_by(decisions)
+    lowered = rules.lowered_by(decisions)
+    return Nomination(
+        candidate=candidate,
+        grade=_lower(candidate, len(lowered)),
+        removed_because=[d.says for d in removed],
+        lowered_because=[d.says for d in lowered],
+        marks=[d.says for d in rules.marked_by(decisions)],
+        rules_fired=[d.rule.id for d in decisions],
+    )
 
 
 def nominate(gene: str, established=None, methods=None) -> list[Nomination]:
-    """Every lead for one gene, each with its grade, what the register said, and whether it is shown."""
+    """Every lead for one gene, each with its grade, what the register said, and whether it is shown, and every reason of a lead that a rule removed while the lead stood on another."""
     out: list[Nomination] = []
-    for candidate in candidates_for(gene, established=established, methods=methods):
-        item = library.items(candidate.track)[candidate.item]
-        decisions = rules.judge(
-            gene, item,
-            because=candidate.because,
-            lowers_a_supply=candidate.lowers_a_supply,
-            supplies_a_product=candidate.supplies_a_product,
-            metal_element=candidate.metal_element,
-            chebi_ids=candidate.chebi_ids,
-        )
-        removed = rules.removed_by(decisions)
-        lowered = rules.lowered_by(decisions)
-        out.append(Nomination(
-            candidate=candidate,
-            grade=_lower(candidate, len(lowered)),
-            removed_because=[d.says for d in removed],
-            lowered_because=[d.says for d in lowered],
-            marks=[d.says for d in rules.marked_by(decisions)],
-            rules_fired=[d.rule.id for d in decisions],
-        ))
-    return out
+    for reasons in reasons_for(gene, established=established, methods=methods).values():
+        everything = _merged(reasons)
+        if len(reasons) == 1:
+            out.append(_nomination(everything, _judged(gene, everything.because, everything)))
+            continue
+        alone = [(reason, _judged(gene, reason.because, everything)) for reason in reasons]
+        standing = [reason for reason, decisions in alone if not rules.removed_by(decisions)]
+        lead = _merged(standing) if standing else everything
+        out.append(_nomination(lead, _judged(gene, lead.because, everything)))
+        out += [_nomination(reason, decisions) for reason, decisions in alone if standing and rules.removed_by(decisions)]
+    return sorted(out, key=lambda n: (n.candidate.track, n.candidate.method, n.candidate.grade, -n.candidate.strength, n.candidate.item, n.shown))
 
 
 def _lower(candidate: Candidate, steps: int) -> str:

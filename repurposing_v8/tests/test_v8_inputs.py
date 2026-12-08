@@ -218,9 +218,22 @@ def test_copying_refuses_to_record_a_commit_it_cannot_name(monkeypatch, failure)
 
 def test_what_version_7_derived_is_copied_and_says_so():
     """The one table version 7 derived from three archived tables is copied here and not made again, and the manifest keeps the recipe so that nobody has to guess where it came from."""
-    derived = [e for e in FILES if e["earlier_origin"]["kind_in_version_7"] == "derived"]
+    derived = [e for e in FILES if e["kind"] == "copied" and e["earlier_origin"]["kind_in_version_7"] == "derived"]
     assert [e["path"] for e in derived] == ["cdg_catalog/gene_catalog.csv"]
     assert "atlas.json" in derived[0]["earlier_origin"]["derivation"]
+
+
+def test_what_was_fetched_is_the_structure_keys_and_the_manifest_says_who_asked_for_what_and_how_much_came_back():
+    """A file that version 7 did not hold is fetched by a script that is kept, and the manifest says what it asked for, what answered, and where the script is."""
+    fetched = {e["path"]: e for e in FILES if e["kind"] == "fetched"}
+    assert sorted(fetched) == ["library/catalogue_structure_keys.csv.gz", "model/metabolite_structure_keys.csv.gz"]
+    for path, entry in fetched.items():
+        origin = entry["origin"]
+        assert origin["script"] == "scripts/fetch_v8_inputs.py", path
+        assert (ARCHIVES / origin["script"]).is_file() or not THE_SCRIPT.is_file(), f"{path}: the script that fetched it is not where the manifest says"
+        assert 0 < origin["answered"] <= origin["asked_for"], f"{path}: asked for {origin['asked_for']}, answered {origin['answered']}"
+        assert origin["answered"] / origin["asked_for"] > 0.9, f"{path}: PubChem answered for fewer than nine in ten"
+        assert origin["retrieved"][:2] == "20" and origin["url"].startswith("https://pubchem.ncbi.nlm.nih.gov/"), path
 
 
 def test_the_gene_catalog_covers_every_cdg_gene():
