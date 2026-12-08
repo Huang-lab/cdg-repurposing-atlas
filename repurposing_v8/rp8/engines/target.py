@@ -18,7 +18,7 @@ partner in the same complex but not on a paralog, and for a gain of function, wh
 
 **Signed neighbours.** A gene that the curated pathway records switch another protein on or off changes that protein when it is lost or overactive, and a drug on that protein can undo the change.
 The change in the neighbour is the sign of the edge, flipped for a loss and kept for a gain, and the drug that is wanted is the one that does the opposite. Only edges curated at a standard of two or more
-sources are used, and a neighbour that is recorded with more than thirty partners is a hub, which says nothing about any one of them.
+sources are used, and a neighbour that more than thirty proteins act on, or a driver that acts on more than thirty, is a hub, which says nothing about any one of them.
 
 | Grade | The drug |
 | --- | --- |
@@ -88,6 +88,8 @@ def for_gene(gene: str) -> list[Candidate]:
             ))
     if direction == "mixed":
         return list(found.values())
+    # A drug recorded as acting on the gene's own protein the wrong way round would make the disease worse, so it is not offered through a partner or a neighbour either.
+    worse = {r.item for r in records.get(gene, ()) if not getattr(r, wanted_here)}
 
     # A partner in the same complex, and for a gain of function a close relative.
     partners = {p: "is in the same complex as" for p in relations.complex_partners_of(gene)}
@@ -97,7 +99,7 @@ def for_gene(gene: str) -> list[Candidate]:
                 partners.setdefault(backup.backup, "is a close relative of")
     for partner, how in sorted(partners.items()):
         for record in records.get(partner, ()):
-            if getattr(record, wanted_here):
+            if getattr(record, wanted_here) and record.item not in worse:
                 offer(Candidate(
                     gene=gene, track=library.DRUG, item=record.item, method=METHOD, grade="M2",
                     because=f"{pharm.name(record.item)} is recorded as acting on {partner} ({record.note}), which {how} {gene}, and the drug acts the way the disease needs",
@@ -111,7 +113,7 @@ def for_gene(gene: str) -> list[Candidate]:
             continue
         change = sign * (1 if direction == "GoF" else -1)            # how the neighbour moves when this gene is lost or overactive
         for record in records.get(neighbour, ()):
-            if (record.lowers if change > 0 else record.raises):
+            if (record.lowers if change > 0 else record.raises) and record.item not in worse:
                 moves = "up" if change > 0 else "down"
                 offer(Candidate(
                     gene=gene, track=library.DRUG, item=record.item, method=METHOD, grade="M3",
@@ -124,7 +126,7 @@ def for_gene(gene: str) -> list[Candidate]:
             if len(acts_on.get(driver, ())) > pharm.MAX_DEGREE:
                 continue
             for record in records.get(driver, ()):
-                if (record.lowers if sign > 0 else record.raises):
+                if (record.lowers if sign > 0 else record.raises) and record.item not in worse:
                     offer(Candidate(
                         gene=gene, track=library.DRUG, item=record.item, method=METHOD, grade="M3",
                         because=(f"{driver} {'switches on' if sign > 0 else 'switches off'} {gene} in the curated pathway, so {pharm.name(record.item)}, "

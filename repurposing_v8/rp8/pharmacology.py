@@ -9,7 +9,11 @@ has no direction (a modulator, a substrate, a binding agent) can be matched to n
 Records of a catalogue entry that only borrows another approved drug's identifier are not its own and are left out, which is the fault version 5 had with stereoisomers that carried a neighbour's mechanism.
 
 **A signed edge is used only when it is well curated.** The pathway resource records whether one protein switches another on or off. An edge is used when it is in the curated core at a standard of at
-least `MIN_CURATION` sources, and a protein with more than `MAX_DEGREE` partners in the direction used is a hub, which says nothing about any one of them.
+least `MIN_CURATION` sources.
+
+**A hub says nothing about any one protein.** A protein that acts on more than `MAX_DEGREE` others in the curated pathway, or is acted on by more than that many, is a hub, and so is a protein with more than
+`MAX_PARTNERS` partners in the experimental interaction network. Which direction is asked depends on the part the protein plays, and each method says which: a regulator is asked what it acts on,
+a neighbour what acts on it, a protein on a path both, and a partner in the experimental network the experimental network.
 """
 from __future__ import annotations
 

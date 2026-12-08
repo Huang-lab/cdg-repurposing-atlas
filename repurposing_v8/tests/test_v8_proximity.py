@@ -118,6 +118,50 @@ def test_a_shorter_path_settles_a_protein_that_a_longer_path_of_the_other_sign_w
     assert graded("G") == {world.letters["A"]: "N1"}
 
 
+def test_a_longer_path_that_cannot_decide_does_not_cancel_a_shorter_path_that_can(world):
+    """T reaches G in two steps by one path, from the side that acts on G. From the side that G acts on it is three steps away by two paths of opposite signs. The shortest length counts, from either side,
+    so the two-step path settles it and the three-step ambiguity is not asked about."""
+    world.edge("T", "M", 1)
+    world.edge("M", "G", 1)
+    world.edge("G", "R1", 1)
+    world.edge("G", "R2", 1)
+    world.edge("R1", "S", 1)
+    world.edge("R2", "S", -1)
+    world.edge("S", "T", 1)
+    two_ways(world, "T", "A", "B")
+    assert graded("G") == {world.letters["A"]: "N1"}
+    assert proximity._what_a_drug_must_do("G", "LoF")["T"][:2] == (2, 1)
+
+
+def test_paths_of_opposite_signs_at_the_same_length_from_the_two_sides_are_not_a_lead(world):
+    world.edge("T", "M", 1)
+    world.edge("M", "G", 1)                    # raising T raises G: a drug that raises T helps a loss
+    world.edge("G", "R", 1)
+    world.edge("R", "T", -1)                   # G switches T off in two steps through R: the other side says a drug that lowers T helps
+    two_ways(world, "T", "A", "B")
+    assert graded("G") == {}, "the two sides disagree at the same length"
+
+
+def test_a_gene_that_is_itself_a_hub_of_the_curated_pathway_gets_no_signed_path(world):
+    for n in range(pharm.MAX_DEGREE + 1):
+        world.edge("G", f"OTHER{n}", 1)
+    world.edge("T", "M", 1)
+    world.edge("M", "G", 1)
+    two_ways(world, "T", "A", "B")
+    assert graded("G") == {}
+    assert proximity._signed_reach("G", True) == {} and proximity._signed_reach("G", False) == {}
+
+
+def test_a_drug_that_works_the_wrong_way_on_the_genes_own_protein_is_not_offered_through_the_neighbourhood_either(world):
+    world.binds("G", "P", 800)
+    world.drug("P", world.letters["A"], "MODULATOR")
+    world.drug("G", world.letters["A"], "INHIBITOR")            # blocks G itself, which a lost gene cannot afford
+    world.drug("P", world.letters["B"], "MODULATOR")
+    assert graded("G") == {world.letters["B"]: "N3"}
+    world.directions["G"] = "mixed"                             # where the direction depends on the variant nothing is known to be the wrong way
+    assert graded("G") == {world.letters["A"]: "N3", world.letters["B"]: "N3"}
+
+
 def test_a_path_through_a_hub_or_ending_at_one_is_not_followed(world):
     for n in range(pharm.MAX_DEGREE + 1):
         world.edge("CROWD", f"OTHER{n}", 1)
@@ -236,10 +280,11 @@ def test_a_drug_reached_by_a_signed_path_and_by_the_neighbourhood_is_one_lead_at
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def test_only_the_strongest_thirty_leads_of_a_grade_are_kept(world):
+    for k in range(5):                              # five proteins in between, so that neither G nor any of them is a hub
+        world.edge(f"M{k}", "G", 1)
     for n in range(40):
         protein = f"T{n:02d}"
-        world.edge(protein, f"M{n:02d}", 1, effort=2 + n % 4)
-        world.edge(f"M{n:02d}", "G", 1)
+        world.edge(protein, f"M{n % 5}", 1, effort=2 + n % 4)
         world.drug(protein, world.items[20 + n], "AGONIST")
     first = [c for c in proximity.for_gene("G") if c.grade == "N1"]
     assert len(first) == proximity.MOST_PER_GRADE == 30

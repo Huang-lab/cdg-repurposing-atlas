@@ -10,7 +10,7 @@ and the sign of the whole path says whether moving the first protein moves the l
 that moves the gene's protein up for a loss of function and down for a gain; for a path that starts at the gene, the way that a corrected gene would have moved the drug's protein. The two come to one rule: the
 drug should raise its protein when the disease's need times the sign of the path is plus, and lower it when it is minus. A protein reached by paths of both signs at its shortest length is skipped, because
 the network does not say which way it moves. Paths of one step are what `target` and `suppressor` already use, so they are not taken again, and a protein one step from the gene is left out when it is reached
-by a longer path as well. Only paths of two steps (`N1`) and three steps (`N2`) are used, through proteins that are not hubs.
+by a longer path as well. Only paths of two steps (`N1`) and three steps (`N2`) are used, from a gene that is not itself a hub and through proteins that are not hubs (more than thirty curated partners, in either direction).
 
 **Unsigned neighbourhood, the direction not judged (grade `N3`).** A drug whose protein binds the gene's protein in experiments, or binds a protein that does, with the strongest interaction scores, whatever the
 drug does to it. This is the old method as it was, kept so that its base rate can be read. It cannot tell a drug that helps from one that harms, and its leads say so.
@@ -58,8 +58,11 @@ def _signed_reach(gene: str, forward: bool) -> dict[str, tuple[int, set[int], in
     """The proteins reached from a gene along signed edges in two or three steps, as (shortest length, the signs of the paths of that length, the weakest edge on any of them).
 
     `forward` follows what the gene acts on and `False` follows what acts on the gene. A step never returns to a protein already on the path and never goes through or ends at a hub,
-    and a protein one step from the gene is not reached at all, because the methods that use one step have it.
+    and a protein one step from the gene is not reached at all, because the methods that use one step have it. A gene that is itself a hub reaches nothing: everything is two steps from it,
+    so no path says anything about one protein in particular.
     """
+    if pharm.is_a_hub(gene):
+        return {}
     acts_on, acted_on_by = pharm.signed_edges()
     edges = acts_on if forward else acted_on_by
     reach: dict[str, tuple[int, set[int], int]] = {}
@@ -88,23 +91,20 @@ def _what_a_drug_must_do(gene: str, direction: str) -> dict[str, tuple[int, int,
     """For a gene whose direction is `LoF` or `GoF`: each protein reached by a signed path whose sign is unambiguous, as (steps, +1 if a drug must raise it or -1 if it must lower it, the weakest edge).
 
     The drug should raise its protein when the disease's need (plus for a loss, minus for a gain) times the sign of the path is plus, and lower it when it is minus, for a path that ends at the gene
-    and for one that starts at it alike. A protein reached by paths of both signs at its shortest length, from either side, is left out: the network does not say which way it moves.
+    and for one that starts at it alike. Only the shortest paths count, whichever side they come from: a protein reached in two steps from one side is settled by that, and a longer path of the other
+    sign from the other side is not asked about. A protein whose shortest paths, from either side, say both ways is left out, because the network does not say which way it moves.
     """
     needed = 1 if direction == "LoF" else -1
-    out: dict[str, tuple[int, int, int]] = {}
-    left_out: set[str] = set()
+    shortest: dict[str, tuple[int, set[int], int]] = {}
     for forward in (False, True):
         for protein, (length, signs, weak) in _signed_reach(gene, forward).items():
-            if len(signs) != 1:
-                left_out.add(protein)
-                continue
-            wanted = needed * next(iter(signs))
-            held = out.get(protein)
+            wanted = {needed * sign for sign in signs}
+            held = shortest.get(protein)
             if held is None or length < held[0]:
-                out[protein] = (length, wanted, weak)
-            elif length == held[0] and held[1] != wanted:
-                left_out.add(protein)
-    return {protein: found for protein, found in out.items() if protein not in left_out}
+                shortest[protein] = (length, wanted, weak)
+            elif length == held[0]:
+                shortest[protein] = (length, held[1] | wanted, min(held[2], weak))
+    return {protein: (length, next(iter(wanted)), weak) for protein, (length, wanted, weak) in sorted(shortest.items()) if len(wanted) == 1}
 
 
 def _kept(found: dict[str, Candidate]) -> list[Candidate]:
@@ -144,9 +144,9 @@ def for_gene(gene: str) -> list[Candidate]:
         if held is None or (GRADES.index(candidate.grade), -candidate.strength) < (GRADES.index(held.grade), -held.strength):
             found[candidate.item] = candidate
 
+    # A drug recorded as acting on the gene's own protein the wrong way round would make the disease worse, so it is not offered through any route. Where the direction is not one thing, nothing is the wrong way.
+    worse = {r.item for r in records.get(gene, ()) if (r.lowers if direction == "LoF" else r.raises)} if direction in ("LoF", "GoF") else set()
     if direction in ("LoF", "GoF"):
-        # A drug recorded as acting on the gene's own protein the wrong way round would make the disease worse, so it is not offered through a signed path either.
-        worse = {r.item for r in records.get(gene, ()) if (r.lowers if direction == "LoF" else r.raises)}
         for protein, (steps, wanted, weakest) in sorted(_what_a_drug_must_do(gene, direction).items()):
             if protein in skip:
                 continue
@@ -162,6 +162,8 @@ def for_gene(gene: str) -> list[Candidate]:
     # The unsigned neighbourhood: strong interactions in experiments, one step or two, and whatever the drug does to the protein it does.
     for protein, closeness in _near_in_experiments(gene, skip).items():
         for item, specificity in pharm.targets().get(protein, ()):
+            if item in worse:
+                continue
             offer(Candidate(
                 gene=gene, track=library.DRUG, item=item, method=METHOD, grade="N3",
                 because=(f"{protein} binds {gene}, or a protein that binds {gene}, in experiments, and {pharm.name(item)} is recorded as acting on {protein}; "

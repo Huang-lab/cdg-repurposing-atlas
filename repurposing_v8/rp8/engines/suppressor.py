@@ -12,7 +12,8 @@ Raising an upstream activator for a gain of function, and lowering a driver for 
 **Direction is judged, and a drug that works the wrong way is not a lead.** A drug on a partner is wanted when it moves that partner the way the disease needs: raised for a loss of function, lowered for a gain.
 A drug that is recorded as acting on the gene's own protein the wrong way round is not offered, because it would make the disease worse. A gene whose direction depends on the variant gets nothing here.
 
-**Hubs say nothing.** A protein with more than forty partners in the experimental interaction network (`pharmacology.MAX_PARTNERS`), or more than thirty in the curated pathway, is a hub: its link to any one protein is a fact about hubs.
+**Hubs say nothing.** A regulator that acts on more than thirty proteins in the curated pathway (`pharmacology.MAX_DEGREE`) is a hub, and so is a protein with more than forty partners in the experimental interaction network
+(`pharmacology.MAX_PARTNERS`): its link to any one protein is a fact about hubs. The first test is for the regulators of the first grade, which come from the curated pathway, and the second for the partners of the others, which come from the experimental network.
 Pairs inside one complex are the business of `target`, and pairs of one gene family are the business of the backup grades of `relations.py`, so neither is taken again here.
 
 **The strongest thirty of each grade.** A gene can have hundreds of partners with a drug on one of them, and the thirty with the strongest evidence for each grade are kept, which is a rule of the method and not of the display.

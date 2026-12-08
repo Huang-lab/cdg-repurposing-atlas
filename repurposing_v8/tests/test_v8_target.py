@@ -144,6 +144,22 @@ def test_for_a_gain_of_function_the_driver_of_the_gene_is_a_neighbour_and_for_a_
 # One lead for one drug, at the best grade, in an order that does not depend on a dictionary
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
+def test_a_drug_that_works_the_wrong_way_on_the_genes_own_protein_is_not_offered_through_a_partner_or_a_neighbour(world):
+    """B blocks OWN itself, which is the wrong way round for a lost function. It also raises a partner of OWN and lowers a protein that OWN switches off, and both of those would make it a lead
+    for a gene it does not act on. For OWN, which it harms, it is neither."""
+    b = world.letters["B"]
+    world.complex("OWN", "PARTNER")
+    world.drug("PARTNER", b, "STABILISER")
+    world.edge("OWN", "DOWN", -1)
+    world.drug("DOWN", b, "BLOCKER")
+    assert b not in graded("OWN")
+    world.directions["OWN"] = "GoF"            # for a gain, blocking OWN is right, and the same drug is a lead at the first grade through its own protein
+    assert graded("OWN")[b] == "M1"
+    world.complex("LOF", "PARTNER")
+    world.edge("LOF", "DOWN", -1)
+    assert graded("LOF")[b] in ("M2", "M3"), "the same routes are open for a gene whose own protein the drug does not touch"
+
+
 def test_a_drug_found_by_two_routes_is_one_lead_at_the_more_direct_grade(world):
     a = world.letters["A"]
     world.drug("PARTNER", a, "STABILISER")
