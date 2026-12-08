@@ -247,11 +247,16 @@ def test_what_version_7_derived_is_copied_and_says_so():
     assert "atlas.json" in derived[0]["earlier_origin"]["derivation"]
 
 
-def test_what_was_fetched_is_the_structure_keys_the_genetic_rescue_table_and_the_matrix_tables_and_the_manifest_says_who_asked_for_what_and_how_much_came_back():
+# The tables that the answer list built after the freeze is made from, and the notice that one of its sources asks to be shipped with them.
+BLOCK_E_FETCHED = [f"block_e_sources/{name}" for name in ("MEDIC_NOTICE.md", "drugcentral_drugs.csv.gz", "drugcentral_indications.csv.gz", "hgnc.csv.gz", "medic_drugs.csv.gz", "medic_edges.csv.gz",
+                                                          "mondo_terms.csv.gz", "orphanet_genes.csv.gz", "orphanet_matches.csv.gz", "orphanet_metabolic.csv.gz")]
+
+
+def test_what_was_fetched_is_the_structure_keys_the_genetic_rescue_table_the_matrix_tables_and_the_tables_of_the_new_answer_list_and_the_manifest_says_who_asked_for_what_and_how_much_came_back():
     """A file that version 7 did not hold is fetched by a script that is kept, and the manifest says what it asked for, what answered, and where the script is."""
     fetched = {e["path"]: e for e in FILES if e["kind"] == "fetched"}
-    assert sorted(fetched) == ["library/catalogue_structure_keys.csv.gz", "model/metabolite_structure_keys.csv.gz", "networks/genetic_rescue.csv.gz",
-                               "networks/matrix_drug_entries.csv.gz", "networks/matrix_gene_disease.csv.gz", "networks/matrix_scores.csv.gz"]
+    assert sorted(fetched) == sorted(["library/catalogue_structure_keys.csv.gz", "model/metabolite_structure_keys.csv.gz", "networks/genetic_rescue.csv.gz",
+                                      "networks/matrix_drug_entries.csv.gz", "networks/matrix_gene_disease.csv.gz", "networks/matrix_scores.csv.gz", *BLOCK_E_FETCHED])
     for path, entry in fetched.items():
         origin = entry["origin"]
         assert origin["script"] == "scripts/fetch_v8_inputs.py", path
@@ -267,6 +272,10 @@ def test_what_was_fetched_is_the_structure_keys_the_genetic_rescue_table_and_the
             assert origin["url"].startswith("https://download.alliancegenome.org/"), path
             assert [item["url"].split("/")[4] for item in origin["read"]] == ["INTERACTION-GEN", "ORTHOLOGY-ALLIANCE"], f"{path}: the two files it was made from are recorded"
             assert all(item["bytes"] > 0 and len(item["sha256"]) == 64 for item in origin["read"]), path
+        elif path in BLOCK_E_FETCHED:
+            # Each is made of a dump, a release or an archive that is named by its address, its release and its licence, and each record names every file it was made of, with its size and its hash.
+            assert origin["licence"] and origin["release"] and origin["url"].startswith("https://"), path
+            assert origin["read"] and all(item["bytes"] > 0 and len(item["sha256"]) == 64 and item["url"].startswith("https://") for item in origin["read"]), path
         else:
             # The three tables of MATRIX are made of files that are pinned by commit or release, and each record names every file it was made of, with its size and its hash.
             assert path.startswith("networks/matrix_") and all(item["bytes"] > 0 and len(item["sha256"]) == 64 and item["url"].startswith("https://") for item in origin["read"]), path

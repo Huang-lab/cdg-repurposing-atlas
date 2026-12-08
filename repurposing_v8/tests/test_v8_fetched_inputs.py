@@ -6,6 +6,7 @@ since the keys were fetched shows up here and not as a gap in the look-alikes. T
 lines of its two files, each rule on the line that tests it.
 The MATRIX step is tested the same way: its places, the reading of its shards, the claims of Monarch and the routes from a drug to a catalogue entry on rows that are made up, the fetch of a large file (asked for
 again from where it stopped, and not read unless it is the file the address is known to give), and one whole run on made-up files whose tables were worked out by hand; then the pins, the records and the tables held here.
+The tables of the answer list built after the freeze have a file of tests of their own, which reads a dump of PostgreSQL that it writes itself.
 The script lives beside the packages and not in this one, so these checks are skipped where it is not (a copy of this package on its own).
 """
 from __future__ import annotations
@@ -130,8 +131,16 @@ def test_the_records_say_what_was_fetched_from_where_and_how_much_came_back(scri
     alliance = ("https://download.alliancegenome.org/", "Alliance of Genome Resources, genetic interactions and orthology")
     monarch = ("https://data.monarchinitiative.org/", "Monarch Initiative knowledge graph, causal gene-disease associations")
     everycure = ("https://huggingface.co/datasets/everycure/", "Every Cure MATRIX scores, drug list and disease list")
+    drugcentral = ("https://unmtid-dbs.net/download/DrugCentral/", "DrugCentral, University of New Mexico")
+    medic = ("https://data.monarchinitiative.org/medic/", "MeDIC, release 2.0.0, as the Monarch Initiative mirrors it")
+    orphadata = ("https://www.orphadata.com/data/xml/", "Orphadata, Orphanet (INSERM)")
+    mondo = ("https://github.com/monarch-initiative/mondo/releases/", "MONDO Disease Ontology, Monarch Initiative")
+    hgnc = ("https://storage.googleapis.com/public-download-files/hgnc/", "HGNC complete set")
+    in_the_folder_of_the_tables_of_the_answer_list = {f"{script.BLOCK_E_DIR}/{name}": where for name, where in {
+        "drugcentral_indications.csv.gz": drugcentral, "drugcentral_drugs.csv.gz": drugcentral, "medic_edges.csv.gz": medic, "medic_drugs.csv.gz": medic, "MEDIC_NOTICE.md": medic,
+        "orphanet_genes.csv.gz": orphadata, "orphanet_matches.csv.gz": orphadata, "orphanet_metabolic.csv.gz": orphadata, "mondo_terms.csv.gz": mondo, "hgnc.csv.gz": hgnc}.items()}
     from_where = {script.CATALOGUE_FILE: pubchem, script.METABOLITE_FILE: pubchem, script.RESCUE_FILE: alliance, script.MATRIX_GENE_DISEASE_FILE: monarch,
-                  script.MATRIX_DRUG_FILE: everycure, script.MATRIX_SCORE_FILE: everycure}
+                  script.MATRIX_DRUG_FILE: everycure, script.MATRIX_SCORE_FILE: everycure, **in_the_folder_of_the_tables_of_the_answer_list}
     records = {entry["path"]: entry for entry in script.read_records()}
     assert sorted(records) == sorted(from_where), "every file the script writes is recorded, and nothing else is"
     for path, entry in records.items():
@@ -171,7 +180,7 @@ def folders_of_its_own(script, tmp_path, monkeypatch):
     return inputs
 
 
-@pytest.mark.parametrize("what, name", [("structures", "structure keys"), ("rescue", "genetic rescue table"), ("matrix", "MATRIX tables")])
+@pytest.mark.parametrize("what, name", [("structures", "structure keys"), ("rescue", "genetic rescue table"), ("matrix", "MATRIX tables"), ("block_e", "tables of the answer list built after the freeze")])
 def test_the_check_passes_on_the_files_this_package_holds(script, capsys, what, name):
     assert script.check(what) == 0
     assert f"the fetched {name} are the files recorded" in capsys.readouterr().out

@@ -26,6 +26,365 @@
       }
     },
     {
+      "bytes": 5951,
+      "kind": "fetched",
+      "origin": {
+        "answered": 1,
+        "asked_for": 1,
+        "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "read": [
+          {
+            "bytes": 5951,
+            "sha256": "b039275789fe641e095d45e6d4565e50eae5ad3bee9e5ddd0d8592c2f3fb682c",
+            "url": "https://data.monarchinitiative.org/medic/v2.0.0/NOTICE.md"
+          }
+        ],
+        "release": "MeDIC 2.0.0 (made 2026-11-01)",
+        "retrieved": "2026-12-08",
+        "script": "scripts/fetch_v8_inputs.py",
+        "url": "https://data.monarchinitiative.org/medic/v2.0.0/NOTICE.md"
+      },
+      "path": "block_e_sources/MEDIC_NOTICE.md",
+      "role": "the notice that MeDIC asks to be shipped with its data: whose data it holds, what was done to it, and under what terms, which this package keeps beside the tables made from it",
+      "sha256": "b039275789fe641e095d45e6d4565e50eae5ad3bee9e5ddd0d8592c2f3fb682c",
+      "upstream": {
+        "record": "scripts/fetch_v8_inputs.py",
+        "release": "MeDIC 2.0.0 (made 2026-11-01)",
+        "retrieved": "2026-12-08",
+        "source": "MeDIC, release 2.0.0, as the Monarch Initiative mirrors it"
+      }
+    },
+    {
+      "bytes": 206706,
+      "kind": "fetched",
+      "origin": {
+        "answered": 5116,
+        "asked_for": 5116,
+        "checks": {
+          "identifiers of kind chebi": 5262,
+          "identifiers of kind chembl": 6854,
+          "identifiers of kind pubchem": 5051,
+          "of them that say indication": 12231,
+          "rows that say what a drug is indicated for, is contraindicated in or is used for off the label": 42515,
+          "structures": 5116
+        },
+        "licence": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/legalcode), which DrugCentral gives for its data; what is made from it is shared under the same licence",
+        "read": [
+          {
+            "bytes": 1378106682,
+            "sha256": "5afea88f6a1916f250c28c10ab988e7464ca6fd5ccf2c42f080600473de732dc",
+            "url": "https://unmtid-dbs.net/download/DrugCentral/2027/db_dump/Drugcentral_2026-09-25.pgdump"
+          }
+        ],
+        "release": "DrugCentral 2027, database dump of 2026-09-25 (database version 56, made 2026-09-02)",
+        "retrieved": "2026-12-08",
+        "script": "scripts/fetch_v8_inputs.py",
+        "url": "https://unmtid-dbs.net/download/DrugCentral/2027/db_dump/Drugcentral_2026-09-25.pgdump"
+      },
+      "path": "block_e_sources/drugcentral_drugs.csv.gz",
+      "role": "what each structure of DrugCentral is: its InChIKey, the structures it is a form of, the authorities that approved it, its ATC classes and its ChEMBL, PubChem and ChEBI identifiers, so that a drug is an entry of a catalogue only by an identifier that the two share",
+      "sha256": "fbeb1a6c5cb2a0b9f17a204d57bf19846d7ff1539c298592e403a3532f0fc9f3",
+      "upstream": {
+        "record": "scripts/fetch_v8_inputs.py",
+        "release": "DrugCentral 2027, database dump of 2026-09-25 (database version 56, made 2026-09-02)",
+        "retrieved": "2026-12-08",
+        "source": "DrugCentral, University of New Mexico"
+      }
+    },
+    {
+      "bytes": 572850,
+      "kind": "fetched",
+      "origin": {
+        "answered": 42515,
+        "asked_for": 42515,
+        "checks": {
+          "identifiers of kind chebi": 5262,
+          "identifiers of kind chembl": 6854,
+          "identifiers of kind pubchem": 5051,
+          "of them that say indication": 12231,
+          "rows that say what a drug is indicated for, is contraindicated in or is used for off the label": 42515,
+          "structures": 5116
+        },
+        "licence": "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/legalcode), which DrugCentral gives for its data; what is made from it is shared under the same licence",
+        "read": [
+          {
+            "bytes": 1378106682,
+            "sha256": "5afea88f6a1916f250c28c10ab988e7464ca6fd5ccf2c42f080600473de732dc",
+            "url": "https://unmtid-dbs.net/download/DrugCentral/2027/db_dump/Drugcentral_2026-09-25.pgdump"
+          }
+        ],
+        "release": "DrugCentral 2027, database dump of 2026-09-25 (database version 56, made 2026-09-02)",
+        "retrieved": "2026-12-08",
+        "script": "scripts/fetch_v8_inputs.py",
+        "url": "https://unmtid-dbs.net/download/DrugCentral/2027/db_dump/Drugcentral_2026-09-25.pgdump"
+      },
+      "path": "block_e_sources/drugcentral_indications.csv.gz",
+      "role": "what DrugCentral says each drug is indicated for, contraindicated in or used for off the label, by the disease and its UMLS and SNOMED CT identifiers, so that the builder of the answer list made after the freeze can read which diseases a drug is approved for",
+      "sha256": "95e5ce12ab80c0767cd2905632932f54b6db5646c7791efeffcc27f02c921c41",
+      "upstream": {
+        "record": "scripts/fetch_v8_inputs.py",
+        "release": "DrugCentral 2027, database dump of 2026-09-25 (database version 56, made 2026-09-02)",
+        "retrieved": "2026-12-08",
+        "source": "DrugCentral, University of New Mexico"
+      }
+    },
+    {
+      "bytes": 511792,
+      "kind": "fetched",
+      "origin": {
+        "answered": 45585,
+        "asked_for": 45585,
+        "checks": {
+          "approved genes": 45585,
+          "entries": 45585
+        },
+        "licence": "as HGNC states at https://www.genenames.org/about/license/",
+        "read": [
+          {
+            "bytes": 17062111,
+            "sha256": "93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f",
+            "url": "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/hgnc_complete_set_2026-12-01.txt"
+          }
+        ],
+        "release": "HGNC complete set, monthly archive of 2026-12-01",
+        "retrieved": "2026-12-08",
+        "script": "scripts/fetch_v8_inputs.py",
+        "url": "https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/hgnc_complete_set_2026-12-01.txt"
+      },
+      "path": "block_e_sources/hgnc.csv.gz",
+      "role": "the genes that HGNC approves, with the symbols each has had and the other names it goes by, so that a gene that was renamed is still the gene when the genes that a list names are left out",
+      "sha256": "beae25332c8d59f782824733826a6e01f05aef352a8ec8afb9bee990de71d529",
+      "upstream": {
+        "record": "scripts/fetch_v8_inputs.py",
+        "release": "HGNC complete set, monthly archive of 2026-12-01",
+        "retrieved": "2026-12-08",
+        "source": "HGNC complete set"
+      }
+    },
+    {
+      "bytes": 79310,
+      "kind": "fetched",
+      "origin": {
+        "answered": 4857,
+        "asked_for": 4857,
+        "checks": {
+          "distinct rows of edges": 22745,
+          "drugs": 4857,
+          "edges": 124571
+        },
+        "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) for the release, with attribution for the EMA, the PMDA, the CDSCO, Every Cure and Mondo; the data was edited; the notice MeDIC asks to be shipped is kept beside the tables",
+        "read": [
+          {
+            "bytes": 25052852,
+            "sha256": "38ca38b0b6904768e2d402025469e388f95074d2864a2effd484df5730c0ad78",
+            "url": "https://data.monarchinitiative.org/medic/v2.0.0/medic_nodes.jsonl"
+          },
+          {
+            "bytes": 5951,
+            "sha256": "b039275789fe641e095d45e6d4565e50eae5ad3bee9e5ddd0d8592c2f3fb682c",
+            "url": "https://data.monarchinitiative.org/medic/v2.0.0/NOTICE.md"
+          }
+        ],
+        "release": "MeDIC 2.0.0 (made 2026-11-01)",
+        "retrieved": "2026-12-08",
+        "script": "scripts/fetch_v8_inputs.py",
+        "url": "https://data.monarchinitiative.org/medic/v2.0.0/medic_nodes.jsonl"
+      },
+      "path": "block_e_sources/medic_drugs.csv.gz",
+      "role": "the drugs of MeDIC with the ChEMBL, PubChem and ChEBI identifiers they carry, so that a drug is an entry of a catalogue only by an identifier that the two share",
+      "sha256": "74cec6f20f8b486a6904390b5f77c82c236e322a8856d4e5a6f33d7e3e52289e",
+      "upstream": {
+        "record": "scripts/fetch_v8_inputs.py",
+        "release": "MeDIC 2.0.0 (made 2026-11-01)",
+        "retrieved": "2026-12-08",
+        "source": "MeDIC, release 2.0.0, as the Monarch Initiative mirrors it"
+      }
+    },
+    {
+      "bytes": 244699,
+      "kind": "fetched",
+      "origin": {
+        "answered": 22745,
+        "asked_for": 124571,
+        "checks": {
+          "distinct rows of edges": 22745,
+          "drugs": 4857,
+          "edges": 124571
+        },
+        "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/) for the release, with attribution for the EMA, the PMDA, the CDSCO, Every Cure and Mondo; the data was edited; the notice MeDIC asks to be shipped is kept beside the tables",
+        "read": [
+          {
+            "bytes": 25052852,
+            "sha256": "38ca38b0b6904768e2d402025469e388f95074d2864a2effd484df5730c0ad78",
+            "url": "https://data.monarchinitiative.org/medic/v2.0.0/medic_nodes.jsonl"
+          },
+          {
+            "bytes": 315331594,
+            "sha256": "ac6ca67acb6a4f583a31d2c8142bbbd891c88773191dce80a9beac68a780d3d8",
+            "url": "https://data.monarchinitiative.org/medic/v2.0.0/medic_edges.jsonl"
+          },
+          {
+            "bytes": 5951,
+            "sha256": "b039275789fe641e095d45e6d4565e50eae5ad3bee9e5ddd0d8592c2f3fb682c",
+            "url": "https://data.monarchinitiative.org/medic/v2.0.0/NOTICE.md"
+          }
+        ],
+        "release": "MeDIC 2.0.0 (made 2026-11-01)",
+        "retrieved": "2026-12-08",
+        "script": "scripts/fetch_v8_inputs.py",
+        "url": "https://data.monarchinitiative.org/medic/v2.0.0/medic_edges.jsonl"
+      },
+      "path": "block_e_sources/medic_edges.csv.gz",
+      "role": "every distinct combination of drug, relation, disease, reliability of the pair and flag that MeDIC read from the labels of the FDA, the EMA, the PMDA and the CDSCO, so that the builder of the answer list made after the freeze can read which diseases a drug is approved for",
+      "sha256": "aa65caee96257db7cab4aaa89da89632ae4fb1bbc2b09d75024a500c74bc3273",
+      "upstream": {
+        "record": "scripts/fetch_v8_inputs.py",
+        "release": "MeDIC 2.0.0 (made 2026-11-01)",
+        "retrieved": "2026-12-08",
+        "source": "MeDIC, release 2.0.0, as the Monarch Initiative mirrors it"
+      }
+    },
+    {
+      "bytes": 292670,
+      "kind": "fetched",
+      "origin": {
+        "answered": 23401,
+        "asked_for": 31828,
+        "checks": {
+          "genes that MONDO names by an identifier that is not HGNC's": 789,
+          "rows of kind germline_gene": 7002,
+          "rows of kind metabolic": 2050,
+          "rows of kind orphanet": 9076,
+          "rows of kind sctid": 9026,
+          "rows of kind umls": 21662,
+          "terms": 36102,
+          "terms that are an inborn error of metabolism": 2050,
+          "terms that are not obsolete": 31828
+        },
+        "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)",
+        "read": [
+          {
+            "bytes": 53435198,
+            "sha256": "925a531c463303ea2c00e00ba9c9b36a9651ffcea288134f0bc5c40ee50d65b9",
+            "url": "https://github.com/monarch-initiative/mondo/releases/download/v2026-12-01/mondo.obo"
+          }
+        ],
+        "release": "MONDO, releases/2026-12-01",
+        "retrieved": "2026-12-08",
+        "script": "scripts/fetch_v8_inputs.py",
+        "url": "https://github.com/monarch-initiative/mondo/releases/download/v2026-12-01/mondo.obo"
+      },
+      "path": "block_e_sources/mondo_terms.csv.gz",
+      "role": "the terms of MONDO that are not obsolete, with the UMLS, SNOMED CT and Orphanet identifiers each cites, the gene each says a germline mutation in causes it, and whether it is an inborn error of metabolism, so that a disease is joined to the genes that cause it",
+      "sha256": "a6a3ea2fae08763e2d2fd09fde9548a0dec5efa941b3c79fdfc518644e4d5ad7",
+      "upstream": {
+        "record": "scripts/fetch_v8_inputs.py",
+        "release": "MONDO, releases/2026-12-01",
+        "retrieved": "2026-12-08",
+        "source": "MONDO Disease Ontology, Monarch Initiative"
+      }
+    },
+    {
+      "bytes": 76041,
+      "kind": "fetched",
+      "origin": {
+        "answered": 8503,
+        "asked_for": 8503,
+        "checks": {
+          "associations": 8503,
+          "associations of a gene that has no HGNC identifier": 3
+        },
+        "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as the files of Orphadata Science state",
+        "read": [
+          {
+            "bytes": 22612034,
+            "sha256": "f1c039f78683beea7ca5b34d1c01c4ec98f80e8ca488eee69770074db1020e39",
+            "url": "https://www.orphadata.com/data/xml/en_product6.xml"
+          }
+        ],
+        "release": "Orphadata, products 1, 6 and 3_150, made 2026-06-23",
+        "retrieved": "2026-12-08",
+        "script": "scripts/fetch_v8_inputs.py",
+        "url": "https://www.orphadata.com/data/xml/en_product6.xml"
+      },
+      "path": "block_e_sources/orphanet_genes.csv.gz",
+      "role": "which gene Orphanet says is involved in which rare disorder, and in what way (the words Orphanet uses for it), by the HGNC identifier of the gene, so that a disease is joined to the genes that cause it",
+      "sha256": "f796c17eaa00e30902dbbd4c5e97c99541ec94d0bd704cae1fa0f999a1dd264c",
+      "upstream": {
+        "record": "scripts/fetch_v8_inputs.py",
+        "release": "Orphadata, products 1, 6 and 3_150, made 2026-06-23",
+        "retrieved": "2026-12-08",
+        "source": "Orphadata, Orphanet (INSERM)"
+      }
+    },
+    {
+      "bytes": 107208,
+      "kind": "fetched",
+      "origin": {
+        "answered": 19565,
+        "asked_for": 19565,
+        "checks": {
+          "exact references to MONDO": 9979,
+          "exact references to UMLS": 9586,
+          "references to MONDO": 9979,
+          "references to UMLS": 9586
+        },
+        "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as the files of Orphadata Science state",
+        "read": [
+          {
+            "bytes": 54026799,
+            "sha256": "df8d562a0c6011af36a74eb4000ce81ca7d723e8031010819fb71727c0962bbb",
+            "url": "https://www.orphadata.com/data/xml/en_product1.xml"
+          }
+        ],
+        "release": "Orphadata, products 1, 6 and 3_150, made 2026-06-23",
+        "retrieved": "2026-12-08",
+        "script": "scripts/fetch_v8_inputs.py",
+        "url": "https://www.orphadata.com/data/xml/en_product1.xml"
+      },
+      "path": "block_e_sources/orphanet_matches.csv.gz",
+      "role": "which disorder of Orphanet is exactly the same as which term of MONDO or which concept of UMLS, so that a disease that a source names by one of them is joined to the genes that cause it",
+      "sha256": "c99d813b8ca0078ac39611bca7ea4ad5135363e25ecc5aabe7a528bb8d74e1de",
+      "upstream": {
+        "record": "scripts/fetch_v8_inputs.py",
+        "release": "Orphadata, products 1, 6 and 3_150, made 2026-06-23",
+        "retrieved": "2026-12-08",
+        "source": "Orphadata, Orphanet (INSERM)"
+      }
+    },
+    {
+      "bytes": 2888,
+      "kind": "fetched",
+      "origin": {
+        "answered": 1132,
+        "asked_for": 1132,
+        "checks": {
+          "disorders": 1132
+        },
+        "licence": "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/), as the files of Orphadata Science state",
+        "read": [
+          {
+            "bytes": 909135,
+            "sha256": "8fee2d807f50ecbfa3c524d178011f8204a4a9b298ccd362c03844b6f29fca98",
+            "url": "https://www.orphadata.com/data/xml/en_product3_150.xml"
+          }
+        ],
+        "release": "Orphadata, products 1, 6 and 3_150, made 2026-06-23",
+        "retrieved": "2026-12-08",
+        "script": "scripts/fetch_v8_inputs.py",
+        "url": "https://www.orphadata.com/data/xml/en_product3_150.xml"
+      },
+      "path": "block_e_sources/orphanet_metabolic.csv.gz",
+      "role": "the disorders of the classification of rare inborn errors of metabolism of Orphanet, so that the answer list can say which of its diseases are one",
+      "sha256": "8df76075e5a620ab3ffb07461f2117d0b7f581ae916cdcbcfecaf7f14289df32",
+      "upstream": {
+        "record": "scripts/fetch_v8_inputs.py",
+        "release": "Orphadata, products 1, 6 and 3_150, made 2026-06-23",
+        "retrieved": "2026-12-08",
+        "source": "Orphadata, Orphanet (INSERM)"
+      }
+    },
+    {
       "bytes": 115432,
       "earlier_origin": {
         "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",

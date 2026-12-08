@@ -13,7 +13,8 @@ resources give it and never by its name, and a drug is joined to an entry of the
 **The rules**, each of them a constant of this module, and each of them said in `PROTOCOL.md`, which says the same thing in words:
 
 1. *A treatment* is, in DrugCentral, a row that says `indication`, of a drug with an approval of the FDA, the EMA or the PMDA, and with no ATC class among those that treat a symptom and not a disease; in MeDIC, an edge that says
-   `treats` of a disease that is coded in MONDO or UMLS, with the reliability of the pair HIGH and no flag on the assertion. Both are the source's own fields, chosen before any list was looked at.
+   `treats` of a disease that is coded in MONDO or UMLS, with the reliability of the pair HIGH and no flag on the assertion. A drug treats a symptom when DrugCentral gives it, or the structure it is a salt of, such a class,
+   and a drug of MeDIC, which has no classes of its own, is held to the classes of DrugCentral by the ChEMBL, PubChem and ChEBI identifiers that the two share. These are the sources' own fields, and they were chosen without looking at any pair of a gene and a drug.
 2. *A disease record* is the concept of DrugCentral, or the disease of MeDIC, with the treatments recorded for it. It is joined to its causal genes by Orphanet (the associations that say a germline mutation causes the disease,
    through the identifiers that Orphanet and MONDO map to each other exactly) and by MONDO (the genes its terms name as the material basis of the disease).
 3. *A disease with more genes than `MOST_GENES_IN_A_DISEASE` is left out*, whatever those genes are, counted before anything else is taken away: a disease with fifty causal genes is a family of diseases, and a treatment recorded
@@ -78,6 +79,18 @@ FILES = {
     "mondo": "mondo_terms.csv.gz",
     "hgnc": "hgnc.csv.gz",
 }
+# The columns of each table, in the order its file writes them (lists are joined by `;`). The script that fetches the sources writes exactly these, and a test holds the two together.
+TABLE_COLUMNS = {
+    "dc_indications": ("struct_id", "concept_id", "relationship", "concept", "umls_cui", "snomed_id"),
+    "dc_drugs": ("struct_id", "name", "inchikey", "parent_ids", "approvals", "atc_codes", "chembl_ids", "pubchem_cids", "chebi_ids"),
+    "medic_edges": ("drug", "predicate", "disease", "disease_name", "reliability", "flags"),
+    "medic_drugs": ("drug", "name", "chembl_ids", "pubchem_cids", "chebi_ids"),
+    "orphanet_genes": ("orpha", "association", "hgnc_id", "symbol"),
+    "orphanet_matches": ("orpha", "source", "reference"),
+    "orphanet_metabolic": ("orpha",),
+    "mondo": ("mondo_id", "kind", "value"),
+    "hgnc": ("hgnc_id", "symbol", "previous", "alias"),
+}
 COLUMNS = ("truth_id", "cluster_id", "gene", "disorder", "intervention", "therapeutic_id", "intervention_id", "label", "source", "resource", "disease_ids", "genes_in_the_disease")
 
 
@@ -87,25 +100,29 @@ COLUMNS = ("truth_id", "cluster_id", "gene", "disorder", "intervention", "therap
 
 @dataclass(frozen=True)
 class Tables:
-    """The nine tables of `inputs/block_e_sources/`, as rows. A test makes them by hand, small enough to work out on paper."""
+    """The nine tables of `inputs/block_e_sources/`, as rows, each a dict of the columns `TABLE_COLUMNS` names. A test makes them by hand, small enough to work out on paper."""
 
-    dc_indications: tuple[dict, ...] = ()      # struct_id, concept_id, relationship, concept, umls_cui, snomed_id
-    dc_drugs: tuple[dict, ...] = ()            # struct_id, name, inchikey, parent_ids, approvals, atc_codes, chembl_ids, pubchem_cids, chebi_ids (lists joined by ;)
-    medic_edges: tuple[dict, ...] = ()         # drug, predicate, disease, disease_name, reliability, flags
-    medic_drugs: tuple[dict, ...] = ()         # drug, name, chembl_ids, pubchem_cids, chebi_ids
-    orphanet_genes: tuple[dict, ...] = ()      # orpha, association, hgnc_id, symbol
-    orphanet_matches: tuple[dict, ...] = ()    # orpha, source, reference: the exact matches of Orphanet to MONDO and UMLS
-    orphanet_metabolic: tuple[dict, ...] = ()  # orpha: the disorders of the classification of rare inborn errors of metabolism
-    mondo: tuple[dict, ...] = ()               # mondo_id, kind (umls, sctid, orphanet, germline_gene, metabolic), value; the terms that are not obsolete
-    hgnc: tuple[dict, ...] = ()                # hgnc_id, symbol, previous, alias (lists joined by ;)
+    dc_indications: tuple[dict, ...] = ()      # what DrugCentral says a drug is indicated for, contraindicated in or used for off the label, by the identifiers of the disease
+    dc_drugs: tuple[dict, ...] = ()            # each structure of DrugCentral: its InChIKey, the structures it is a form of, its approvals, its ATC classes and its identifiers
+    medic_edges: tuple[dict, ...] = ()         # each distinct drug, relation, disease, reliability and flags that MeDIC holds
+    medic_drugs: tuple[dict, ...] = ()         # each drug of MeDIC with its identifiers
+    orphanet_genes: tuple[dict, ...] = ()      # each gene that Orphanet says is involved in a disorder, and in what way (an HGNC identifier, empty where Orphanet gives none)
+    orphanet_matches: tuple[dict, ...] = ()    # the exact matches of Orphanet to MONDO and UMLS
+    orphanet_metabolic: tuple[dict, ...] = ()  # the disorders of the classification of rare inborn errors of metabolism
+    mondo: tuple[dict, ...] = ()               # the terms that are not obsolete, with the identifiers they cite (kind: umls, sctid, orphanet), the genes they name (germline_gene) and whether they are metabolic
+    hgnc: tuple[dict, ...] = ()                # the genes HGNC approves, with the symbols each has had and its other names
 
 
 def read_tables(folder: Path | None = None) -> Tables:
+    """The nine tables. A file with other columns than `TABLE_COLUMNS` says, or the same in another order, is not read: a column is read by its name, and a table that another version of the script wrote would read as empty cells."""
     folder = paths.BLOCK_E_SOURCES if folder is None else folder
     found = {}
     for name, file in FILES.items():
         with gzip.open(folder / file, "rt", encoding="utf-8", newline="") as handle:
-            found[name] = tuple(csv.DictReader(handle))
+            reader = csv.DictReader(handle)
+            if tuple(reader.fieldnames or ()) != TABLE_COLUMNS[name]:
+                raise ValueError(f"{file} has the columns {', '.join(reader.fieldnames or ()) or 'none'}, and the builder reads {', '.join(TABLE_COLUMNS[name])}")
+            found[name] = tuple(reader)
     return Tables(**found)
 
 
@@ -322,6 +339,26 @@ class Index:
         return found
 
 
+class Symptomatic:
+    """The drugs that treat a symptom and not a disease, as the ATC classes of DrugCentral say.
+    A structure does when it has a class that treats a symptom, or is a salt of a structure that has one, because what a salt is used for is what its parent is used for.
+    It is not the other way round: an ion is the parent of salts that are used for different things, and the use of one of them says nothing of the others.
+    A drug of another source does when it shares a ChEMBL, a PubChem or a ChEBI identifier with such a structure, so that a source with no classes of its own is held to the classes of DrugCentral and is not a way round them.
+    A drug that DrugCentral has no class for is not left out, because nothing says that it treats a symptom."""
+
+    def __init__(self, drugs: Iterable[dict]):
+        rows = {row["struct_id"]: row for row in drugs}
+        own = {struct_id for struct_id, row in rows.items() if any(code.startswith(SYMPTOMATIC_ATC) for code in _split(row["atc_codes"]))}
+        self.structures = frozenset(struct_id for struct_id, row in rows.items() if struct_id in own or any(parent in own for parent in _split(row["parent_ids"])))
+        self.identifiers = {kind: frozenset(ident for struct_id in self.structures for ident in _split(rows[struct_id][column])) for kind, column in (("chembl", "chembl_ids"), ("pubchem", "pubchem_cids"), ("chebi", "chebi_ids"))}
+
+    def structure(self, struct_id: str) -> bool:
+        return struct_id in self.structures
+
+    def drug(self, chembl: Iterable[str] = (), pubchem: Iterable[str] = (), chebi: Iterable[str] = ()) -> bool:
+        return any(ident in self.identifiers[kind] for kind, idents in (("chembl", chembl), ("pubchem", pubchem), ("chebi", chebi)) for ident in idents)
+
+
 @dataclass
 class Record:
     """A disease of a source, with the entries of the catalogues that the source says treat it."""
@@ -344,6 +381,7 @@ class Record:
 def drugcentral_records(tables: Tables, index: Index, steps: dict[str, int]) -> dict[str, Record]:
     """The treatments of DrugCentral that rule 1 keeps, by the concept they treat."""
     drugs = {row["struct_id"]: row for row in tables.dc_drugs}
+    symptomatic = Symptomatic(tables.dc_drugs)
 
     def reached(struct_id: str) -> set[Entry]:
         found: set[Entry] = set()
@@ -362,9 +400,9 @@ def drugcentral_records(tables: Tables, index: Index, steps: dict[str, int]) -> 
         if drug is None or not set(_split(drug["approvals"])) & set(APPROVED_BY):
             continue
         steps["of a drug approved by the FDA, the EMA or the PMDA"] += 1
-        if any(code.startswith(SYMPTOMATIC_ATC) for code in _split(drug["atc_codes"])):
+        if symptomatic.structure(row["struct_id"]):
             continue
-        steps["of a drug with no ATC class that treats a symptom"] += 1
+        steps["of a drug with no ATC class that treats a symptom, and that is not a salt of one that has"] += 1
         record = records.setdefault(row["concept_id"], Record(resources.DRUGCENTRAL, row["concept_id"], row["concept"]))
         if row["umls_cui"]:
             record.keys.add(f"UMLS:{row['umls_cui']}")
@@ -378,6 +416,7 @@ def drugcentral_records(tables: Tables, index: Index, steps: dict[str, int]) -> 
 def medic_records(tables: Tables, index: Index, steps: dict[str, int]) -> dict[str, Record]:
     """The treatments of MeDIC that rule 1 keeps, by the disease they treat."""
     drugs = {row["drug"]: row for row in tables.medic_drugs}
+    symptomatic = Symptomatic(tables.dc_drugs)
     records: dict[str, Record] = {}
     for row in tables.medic_edges:
         if row["predicate"] != TREATS:
@@ -389,10 +428,13 @@ def medic_records(tables: Tables, index: Index, steps: dict[str, int]) -> dict[s
         if row["reliability"] != RELIABLE or row["flags"]:
             continue
         steps["with the reliability of the pair HIGH and no flag"] += 1
+        drug = drugs.get(row["drug"])
+        if drug and symptomatic.drug(_split(drug["chembl_ids"]), _split(drug["pubchem_cids"]), _split(drug["chebi_ids"])):
+            continue
+        steps["of a drug that DrugCentral does not class as one that treats a symptom"] += 1
         record = records.setdefault(row["disease"], Record(resources.MEDIC, row["disease"], row["disease_name"] or row["disease"]))
         record.keys.add(row["disease"])
         record.drugs.add(row["drug"])
-        drug = drugs.get(row["drug"])
         if drug:
             record.entries |= index.reach(_split(drug["chembl_ids"]), _split(drug["pubchem_cids"]), _split(drug["chebi_ids"]))
     return records
@@ -504,7 +546,7 @@ def report_of(rows: list[dict], tracks: list[tuple[str, str]], together: dict[st
             "This file holds counts and the hash of every source, and no pair of a gene and a drug."
         ),
         "rules": {
-            "most_genes_in_a_disease": MOST_GENES_IN_A_DISEASE, "approved_by": list(APPROVED_BY), "no_atc_class_among": list(SYMPTOMATIC_ATC),
+            "most_genes_in_a_disease": MOST_GENES_IN_A_DISEASE, "approved_by": list(APPROVED_BY), "no_atc_class_among": list(SYMPTOMATIC_ATC), "atc_classes_hold_for": [resources.DRUGCENTRAL, resources.MEDIC],
             "medic_reliability": RELIABLE, "causal_associations": list(CAUSAL_ASSOCIATIONS), "label": LABEL,
         },
         "left_out": {

@@ -40,13 +40,24 @@ taken from regulatory authorities: the run stops unless the two pages of the doc
 which is what the first statement predicts. Every file is pinned by the commit or the release that holds it and by the size and the hash that the service states for it, and a file that is not exactly that one stops the
 run and is not read. The files are large (3.75 GB together), are kept in a work folder and not in the repository, and a file that stops half-way is asked for again from where it stopped.
 
+**block_e**: the tables that the answer list built after the freeze is made from (`rp8/benchmark/block_e.py`). Two sources say, for a drug, which diseases it is approved for: DrugCentral (what its curators read from drug labels,
+in the database dump of 25 September 2026) and MeDIC (what a model read from the labels of four regulators, release 2.0.0 of November 2026). Two resources say which gene causes which disease, Orphanet (three of its products, made in June 2026)
+and MONDO (the release of 1 December 2026), and HGNC (its monthly archive of 1 December 2026) names the genes. **Nothing is chosen here.** Each of the nine tables holds what its source says, in the columns the builder reads: every row of
+what DrugCentral says a drug is indicated for, contraindicated in or used for off the label, and every structure it lists with its identifiers, approvals and classes; every distinct drug, relation, disease, reliability and flag of MeDIC, and every
+drug it lists with its identifiers; every association of a gene with a disorder in Orphanet, of whatever kind, the matches of Orphanet to MONDO and UMLS that it says are exact, and the disorders of its classification of inborn errors of metabolism;
+every term of MONDO that is not obsolete with the identifiers it cites and the genes it names; and the genes HGNC approves with the symbols each has had. The rules that decide what a treatment is, which disease is a family of diseases and which gene
+is left out belong to the builder and were frozen with the methods; none of them is applied here. The large files are kept in a work folder and not in the repository, each is pinned by its size and its hash, and a file that is not exactly that one
+stops the run and is not read: the files of Orphadata are the ones the service holds now and are not versioned, so a newer release stops the run too. The notice that MeDIC asks to be shipped with its data is kept beside the tables.
+
 usage, from the repository root:
     python3 -I scripts/fetch_v8_inputs.py structures                fetch, write the two files and their records
     python3 -I scripts/fetch_v8_inputs.py rescue --work FOLDER      fetch the two Alliance files into FOLDER, write the table and its record
     python3 -I scripts/fetch_v8_inputs.py matrix --work FOLDER      fetch the files of MATRIX, Monarch and ChEBI into FOLDER, write the three tables and their records
+    python3 -I scripts/fetch_v8_inputs.py block_e --work FOLDER     fetch the files of DrugCentral, MeDIC, Orphadata, MONDO and HGNC into FOLDER, write the nine tables, the notice of MeDIC and their records
     python3 -I scripts/fetch_v8_inputs.py structures --check        write nothing; say whether the files are the ones recorded
     python3 -I scripts/fetch_v8_inputs.py rescue --check
     python3 -I scripts/fetch_v8_inputs.py matrix --check
+    python3 -I scripts/fetch_v8_inputs.py block_e --check
 """
 from __future__ import annotations
 
@@ -166,7 +177,7 @@ SCORES_COUNTED = ("rows read", "rows with no Every Cure drug", "rows of a drug o
 MONARCH_COUNTED = ("rows read", "rows that say a gene causes a disease", "of them for a gene of this package", "genes of the file that are not in this package",
                    "pairs of a gene and a disease", "of them for a disease with no list of drugs")
 THE_FILES = {"structures": (CATALOGUE_FILE, METABOLITE_FILE), "rescue": (RESCUE_FILE,), "matrix": (MATRIX_GENE_DISEASE_FILE, MATRIX_DRUG_FILE, MATRIX_SCORE_FILE)}
-THE_NAMES = {"structures": "structure keys", "rescue": "genetic rescue table", "matrix": "MATRIX tables"}
+THE_NAMES = {"structures": "structure keys", "rescue": "genetic rescue table", "matrix": "MATRIX tables", "block_e": "tables of the answer list built after the freeze"}
 RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}resource"
 SBML = "{http://www.sbml.org/sbml/level3/version1/core}"
 
@@ -255,14 +266,16 @@ def fetch_metabolites(session: requests.Session, cids: list[str]) -> list[list[s
 
 
 def record_of(path: str, data: bytes, role: str, url: str, today: str, asked: int, found: int,
-              source: str = "PubChem, 2D structure keys", release: str = PUBCHEM_RELEASE, read: list[dict] | None = None, checks: dict[str, int] | None = None) -> dict:
+              source: str = "PubChem, 2D structure keys", release: str = PUBCHEM_RELEASE, read: list[dict] | None = None, checks: dict[str, int] | None = None, licence: str | None = None) -> dict:
     """What the manifest of the inputs keeps about one fetched file. `read` lists the files of the source that a derived table was made from, each with its address, size and hash,
-    and `checks` what was counted in them that a reader would want to see before trusting the table."""
+    `checks` what was counted in them that a reader would want to see before trusting the table, and `licence` the terms the source gives its data under, where the table is a copy or a rearrangement of it."""
     origin = {"url": url, "retrieved": today, "release": release, "asked_for": asked, "answered": found, "script": "scripts/fetch_v8_inputs.py"}
     if read:
         origin["read"] = read
     if checks:
         origin["checks"] = checks
+    if licence:
+        origin["licence"] = licence
     return {
         "path": path,
         "kind": "fetched",
@@ -828,6 +841,561 @@ def matrix(work: Path) -> int:
     return 0
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# block_e: the tables the answer list built after the freeze is made from
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+BLOCK_E_DIR = "block_e_sources"
+DRUGCENTRAL_DUMP = "Drugcentral_2026-09-25.pgdump"
+MEDIC_BASE = "https://data.monarchinitiative.org/medic/v2.0.0"
+ORPHADATA_BASE = "https://www.orphadata.com/data/xml"
+HGNC_FILE = "hgnc_complete_set_2026-12-01.txt"
+MEDIC_NODES, MEDIC_EDGES, MEDIC_NOTICE = "medic_nodes.jsonl", "medic_edges.jsonl", "MEDIC_NOTICE.md"
+ORPHA_GENES, ORPHA_ALIGNMENTS, ORPHA_METABOLIC = "en_product6.xml", "en_product1.xml", "en_product3_150.xml"
+MONDO_FILE = "mondo.obo"
+# What each address is known to give, as its size and hash. The files of Orphadata are the ones the service holds now and are not versioned, so a newer release stops the run instead of being read.
+BLOCK_E_FETCH = {
+    DRUGCENTRAL_DUMP: (f"https://unmtid-dbs.net/download/DrugCentral/2027/db_dump/{DRUGCENTRAL_DUMP}", 1378106682, "5afea88f6a1916f250c28c10ab988e7464ca6fd5ccf2c42f080600473de732dc"),
+    MEDIC_NODES: (f"{MEDIC_BASE}/medic_nodes.jsonl", 25052852, "38ca38b0b6904768e2d402025469e388f95074d2864a2effd484df5730c0ad78"),
+    MEDIC_EDGES: (f"{MEDIC_BASE}/medic_edges.jsonl", 315331594, "ac6ca67acb6a4f583a31d2c8142bbbd891c88773191dce80a9beac68a780d3d8"),
+    MEDIC_NOTICE: (f"{MEDIC_BASE}/NOTICE.md", 5951, "b039275789fe641e095d45e6d4565e50eae5ad3bee9e5ddd0d8592c2f3fb682c"),
+    ORPHA_GENES: (f"{ORPHADATA_BASE}/{ORPHA_GENES}", 22612034, "f1c039f78683beea7ca5b34d1c01c4ec98f80e8ca488eee69770074db1020e39"),
+    ORPHA_ALIGNMENTS: (f"{ORPHADATA_BASE}/{ORPHA_ALIGNMENTS}", 54026799, "df8d562a0c6011af36a74eb4000ce81ca7d723e8031010819fb71727c0962bbb"),
+    ORPHA_METABOLIC: (f"{ORPHADATA_BASE}/{ORPHA_METABOLIC}", 909135, "8fee2d807f50ecbfa3c524d178011f8204a4a9b298ccd362c03844b6f29fca98"),
+    MONDO_FILE: ("https://github.com/monarch-initiative/mondo/releases/download/v2026-12-01/mondo.obo", 53435198, "925a531c463303ea2c00e00ba9c9b36a9651ffcea288134f0bc5c40ee50d65b9"),
+    HGNC_FILE: (f"https://storage.googleapis.com/public-download-files/hgnc/archive/archive/monthly/tsv/{HGNC_FILE}", 17062111, "93072525b78fe9af096a1ce20faf94aaa2f82344ee45bf690bd7111cf8937d6f"),
+}
+MONDO_DATA_VERSION = "releases/2026-12-01"
+METABOLIC_ROOT = "MONDO:0019052"     # inborn error of metabolism: this term and every term below it
+THE_TABLES = {
+    "drugcentral_indications.csv.gz": ["struct_id", "concept_id", "relationship", "concept", "umls_cui", "snomed_id"],
+    "drugcentral_drugs.csv.gz": ["struct_id", "name", "inchikey", "parent_ids", "approvals", "atc_codes", "chembl_ids", "pubchem_cids", "chebi_ids"],
+    "medic_edges.csv.gz": ["drug", "predicate", "disease", "disease_name", "reliability", "flags"],
+    "medic_drugs.csv.gz": ["drug", "name", "chembl_ids", "pubchem_cids", "chebi_ids"],
+    "orphanet_genes.csv.gz": ["orpha", "association", "hgnc_id", "symbol"],
+    "orphanet_matches.csv.gz": ["orpha", "source", "reference"],
+    "orphanet_metabolic.csv.gz": ["orpha"],
+    "mondo_terms.csv.gz": ["mondo_id", "kind", "value"],
+    "hgnc.csv.gz": ["hgnc_id", "symbol", "previous", "alias"],
+}
+BLOCK_E_FILES = (*(f"{BLOCK_E_DIR}/{name}" for name in THE_TABLES), f"{BLOCK_E_DIR}/{MEDIC_NOTICE}")
+LARGEST_FILE = 4_800_000      # the size a file may have to be kept in the repository, as the package says it
+
+
+def number_first(text: str) -> tuple[int, int, str]:
+    """A number sorts as a number and anything else after them, so that a table is in the same order whatever order its source gave it in."""
+    return (0, int(text), "") if text.isdigit() else (1, 0, text)
+
+
+# What a dump of PostgreSQL in its custom format holds: a header, a table of contents, and then the data of each table in blocks that are compressed, in the order of the table of contents when the dump was
+# not written to a file that can be searched, which is the case of this one. No database is needed to read it, and nothing is run.
+class DumpReader:
+    """The integers, the strings and the offsets of that format, in the size the header of the dump says it writes them."""
+
+    def __init__(self, handle):
+        self.handle = handle
+        self.int_size = self.offset_size = 0
+
+    def byte(self) -> int:
+        raw = self.handle.read(1)
+        if not raw:
+            raise EOFError("the dump ends where more was expected")
+        return raw[0]
+
+    def int(self) -> int:
+        negative = self.byte()
+        value = 0
+        for place in range(self.int_size):
+            value |= self.byte() << (8 * place)
+        return -value if negative else value
+
+    def string(self) -> str | None:
+        length = self.int()
+        if length < 0:
+            return None
+        return self.handle.read(length).decode("utf-8")
+
+    def offset(self) -> tuple[int, int]:
+        flag = self.byte()
+        value = 0
+        for place in range(self.offset_size):
+            value |= self.byte() << (8 * place)
+        return flag, value
+
+
+def read_dump_header(handle) -> tuple[DumpReader, dict, list[dict]]:
+    """The header of the dump and its table of contents."""
+    reader = DumpReader(handle)
+    if handle.read(5) != b"PGDMP":
+        raise SystemExit("this is not a dump of PostgreSQL in the custom format")
+    version = (reader.byte(), reader.byte(), reader.byte())
+    reader.int_size, reader.offset_size, kind = reader.byte(), reader.byte(), reader.byte()
+    if kind != 1 or not (1, 15, 0) <= version <= (1, 16, 0):
+        raise SystemExit(f"this reader knows the custom format of versions 1.15 and 1.16 of the archive, which PostgreSQL 16 and 17 write, and this dump is version {version[0]}.{version[1]} of kind {kind}")
+    compression = reader.byte()
+    if compression not in (0, 1):
+        raise SystemExit("the blocks of this dump are compressed in a way this reader does not know (it reads none and gzip)")
+    for _ in range(7):
+        reader.int()                    # when the dump was made
+    header = {"version": version, "compression": compression, "database": reader.string(), "server": reader.string(), "pg_dump": reader.string()}
+    toc = []
+    for _ in range(reader.int()):
+        entry = {"id": reader.int()}
+        reader.int()                    # whether the entry has a dumper
+        for name in ("table_oid", "oid", "tag", "desc"):
+            entry[name] = reader.string()
+        entry["section"] = reader.int()
+        for name in ("definition", "drop", "copy", "namespace", "tablespace", "table_access_method"):
+            entry[name] = reader.string()
+        if version >= (1, 16, 0):
+            reader.int()                # the kind of relation
+        entry["owner"], _with_oids = reader.string(), reader.string()
+        while reader.string() is not None:
+            pass                        # the entries this one depends on
+        entry["offset"] = reader.offset()
+        toc.append(entry)
+    return reader, header, toc
+
+
+COPY_ESCAPES = {"b": "\b", "f": "\f", "n": "\n", "r": "\r", "t": "\t", "v": "\v", "\\": "\\"}
+
+
+def copy_value(text: str) -> str:
+    """One value of the text format that a dump writes a table in: a null is empty, and what was written as an escape is the character it stands for."""
+    if text == "\\N":
+        return ""
+    if "\\" not in text:
+        return text
+    return re.sub(r"\\(.)", lambda found: COPY_ESCAPES.get(found.group(1), found.group(0)), text)
+
+
+def dump_tables(path: Path, wanted: dict[str, tuple[str, ...]]) -> tuple[dict[str, list[dict[str, str]]], dict]:
+    """The rows of the tables asked for, each as the columns asked for, read from the dump without running a database. A table that is not in the dump, or a row that has not the columns its table has, stops the run."""
+    import zlib
+
+    found: dict[str, list[dict[str, str]]] = {}
+    with open(path, "rb") as handle:
+        reader, header, toc = read_dump_header(handle)
+        by_id = {entry["id"]: entry for entry in toc}
+        columns = {}
+        for entry in toc:
+            if entry["desc"] == "TABLE DATA" and entry["namespace"] == "public" and entry["tag"] in wanted:
+                names = re.search(r"\((.*)\)", entry["copy"] or "")
+                columns[entry["id"]] = [name.strip() for name in names.group(1).split(",")] if names else []
+        while True:
+            block = handle.read(1)
+            if not block or block[0] != 1:      # a block of data is a 1; the others hold large objects, which this dump has none of
+                break
+            entry = by_id.get(reader.int())
+            if entry is None or entry["id"] not in columns:
+                while True:
+                    size = reader.int()
+                    if size == 0:
+                        break
+                    handle.seek(size, 1)
+                continue
+            names = columns[entry["id"]]
+            missing = [name for name in wanted[entry["tag"]] if name not in names]
+            if missing:
+                raise SystemExit(f"the table {entry['tag']} of the dump has no column {', '.join(missing)}")
+            keep = [(name, names.index(name)) for name in wanted[entry["tag"]]]
+            rows: list[dict[str, str]] = []
+            raw = b""
+            inflate = zlib.decompressobj() if header["compression"] else None
+            chunks_done = ended = False
+            while not chunks_done:
+                size = reader.int()
+                if size == 0:
+                    chunks_done = True
+                    chunk = inflate.flush() if inflate else b""
+                else:
+                    chunk = handle.read(size)
+                    chunk = inflate.decompress(chunk) if inflate else chunk
+                raw += chunk
+                *lines, raw = raw.split(b"\n")
+                for line in lines:
+                    if ended:
+                        if line:
+                            raise SystemExit(f"the data of {entry['tag']} goes on after its end marker")
+                    elif line == b"\\.":
+                        ended = True        # the marker that ends the rows of a table, which a dump follows with empty lines
+                    else:
+                        values = line.decode("utf-8").split("\t")
+                        if len(values) != len(names):
+                            raise SystemExit(f"a row of {entry['tag']} has {len(values)} values and the table has {len(names)} columns")
+                        rows.append({name: copy_value(values[place]) for name, place in keep})
+            if not ended or raw:
+                raise SystemExit(f"the data of {entry['tag']} does not end where the dump says it does")
+            found[entry["tag"]] = rows
+    missing_tables = sorted(set(wanted) - set(found))
+    if missing_tables:
+        raise SystemExit(f"the dump has no table {', '.join(missing_tables)}")
+    return found, header
+
+
+DUMP_TABLES = {
+    "structures": ("id", "name", "inchikey"),
+    "approval": ("struct_id", "type"),
+    "struct2atc": ("struct_id", "atc_code"),
+    "struct2parent": ("struct_id", "parent_id"),
+    "identifier": ("identifier", "id_type", "struct_id"),
+    "omop_relationship": ("struct_id", "concept_id", "relationship_name", "concept_name", "umls_cui", "snomed_conceptid"),
+    "dbversion": ("version", "dtime"),
+}
+DRUGCENTRAL_IDENTIFIERS = {"ChEMBL_ID": "chembl", "PUBCHEM_CID": "pubchem", "CHEBI": "chebi"}
+
+
+def drugcentral_tables(tables: dict[str, list[dict[str, str]]]) -> tuple[list[list[str]], list[list[str]], dict[str, int]]:
+    """The two tables of DrugCentral: what each drug is said to be indicated for, and what each drug is (its identifiers, its approvals, its classes and the structures it is a form of).
+    Nothing is chosen here: a row that says contraindication, or of a drug that nobody approved, is kept, and the builder of the answer list is what decides, by rules that were frozen."""
+    indications = sorted({(row["struct_id"], row["concept_id"], row["relationship_name"], row["concept_name"], row["umls_cui"].strip(), row["snomed_conceptid"].strip()) for row in tables["omop_relationship"]},
+                         key=lambda row: (number_first(row[0]), number_first(row[1]), row[2:]))
+    identifiers: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    counts: dict[str, int] = defaultdict(int)
+    structures = {row["id"] for row in tables["structures"]}
+    for row in tables["identifier"]:
+        kind = DRUGCENTRAL_IDENTIFIERS.get(row["id_type"])
+        value = row["identifier"].strip()
+        if not kind or not value:
+            continue
+        if row["struct_id"] not in structures:
+            counts["identifiers of a structure that the dump does not list"] += 1
+            continue
+        if kind == "chebi" and not value.startswith("CHEBI:"):
+            value = "CHEBI:" + value
+        identifiers[row["struct_id"]][kind].add(value)
+        counts[f"identifiers of kind {kind}"] += 1
+    approvals: dict[str, set[str]] = defaultdict(set)
+    for row in tables["approval"]:
+        if row["type"]:
+            approvals[row["struct_id"]].add(row["type"])
+    classes: dict[str, set[str]] = defaultdict(set)
+    for row in tables["struct2atc"]:
+        if row["atc_code"]:
+            classes[row["struct_id"]].add(row["atc_code"])
+    parents: dict[str, set[str]] = defaultdict(set)
+    for row in tables["struct2parent"]:
+        if row["parent_id"]:
+            parents[row["struct_id"]].add(row["parent_id"])
+    for name in ("chembl", "pubchem", "chebi"):
+        counts.setdefault(f"identifiers of kind {name}", 0)
+    drugs = []
+    for row in sorted(tables["structures"], key=lambda row: number_first(row["id"])):
+        have = identifiers.get(row["id"], {})
+        drugs.append([row["id"], row["name"], row["inchikey"], ";".join(sorted(parents.get(row["id"], ()), key=number_first)), ";".join(sorted(approvals.get(row["id"], ()))),
+                      ";".join(sorted(classes.get(row["id"], ()))), ";".join(sorted(have.get("chembl", ()))), ";".join(sorted(have.get("pubchem", ()), key=number_first)),
+                      ";".join(sorted(have.get("chebi", ()), key=lambda text: number_first(text.removeprefix("CHEBI:"))))])
+    counts["structures"] = len(drugs)
+    counts["rows that say what a drug is indicated for, is contraindicated in or is used for off the label"] = len(indications)
+    counts["of them that say indication"] = sum(1 for row in indications if row[2] == "indication")
+    return [list(row) for row in indications], drugs, dict(counts)
+
+
+def medic_tables(nodes, edges) -> tuple[list[list[str]], list[list[str]], dict[str, int]]:
+    """The two tables of MeDIC: the drugs, with the identifiers they carry, and every edge with its disease, its reliability and the flags put on it. Which edge is a treatment is the builder's rule."""
+    names: dict[str, str] = {}
+    drugs: list[list[str]] = []
+    counts: dict[str, int] = defaultdict(int)
+    for line in nodes:
+        node = json.loads(line)
+        categories = node.get("category") or []
+        categories = [categories] if isinstance(categories, str) else categories
+        names[node["id"]] = node.get("name") or ""
+        if not {"biolink:Drug", "biolink:ChemicalEntity"} & set(categories):
+            continue
+        by_kind: dict[str, set[str]] = {"CHEMBL.COMPOUND": set(), "PUBCHEM.COMPOUND": set(), "CHEBI": set()}
+        for reference in [node["id"], *(node.get("xref") or [])]:
+            prefix, _, rest = reference.partition(":")
+            if prefix in by_kind:
+                # a cross-reference may hold several identifiers joined by commas (the other records of the same drug: a salt, an older record), and each of them is an identifier of the drug
+                by_kind[prefix].update(item if prefix != "CHEBI" else f"CHEBI:{item}" for item in (part.strip() for part in rest.split(",")) if item)
+        drugs.append([node["id"], node.get("name") or "", ";".join(sorted(by_kind["CHEMBL.COMPOUND"])), ";".join(sorted(by_kind["PUBCHEM.COMPOUND"], key=number_first)),
+                      ";".join(sorted(by_kind["CHEBI"], key=lambda text: number_first(text.removeprefix("CHEBI:"))))])
+        counts["drugs"] += 1
+    rows = set()
+    for line in edges:
+        edge = json.loads(line)
+        flags = edge.get("medic_assertion_flags") or []
+        flags = [flags] if isinstance(flags, str) else flags
+        rows.add((edge["subject"], edge["predicate"], edge["object"], names.get(edge["object"], ""), edge.get("medic_pair_reliability") or "", ";".join(sorted(flags))))
+        counts["edges"] += 1
+    counts["distinct rows of edges"] = len(rows)
+    return sorted(([list(row) for row in rows])), sorted(drugs, key=lambda row: row[0]), dict(counts)
+
+
+def hgnc_identifier(reference: str) -> str:
+    """The identifier of a gene as HGNC writes it, from a reference that may or may not carry the prefix. A reference that is not a number after it stops the run."""
+    number = (reference or "").strip().removeprefix("HGNC:")
+    if not number.isdigit():
+        raise SystemExit(f"a gene reference that is not an HGNC number: {reference!r}")
+    return f"HGNC:{number}"
+
+
+def gene_reference(target: str) -> str:
+    """A gene that a term of MONDO names, as an HGNC identifier where HGNC is who identifies it (identifiers.org writes it as a link), and as the reference it was given where another does, such as NCBI Gene.
+    A gene that HGNC does not identify cannot be told from a gene that a list names, and the builder of the answer list leaves out a disease that holds one."""
+    reference = target.removeprefix("http://identifiers.org/").replace("/", ":", 1)
+    kind, _, number = reference.partition(":")
+    return hgnc_identifier(number) if kind.lower() == "hgnc" else reference
+
+
+def orphanet_disorders(source):
+    """Every disorder of a file of Orphadata, one at a time, and the date the file says it was made."""
+    date = ""
+    for event, element in ET.iterparse(source, events=("start", "end")):
+        if event == "start":
+            if not date and element.tag == "JDBOR":
+                date = element.get("date", "")
+            continue
+        if element.tag == "Disorder":
+            yield date, element
+            element.clear()
+
+
+def orphanet_genes_table(source) -> tuple[list[list[str]], dict[str, int], str]:
+    """Which gene is said to be involved in which disorder, and how (the words Orphanet uses for it): every association is kept, and the builder reads the ones that say a germline mutation causes the disease."""
+    rows, counts, date = set(), defaultdict(int), ""
+    for date, disorder in orphanet_disorders(source):
+        orpha = disorder.findtext("OrphaCode") or ""
+        for association in disorder.findall("DisorderGeneAssociationList/DisorderGeneAssociation"):
+            gene = association.find("Gene")
+            references = [ref.findtext("Reference") for ref in gene.findall("ExternalReferenceList/ExternalReference") if ref.findtext("Source") == "HGNC"]
+            identifiers = {hgnc_identifier(reference) for reference in references}
+            counts["associations"] += 1
+            if len(identifiers) > 1:
+                raise SystemExit(f"Orphanet gives the gene {gene.findtext('Symbol')} of the disorder {orpha} more than one HGNC identifier ({', '.join(references)}), and which of them is the gene is not for this script to say")
+            if not identifiers:
+                counts["associations of a gene that has no HGNC identifier"] += 1
+            rows.add((orpha, association.findtext("DisorderGeneAssociationType/Name") or "", next(iter(identifiers), ""), gene.findtext("Symbol") or ""))
+    return sorted(rows, key=lambda row: (number_first(row[0]), row[1:])), dict(counts), date
+
+
+def orphanet_matches_table(source) -> tuple[list[list[str]], dict[str, int], str]:
+    """Which disorder of Orphanet is the same as which term of MONDO or which concept of UMLS: only the references that Orphanet says are exact (its relation begins with E)."""
+    rows, counts, date = set(), defaultdict(int), ""
+    for date, disorder in orphanet_disorders(source):
+        orpha = disorder.findtext("OrphaCode") or ""
+        for reference in disorder.findall("ExternalReferenceList/ExternalReference"):
+            kind = reference.findtext("Source")
+            if kind not in ("MONDO", "UMLS"):
+                continue
+            counts[f"references to {kind}"] += 1
+            if (reference.findtext("DisorderMappingRelation/Name") or "").split(" ")[0] != "E":
+                continue
+            value = (reference.findtext("Reference") or "").strip()
+            rows.add((orpha, kind, f"MONDO:{value.removeprefix('MONDO:')}" if kind == "MONDO" else value))
+            counts[f"exact references to {kind}"] += 1
+    return sorted(rows, key=lambda row: (number_first(row[0]), row[1:])), dict(counts), date
+
+
+def orphanet_metabolic_table(source) -> tuple[list[list[str]], dict[str, int], str]:
+    """The disorders of the classification of rare inborn errors of metabolism, at every depth of it."""
+    codes, date = set(), ""
+    for date, disorder in orphanet_disorders(source):
+        if disorder.findtext("OrphaCode"):
+            codes.add(disorder.findtext("OrphaCode"))
+    return [[code] for code in sorted(codes, key=number_first)], {"disorders": len(codes)}, date
+
+
+def mondo_terms_table(lines) -> tuple[list[list[str]], dict[str, int], str]:
+    """The terms of MONDO that are not obsolete, with the identifiers they cite (UMLS, SNOMED CT, Orphanet), the genes they say a germline mutation in causes them, and whether they are an inborn error of metabolism
+    (the term of that name or any term below it)."""
+    terms: dict[str, dict] = {}
+    current: dict | None = None
+    data_version = ""
+    for raw in lines:
+        line = raw.rstrip("\n")
+        if line.startswith("["):
+            current = {"id": "", "obsolete": False, "is_a": [], "xref": [], "genes": []} if line == "[Term]" else None
+            continue
+        if current is None:
+            if line.startswith("data-version:"):
+                data_version = line.partition(": ")[2].strip()
+            continue
+        if not line:
+            if current["id"]:
+                terms[current["id"]] = current
+            current = None
+            continue
+        key, _, value = line.partition(": ")
+        if key == "id":
+            current["id"] = value
+        elif key == "is_obsolete" and value == "true":
+            current["obsolete"] = True
+        elif key == "is_a":
+            current["is_a"].append(value.split(" ")[0])
+        elif key == "xref":
+            current["xref"].append(value.split(" ")[0])
+        elif key == "relationship":
+            relation, _, target = value.partition(" ")
+            if relation == "has_material_basis_in_germline_mutation_in":
+                current["genes"].append(gene_reference(target.split(" ")[0]))
+    if current is not None and current["id"]:
+        terms[current["id"]] = current
+    live = {name: term for name, term in terms.items() if name.startswith("MONDO:") and not term["obsolete"]}
+    below: dict[str, set[str]] = defaultdict(set)
+    for name, term in live.items():
+        for parent in term["is_a"]:
+            below[parent].add(name)
+    if METABOLIC_ROOT not in live:
+        raise SystemExit(f"MONDO has no term {METABOLIC_ROOT} (inborn error of metabolism) that is not obsolete, so the terms below it cannot be found and nothing was written")
+    metabolic, stack = set(), [METABOLIC_ROOT]
+    while stack:
+        name = stack.pop()
+        if name not in metabolic:
+            metabolic.add(name)
+            stack.extend(below.get(name, ()))
+    kinds = {"UMLS:": "umls", "SCTID:": "sctid", "Orphanet:": "orphanet"}
+    rows, counts = set(), defaultdict(int)
+    for name, term in live.items():
+        for reference in term["xref"]:
+            for prefix, kind in kinds.items():
+                if reference.startswith(prefix):
+                    rows.add((name, kind, reference[len(prefix):]))
+        for gene in term["genes"]:
+            rows.add((name, "germline_gene", gene))
+        if name in metabolic:
+            rows.add((name, "metabolic", "1"))
+    counts["genes that MONDO names by an identifier that is not HGNC's"] = sum(1 for row in rows if row[1] == "germline_gene" and not row[2].startswith("HGNC:"))
+    counts["terms"] = len([name for name in terms if name.startswith("MONDO:")])
+    counts["terms that are not obsolete"] = len(live)
+    counts["terms that are an inborn error of metabolism"] = len(metabolic)
+    for kind in (*kinds.values(), "germline_gene", "metabolic"):
+        counts[f"rows of kind {kind}"] = sum(1 for row in rows if row[1] == kind)
+    return sorted(([list(row) for row in rows]), key=lambda row: (number_first(row[0].removeprefix("MONDO:")), row[1:])), dict(counts), data_version
+
+
+def hgnc_table(lines) -> tuple[list[list[str]], dict[str, int]]:
+    """The genes that HGNC approves, with the symbols each has had and the other names it goes by, so that a gene that was renamed is still the gene."""
+    reader = csv.DictReader(lines, delimiter="\t")
+    rows, counts = [], defaultdict(int)
+    for row in reader:
+        counts["entries"] += 1
+        if row["status"] != "Approved":
+            continue
+        previous, alias = [[name for name in row[column].split("|") if name] for column in ("prev_symbol", "alias_symbol")]
+        for name in (row["symbol"], *previous, *alias):
+            if ";" in name:
+                raise SystemExit(f"the symbol {name!r} holds the character that separates the symbols of a gene in this table")
+        rows.append([row["hgnc_id"], row["symbol"], ";".join(previous), ";".join(alias)])
+    counts["approved genes"] = len(rows)
+    return sorted(rows, key=lambda row: number_first(row[0].removeprefix("HGNC:"))), dict(counts)
+
+
+# What each table is for, where it came from and under what licence. The text of a licence is the source's own and is not restated here.
+CC_BY = "CC BY 4.0 (https://creativecommons.org/licenses/by/4.0/)"
+BLOCK_E_ABOUT = {
+    "drugcentral_indications.csv.gz": (
+        "what DrugCentral says each drug is indicated for, contraindicated in or used for off the label, by the disease and its UMLS and SNOMED CT identifiers, so that the builder of the answer list made after the freeze "
+        "can read which diseases a drug is approved for", "DrugCentral, University of New Mexico",
+        "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/legalcode), which DrugCentral gives for its data; what is made from it is shared under the same licence"),
+    "drugcentral_drugs.csv.gz": (
+        "what each structure of DrugCentral is: its InChIKey, the structures it is a form of, the authorities that approved it, its ATC classes and its ChEMBL, PubChem and ChEBI identifiers, "
+        "so that a drug is an entry of a catalogue only by an identifier that the two share", "DrugCentral, University of New Mexico",
+        "CC BY-SA 4.0 (https://creativecommons.org/licenses/by-sa/4.0/legalcode), which DrugCentral gives for its data; what is made from it is shared under the same licence"),
+    "medic_edges.csv.gz": (
+        "every distinct combination of drug, relation, disease, reliability of the pair and flag that MeDIC read from the labels of the FDA, the EMA, the PMDA and the CDSCO, so that the builder of the answer list "
+        "made after the freeze can read which diseases a drug is approved for", "MeDIC, release 2.0.0, as the Monarch Initiative mirrors it",
+        f"{CC_BY} for the release, with attribution for the EMA, the PMDA, the CDSCO, Every Cure and Mondo; the data was edited; the notice MeDIC asks to be shipped is kept beside the tables"),
+    "medic_drugs.csv.gz": (
+        "the drugs of MeDIC with the ChEMBL, PubChem and ChEBI identifiers they carry, so that a drug is an entry of a catalogue only by an identifier that the two share", "MeDIC, release 2.0.0, as the Monarch Initiative mirrors it",
+        f"{CC_BY} for the release, with attribution for the EMA, the PMDA, the CDSCO, Every Cure and Mondo; the data was edited; the notice MeDIC asks to be shipped is kept beside the tables"),
+    "orphanet_genes.csv.gz": (
+        "which gene Orphanet says is involved in which rare disorder, and in what way (the words Orphanet uses for it), by the HGNC identifier of the gene, so that a disease is joined to the genes that cause it",
+        "Orphadata, Orphanet (INSERM)", f"{CC_BY}, as the files of Orphadata Science state"),
+    "orphanet_matches.csv.gz": (
+        "which disorder of Orphanet is exactly the same as which term of MONDO or which concept of UMLS, so that a disease that a source names by one of them is joined to the genes that cause it",
+        "Orphadata, Orphanet (INSERM)", f"{CC_BY}, as the files of Orphadata Science state"),
+    "orphanet_metabolic.csv.gz": (
+        "the disorders of the classification of rare inborn errors of metabolism of Orphanet, so that the answer list can say which of its diseases are one", "Orphadata, Orphanet (INSERM)", f"{CC_BY}, as the files of Orphadata Science state"),
+    "mondo_terms.csv.gz": (
+        "the terms of MONDO that are not obsolete, with the UMLS, SNOMED CT and Orphanet identifiers each cites, the gene each says a germline mutation in causes it, and whether it is an inborn error of metabolism, "
+        "so that a disease is joined to the genes that cause it", "MONDO Disease Ontology, Monarch Initiative", CC_BY),
+    "hgnc.csv.gz": (
+        "the genes that HGNC approves, with the symbols each has had and the other names it goes by, so that a gene that was renamed is still the gene when the genes that a list names are left out",
+        "HGNC complete set", "as HGNC states at https://www.genenames.org/about/license/"),
+}
+
+
+def block_e(work: Path) -> int:
+    import requests     # only a fetch needs it, so that `--check` runs with nothing installed
+
+    today = datetime.date.today().isoformat()
+    session = requests.Session()
+    session.headers["User-Agent"] = CLIENT
+    work.mkdir(parents=True, exist_ok=True)
+    read = {name: download(session, url, work / name, expect=(size, sha)) for name, (url, size, sha) in BLOCK_E_FETCH.items()}
+
+    def source(*names: str) -> list[dict]:
+        return [{**read[name], "url": BLOCK_E_FETCH[name][0]} for name in names]
+
+    dump, _header = dump_tables(work / DRUGCENTRAL_DUMP, DUMP_TABLES)
+    if not dump["dbversion"]:
+        raise SystemExit("the dump of DrugCentral says nothing about the version of its database, so nothing was written")
+    version = max(dump["dbversion"], key=lambda row: int(row["version"]))
+    indications, drugs, from_drugcentral = drugcentral_tables(dump)
+    print(f"DrugCentral: {len(dump['structures']):,} structures, {len(indications):,} rows of what a drug is indicated for or not", flush=True)
+    with open(work / MEDIC_NODES, encoding="utf-8") as nodes, open(work / MEDIC_EDGES, encoding="utf-8") as edges:
+        medic_edges, medic_drugs, from_medic = medic_tables(nodes, edges)
+    print(f"MeDIC: {from_medic['edges']:,} edges, {len(medic_edges):,} distinct, and {len(medic_drugs):,} drugs", flush=True)
+    genes, from_genes, made = orphanet_genes_table(work / ORPHA_GENES)
+    matches, from_matches, made_too = orphanet_matches_table(work / ORPHA_ALIGNMENTS)
+    metabolic, from_metabolic, made_three = orphanet_metabolic_table(work / ORPHA_METABOLIC)
+    if not made[:10] == made_too[:10] == made_three[:10] or not made:
+        raise SystemExit(f"the three files of Orphadata say they were made on {made!r}, {made_too!r} and {made_three!r}: they are not one release, so nothing was written")
+    with open(work / MONDO_FILE, encoding="utf-8") as handle:
+        terms, from_mondo, data_version = mondo_terms_table(handle)
+    if data_version != MONDO_DATA_VERSION:
+        raise SystemExit(f"{MONDO_FILE} says it is {data_version or 'nothing'} and the address gives {MONDO_DATA_VERSION}: it is not the file that address gives, so nothing was written")
+    with open(work / HGNC_FILE, encoding="utf-8", newline="") as handle:
+        hgnc, from_hgnc = hgnc_table(handle)
+    print(f"Orphanet: {len(genes):,} associations of a gene with a disorder, {len(matches):,} exact matches, {len(metabolic):,} disorders of inborn errors of metabolism; "
+          f"MONDO: {len(terms):,} rows of {from_mondo['terms that are not obsolete']:,} terms; HGNC: {len(hgnc):,} genes", flush=True)
+
+    release = {
+        "drugcentral": f"DrugCentral 2027, database dump of 2026-09-25 (database version {version['version']}, made {version['dtime'][:10]})",
+        "medic": "MeDIC 2.0.0 (made 2026-11-01)", "orphanet": f"Orphadata, products 1, 6 and 3_150, made {made[:10]}", "mondo": f"MONDO, {MONDO_DATA_VERSION}", "hgnc": "HGNC complete set, monthly archive of 2026-12-01",
+    }
+    files = {
+        "drugcentral_indications.csv.gz": (indications, BLOCK_E_FETCH[DRUGCENTRAL_DUMP][0], len(dump["omop_relationship"]), release["drugcentral"], source(DRUGCENTRAL_DUMP), from_drugcentral),
+        "drugcentral_drugs.csv.gz": (drugs, BLOCK_E_FETCH[DRUGCENTRAL_DUMP][0], len(dump["structures"]), release["drugcentral"], source(DRUGCENTRAL_DUMP), from_drugcentral),
+        "medic_edges.csv.gz": (medic_edges, BLOCK_E_FETCH[MEDIC_EDGES][0], from_medic["edges"], release["medic"], source(MEDIC_NODES, MEDIC_EDGES, MEDIC_NOTICE), from_medic),
+        "medic_drugs.csv.gz": (medic_drugs, BLOCK_E_FETCH[MEDIC_NODES][0], from_medic["drugs"], release["medic"], source(MEDIC_NODES, MEDIC_NOTICE), from_medic),
+        "orphanet_genes.csv.gz": (genes, BLOCK_E_FETCH[ORPHA_GENES][0], from_genes["associations"], release["orphanet"], source(ORPHA_GENES), from_genes),
+        "orphanet_matches.csv.gz": (matches, BLOCK_E_FETCH[ORPHA_ALIGNMENTS][0], from_matches["references to MONDO"] + from_matches["references to UMLS"], release["orphanet"], source(ORPHA_ALIGNMENTS), from_matches),
+        "orphanet_metabolic.csv.gz": (metabolic, BLOCK_E_FETCH[ORPHA_METABOLIC][0], from_metabolic["disorders"], release["orphanet"], source(ORPHA_METABOLIC), from_metabolic),
+        "mondo_terms.csv.gz": (terms, BLOCK_E_FETCH[MONDO_FILE][0], from_mondo["terms that are not obsolete"], release["mondo"], source(MONDO_FILE), from_mondo),
+        "hgnc.csv.gz": (hgnc, BLOCK_E_FETCH[HGNC_FILE][0], from_hgnc["entries"], release["hgnc"], source(HGNC_FILE), from_hgnc),
+    }
+    assert list(files) == list(THE_TABLES) == list(BLOCK_E_ABOUT)
+    written = []
+    for name, (rows, url, asked, edition, read_from, checks) in files.items():
+        data = table(THE_TABLES[name], rows)
+        found = len({row[0] for row in rows}) if name == "mondo_terms.csv.gz" else len(rows)     # a term of MONDO has a row for each thing it cites, and it is the terms that were asked for and that answered
+        if len(data) > LARGEST_FILE:
+            raise SystemExit(f"{name} is {len(data):,} bytes, which is more than a file kept in the repository may be ({LARGEST_FILE:,}); it would have to be written in parts")
+        role, upstream, licence = BLOCK_E_ABOUT[name]
+        written.append((f"{BLOCK_E_DIR}/{name}", data, record_of(f"{BLOCK_E_DIR}/{name}", data, role, url, today, asked, found, source=upstream, release=edition, read=read_from, checks=checks, licence=licence)))
+    notice = (work / MEDIC_NOTICE).read_bytes()
+    notice_path = f"{BLOCK_E_DIR}/{MEDIC_NOTICE}"
+    written.append((notice_path, notice, record_of(
+        notice_path, notice, "the notice that MeDIC asks to be shipped with its data: whose data it holds, what was done to it, and under what terms, which this package keeps beside the tables made from it",
+        BLOCK_E_FETCH[MEDIC_NOTICE][0], today, 1, 1, source="MeDIC, release 2.0.0, as the Monarch Initiative mirrors it", release=release["medic"], read=source(MEDIC_NOTICE), licence=CC_BY)))
+    for path, data, _record in written:
+        target = INPUTS / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        print(f"wrote inputs/{path}: {len(data):,} bytes")
+    names = {path for path, _data, _record in written}
+    others = [entry for entry in read_records() if entry["path"] not in names]
+    RECORDS.write_text(json.dumps(sorted(others + [record for _path, _data, record in written], key=lambda entry: entry["path"]), indent=2, sort_keys=True, ensure_ascii=True) + "\n", encoding="utf-8")
+    print(f"recorded in scripts/{RECORDS.name}; now run: python3 -I scripts/vendor_v8_inputs.py")
+    return 0
+
+
+THE_FILES["block_e"] = BLOCK_E_FILES
+
+
 def read_records() -> list[dict]:
     return json.loads(RECORDS.read_text(encoding="utf-8")) if RECORDS.is_file() else []
 
@@ -849,7 +1417,7 @@ def check(what: str) -> int:
             problems.append(f"the manifest of the inputs does not agree with scripts/{RECORDS.name} about inputs/{path}: run python3 -I scripts/vendor_v8_inputs.py")
     for line in problems:
         print(line)
-    print(f"the fetched {THE_NAMES[what]} are the files recorded" if not problems else f"run: python3 -I scripts/fetch_v8_inputs.py {what}")
+    print(f"the fetched {THE_NAMES[what]} are the files recorded" if not problems else f"run: python3 -I scripts/fetch_v8_inputs.py {what}{'' if what == 'structures' else ' --work FOLDER'}")
     return 1 if problems else 0
 
 
@@ -857,14 +1425,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("what", choices=sorted(THE_FILES))
     ap.add_argument("--check", action="store_true", help="write nothing; say whether the files are the ones recorded")
-    ap.add_argument("--work", type=Path, help="rescue and matrix: the folder the large files of the source are kept in, outside the repository")
+    ap.add_argument("--work", type=Path, help="rescue, matrix and block_e: the folder the large files of the source are kept in, outside the repository")
     args = ap.parse_args(argv)
     if args.check:
         return check(args.what)
-    if args.what in ("rescue", "matrix"):
+    if args.what in ("rescue", "matrix", "block_e"):
         if args.work is None:
             ap.error(f"{args.what} needs --work, a folder outside the repository for the large files")
-        return (rescue if args.what == "rescue" else matrix)(args.work)
+        return {"rescue": rescue, "matrix": matrix, "block_e": block_e}[args.what](args.work)
     return structures()
 
 

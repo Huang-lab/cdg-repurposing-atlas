@@ -6,6 +6,8 @@ and read the list the builder makes back through the same reader the scorer uses
 """
 from __future__ import annotations
 
+import csv
+import gzip
 import json
 import re
 from collections import defaultdict
@@ -96,15 +98,17 @@ DRUGCENTRAL_INDICATIONS = (
     indication("S1", "C10", umls="C0000010"),           # reaches a gene only through the exact match of Orphanet to UMLS
 )
 MEDIC_DRUGS = (
-    {"drug": "D1", "name": "d1", "chembl_ids": "CHEMBL2", "pubchem_cids": "", "chebi_ids": ""},
+    {"drug": "D1", "name": "d1", "chembl_ids": "", "pubchem_cids": "", "chebi_ids": "CHEBI:2"},
     {"drug": "D2", "name": "d2", "chembl_ids": "", "pubchem_cids": "11", "chebi_ids": ""},
     {"drug": "D3", "name": "d3", "chembl_ids": "CHEMBL404", "pubchem_cids": "", "chebi_ids": ""},
+    {"drug": "D4", "name": "d4", "chembl_ids": "CHEMBL2", "pubchem_cids": "", "chebi_ids": ""},         # the ChEMBL identifier of S2, which treats a symptom, so that DrugCentral says what D4 is
 )
 MEDIC_EDGES = (
     edge("D1", "MONDO:2"), edge("D2", "MONDO:2"),
     edge("D1", "MONDO:3", reliability="LOW"), edge("D1", "MONDO:4", flags="polarity_unverified"), edge("D1", "HP:1"), edge("D1", "MONDO:5", predicate="biolink:contraindicated_in"),
     edge("D3", "MONDO:6"),
     edge("D2", "UMLS:C0000001"), edge("D1", "UMLS:C0000001"),
+    edge("D4", "MONDO:7"),                                                                              # the only drug of a disease that reaches a gene, and a drug that treats a symptom
 )
 ORPHANET_GENES = (
     association("100", "HGNC:2", "GENEB"), association("100", "HGNC:3", "GENEC", NOT_CAUSAL), association("100", "HGNC:99", "ONLYORPHA", CAUSAL_LOF),
@@ -119,6 +123,7 @@ MONDO = (
     term("MONDO:50", "umls", "C0000005"), *(term("MONDO:50", "germline_gene", f"HGNC:{20 + n}") for n in range(1, 7)),
     term("MONDO:60", "umls", "C0000006"), term("MONDO:60", "germline_gene", "HGNC:5"), term("MONDO:60", "germline_gene", "HGNC:8"),
     term("MONDO:70", "umls", "C0000007"),
+    term("MONDO:7", "germline_gene", "HGNC:6"),
     term("MONDO:80", "umls", "C0000008"), term("MONDO:80", "germline_gene", "HGNC:10"),
     term("MONDO:90", "umls", "C0000009"), *(term("MONDO:90", "germline_gene", f"HGNC:{20 + n}") for n in range(1, 6)),
 )
@@ -161,7 +166,7 @@ def counted(function, tables, entries=ENTRIES):
 
 def test_a_drugcentral_treatment_is_an_indication_of_an_approved_drug_with_no_class_that_treats_a_symptom():
     records, steps = counted(block_e.drugcentral_records, TABLES)
-    assert steps == {"indication rows": 12, "of a drug approved by the FDA, the EMA or the PMDA": 11, "of a drug with no ATC class that treats a symptom": 10}, (
+    assert steps == {"indication rows": 12, "of a drug approved by the FDA, the EMA or the PMDA": 11, "of a drug with no ATC class that treats a symptom, and that is not a salt of one that has": 10}, (
         "13 rows, less the contraindication; less the drug no authority approved; less the drug of an antiepileptic class")
     assert sorted(records) == ["C1", "C10", "C2", "C3", "C4", "C5", "C6", "C7", "C8", "C9"]
     assert records["C1"].drugs == {"S1"}, "the other two rows of the disease are a drug that is not approved and a drug that treats a symptom, and neither is kept"
@@ -221,6 +226,90 @@ def test_a_drug_of_medic_reaches_an_entry_by_each_of_the_identifiers_it_has():
     assert {disease: {entry.entry_id for entry in record.entries} for disease, record in records.items()} == {"MONDO:A": {"T2"}, "MONDO:B": {"T1"}, "MONDO:C": {"N1"}, "MONDO:D": set()}
 
 
+def structures_that_treat_a_symptom() -> tuple[dict, ...]:
+    """P is an antiepileptic with a salt, S, that has no class of its own, and T is a salt of Q and of P. Q has no class, and a salt, C, that is a laxative. N is a vitamin. The identifiers of each are told apart by the number, and P has two of one kind."""
+    return (
+        drug("P", atc="N03AX09", chembl="CHEMBL10;CHEMBL12", pubchem="10", chebi="CHEBI:10"),
+        drug("S", parent="P", chembl="CHEMBL11", pubchem="11", chebi="CHEBI:11"),
+        drug("T", parent="Q;P", chembl="CHEMBL50", pubchem="50", chebi="CHEBI:50"),
+        drug("Q", chembl="CHEMBL20", pubchem="20", chebi="CHEBI:20"),
+        drug("C", atc="A06AD11", parent="Q", chembl="CHEMBL21", pubchem="21", chebi="CHEBI:21"),
+        drug("N", atc="A11CC05", chembl="CHEMBL30", pubchem="30", chebi="CHEBI:30"),
+    )
+
+
+def test_a_structure_treats_a_symptom_when_it_has_a_class_that_does_or_is_a_salt_of_a_structure_that_has_and_not_when_one_of_its_salts_has():
+    symptomatic = block_e.Symptomatic(structures_that_treat_a_symptom())
+    assert [symptomatic.structure(name) for name in ("P", "S", "T", "Q", "C", "N", "GHOST")] == [True, True, True, False, True, False, False], (
+        "P by its class and S by its parent, and T by the second of its two; Q is the parent of a salt that is used for a symptom, and an ion is the parent of salts that are used for different things, so Q is not; N has a class that treats a disease")
+    assert block_e.Symptomatic(()).structure("P") is False and block_e.Symptomatic(()).drug(["CHEMBL10"], ["10"], ["CHEBI:10"]) is False
+
+
+def test_a_salt_of_a_structure_that_treats_a_symptom_is_left_out_with_it_and_the_parent_of_a_salt_that_does_is_not():
+    tables = Tables(dc_indications=tuple(indication(name, f"X{name}") for name in "PSTQCN"), dc_drugs=structures_that_treat_a_symptom())
+    records, steps = counted(block_e.drugcentral_records, tables)
+    assert sorted(records) == ["XN", "XQ"], "P and C by their classes, S and T by the class of a parent"
+    assert steps["of a drug with no ATC class that treats a symptom, and that is not a salt of one that has"] == 2
+
+
+@pytest.mark.parametrize("column, value", [
+    ("chembl_ids", "CHEMBL10"), ("chembl_ids", "CHEMBL12"), ("pubchem_cids", "10"), ("chebi_ids", "CHEBI:10"),            # the structure that has the class, by each of its two ChEMBL identifiers
+    ("chembl_ids", "CHEMBL99;CHEMBL12"), ("chembl_ids", "CHEMBL12;CHEMBL99"),                 # a drug that has two, one of them the structure's
+    ("chembl_ids", "CHEMBL50"), ("pubchem_cids", "50"), ("chebi_ids", "CHEBI:50"),            # a salt of two structures, one of which has the class
+    ("chembl_ids", "CHEMBL11"), ("pubchem_cids", "11"), ("chebi_ids", "CHEBI:11"),            # a salt of it
+    ("chembl_ids", "CHEMBL21"), ("pubchem_cids", "21"), ("chebi_ids", "CHEBI:21"),            # a salt that has a class of its own
+])
+def test_a_drug_of_medic_that_shares_any_one_identifier_with_a_structure_that_treats_a_symptom_is_left_out(column, value):
+    drugs = ({"drug": "M", "name": "m", "chembl_ids": "", "pubchem_cids": "", "chebi_ids": "", column: value},)
+    tables = Tables(medic_edges=(edge("M", "MONDO:1"),), medic_drugs=drugs, dc_drugs=structures_that_treat_a_symptom())
+    records, steps = counted(block_e.medic_records, tables)
+    assert records == {} and steps["with the reliability of the pair HIGH and no flag"] == 1 and "of a drug that DrugCentral does not class as one that treats a symptom" not in steps
+
+
+@pytest.mark.parametrize("chembl, pubchem, chebi", [
+    ("CHEMBL20", "", ""), ("", "20", ""), ("", "", "CHEBI:20"),                                # Q, whose salt treats a symptom
+    ("CHEMBL30", "30", "CHEBI:30"),                                                            # a vitamin
+    ("CHEMBL99", "99", "CHEBI:99"), ("", "", ""),                                              # a drug that DrugCentral does not list, and one with no identifier
+])
+def test_a_drug_of_medic_that_shares_no_identifier_with_a_structure_that_treats_a_symptom_is_kept(chembl, pubchem, chebi):
+    drugs = ({"drug": "M", "name": "m", "chembl_ids": chembl, "pubchem_cids": pubchem, "chebi_ids": chebi},)
+    tables = Tables(medic_edges=(edge("M", "MONDO:1"),), medic_drugs=drugs, dc_drugs=structures_that_treat_a_symptom())
+    records, steps = counted(block_e.medic_records, tables)
+    assert sorted(records) == ["MONDO:1"] and steps["of a drug that DrugCentral does not class as one that treats a symptom"] == 1
+
+
+def test_an_identifier_is_one_of_its_own_kind_and_never_one_of_another():
+    drugs = ({"drug": "M", "name": "m", "chembl_ids": "CHEBI:10", "pubchem_cids": "CHEMBL10", "chebi_ids": "10"},
+             {"drug": "K", "name": "k", "chembl_ids": "10", "pubchem_cids": "CHEBI:10", "chebi_ids": "CHEMBL10"})
+    tables = Tables(medic_edges=(edge("M", "MONDO:1"), edge("K", "MONDO:2")), medic_drugs=drugs, dc_drugs=structures_that_treat_a_symptom())
+    assert sorted(counted(block_e.medic_records, tables)[0]) == ["MONDO:1", "MONDO:2"], "the PubChem number of a drug is not its ChEMBL identifier, whatever the characters"
+
+
+def test_a_drug_of_medic_with_one_identifier_of_a_structure_that_treats_a_symptom_and_one_of_another_is_left_out():
+    drugs = ({"drug": "M", "name": "m", "chembl_ids": "CHEMBL20", "pubchem_cids": "10", "chebi_ids": "CHEBI:30"},)
+    tables = Tables(medic_edges=(edge("M", "MONDO:1"),), medic_drugs=drugs, dc_drugs=structures_that_treat_a_symptom())
+    assert counted(block_e.medic_records, tables)[0] == {}, "any one of the identifiers is enough"
+
+
+def test_a_disease_of_medic_whose_only_drugs_treat_a_symptom_is_no_record_and_one_with_another_drug_keeps_that_one():
+    drugs = tuple({"drug": name, "name": name, "chembl_ids": chembl, "pubchem_cids": "", "chebi_ids": ""} for name, chembl in (("P", "CHEMBL10"), ("S", "CHEMBL11"), ("Q", "CHEMBL20"), ("G", ""), ("X", "CHEMBL404")))
+    edges = (edge("P", "MONDO:1"), edge("S", "MONDO:1"), edge("P", "MONDO:2"), edge("Q", "MONDO:2"), edge("G", "MONDO:3"), edge("X", "MONDO:3"))
+    tables = Tables(medic_edges=edges, medic_drugs=drugs, dc_drugs=structures_that_treat_a_symptom())
+    records, steps = counted(block_e.medic_records, tables)
+    assert sorted(records) == ["MONDO:2", "MONDO:3"] and records["MONDO:2"].drugs == {"Q"} and records["MONDO:3"].drugs == {"G", "X"}
+    assert steps["of a drug that DrugCentral does not class as one that treats a symptom"] == 3
+
+
+def test_an_edge_of_a_drug_that_medic_does_not_list_is_kept_as_a_record_that_nothing_is_an_entry_of():
+    records, steps = counted(block_e.medic_records, Tables(medic_edges=(edge("GHOST", "MONDO:1"),), medic_drugs=(), dc_drugs=structures_that_treat_a_symptom()))
+    assert sorted(records) == ["MONDO:1"] and records["MONDO:1"].entries == set() and steps["of a drug that DrugCentral does not class as one that treats a symptom"] == 1
+
+
+def test_a_disease_of_medic_is_held_to_the_classes_in_the_whole_list_and_the_drug_it_leaves_out_gives_no_answer(made):
+    rows, _ = made
+    assert ("GENEF", "T2") not in {(row["gene"], row["therapeutic_id"]) for row in rows}, "D4 is the drug of MONDO:7, which names GENEF, and D4 shares its ChEMBL identifier with S2, an antiepileptic"
+
+
 def test_a_medic_disease_with_no_name_is_called_by_its_identifier_and_one_with_a_name_by_that():
     records, _ = counted(block_e.medic_records, Tables(medic_edges=({**edge("D1", "MONDO:9"), "disease_name": ""}, edge("D1", "MONDO:8", name="a name")), medic_drugs=MEDIC_DRUGS))
     assert records["MONDO:9"].name == "MONDO:9" and records["MONDO:8"].name == "a name"
@@ -235,9 +324,10 @@ def test_a_medic_disease_is_coded_in_mondo_or_umls_and_no_other_coding_counts():
 
 def test_a_medic_treatment_is_a_treats_edge_of_a_coded_disease_with_a_high_pair_and_no_flag():
     records, steps = counted(block_e.medic_records, TABLES)
-    assert steps == {"treats edges": 8, "of a disease coded in MONDO or UMLS": 7, "with the reliability of the pair HIGH and no flag": 5}, "9 edges, less the one that is not a treatment; less the phenotype; less the low pair and the flag"
-    assert sorted(records) == ["MONDO:2", "MONDO:6", "UMLS:C0000001"]
-    assert {entry.entry_id for entry in records["MONDO:2"].entries} == {"T2", "T1"}, "one drug by its ChEMBL identifier, one by its PubChem number"
+    assert steps == {"treats edges": 9, "of a disease coded in MONDO or UMLS": 8, "with the reliability of the pair HIGH and no flag": 6, "of a drug that DrugCentral does not class as one that treats a symptom": 5}, (
+        "10 edges, less the one that is not a treatment; less the phenotype; less the low pair and the flag; less the drug that treats a symptom")
+    assert sorted(records) == ["MONDO:2", "MONDO:6", "UMLS:C0000001"], "MONDO:7 has no drug left, so it is no record"
+    assert {entry.entry_id for entry in records["MONDO:2"].entries} == {"T2", "T1"}, "one drug by its ChEBI identifier, one by its PubChem number"
     assert records["MONDO:6"].entries == set() and records["MONDO:6"].drugs == {"D3"}, "a drug that no entry is, which is kept as a record and has nothing to offer"
     assert records["UMLS:C0000001"].keys == {"UMLS:C0000001"}
 
@@ -469,7 +559,7 @@ def test_the_floor_is_met_at_exactly_the_floor_and_not_when_either_count_falls_s
 def test_the_report_records_every_rule_it_was_built_by(made):
     _, report = made
     assert report["rules"] == {
-        "most_genes_in_a_disease": 5, "approved_by": ["FDA", "EMA", "PMDA"], "no_atc_class_among": list(SYMPTOMATIC_CLASSES), "medic_reliability": "HIGH",
+        "most_genes_in_a_disease": 5, "approved_by": ["FDA", "EMA", "PMDA"], "no_atc_class_among": list(SYMPTOMATIC_CLASSES), "atc_classes_hold_for": ["DrugCentral", "MeDIC"], "medic_reliability": "HIGH",
         "causal_associations": [CAUSAL, CAUSAL_LOF, CAUSAL_GOF], "label": "positive_strict",
     }
     assert CAUSAL == "Disease-causing germline mutation(s) in" and CAUSAL_LOF == "Disease-causing germline mutation(s) (loss of function) in" and CAUSAL_GOF == "Disease-causing germline mutation(s) (gain of function) in"
@@ -623,20 +713,39 @@ def test_the_list_is_read_back_by_the_scorers_reader_and_is_as_large_as_the_repo
 
 
 def test_the_tables_are_read_from_the_files_of_a_folder_as_the_rows_they_hold(tmp_path):
-    import csv
-    import gzip
-
     written = {}
     for number, (name, file) in enumerate(block_e.FILES.items(), 1):
-        rows = [{"a": f"{name} one", "b": ""}, {"a": "two; with, a comma", "b": f"{number}"}]
-        with gzip.open(tmp_path / file, "wt", encoding="utf-8", newline="") as handle:
-            writer = csv.DictWriter(handle, fieldnames=["a", "b"], lineterminator="\n")
-            writer.writeheader()
-            writer.writerows(rows)
+        columns = block_e.TABLE_COLUMNS[name]
+        rows = [{column: f"{name} one" if place == 0 else "" for place, column in enumerate(columns)}, {column: f"two; with, a comma {number}" if place == 0 else str(number) for place, column in enumerate(columns)}]
+        write_table(tmp_path / file, columns, rows)
         written[name] = tuple(rows)
     assert block_e.read_tables(tmp_path) == Tables(**written)
     (tmp_path / block_e.FILES["hgnc"]).unlink()
     with pytest.raises(FileNotFoundError):
+        block_e.read_tables(tmp_path)
+
+
+def write_table(path, columns, rows):
+    with gzip.open(path, "wt", encoding="utf-8", newline="") as handle:
+        writer = csv.DictWriter(handle, fieldnames=list(columns), lineterminator="\n")
+        writer.writeheader()
+        writer.writerows(rows)
+
+
+@pytest.mark.parametrize("name", sorted(block_e.FILES))
+def test_a_table_with_other_columns_than_the_ones_the_builder_reads_is_not_read(tmp_path, name):
+    """A column is read by its name, so a table another version of the script wrote would read as empty cells, and the answer list would be short without anything saying why."""
+    for table, file in block_e.FILES.items():
+        write_table(tmp_path / file, block_e.TABLE_COLUMNS[table], [])
+    block_e.read_tables(tmp_path)
+    columns = block_e.TABLE_COLUMNS[name]
+    for other in ([*columns, "an_extra_one"], columns[:-1], [*reversed(columns)] if len(columns) > 1 else ["not_" + columns[0]]):
+        write_table(tmp_path / block_e.FILES[name], other, [])
+        with pytest.raises(ValueError) as refused:
+            block_e.read_tables(tmp_path)
+        assert block_e.FILES[name] in str(refused.value) and ", ".join(other) in str(refused.value) and ", ".join(columns) in str(refused.value)
+    (tmp_path / block_e.FILES[name]).write_bytes(gzip.compress(b""))
+    with pytest.raises(ValueError, match="has the columns none"):
         block_e.read_tables(tmp_path)
 
 
@@ -651,5 +760,6 @@ def test_the_files_of_the_inputs_the_list_is_made_from_are_named_with_their_hash
 
 
 def test_every_table_the_builder_reads_is_one_of_the_files_the_manifest_of_the_inputs_will_name():
-    assert set(block_e.FILES) == set(Tables.__dataclass_fields__)
+    assert set(block_e.FILES) == set(Tables.__dataclass_fields__) == set(block_e.TABLE_COLUMNS)
+    assert all(len(set(columns)) == len(columns) and all(re.fullmatch(r"[a-z_]+", column) for column in columns) for columns in block_e.TABLE_COLUMNS.values())
     assert len(set(block_e.FILES.values())) == len(block_e.FILES) and all(name.endswith(".csv.gz") for name in block_e.FILES.values())
