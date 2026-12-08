@@ -21,18 +21,28 @@ and pools as if they were compounds (plasminogen and prothrombin are two), and t
 the model, by its name. A gene is read by its specific reactions, those that fifteen genes or fewer can run, because the model lists unrelated enzymes against a few lumped reactions, and by the lumped
 one only where it has no other. A compound that the gene makes in one reaction and takes up in another is an intermediate and not something that piles up.
 
-**Who is not a lever.** The gene itself, its relatives, an enzyme that can run one of its own reactions (a reaction of twelve genes or fewer), and any gene of one of its own reactions: a drug that blocks
-one of those lowers the gene's own activity as well. A drug that is recorded as acting on the gene's own protein the wrong way round (lowering a protein that is already lost) is not offered either.
+**Who is not a lever.** The gene itself, its relatives, and an enzyme that can run one of its own reactions where twelve genes or fewer can: a drug that blocks one of those lowers the gene's own activity as well.
+Where more than twelve genes are listed against one reaction the model is listing a family, or a lump, and the others of that reaction are not stand-ins for the gene (they can still be levers through another
+reaction); the reaction itself is the gene's own all the same, and is never a way to its substrate. A drug that is recorded as acting on the gene's own protein the wrong way round (lowering a protein that is
+already lost) is not offered either.
 A gene that gains function has no lost step to relieve and gets nothing here; a gene whose direction depends on the variant, or is not known, is asked, because some of its variants are a loss.
 
 **The list that was written for the CDG genes.** `SHARED_BUILDING_BLOCKS` was written in version 6 after reading false leads for CDG genes (a drug that empties the inositol pool for a gene of the GPI anchor,
 one that empties the farnesyl pool for a gene of dolichol), and the register keeps those removals for the genes it was written for. What it does to the genes a benchmark scores is measured in the tests:
-of the 272 leads for the genes of the development list that have a known treatment it takes away 4, and none of them is a known treatment; of the 115 for the 198 CDG genes it takes away 52.
+of the 269 leads for the genes of the development list that have a known treatment it takes away 4, and none of them is a known treatment; of the 110 for the 198 CDG genes it takes away 52.
 So what the list changes is what a reader sees for the CDG genes, and the base rate of this method is hardly changed by it.
+
+**The thirty are chosen before the register.** As for every method added in version 8, the cap is applied before the register removes anything, so where a grade is cut the register can remove some of the
+thirty (chemotherapy, withdrawn drugs) and leave a gene with fewer although more were available. A grade is cut for 40 of the 1,079 genes that have a lead, and for none of the 198 CDG genes or of the genes of
+the development list that have a known treatment, so nothing that is shown or scored here is affected; for the 40 it leaves 54 of 1,338 places empty.
 
 **What it cannot see.** The model is a model: some of its reactions are lumped from many enzymes, and some enzymes are listed against reactions they do not run. A drug that blocks an enzyme does so in
 the tissue and at the dose that the drug is used in, which are not the disease's, and the model does not know in which tissue an enzyme works. Only the enzymes that have a drug recorded against them
-are levers, so a pile with no drug upstream gets nothing.
+are levers, so a pile with no drug upstream gets nothing. It does not weigh how much of a compound's supply an enzyme gives, so where a compound has several ways of being made, and above all where it is at
+the centre of metabolism (phosphoenolpyruvate, oxaloacetate, dihydroxyacetone phosphate), a route in the model is not a route that matters, and blocking one of the ways to such a compound lowers it little.
+That is left as it is, and measured: for the genes of the development list that have a known treatment, the leads of the first two grades that run through a compound of glycolysis, the citric acid cycle or the
+pentose phosphate pathway are known treatments in 1 of 19 cases, against 3 of 212 for the others, so the data gave no reason to treat them differently, and a list of such compounds would be one more written
+by hand after reading false leads.
 
 The strongest thirty leads of each grade are kept for a gene, by how near the enzyme is and how few genes can run its reaction.
 
@@ -233,6 +243,7 @@ def levers(gene: str) -> dict[str, Lever]:
     stand_ins = _stand_ins(gene, graph, own)
     depth = {compound: 1 for compound in start}
     came_from: dict[str, str | None] = {compound: None for compound in start}
+    came_by: dict[str, str | None] = {compound: None for compound in start}
     queue = deque(start)
     found: dict[str, Lever] = {}
     while queue:
@@ -244,17 +255,21 @@ def levers(gene: str) -> dict[str, Lever]:
         while came_from[chain[-1]] is not None:
             chain.append(came_from[chain[-1]])
         for rid, takes_in in edges:
-            if rid in own:
+            # A reaction that runs both ways is not run backwards to undo the step that has just been taken: that would reach what the reaction makes alongside the compound, and call it a way to it.
+            if rid in own or rid == came_by[compound]:
                 continue
             step = graph.steps[rid]
             for enzyme in sorted(step.genes - stand_ins):
-                if enzyme not in found:     # breadth first, so the first way found is the nearest
+                # Breadth first, so the first distance at which an enzyme is found is the nearest. At that distance the reaction that fewer genes can run is the one that says most, and at a tie the first the walk meets stays.
+                held = found.get(enzyme)
+                if held is None or (depth[compound], len(step.genes)) < (held.steps, held.genes_in_reaction):
                     found[enzyme] = Lever(enzyme, depth[compound], tuple(chain), rid, len(step.genes))
             if depth[compound] < MOST_STEPS:
                 for earlier in sorted(takes_in):
                     if earlier not in graph.hubs and earlier not in SHARED_BUILDING_BLOCKS and earlier in graph.identified and earlier not in depth:
                         depth[earlier] = depth[compound] + 1
                         came_from[earlier] = compound
+                        came_by[earlier] = rid
                         queue.append(earlier)
     return found
 
@@ -276,7 +291,11 @@ def shunts(gene: str) -> dict[str, Shunt]:
             if rid in own:
                 continue
             for rival in sorted(graph.steps[rid].genes - stand_ins):
-                if rival not in found and not any(graph.steps[other].products & taken for other in graph.of_gene.get(rival, ())):
+                if any(graph.steps[other].products & taken for other in graph.of_gene.get(rival, ())):
+                    continue
+                # The reaction that fewer genes can run says most; at a tie the first found stays, which is the first compound by name.
+                held = found.get(rival)
+                if held is None or len(graph.steps[rid].genes) < held.genes_in_reaction:
                     found[rival] = Shunt(rival, compound, rid, len(graph.steps[rid].genes))
     return found
 

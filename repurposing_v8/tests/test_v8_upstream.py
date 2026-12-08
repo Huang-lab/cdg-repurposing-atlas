@@ -8,7 +8,9 @@ with the method: every lead of every gene is a path that exists in the model.
 """
 from __future__ import annotations
 
-from collections import defaultdict
+import inspect
+from collections import Counter, defaultdict
+from unittest import mock
 
 import pytest
 
@@ -120,6 +122,39 @@ def test_a_lead_is_graded_by_the_nearest_way_to_it_when_the_enzyme_is_reached_in
     world.reaction("R_X2", {"LX"}, {"P2"}, {"P1"})
     world.blocks("LX", "F")
     assert graded()[world.letters["F"]] == "U1"
+
+
+@pytest.mark.parametrize("crowded, alone", [("R_X1", "R_X2"), ("R_X2", "R_X1")])
+def test_an_enzyme_in_two_reactions_that_make_the_substrate_is_read_through_the_one_that_fewer_genes_can_run_whatever_the_reactions_are_called(world, crowded, alone):
+    """LX runs two reactions that make SUB: one that three genes can run and one that it runs alone. The lead is as strong as one through an enzyme alone in its reaction, whichever of the two the walk meets first,
+    so what a lead is worth does not depend on how the model names its reactions."""
+    world.reaction(crowded, {"LX", "LX2", "LX3"}, {"PX"}, {"SUB"})
+    world.reaction(alone, {"LX"}, {"PY"}, {"SUB"})
+    world.blocks("LX", "F")
+    lever = engine.levers("GENE")["LX"]
+    assert (lever.reaction, lever.genes_in_reaction, lever.steps) == (alone, 1, 1)
+    by_strength = {c.item: c.strength for c in engine.for_gene("GENE")}
+    assert by_strength[world.letters["F"]] == by_strength[world.letters["A"]] > 0, "A blocks L1, which is alone in its reaction one step back"
+
+
+def test_the_nearest_way_to_an_enzyme_is_kept_even_when_a_further_one_is_through_a_reaction_that_fewer_genes_can_run(world):
+    """LX makes SUB in a reaction that three genes can run, and makes P1, a step further back, in one that it runs alone. The first is the nearer, so the lead is of the first grade."""
+    world.reaction("R_X1", {"LX", "LX2", "LX3"}, {"PX"}, {"SUB"})
+    world.reaction("R_X2", {"LX"}, {"PY"}, {"P1"})
+    world.blocks("LX", "F")
+    lever = engine.levers("GENE")["LX"]
+    assert (lever.steps, lever.reaction, lever.genes_in_reaction) == (1, "R_X1", 3)
+    assert graded()[world.letters["F"]] == "U1"
+
+
+def test_where_two_reactions_that_equally_many_genes_run_reach_an_enzyme_at_one_distance_the_one_the_walk_meets_first_is_read(world):
+    """GENE takes SUB1 and SUB2, and the walk starts from SUB1 first, so LX is met first through R_B, which makes SUB1, and is not read through R_A, which makes SUB2, for the same number of genes run each."""
+    world.reactions.pop("R_G")
+    world.reaction("R_G", {"GENE"}, {"SUB1", "SUB2"}, {"PRO"})
+    world.reaction("R_B", {"LX"}, {"PB"}, {"SUB1"})
+    world.reaction("R_A", {"LX"}, {"PA"}, {"SUB2"})
+    lever = engine.levers("GENE")["LX"]
+    assert (lever.reaction, lever.chain) == ("R_B", ("SUB1",))
 
 
 def test_the_nearer_the_enzyme_and_the_fewer_genes_that_run_its_reaction_the_stronger_the_lead(world):
@@ -308,6 +343,28 @@ def test_a_reaction_that_runs_both_ways_makes_its_substrate_as_well_as_its_produ
     assert graded()[world.letters["F"]] == ("U1" if reversible else "U3")
 
 
+def test_a_walk_does_not_go_back_through_the_reaction_it_has_just_come_through(world):
+    """RD runs X into SUB and ACET and runs both ways. The walk comes from SUB to X through it, and run backwards it would make X out of SUB and ACET: a step that undoes the one just taken, which would make the enzyme
+    that makes ACET a lever for SUB, three steps back, though ACET is only a by-product of making SUB. The enzyme of RD itself is a lever, one step back."""
+    world.reaction("R_D", {"LD"}, {"X"}, {"SUB", "ACET"}, reversible=True)
+    world.reaction("R_E", {"LE"}, {"ETH"}, {"ACET"})
+    world.blocks("LD", "F")
+    world.blocks("LE", "G")
+    found = graded()
+    assert found[world.letters["F"]] == "U1" and world.letters["G"] not in found
+    assert "LE" not in engine.levers("GENE")
+
+
+def test_a_reaction_that_is_the_way_to_a_compound_by_one_route_and_a_way_back_to_the_gene_by_another_is_still_used(world):
+    """The same reaction may be met twice in two different chains. Only going straight back through it, in the same chain, is refused: LY makes SUB from Y and, run backwards, Y from SUB; and Y is also made
+    from Z by LZ, which is a way to SUB that does not use the reaction twice."""
+    world.reaction("R_Y", {"LY"}, {"SUB2"}, {"Y"}, reversible=True)
+    world.reaction("R_Z", {"LZ"}, {"Z"}, {"Y"})
+    world.reaction("R_S2", {"LS"}, {"Y"}, {"SUB"})
+    world.blocks("LZ", "F")
+    assert graded()[world.letters["F"]] == "U2"
+
+
 def test_a_reaction_of_the_gene_itself_is_never_a_way_to_its_substrate_even_when_it_runs_backwards(world):
     """The gene's reaction runs both ways in the model, so run backwards it makes SUB. The other genes that can run it are not twelve or fewer, so they are not stand-ins by that rule; but it is the gene's own
     reaction, and a drug that blocks one of them blocks the step that is already lost."""
@@ -387,6 +444,25 @@ def test_the_fewer_genes_that_run_the_competitors_reaction_the_stronger_the_lead
     world.blocks("DG1", "G")
     by_strength = {c.item: c.strength for c in engine.for_gene("GENE")}
     assert by_strength[world.letters["F"]] > by_strength[world.letters["G"]] > 0, "F blocks the only gene of its reaction, G one of three"
+
+
+@pytest.mark.parametrize("crowded, alone", [("R_C1", "R_C2"), ("R_C2", "R_C1")])
+def test_a_competitor_in_two_reactions_that_take_the_substrate_is_read_through_the_one_that_fewer_genes_can_run_whatever_the_reactions_are_called(world, crowded, alone):
+    world.reaction(crowded, {"CG", "CG2", "CG3"}, {"SUB"}, {"OTHER1"})
+    world.reaction(alone, {"CG"}, {"SUB"}, {"OTHER2"})
+    world.blocks("CG", "F")
+    rival = engine.shunts("GENE")["CG"]
+    assert (rival.reaction, rival.genes_in_reaction) == (alone, 1)
+
+
+def test_a_competitor_for_two_substrates_is_read_through_the_reaction_that_fewer_genes_can_run_even_for_the_later_substrate(world):
+    world.reactions.pop("R_G")
+    world.reaction("R_G", {"GENE"}, {"SUB", "SUB2"}, {"PRO"})
+    world.reaction("R_C1", {"CG", "CG2", "CG3"}, {"SUB"}, {"OTHER1"})
+    world.reaction("R_C2", {"CG"}, {"SUB2"}, {"OTHER2"})
+    world.blocks("CG", "F")
+    rival = engine.shunts("GENE")["CG"]
+    assert (rival.compound, rival.reaction, rival.genes_in_reaction) == ("SUB2", "R_C2", 1)
 
 
 def test_a_relative_of_the_gene_is_not_a_competitor(world):
@@ -596,10 +672,69 @@ def test_on_the_real_model_the_leads_of_a_gene_are_graded_by_steps_and_capped_by
                 assert lead.grade == ("U1" if best == 1 else "U2"), (gene, lead.item)
 
 
+def places_the_cap_leaves_empty(genes: list[str]) -> tuple[int, int]:
+    """For genes: how many places a cap applied after the register would fill, and how many of those the cap applied before it leaves empty (chemotherapy and withdrawn drugs held them, and the register removed them)."""
+    def shown(gene: str) -> Counter:
+        return Counter(n.candidate.grade for n in nominate.nominate(gene, methods=[engine]) if n.shown)
+
+    empty = filled = 0
+    for gene in genes:
+        with_the_cap = shown(gene)
+        with mock.patch.object(engine, "MOST_PER_GRADE", 10 ** 9):
+            without = shown(gene)
+        for grade in engine.GRADES:
+            places = min(engine.MOST_PER_GRADE, without.get(grade, 0))
+            empty += places - with_the_cap.get(grade, 0)
+            filled += places
+    return empty, filled
+
+
+def test_the_thirty_are_chosen_before_the_register_and_that_leaves_no_place_empty_for_the_genes_that_are_shown_or_scored(everywhere):
+    """What the docstring of the method says of the cap, measured. The register removes chemotherapy and withdrawn drugs after the thirty are chosen, so a gene can show fewer than thirty in a grade."""
+    key, _popularity = score.answer_key(score.BY_NAME["development"])
+    development = sorted(set(key.genes(DRUG)) | set(key.genes(library.NUTRIENT)))
+    cdg = sorted(universe.cdg_genes())
+    assert places_the_cap_leaves_empty(cdg) == (0, 41) and places_the_cap_leaves_empty(development) == (0, 214)
+    limit, reached = engine.MOST_PER_GRADE, sorted(engine.reachable_genes())
+    with mock.patch.object(engine, "MOST_PER_GRADE", 10 ** 9):
+        cut = [gene for gene in reached if any(n > limit for n in Counter(c.grade for c in engine.for_gene(gene)).values())]
+    assert (len(reached), len(cut)) == (1079, 40) and not set(cut) & (set(cdg) | set(development))
+    assert places_the_cap_leaves_empty(cut) == (54, 1338)
+    source = inspect.getsource(engine)
+    assert "40 of the 1,079 genes that have a lead" in source and "54 of 1,338 places empty" in source
+
+
+# The compounds of glycolysis, the citric acid cycle and the pentose phosphate pathway, as the model names them (two of the textbook ones, 6-phosphogluconate and xylulose 5-phosphate, are under other names).
+CENTRAL_COMPOUNDS = frozenset({
+    "fructose-1,6-bisphosphate", "DHAP", "D-glyceraldehyde 3-phosphate", "2-phospho-D-glycerate", "3-phospho-D-glycerate", "PEP",
+    "citrate", "isocitrate", "OAA", "malate", "fumarate", "succinate", "succinyl-CoA",
+    "erythrose-4-phosphate", "ribose-5-phosphate", "ribulose-5-phosphate", "sedoheptulose-7-phosphate",
+})
+
+
+def test_the_leads_that_run_through_the_compounds_of_central_metabolism_are_known_treatments_about_as_often_as_the_others(everywhere):
+    """What the docstring of the method says of them, measured: no reason in the data to treat them differently, so no list of them is written."""
+    key, _popularity = score.answer_key(score.BY_NAME["development"])
+    known: dict[str, set[tuple[str, str]]] = defaultdict(set)
+    for track in (library.DRUG, library.NUTRIENT):
+        for gene, items in key.by_gene(track).items():
+            known[gene] |= {(track, item) for item in items}
+    leads, known_ones = Counter(), Counter()
+    for gene in sorted(known):
+        found, levers = everywhere.get(gene, ([], {}))     # a gene the model has no reaction for has no lead
+        for lead in found:
+            if lead.grade != "U3":
+                central = any(compound in CENTRAL_COMPOUNDS for compound in levers[lead.via].chain)
+                leads[central] += 1
+                known_ones[central] += (lead.track, lead.item) in known[gene]
+    assert (leads[True], known_ones[True], leads[False], known_ones[False]) == (19, 1, 212, 3)
+    assert "known treatments in 1 of 19 cases, against 3 of 212" in inspect.getsource(engine).replace("\n", " ")
+
+
 def test_the_list_of_shared_building_blocks_takes_almost_nothing_from_the_genes_a_benchmark_scores_and_nearly_half_from_the_cdg_genes(everywhere, monkeypatch):
-    """The list was written in version 6 after reading false leads for CDG genes, and what it does to the genes that a benchmark scores is stated in the method and held to the tables here: of the 272 leads
+    """The list was written in version 6 after reading false leads for CDG genes, and what it does to the genes that a benchmark scores is stated in the method and held to the tables here: of the 269 leads
     for the genes of the development list that have a known treatment it takes away 4, none of them a known treatment (they are drugs for two enzymes of the hexose phosphates, FBP1 and HK1); of the
-    115 for the 198 CDG genes it takes away 52. So the base rate of this method is not measured on the list, and what the list changes is what a reader sees for the CDG genes."""
+    110 for the 198 CDG genes it takes away 52. So the base rate of this method is not measured on the list, and what the list changes is what a reader sees for the CDG genes."""
     key, _popularity = score.answer_key(score.BY_NAME["development"])
     known: dict[str, set[tuple[str, str]]] = defaultdict(set)
     for track in (library.DRUG, library.NUTRIENT):
@@ -618,5 +753,5 @@ def test_the_list_of_shared_building_blocks_takes_almost_nothing_from_the_genes_
     taken_from_development = without[0] - with_list[0]
     taken_from_cdg = without[1] - with_list[1]
     assert with_list[0] <= without[0] and with_list[1] <= without[1], "a list that only takes away"
-    assert (len(taken_from_development), len(without[0])) == (4, 272) and (len(taken_from_cdg), len(without[1])) == (52, 115)
+    assert (len(taken_from_development), len(without[0])) == (4, 269) and (len(taken_from_cdg), len(without[1])) == (52, 110)
     assert not [1 for gene, item in taken_from_development if library.one_track(DRUG, item) in known[gene]]
