@@ -3,9 +3,13 @@
 For non-commercial research use only.
 Every row this package produces is a hypothesis for laboratory evaluation and never a clinical recommendation, dose, or treatment guideline.
 
-**Status: in preparation.**
-The scaffold and the inputs are in place; the methods, the benchmark, the tables and the pages are being built.
-`python3 -I repurposing_v7/run.py status` says which stages exist and which do not.
+**Built, scored once, and published.**
+Every stage has run, the benchmark was frozen and scored once, and `public/` holds the four pages and the seven tables that the site serves.
+`python3 -I repurposing_v7/run.py status` says what each stage does and whether it has been built.
+
+`release.json` still records the status as in preparation.
+That file is named by the freeze record, so it is never edited: it says what was true when the benchmark was frozen, which was before the pages existed.
+What the release actually contains is this document, and the pages themselves.
 
 ## What version 7 is for
 
@@ -21,6 +25,26 @@ Three things, each a direct answer to a problem found in version 6.
 3. **Stand on its own.**
    This package reads nothing outside its own folder.
    Everything it needs was copied into `inputs/` once, and `inputs/INPUTS_MANIFEST.json` records for each file what it is for, where it came from and the hash of both the copy and the original.
+
+## What a reader sees
+
+`public/` is the whole of what is served, and `python3 -I site/publish.py` copies it into `standalone_reports/` without changing a byte.
+Four pages, each a single file that needs no connection, with the two fonts and all the data inside it.
+
+| Page | What it is |
+| --- | --- |
+| `index.html` | where to start: a gene finder, what a lead is and is not, every headline figure with the sentence that limits it |
+| `explorer.html` | the gene browser: a search and filter beside the list, then one page for each gene, with sections for what is never proposed, what the rules remove, and the methods |
+| `benchmark.html` | one card for each method, in counts, with a dot and its range beside what guessing and what the common treatments would have done |
+| `deck.html` | nineteen slides in six sections, on a fixed canvas scaled to the screen: arrows or space to move, `g` for the overview grid, `f` for full screen, and printing gives a PDF |
+
+A gene has its own address, so `explorer.html#/gene/PMM2` can be linked to, bookmarked or cited, and the addresses earlier releases published land in the right place.
+Both a light and a dark theme are built in, a reader can force either, and every colour pairing was checked against the usual contrast bar in a browser.
+
+`rp7/pages/shell.py` holds the one stylesheet and the one page frame the three reading pages share; `rp7/pages/parts.py` holds the pieces more than one of them draws,
+including the name every method is given in front of a reader.
+`node site/qa/check_pages.mjs` opens the published pages in the installed Chrome at two widths and in both themes and checks contrast, tap targets, text that is cut off
+and anything that escapes the card it is in, slide by slide for the deck.
 
 ## Running it
 

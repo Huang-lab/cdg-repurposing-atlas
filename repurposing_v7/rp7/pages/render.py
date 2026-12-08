@@ -3,6 +3,8 @@
 
 Every figure comes from `outputs/facts/facts.json`, and every headline figure is printed with the sentence that says what limits it, immediately after it.
 A number without its limit is the thing this package most wants to avoid putting in front of a reader.
+
+This file builds the two pages that are read straight through. The gene browser and the slides are large enough to be worth their own files.
 """
 from __future__ import annotations
 
@@ -10,7 +12,12 @@ import csv
 import json
 
 from .. import io, paths
+from . import parts
 from .shell import esc, number, page
+
+
+# What a track is called in front of a reader. The code calls them drug and nutrient; neither word belongs on a page on its own.
+TRACK = {"drug": "approved medicines", "nutrient": "nutrients and supplements"}
 
 
 def _facts() -> dict:
@@ -22,135 +29,357 @@ def _rows(name: str) -> list[dict]:
         return list(csv.DictReader(handle))
 
 
-def _figure(value, says: str, limit: str = "") -> str:
-    return (f'<div class="card"><span class="figure">{esc(value)}</span>{esc(says)}'
-            + (f'<p class="limit">{esc(limit)}</p>' if limit else "") + "</div>")
+def _table_links(facts: dict) -> str:
+    """The published tables, named by what is in them and never by the name of the file."""
+    says = {
+        "approved_drug_leads.csv": "every approved medicine proposed for every gene, with its reason and its track record",
+        "nutrient_leads.csv": "every nutrient and supplement proposed for every gene, with its reason and its track record",
+        "tried_or_avoid.csv": "every pair recorded as tried without benefit, harmful or to be avoided, which is never proposed",
+        "gene_summary.csv": "one line for each gene: what it does, and how much is here for it",
+        "method_report_card.csv": "one line for each method and each kind of lead, with the counts behind its track record",
+        "rule_register.csv": "every rule, what it does to a candidate, and whether it was written after seeing a known answer",
+        "evidence_sources.csv": "every paper and trial cited, and whether it was found where it says it is",
+    }
+    return '<ul class="dl-list">' + "".join(
+        f'<li><a href="tables/{esc(name)}" download>{esc(says.get(name, name))}</a></li>' for name in facts["tables"]
+    ) + "</ul>"
+
+
+def _best_and_worst(methods: dict) -> tuple[dict, dict]:
+    judged = [kind for card in methods["cards"] for kind in card["kinds_of_lead"] if kind["enough_to_tell"]]
+    return min(judged, key=lambda k: k["about_one_in"]), max(judged, key=lambda k: k["about_one_in"])
+
+
+def _verdict(bench: dict) -> str:
+    passed = [track for track, yes in bench["passed"].items() if yes]
+    if not passed:
+        return "On neither track did the methods together clearly beat a plain list of the treatments that other diseases use."
+    return "The methods beat that list on the " + " and ".join(passed) + " track."
 
 
 # ----------------------------------------------------------------------------------------------- where to start
 def landing(facts: dict) -> str:
     genes, leads, methods, bench = facts["genes"], facts["leads"], facts["methods"], facts["benchmark"]
-    passed = [track for track, yes in bench["passed"].items() if yes]
-    verdict = ("On neither track did the methods together clearly beat a list of the treatments that other diseases use."
-               if not passed else f"The methods beat that list on the {' and '.join(passed)} track.")
+    rules, guards = facts["rules"], facts["safeguards"]
+    best, worst = _best_and_worst(methods)
     options = "".join(f'<option value="{esc(row["gene"])}">' for row in _rows("gene_summary"))
+    examples = "".join(
+        f'<a class="chip" href="explorer.html#/gene/{esc(gene)}">{esc(gene)}</a> '
+        for gene in ("PMM2", "MPI", "PGM1", "SLC35C1", "ALG1", "CAD", "NGLY1", "DHDDS")
+    )
+
     body = f"""
-<h1>Treatment hypotheses for the 198 genes behind CDG</h1>
-<p class="lede">Congenital disorders of glycosylation are caused by faults in single genes. This page lists, for each of those genes, things that might be worth trying at a laboratory bench,
-and says for every one of them how often that kind of reasoning has turned out right on other genetic diseases.</p>
-<p><strong>Nothing here is a treatment or a recommendation.</strong> {esc(facts["release"]["terms"])}</p>
-
-<h2>Look up a gene</h2>
-<p><label for="gene">Type a gene name, then open its page.</label></p>
-<p><input id="gene" list="genes" placeholder="for example PMM2" autocomplete="off"> <a class="chip" id="go" href="explorer.html">Open the gene page</a></p>
-<datalist id="genes">{options}</datalist>
-
-<h2>What is here, in numbers</h2>
-<div class="cards">
-{_figure(number(genes["with_anything"]) + " of " + number(genes["all"]), "genes with at least one published record or one lead", genes["limit"])}
-{_figure(number(genes["with_a_published_record"]), "genes with something already published for them", "A published record is a report somebody wrote, not a trial result, unless it says so.")}
-{_figure(number(leads["shown_first"]), "leads shown first across all genes", "The rest are in the tables; a cap governs what is seen first and never what exists.")}
-{_figure(number(leads["removed_by_a_rule"]), "candidates a rule removed", facts["rules"]["limit"])}
+<div class="starttop">
+  <section class="card accent-left findgene" aria-labelledby="find-h">
+    <h2 id="find-h">Look up a gene</h2>
+    <p class="muted">Type the gene behind the disorder you are reading about, and open its page.</p>
+    <div class="row">
+      <label class="sr-only" for="gene">Gene name, from the {esc(genes["all"])} genes behind these disorders</label>
+      <input id="gene" list="genes" type="search" placeholder="for example PMM2, MPI or PGM1" autocomplete="off" enterkeyhint="go">
+      <a class="btn primary" id="go" href="explorer.html">Open the gene</a>
+    </div>
+    <datalist id="genes">{options}</datalist>
+    <p class="msg small muted" id="msg" role="status" aria-live="polite"></p>
+    <p class="small"><span class="muted">For example:</span> {examples}</p>
+  </section>
+  <section class="card" aria-labelledby="what-h">
+    <h2 id="what-h">What a lead is, and what it is not</h2>
+    <p>A lead is a thing somebody could try at a laboratory bench, with a reason attached and a measure of how often that kind of
+    reasoning has turned out right on other genetic diseases.</p>
+    <ul class="clean">
+      <li>It is <b>not</b> a treatment, a dose, a schedule or advice.</li>
+      <li>Some rows are not leads at all but <b>records</b>: something already published for that gene. Those are marked and come first.</li>
+      <li>Every number beside a lead is a count on <b>other</b> diseases, never on these ones.</li>
+    </ul>
+  </section>
 </div>
 
-<h2>How well it works</h2>
-<p>{esc(verdict)} Three of the {esc(methods["all"])} methods have a measured track record, one is weak, and one cannot be tested here at all.</p>
-<p class="limit">{esc(bench["limit"])}</p>
-<p class="go"><a class="chip" href="benchmark.html">See what each method is worth, in counts</a></p>
+<section aria-labelledby="num-h">
+  <h2 id="num-h">What is here, in numbers</h2>
+  <p class="muted">Every figure is counted from the published tables, and each one carries the sentence that says what limits it.</p>
+  <div class="kpis">
+    {parts.kpi(number(genes["with_anything"]) + " of " + number(genes["all"]), "genes have a published record or at least one lead", genes["limit"])}
+    {parts.kpi(number(genes["with_a_published_record"]), "genes have something already published for them",
+               "A published record is a report somebody wrote, and only says it was a trial where it says so.")}
+    {parts.kpi(number(leads["shown_first"]), "leads are shown first, of " + number(leads["all"]) + " in all",
+               "A cap governs what is seen first and never what exists; every one is in the tables.")}
+    {parts.kpi(number(leads["removed_by_a_rule"]), "candidates a rule removed before anybody saw them", rules["limit"])}
+    {parts.kpi(number(guards["pairs"]) + " pairs", "are recorded as tried without benefit, harmful or to be avoided, and are never proposed", guards["limit"])}
+    {parts.kpi(number(genes["with_nothing"]) + " of " + number(genes["all"]), "genes have nothing at all, not even one lead",
+               "Nothing passed the rules from the sources read here, which is not the same as nothing being possible.")}
+  </div>
+</section>
 
-<h2>The three pages</h2>
-<div class="cards">
-<div class="card"><h3><a href="explorer.html">The genes</a></h3><p>One page for each of the {esc(genes["all"])} genes: what is published, what is proposed, what was ruled out, and why.</p></div>
-<div class="card"><h3><a href="benchmark.html">How well it works</a></h3><p>One card for each method, in counts, with what the measurement cannot tell you.</p></div>
-<div class="card"><h3><a href="deck.html">The slides</a></h3><p>The whole thing in order, for reading through rather than looking up.</p></div>
+<section class="card trust" aria-labelledby="test-h">
+  <h2 id="test-h">How well this works, and why none of it is blind</h2>
+  <p>Before anything was scored, one test was written down for each of the two tracks: do the methods together put a known treatment in the first ten leads
+  for more genes than a plain list of the treatments that other diseases use? That list knows nothing about the disease in front of it, and it is a strong one.</p>
+  <p><b>{esc(_verdict(bench))}</b> {esc(methods["with_a_track_record"])} of the {esc(methods["all"])} methods have a measured track record,
+  {esc(methods["with_a_weak_record"])} has a weak one, and {esc(methods["that_cannot_be_tested"])} cannot be tested here at all.</p>
+  <ul class="clean">
+    <li>The best kind of lead is right about <b>1 in {esc(best["about_one_in"])}</b>: {esc(best["means"])}.</li>
+    <li>The weakest kind that can be judged at all is right about <b>1 in {esc(worst["about_one_in"])}</b>: {esc(worst["means"])}.</li>
+  </ul>
+  <p class="small muted" style="margin-top:10px">{esc(bench["limit"])}</p>
+  <p style="margin-top:12px"><a class="btn primary" href="benchmark.html">See what every method is worth, in counts</a></p>
+</section>
+
+<div class="cols2">
+  <section class="card" aria-labelledby="graded-h">
+    <h2 id="graded-h">Graded, not deleted</h2>
+    <p>{esc(rules["all"])} rules decide what becomes of a candidate: {esc(rules["that_remove"])} remove it, {esc(rules["that_lower"])} lower it,
+    {esc(rules["that_mark"])} mark it with a caution that is then printed beside it.</p>
+    <p>A candidate is removed only for harm, for a known artefact of the reasoning, or because nobody can obtain the thing.
+    Everything else stays visible one grade down, with the reason beside it.</p>
+    <p class="small muted">{esc(rules["written_after_seeing_a_known_answer"])} of the {esc(rules["all"])} rules were written after somebody had seen a treatment that is
+    already known. A rule of that kind cannot also be evidence that a method found the answer, and each one says so.</p>
+  </section>
+  <section class="card trust" aria-labelledby="guard-h">
+    <h2 id="guard-h">What is never proposed</h2>
+    <p>{esc(guards["pairs"])} pairs of a gene and an intervention, across {esc(guards["genes"])} genes, are recorded as tried without benefit, harmful,
+    or to be avoided. {esc(guards["a_method_could_have_proposed"])} of them are things a method here could otherwise have proposed, and none of those is ever shown.</p>
+    <p class="small muted">{esc(guards["limit"])}</p>
+    <p style="margin-top:10px"><a class="btn" href="explorer.html#/avoid">See that list</a></p>
+  </section>
 </div>
 
-<h2>The tables</h2>
-<p>Everything on these pages is in these files, uncapped.</p>
-<ul class="links">{''.join(f'<li><a href="tables/{esc(name)}" download>{esc(name.replace(".csv", "").replace("_", " "))}</a></li>' for name in facts["tables"])}</ul>
+<section aria-labelledby="go-h">
+  <h2 id="go-h">Where to go next</h2>
+  <div class="cols2">
+    <article class="card">
+      <h3>The genes</h3>
+      <p>One page for each of the {esc(genes["all"])} genes: what is already published, what is proposed and why, what was recorded as tried or to be avoided,
+      and how much a rule removed.</p>
+      <p style="margin-top:10px"><a class="btn primary" href="explorer.html">Browse the genes</a></p>
+    </article>
+    <article class="card">
+      <h3>How well it works</h3>
+      <p>One card for each method, in counts: what it did on other genetic diseases, what guessing would have done, and how often each kind of lead
+      turned out to be a known treatment.</p>
+      <p style="margin-top:10px"><a class="btn" href="benchmark.html">Open the report card</a></p>
+    </article>
+    <article class="card">
+      <h3>The slides</h3>
+      <p>The whole thing in order, for reading through rather than looking up: what a lead is, the methods, the test, the safeguards and the limits.</p>
+      <p style="margin-top:10px"><a class="btn" href="deck.html">Open the slides</a></p>
+    </article>
+    <article class="card">
+      <h3>The tables</h3>
+      <p>Everything on these pages is in these files, uncapped, with one row for every candidate that was proposed.</p>
+      {_table_links(facts)}
+    </article>
+  </div>
+</section>
 
-<h2>What this cannot tell you</h2>
-<ul>{''.join(f'<li>{esc(line)}</li>' for line in bench["limits"])}</ul>
+<section class="card" aria-labelledby="limits-h">
+  <h2 id="limits-h">What limits all of this</h2>
+  <ul class="clean">
+    {''.join(f'<li>{esc(line)}</li>' for line in bench["limits"])}
+    <li>Nothing here was tested at a bench by this project, and no clinical specialist and no glycosylation biochemist has read these lists.</li>
+    <li>Every lead is a hypothesis for a laboratory. No dose, route or schedule is given or implied anywhere.</li>
+  </ul>
+</section>
 """
     script = """
-<script>
-(function(){
-  var box=document.getElementById('gene'), go=document.getElementById('go');
-  function target(){ var g=(box.value||'').trim().toUpperCase(); return 'explorer.html'+(g?'#/gene/'+encodeURIComponent(g):''); }
-  box.addEventListener('input', function(){ go.setAttribute('href', target()); });
-  box.addEventListener('keydown', function(e){ if(e.key==='Enter'){ location.href=target(); } });
+(function () {
+  var box = document.getElementById('gene'), go = document.getElementById('go'), msg = document.getElementById('msg');
+  var known = {};
+  Array.prototype.forEach.call(document.querySelectorAll('#genes option'), function (o) { known[o.value] = 1; });
+  function typed() { return (box.value || '').trim().toUpperCase(); }
+  function target() { var g = typed(); return 'explorer.html' + (g ? '#/gene/' + encodeURIComponent(g) : ''); }
+  function update() {
+    var g = typed();
+    go.setAttribute('href', target());
+    msg.textContent = (g && !known[g]) ? 'No gene of that name is in these lists.' : '';
+  }
+  box.addEventListener('input', update);
+  box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); location.href = target(); } });
+  update();
 })();
-</script>"""
-    return page("Treatment hypotheses for the 198 CDG genes", body + script, "index.html")
+"""
+    return page(
+        title="Treatment hypotheses for the CDG genes",
+        description=("Treatment hypotheses for every gene behind a congenital disorder of glycosylation, each with a measure of how often that kind of "
+                     "reasoning has turned out right on other genetic diseases. For non-commercial research use only."),
+        heading="Treatment hypotheses for the genes behind CDG",
+        lede=("Congenital disorders of glycosylation are caused by faults in single genes. This site lists, for each of those genes, things that might be "
+              "worth trying at a laboratory bench, and says for every one of them how often that kind of reasoning has turned out right on other genetic diseases."),
+        banner=("Every lead is a hypothesis for laboratory testing, never a clinical recommendation, a dose or a schedule. "
+                "Published reports for a gene come first and are marked as records; everything else is proposed by a method and carries that method's measured track record."),
+        body=body,
+        here="index.html",
+        script=script,
+    )
 
 
 # ----------------------------------------------------------------------------------------------- how well it works
+def _registered_test(bench: dict) -> str:
+    rows = []
+    for track, found in bench["registered_test"].items():
+        outcome = ("the methods are ahead" if found["difference"] > 0 and found["p"] < 0.025
+                   else ("the methods are behind" if found["difference"] < 0 and found["p"] < 0.025 else "no clear difference"))
+        rows.append(
+            f"<tr><td>{esc(TRACK[track])}</td>"
+            f"<td class=\"num\">{found['difference'] * 100:+.1f} in every 100 genes</td>"
+            f"<td class=\"num\">{found['p']:.2f}</td><td>{esc(outcome)}</td></tr>"
+        )
+    return "".join(rows)
+
+
+def _method_card(card: dict, scale: float) -> str:
+    label_tag = parts.LABEL_TAG[card["label"]]
+    rows, sentences = [], []
+    for track, found in card["by_track"].items():
+        if not found["leads_shown"]:
+            continue
+        shown = found["leads_shown"]
+        sentences.append(f'<p>On the <b>{esc(TRACK[track])}</b> list, {esc(parts.counts_sentence(found))}</p>')
+        rows.append({
+            "name": TRACK[track],
+            "value": found["share_of_genes"], "low": found["share_low"], "high": found["share_high"],
+            "marks": [(found["share_for_the_common_treatments"], "a list of the treatments other diseases use")],
+            "says": parts.known_among(shown, found["leads_that_are_known_treatments"], found["treatments_no_other_disease_uses"]),
+        })
+    plot = parts.rate_plot(rows, scale=scale, right_heading="Of the leads it showed") if rows else ""
+
+    kinds = "".join(
+        f"<tr><td>{esc(kind['means'])}</td><td class=\"num\">{number(kind['leads'])}</td>"
+        f"<td class=\"num\">{number(kind['known_treatments_among_them'])}</td><td class=\"num\">{number(kind['disease_groups'])}</td>"
+        f"<td class=\"num\">{('about 1 in ' + str(kind['about_one_in'])) if kind['enough_to_tell'] else 'too few to tell'}</td></tr>"
+        for kind in card["kinds_of_lead"]
+    )
+    harm = []
+    for track, found in card["by_track"].items():
+        if found["leads_shown"]:
+            harm.append(f"{number(found['harmful_pairs_shown'])} of the {number(found['harmful_pairs'])} pairs known to be harmful or to have failed "
+                        f"on the {esc(TRACK[track])} list")
+    why_not = f'<p class="small muted">{esc(card["why_not"])}</p>' if card["why_not"] else ""
+
+    return f"""
+<section class="card" id="method-{esc(card['method'])}" aria-labelledby="h-{esc(card['method'])}">
+  <h3 id="h-{esc(card['method'])}">{esc(parts.method_title(card['method']))} <span class="tag {label_tag}">{esc(card['label_says'])}</span></h3>
+  <p>{esc(card['what_it_does'])}</p>
+  <p class="muted">It speaks for <b>{number(card['speaks_for_cdg_genes'])}</b> of the {number(card['of_cdg_genes'])} genes behind these disorders.</p>
+  {''.join(sentences)}
+  {plot}
+  {why_not}
+  <h4 style="margin-top:14px">How often each kind of lead from this method turned out to be a known treatment</h4>
+  <div class="tablewrap"><table class="t">
+    <thead><tr><th>What the lead says</th><th class="num">Judged</th><th class="num">Were known treatments</th><th class="num">From this many diseases</th><th class="num">So about</th></tr></thead>
+    <tbody>{kinds}</tbody>
+  </table></div>
+  <p class="small muted" style="margin-top:10px">It put {esc(' and '.join(harm) if harm else 'nothing it was asked about')} in front of a reader.</p>
+</section>
+"""
+
+
 def benchmark(facts: dict) -> str:
     bench, methods = facts["benchmark"], facts["methods"]
     key = bench["answer_key"]
-    rows = []
-    for track, found in bench["registered_test"].items():
-        outcome = "better" if found["difference"] > 0 and found["p"] < 0.025 else ("no clear difference" if found["p"] >= 0.025 else "worse")
-        rows.append(f"<tr><td>{esc(track)}</td><td>{found['difference']:+.3f}</td><td>{found['p']:.2f}</td><td>{esc(outcome)}</td></tr>")
-
-    cards = []
-    for card in methods["cards"]:
-        kinds = "".join(
-            f"<tr><td>{esc(kind['grade'])}</td><td>{esc(kind['means'])}</td><td>{number(kind['leads'])}</td>"
-            f"<td>{number(kind['known_treatments_among_them'])}</td><td>{number(kind['disease_groups'])}</td>"
-            f"<td>{('about 1 in ' + str(kind['about_one_in'])) if kind['enough_to_tell'] else 'too few to tell'}</td></tr>"
-            for kind in card["kinds_of_lead"]
-        )
-        shape = {"tested": "good", "weak": "warn", "none": "warn", "untestable": "warn", "few": "warn"}[card["label"]]
-        sentences = []
-        for track, found in card["by_track"].items():
-            if not found["leads_shown"]:
-                continue
-            sentences.append(
-                f"On {number(found['genes_tested'])} other genetic diseases on the {track} list, it put a known treatment in the first ten leads for "
-                f"{number(found['genes_with_one_in_the_first_ten'])} of them. Picking ten at random would do that for about "
-                f"{found['share_by_chance'] * found['genes_tested']:.0f}, and a list of the treatments other diseases use for about "
-                f"{found['share_for_the_common_treatments'] * found['genes_tested']:.0f}. "
-                f"Of the leads it showed, at least {number(found['leads_that_are_known_treatments'])} of {number(found['leads_shown'])} were known treatments. "
-                f"It found {number(found['treatments_no_other_disease_uses'])} treatments that no other disease uses, out of {number(found['genes_with_such_a_treatment'])} chances. "
-                f"It put {number(found['harmful_pairs_shown'])} of the {number(found['harmful_pairs'])} pairs known to be harmful or to have failed into a first ten."
-            )
-        why_not = f'<p class="limit">{esc(card["why_not"])}</p>' if card["why_not"] else ""
-        cards.append(f"""
-<h3 id="method-{esc(card['method'])}">{esc(card['method'])} <span class="chip {shape}">{esc(card['label_says'])}</span></h3>
-<p>{esc(card['what_it_does'])}</p>
-<p>It speaks for <strong>{number(card['speaks_for_cdg_genes'])}</strong> of the {number(card['of_cdg_genes'])} CDG genes.</p>
-{''.join(f'<p>{esc(s)}</p>' for s in sentences)}
-{why_not}
-<div class="scroll"><table><thead><tr><th>Kind of lead</th><th>What that means</th><th>Judged</th><th>Were known treatments</th><th>From this many diseases</th><th>So about</th></tr></thead>
-<tbody>{kinds}</tbody></table></div>
-""")
+    scale = parts.scale_for([
+        value
+        for card in methods["cards"]
+        for found in card["by_track"].values()
+        for value in (found.get("share_high"), found.get("share_for_the_common_treatments"))
+    ])
+    block_rows = "".join(
+        f"<tr><td>{esc(how[0].upper() + how[1:])}</td><td class=\"num\">{number(key['by_block'][name])}</td></tr>"
+        for name, how in sorted(bench["blocks"].items(), key=lambda pair: -key["by_block"][pair[0]])
+    )
+    shown = facts["shown_first_by_method"]
+    spread = parts.funnel([
+        (parts.method_title(method), count, f"{number(count)} leads", "" if method != "transcription" else "alt")
+        for method, count in sorted(shown.items(), key=lambda pair: -pair[1])
+    ])
 
     body = f"""
-<h1>How well this works, in counts</h1>
-<p class="lede">Every number on this page was measured on <strong>other</strong> genetic diseases, with the disease being asked about held out.
-None of it is about CDG, and none of it is blind.</p>
+<section class="card trust" id="test" aria-labelledby="test-h">
+  <h2 id="test-h">The test that was written down before anything was run</h2>
+  <p>One test for each track: do the methods together put a known treatment in the first ten leads for more genes than a plain list of the treatments
+  that other diseases use? Three outcomes were named in advance, and all three would have been published exactly as they came.</p>
+  <div class="tablewrap"><table class="t">
+    <thead><tr><th>Track</th><th class="num">How much better the methods were</th><th class="num">How often chance alone would do this</th><th>Outcome</th></tr></thead>
+    <tbody>{_registered_test(bench)}</tbody>
+  </table></div>
+  <p><b>{esc(_verdict(bench))}</b></p>
+  <p class="small muted">What that means is that on these lists, knowing which treatments are commonly used is about as good as everything the methods do between them.
+  What it does not mean is that the individual methods are worthless: the cards below give each method's own record.</p>
+</section>
 
-<h2>The test that was registered before any of it was run</h2>
-<p>Before anything was scored, one test was written down for each track: that the methods together put a known treatment in the first ten leads for more genes
-than a plain list of the treatments that other diseases use. That list knows nothing about the disease in front of it, and it is a strong one.</p>
-<div class="scroll"><table><thead><tr><th>Track</th><th>Difference</th><th>How often chance alone would do this</th><th>Outcome</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
-<p class="limit">Three outcomes were named in advance and all three would have been published as they came. This is the one that came.</p>
+<section class="card" id="against" aria-labelledby="against-h">
+  <h2 id="against-h">What it was measured against</h2>
+  <p>{number(key['answers'])} recorded answers for other genetic diseases, gathered in four lists.</p>
+  <div class="tablewrap"><table class="t">
+    <thead><tr><th>How that list of answers was used</th><th class="num">Answers</th></tr></thead>
+    <tbody>{block_rows}</tbody>
+  </table></div>
+  <div class="kpis" style="margin-top:14px">
+    {parts.kpi(number(key['known_treatments']['drug']), "known medicines, over " + number(key['genes']['drug']) + " genes",
+               "Three quarters of them are also used by some other disease, which is why the bar is the common-treatments list and not chance.")}
+    {parts.kpi(number(key['known_treatments']['nutrient']), "known nutrients, over " + number(key['genes']['nutrient']) + " genes",
+               "An answer key lists only what somebody wrote down, so a lead that is not in it is not known to be wrong.")}
+    {parts.kpi(number(key['particular_to_their_disease']['drug']) + " and " + number(key['particular_to_their_disease']['nutrient']),
+               "of those answers are used by no other disease, which is the part that cannot be got by knowing the common ones",
+               "On that harder measure the numbers are small, and each card below gives them.")}
+  </div>
+  <p class="small muted" style="margin-top:12px">{esc(bench['limit'])}</p>
+</section>
 
-<h2>What was it measured against</h2>
-<p>{number(key['answers'])} recorded answers for other genetic diseases, from four lists:
-{esc(', '.join(f"{name.replace('_', ' ')} ({how})" for name, how in bench['blocks'].items()))}.</p>
-<p>That is {number(key['known_treatments']['drug'])} known drug treatments over {number(key['genes']['drug'])} genes,
-and {number(key['known_treatments']['nutrient'])} known nutrient treatments over {number(key['genes']['nutrient'])} genes.</p>
-<p class="limit">{esc(bench['limit'])}</p>
+<section id="methods" aria-labelledby="methods-h">
+  <h2 id="methods-h">The methods, one at a time</h2>
+  <p class="muted">{esc(methods['limit'])}</p>
+  <div class="card">{parts.LEGEND}</div>
+  {''.join(_method_card(card, scale) for card in methods['cards'])}
+</section>
 
-<h2>The methods, one at a time</h2>
-{''.join(cards)}
+<section class="card" id="spread" aria-labelledby="spread-h">
+  <h2 id="spread-h">Where the leads a reader sees actually come from</h2>
+  <p>Of the leads shown first across every gene, this is how many each method proposed.</p>
+  {spread}
+  <p class="small muted" style="margin-top:12px">More than nine in ten candidates come from the method with the weakest measured record.
+  They are shown because deleting a whole method is how defensible leads were lost before, and because the figure beside each one says what it is worth.</p>
+</section>
 
-<h2>What none of this can tell you</h2>
-<ul>{''.join(f'<li>{esc(line)}</li>' for line in bench['limits'])}</ul>
+<section class="card trust" id="limits" aria-labelledby="limits-h">
+  <h2 id="limits-h">What none of this can tell you</h2>
+  <ul class="clean">{''.join(f'<li>{esc(line)}</li>' for line in bench['limits'])}</ul>
+</section>
 """
-    return page("How well this works", body, "benchmark.html")
+    tabs = (
+        ("test", "#test", "The registered test"),
+        ("against", "#against", "What it was measured against"),
+        ("methods", "#methods", "The methods"),
+        ("spread", "#spread", "Where the leads come from"),
+        ("limits", "#limits", "What it cannot tell you"),
+    )
+    script = """
+(function () {
+  var marks = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a[data-tab]'));
+  var parts = marks.map(function (a) { return document.getElementById(a.getAttribute('data-tab')); });
+  function here() {
+    var best = 0;
+    parts.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= 120) best = i; });
+    marks.forEach(function (a, i) { if (i === best) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); } });
+  }
+  window.addEventListener('scroll', here, { passive: true });
+  window.addEventListener('resize', here);
+  here();
+})();
+"""
+    return page(
+        title="How well this works, in counts",
+        description=("A report card for every method behind the CDG treatment hypotheses: what each one did on other genetic diseases, in counts, "
+                     "beside what guessing would have done. For non-commercial research use only."),
+        heading="How well this works, in counts",
+        lede=("Every number on this page was measured on other genetic diseases, with the disease being asked about held out of the measurement. "
+              "None of it is about CDG, and none of it is blind."),
+        banner=("No list of answers used here contains a gene behind one of these disorders, and every list had been opened before this release was "
+                "designed. Every figure is therefore an upper limit on what these methods would do on something new."),
+        body=body,
+        here="benchmark.html",
+        tabs=tabs,
+        script=script,
+    )
 
 
 def run() -> dict:
@@ -160,7 +389,7 @@ def run() -> dict:
         text = builder(facts)
         io.write_text(paths.PUBLIC / name, text)
         written[name] = len(text)
-    from . import explorer, deck
+    from . import deck, explorer
 
     written["explorer.html"] = len(io.write_text(paths.PUBLIC / "explorer.html", explorer.build(facts)).read_bytes())
     written["deck.html"] = len(io.write_text(paths.PUBLIC / "deck.html", deck.build(facts)).read_bytes())

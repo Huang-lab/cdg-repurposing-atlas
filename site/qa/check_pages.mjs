@@ -5,10 +5,13 @@ usage (repository root):
   node site/qa/check_pages.mjs [--site DIR] [--chrome PATH] [--only NAME]
 
 It opens each served page at 1440 px and at 390 px, in the light theme and the dark one, and checks the things a reader notices and a unit test cannot see:
-  - the page reports no error while it loads, and its gene page actually renders;
-  - nothing scrolls sideways and no text is cut off;
+  - the page reports no error while it loads, and the gene browser actually renders a gene;
+  - nothing scrolls sideways, nothing escapes the card it is in, and no text is cut off;
+  - every piece of text clears the usual contrast bar against what is behind it, in both themes;
   - every tap target is at least 44 px on a narrow screen;
   - every link inside the site goes to a file that is served.
+The slides are a fixed canvas rather than a page that reflows, so they are checked slide by slide at their own size, and their controls are checked at the
+sizes a reader opens them at.
 A browser result depends on the machine, so this is run by hand rather than in continuous integration, as it was for the earlier site.
 */
 import { spawn } from 'node:child_process';
@@ -23,12 +26,17 @@ const value = (flag, fallback) => { const i = args.indexOf(flag); return i >= 0 
 const SITE = path.resolve(value('--site', path.join(REPO, 'standalone_reports')));
 const ONLY = value('--only', '');
 const CHROME = value('--chrome', '/Applications/Google Chrome.app/Contents/MacOS/Google Chrome');
-const PAGES = ['index.html', 'explorer.html', 'benchmark.html', 'deck.html'].filter((p) => !ONLY || p.includes(ONLY));
+const PAGES = ['index.html', 'explorer.html', 'benchmark.html'].filter((p) => !ONLY || p.includes(ONLY));
+const DECK = !ONLY || 'deck.html'.includes(ONLY);
 const WIDTHS = [1440, 390];
 const THEMES = ['light', 'dark'];
 
 const results = [];
-const check = (name, ok, detail = '') => { results.push({ name, ok, detail }); if (!ok) console.log(`  FAILED  ${name}${detail ? ': ' + detail : ''}`); };
+const check = (name, ok, detail = '') => {
+  results.push({ name, ok });
+  if (!ok) console.log(`  FAILED  ${name}${detail ? ': ' + detail : ''}`);
+};
+const found = (name, list) => check(name, list.length === 0, JSON.stringify(list).slice(0, 700));
 
 function serve() {
   const types = { '.html': 'text/html', '.csv': 'text/csv', '.json': 'application/json', '.txt': 'text/plain' };
@@ -53,15 +61,14 @@ function chrome(port) {
     const timer = setTimeout(() => reject(new Error('Chrome did not start; pass --chrome PATH')), 20000);
     proc.stderr.on('data', (d) => {
       buffer += d.toString();
-      const found = buffer.match(/DevTools listening on (ws:\/\/\S+)/);
-      if (found) { clearTimeout(timer); resolve({ proc, url: found[1] }); }
+      const match = buffer.match(/DevTools listening on (ws:\/\/\S+)/);
+      if (match) { clearTimeout(timer); resolve({ proc, url: match[1] }); }
     });
   });
 }
 
 async function connect(url) {
-  const { WebSocket } = await import('node:http').then(() => ({ WebSocket: globalThis.WebSocket }));
-  const socket = new WebSocket(url);
+  const socket = new globalThis.WebSocket(url);
   await new Promise((resolve, reject) => { socket.onopen = resolve; socket.onerror = reject; });
   let id = 0;
   const waiting = new Map();
@@ -79,6 +86,110 @@ async function connect(url) {
   return { send, events, close: () => socket.close() };
 }
 
+/* ------------------------------------------------------------------ the checks that run inside the page */
+const IN_PAGE = String.raw`
+(() => {
+  const desc = (el) => { if (!el || !el.tagName) return '?'; let s = el.tagName.toLowerCase(); if (el.id) s += '#' + el.id;
+    const c = (el.getAttribute('class') || '').split(/\s+/).filter(Boolean).slice(0, 2); if (c.length) s += '.' + c.join('.'); return s; };
+  const textOf = (el) => (el.textContent || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  const visible = (el) => { const r = el.getBoundingClientRect(); if (r.width === 0 && r.height === 0) return false;
+    const cs = getComputedStyle(el); return cs.display !== 'none' && cs.visibility !== 'hidden'; };
+  const srOnly = (el) => { if (el.closest('.sr-only, .skip')) return true;
+    for (let a = el; a; a = a.parentElement) { const r = a.getBoundingClientRect(); if (r.width <= 1.5 && r.height <= 1.5 && a !== document.body) return true; } return false; };
+  const scrolls = (el) => ['auto', 'scroll'].includes(getComputedStyle(el).overflowX);
+  const CONTAINERS = '.card, .kpi, .banner, .strip, .side, .lead, .step, .lim-row, .dcard, .panel, .plot-row, header, footer, nav';
+
+  function pageOverflow() {
+    const de = document.documentElement;
+    const over = Math.max(de.scrollWidth - de.clientWidth, document.body.scrollWidth - de.clientWidth);
+    return over > 1 ? [{ over, scrollWidth: de.scrollWidth, clientWidth: de.clientWidth }] : [];
+  }
+  function cardOverflow(root) {
+    const bad = [];
+    (root || document).querySelectorAll(CONTAINERS).forEach((c) => {
+      if (!visible(c) || scrolls(c)) return;
+      const cr = c.getBoundingClientRect();
+      c.querySelectorAll('*').forEach((el) => {
+        if (srOnly(el)) return;
+        const r = el.getBoundingClientRect();
+        if (r.width === 0 || r.height === 0) return;
+        if (!(r.right > cr.right + 0.5 || r.left < cr.left - 0.5)) return;
+        for (let a = el.parentElement; a && a !== c; a = a.parentElement) if (scrolls(a)) return;
+        bad.push({ container: desc(c), element: desc(el), text: textOf(el), over: Math.round(Math.max(r.right - cr.right, cr.left - r.left) * 10) / 10 });
+      });
+    });
+    return bad.slice(0, 8);
+  }
+  function cutText(root) {
+    const bad = [];
+    (root || document.body).querySelectorAll('*').forEach((el) => {
+      if (['INPUT', 'TEXTAREA', 'SELECT', 'SCRIPT', 'STYLE', 'OPTION'].includes(el.tagName) || !visible(el) || srOnly(el) || scrolls(el)) return;
+      const cs = getComputedStyle(el);
+      const clips = cs.overflowX !== 'visible' || cs.overflowY !== 'visible';
+      if (clips && (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 1) && (el.textContent || '').trim()) {
+        bad.push({ element: desc(el), text: textOf(el), scroll: [el.scrollWidth, el.clientWidth, el.scrollHeight, el.clientHeight] });
+      }
+      if (cs.textOverflow === 'ellipsis') bad.push({ element: desc(el), text: textOf(el), why: 'ellipsis' });
+    });
+    return bad.slice(0, 8);
+  }
+  const parse = (c) => { const m = /rgba?\(([^)]+)\)/.exec(c); if (!m) return null;
+    const p = m[1].split(/[ ,/]+/).filter(Boolean).map(Number); return { r: p[0], g: p[1], b: p[2], a: p.length > 3 ? p[3] : 1 }; };
+  const lin = (v) => { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); };
+  const lum = (c) => 0.2126 * lin(c.r) + 0.7152 * lin(c.g) + 0.0722 * lin(c.b);
+  const blend = (fg, bg, a) => ({ r: fg.r * a + bg.r * (1 - a), g: fg.g * a + bg.g * (1 - a), b: fg.b * a + bg.b * (1 - a), a: 1 });
+  function backdrop(el) {
+    const stack = [];
+    for (let e = el; e; e = e.parentElement) {
+      const cs = getComputedStyle(e);
+      if (cs.backgroundImage !== 'none' && e !== document.documentElement) return null;
+      const bg = parse(cs.backgroundColor);
+      if (bg && bg.a > 0) { stack.push(bg); if (bg.a === 1) break; }
+    }
+    let base = { r: 255, g: 255, b: 255, a: 1 };
+    if (!stack.length || stack[stack.length - 1].a < 1) { const b = parse(getComputedStyle(document.body).backgroundColor); if (b) base = b; }
+    for (let i = stack.length - 1; i >= 0; i--) base = stack[i].a === 1 ? stack[i] : blend(stack[i], base, stack[i].a);
+    return base;
+  }
+  const opacityOf = (el) => { let o = 1; for (let e = el; e; e = e.parentElement) o *= Number(getComputedStyle(e).opacity); return o; };
+  function contrast(root) {
+    const bad = [], seen = new Set();
+    (root || document.body).querySelectorAll('*').forEach((el) => {
+      if (!visible(el) || srOnly(el) || ['SCRIPT', 'STYLE', 'OPTION'].includes(el.tagName)) return;
+      if (!Array.from(el.childNodes).some((n) => n.nodeType === 3 && n.textContent.trim())) return;
+      const cs = getComputedStyle(el), fg = parse(cs.color), bg = backdrop(el);
+      if (!fg || !bg) return;
+      const text = blend({ r: fg.r, g: fg.g, b: fg.b }, bg, fg.a * opacityOf(el));
+      const ratio = (Math.max(lum(text), lum(bg)) + 0.05) / (Math.min(lum(text), lum(bg)) + 0.05);
+      const size = parseFloat(cs.fontSize), bold = Number(cs.fontWeight) >= 700;
+      const need = (size >= 24 || (size >= 18.66 && bold)) ? 3 : 4.5;
+      if (ratio >= need) return;
+      const key = desc(el) + cs.color + cs.backgroundColor;
+      if (seen.has(key)) return;
+      seen.add(key);
+      bad.push({ element: desc(el), text: textOf(el), ratio: Math.round(ratio * 100) / 100, need });
+    });
+    return bad.slice(0, 8);
+  }
+  function tapTargets() {
+    const bad = [];
+    document.querySelectorAll('a[href], button, input:not([type=hidden]), select, summary, [role=button]').forEach((el) => {
+      if (!visible(el) || srOnly(el)) return;
+      if (el.tagName === 'A' && getComputedStyle(el).display === 'inline') return;
+      const r = el.getBoundingClientRect();
+      if (r.height < 43.5 || r.width < 43.5) bad.push({ element: desc(el), text: textOf(el), size: [Math.round(r.width), Math.round(r.height)] });
+    });
+    return bad.slice(0, 8);
+  }
+  function links() {
+    return Array.from(document.querySelectorAll('a[href]')).map((a) => a.getAttribute('href'))
+      .filter((h) => h && !/^(https?:|mailto:|#)/.test(h));
+  }
+  window.__qa = { pageOverflow, cardOverflow, cutText, contrast, tapTargets, links, text: () => document.body.innerText || '' };
+  return true;
+})()
+`;
+
 async function main() {
   const server = await serve();
   const base = `http://127.0.0.1:${server.address().port}/`;
@@ -90,52 +201,87 @@ async function main() {
   await cdp.send('Log.enable', {}, sessionId);
 
   const served = new Set(fs.readdirSync(SITE, { recursive: true }).map((p) => String(p).replace(/\\/g, '/')));
+  const evaluate = async (expression) => {
+    const { result: { result } } = await cdp.send('Runtime.evaluate', { expression, returnByValue: true, awaitPromise: true }, sessionId);
+    return result && result.value;
+  };
+  const open = async (page, width, height, theme, hash = '') => {
+    await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 }, sessionId);
+    await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] }, sessionId);
+    const before = cdp.events.length;
+    await cdp.send('Page.navigate', { url: base + page + hash }, sessionId);
+    await new Promise((r) => setTimeout(r, 900));
+    await evaluate(IN_PAGE);
+    // A browser asks for a site icon on its own, and these pages deliberately have none, so that one request is not a fault of the page.
+    return cdp.events.slice(before)
+      .filter((e) => e.method === 'Log.entryAdded' && e.params.entry.level === 'error')
+      .filter((e) => !/favicon/.test(e.params.entry.url || e.params.entry.text || ''))
+      .map((e) => e.params.entry.text);
+  };
 
   for (const page of PAGES) {
     for (const width of WIDTHS) {
       for (const theme of THEMES) {
-        console.log(`checking ${page} at ${width}px in the ${theme} theme`);
-        await cdp.send('Emulation.setDeviceMetricsOverride', { width, height: 900, deviceScaleFactor: 1, mobile: width < 600 }, sessionId);
-        await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] }, sessionId);
-        const before = cdp.events.length;
-        await cdp.send('Page.navigate', { url: base + page + (page === 'explorer.html' ? '#/gene/PMM2' : '') }, sessionId);
-        await new Promise((r) => setTimeout(r, 900));
-        // A browser asks for a site icon on its own, and these pages deliberately have none, so that one 404 is not a fault of the page.
-        const errors = cdp.events.slice(before)
-          .filter((e) => e.method === 'Log.entryAdded' && e.params.entry.level === 'error')
-          .filter((e) => !/favicon/.test(e.params.entry.url || e.params.entry.text || ''));
-        check(`${page} ${width} ${theme}: loads without an error`, errors.length === 0, errors.map((e) => e.params.entry.text).join('; '));
-
-        const { result: { result } } = await cdp.send('Runtime.evaluate', {
-          expression: `(() => {
-            const body = document.body;
-            const wide = document.documentElement.scrollWidth > window.innerWidth + 1;
-            // The size rule is about targets a reader aims at, not about a word in a sentence that happens to be a link;
-            // a link inside a block that holds other text is exempt, which is the usual carve-out for links in prose.
-            const inline = (el) => {
-              if (el.tagName !== 'A') return false;
-              const parent = el.parentElement;
-              if (!parent) return false;
-              return (parent.textContent || '').trim().length > (el.textContent || '').trim().length + 12;
-            };
-            const small = [...document.querySelectorAll('a,button,select,input,summary')]
-              .filter(el => el.getBoundingClientRect().width > 0 && !inline(el))
-              .filter(el => { const r = el.getBoundingClientRect(); return Math.min(r.width, r.height) < 44; })
-              .slice(0, 5).map(el => el.tagName + ':' + (el.textContent||'').trim().slice(0,24));
-            const links = [...document.querySelectorAll('a[href]')].map(a => a.getAttribute('href'))
-              .filter(h => h && !/^(https?:|mailto:|#)/.test(h));
-            const rendered = (document.getElementById('gene')||{}).textContent || '';
-            return JSON.stringify({ wide, small, links, text: body.innerText.length, rendered: rendered.length });
-          })()`, returnByValue: true,
-        }, sessionId);
-        const found = JSON.parse(result.value);
-        check(`${page} ${width} ${theme}: nothing scrolls sideways`, !found.wide);
-        check(`${page} ${width} ${theme}: has text`, found.text > 400, `${found.text} characters`);
-        if (width < 600) check(`${page} ${width} ${theme}: every tap target is big enough`, found.small.length === 0, found.small.join(', '));
-        if (page === 'explorer.html') check(`${page} ${width} ${theme}: the gene page renders`, found.rendered > 200, `${found.rendered} characters`);
-        for (const link of new Set(found.links)) {
-          check(`${page}: ${link} is served`, served.has(link.replace(/^\//, '').split('#')[0]), '');
+        const at = `${page} ${width} ${theme}`;
+        console.log(`checking ${at}`);
+        const errors = await open(page, width, 900, theme, page === 'explorer.html' ? '#/gene/PMM2' : '');
+        check(`${at}: loads without an error`, errors.length === 0, errors.join('; '));
+        found(`${at}: nothing scrolls sideways`, await evaluate('window.__qa.pageOverflow()'));
+        found(`${at}: nothing escapes the card it is in`, await evaluate('window.__qa.cardOverflow()'));
+        found(`${at}: no text is cut off`, await evaluate('window.__qa.cutText()'));
+        found(`${at}: every text clears the contrast bar`, await evaluate('window.__qa.contrast()'));
+        if (width < 600) found(`${at}: every tap target is big enough`, await evaluate('window.__qa.tapTargets()'));
+        const text = await evaluate('window.__qa.text()');
+        check(`${at}: has text`, text.length > 400, `${text.length} characters`);
+        check(`${at}: states the terms of use`, /non-commercial research use only/i.test(text));
+        for (const link of new Set(await evaluate('window.__qa.links()'))) {
+          check(`${page}: ${link} is served`, served.has(link.replace(/^\//, '').split('#')[0]));
         }
+        if (page === 'explorer.html') {
+          const gene = await evaluate("(document.getElementById('g-main')||{}).textContent || ''");
+          check(`${at}: the gene page renders`, gene.length > 300, `${gene.length} characters`);
+          check(`${at}: the gene asked for is the gene shown`, /PMM2/.test(gene));
+          for (const [tab, wants] of [['#/avoid', 'avoid'], ['#/rules', 'rule'], ['#/methods', 'method']]) {
+            await evaluate(`location.hash = ${JSON.stringify(tab)}`);
+            await new Promise((r) => setTimeout(r, 250));
+            const shown = await evaluate("(document.getElementById('view')||{}).textContent || ''");
+            check(`${at}: ${tab} opens its section`, new RegExp(wants, 'i').test(shown), shown.slice(0, 80));
+          }
+          await evaluate(IN_PAGE);
+          found(`${at}: nothing escapes a card on the other sections`, await evaluate('window.__qa.cardOverflow()'));
+        }
+      }
+    }
+  }
+
+  if (DECK) {
+    console.log('checking deck.html slide by slide at its own size');
+    await open('deck.html', 1920, 1080, 'light', '?qa');
+    const slides = await evaluate('window.__n || 0');
+    check('deck.html: the slides are there', slides > 0, String(slides));
+    for (let i = 0; i < slides; i++) {
+      await evaluate(`window.__show(${i})`);
+      await new Promise((r) => setTimeout(r, 90));
+      const at = `deck.html slide ${i + 1}`;
+      found(`${at}: nothing escapes the slide`, await evaluate("window.__qa.cardOverflow(document.querySelector('.frame.on'))"));
+      found(`${at}: no text is cut off`, await evaluate("window.__qa.cutText(document.querySelector('.frame.on'))"));
+      found(`${at}: every text clears the contrast bar`, await evaluate("window.__qa.contrast(document.querySelector('.frame.on'))"));
+    }
+    for (const width of WIDTHS) {
+      const at = `deck.html ${width}`;
+      console.log(`checking ${at}`);
+      const errors = await open('deck.html', width, 900, 'light');
+      check(`${at}: loads without an error`, errors.length === 0, errors.join('; '));
+      found(`${at}: nothing scrolls sideways`, await evaluate('window.__qa.pageOverflow()'));
+      if (width < 600) found(`${at}: every control is big enough to tap`, await evaluate('window.__qa.tapTargets()'));
+      await evaluate("document.getElementById('next').click()");
+      await new Promise((r) => setTimeout(r, 150));
+      check(`${at}: the next control moves on`, (await evaluate("document.getElementById('count').textContent")).startsWith('2 / '));
+      await evaluate("document.getElementById('gridbtn').click()");
+      await new Promise((r) => setTimeout(r, 150));
+      check(`${at}: the overview control opens the grid`, await evaluate("document.body.classList.contains('grid')"));
+      for (const link of new Set(await evaluate('window.__qa.links()'))) {
+        check(`deck.html: ${link} is served`, served.has(link.replace(/^\//, '').split('#')[0]));
       }
     }
   }

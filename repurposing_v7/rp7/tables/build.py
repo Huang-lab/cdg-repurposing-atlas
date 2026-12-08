@@ -101,7 +101,8 @@ def build_gene_tables() -> dict:
                     "gene": gene, "rank": place, "name": entry["intervention"], "item": entry["item"],
                     "what_this_is": "published record", "method": "", "kind_of_lead": "",
                     "about_one_lead_in": "", "track_record": "this is a published record, not a prediction",
-                    "why": f"{entry['what_was_seen']} ({entry['study']}, strength {entry['how_strong']})",
+                    # The kind of study is what a reader can use; the grade behind it is the same fact in a code, so it is not repeated here.
+                    "why": f"{entry['what_was_seen']} ({entry['study']})",
                     "records": entry["records"], "quote": entry["quote"],
                     "lowered_because": "", "shown_with": "", "shown_first": "yes",
                 })

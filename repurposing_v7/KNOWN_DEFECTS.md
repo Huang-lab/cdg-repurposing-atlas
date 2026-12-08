@@ -137,3 +137,27 @@ They belong to the next release, with the benchmark run again around them.
 No lead in this package has been tested at a bench by this project.
 No clinical specialist in CDG and no glycosylation biochemist has read these lists.
 Evidence levels on the published CDG records were graded from titles, abstracts and trial registries rather than from full texts, and that grading was done in an earlier version.
+
+## Changes made on 7 December 2026: the pages and the slides were rebuilt in the format the earlier site used
+
+On 7 December 2026 the owner of the repository asked for everything in this release to be presented in the format the previous public site used: a portal with a
+sticky section bar, cards and counters, a gene browser with a search and a filter beside the list, and a slide deck on a fixed canvas rather than a page to scroll.
+This is a change of presentation, decided by the owner, and not the repair of a failing check.
+
+No score, no rank, no figure, no row of any table and no file named by the freeze record changed.
+Every check that passed before the change passes after it, none was loosened to make another pass, and the one check that was already failing, defect 4 above, still fails
+for the same reason and no other.
+
+1. The four pages are built from one stylesheet and one page frame, in `rp7/pages/shell.py`, with the pieces more than one page draws in `rp7/pages/parts.py`.
+   The two fonts that were already copied into `inputs/` are now actually used; before this change the pages named a font that was never embedded, so they were drawn in
+   whatever the machine had.
+2. The slides are nineteen slides on a canvas of a fixed size, scaled to the screen, with the keyboard, an overview grid, full screen and printing to a PDF, in place of a
+   page of headings to scroll through.
+3. Two published tables changed in one column and in no other way.
+   The reason printed beside a published record used to end with the grade of the evidence in a code, after the kind of study it came from had already been named in words.
+   The code said nothing the words did not, and a code is not allowed in text a reader sees, so it is gone; 55 rows across the two tables are affected and nothing else is.
+4. A reason written by a method may name a reaction by the identifier it carries in the model of the cell's chemistry.
+   That identifier stays in the published tables, where somebody may want to look the reaction up, and is turned back into words on the pages.
+5. The check that opens the published pages in a browser now also measures the contrast of every piece of text in both themes, finds text that is cut off, and finds anything
+   that escapes the card it is in; it reads the slides one slide at a time.
+   It found a fault in the new pages while they were being built, where the labels under a plot escaped their card on a narrow screen, and that was fixed before anything was published.
