@@ -28,7 +28,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from .. import io, known, library, nominate, order, paths, resources
+from .. import inputs, io, known, library, nominate, order, paths, resources
 from . import ancestry, cdg_check, freeze, measure, truth
 from . import estimators as est
 
@@ -245,8 +245,10 @@ def refusal_reason() -> str:
         return "nothing has been frozen yet: run freeze first, so that what is scored is fixed before the score is taken"
     changed = freeze.verify()["changed"]
     if changed:
-        named = ", ".join(changed[:5]) + (f" and {len(changed) - 5} more" if len(changed) > 5 else "")
-        return f"something that was frozen has changed since the freeze ({named}): a score is taken on exactly what was frozen, so restore it, or say so in the documents and begin a new release"
+        return f"something that was frozen has changed since the freeze ({freeze.named(changed, ', ')}): a score is taken on exactly what was frozen, so restore it, or say so in the documents and begin a new release"
+    unlike = inputs.problems()
+    if unlike:
+        return f"what the package reads is not what the manifest records ({freeze.named(unlike, '; ')}): a score is taken on exactly what was frozen, so restore it, or say so in the documents and begin a new release"
     if not paths.BLOCK_E_ANSWERS.is_file():
         return "the answer list that no earlier version opened has not been built yet: run block_e first, after the freeze, and then score"
     if order.provisional():

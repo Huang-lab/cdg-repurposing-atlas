@@ -46,6 +46,30 @@ def test_inputs_hold_exactly_what_the_manifest_records():
     assert not inputs.differences(), "run: python3 -I scripts/vendor_v8_inputs.py"
 
 
+def test_the_problems_are_the_differences_and_there_are_none_in_the_package_as_it_is():
+    assert inputs.problems() == inputs.differences() == []
+
+
+@pytest.mark.parametrize("written", ["", "{", "[]", "{}", '{"files": "x"}', '{"files": null}'])
+def test_a_manifest_that_cannot_be_read_or_lists_no_files_is_a_problem_with_the_inputs_and_not_a_crash(tmp_path, monkeypatch, written):
+    """The scorer and the freeze ask for the problems, and a manifest that is broken is the worst of them: nothing can then be said about what the package reads."""
+    manifest = tmp_path / "INPUTS_MANIFEST.json"
+    manifest.write_text(written, encoding="utf-8")
+    monkeypatch.setattr(paths, "INPUTS", tmp_path)
+    monkeypatch.setattr(paths, "INPUTS_MANIFEST", manifest)
+    found = inputs.problems()
+    assert len(found) == 1 and "INPUTS_MANIFEST.json" in found[0], found
+    with pytest.raises(inputs.InputChanged, match="INPUTS_MANIFEST.json"):
+        inputs.manifest()
+
+
+def test_a_manifest_that_is_not_there_is_a_problem_with_the_inputs_and_says_how_to_make_one(tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, "INPUTS", tmp_path)
+    monkeypatch.setattr(paths, "INPUTS_MANIFEST", tmp_path / "INPUTS_MANIFEST.json")
+    found = inputs.problems()
+    assert len(found) == 1 and "is missing" in found[0] and "vendor_v8_inputs.py" in found[0]
+
+
 def test_every_input_says_what_it_is_for_and_where_it_came_from():
     seen = set()
     for entry in FILES:

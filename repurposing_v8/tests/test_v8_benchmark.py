@@ -18,8 +18,8 @@ from pathlib import Path
 
 import pytest
 
-from rp8 import io, known, library, nominate, order, paths, resources
-from rp8.benchmark import ancestry, cdg_check, measure, score, truth
+from rp8 import inputs, known, library, nominate, order, paths, resources
+from rp8.benchmark import ancestry, cdg_check, freeze, measure, score, truth
 from rp8.benchmark import estimators as est
 from rp8.candidates import Candidate, Nomination
 
@@ -449,12 +449,21 @@ def test_the_new_list_has_a_floor_below_which_nothing_about_it_is_called_blind(t
     assert (small["needs_genes"], small["needs_groups"]) == (60, 40)
 
 
-def test_a_score_is_refused_unless_everything_it_stands_on_exists_and_it_has_not_been_taken(marks, monkeypatch):
+@pytest.fixture
+def nothing_has_changed(monkeypatch):
+    """What the freeze and the inputs say, set by the test: the scorer only decides what to do with their answers, and the answers themselves are tested where they are given (the freeze tests build a package of their own for that)."""
+    state = {"changed": [], "inputs": []}
+    monkeypatch.setattr(freeze, "verify", lambda: {"frozen": True, "checked": 1, "changed": list(state["changed"])})
+    monkeypatch.setattr(inputs, "problems", lambda: list(state["inputs"]))
+    return state
+
+
+def test_a_score_is_refused_unless_everything_it_stands_on_exists_and_it_has_not_been_taken(marks, monkeypatch, nothing_has_changed):
     monkeypatch.setenv("PYTEST_CURRENT_TEST", "the test itself")
     assert "by a person, not by a test" in score.refusal_reason()
     monkeypatch.delenv("PYTEST_CURRENT_TEST")
     assert "nothing has been frozen" in score.refusal_reason()
-    (marks / "PROTOCOL_FROZEN.json").write_text(json.dumps({"sha256_of_the_record": "x"}), encoding="utf-8")
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
     assert "has not been built yet" in score.refusal_reason(), "the answer list that no earlier version opened"
     (marks / "block_e_answers.csv").write_text("gene\n", encoding="utf-8")
     assert "order of the kinds of lead was never fixed" in score.refusal_reason()
@@ -465,35 +474,58 @@ def test_a_score_is_refused_unless_everything_it_stands_on_exists_and_it_has_not
     assert "already been scored once, on yesterday" in score.refusal_reason()
 
 
-def test_a_score_is_refused_when_something_that_was_frozen_has_changed_since_the_freeze(marks, monkeypatch):
+def test_a_score_is_refused_when_something_that_was_frozen_has_changed_since_the_freeze(marks, monkeypatch, nothing_has_changed):
     """The freeze record is checked at the moment of the score, so a module edited, or an output replaced, between the freeze and the score is found there and not afterwards."""
     monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
     (marks / "block_e_answers.csv").write_text("gene\n", encoding="utf-8")
     (marks / "kinds_order.json").write_text(json.dumps({"order": {}, "exploratory": {}}), encoding="utf-8")
     order.reload()
-    record = marks / "PROTOCOL_FROZEN.json"
-    record.write_text(json.dumps({"sha256": {"release.json": "0" * 64}}), encoding="utf-8")
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    nothing_has_changed["changed"] = ["release.json"]
     reason = score.refusal_reason()
     assert "something that was frozen has changed since the freeze (release.json)" in reason and "begin a new release" in reason
-    record.write_text(json.dumps({"sha256": {"release.json": io.sha256_file(paths.RELEASE)}}), encoding="utf-8")
-    assert score.refusal_reason() == "", "the same record with the hash the file really has is no obstacle"
+    nothing_has_changed["changed"] = []
+    assert score.refusal_reason() == "", "the same record, with nothing different, is no obstacle"
 
 
 CHANGED_FILES = ["MANIFEST.sha256", "README.md", "release.json", "requirements.in", "requirements.lock.txt", "rp8/__init__.py", "run.py"]
 
 
-def test_the_refusal_for_a_change_since_the_freeze_comes_before_the_one_for_a_list_not_yet_built(marks, monkeypatch):
+def test_the_refusal_for_a_change_since_the_freeze_comes_before_the_one_for_a_list_not_yet_built(marks, monkeypatch, nothing_has_changed):
     monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
-    (marks / "PROTOCOL_FROZEN.json").write_text(json.dumps({"sha256": {"release.json": "0" * 64}}), encoding="utf-8")
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    nothing_has_changed["changed"] = ["release.json"]
     assert not paths.BLOCK_E_ANSWERS.is_file()
     assert "changed since the freeze" in score.refusal_reason() and "has not been built yet" not in score.refusal_reason()
 
 
 @pytest.mark.parametrize("how_many, rest", [(1, ""), (5, ""), (6, " and 1 more"), (7, " and 2 more")])
-def test_the_refusal_names_five_changed_files_at_most_and_counts_the_rest(marks, monkeypatch, how_many, rest):
+def test_the_refusal_names_five_changed_files_at_most_and_counts_the_rest(marks, monkeypatch, nothing_has_changed, how_many, rest):
     monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
-    (marks / "PROTOCOL_FROZEN.json").write_text(json.dumps({"sha256": {name: "0" * 64 for name in CHANGED_FILES[:how_many]}}), encoding="utf-8")
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    nothing_has_changed["changed"] = CHANGED_FILES[:how_many]
     assert f"changed since the freeze ({', '.join(CHANGED_FILES[:min(how_many, 5)])}{rest})" in score.refusal_reason()
+
+
+INPUT_PROBLEMS = [f"not the file that was copied in: inputs/library/{name}.csv" for name in ("a", "b", "c", "d", "e", "f", "g")]
+
+
+@pytest.mark.parametrize("how_many, rest", [(1, ""), (5, ""), (6, " and 1 more"), (7, " and 2 more")])
+def test_a_score_is_refused_when_what_the_package_reads_is_not_what_the_manifest_records(marks, monkeypatch, nothing_has_changed, how_many, rest):
+    """The freeze names the manifest of the inputs, and the manifest names each input, so an input changed without the manifest is in no hash that the freeze took."""
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    nothing_has_changed["inputs"] = INPUT_PROBLEMS[:how_many]
+    reason = score.refusal_reason()
+    assert f"what the package reads is not what the manifest records ({'; '.join(INPUT_PROBLEMS[:min(how_many, 5)])}{rest})" in reason
+    assert "restore it" in reason and "has not been built yet" not in reason, "and it comes before the refusal for a list that is not built yet"
+
+
+def test_the_refusal_for_a_change_since_the_freeze_comes_before_the_one_for_the_inputs(marks, monkeypatch, nothing_has_changed):
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    nothing_has_changed["changed"], nothing_has_changed["inputs"] = ["release.json"], INPUT_PROBLEMS[:1]
+    assert "changed since the freeze" in score.refusal_reason() and "what the package reads" not in score.refusal_reason()
 
 
 def test_a_score_cannot_be_taken_from_a_test_even_when_everything_else_allows_it(monkeypatch):

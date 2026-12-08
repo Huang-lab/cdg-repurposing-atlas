@@ -19,7 +19,13 @@ class InputChanged(RuntimeError):
 def manifest() -> dict:
     if not paths.INPUTS_MANIFEST.is_file():
         raise InputChanged("inputs/INPUTS_MANIFEST.json is missing; run python3 -I scripts/vendor_v8_inputs.py")
-    return json.loads(paths.INPUTS_MANIFEST.read_text(encoding="utf-8"))
+    try:
+        found = json.loads(paths.INPUTS_MANIFEST.read_text(encoding="utf-8"))
+    except ValueError as error:
+        raise InputChanged(f"inputs/INPUTS_MANIFEST.json cannot be read ({error}); run python3 -I scripts/vendor_v8_inputs.py") from error
+    if not isinstance(found, dict) or not isinstance(found.get("files"), list):
+        raise InputChanged("inputs/INPUTS_MANIFEST.json does not list the files it records; run python3 -I scripts/vendor_v8_inputs.py")
+    return found
 
 
 def differences() -> list[str]:
@@ -37,6 +43,14 @@ def differences() -> list[str]:
         if path.is_file() and path != paths.INPUTS_MANIFEST and path.relative_to(paths.INPUTS).as_posix() not in recorded:
             out.append(f"present but not recorded: inputs/{path.relative_to(paths.INPUTS).as_posix()}")
     return out
+
+
+def problems() -> list[str]:
+    """What is wrong with the inputs, for a caller that has to decide and may not crash: `differences`, and a manifest that is missing or cannot be read as one more thing that is wrong."""
+    try:
+        return differences()
+    except InputChanged as error:
+        return [str(error)]
 
 
 def run() -> dict:

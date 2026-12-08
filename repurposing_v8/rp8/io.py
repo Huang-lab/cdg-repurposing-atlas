@@ -60,11 +60,25 @@ def sha256_file(path: str | Path) -> str:
     return digest.hexdigest()
 
 
-def frozen_hashes() -> dict[str, str]:
-    """What the freeze record says each file should hash to, or nothing at all before the freeze."""
+def read_freeze_record() -> dict:
+    """The freeze record as it was written, or nothing at all before the freeze.
+
+    A record that cannot be read is an error and not an empty record: nothing could then be said to be frozen, so a write has to stop and say why, and the record has to be restored from the commit it was taken at.
+    """
     if not paths.FREEZE_RECORD.is_file():
         return {}
-    return dict(json.loads(paths.FREEZE_RECORD.read_text(encoding="utf-8")).get("sha256", {}))
+    try:
+        record = json.loads(paths.FREEZE_RECORD.read_text(encoding="utf-8"))
+    except ValueError as error:   # a JSON error and a text that is not UTF-8 are both this
+        raise FrozenFileChanged(f"the freeze record cannot be read ({error}), so nothing can be said to be frozen; restore it from the commit it was taken at") from error
+    if not isinstance(record, dict) or not isinstance(record.get("sha256", {}), dict):
+        raise FrozenFileChanged("the freeze record cannot be read (it is not a record of files and their hashes), so nothing can be said to be frozen; restore it from the commit it was taken at")
+    return record
+
+
+def frozen_hashes() -> dict[str, str]:
+    """What the freeze record says each file should hash to, or nothing at all before the freeze."""
+    return dict(read_freeze_record().get("sha256", {}))
 
 
 def _guard_frozen(target: Path, data: bytes) -> None:

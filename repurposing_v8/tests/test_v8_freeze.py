@@ -5,6 +5,7 @@ So these tests build a small package of their own inside a git repository of the
 """
 from __future__ import annotations
 
+import ast
 import hashlib
 import json
 import platform
@@ -13,18 +14,27 @@ import subprocess
 
 import pytest
 
-from rp8 import io, paths
-from rp8.benchmark import freeze
+from rp8 import io, paths, stages
+from rp8.benchmark import freeze, score
 
 GIT = ("git", "-c", "user.name=test", "-c", "user.email=test@example.invalid", "-c", "commit.gpgsign=false")
 
+INPUT_FILES = {"library/items.csv": "item\nA\n"}
+MANIFEST = json.dumps({"files": [{"path": name, "bytes": len(text.encode("utf-8")), "sha256": hashlib.sha256(text.encode("utf-8")).hexdigest(), "kind": "copied"} for name, text in INPUT_FILES.items()]}, indent=2) + "\n"
 THE_FROZEN_FILES = {
     "PROTOCOL.md": "the protocol\n",
     "release.json": "{}\n",
     "requirements.in": "pandas\n",
     "requirements.lock.txt": "pandas==1\n",
-    "inputs/INPUTS_MANIFEST.json": "{}\n",
+    "inputs/INPUTS_MANIFEST.json": MANIFEST,
+    "run.py": "print('run')\n",
     "rp8/__init__.py": "",
+    "rp8/inputs.py": "INPUTS = 1\n",
+    "rp8/universe.py": "UNIVERSE = 1\n",
+    "rp8/engines/__init__.py": "",
+    "rp8/nominate.py": "NOMINATE = 1\n",
+    "rp8/benchmark/freeze.py": "FREEZE = 1\n",
+    "rp8/benchmark/block_e.py": "BLOCK_E = 1\n",
     "rp8/benchmark/score.py": "SCORE = 1\n",
     "rp8/engines/supply.py": "SUPPLY = 1\n",
     "outputs/engines/candidates.csv.gz": "candidates",
@@ -37,6 +47,7 @@ THE_FROZEN_FILES = {
     "outputs/benchmark/development_answers.csv.gz": "development answers",
 }
 NOT_FROZEN = {
+    **{f"inputs/{name}": text for name, text in INPUT_FILES.items()},
     "README.md": "the readme\n",
     "MANIFEST.sha256": "\n",
     "tests/test_nothing.py": "def test_nothing():\n    pass\n",
@@ -158,14 +169,128 @@ def test_a_freeze_is_refused_where_git_cannot_be_asked_and_never_records_that_no
 
 def test_a_freeze_is_refused_when_git_cannot_say_which_commit_even_if_it_says_that_nothing_is_uncommitted(package, monkeypatch):
     not_a_test(monkeypatch)
-    monkeypatch.setattr(freeze, "_git", lambda *arguments: None if arguments[0] == "rev-parse" else "")
+    answers = {"status": "", "ls-files": "rp8/__init__.py"}
+    monkeypatch.setattr(freeze, "_git", lambda *arguments: answers.get(arguments[0]))
+    assert "git cannot be asked" in freeze.refusal_reason(), "it says that nothing is uncommitted and which files, and nothing of which commit"
+
+
+def test_a_freeze_is_refused_when_git_cannot_say_which_files_are_in_the_commit_even_if_it_says_everything_else(package, monkeypatch):
+    not_a_test(monkeypatch)
+    answers = {"rev-parse": "0" * 40, "status": ""}
+    monkeypatch.setattr(freeze, "_git", lambda *arguments: answers.get(arguments[0]))
     assert "git cannot be asked" in freeze.refusal_reason()
+    answers["ls-files"] = "rp8/__init__.py"
+    assert "not in the commit" in freeze.refusal_reason(), "and once it can say, the files it does not list are named"
 
 
 def test_a_freeze_is_refused_when_git_cannot_say_whether_anything_is_uncommitted_even_if_it_says_which_commit(package, monkeypatch):
     not_a_test(monkeypatch)
-    monkeypatch.setattr(freeze, "_git", lambda *arguments: "0" * 40 if arguments[0] == "rev-parse" else None)
-    assert "git cannot be asked" in freeze.refusal_reason()
+    answers = {"rev-parse": "0" * 40, "ls-files": "rp8/__init__.py"}
+    monkeypatch.setattr(freeze, "_git", lambda *arguments: answers.get(arguments[0]))
+    assert "git cannot be asked" in freeze.refusal_reason(), "it says which commit and which files, and nothing of what is uncommitted"
+
+
+def test_a_freeze_is_refused_until_the_code_of_every_stage_the_score_stands_on_is_written(package, monkeypatch):
+    """A builder that does not exist yet cannot have been frozen, and one written after the freeze could be written knowing how the methods did."""
+    not_a_test(monkeypatch)
+    (package / "rp8" / "benchmark" / "block_e.py").unlink()
+    reason = freeze.refusal_reason()
+    assert "not written yet" in reason and "block_e (rp8/benchmark/block_e.py)" in reason
+    assert "universe" not in reason and "nominate" not in reason, "only what is missing is named"
+    with pytest.raises(PermissionError, match="not written yet"):
+        freeze.run()
+    assert not paths.FREEZE_RECORD.exists()
+
+
+def test_the_stages_that_share_a_module_are_named_together_and_the_module_once(package, monkeypatch):
+    not_a_test(monkeypatch)
+    (package / "rp8" / "benchmark" / "score.py").unlink()
+    (package / "rp8" / "universe.py").unlink()
+    reason = freeze.refusal_reason()
+    assert "development and score (rp8/benchmark/score.py)" in reason and "universe (rp8/universe.py)" in reason
+    assert reason.count("rp8/benchmark/score.py") == 1
+
+
+@pytest.mark.parametrize("how_many, rest", [(1, ""), (5, ""), (6, " and 1 more"), (7, " and 2 more")])
+def test_the_refusal_for_the_inputs_names_five_at_most_and_counts_the_rest(package, monkeypatch, how_many, rest):
+    not_a_test(monkeypatch)
+    for number in range(7):
+        (package / "inputs" / "library" / f"extra_{number}.csv").write_text("item\n", encoding="utf-8")
+    monkeypatch.setattr(freeze.inputs, "problems", lambda: [f"present but not recorded: inputs/library/extra_{number}.csv" for number in range(how_many)])
+    named = "; ".join(f"present but not recorded: inputs/library/extra_{number}.csv" for number in range(min(how_many, 5)))
+    assert f"not what the manifest records ({named}{rest})" in freeze.refusal_reason()
+
+
+def test_a_stage_whose_code_is_a_package_is_found_by_its_package_and_one_that_is_a_module_by_its_module(package, monkeypatch):
+    not_a_test(monkeypatch)
+    assert freeze.file_of("rp8.benchmark.score") == package / "rp8" / "benchmark" / "score.py"
+    assert freeze.file_of("rp8.engines") == package / "rp8" / "engines" / "__init__.py"
+    (package / "rp8" / "engines" / "__init__.py").unlink()
+    assert "engines (rp8/engines/__init__.py)" in freeze.refusal_reason(), "a package that is there without its marker is named by the marker it lacks"
+    (package / "rp8" / "engines" / "__init__.py").write_text("", encoding="utf-8")
+    assert "not written yet" not in freeze.refusal_reason()
+    assert freeze.file_of("rp8.nothing_here") == package / "rp8" / "nothing_here.py", "a module that is not there at all is named as a module"
+
+
+@pytest.mark.parametrize("what", ["a file edited", "a file taken away", "a file added"])
+def test_a_freeze_is_refused_while_what_the_package_reads_is_not_what_the_manifest_records(package, monkeypatch, what):
+    """The record names the manifest, and the manifest names each input, so an input changed behind the manifest's back would be in no hash at all."""
+    not_a_test(monkeypatch)
+    target = package / "inputs" / "library" / "items.csv"
+    if what == "a file edited":
+        target.write_text("item\nB\n", encoding="utf-8")
+    elif what == "a file taken away":
+        target.unlink()
+    else:
+        (package / "inputs" / "library" / "extra.csv").write_text("item\n", encoding="utf-8")
+    reason = freeze.refusal_reason()
+    assert "not what the manifest records" in reason and "library/" in reason
+    with pytest.raises(PermissionError, match="not what the manifest records"):
+        freeze.run()
+    assert not paths.FREEZE_RECORD.exists()
+
+
+def test_a_freeze_is_refused_where_the_manifest_of_the_inputs_cannot_be_read(package, monkeypatch):
+    not_a_test(monkeypatch)
+    (package / "inputs" / "INPUTS_MANIFEST.json").write_text("{", encoding="utf-8")
+    assert "not what the manifest records" in freeze.refusal_reason() and "cannot be read" in freeze.refusal_reason()
+
+
+def test_a_freeze_is_refused_for_a_file_that_git_ignores_even_though_nothing_is_uncommitted(package, monkeypatch):
+    """`git status` does not show an ignored file, so a record could say that nothing was uncommitted and name a file that is in no commit."""
+    not_a_test(monkeypatch)
+    (package.parent / ".gitignore").write_text("package/outputs/engines/coverage.json\n", encoding="utf-8")
+    git(package.parent, "rm", "-q", "--cached", "package/outputs/engines/coverage.json")
+    git(package.parent, "add", ".gitignore")
+    git(package.parent, "commit", "-q", "-m", "ignore a frozen file")
+    assert git(package, "status", "--porcelain", "--", ".") == "", "git sees nothing wrong"
+    reason = freeze.refusal_reason()
+    assert "not in the commit" in reason and "outputs/engines/coverage.json" in reason
+    assert "rp8/" not in reason, "only what is missing is named"
+    with pytest.raises(PermissionError, match="not in the commit"):
+        freeze.run()
+    assert not paths.FREEZE_RECORD.exists()
+
+
+def test_what_a_machine_leaves_in_a_folder_and_a_folder_inside_it_are_not_outputs(package):
+    (package / "outputs" / "rank" / ".DS_Store").write_text("noise", encoding="utf-8")
+    (package / "outputs" / "rank" / "cache").mkdir()
+    (package / "outputs" / "engines" / ".DS_Store").write_text("noise", encoding="utf-8")
+    named = {path.relative_to(package).as_posix() for _group, members in freeze.what_is_frozen() for path in members}
+    assert named == set(THE_FROZEN_FILES)
+
+
+def test_the_code_that_only_shows_what_was_scored_is_not_in_the_code_even_when_it_is_already_written(package):
+    for name in ("rp8/benchmark/report_card.py", "rp8/tables/build.py", "rp8/pages/render.py", "rp8/docs/build_docs.py", "rp8/pages/__init__.py"):
+        (package / name).parent.mkdir(parents=True, exist_ok=True)
+        (package / name).write_text("SHOWS = 1\n", encoding="utf-8")
+    code = {path.relative_to(package).as_posix() for path in dict(freeze.what_is_frozen())["the code"]}
+    assert code == {name for name in THE_FROZEN_FILES if name.endswith(".py")}
+    assert freeze.written_after_the_score(package / "rp8" / "pages" / "render.py")
+    assert not freeze.written_after_the_score(package / "rp8" / "benchmark" / "score.py")
+    assert not freeze.written_after_the_score(package / "rp8" / "benchmark" / "report_card_helper.py"), "a name that only starts like one of them is not one of them"
+    assert not freeze.written_after_the_score(package / "rp8" / "pagesx" / "other.py")
+    assert not freeze.written_after_the_score(package / "rp8" / "engines" / "rp8" / "pages" / "odd.py"), "only the folders at the root of the package, and not a folder of that name somewhere inside it"
 
 
 def test_what_is_frozen_is_found_when_asked_so_a_module_written_since_the_import_is_not_missed(package):
@@ -200,7 +325,7 @@ def test_what_is_in_the_record_is_what_a_score_depends_on_and_nothing_that_comes
     record = record_of(package)
     assert set(record["sha256"]) == set(THE_FROZEN_FILES)
     assert not set(record["sha256"]) & set(NOT_FROZEN), "the documents, the pages, the tests, the answer list built afterwards and the marker of the score are not named"
-    assert record["what_is_frozen"]["the code"] == ["rp8/__init__.py", "rp8/benchmark/score.py", "rp8/engines/supply.py"]
+    assert record["what_is_frozen"]["the code"] == sorted(name for name in THE_FROZEN_FILES if name.endswith(".py"))
     assert sorted(name for names in record["what_is_frozen"].values() for name in names) == sorted(THE_FROZEN_FILES)
     assert set(record["what_is_frozen"]) == {group for group, _members in freeze.what_is_frozen()}
 
@@ -271,16 +396,134 @@ def test_a_file_that_is_not_in_the_record_is_not_checked_and_a_change_to_it_is_n
     assert freeze.verify()["changed"] == []
 
 
+def a_record(*, sha256=None, **more) -> str:
+    """A record as the freeze writes one, with its own hash, for a test that needs a record of its own and not the real thing."""
+    return json.dumps(freeze.seal({"when": "2026-12-08T00:00:00Z", "commit": "0" * 40, "sha256": sha256 if sha256 is not None else {}, **more}))
+
+
 def test_whatever_order_a_record_lists_its_files_in_the_answer_is_sorted(package):
     paths.FREEZE_RECORD.parent.mkdir(parents=True, exist_ok=True)
-    paths.FREEZE_RECORD.write_text(json.dumps({"sha256": {"run.py": "0" * 64, "PROTOCOL.md": "0" * 64, "release.json": "0" * 64}}), encoding="utf-8")
-    assert freeze.verify()["changed"] == ["PROTOCOL.md", "release.json", "run.py"], "run.py is not in the package at all, which is a change too"
+    paths.FREEZE_RECORD.write_text(a_record(sha256={"zzz.py": "0" * 64, "PROTOCOL.md": "0" * 64, "release.json": "0" * 64}), encoding="utf-8")
+    changed = freeze.verify()["changed"]
+    assert changed == sorted(changed) and {"PROTOCOL.md", "release.json", "zzz.py"} <= set(changed), "zzz.py is not in the package at all, which is a change too"
 
 
-def test_a_record_that_names_no_hashes_has_nothing_to_check_and_is_not_an_error(package):
+@pytest.mark.parametrize("added", ["rp8/engines/new_method.py", "rp8/benchmark/tuning.py", "outputs/engines/extra.json", "outputs/engines/extra.csv.gz", "outputs/rank/extra_leads.csv"])
+def test_a_file_added_to_a_group_the_record_names_counts_as_a_change(package, monkeypatch, added):
+    """The record names every file there was in each group, so a file there now that the record does not name was written after the freeze."""
+    not_a_test(monkeypatch)
+    freeze.run()
+    (package / added).write_text("written after the freeze\n", encoding="utf-8")
+    assert freeze.verify()["changed"] == [added]
+
+
+def test_a_file_in_a_folder_the_record_names_but_that_no_group_takes_is_not_a_change(package, monkeypatch):
+    not_a_test(monkeypatch)
+    freeze.run()
+    (package / "outputs" / "engines" / "notes.txt").write_text("a note\n", encoding="utf-8")
+    (package / "outputs" / "rank" / ".DS_Store").write_text("noise\n", encoding="utf-8")
+    (package / "outputs" / "benchmark" / "results.json").write_text("{}\n", encoding="utf-8")
+    assert freeze.verify()["changed"] == []
+
+
+def test_the_code_that_only_shows_what_was_scored_can_be_written_after_the_freeze_and_is_not_a_change(package, monkeypatch):
+    not_a_test(monkeypatch)
+    freeze.run()
+    for name in ("rp8/benchmark/report_card.py", "rp8/tables/build.py", "rp8/pages/render.py", "rp8/docs/build_docs.py"):
+        (package / name).parent.mkdir(parents=True, exist_ok=True)
+        (package / name).write_text("SHOWS = 1\n", encoding="utf-8")
+    assert freeze.verify()["changed"] == []
+
+
+def test_run_py_is_frozen_with_the_code_because_it_is_what_calls_the_stages(package, monkeypatch):
+    not_a_test(monkeypatch)
+    freeze.run()
+    assert record_of(package)["sha256"]["run.py"] == hashlib.sha256(b"print('run')\n").hexdigest()
+    (package / "run.py").write_text("print('run, with a seed set')\n", encoding="utf-8")
+    assert freeze.verify()["changed"] == ["run.py"]
+
+
+RECORD = "outputs/benchmark/PROTOCOL_FROZEN.json"
+
+
+def test_a_record_that_was_edited_by_hand_is_reported_as_changed_along_with_what_it_no_longer_matches(package, monkeypatch):
+    """The record carries its own hash, which nothing checked: a hash edited in the record, to match a file that had changed, passed."""
+    not_a_test(monkeypatch)
+    freeze.run()
+    (package / "PROTOCOL.md").write_text("the protocol, amended\n", encoding="utf-8")
+    record = record_of(package)
+    record["sha256"]["PROTOCOL.md"] = hashlib.sha256(b"the protocol, amended\n").hexdigest()
+    (package / RECORD).write_text(json.dumps(record), encoding="utf-8")
+    assert freeze.verify()["changed"] == [RECORD], "every file now matches the record, and the record no longer matches itself"
+
+
+def test_a_record_that_has_been_properly_sealed_again_is_taken_at_its_word_which_is_why_the_record_names_the_commit(package, monkeypatch):
+    """The record cannot defend itself against someone who can write it, and does not claim to: the commit it names is what a person checks it against."""
+    not_a_test(monkeypatch)
+    freeze.run()
+    (package / "PROTOCOL.md").write_text("the protocol, amended\n", encoding="utf-8")
+    record = record_of(package)
+    record["sha256"]["PROTOCOL.md"] = hashlib.sha256(b"the protocol, amended\n").hexdigest()
+    (package / RECORD).write_text(json.dumps(freeze.seal(record)), encoding="utf-8")
+    assert freeze.verify()["changed"] == []
+    assert freeze.verify()["commit"] == git(package.parent, "rev-parse", "HEAD")
+
+
+@pytest.mark.parametrize("written", ['{"sha256_of_the_record": "x"}', "{}", '{"sha256": {}}'])
+def test_a_record_that_names_no_files_is_not_a_freeze_record_and_is_reported_as_changed(package, written):
     paths.FREEZE_RECORD.parent.mkdir(parents=True, exist_ok=True)
-    paths.FREEZE_RECORD.write_text(json.dumps({"sha256_of_the_record": "x"}), encoding="utf-8")
-    assert freeze.verify() == {"frozen": True, "checked": 0, "changed": [], "when": "", "commit": ""}
+    paths.FREEZE_RECORD.write_text(written, encoding="utf-8")
+    assert freeze.verify() == {"frozen": True, "checked": 0, "changed": [RECORD], "when": "", "commit": ""}
+
+
+def test_a_sealed_record_that_names_no_files_is_not_a_freeze_record_either(package):
+    paths.FREEZE_RECORD.parent.mkdir(parents=True, exist_ok=True)
+    paths.FREEZE_RECORD.write_text(a_record(), encoding="utf-8")
+    assert freeze.verify()["changed"] == [RECORD]
+
+
+@pytest.mark.parametrize("written", ["", "{", '{"sha256": {"PROTOCOL.md": "0"', "[]", '"a record"', '{"sha256": ["PROTOCOL.md"]}', b"\xff\xfe"])
+def test_a_record_that_cannot_be_read_is_reported_as_changed_and_is_not_a_crash(package, written):
+    paths.FREEZE_RECORD.parent.mkdir(parents=True, exist_ok=True)
+    (paths.FREEZE_RECORD.write_bytes if isinstance(written, bytes) else paths.FREEZE_RECORD.write_text)(written)
+    found = freeze.verify()
+    assert found["frozen"] is True and found["changed"] == [RECORD] and found["checked"] == 0
+
+
+def test_a_record_that_cannot_be_read_stops_every_write_with_a_message_and_not_a_traceback_of_the_parser(package):
+    paths.FREEZE_RECORD.parent.mkdir(parents=True, exist_ok=True)
+    paths.FREEZE_RECORD.write_text('{"sha256": {', encoding="utf-8")
+    with pytest.raises(io.FrozenFileChanged, match="freeze record cannot be read"):
+        io.write_text(package / "outputs" / "rank" / "summary.json", "{}\n")
+    assert (package / "outputs" / "rank" / "summary.json").read_text(encoding="utf-8") == "{}\n"
+
+
+def test_the_record_is_checked_for_what_it_says_of_itself_in_every_part(package, monkeypatch):
+    not_a_test(monkeypatch)
+    freeze.run()
+    original = (package / RECORD).read_text(encoding="utf-8")
+    for key, value in (("commit", "f" * 40), ("when", "2020-01-01T00:00:00Z"), ("python", "2.7"), ("files", 1), ("nothing_was_uncommitted", False), ("what_is_frozen", {})):
+        record = json.loads(original)
+        record[key] = value
+        (package / RECORD).write_text(json.dumps(record), encoding="utf-8")
+        assert freeze.verify()["changed"] == [RECORD], key
+    (package / RECORD).write_text(original, encoding="utf-8")
+    assert freeze.verify()["changed"] == []
+
+
+def test_the_scorer_asks_the_freeze_and_is_refused_by_what_it_finds_on_a_package_that_was_really_frozen(package, monkeypatch):
+    """The scorer's own tests set what the freeze says; this is the two of them together, on a package of their own."""
+    not_a_test(monkeypatch)
+    freeze.run()
+    assert "has not been built yet" in score.refusal_reason(), "nothing has changed, so the first thing in the way is the list that is built after the freeze"
+    (package / "rp8" / "engines" / "supply.py").write_text("SUPPLY = 2\n", encoding="utf-8")
+    assert "changed since the freeze (rp8/engines/supply.py)" in score.refusal_reason()
+    (package / "rp8" / "engines" / "supply.py").write_text("SUPPLY = 1\n", encoding="utf-8")
+    (package / "inputs" / "library" / "items.csv").write_text("item\nB\n", encoding="utf-8")
+    assert "what the package reads is not what the manifest records" in score.refusal_reason() and "library/items.csv" in score.refusal_reason()
+    (package / "inputs" / "library" / "items.csv").write_text("item\nA\n", encoding="utf-8")
+    (package / "outputs" / "benchmark" / "PROTOCOL_FROZEN.json").write_text("{", encoding="utf-8")
+    assert "changed since the freeze (outputs/benchmark/PROTOCOL_FROZEN.json)" in score.refusal_reason(), "a record that cannot be read is a reason to refuse and not a traceback"
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -291,8 +534,9 @@ def test_in_the_real_package_every_module_of_the_methods_the_register_and_the_be
     groups = dict(freeze.what_is_frozen())
     code = {path.relative_to(paths.PACKAGE).as_posix() for path in groups["the code"]}
     on_disk = {path.relative_to(paths.PACKAGE).as_posix() for path in paths.CODE.rglob("*.py")}
+    on_disk = {name for name in on_disk if not freeze.written_after_the_score(paths.PACKAGE / name)} | {"run.py"}
     assert code == on_disk
-    for must in ("rp8/rules.py", "rp8/nominate.py", "rp8/stages.py", "rp8/io.py", "rp8/engines/__init__.py", "rp8/engines/upstream.py", "rp8/benchmark/score.py", "rp8/benchmark/estimators.py", "rp8/benchmark/freeze.py"):
+    for must in ("run.py", "rp8/rules.py", "rp8/nominate.py", "rp8/stages.py", "rp8/io.py", "rp8/engines/__init__.py", "rp8/engines/upstream.py", "rp8/benchmark/score.py", "rp8/benchmark/estimators.py", "rp8/benchmark/freeze.py"):
         assert must in code, must
 
 
@@ -314,3 +558,59 @@ def test_in_the_real_package_the_order_of_the_kinds_is_frozen_with_the_measureme
     groups = dict(freeze.what_is_frozen())
     group = next(name for name in groups if name.startswith("the order of the kinds"))
     assert [path.name for path in groups[group]] == ["kinds_order.json", "development.json", "development_leads.csv.gz", "development_answers.csv.gz"]
+
+
+def test_in_the_real_package_the_code_a_score_stands_on_is_the_code_of_the_stages_the_score_needs_and_the_score():
+    named = {name: path.relative_to(paths.PACKAGE).as_posix() for name, path in freeze.code_the_score_stands_on()}
+    assert named == {
+        "inputs": "rp8/inputs.py", "universe": "rp8/universe.py", "engines": "rp8/engines/__init__.py", "nominate": "rp8/nominate.py",
+        "development": "rp8/benchmark/score.py", "freeze": "rp8/benchmark/freeze.py", "block_e": "rp8/benchmark/block_e.py", "score": "rp8/benchmark/score.py",
+    }, "the builder of the list that no earlier version opened is one of them, so the freeze is refused until it is written and then holds its hash"
+
+
+def test_what_is_written_after_the_score_is_the_code_of_the_stages_the_stage_list_runs_after_it():
+    """The list of what is not frozen is held to the stage list, so a stage added after the score is not left in the record by accident, and a stage the score needs is never left out of it."""
+    after = [stage for stage in stages.STAGES if "score" in stage.all_needs()]
+    assert [stage.name for stage in after] == ["reportcard", "tables", "facts", "pages", "docs"]
+    for stage in after:
+        assert freeze.written_after_the_score(freeze.file_of(stage.module)), stage.name
+    for name, path in freeze.code_the_score_stands_on():
+        assert not freeze.written_after_the_score(path), name
+
+
+def imported_by(path) -> set[str]:
+    """Every module a file imports, as a dotted name, with a relative import resolved and with each name of `from x import a, b` tried as a module of x as well."""
+    here = list(path.relative_to(paths.PACKAGE).with_suffix("").parts)[:-1]
+    found: set[str] = set()
+    for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+        if isinstance(node, ast.Import):
+            found |= {alias.name for alias in node.names}
+        elif isinstance(node, ast.ImportFrom):
+            base = here[: len(here) - (node.level - 1)] if node.level else []
+            module = [*base, *(node.module.split(".") if node.module else [])]
+            found.add(".".join(module))
+            found |= {".".join([*module, alias.name]) for alias in node.names}
+    return found
+
+
+def test_no_module_that_is_frozen_imports_the_code_that_only_shows_what_was_scored():
+    """Anything that would change a score has to be reached from a module that is frozen, which holds only while the frozen ones cannot reach the ones that are not."""
+    after = tuple(".".join(prefix.removesuffix(".py").rstrip("/").split("/")) for prefix in freeze.AFTER_THE_SCORE)
+    assert after == ("rp8.benchmark.report_card", "rp8.tables", "rp8.pages", "rp8.docs")
+    offenders = {}
+    for _group, members in freeze.what_is_frozen():
+        for path in members:
+            if path.suffix == ".py":
+                reached = {name for name in imported_by(path) if any(name == shown or name.startswith(shown + ".") for shown in after)}
+                if reached:
+                    offenders[path.relative_to(paths.PACKAGE).as_posix()] = sorted(reached)
+    assert not offenders, offenders
+
+
+def test_the_import_finder_resolves_relative_imports_so_that_the_test_above_can_be_believed(tmp_path, monkeypatch):
+    monkeypatch.setattr(paths, "PACKAGE", tmp_path)
+    (tmp_path / "rp8" / "benchmark").mkdir(parents=True)
+    module = tmp_path / "rp8" / "benchmark" / "score.py"
+    module.write_text("import rp8.pages.render\nfrom .. import io, tables\nfrom . import report_card\nfrom ..docs import build_docs\nfrom rp8.engines import supply\n", encoding="utf-8")
+    found = imported_by(module)
+    assert {"rp8.pages.render", "rp8.tables", "rp8.benchmark.report_card", "rp8.docs.build_docs", "rp8.engines.supply", "rp8.io"} <= found
