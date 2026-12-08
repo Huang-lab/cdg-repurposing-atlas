@@ -9,8 +9,7 @@ import csv
 
 import pytest
 
-from rp8 import library, nominate, paths, rules
-from rp8.engines import borrowed, bypass, donor, supply, transcription
+from rp8 import engines, library, nominate, paths, rules, universe
 
 
 def cdg_genes() -> list[str]:
@@ -59,7 +58,7 @@ def test_a_thing_that_can_be_eaten_is_offered_once():
 
 
 def test_every_method_grades_its_leads_from_the_most_direct_down():
-    for module in (supply, bypass, donor, borrowed, transcription):
+    for module in nominate.METHODS:
         assert module.GRADES == tuple(sorted(module.GRADES)), module.METHOD
         assert set(module.MEANING) == set(module.GRADES), module.METHOD
         for grade in module.GRADES:
@@ -74,16 +73,31 @@ def test_nothing_is_removed_without_a_rule_that_says_so():
                 assert any(rules.BY_ID[rule].does == rules.REMOVES for rule in nomination.rules_fired)
 
 
-def test_what_the_methods_say_about_the_cdg_genes_is_what_was_measured():
-    """A count, so that a change to any method or rule shows up here rather than quietly changing what is nominated."""
-    found = nominate.summary(cdg_genes())
+CARRIED_BINS = {
+    "borrowed/R1", "borrowed/R2", "borrowed/R3", "bypass/B1", "bypass/B2", "donor/D1", "donor/D2",
+    "supply/S1", "supply/S2", "supply/S4", "transcription/T1", "transcription/T2", "transcription/T3", "transcription/T4",
+}
+
+
+def test_what_the_five_carried_methods_say_about_the_cdg_genes_is_what_version_7_measured():
+    """A count, so that a change to any method or rule shows up here rather than quietly changing what is nominated. These are version 7's figures, from the methods it had."""
+    found = nominate.summary(cdg_genes(), methods=nominate.CARRIED_FROM_VERSION_7)
     assert found["genes"] == 198
     assert (found["genes_with_a_lead"], found["leads_shown"]) == (189, 9561), found
     assert found["genes_per_method"] == {"borrowed": 103, "bypass": 10, "donor": 28, "supply": 145, "transcription": 146}, found["genes_per_method"]
-    assert set(found["shown_by_bin"]) == {
-        "borrowed/R1", "borrowed/R2", "borrowed/R3", "bypass/B1", "bypass/B2", "donor/D1", "donor/D2",
-        "supply/S1", "supply/S2", "supply/S4", "transcription/T1", "transcription/T2", "transcription/T3", "transcription/T4",
-    }
+    assert set(found["shown_by_bin"]) == CARRIED_BINS
+
+
+def test_what_every_method_says_about_the_cdg_genes_is_what_was_measured():
+    """The same count with the methods version 8 added. They reach few of the 198 genes, which is a finding about them and not a defect: they reason from drugs and proteins that are recorded,
+    and these genes are mostly enzymes of glycosylation that no drug is recorded against the right way round. Target matching and the interaction-based suppressor reach none of the 198.
+    Network proximity reaches four and adds every lead that is added: three genes get leads shown, and the one lead for the fourth is removed by the register (a drug withdrawn from the market)."""
+    found = nominate.summary(cdg_genes())
+    assert found["genes"] == 198
+    assert (found["genes_with_a_lead"], found["leads_shown"]) == (189, 9601), found
+    assert found["genes_per_method"] == {"borrowed": 103, "bypass": 10, "donor": 28, "proximity": 3, "supply": 145, "transcription": 146}, found["genes_per_method"]
+    assert set(found["shown_by_bin"]) == CARRIED_BINS | {"proximity/N1", "proximity/N2"}
+    assert found["leads_shown"] - 9561 == found["shown_by_bin"]["proximity/N1"] + found["shown_by_bin"]["proximity/N2"], "every lead added is a lead of a method version 8 added"
 
 
 def test_the_weakest_method_still_produces_most_of_what_is_proposed():
@@ -112,9 +126,20 @@ def test_a_method_either_speaks_beyond_the_cdg_genes_or_says_that_it_cannot():
     The method that raises a sugar donor is in that position: the table it reads was built for the 198 genes and for no others.
     It has found a treatment that is already known, and it has no measured record, and both of those have to be shown together rather than one of them quietly.
     """
-    for module in (supply, bypass, donor, borrowed, transcription):
+    for module in nominate.METHODS:
         beyond = module.reachable_genes() - set(cdg_genes())
         if module.CAN_BE_TESTED:
             assert len(beyond) > 10, f"{module.METHOD} claims it can be tested but says nothing beyond the CDG genes"
         else:
             assert not beyond, f"{module.METHOD} says it cannot be tested, yet it does speak beyond the CDG genes"
+
+
+@pytest.mark.parametrize("module", engines.ADDED_IN_VERSION_8, ids=lambda module: module.METHOD)
+def test_a_method_added_in_version_8_reaches_exactly_the_genes_it_has_a_lead_for(module):
+    """Checked on every gene of the universe and not on a sample, because a count that says a method reaches a gene it has nothing to offer for flatters its coverage.
+
+    The first version of target matching counted a gene as reached when a drug was recorded on its protein, whichever way the drug acts, and so counted more than a thousand genes it had no lead for
+    (a loss of function with only inhibitors recorded). The five methods of version 7 keep the looser reach they had, because they are carried unchanged.
+    """
+    has_a_lead = {gene for gene in universe.scored_genes() if module.for_gene(gene)}
+    assert has_a_lead == set(module.reachable_genes())

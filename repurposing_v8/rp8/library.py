@@ -188,6 +188,15 @@ def _borrowed(frame: pd.DataFrame) -> set[str]:
     }
 
 
+@lru_cache(maxsize=1)
+def entries_that_borrow() -> frozenset[str]:
+    """The catalogue rows of the drug catalogue that carry another approved drug's identifier while being a different structure, so that none of the records under that identifier are theirs.
+
+    A method that reads records written against a catalogue identifier, such as the recorded mechanism of a drug, leaves these rows out: cytidine does not act the way cytarabine does.
+    """
+    return frozenset(_borrowed(_read(DRUG)))
+
+
 @lru_cache(maxsize=2)
 def items(track: str) -> dict[str, Item]:
     """Every candidate of one track, by item key."""

@@ -5,11 +5,12 @@
       "borrowed": 103,
       "bypass": 10,
       "donor": 28,
+      "proximity": 3,
       "supply": 145,
       "transcription": 146
     },
     "genes_with_a_lead": 189,
-    "leads_shown": 9561,
+    "leads_shown": 9601,
     "removed_by_rule": {
       "artefact.borrowed_record": 6,
       "artefact.leaving_group": 17,
@@ -18,7 +19,8 @@
       "harm.chemotherapy": 44,
       "harm.makes_the_block_worse": 16,
       "unobtainable.not_a_human_medicine": 184,
-      "unobtainable.not_a_supplement": 162
+      "unobtainable.not_a_supplement": 162,
+      "unobtainable.withdrawn": 1
     },
     "shown_by_bin": {
       "borrowed/R1": 8,
@@ -28,6 +30,8 @@
       "bypass/B2": 16,
       "donor/D1": 5,
       "donor/D2": 24,
+      "proximity/N1": 7,
+      "proximity/N2": 33,
       "supply/S1": 1,
       "supply/S2": 291,
       "supply/S4": 11,
@@ -39,9 +43,9 @@
   },
   "genes_used": {
     "genes": 433,
-    "genes_with_a_lead": 414,
-    "leads": 30011,
-    "removed": 1164
+    "genes_with_a_lead": 417,
+    "leads": 30419,
+    "removed": 1188
   },
   "rules": 19
 }

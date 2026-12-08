@@ -29,3 +29,71 @@ def recount():
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     return module
+
+
+class MadeUpPharmacology:
+    """What the methods that reason from drugs and proteins read, replaced by a world small enough to work out on paper.
+
+    Fill it in a test and the methods see it: `drug(gene, item, action)` records a drug acting on a protein, `edge(source, target, sign)` a curated signed edge, `binds(one, other, score)` an interaction
+    seen in experiments, `complex(*genes)` and `family(*genes)` what `relations` says about them, `hub(gene)` a protein with too many partners to say anything in particular.
+    """
+
+    def __init__(self) -> None:
+        from rp8 import library
+
+        self.items = sorted(library.items(library.DRUG))[:80]
+        self.records: dict[str, list] = {}
+        self.targets: dict[str, dict[str, float]] = {}
+        self.directions: dict[str, str] = {}
+        self.acts_on: dict[str, list] = {}
+        self.acted_on_by: dict[str, list] = {}
+        self.bound: dict[str, dict[str, int]] = {}
+        self.hubs: set[str] = set()
+        self.complexes: dict[str, frozenset] = {}
+        self.families: dict[str, frozenset] = {}
+        self.how_many_targets: dict[str, int] = {}
+
+    def drug(self, gene: str, item: str, action: str, specificity: float = 1.0) -> None:
+        from rp8 import pharmacology as pharm
+
+        raises, lowers = action in pharm.RAISES, action in pharm.LOWERS
+        if raises or lowers:
+            self.records.setdefault(gene, []).append(pharm.Record(item, action, raises, lowers, specificity, f"{action.lower()} of {gene}"))
+        self.targets.setdefault(gene, {})[item] = specificity
+
+    def edge(self, source: str, target: str, sign: int, effort: int = 5) -> None:
+        self.acts_on.setdefault(source, []).append((target, sign, effort))
+        self.acted_on_by.setdefault(target, []).append((source, sign, effort))
+
+    def binds(self, one: str, other: str, score: int) -> None:
+        self.bound.setdefault(one, {})[other] = score
+        self.bound.setdefault(other, {})[one] = score
+
+    def complex(self, *genes: str) -> None:
+        for gene in genes:
+            self.complexes[gene] = self.complexes.get(gene, frozenset()) | (frozenset(genes) - {gene})
+
+    def family(self, *genes: str) -> None:
+        for gene in genes:
+            self.families[gene] = self.families.get(gene, frozenset()) | (frozenset(genes) - {gene})
+
+
+@pytest.fixture
+def made_up(monkeypatch):
+    """A made-up world for the methods that reason from drugs and proteins. Every function that reads the real records is replaced, and `relations` is told only what the test says."""
+    from rp8 import pharmacology as pharm
+    from rp8 import relations
+
+    world = MadeUpPharmacology()
+    monkeypatch.setattr(pharm, "records", lambda: {gene: tuple(sorted(found, key=lambda r: (r.item, r.action))) for gene, found in sorted(world.records.items())})
+    monkeypatch.setattr(pharm, "targets", lambda: {gene: tuple(sorted(found.items())) for gene, found in sorted(world.targets.items())})
+    monkeypatch.setattr(pharm, "targets_of_each_drug", lambda: dict(world.how_many_targets) or {item: 1 for item in world.items})
+    monkeypatch.setattr(pharm, "directions", lambda: dict(world.directions))
+    monkeypatch.setattr(pharm, "signed_edges", lambda: ({g: tuple(sorted(e)) for g, e in sorted(world.acts_on.items())}, {g: tuple(sorted(e)) for g, e in sorted(world.acted_on_by.items())}))
+    monkeypatch.setattr(pharm, "bound", lambda: {gene: tuple(sorted(found.items())) for gene, found in sorted(world.bound.items())})
+    monkeypatch.setattr(pharm, "is_a_hub_of_the_network", lambda gene: gene in world.hubs)
+    monkeypatch.setattr(pharm, "is_a_hub", lambda gene: len(world.acts_on.get(gene, ())) > pharm.MAX_DEGREE or len(world.acted_on_by.get(gene, ())) > pharm.MAX_DEGREE)
+    monkeypatch.setattr(relations, "_complex_partners", lambda: dict(world.complexes))
+    monkeypatch.setattr(relations, "_family_pairs", lambda: dict(world.families))
+    monkeypatch.setattr(relations, "backups_for", lambda gene: [])
+    return world

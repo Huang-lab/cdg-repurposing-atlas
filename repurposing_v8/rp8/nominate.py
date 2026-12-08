@@ -14,12 +14,13 @@ from collections import defaultdict
 
 from . import library, rules
 from .candidates import Candidate, Nomination, merge
-from .engines import borrowed, bypass, donor, supply, transcription
+from . import engines
+from .engines import borrowed
 
-# The five methods of version 7, which version 8 carried over unchanged. A test that has to show the carried methods say what they said there asks for these and for nothing else,
+# Every method, and the five of version 7 that version 8 carried over unchanged. A test that has to show the carried methods say what they said there asks for the second and for nothing else,
 # because a method added since can propose a lead that a carried one proposed too, and a lead that is shared is credited to the more direct of the two.
-CARRIED_FROM_VERSION_7 = (supply, bypass, donor, borrowed, transcription)
-METHODS = CARRIED_FROM_VERSION_7
+METHODS = engines.ALL
+CARRIED_FROM_VERSION_7 = engines.CARRIED_FROM_VERSION_7
 BY_NAME = {module.METHOD: module for module in METHODS}
 
 
@@ -88,14 +89,14 @@ def shown_for(gene: str) -> list[Nomination]:
     return [nomination for nomination in nominate(gene) if nomination.shown]
 
 
-def summary(genes: list[str]) -> dict:
-    """What the methods between them say about a list of genes, in counts, which is what the coverage figures on the pages are."""
+def summary(genes: list[str], methods=None) -> dict:
+    """What the methods between them say about a list of genes, in counts, which is what the coverage figures on the pages are. `methods` is for a test that needs only some of them."""
     shown: dict[str, int] = defaultdict(int)
     removed: dict[str, int] = defaultdict(int)
     genes_with_a_lead: set[str] = set()
     per_method: dict[str, set[str]] = defaultdict(set)
     for gene in genes:
-        for nomination in nominate(gene):
+        for nomination in nominate(gene, methods=methods):
             if nomination.shown:
                 shown[nomination.candidate.bin] += 1
                 genes_with_a_lead.add(gene)
@@ -114,8 +115,11 @@ def summary(genes: list[str]) -> dict:
     }
 
 
-def run() -> dict:
+def run(methods=None, into=None) -> dict:
     """Every lead, and every candidate a rule removed, written out side by side.
+
+    `methods` and `into` are for the check that the five methods of version 7 alone still write what version 7 wrote: that run is given those five and a folder of its own.
+    Left out, it is every method, written to the folders of this package.
 
     Two tables, not one. A reader who wants to know what is proposed reads the first; a reader who wants to know what was taken away, and by which rule, reads the second.
     Version 6 had only the first, so the second question had no answer at all.
@@ -128,10 +132,11 @@ def run() -> dict:
     from . import io, known, paths
     from .universe import cdg_genes
 
+    rank_outputs = paths.RANK_OUTPUTS if into is None else into / "rank"
     used = sorted(set(cdg_genes()) | {row["gene"] for row in known._answer_keys()})
     shown_rows, removed_rows = [], []
     for gene in used:
-        for nomination in nominate(gene):
+        for nomination in nominate(gene, methods=methods):
             candidate = nomination.candidate
             common = {
                 "gene": gene, "track": candidate.track, "item": candidate.item,
@@ -145,12 +150,12 @@ def run() -> dict:
                 removed_rows.append({**common, "removed_by": ";".join(r for r in nomination.rules_fired if rules.BY_ID[r].does == rules.REMOVES),
                                      "removed_because": " | ".join(nomination.removed_because)})
 
-    io.write_table(paths.RANK_OUTPUTS / "leads.csv.gz", pd.DataFrame(shown_rows), sort_by=["gene", "track", "method", "grade", "item"])
-    io.write_table(paths.RANK_OUTPUTS / "removed.csv.gz", pd.DataFrame(removed_rows), sort_by=["gene", "track", "method", "grade", "item"])
-    io.write_csv(paths.RANK_OUTPUTS / "rule_register.csv", pd.DataFrame(rules.register_rows()))
+    io.write_table(rank_outputs / "leads.csv.gz", pd.DataFrame(shown_rows), sort_by=["gene", "track", "method", "grade", "item"])
+    io.write_table(rank_outputs / "removed.csv.gz", pd.DataFrame(removed_rows), sort_by=["gene", "track", "method", "grade", "item"])
+    io.write_csv(rank_outputs / "rule_register.csv", pd.DataFrame(rules.register_rows()))
 
-    cdg = summary(list(cdg_genes()))
-    io.write_json(paths.RANK_OUTPUTS / "summary.json", {
+    cdg = summary(list(cdg_genes()), methods=methods)
+    io.write_json(rank_outputs / "summary.json", {
         "genes_used": {"genes": len(used), "leads": len(shown_rows), "removed": len(removed_rows), "genes_with_a_lead": len({r["gene"] for r in shown_rows})},
         "cdg_genes": cdg,
         "rules": len(rules.RULES),

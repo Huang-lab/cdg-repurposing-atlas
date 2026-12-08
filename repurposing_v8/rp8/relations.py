@@ -115,6 +115,16 @@ def _family_pairs() -> dict[str, frozenset[str]]:
     return {gene: frozenset(others) for gene, others in sorted(out.items())}
 
 
+def complex_partners_of(gene: str) -> frozenset[str]:
+    """The genes that sit in one small complex with this one."""
+    return _complex_partners().get(gene, frozenset())
+
+
+def family_of(gene: str) -> frozenset[str]:
+    """The genes HGNC places in one family with this one."""
+    return _family_pairs().get(gene, frozenset())
+
+
 def grade(gene: str, backup: str) -> Backup | None:
     """How good a backup `backup` is for `gene`, and why, or nothing when it is not a backup at all."""
     if gene == backup:

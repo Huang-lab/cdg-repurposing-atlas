@@ -4,6 +4,11 @@ A port is only a port if nothing changed that was not meant to, and "the tests s
 So the files the carried stages write are compared with the hashes version 7's freeze record gives for them, which are kept in `tests/fixtures/carried_from_v7.json`
 by `scripts/vendor_v8_inputs.py`, so that this check needs nothing of version 7 beside it.
 
+Version 8 has added methods since, so the files this package holds are no longer version 7's bytes and are not compared with them. What is compared is a run of the three stages given only the five methods
+of version 7, which writes into a folder of its own: it has to be version 7's files, every one, byte for byte. That is as strong as the check was before the first method was added, and it stays true
+however many are added, because a change to anything the carried methods share (the register, the catalogues, the readers) shows up in it. The files this package holds are checked separately, to be
+what the stages write now, under either hash seed.
+
 The stages are run in a fresh process under two hash seeds, without `-I`, because that is what exposes a set that is iterated in an order that depends on the seed.
 Version 7's files were written with `-I`, so agreeing with them under both seeds shows that the order does not matter.
 
@@ -20,7 +25,7 @@ from pathlib import Path
 
 import pytest
 
-from rp8 import io, paths
+from rp8 import engines, io, paths
 
 FIXTURE = json.loads((paths.TESTS / "fixtures" / "carried_from_v7.json").read_text(encoding="utf-8"))
 THE_ONE_DIFFERENCE = FIXTURE["the_one_difference"]
@@ -63,11 +68,11 @@ def put_back_what_was_there():
         yield
 
 
-def whole_files_agree() -> list[str]:
-    """What stands between the files this package holds and what version 7 wrote, as sentences. The one file that differs is compared key by key."""
+def whole_files_agree(base: Path = paths.PACKAGE) -> list[str]:
+    """What stands between the files under `base` (a folder that holds `outputs`, as this package does) and what version 7 wrote, as sentences. The one file that differs is compared key by key."""
     out = []
     for name, wanted in sorted(FIXTURE["files"].items()):
-        path = paths.PACKAGE / name
+        path = base / name
         if name == THE_ONE_DIFFERENCE["file"]:
             record = json.loads(path.read_text(encoding="utf-8"))
             named = record.pop(THE_ONE_DIFFERENCE["key"], "")
@@ -80,8 +85,46 @@ def whole_files_agree() -> list[str]:
     return out
 
 
-def test_the_files_held_here_are_what_version_7_wrote():
-    assert not whole_files_agree()
+# The three stages given only the five methods of version 7, writing into the folder named, in a process of their own.
+RUN_THE_CARRIED_METHODS_ALONE = (
+    "import sys\n"
+    "from pathlib import Path\n"
+    "sys.path.insert(0, sys.argv[1])\n"
+    "from rp8 import engines, nominate, universe\n"
+    "into, methods = Path(sys.argv[2]), engines.CARRIED_FROM_VERSION_7\n"
+    "assert methods == nominate.CARRIED_FROM_VERSION_7 and len(methods) == 5\n"
+    "universe.run(methods, into)\n"
+    "engines.run(methods, into)\n"
+    "nominate.run(methods, into)\n"
+)
+
+
+def test_what_is_compared_is_the_five_methods_and_not_a_file_of_this_package():
+    """The comparison is of a run that is given the five methods and a folder of its own, so it cannot be satisfied by the files this package holds, and it cannot change them."""
+    assert [module.METHOD for module in engines.CARRIED_FROM_VERSION_7] == ["supply", "bypass", "donor", "borrowed", "transcription"]
+    assert set(module.METHOD for module in engines.ADDED_IN_VERSION_8) == {"target", "suppressor", "proximity"}
+    assert not set(engines.CARRIED_FROM_VERSION_7) & set(engines.ADDED_IN_VERSION_8)
+    assert engines.ALL == engines.CARRIED_FROM_VERSION_7 + engines.ADDED_IN_VERSION_8
+
+
+def test_the_comparison_can_tell_a_difference_when_there_is_one():
+    """The files this package holds include the three added methods, so they are not version 7's bytes, and the comparison says so. A comparison that found nothing different from anything would show nothing."""
+    assert whole_files_agree(paths.PACKAGE)
+
+
+@pytest.mark.parametrize("seed", ["0", "1"])
+def test_the_five_carried_methods_alone_write_what_version_7_wrote_under_either_hash_seed(seed, tmp_path):
+    """The faithful-port checkpoint: from the inputs, in a fresh process, only the five methods of version 7, compared file by file and byte for byte with what version 7 wrote."""
+    work = tmp_path / "work"                    # the one place besides its own folders where version 8 may write, so the run is given a work folder of its own as well
+    base = work / "the_five_alone"
+    done = subprocess.run(
+        [sys.executable, "-c", RUN_THE_CARRIED_METHODS_ALONE, str(paths.PACKAGE), str(base / "outputs")],
+        capture_output=True, text=True, cwd=paths.PACKAGE.parent, env={**os.environ, "PYTHONHASHSEED": seed, "CDG_V8_WORK": str(work)},
+    )
+    assert done.returncode == 0, done.stdout + done.stderr
+    written = sorted(str(p.relative_to(base)) for p in (base / "outputs").rglob("*") if p.is_file() and p.relative_to(base / "outputs").parts[0] != "work")
+    assert written == sorted(FIXTURE["files"]), "the carried stages write the seven files version 7 recorded, and no other"
+    assert not whole_files_agree(base)
 
 
 def test_the_difference_is_one_key_and_the_reason_is_written_down():
@@ -96,8 +139,8 @@ def test_the_difference_is_one_key_and_the_reason_is_written_down():
 
 
 @pytest.mark.parametrize("seed", ["0", "1"])
-def test_the_carried_stages_write_what_version_7_wrote_again_under_either_hash_seed(seed, put_back_what_was_there):
-    """Run again from the inputs, in a fresh process, and compared with what version 7 wrote. This is the faithful-port checkpoint."""
+def test_the_files_this_package_holds_are_what_the_stages_write_now_under_either_hash_seed(seed, put_back_what_was_there):
+    """Run again from the inputs, in a fresh process, with every method and the way a person runs them: the files this package holds are what comes out, so none is stale and none depends on the seed."""
     before = {path: io.sha256_file(path) for place in WHERE_THEY_WRITE for path in files_under(paths.PACKAGE, place)}
     for stage in STAGES_THAT_WRITE_THEM:
         done = subprocess.run(
@@ -105,8 +148,7 @@ def test_the_carried_stages_write_what_version_7_wrote_again_under_either_hash_s
             capture_output=True, text=True, cwd=paths.PACKAGE.parent, env={**os.environ, "PYTHONHASHSEED": seed},
         )
         assert done.returncode == 0, done.stdout + done.stderr
-    assert not whole_files_agree()
-    assert {path: io.sha256_file(path) for place in WHERE_THEY_WRITE for path in files_under(paths.PACKAGE, place)} == before, "rerunning the carried stages changed a file of this package"
+    assert {path: io.sha256_file(path) for place in WHERE_THEY_WRITE for path in files_under(paths.PACKAGE, place)} == before, "rerunning the stages changed a file of this package"
 
 
 def test_what_a_rerun_changed_is_put_back(tmp_path):

@@ -4,7 +4,10 @@
     "borrowed": 109,
     "bypass": 11,
     "donor": 38,
+    "proximity": 4,
     "supply": 194,
+    "suppressor": 0,
+    "target": 0,
     "transcription": 140
   },
   "cdg_genes_no_method_reaches": 2,
@@ -13,14 +16,20 @@
     "borrowed": 1666,
     "bypass": 76,
     "donor": 38,
+    "proximity": 1469,
     "supply": 3718,
+    "suppressor": 433,
+    "target": 527,
     "transcription": 11240
   },
-  "genes_scored": 12302,
+  "genes_scored": 12658,
   "methods_that_can_be_tested": [
     "borrowed",
     "bypass",
+    "proximity",
     "supply",
+    "suppressor",
+    "target",
     "transcription"
   ],
   "methods_that_cannot_be_tested": [

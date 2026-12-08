@@ -623,7 +623,12 @@ def test_the_development_report_says_what_the_list_is_and_flags_the_method_that_
     for track in (DRUG, NUTRIENT):
         flags = found["tracks"][track]["ancestry"]
         assert [flag["resource"] for flag in flags["borrowed"]] == [resources.THE_DEVELOPMENT_LIST] and flags["borrowed"][0]["reads_the_list_itself"]
-        assert all(not flags[name] for name in flags if name != "borrowed"), "the methods that read no list and no resource a list was built from have nothing to flag"
+        reads_chembl = {module.METHOD for module in nominate.METHODS if resources.CHEMBL in module.INPUT_RESOURCES}
+        assert reads_chembl == {"target", "suppressor", "proximity"}, "the three methods that read the drug records of ChEMBL, and no other"
+        for name in sorted(set(flags) - {"borrowed"}):
+            assert [flag["resource"] for flag in flags[name]] == ([resources.CHEMBL] if name in reads_chembl else []), (
+                f"{name}: the development list took some of its answers from approved ChEMBL indications, so a method that reads ChEMBL carries that flag and one that reads nothing a list was built from has none")
+            assert not any(flag["reads_the_list_itself"] for flag in flags[name]), f"{name} reads no answers of any list"
         assert found["tracks"][track]["can_be_called_blind"] is False
     assert developed["development"]["the_published_cdg_records"]["label"].startswith("Not blind")
     assert set(found["learned_on"]) == {module.METHOD for module in nominate.METHODS}
