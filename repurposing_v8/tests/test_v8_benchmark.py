@@ -569,7 +569,7 @@ def test_the_new_list_has_a_floor_below_which_nothing_about_it_is_called_blind(t
     key, _ = toy
     small = score.floor_of(key, DRUG)
     assert small["genes"] == 5 and small["groups"] == 4 and not small["large_enough"]
-    assert (small["needs_genes"], small["needs_groups"]) == (60, 40)
+    assert (small["needs_genes"], small["needs_groups"]) == (30, 20)
 
 
 @pytest.fixture

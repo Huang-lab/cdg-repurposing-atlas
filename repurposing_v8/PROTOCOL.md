@@ -231,9 +231,13 @@ Each rule is a constant of `rp8/benchmark/block_e.py`, and a test holds this sec
 
 **How large it must be to be read.**
 The list is read on each track separately.
-A track with fewer than 60 genes in at least 40 disease groups is **too few to tell**.
+A track needs at least 30 genes in at least 20 disease groups to be read as blind, and a track with fewer is **too few to tell**.
 Its counts are shown, and nothing about it is called blind.
-The floor was proposed in the plan of this release before anything was counted, and a test holds it to the constant that the scorer uses.
+The plan of this release proposed 60 genes in 40 disease groups, before anything was counted.
+The rehearsal then showed 34 genes in 25 disease groups on the drug track and 15 genes in 11 on the nutrient track, so that neither track would have reached it.
+The owner then set the floor at 30 genes in 20 disease groups, on 8 December 2026.
+That is a choice made after the size was known and before any method was scored, and it is said here.
+A test holds the floor to the constant that the scorer uses.
 
 **What was done before the freeze.**
 The builder was written against small made-up tables whose lists were worked out by hand.

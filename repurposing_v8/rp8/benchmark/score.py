@@ -56,7 +56,9 @@ HOW_EACH_LIST_WAS_USED = {
 NAMED_AS_AN_INPUT = {DEVELOPMENT: resources.THE_DEVELOPMENT_LIST, "block_b": resources.BLOCK_B}
 
 # The smallest the new list can be and still be called blind on a track: at least this many genes in at least this many disease groups. Registered in the protocol before anything is scored.
-FIRST_LOOK_FLOOR = {"genes": 60, "groups": 40}
+# The plan proposed 60 and 40. The rehearsal then showed 34 genes in 25 groups on the drug track and 15 in 11 on the nutrient track, and the owner set 30 and 20 on 8 December 2026,
+# after the size was known and before any method was scored, which the protocol says in those words.
+FIRST_LOOK_FLOOR = {"genes": 30, "groups": 20}
 
 
 class NotYet(PermissionError):

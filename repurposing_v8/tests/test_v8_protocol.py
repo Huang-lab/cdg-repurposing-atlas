@@ -48,7 +48,17 @@ def test_the_protocol_names_every_tier_and_every_label_in_the_words_the_code_use
 
 def test_the_protocol_states_the_floor_of_the_unopened_list_as_the_scorer_has_it():
     floor = score.FIRST_LOOK_FLOOR
+    assert (floor["genes"], floor["groups"]) == (30, 20), "the floor the owner set on 8 December 2026"
     assert f"{floor['genes']} genes in at least {floor['groups']} disease groups" in PROTOCOL
+
+
+def test_the_protocol_says_that_the_floor_was_set_after_the_size_of_the_list_was_known_and_what_the_plan_had_proposed():
+    """The plan proposed 60 genes in 40 groups before anything was counted, and the rehearsal showed that neither track would reach it, so the floor was set again. That is said, and so is when."""
+    assert "The plan of this release proposed 60 genes in 40 disease groups, before anything was counted." in PROTOCOL
+    assert "The rehearsal then showed 34 genes in 25 disease groups on the drug track and 15 genes in 11 on the nutrient track, so that neither track would have reached it." in PROTOCOL
+    assert "The owner then set the floor at 30 genes in 20 disease groups, on 8 December 2026." in PROTOCOL
+    assert "That is a choice made after the size was known and before any method was scored, and it is said here." in PROTOCOL
+    assert "The floor was proposed in the plan of this release before anything was counted" not in PROTOCOL
 
 
 def test_the_protocol_names_the_file_of_the_order_and_the_module_of_the_freeze():
