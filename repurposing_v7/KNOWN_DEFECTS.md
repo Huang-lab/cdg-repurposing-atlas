@@ -249,11 +249,11 @@ No score, no rank, no row of either table of leads, no figure in the registered 
 The report card table changed only by four columns appended to it.
 The new tests are in `tests/test_v7_audit.py`.
 
-## Notes added on 8 December 2026, while building version 8: faults in the answer keys that were found after the score was taken
+## Notes added on 8 December 2026, while building version 8: two faults that were found after the score was taken
 
 These are notes, and not changes.
 No score, no rank, no figure, no table and no file named by the freeze record of this release changed, and nothing here was scored again.
-Version 8 reads the answer keys differently where it says so in its own protocol, and the differences are listed here so that a reader of this release can see what they are.
+Version 8 differs from this release in these two places and says so in its own protocol, and the differences are listed here so that a reader of this release can see what they are.
 
 1. One row of block D has the word "and" where a gene should be.
    The row is `T5D_0007`, leucine for Diamond-Blackfan anaemia, and the ten genes of that disorder have rows of their own.
@@ -263,3 +263,12 @@ Version 8 reads the answer keys differently where it says so in its own protocol
    So no count of genes with a known treatment in the first ten is changed by it, and every share of genes taken over the 183 is lower than it would have been over the 182, by about half of one percent of itself.
    The file of block D is left as it was, because the inputs manifest that the freeze record names holds its hash.
    Version 8 leaves the row out when it reads the list, by its identifier, and says so in its protocol, so that block D has 24 genes there and not 25.
+
+2. Version 7 matched a drug that can also be eaten to a nutrient by the name that is left once its salt words are taken off, and took the last of the nutrient items that share one such name, in the order of their keys.
+   That is an accident of how the keys are written, and it matched the wrong item for nineteen drug items.
+   Ten sodium salts, sodium benzoate among them, became the one nutrient `sodium succinate hexahydrate`, five items of calcium became `calcium citrate`, three forms of vitamin C became `sodium ascorbate`, and testosterone and dehydroepiandrosterone became `testosterone sulfate` and `dehydroepiandrosterone sulfate`.
+   A drug that is matched to a nutrient is moved to the nutrient track, so 19 of the 351 nutrient answers of the four lists, 16 of the 240 in the development list and 3 of the 94 in block B, were answers for a sodium salt that were counted as answers for that one nutrient.
+   That item was used by twelve disease groups, which makes it one of the most used nutrients, and the list of the treatments that other diseases use is the bar of the registered test on nutrients.
+   Nothing was measured of how that test would have come out without it, because the score is not taken again.
+   Version 8 matches the nineteen drug items differently, and its protocol lists them.
+   The other 130 matches are the same, and no drug is matched that was not.

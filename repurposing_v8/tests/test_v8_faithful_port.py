@@ -13,19 +13,28 @@ The stages are run in a fresh process under two hash seeds, without `-I`, becaus
 Version 7's files were written with `-I`, so agreeing with them under both seeds shows that the order does not matter.
 
 The one file that differs is `outputs/engines/coverage.json`, in one key: version 7 recorded the work folder of the machine that built it as an absolute path, and version 8 records it by name.
+
+One thing in what the carried methods share has been corrected on purpose: the matching of a drug item to the nutrient item that is the same thing (`library.same_item_across_tracks`), which version 7 got wrong for
+nineteen drug items. So the comparison with version 7's bytes is made with version 7's matching put in its place, which it is given in a fresh process, and it is as strong as it was: anything else that changed shows.
+What the corrected matching changes is held to its own account (`test_the_corrected_matching_changes_what_the_five_carried_methods_write_only_on_the_items_it_matches_differently`): every row of the three tables
+that differs sits on one of the nineteen drug items or on a nutrient item that one of them was or is matched to, and no other row differs.
 """
 from __future__ import annotations
 
 import contextlib
+import csv
+import gzip
+import inspect
 import json
 import os
 import subprocess
 import sys
+from collections import Counter
 from pathlib import Path
 
 import pytest
 
-from rp8 import engines, io, paths
+from rp8 import engines, io, library, paths
 
 FIXTURE = json.loads((paths.TESTS / "fixtures" / "carried_from_v7.json").read_text(encoding="utf-8"))
 THE_ONE_DIFFERENCE = FIXTURE["the_one_difference"]
@@ -85,18 +94,47 @@ def whole_files_agree(base: Path = paths.PACKAGE) -> list[str]:
     return out
 
 
-# The three stages given only the five methods of version 7, writing into the folder named, in a process of their own.
-RUN_THE_CARRIED_METHODS_ALONE = (
-    "import sys\n"
-    "from pathlib import Path\n"
-    "sys.path.insert(0, sys.argv[1])\n"
-    "from rp8 import engines, nominate, universe\n"
-    "into, methods = Path(sys.argv[2]), engines.CARRIED_FROM_VERSION_7\n"
-    "assert methods == nominate.CARRIED_FROM_VERSION_7 and len(methods) == 5\n"
-    "universe.run(methods, into)\n"
-    "engines.run(methods, into)\n"
-    "nominate.run(methods, into)\n"
-)
+def the_three_stages_given_the_five_methods(matching_of_version_7: str | None) -> str:
+    """The program of a process of its own that runs the three stages given only the five methods of version 7, writing into the folder it is told.
+
+    Given the source of version 7's matching of drug items to nutrient items it puts that matching in the place of the package's before anything else is imported, so that nothing can have kept what the other said.
+    """
+    patch = ""
+    if matching_of_version_7:
+        patch = "import functools\n" + matching_of_version_7 + "\nfrom rp8 import library\nlibrary.same_item_across_tracks = functools.lru_cache(maxsize=1)(the_matching_of_version_7)\n"
+    return (
+        "import sys\n"
+        "from pathlib import Path\n"
+        "sys.path.insert(0, sys.argv[1])\n"
+        + patch +
+        "from rp8 import engines, nominate, universe\n"
+        "into, methods = Path(sys.argv[2]), engines.CARRIED_FROM_VERSION_7\n"
+        "assert methods == nominate.CARRIED_FROM_VERSION_7 and len(methods) == 5\n"
+        "universe.run(methods, into)\n"
+        "engines.run(methods, into)\n"
+        "nominate.run(methods, into)\n"
+    )
+
+
+@pytest.fixture(scope="module")
+def run_the_five_alone(tmp_path_factory, version_7_matching):
+    """The five carried methods alone, from the inputs, in a fresh process, with version 7's matching or with the corrected one: the folder that holds `outputs`, run once for each seed and each matching."""
+    done: dict[tuple[str, bool], Path] = {}
+
+    def run(seed: str, as_version_7: bool) -> Path:
+        if (seed, as_version_7) not in done:
+            work = tmp_path_factory.mktemp(f"the_five_alone_{seed}_{'v7' if as_version_7 else 'v8'}")   # the one place besides its own folders where version 8 may write
+            base = work / "the_five_alone"
+            program = the_three_stages_given_the_five_methods(inspect.getsource(version_7_matching) if as_version_7 else None)
+            finished = subprocess.run(
+                [sys.executable, "-c", program, str(paths.PACKAGE), str(base / "outputs")],
+                capture_output=True, text=True, cwd=paths.PACKAGE.parent, env={**os.environ, "PYTHONHASHSEED": seed, "CDG_V8_WORK": str(work)},
+            )
+            assert finished.returncode == 0, finished.stdout + finished.stderr
+            done[(seed, as_version_7)] = base
+        return done[(seed, as_version_7)]
+
+    return run
 
 
 def test_what_is_compared_is_the_five_methods_and_not_a_file_of_this_package():
@@ -113,18 +151,61 @@ def test_the_comparison_can_tell_a_difference_when_there_is_one():
 
 
 @pytest.mark.parametrize("seed", ["0", "1"])
-def test_the_five_carried_methods_alone_write_what_version_7_wrote_under_either_hash_seed(seed, tmp_path):
-    """The faithful-port checkpoint: from the inputs, in a fresh process, only the five methods of version 7, compared file by file and byte for byte with what version 7 wrote."""
-    work = tmp_path / "work"                    # the one place besides its own folders where version 8 may write, so the run is given a work folder of its own as well
-    base = work / "the_five_alone"
-    done = subprocess.run(
-        [sys.executable, "-c", RUN_THE_CARRIED_METHODS_ALONE, str(paths.PACKAGE), str(base / "outputs")],
-        capture_output=True, text=True, cwd=paths.PACKAGE.parent, env={**os.environ, "PYTHONHASHSEED": seed, "CDG_V8_WORK": str(work)},
-    )
-    assert done.returncode == 0, done.stdout + done.stderr
+def test_the_five_carried_methods_alone_write_what_version_7_wrote_under_either_hash_seed(seed, run_the_five_alone):
+    """The faithful-port checkpoint: from the inputs, in a fresh process, only the five methods of version 7 and version 7's matching of drug items to nutrient items, compared file by file and byte for byte with what version 7 wrote."""
+    base = run_the_five_alone(seed, True)
     written = sorted(str(p.relative_to(base)) for p in (base / "outputs").rglob("*") if p.is_file() and p.relative_to(base / "outputs").parts[0] != "work")
     assert written == sorted(FIXTURE["files"]), "the carried stages write the seven files version 7 recorded, and no other"
     assert not whole_files_agree(base)
+
+
+def table(path: Path) -> tuple[list[str], list[tuple[str, ...]]]:
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
+        reader = csv.reader(handle)
+        return next(reader), [tuple(row) for row in reader]
+
+
+# What the corrected matching changes in what the five carried methods write, counted: the rows that are in one run and not in the other, in the three tables, and the leads and removals the summary counts.
+WHAT_THE_CORRECTION_CHANGES = {
+    "outputs/engines/candidates.csv.gz": {"rows": 31804, "only_with_version_7s_matching": 106, "only_with_the_corrected_matching": 106},
+    "outputs/rank/leads.csv.gz": {"rows": (30011, 30000), "only_with_version_7s_matching": 145, "only_with_the_corrected_matching": 134},
+    "outputs/rank/removed.csv.gz": {"rows": (1164, 1161), "only_with_version_7s_matching": 8, "only_with_the_corrected_matching": 5},
+}
+
+
+def test_the_corrected_matching_changes_what_the_five_carried_methods_write_only_on_the_items_it_matches_differently(run_the_five_alone, version_7_matching):
+    """Version 7's matching reproduces version 7's bytes (the test above), so what the corrected matching writes is held to that: the same files, and in the three tables the same rows in the same order
+    except on the drug items it matches differently and the nutrient items they were or are matched to. The register and the universe do not change at all."""
+    was, now = run_the_five_alone("0", True), run_the_five_alone("0", False)
+    for name in ("outputs/rank/rule_register.csv", "outputs/universe.json"):
+        assert (was / name).read_bytes() == (now / name).read_bytes(), f"{name} does not depend on the matching"
+
+    before, after = version_7_matching(), library.same_item_across_tracks()
+    changed = {key for key in set(before) | set(after) if before.get(key) != after.get(key)}
+    touched = {(library.DRUG, key) for key in changed} | {(library.NUTRIENT, before[key]) for key in changed if key in before} | {(library.NUTRIENT, after[key]) for key in changed if key in after}
+    assert len(changed) == 19 and len(touched) == 28
+
+    for name, counted in WHAT_THE_CORRECTION_CHANGES.items():
+        head_was, rows_was = table(was / name)
+        head_now, rows_now = table(now / name)
+        assert head_was == head_now
+        assert (len(rows_was), len(rows_now)) == (counted["rows"] if isinstance(counted["rows"], tuple) else (counted["rows"],) * 2), name
+        only_was, only_now = Counter(rows_was) - Counter(rows_now), Counter(rows_now) - Counter(rows_was)
+        assert (sum(only_was.values()), sum(only_now.values())) == (counted["only_with_version_7s_matching"], counted["only_with_the_corrected_matching"]), name
+        track, item = head_was.index("track"), head_was.index("item")
+        elsewhere = [row for row in [*only_was.elements(), *only_now.elements()] if (row[track], row[item]) not in touched]
+        assert not elsewhere, f"{name}: {len(elsewhere)} rows differ that are not on an item the corrected matching changes, the first being {elsewhere[0][:5]}"
+        assert [row for row in rows_was if row not in only_was] == [row for row in rows_now if row not in only_now], f"{name}: the rows that both have are not in the same order"
+
+    summary_was, summary_now = (json.loads((base / "outputs/rank/summary.json").read_text(encoding="utf-8")) for base in (was, now))
+    assert {key for key in summary_was if summary_was[key] != summary_now[key]} == {"cdg_genes", "genes_used"}
+    assert (summary_was["genes_used"]["leads"], summary_now["genes_used"]["leads"], summary_was["genes_used"]["removed"], summary_now["genes_used"]["removed"]) == (30011, 30000, 1164, 1161)
+    assert summary_was["cdg_genes"]["leads_shown"] == summary_now["cdg_genes"]["leads_shown"] == 9561, "the leads shown for the CDG genes are the same number, and the leads are the ones in the tables"
+    coverage_was, coverage_now = (json.loads((base / "outputs/engines/coverage.json").read_text(encoding="utf-8")) for base in (was, now))
+    assert {key for key in coverage_was if coverage_was[key] != coverage_now[key]} == {"candidates_everywhere", "per_method_everywhere"}
+    assert (coverage_was["candidates_everywhere"], coverage_now["candidates_everywhere"]) == (914286, 914289)
+    assert {method for method in coverage_was["per_method_everywhere"] if coverage_was["per_method_everywhere"][method] != coverage_now["per_method_everywhere"][method]} == {"borrowed"}, \
+        "only the method that proposes several salts of one thing for a gene, which are no longer one candidate"
 
 
 def test_the_difference_is_one_key_and_the_reason_is_written_down():

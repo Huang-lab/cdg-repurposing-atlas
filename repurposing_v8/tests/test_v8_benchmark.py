@@ -916,8 +916,10 @@ RECOUNTED = json.loads((paths.TESTS / "fixtures" / "rates_recounted_in_v7.json")
 
 
 @pytest.fixture(scope="module")
-def counted_on_the_lists_of_version_7():
-    """The five methods of version 7 on the four lists of version 7, counted with the new arithmetic, from the same leads: every lead, nothing dropped."""
+def counted_on_the_lists_of_version_7(the_matching_of_version_7_in_place):
+    """The five methods of version 7 on the four lists of version 7, counted with the new arithmetic, from the same leads: every lead, nothing dropped.
+
+    Given version 7's matching of drug items to nutrient items, which version 8 corrects: what is held to version 7's recount here is the arithmetic, and the matching is another change, held to its own account in `test_v8_library.py`."""
     blocks = {"development": score.LISTS["development"], "block_b": score.LISTS["block_b"], "block_c": score.LISTS["block_c"], "block_d": score.LISTS["block_d"]}
     key = truth.build(blocks)
 

@@ -215,18 +215,20 @@ def test_what_every_method_says_about_the_cdg_genes_is_what_was_measured():
     (the one lead for the fourth is removed by the register: a drug withdrawn from the market). The look-alike method reaches 111 and shows leads for 108, which is most of what the added methods add.
     The genetic-rescue method reaches 14 and shows leads for 12: all the leads of the other two are chemotherapy, which the register removes, and the leads it shows are the last two of its three grades,
     because a first grade needs a finding about one or two human genes and a drug that acts the way the experiment needs, and none of the 198 has both.
-    The MATRIX method reaches 183 genes and shows leads for all of them, which is most of what the added methods add (4,141 of the 5,215 leads that only they propose): it does not reason from the gene, it reads
+    The MATRIX method reaches 183 genes and shows leads for all of them, which is most of what the added methods add (4,123 of the 5,197 leads that only they propose): it does not reason from the gene, it reads
     what a model of drugs and diseases says about the diseases the gene causes, so it has something to say wherever Monarch links the gene to a disease that MATRIX scores. Its first grade, the drugs that stand out
-    for a disease and not for every disease, is the smallest (317 leads); the grade of the drugs that MATRIX puts first for a great many diseases is the second largest (1,795).
+    for a disease and not for every disease, is the smallest (313 leads); the grade of the drugs that MATRIX puts first for a great many diseases is the second largest (1,783).
     The method that lowers a supply makes 58 leads for 18 of the genes, and the register removes 17 of them (nine of chemotherapy, three that block the making of glucosylceramide for a gene that puts sugars on
     proteins, three that would deepen the very block, two of a drug withdrawn from the market), which leaves nothing for three of the genes (B4GALT1, CAD and TREX1) and shows 41 leads for the other 15.
-    39 are credited to it (6, 20 and 13 in its three grades); the other two are leads that a method of a more direct grade proposes too."""
+    39 are credited to it (6, 20 and 13 in its three grades); the other two are leads that a method of a more direct grade proposes too.
+    The total is 14,758 and was 14,776 before the matching of drug items to nutrient items was corrected, which is 18 fewer, all of them leads of the MATRIX method for testosterone and for dehydroepiandrosterone:
+    it proposes each as a drug and as a nutrient, the drug used to be matched to the sulfate of it and is matched to the nutrient itself now, so the two leads are one (`test_v8_faithful_port.py` holds what else changed)."""
     found = nominate.summary(cdg_genes())
     assert found["genes"] == 198
-    assert (found["genes_with_a_lead"], found["leads_shown"]) == (198, 14776), found
+    assert (found["genes_with_a_lead"], found["leads_shown"]) == (198, 14758), found
     assert found["genes_per_method"] == {"borrowed": 103, "bypass": 10, "donor": 28, "lookalike": 108, "matrix": 183, "proximity": 3, "rescue": 12, "supply": 145, "transcription": 146, "upstream": 15}, found["genes_per_method"]
     assert set(found["shown_by_bin"]) == CARRIED_BINS | ADDED_BINS
-    assert {name: found["shown_by_bin"][name] for name in ("matrix/X1", "matrix/X2", "matrix/X3")} == {"matrix/X1": 317, "matrix/X2": 2105, "matrix/X3": 1795}
+    assert {name: found["shown_by_bin"][name] for name in ("matrix/X1", "matrix/X2", "matrix/X3")} == {"matrix/X1": 313, "matrix/X2": 2103, "matrix/X3": 1783}
     assert {name: found["shown_by_bin"][name] for name in ("upstream/U1", "upstream/U2", "upstream/U3")} == {"upstream/U1": 6, "upstream/U2": 20, "upstream/U3": 13}
 
 
@@ -246,7 +248,7 @@ def test_the_methods_added_take_nothing_away_from_the_cdg_genes_and_only_add():
                 everything.add((gene, n.candidate.track, n.candidate.item))
                 credited[(gene, n.candidate.track, n.candidate.item)] = n.candidate.bin
     assert len(carried) == 9561 and carried <= everything, f"{len(carried - everything)} leads the carried methods showed are gone"
-    assert len(everything - carried) == 5215 and {credited[lead] for lead in everything - carried} <= ADDED_BINS
+    assert len(everything - carried) == 5197 and {credited[lead] for lead in everything - carried} <= ADDED_BINS
     moved = [credited[lead].split("/")[0] for lead in carried if credited[lead] in ADDED_BINS]
     assert {method: moved.count(method) for method in sorted(set(moved))} == {"lookalike": 4, "matrix": 76, "upstream": 2}, "a method added since proposes some leads that a carried method proposes too, and where its grade is the more direct it is credited"
 
@@ -255,7 +257,7 @@ def test_the_weakest_method_still_produces_most_of_what_is_proposed():
     """Stated as a measured fact rather than left for a reader to discover.
 
     Raising the amount of a gene in a cancer cell line is the method with no measured record. It proposes more than nine of every ten leads that the five carried methods show for the CDG genes,
-    and still more than half (six in ten) with the methods version 8 added, which show 5,215 more, 4,141 of them from the MATRIX method. Nothing here hides that or deletes it; what the public tables do
+    and still more than half (six in ten) with the methods version 8 added, which show 5,197 more, 4,123 of them from the MATRIX method. Nothing here hides that or deletes it; what the public tables do
     with it is a matter of caps and of showing the track record beside every lead.
     """
     def share(found: dict) -> float:
