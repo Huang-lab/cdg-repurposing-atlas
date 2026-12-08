@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from rp8 import known, library, nominate, order, paths, resources
+from rp8 import io, known, library, nominate, order, paths, resources
 from rp8.benchmark import ancestry, cdg_check, measure, score, truth
 from rp8.benchmark import estimators as est
 from rp8.candidates import Candidate, Nomination
@@ -463,6 +463,37 @@ def test_a_score_is_refused_unless_everything_it_stands_on_exists_and_it_has_not
     assert score.refusal_reason() == ""
     (marks / "SCORED_MARKER.json").write_text(json.dumps({"when": "yesterday"}), encoding="utf-8")
     assert "already been scored once, on yesterday" in score.refusal_reason()
+
+
+def test_a_score_is_refused_when_something_that_was_frozen_has_changed_since_the_freeze(marks, monkeypatch):
+    """The freeze record is checked at the moment of the score, so a module edited, or an output replaced, between the freeze and the score is found there and not afterwards."""
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    (marks / "block_e_answers.csv").write_text("gene\n", encoding="utf-8")
+    (marks / "kinds_order.json").write_text(json.dumps({"order": {}, "exploratory": {}}), encoding="utf-8")
+    order.reload()
+    record = marks / "PROTOCOL_FROZEN.json"
+    record.write_text(json.dumps({"sha256": {"release.json": "0" * 64}}), encoding="utf-8")
+    reason = score.refusal_reason()
+    assert "something that was frozen has changed since the freeze (release.json)" in reason and "begin a new release" in reason
+    record.write_text(json.dumps({"sha256": {"release.json": io.sha256_file(paths.RELEASE)}}), encoding="utf-8")
+    assert score.refusal_reason() == "", "the same record with the hash the file really has is no obstacle"
+
+
+CHANGED_FILES = ["MANIFEST.sha256", "README.md", "release.json", "requirements.in", "requirements.lock.txt", "rp8/__init__.py", "run.py"]
+
+
+def test_the_refusal_for_a_change_since_the_freeze_comes_before_the_one_for_a_list_not_yet_built(marks, monkeypatch):
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    (marks / "PROTOCOL_FROZEN.json").write_text(json.dumps({"sha256": {"release.json": "0" * 64}}), encoding="utf-8")
+    assert not paths.BLOCK_E_ANSWERS.is_file()
+    assert "changed since the freeze" in score.refusal_reason() and "has not been built yet" not in score.refusal_reason()
+
+
+@pytest.mark.parametrize("how_many, rest", [(1, ""), (5, ""), (6, " and 1 more"), (7, " and 2 more")])
+def test_the_refusal_names_five_changed_files_at_most_and_counts_the_rest(marks, monkeypatch, how_many, rest):
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    (marks / "PROTOCOL_FROZEN.json").write_text(json.dumps({"sha256": {name: "0" * 64 for name in CHANGED_FILES[:how_many]}}), encoding="utf-8")
+    assert f"changed since the freeze ({', '.join(CHANGED_FILES[:min(how_many, 5)])}{rest})" in score.refusal_reason()
 
 
 def test_a_score_cannot_be_taken_from_a_test_even_when_everything_else_allows_it(monkeypatch):
