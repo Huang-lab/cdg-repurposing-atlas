@@ -93,7 +93,9 @@ def test_everything_a_stage_depends_on_is_found_once_and_never_the_stage_itself(
         assert len(found) == len(set(found)), f"{stage.name} lists a stage twice"
         assert stage.name not in found, f"{stage.name} depends on itself"
     assert stages.BY_NAME["inputs"].all_needs() == ()
-    assert set(stages.BY_NAME["docs"].all_needs()) == {"facts", "tables", "reportcard", "score", "freeze", "block_e", "nominate", "engines", "universe", "inputs"}
+    assert set(stages.BY_NAME["docs"].all_needs()) == {"facts", "tables", "reportcard", "score", "freeze", "development", "block_e", "nominate", "engines", "universe", "inputs"}
+    assert stages.BY_NAME["freeze"].needs == ("nominate", "development"), "the order of the kinds of lead is fixed from the development list before anything is frozen"
+    assert not stages.BY_NAME["development"].once, "the development measurement may be taken as often as the methods change, until the freeze"
 
 
 @pytest.fixture

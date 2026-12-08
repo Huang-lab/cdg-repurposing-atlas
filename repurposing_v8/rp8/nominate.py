@@ -16,7 +16,10 @@ from . import library, rules
 from .candidates import Candidate, Nomination, merge
 from .engines import borrowed, bypass, donor, supply, transcription
 
-METHODS = (supply, bypass, donor, borrowed, transcription)
+# The five methods of version 7, which version 8 carried over unchanged. A test that has to show the carried methods say what they said there asks for these and for nothing else,
+# because a method added since can propose a lead that a carried one proposed too, and a lead that is shared is credited to the more direct of the two.
+CARRIED_FROM_VERSION_7 = (supply, bypass, donor, borrowed, transcription)
+METHODS = CARRIED_FROM_VERSION_7
 BY_NAME = {module.METHOD: module for module in METHODS}
 
 
@@ -32,14 +35,14 @@ def _to_one_track(candidate: Candidate) -> Candidate:
     return Candidate(**{**candidate.__dict__, "track": track, "item": key})
 
 
-def candidates_for(gene: str, established=None) -> list[Candidate]:
+def candidates_for(gene: str, established=None, methods=None) -> list[Candidate]:
     """What every method has to say about one gene, with two methods saying the same thing counted once.
 
     `established` is for the benchmark: it says what the one method that reads the answer keys is allowed to have seen, so a disease group can be held out.
-    Left out, every method sees what a release sees.
+    Left out, every method sees what a release sees. `methods` is for a test that needs only some of the methods; left out, it is all of them.
     """
     found: dict[tuple[str, str, str], Candidate] = {}
-    for module in METHODS:
+    for module in (METHODS if methods is None else methods):
         extra = {"established": established} if established is not None and module is borrowed else {}
         for candidate in module.for_gene(gene, **extra):
             candidate = _to_one_track(candidate)
@@ -48,10 +51,10 @@ def candidates_for(gene: str, established=None) -> list[Candidate]:
     return sorted(found.values(), key=lambda c: (c.track, c.method, c.grade, -c.strength, c.item))
 
 
-def nominate(gene: str, established=None) -> list[Nomination]:
+def nominate(gene: str, established=None, methods=None) -> list[Nomination]:
     """Every lead for one gene, each with its grade, what the register said, and whether it is shown."""
     out: list[Nomination] = []
-    for candidate in candidates_for(gene, established=established):
+    for candidate in candidates_for(gene, established=established, methods=methods):
         item = library.items(candidate.track)[candidate.item]
         decisions = rules.judge(
             gene, item,

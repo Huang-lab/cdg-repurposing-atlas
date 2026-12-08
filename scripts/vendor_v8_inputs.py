@@ -11,6 +11,7 @@ Where version 7 derived a table, the manifest says so and carries the derivation
 
 The script also records what the carried methods produced in version 7, in `repurposing_v8/tests/fixtures/carried_from_v7.json`, so that a test can show that the port changed nothing
 without needing version 7 beside it. Those hashes are read from the freeze record of version 7 and checked against the files it names.
+It records, in `repurposing_v8/tests/fixtures/rates_recounted_in_v7.json`, the counts of version 7's recount of its published rates, so that a test can show that the arithmetic of version 8 counts the same leads.
 
 usage, from the repository root:
     python3 -I scripts/vendor_v8_inputs.py            copy every file; write inputs/INPUTS_MANIFEST.json and tests/fixtures/carried_from_v7.json
@@ -40,6 +41,8 @@ MANIFEST = INPUTS / "INPUTS_MANIFEST.json"
 V7_MANIFEST = FROM / "INPUTS_MANIFEST.json"
 V7_FREEZE = V7 / "outputs" / "benchmark" / "PROTOCOL_FROZEN.json"
 FIXTURE = V8 / "tests" / "fixtures" / "carried_from_v7.json"
+RATE_AUDIT = V7 / "outputs" / "benchmark" / "rate_audit.json"
+RATES_FIXTURE = V8 / "tests" / "fixtures" / "rates_recounted_in_v7.json"
 
 # What the carried methods wrote in version 7 and the port must write again. `coverage.json` is the one record the port changes, and only in the one key that named a folder of the machine.
 CARRIED_OUTPUTS = (
@@ -173,6 +176,26 @@ def carried_outputs() -> dict:
     }
 
 
+def recounted_rates() -> dict:
+    """How many leads of each kind version 7 showed, how many were known treatments and how many a random pick would have got, counting every lead, as its recount of the published rates found them.
+
+    A test of version 8 runs the five carried methods again on the same lists with the new arithmetic and must find the same numbers, which shows that the new arithmetic counts what the old recount counted.
+    """
+    recount = json.loads(RATE_AUDIT.read_text(encoding="utf-8"))
+    return {
+        "what_this_is": (
+            "The recount that version 7 made of its published rates, with every lead counted and none dropped: for each kind of lead, the leads shown for the test genes, "
+            "the known treatments among them, the disease groups they came from, and the known treatments a random pick of the same leads would have got. "
+            "A port that counts the same leads with the same arithmetic finds the same numbers, which tests/test_v8_benchmark.py checks."
+        ),
+        "taken_from": {"path": RATE_AUDIT.relative_to(REPO).as_posix(), "sha256": sha256_file(RATE_AUDIT)},
+        "kinds": {
+            name: {key: found[key] for key in ("leads", "known_treatments", "disease_groups", "expected_by_chance")}
+            for name, found in sorted(recount["kinds"].items())
+        },
+    }
+
+
 def render(obj: dict) -> str:
     return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=True) + "\n"
 
@@ -221,6 +244,8 @@ def check() -> int:
                         problems.append(f"{entry['origin']['path']} at commit {commit[:7]} is not the file that was copied")
     if not FIXTURE.is_file() or FIXTURE.read_text(encoding="utf-8") != render(carried_outputs()):
         problems.append("tests/fixtures/carried_from_v7.json is not what version 7's freeze record gives")
+    if not RATES_FIXTURE.is_file() or RATES_FIXTURE.read_text(encoding="utf-8") != render(recounted_rates()):
+        problems.append("tests/fixtures/rates_recounted_in_v7.json is not what version 7's recount of its rates gives")
     for line in problems:
         print(line)
     print("every copied input is the file it came from" if not problems else "run: python3 -I scripts/vendor_v8_inputs.py")
@@ -246,6 +271,7 @@ def main(argv: list[str] | None = None) -> int:
     MANIFEST.write_text(manifest_text(commit, listed), encoding="utf-8")
     FIXTURE.parent.mkdir(parents=True, exist_ok=True)
     FIXTURE.write_text(render(carried_outputs()), encoding="utf-8")
+    RATES_FIXTURE.write_text(render(recounted_rates()), encoding="utf-8")
     print(f"{len(listed)} inputs in repurposing_v8/inputs/ ({total:,} bytes), largest {max(e['bytes'] for e in listed):,}")
     return 0
 

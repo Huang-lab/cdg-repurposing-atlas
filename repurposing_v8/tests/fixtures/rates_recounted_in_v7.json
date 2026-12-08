@@ -1,0 +1,87 @@
+{
+  "kinds": {
+    "borrowed/R1": {
+      "disease_groups": 28,
+      "expected_by_chance": 0.11,
+      "known_treatments": 18,
+      "leads": 81
+    },
+    "borrowed/R2": {
+      "disease_groups": 79,
+      "expected_by_chance": 0.96,
+      "known_treatments": 119,
+      "leads": 579
+    },
+    "borrowed/R3": {
+      "disease_groups": 49,
+      "expected_by_chance": 0.39,
+      "known_treatments": 39,
+      "leads": 213
+    },
+    "bypass/B1": {
+      "disease_groups": 13,
+      "expected_by_chance": 0.08,
+      "known_treatments": 9,
+      "leads": 63
+    },
+    "bypass/B2": {
+      "disease_groups": 2,
+      "expected_by_chance": 0.03,
+      "known_treatments": 1,
+      "leads": 36
+    },
+    "supply/S1": {
+      "disease_groups": 45,
+      "expected_by_chance": 0.2,
+      "known_treatments": 15,
+      "leads": 101
+    },
+    "supply/S2": {
+      "disease_groups": 105,
+      "expected_by_chance": 1.18,
+      "known_treatments": 31,
+      "leads": 598
+    },
+    "supply/S3": {
+      "disease_groups": 1,
+      "expected_by_chance": 0.0,
+      "known_treatments": 1,
+      "leads": 1
+    },
+    "supply/S4": {
+      "disease_groups": 44,
+      "expected_by_chance": 0.47,
+      "known_treatments": 6,
+      "leads": 238
+    },
+    "transcription/T1": {
+      "disease_groups": 6,
+      "expected_by_chance": 0.0,
+      "known_treatments": 0,
+      "leads": 6
+    },
+    "transcription/T2": {
+      "disease_groups": 119,
+      "expected_by_chance": 2.37,
+      "known_treatments": 7,
+      "leads": 3437
+    },
+    "transcription/T3": {
+      "disease_groups": 56,
+      "expected_by_chance": 5.41,
+      "known_treatments": 4,
+      "leads": 8084
+    },
+    "transcription/T4": {
+      "disease_groups": 6,
+      "expected_by_chance": 0.04,
+      "known_treatments": 0,
+      "leads": 65
+    }
+  },
+  "taken_from": {
+    "path": "repurposing_v7/outputs/benchmark/rate_audit.json",
+    "sha256": "ef395c238ad8675dbc04bfd6073dfbed3827df80ac6ba928ce89afb3f962c13a"
+  },
+  "what_this_is": "The recount that version 7 made of its published rates, with every lead counted and none dropped: for each kind of lead, the leads shown for the test genes, the known treatments among them, the disease groups they came from, and the known treatments a random pick of the same leads would have got. A port that counts the same leads with the same arithmetic finds the same numbers, which tests/test_v8_benchmark.py checks."
+}

@@ -23,12 +23,15 @@ from functools import lru_cache
 
 import pandas as pd
 
-from .. import library, paths
+from .. import library, paths, resources
 from ..candidates import Candidate
 
 METHOD = "bypass"
 # Whether this method says anything about genes outside the 198, which is what decides whether it can be put to the benchmark at all.
 CAN_BE_TESTED = True
+# What this method reads and what it was fitted on, in the names of `resources.py`, so that the benchmark can say when its inputs and an answer list share a source.
+INPUT_RESOURCES = (resources.HUMAN_GEM,)
+LEARNED_ON = "nothing: no parameter was fitted, and the routes were worked out once on the metabolic model"
 
 GRADES = ("B1", "B2")
 MEANING = {

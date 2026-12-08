@@ -30,12 +30,15 @@ from functools import lru_cache
 
 import pandas as pd
 
-from .. import library, paths, relations
+from .. import library, paths, relations, resources
 from ..candidates import Candidate
 
 METHOD = "transcription"
 # Whether this method says anything about genes outside the 198, which is what decides whether it can be put to the benchmark at all.
 CAN_BE_TESTED = True
+# What this method reads and what it was fitted on, in the names of `resources.py`, so that the benchmark can say when its inputs and an answer list share a source.
+INPUT_RESOURCES = (resources.COMPLEX_PORTAL, resources.HGNC, resources.LINCS, resources.UNIPROT)
+LEARNED_ON = "nothing: no parameter was fitted, and the reasoning is a rule applied to what a drug does to the genes of a cell line"
 
 GRADES = ("T1", "T2", "T3", "T4")
 MEANING = {

@@ -45,7 +45,7 @@ def test_only_the_paths_module_works_out_where_the_package_is():
 
 
 # The tests that name an answer list because what they check is the guard around it, the inputs, or the benchmark itself. Named by path: a file that merely shares a name gets no permission.
-TESTS_THAT_NAME_A_LIST = ("tests/test_v8_scaffold.py", "tests/test_v8_inputs.py", "tests/test_v8_known_and_borrowed.py")
+TESTS_THAT_NAME_A_LIST = ("tests/test_v8_scaffold.py", "tests/test_v8_inputs.py", "tests/test_v8_known_and_borrowed.py", "tests/test_v8_benchmark.py")
 # The names that only the modules of `paths.MAY_READ_*` may use: the lists opened in earlier versions, and the list that no earlier version opened.
 RESTRICTED = (
     (("used_blocks", "block_c", "block_d"), paths.MAY_READ_USED_BLOCKS, ("USED_BLOCKS",)),

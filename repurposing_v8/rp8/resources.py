@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""The names of the resources this package draws on, in one place.
+
+A method that says where its inputs come from, and an answer list that says where its answers came from, have to say it in the same words, or nobody can tell when they are the same place.
+That is the whole job of this module, and it matters because of what it is used for: a method whose inputs and an answer list both draw on one resource has, in some form, seen the answer,
+so a good score on that list proves less than it seems to, and the benchmark prints a flag beside it (`benchmark/ancestry.py`).
+
+Two vocabularies live here. `IN_THE_INPUTS` names the resources that were copied into `inputs/`, with the name the manifest of the inputs gives each one, and a test holds the two together.
+The rest name where the answers of a list came from, which the lists record row by row in a free-text `source` column; `of_source` reads that column and no more.
+"""
+from __future__ import annotations
+
+# The resources of the inputs, by the name this package uses for them and the name the manifest of the inputs records. A test holds the two together.
+CHEMBL = "ChEMBL"
+REACTOME = "Reactome"
+STRING = "STRING"
+OMNIPATH = "OmniPath"
+HUMAN_GEM = "Human-GEM"
+HGNC = "HGNC"
+COMPLEX_PORTAL = "Complex Portal"
+UNIPROT = "UniProt"
+LINCS = "Enrichr and LINCS L1000"
+
+IN_THE_INPUTS = {
+    CHEMBL: "ChEMBL",
+    REACTOME: "Reactome",
+    STRING: "STRING",
+    OMNIPATH: "OmniPath, directed human interactions",
+    HUMAN_GEM: "Human-GEM, with the CDG patch of version 3",
+    HGNC: "HGNC complete set",
+    COMPLEX_PORTAL: "Complex Portal, human complexes",
+    UNIPROT: "UniProt, reviewed human proteins",
+    LINCS: "Enrichr, LINCS L1000 consensus signatures and GEO drug perturbations",
+}
+
+# A table that an earlier version of this work wrote down by hand. No answer list was built from it, so it can never be what an answer list and a method have in common.
+CURATED_DONOR_TABLE = "a table of sugar donors written by hand in an earlier version"
+
+# Where the answers of a list came from.
+GENEREVIEWS = "GeneReviews"
+TREATABLE_ID = "Treatable-ID 2021"
+FDA = "FDA labels and approvals"
+EMA = "EMA assessment reports"
+CPIC = "CPIC guidelines"
+DDIEM = "DDIEM"
+PAPERS = "other published papers"
+UNKNOWN = "a source that is not recognised"
+
+# The lists that a method may read, as resources in their own right: a method that reads the answers of a list shares everything with it.
+THE_DEVELOPMENT_LIST = "the development list"
+BLOCK_B = "block B"
+
+# How a free-text source begins, in the order it is looked for. The Treatable-ID paper is named by its PubMed number before papers in general are.
+SOURCE_STARTS = (
+    ("GeneReviews", GENEREVIEWS),
+    ("PMID:33845862", TREATABLE_ID),
+    ("PMID", PAPERS),
+    ("doi", PAPERS),
+    ("ChEMBL", CHEMBL),
+    ("FDA", FDA),
+    ("EMA", EMA),
+    ("CPIC", CPIC),
+    ("DDIEM", DDIEM),
+)
+
+
+def of_source(source: str) -> str:
+    """Which resource an answer came from, read from the `source` the list recorded for it. Anything not recognised is said to be not recognised, and never guessed."""
+    text = (source or "").strip()
+    for start, name in SOURCE_STARTS:
+        if text.startswith(start):
+            return name
+    return UNKNOWN

@@ -1,0 +1,625 @@
+"""The benchmark's plumbing, checked on worlds small enough to work out on paper, and its arithmetic checked against what version 7 counted.
+
+Three things are held here. The first is that every figure of a card can be worked out by hand for a made-up list and made-up leads, so that a number on a page is never the first place
+a mistake in how it was counted would be seen. The second is that the scorer reads the lists it may read, when it may, and that the order of the kinds of lead is made from the development list alone.
+The third is the regression that matters most: the five methods carried over from version 7, run on the lists version 7 used, give the leads and the known treatments that version 7's recount of its
+published rates gave, so the new arithmetic counts what the old recount counted and differs from the published rates only in the cap that the published rates had and the recount did not.
+
+This file names the lists that were opened in earlier versions, because what it checks is the guard around them and the numbers that were published for them. It is one of the few files allowed to,
+and `tests/test_v8_scaffold.py` says which.
+"""
+from __future__ import annotations
+
+import csv
+import json
+import types
+from collections import defaultdict
+from pathlib import Path
+
+import pytest
+
+from rp8 import known, library, nominate, order, paths, resources
+from rp8.benchmark import ancestry, cdg_check, measure, score, truth
+from rp8.benchmark import estimators as est
+from rp8.candidates import Candidate, Nomination
+
+DRUG, NUTRIENT = library.DRUG, library.NUTRIENT
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# A world small enough to work out on paper
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def catalogue_items(how_many: int = 4) -> dict[str, list[tuple[str, str]]]:
+    """Real items of the catalogue, as (the id a list names it by, the key the methods name it by), so that a made-up list is read through the same item key a real one is."""
+    keys = {track: library.key_of_entry(track) for track in (DRUG, NUTRIENT)}
+    found: dict[str, list[tuple[str, str]]] = {DRUG: [], NUTRIENT: []}
+    for track in found:
+        for entry, key in sorted(keys[track].items()):
+            if truth._resolve({"intervention_id": entry}, keys) == (track, key):
+                found[track].append((entry, key))
+            if len(found[track]) == how_many:
+                break
+        assert len(found[track]) == how_many, "the catalogue is too small for this test"
+    return found
+
+
+ITEMS = catalogue_items()
+D1, D2, D3 = (ITEMS[DRUG][i] for i in range(3))
+N1, N2 = ITEMS[NUTRIENT][0], ITEMS[NUTRIENT][1]
+FIELDS = ["truth_id", "gene", "cluster_id", "label", "intervention_id", "therapeutic_id", "source"]
+
+
+def write_list(path: Path, rows: list[tuple]) -> Path:
+    """A list in the shape the real ones have: a gene, the group it was recorded in, what the list says about one item, and where it got that from."""
+    with open(path, "w", newline="", encoding="utf-8") as handle:
+        writer = csv.DictWriter(handle, fieldnames=FIELDS)
+        writer.writeheader()
+        for number, (gene, cluster, label, item, source) in enumerate(rows, 1):
+            writer.writerow({"truth_id": f"T{number}", "gene": gene, "cluster_id": cluster, "label": label, "intervention_id": item[0], "therapeutic_id": "", "source": source})
+    return path
+
+
+TOY_ROWS = [
+    ("TOYA1", "G1", "positive_strict", D1, "GeneReviews NBK1"),
+    ("TOYA1", "G1", "positive_weak", N1, "PMID:33845862; doi:x"),
+    ("TOYA2", "G1", "positive_weak", D1, "GeneReviews NBK1"),
+    ("TOYB1", "G2", "positive_strict", D1, "ChEMBL drug_indication"),
+    ("TOYB1", "G2", "positive_strict", D2, "GeneReviews NBK2"),
+    ("TOYC1", "G3", "positive_weak", D2, "GeneReviews NBK3"),
+    ("TOYC1", "G3", "positive_weak", N1, "GeneReviews NBK3"),
+    ("TOYD1", "G4", "positive_strict", D3, "DDIEM ab"),
+    ("TOYD1", "G4", "contraindicated", D1, "DDIEM ab"),
+]
+
+
+@pytest.fixture
+def toy(tmp_path):
+    """The made-up list and its key: five genes in four disease groups on the drug track, two genes in two groups on the nutrient track, and one harmful pair."""
+    path = write_list(tmp_path / "toy.csv", TOY_ROWS)
+    return truth.build({"toy": path}), path
+
+
+def test_a_list_is_read_into_one_shape_with_every_answer_tiered_by_how_many_diseases_use_it(toy):
+    key, _ = toy
+    assert key.genes(DRUG) == ("TOYA1", "TOYA2", "TOYB1", "TOYC1", "TOYD1")
+    assert key.groups(DRUG) == ("G1", "G2", "G3", "G4")
+    assert key.genes(NUTRIENT) == ("TOYA1", "TOYC1") and key.groups(NUTRIENT) == ("G1", "G3")
+    assert len(key.harmful(DRUG)) == 1 and key.harmful(DRUG)[0].gene == "TOYD1", "a pair that is harmful is not a known treatment, and is kept apart"
+
+    by_pair = {(a.gene, a.item): a for a in key.treatments(DRUG)}
+    first = by_pair[("TOYA1", D1[1])]
+    assert first.groups_using_it == 2 and first.shared and first.tier == "two or three", "used by G1 and G2"
+    alone = by_pair[("TOYD1", D3[1])]
+    assert alone.groups_using_it == 1 and not alone.shared and alone.tier == "one", "no other group uses it, so it is particular to its disease"
+    assert key.particular_by_gene(DRUG) == {"TOYD1": frozenset({D3[1]})}
+    assert key.groups_using(DRUG)[D1[1]] == frozenset({"G1", "G2"}), "the harmful pair of G4 does not make G4 a user of the drug"
+
+
+def test_where_each_answer_came_from_is_read_from_the_source_the_list_recorded(toy):
+    key, _ = toy
+    assert key.resource_counts(DRUG) == {resources.CHEMBL: 1, resources.DDIEM: 1, resources.GENEREVIEWS: 4}
+    assert key.resource_counts(NUTRIENT) == {resources.GENEREVIEWS: 1, resources.TREATABLE_ID: 1}
+
+
+def test_a_source_is_named_by_how_it_begins_and_one_that_is_not_recognised_says_so():
+    assert resources.of_source("GeneReviews NBK1448; https://x") == resources.GENEREVIEWS
+    assert resources.of_source("PMID:33845862; doi:10.1186/s13023-021-01727-2") == resources.TREATABLE_ID, "the Treatable-ID paper before papers in general"
+    assert resources.of_source("PMID:32645318") == resources.PAPERS
+    assert resources.of_source("FDA_NDA_022334_Afinitor") == resources.FDA
+    assert resources.of_source("EMA_EPAR_Namuscla") == resources.EMA
+    assert resources.of_source("CPIC_G6PD_Guideline") == resources.CPIC
+    assert resources.of_source("something nobody has seen") == resources.UNKNOWN and resources.of_source("") == resources.UNKNOWN
+
+
+def test_a_new_list_is_tiered_by_how_often_the_same_treatment_was_used_anywhere(tmp_path, toy):
+    """A treatment a new list uses once may have been used by many diseases in the older lists. Counting only the new list would call it particular to its disease."""
+    _, older = toy
+    newer = write_list(tmp_path / "newer.csv", [("TOYE1", "G5", "positive_strict", D3, "GeneReviews NBK9")])
+    alone = truth.build({"newer": newer})
+    assert alone.treatments(DRUG)[0].tier == "one" and not alone.treatments(DRUG)[0].shared
+    over_both = truth.build({"newer": newer}, popularity_from={"older": older, "newer": newer})
+    answer = over_both.treatments(DRUG)[0]
+    assert answer.groups_using_it == 2 and answer.shared and answer.tier == "two or three", "G4 used it in the older list"
+    assert over_both.particular_by_gene(DRUG) == {}
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# What a card says, worked out by hand
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+ALPHA = types.SimpleNamespace(METHOD="alpha", GRADES=("A1", "A2"), MEANING={"A1": "the first kind", "A2": "the second kind"}, CAN_BE_TESTED=True,
+                              INPUT_RESOURCES=(resources.REACTOME,), LEARNED_ON="nothing, made up for a test")
+BETA = types.SimpleNamespace(METHOD="beta", GRADES=("B1", "B2"), MEANING={"B1": "the first kind", "B2": "the second kind"}, CAN_BE_TESTED=False,
+                             INPUT_RESOURCES=(resources.GENEREVIEWS,), LEARNED_ON="nothing, made up for a test")
+
+
+def lead(gene: str, track: str, item: tuple[str, str], kind: str, strength: float = 1.0, also_by: tuple[str, ...] = ()) -> Nomination:
+    method, _, grade = kind.partition("/")
+    return Nomination(candidate=Candidate(gene=gene, track=track, item=item[1], method=method, grade=grade, because="made up for a test", strength=strength, also_by=also_by), grade=grade)
+
+
+LEADS = {
+    ("TOYA1", DRUG): [lead("TOYA1", DRUG, D1, "alpha/A1"), lead("TOYA1", DRUG, D3, "alpha/A2")],
+    ("TOYA2", DRUG): [lead("TOYA2", DRUG, D2, "alpha/A1")],
+    ("TOYB1", DRUG): [lead("TOYB1", DRUG, D1, "alpha/A1", also_by=("beta/B1",)), lead("TOYB1", DRUG, D3, "beta/B1", strength=2.0)],
+    ("TOYC1", DRUG): [lead("TOYC1", DRUG, D1, "alpha/A1")],
+    ("TOYA1", NUTRIENT): [lead("TOYA1", NUTRIENT, N1, "alpha/A1")],
+    ("TOYC1", NUTRIENT): [lead("TOYC1", NUTRIENT, N2, "alpha/A1")],
+}
+SIZES = {DRUG: 100, NUTRIENT: 50}
+
+
+def toy_leads(gene: str, track: str) -> list:
+    return list(LEADS.get((gene, track), []))
+
+
+def keep_the_order(found: list) -> list:
+    return found
+
+
+@pytest.fixture
+def measured(toy):
+    key, _ = toy
+    return measure.measure(key, key, toy_leads, (ALPHA, BETA), SIZES, order_leads=keep_the_order)
+
+
+def test_a_method_is_measured_on_everything_it_proposed_and_a_kind_on_what_it_is_credited_with(measured):
+    drug = measured["report"]["tracks"][DRUG]
+    alpha, beta = drug["methods"]["alpha"]["base_rate"], drug["methods"]["beta"]["base_rate"]
+    assert (alpha["leads"], alpha["hits"]) == (5, 2), "A1 two leads, A2 one, B1 one that beta also said, C1 one; known: the lead for A1 and the one for B1"
+    assert (beta["leads"], beta["hits"]) == (2, 1), "beta said two things for B1, one of them credited to alpha, and the one it shared is right"
+    kinds = drug["kinds"]
+    assert (kinds["alpha/A1"]["leads"], kinds["alpha/A1"]["hits"]) == (4, 2)
+    assert (kinds["alpha/A2"]["leads"], kinds["alpha/A2"]["hits"]) == (1, 0)
+    assert (kinds["beta/B1"]["leads"], kinds["beta/B1"]["hits"]) == (1, 0), "a kind is the lead the reader sees, which is the credited one"
+    assert kinds["beta/B2"]["leads"] == 0
+    together = drug[measure.TOGETHER]["base_rate"]
+    assert (together["leads"], together["hits"]) == (6, 2), "six leads were shown, however many methods said them"
+
+
+def test_chance_is_the_answers_a_gene_has_over_the_catalogue_and_is_summed_over_the_leads_it_was_for(measured):
+    drug = measured["report"]["tracks"][DRUG]
+    assert drug["catalogue_size"] == 100
+    assert drug["methods"]["alpha"]["base_rate"]["expected_hits"] == pytest.approx(0.01 + 0.01 + 0.01 + 0.02 + 0.01, abs=1e-6), "A1 twice, A2, B1 (two answers over 100) and C1"
+    assert drug["methods"]["beta"]["base_rate"]["expected_hits"] == pytest.approx(0.04, abs=1e-6)
+    assert drug["methods"]["alpha"]["base_rate"]["lift"] == pytest.approx(2 / 0.06, rel=1e-4)
+
+
+def test_a_card_with_few_leads_shows_counts_and_says_so_and_a_method_that_cannot_be_tested_says_that(measured):
+    drug = measured["report"]["tracks"][DRUG]
+    alpha = drug["methods"]["alpha"]
+    assert alpha["base_rate"]["enough_to_tell"] is False and alpha["base_rate"]["low"] is None and alpha["base_rate"]["label"] == "too few to tell"
+    assert drug["methods"]["beta"]["base_rate"]["label"] == "cannot be tested" and drug["kinds"]["beta/B1"]["label"] == "cannot be tested"
+    assert drug["kinds"]["beta/B2"]["label"] == "cannot be tested", "a kind with no leads of a method that cannot be tested is still that"
+    assert drug["kinds"]["alpha/A2"]["label"] == "too few to tell"
+
+
+def test_the_first_ten_and_the_answers_particular_to_one_disease_are_found_by_hand(measured):
+    drug = measured["report"]["tracks"][DRUG]
+    alpha = drug["methods"]["alpha"]
+    assert (alpha["share_in_first_ten"]["genes"], alpha["share_in_first_ten"]["genes_with_one"]) == (5, 2), "TOYA1 and TOYB1; TOYA2 and TOYC1 were shown a drug that is not theirs, and TOYD1 nothing"
+    assert alpha["genes_with_a_lead"] == 4
+    common = drug[measure.COMMON]
+    assert common["share_in_first_ten"]["genes_with_one"] == 4, "every gene but TOYD1, whose one treatment nobody else uses"
+    assert common["particular"]["found"] == 0 and common["particular"]["genes"] == 1, "the common list cannot hold what only one disease uses"
+    assert alpha["particular"]["genes"] == 1 and alpha["particular"]["found"] == 0
+    assert drug["harmful_pairs"] == 1 and drug["harmful_shown_in_the_first_ten"]["alpha"] == 0
+
+
+def test_the_common_list_leaves_out_the_genes_own_group_and_what_no_other_group_uses(toy):
+    key, _ = toy
+    common = measure.common_treatments(key, DRUG, {"TOYA1": "G1", "TOYD1": "G4"})
+    assert set(common["TOYA1"]) == {D1[1], D2[1], D3[1]} and common["TOYA1"][0] == D2[1], "D2 is used by two other groups, the rest by one"
+    assert set(common["TOYD1"]) == {D1[1], D2[1]}, "D3 is used by G4 alone, so it is not a common treatment for G4"
+    assert common["TOYD1"] == sorted([D1[1], D2[1]]), "both are used by two other groups, so a tie is settled by the item key and never by the order of a dictionary"
+
+
+def test_the_table_of_leads_is_a_row_for_every_lead_shown_with_whether_it_was_right_and_how_popular_the_answer_is(measured):
+    rows = measured["leads"]
+    assert len(rows) == 8 and {row["track"] for row in rows} == {DRUG, NUTRIENT}
+    first = next(row for row in rows if row["gene"] == "TOYA1" and row["track"] == DRUG and row["place"] == 1)
+    assert (first["hit"], first["tier"], first["kind"]) == (1, "two or three", "alpha/A1")
+    assert sum(row["hit"] for row in rows) == 3, "two on the drug track and one on the nutrient track"
+    shared = next(row for row in rows if row["gene"] == "TOYB1" and row["item"] == D1[1])
+    assert shared["also_by"] == "beta/B1"
+    assert all(row["chance"] > 0 for row in rows)
+    answers = measured["answers"]
+    assert len(answers) == len(TOY_ROWS) and {a["resource"] for a in answers} >= {resources.CHEMBL, resources.DDIEM}
+
+
+def test_every_figure_of_the_table_of_leads_can_be_recomputed_from_the_table_alone(measured):
+    """The independent recount outside the package does exactly this, from the files the scorer writes. Here it is done in a few lines on the made-up world."""
+    drug = measured["report"]["tracks"][DRUG]
+    rows = [row for row in measured["leads"] if row["track"] == DRUG]
+    for kind, found in drug["kinds"].items():
+        mine = [row for row in rows if row["kind"] == kind]
+        assert found["leads"] == len(mine) and found["hits"] == sum(row["hit"] for row in mine) and found["groups"] == len({row["group"] for row in mine})
+        assert found["expected_hits"] == pytest.approx(sum(row["chance"] for row in mine), abs=1e-6)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Where a method's inputs meet a list, and the published CDG records
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def test_a_shared_resource_and_a_method_that_reads_the_list_are_both_found_and_a_method_with_neither_is_not():
+    in_the_list = {resources.GENEREVIEWS: 10, resources.CHEMBL: 2}
+    found = ancestry.shared((resources.CHEMBL, resources.REACTOME, resources.THE_DEVELOPMENT_LIST), in_the_list, (resources.THE_DEVELOPMENT_LIST,))
+    assert found == [
+        {"resource": resources.CHEMBL, "answers_from_it": 2, "answers": 12, "reads_the_list_itself": False},
+        {"resource": resources.THE_DEVELOPMENT_LIST, "answers_from_it": 12, "answers": 12, "reads_the_list_itself": True},
+    ]
+    assert ancestry.shared((resources.REACTOME, resources.HUMAN_GEM), in_the_list) == []
+    sentence = ancestry.says(found[0], "target")
+    assert sentence.startswith("Possible leakage") and "2 of the 12" in sentence and "(17%)" in sentence and "target" in sentence
+    assert "upper limit" in ancestry.says(found[1], "borrowed")
+
+
+def test_every_method_declares_where_its_inputs_come_from_and_what_it_was_learned_on():
+    in_the_manifest = {entry["upstream"]["source"] for entry in json.loads(paths.INPUTS_MANIFEST.read_text(encoding="utf-8"))["files"]}
+    names_of_inputs = set(resources.IN_THE_INPUTS)
+    other_names = {resources.CURATED_DONOR_TABLE, resources.THE_DEVELOPMENT_LIST, resources.BLOCK_B}
+    for module in nominate.METHODS:
+        assert module.INPUT_RESOURCES, f"{module.METHOD} does not say where its inputs come from"
+        assert len(module.LEARNED_ON) > 20, f"{module.METHOD} does not say what it was learned on"
+        for name in module.INPUT_RESOURCES:
+            assert name in names_of_inputs | other_names, f"{module.METHOD} names {name!r}, which resources.py does not know"
+    for name, written_in_the_manifest in resources.IN_THE_INPUTS.items():
+        assert written_in_the_manifest in in_the_manifest, f"{name} is not a source the manifest of the inputs records"
+
+
+def test_the_methods_that_read_answers_say_so_and_the_others_do_not():
+    reading = {module.METHOD for module in nominate.METHODS if {resources.THE_DEVELOPMENT_LIST, resources.BLOCK_B} & set(module.INPUT_RESOURCES)}
+    assert reading == {"borrowed"}
+
+
+def test_the_published_cdg_records_become_a_key_tiered_by_how_many_diseases_use_the_same_item(toy):
+    key, _ = toy
+    record = {"CDGONE": frozenset({(DRUG, D1[1])}), "CDGTWO": frozenset({(DRUG, D3[1]), (NUTRIENT, N2[1])})}
+    cdg = cdg_check.cdg_key(key, record, group_of=lambda gene: gene)
+    by_pair = {(a.gene, a.item): a for a in cdg.treatments(DRUG)}
+    assert by_pair[("CDGONE", D1[1])].groups_using_it == 3 and by_pair[("CDGONE", D1[1])].tier == "two or three", "G1 and G2 use it, and so does this gene"
+    assert by_pair[("CDGTWO", D3[1])].groups_using_it == 2
+    assert [a.item for a in cdg.treatments(NUTRIENT)] == [N2[1]] and cdg.treatments(NUTRIENT)[0].shared is False
+    assert all(a.block == "cdg_published" and a.resource == "published CDG records" for a in cdg.answers)
+    assert "Not blind" in cdg_check.LABEL
+
+
+def test_the_check_on_the_published_cdg_records_is_the_same_measure_as_for_a_list_and_is_labelled_not_blind(toy):
+    key, _ = toy
+    record = {"CDGONE": frozenset({(DRUG, D1[1])})}
+    result = cdg_check.check(key, lambda gene, track: [lead(gene, track, D1, "alpha/A1")] if track == DRUG else [], (ALPHA, BETA), record, order_leads=keep_the_order)
+    assert result["label"].startswith("Not blind")
+    assert result["tracks"][DRUG]["genes_tested"] == 1
+    assert result["tracks"][DRUG]["methods"]["alpha"]["share_in_first_ten"]["genes_with_one"] == 1
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# The order of the kinds of lead
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def estimate_of(label: str, low: float | None = None, rate: float | None = None) -> dict:
+    return {"label": label, "low": low, "rate": rate}
+
+
+def test_the_main_kinds_come_first_by_the_low_end_of_their_range_and_the_rest_by_how_direct_they_are():
+    estimates = {DRUG: {
+        "a/1": estimate_of("better than guessing", 0.05, 0.2), "b/1": estimate_of("better than guessing", 0.10, 0.15), "c/1": estimate_of("not distinguishable from guessing", 0.0, 0.3),
+        "a/2": estimate_of("too few to tell", None, 0.5), "b/2": estimate_of("worse than guessing", 0.0, 0.0), "d/1": estimate_of("cannot be tested"),
+    }}
+    document = order.fixed_order(estimates, directness_of=lambda kind: int(kind[-1]), position_of=lambda kind: ord(kind[0]))
+    assert document["order"][DRUG] == ["b/1", "a/1", "c/1", "d/1", "a/2", "b/2"], "main by the low end of the range; the rest by directness, then method"
+    assert document["exploratory"][DRUG] == sorted(["c/1", "a/2", "b/2", "d/1"])
+    assert document["basis"] == "the development list only"
+
+
+@pytest.fixture
+def the_order_file(monkeypatch, tmp_path):
+    """Point the order at a file of the test, which is not there until the test writes it, and forget what was read, now and afterwards."""
+    monkeypatch.setattr(paths, "KINDS_ORDER", tmp_path / "kinds_order.json")
+    order.reload()
+    yield tmp_path / "kinds_order.json"
+    monkeypatch.undo()
+    order.reload()
+
+
+def test_a_kind_the_written_order_does_not_name_goes_last_and_is_exploratory(the_order_file):
+    the_order_file.write_text(json.dumps({"order": {DRUG: ["borrowed/R2", "supply/S1"], NUTRIENT: []}, "exploratory": {DRUG: ["supply/S1"], NUTRIENT: []}}), encoding="utf-8")
+    order.reload()
+    assert not order.provisional()
+    assert order.kind_rank("borrowed/R2", DRUG) == 0 and order.kind_rank("supply/S1", DRUG) == 1
+    assert order.kind_rank("transcription/T1", DRUG) >= 2, "after every kind the file names"
+    assert not order.is_exploratory("borrowed/R2", DRUG) and order.is_exploratory("supply/S1", DRUG)
+    assert order.is_exploratory("transcription/T1", DRUG), "no record is not a good one"
+    shown = order.display_order([lead("G", DRUG, D1, "supply/S1"), lead("G", DRUG, D2, "transcription/T1"), lead("G", DRUG, D3, "borrowed/R2")])
+    assert [n.candidate.bin for n in shown] == ["borrowed/R2", "supply/S1", "transcription/T1"]
+
+
+def test_until_the_order_is_written_the_kinds_follow_how_direct_each_method_is_and_nothing_is_exploratory(the_order_file):
+    assert order.provisional() and not order.is_exploratory("transcription/T4", DRUG)
+    assert order.kind_rank("supply/S1", DRUG) < order.kind_rank("supply/S2", DRUG)
+    assert order.kind_rank("supply/S1", DRUG) == order.kind_rank("borrowed/R1", DRUG) == 0, "the first grade of any method is as direct as the first grade of any other"
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Which list may be read, and when
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+@pytest.fixture
+def marks(monkeypatch, tmp_path):
+    """The marks the scorer decides from, moved into a folder of the test, so that every case can be made without touching the package."""
+    monkeypatch.delenv("PYTEST_CURRENT_TEST", raising=False)
+    monkeypatch.setattr(paths, "FREEZE_RECORD", tmp_path / "PROTOCOL_FROZEN.json")
+    monkeypatch.setattr(paths, "BLOCK_E_ANSWERS", tmp_path / "block_e_answers.csv")
+    monkeypatch.setattr(paths, "SCORED_MARKER", tmp_path / "SCORED_MARKER.json")
+    monkeypatch.setattr(paths, "KINDS_ORDER", tmp_path / "kinds_order.json")
+    order.reload()
+    yield tmp_path
+    monkeypatch.undo()
+    order.reload()
+
+
+def test_before_the_freeze_only_the_development_list_may_be_read(marks):
+    assert score.readable_now() == ("development",)
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    assert score.readable_now() == ("development", "block_b", "block_c", "block_d"), "the new list does not exist yet, so it cannot be read"
+    (marks / "block_e_answers.csv").write_text("gene\n", encoding="utf-8")
+    assert score.readable_now() == ("development", "block_b", "block_c", "block_d", "block_e")
+
+
+def test_a_list_that_may_not_be_read_is_refused_before_any_file_is_opened(marks, monkeypatch):
+    opened = []
+    monkeypatch.setattr(truth, "build", lambda *args, **kwargs: opened.append(args) or None)
+    for name in ("seen_before", "first_look"):
+        with pytest.raises(score.NotYet):
+            score.answer_key(score.BY_NAME[name])
+    assert opened == [], "nothing was opened"
+    score.answer_key(score.BY_NAME["development"])
+    assert len(opened) == 2, "the key and the key that popularity is counted over"
+
+
+def test_the_new_list_is_refused_even_after_the_freeze_until_it_has_been_built(marks, monkeypatch):
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(truth, "build", lambda *args, **kwargs: None)
+    score.answer_key(score.BY_NAME["seen_before"])
+    with pytest.raises(score.NotYet, match="block_e"):
+        score.answer_key(score.BY_NAME["first_look"])
+
+
+def test_the_families_say_which_lists_each_is_made_of_and_what_popularity_is_counted_over():
+    development, seen, first = score.FAMILIES
+    assert development.lists == ("development",) and development.popularity_over == ("development",)
+    assert seen.lists == ("block_b", "block_c", "block_d") and seen.popularity_over == ("development", "block_b", "block_c", "block_d")
+    assert first.lists == ("block_e",) and first.popularity_over == ("development", "block_b", "block_c", "block_d", "block_e")
+    assert [family.status for family in score.FAMILIES] == ["used to build the methods", "seen before", "first look"]
+    assert "only place a figure can be called blind" in first.says and "none of it is blind" in development.says and "none of it is blind" in seen.says
+
+
+def test_the_new_list_has_a_floor_below_which_nothing_about_it_is_called_blind(toy):
+    key, _ = toy
+    small = score.floor_of(key, DRUG)
+    assert small["genes"] == 5 and small["groups"] == 4 and not small["large_enough"]
+    assert (small["needs_genes"], small["needs_groups"]) == (60, 40)
+
+
+def test_a_score_is_refused_unless_everything_it_stands_on_exists_and_it_has_not_been_taken(marks, monkeypatch):
+    monkeypatch.setenv("PYTEST_CURRENT_TEST", "the test itself")
+    assert "by a person, not by a test" in score.refusal_reason()
+    monkeypatch.delenv("PYTEST_CURRENT_TEST")
+    assert "nothing has been frozen" in score.refusal_reason()
+    (marks / "PROTOCOL_FROZEN.json").write_text(json.dumps({"sha256_of_the_record": "x"}), encoding="utf-8")
+    assert "has not been built yet" in score.refusal_reason(), "the answer list that no earlier version opened"
+    (marks / "block_e_answers.csv").write_text("gene\n", encoding="utf-8")
+    assert "order of the kinds of lead was never fixed" in score.refusal_reason()
+    (marks / "kinds_order.json").write_text(json.dumps({"order": {}, "exploratory": {}}), encoding="utf-8")
+    order.reload()
+    assert score.refusal_reason() == ""
+    (marks / "SCORED_MARKER.json").write_text(json.dumps({"when": "yesterday"}), encoding="utf-8")
+    assert "already been scored once, on yesterday" in score.refusal_reason()
+
+
+def test_a_score_cannot_be_taken_from_a_test_even_when_everything_else_allows_it(monkeypatch):
+    with pytest.raises(PermissionError, match="by a person, not by a test"):
+        score.run()
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# The tables the scorer writes
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def a_family_report(measured: dict) -> dict:
+    tracks = {}
+    for track, found in measured["report"]["tracks"].items():
+        found = {**found, "ancestry": ancestry.for_methods((ALPHA, BETA), {resources.GENEREVIEWS: 3}, ()), "floor": {"large_enough": False}, "can_be_called_blind": False}
+        tracks[track] = found
+    return {"lists": {"toy": {"tracks": tracks}}}
+
+
+def test_no_cell_of_the_scorecard_or_of_the_table_of_kinds_is_empty(measured):
+    report = a_family_report(measured)
+    rows = score.scorecard_rows(report) + score.kind_rows(report)
+    assert rows
+    for row in rows:
+        for column, value in row.items():
+            assert value is not None and value == value and value != "", f"{column} of {row.get('entry') or row.get('kind')} is empty"
+    entries = {row["entry"] for row in score.scorecard_rows(report)}
+    assert entries == {"alpha", "beta", measure.TOGETHER, measure.COMMON}
+    beta = next(row for row in score.scorecard_rows(report) if row["entry"] == "beta" and row["track"] == DRUG)
+    assert beta["range_low"] == "cannot be tested" and beta["range_high"] == "cannot be tested", "where there is no figure, the cell says why"
+    assert beta["lift"] > 0, "a figure that does exist is a figure, whatever the method can be tested for"
+    common = next(row for row in score.scorecard_rows(report) if row["entry"] == measure.COMMON and row["track"] == DRUG)
+    assert common["leads"] == score.NOT_APPLICABLE and common["genes_with_one_in_the_first_ten"] == 4
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# The development list, end to end
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+@pytest.fixture(scope="module")
+def developed(tmp_path_factory):
+    """The development measurement run for real, on the real development list, writing into a folder of the test, once."""
+    from _pytest.monkeypatch import MonkeyPatch
+
+    work = tmp_path_factory.mktemp("work")
+    monkeypatch = MonkeyPatch()
+    monkeypatch.setenv("CDG_V8_WORK", str(work))
+    folder = work / "benchmark"
+    monkeypatch.setattr(paths, "BENCHMARK_OUTPUTS", folder)
+    monkeypatch.setattr(paths, "KINDS_ORDER", folder / "kinds_order.json")
+    monkeypatch.setattr(paths, "FREEZE_RECORD", folder / "PROTOCOL_FROZEN.json")
+    order.reload()
+    opened: list[tuple] = []
+    real_build = truth.build
+
+    def watching(blocks, popularity_from=None):
+        opened.append(tuple(sorted(blocks)) + tuple(sorted(popularity_from or ())))
+        return real_build(blocks, popularity_from)
+
+    monkeypatch.setattr(truth, "build", watching)
+    report = score.run_development()
+    first = {name: (folder / name).read_bytes() for name in ("kinds_order.json", "development.json")}
+    score.run_development()
+    second = {name: (folder / name).read_bytes() for name in ("kinds_order.json", "development.json")}
+    out = {"report": report, "folder": folder, "opened": opened, "first": first, "second": second,
+           "order": json.loads(first["kinds_order.json"]), "development": json.loads(first["development.json"])}
+    yield out
+    monkeypatch.undo()
+    order.reload()
+
+
+def test_the_development_measurement_opens_the_development_list_and_nothing_else(developed):
+    assert developed["opened"], "it opened something"
+    assert all(set(names) == {"development"} for names in developed["opened"]), developed["opened"]
+
+
+def test_the_development_measurement_is_the_same_bytes_every_time(developed):
+    assert developed["first"] == developed["second"]
+
+
+def test_the_order_names_every_kind_of_every_method_on_both_tracks_and_says_what_it_was_made_from(developed):
+    every_kind = sorted(f"{module.METHOD}/{grade}" for module in nominate.METHODS for grade in module.GRADES)
+    for track in (DRUG, NUTRIENT):
+        assert sorted(developed["order"]["order"][track]) == every_kind
+        assert set(developed["order"]["exploratory"][track]) <= set(every_kind)
+    assert developed["order"]["basis"] == "the development list only"
+    assert developed["development"]["order_of_the_kinds"] == developed["order"]
+
+
+def test_a_kind_is_main_only_when_its_range_on_the_development_list_is_above_chance(developed):
+    for track in (DRUG, NUTRIENT):
+        kinds = developed["development"]["list"]["tracks"][track]["kinds"]
+        exploratory = set(developed["order"]["exploratory"][track])
+        for kind, found in kinds.items():
+            assert (kind in exploratory) == (found["label"] != "better than guessing"), f"{kind} on {track}: {found['label']}"
+        main = [kind for kind in developed["order"]["order"][track] if kind not in exploratory]
+        lows = [kinds[kind]["low"] for kind in main]
+        assert lows == sorted(lows, reverse=True), "the main kinds are in the order of the low end of their range"
+
+
+def test_the_development_report_says_what_the_list_is_and_flags_the_method_that_reads_it(developed):
+    found = developed["development"]["list"]
+    assert found["family"] == "development" and found["status"] == "used to build the methods" and "none of it is blind" in found["says"]
+    for track in (DRUG, NUTRIENT):
+        flags = found["tracks"][track]["ancestry"]
+        assert [flag["resource"] for flag in flags["borrowed"]] == [resources.THE_DEVELOPMENT_LIST] and flags["borrowed"][0]["reads_the_list_itself"]
+        assert all(not flags[name] for name in flags if name != "borrowed"), "the methods that read no list and no resource a list was built from have nothing to flag"
+        assert found["tracks"][track]["can_be_called_blind"] is False
+    assert developed["development"]["the_published_cdg_records"]["label"].startswith("Not blind")
+    assert set(found["learned_on"]) == {module.METHOD for module in nominate.METHODS}
+
+
+def test_an_independent_recount_of_the_development_tables_agrees_with_every_figure_the_scorer_reported(developed, recount, capsys):
+    """`scripts/recount_rates.py` shares no code with the package. From the table of every lead and the table of every answer it works out again every rate, range, lift, label, slot swap and tier figure
+    of every card, and the check on the published CDG records, and finds no difference. It is the check that would have found the cap on the rates version 7 published."""
+    status = recount.main(["development", "--folder", str(developed["folder"])])
+    out = capsys.readouterr().out
+    assert status == 0, out
+    assert "every one agrees" in out
+
+
+def test_every_method_has_a_card_with_both_questions_on_both_tracks(developed):
+    for track in (DRUG, NUTRIENT):
+        cards = developed["development"]["list"]["tracks"][track]["methods"]
+        assert set(cards) == {module.METHOD for module in nominate.METHODS}
+        for card in cards.values():
+            assert {"base_rate", "slot_swap", "particular", "tiers", "share_in_first_ten", "hits_by_tier"} <= set(card)
+            assert card["base_rate"]["label"] in est.LABELS
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# The regression that matters most: the new arithmetic counts what version 7's recount counted
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+RECOUNTED = json.loads((paths.TESTS / "fixtures" / "rates_recounted_in_v7.json").read_text(encoding="utf-8"))
+
+
+@pytest.fixture(scope="module")
+def counted_on_the_lists_of_version_7():
+    """The five methods of version 7 on the four lists of version 7, counted with the new arithmetic, from the same leads: every lead, nothing dropped."""
+    blocks = {"development": score.LISTS["development"], "block_b": score.LISTS["block_b"], "block_c": score.LISTS["block_c"], "block_d": score.LISTS["block_d"]}
+    key = truth.build(blocks)
+
+    def leads_for(gene: str, track: str) -> list:
+        held_out = known.group(gene)
+
+        def established(other: str):
+            return frozenset() if known.group(other) == held_out else known.established(other)
+
+        return [n for n in nominate.nominate(gene, established=established, methods=nominate.CARRIED_FROM_VERSION_7) if n.shown and n.candidate.track == track]
+
+    measured = measure.measure(key, key, leads_for, nominate.CARRIED_FROM_VERSION_7)
+    kinds: dict[str, dict] = defaultdict(lambda: {"leads": 0, "hits": 0, "groups": set(), "groups_as_version_7_had_them": set(), "expected": 0.0})
+    for row in measured["leads"]:
+        found = kinds[row["kind"]]
+        found["leads"] += 1
+        found["hits"] += row["hit"]
+        found["groups"].add(row["group"])
+        found["groups_as_version_7_had_them"].add(known.group(row["gene"]))
+        found["expected"] += row["chance"]
+    return kinds, measured
+
+
+def test_the_kinds_of_lead_are_the_thirteen_version_7_published(counted_on_the_lists_of_version_7):
+    kinds, _ = counted_on_the_lists_of_version_7
+    assert set(kinds) == set(RECOUNTED["kinds"]) and len(kinds) == 13
+
+
+def test_every_lead_and_every_known_treatment_is_counted_as_version_7_counted_them(counted_on_the_lists_of_version_7):
+    """The recount of version 7 reproduced all thirteen published rates before it counted anything differently, so these are the leads of those rates."""
+    kinds, _ = counted_on_the_lists_of_version_7
+    for name, was in sorted(RECOUNTED["kinds"].items()):
+        now = kinds[name]
+        assert (now["leads"], now["hits"]) == (was["leads"], was["known_treatments"]), name
+        assert now["expected"] == pytest.approx(was["expected_by_chance"], abs=0.011), f"{name}: what a random pick would have got"
+
+
+def test_the_same_leads_come_from_the_same_disease_groups_when_groups_are_counted_as_version_7_counted_them(counted_on_the_lists_of_version_7):
+    kinds, _ = counted_on_the_lists_of_version_7
+    for name, was in sorted(RECOUNTED["kinds"].items()):
+        assert len(kinds[name]["groups_as_version_7_had_them"]) == was["disease_groups"], name
+
+
+def test_the_one_difference_in_groups_is_that_genes_of_one_disorder_in_blocks_c_and_d_are_one_group_and_not_several(counted_on_the_lists_of_version_7):
+    """Version 7 gave each gene of blocks C and D a group of its own, because only the development list and block B were in the table of groups, so two genes of one disorder, such as the two
+    genes of hereditary haemorrhagic telangiectasia, counted as two independent facts. The lists record the disorder each gene belongs to, and version 8 uses it. The leads and the known treatments
+    are the same, and the number of groups they come from can only be fewer."""
+    kinds, measured = counted_on_the_lists_of_version_7
+    for name, was in sorted(RECOUNTED["kinds"].items()):
+        assert len(kinds[name]["groups"]) <= was["disease_groups"], name
+    assert any(len(kinds[name]["groups"]) < len(kinds[name]["groups_as_version_7_had_them"]) for name in kinds), "and for some kind it is fewer"
+    differ = {row["block"] for row in measured["leads"] if row["group"] != known.group(row["gene"])}
+    assert differ == {"block_c", "block_d"}, "the development list and block B were grouped identically"
+
+
+def test_the_estimate_of_a_kind_pooled_over_both_tracks_is_the_leads_and_hits_of_version_7(counted_on_the_lists_of_version_7):
+    _, measured = counted_on_the_lists_of_version_7
+    for name, was in sorted(RECOUNTED["kinds"].items()):
+        leads = sum(measured["report"]["tracks"][track]["kinds"][name]["leads"] for track in (DRUG, NUTRIENT))
+        hits = sum(measured["report"]["tracks"][track]["kinds"][name]["hits"] for track in (DRUG, NUTRIENT))
+        assert (leads, hits) == (was["leads"], was["known_treatments"]), name
+
+
+def test_the_published_rates_were_higher_than_these_because_of_the_cap_and_nothing_else():
+    """The one place the numbers differ from what was published is the cap, which is in the fixture beside the recount, so the difference is a recorded fact and not a claim."""
+    assert RECOUNTED["taken_from"]["path"].endswith("rate_audit.json") and len(RECOUNTED["taken_from"]["sha256"]) == 64
+    assert RECOUNTED["kinds"]["transcription/T2"]["leads"] > 3000, "the kind the cap flattered most"

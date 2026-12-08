@@ -21,7 +21,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from .. import library, paths
+from .. import library, paths, resources
 from ..candidates import Candidate
 
 METHOD = "donor"
@@ -30,6 +30,9 @@ METHOD = "donor"
 # It can therefore never be put to the benchmark here, and every lead it produces has to carry that: it has found a treatment that is already known,
 # the fucose for SLC35C1, and it has no measured record, and those two facts belong next to each other rather than one of them quietly.
 CAN_BE_TESTED = False
+# What this method reads and what it was fitted on, in the names of `resources.py`, so that the benchmark can say when its inputs and an answer list share a source.
+INPUT_RESOURCES = (resources.CURATED_DONOR_TABLE,)
+LEARNED_ON = "nothing: no parameter was fitted, and the donors were written down by hand for the CDG genes"
 
 GRADES = ("D1", "D2")
 MEANING = {

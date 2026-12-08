@@ -29,12 +29,15 @@ from functools import lru_cache
 
 import pandas as pd
 
-from .. import humangem, library, paths
+from .. import humangem, library, paths, resources
 from ..candidates import Candidate
 
 METHOD = "supply"
 # Whether this method says anything about genes outside the 198, which is what decides whether it can be put to the benchmark at all.
 CAN_BE_TESTED = True
+# What this method reads and what it was fitted on, in the names of `resources.py`, so that the benchmark can say when its inputs and an answer list share a source.
+INPUT_RESOURCES = (resources.HUMAN_GEM, resources.REACTOME)
+LEARNED_ON = "nothing: no parameter was fitted, and the reasoning is a rule applied to the metabolic model and to pathway annotation"
 
 GRADES = ("S1", "S2", "S3", "S4")
 MEANING = {

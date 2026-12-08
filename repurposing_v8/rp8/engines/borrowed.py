@@ -26,12 +26,16 @@ from functools import lru_cache
 
 import pandas as pd
 
-from .. import humangem, library, paths, relations
+from .. import humangem, library, paths, relations, resources
 from ..candidates import Candidate
 
 METHOD = "borrowed"
 # Whether this method says anything about genes outside the 198, which is what decides whether it can be put to the benchmark at all.
 CAN_BE_TESTED = True
+# What this method reads and what it was fitted on, in the names of `resources.py`, so that the benchmark can say when its inputs and an answer list share a source.
+# It reads the answers of the development list and of block B, for the diseases other than the one it is asked about, and that is stated here so that it is stated beside every figure of those two lists.
+INPUT_RESOURCES = (resources.THE_DEVELOPMENT_LIST, resources.BLOCK_B, resources.COMPLEX_PORTAL, resources.HGNC, resources.HUMAN_GEM, resources.REACTOME, resources.UNIPROT)
+LEARNED_ON = "the answers of the development list and of block B for other diseases, which it copies to the genes nearest them"
 
 GRADES = ("R1", "R2", "R3")
 MEANING = {

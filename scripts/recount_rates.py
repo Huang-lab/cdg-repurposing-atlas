@@ -1,0 +1,421 @@
+#!/usr/bin/env python3
+"""Recount every base rate, comparison and tier figure on a card from the flat tables the scorer wrote, without using the package that wrote them.
+
+Version 7 published "about 1 in N" for each kind of lead, and the figure counted at most five leads from a disease group and kept the right ones first. Nothing in the package could have shown that,
+because the one function that counted was the function that was being trusted. This script is the check that would have: it shares no code with `repurposing_v8/`, reads only what the scorer
+published (the report, the table of every lead shown to every test gene, and the table of every answer), works every figure out again from those two tables with plain loops and numpy, and says which
+figures differ. It also checks the tables themselves: that a lead is marked right exactly when its item is a known treatment of its gene, and that the chance beside each lead is what the answers say.
+
+It is written from the definition of each figure (what a base rate counts, how a range is resampled, what a slot swap is) and not from the package's code, and it imports nothing of the package;
+a test holds it to that. Where the two agree, two implementations of one definition reached the same numbers; where they do not, one of them has a mistake, and which one is for a person to decide.
+
+What it cannot find: both were written by one author, so a misreading of a definition that is the same in both would pass. It finds what version 7 had, which was a rule in the arithmetic (a cap, a
+sort order, a dropped lead, a wrong group, a hit marked wrongly) that nothing small enough to check had ever been asked to show. The definitions themselves are what the protocol and a reviewer check.
+
+usage, from the repository root:
+    python3 -I scripts/recount_rates.py development     the development list, before the freeze: development.json, development_leads.csv.gz, development_answers.csv.gz
+    python3 -I scripts/recount_rates.py score           the score: results.json, test_leads.csv.gz, test_answers.csv.gz
+
+Exit status 0 when every recounted figure agrees, 1 when one does not. It writes nothing.
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+from collections import defaultdict
+from pathlib import Path
+
+import numpy as np
+import pandas as pd
+
+OUTPUTS = Path(__file__).resolve().parent.parent / "repurposing_v8" / "outputs" / "benchmark"
+
+# The constants of the specification. They are checked against what the report says it used, so a report that used others is found.
+TOP = 10
+DRAWS = 10_000
+SEED = 20261208
+SLOT_SWAP_K = 3
+ENOUGH_LEADS, ENOUGH_GROUPS = 20, 8
+RULE_OF_THREE = 3.0
+Z_ALPHA, Z_POWER = 1.959964, 0.841621
+TIERS = ("one", "two or three", "four or more")
+ROUNDED_TO = 6
+
+
+def read_table(path: Path) -> pd.DataFrame:
+    """A table written as one file or as shards with an index, the shards put back together and each checked against the hash the index records."""
+    index = Path(str(path) + ".shards.json")
+    if index.is_file():
+        record = json.loads(index.read_text(encoding="utf-8"))
+        pieces = []
+        for shard in record["shards"]:
+            piece = path.parent / shard["name"]
+            if hashlib.sha256(piece.read_bytes()).hexdigest() != shard["sha256"]:
+                raise SystemExit(f"{shard['name']} does not hash to what {index.name} records")
+            pieces.append(pd.read_csv(piece, dtype=str, keep_default_na=False))
+        return pd.concat(pieces, ignore_index=True)
+    return pd.read_csv(path, dtype=str, keep_default_na=False)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# The arithmetic, from the specification
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def percentiles(values: np.ndarray) -> tuple[float, float]:
+    ordered = np.sort(values)
+    return float(ordered[int(0.025 * len(ordered))]), float(ordered[int(0.975 * len(ordered))])
+
+
+def draws_of_groups(group_count: int) -> np.ndarray:
+    """Whole disease groups drawn with replacement: one row of indices for every draw, from one fixed seed."""
+    return np.random.default_rng(SEED).integers(0, group_count, size=(DRAWS, group_count))
+
+
+def base_rate(tallies: dict[str, tuple[int, int, float]], testable: bool) -> dict:
+    """The base rate of a set of leads: every lead counted, its range from resampling whole groups, its lift over what chance would have found, and the label for question one."""
+    given = {group: t for group, t in tallies.items() if t[0] > 0}
+    leads = sum(t[0] for t in given.values())
+    hits = sum(t[1] for t in given.values())
+    expected = sum(t[2] for t in given.values())
+    out = {"leads": leads, "hits": hits, "groups": len(given), "rate": None, "low": None, "high": None, "group_balanced": None, "expected_hits": 0.0,
+           "chance_rate": None, "lift": None, "lift_low": None, "lift_high": None, "enough_to_tell": False}
+    if not leads:
+        out["label"] = label(out, testable)
+        return out
+    enough = leads >= ENOUGH_LEADS and len(given) >= ENOUGH_GROUPS
+    out.update(rate=hits / leads, group_balanced=sum(t[1] / t[0] for t in given.values()) / len(given), expected_hits=expected,
+               chance_rate=expected / leads if expected else None, lift=hits / expected if expected else None, enough_to_tell=enough)
+    if enough:
+        names = sorted(given)
+        group_leads = np.array([given[g][0] for g in names], dtype=np.int64)
+        group_hits = np.array([given[g][1] for g in names], dtype=np.int64)
+        group_expected = np.array([given[g][2] for g in names], dtype=np.float64)
+        picked = draws_of_groups(len(names))
+        draw_leads, draw_hits, draw_expected = group_leads[picked].sum(axis=1), group_hits[picked].sum(axis=1), group_expected[picked].sum(axis=1)
+        usable = draw_leads > 0
+        out["low"], out["high"] = percentiles(draw_hits[usable] / draw_leads[usable])
+        has_chance = draw_expected > 0
+        if has_chance.any():
+            out["lift_low"], out["lift_high"] = percentiles(draw_hits[has_chance] / draw_expected[has_chance])
+        if hits == 0:
+            out["high"] = max(out["high"], RULE_OF_THREE / leads)
+            if out["lift_high"] is not None and expected > 0:
+                out["lift_high"] = max(out["lift_high"], RULE_OF_THREE / expected)
+    out["label"] = label(out, testable)
+    return out
+
+
+def label(found: dict, testable: bool) -> str:
+    if not testable:
+        return "cannot be tested"
+    if not found["enough_to_tell"] or found["lift_low"] is None or found["lift_high"] is None:
+        return "too few to tell"
+    if found["lift_low"] > 1.0:
+        return "better than guessing"
+    if found["lift_high"] < 1.0:
+        return "worse than guessing"
+    return "not distinguishable from guessing"
+
+
+def pooled_mean(per_group: dict[str, list[float]]) -> tuple[float | None, float | None, float | None, np.ndarray]:
+    """A mean of per-gene values pooled over groups, from [sum, count] per group, with its range from resampling groups and the draws themselves."""
+    names = sorted(per_group)
+    total = sum(per_group[g][1] for g in names)
+    if not names or not total:
+        return None, None, None, np.zeros(0)
+    sums = np.array([per_group[g][0] for g in names], dtype=np.float64)
+    counts = np.array([per_group[g][1] for g in names], dtype=np.int64)
+    picked = draws_of_groups(len(names))
+    draw_counts = counts[picked].sum(axis=1)
+    usable = draw_counts > 0
+    values = sums[picked].sum(axis=1)[usable] / draw_counts[usable]
+    low, high = percentiles(values)
+    return float(sums.sum() / total), low, high, values
+
+
+def smallest_gap(values: np.ndarray) -> float | None:
+    return float((Z_ALPHA + Z_POWER) * np.std(values, ddof=1)) if len(values) >= 2 else None
+
+
+def sign_flip_p(by_group: dict[str, float]) -> float:
+    differences = np.array([by_group[g] for g in sorted(by_group)], dtype=np.float64)
+    if not len(differences):
+        return 1.0
+    observed = differences.mean()
+    signs = np.random.default_rng(SEED).integers(0, 2, size=(DRAWS, len(differences))) * 2 - 1
+    flipped = (signs * differences).mean(axis=1)
+    return float((1 + int((flipped >= observed - 1e-12).sum())) / (1 + DRAWS))
+
+
+def by_group_sums(genes: list[str], group_of: dict[str, str], value_of) -> dict[str, list[float]]:
+    out: dict[str, list[float]] = {}
+    for gene in genes:
+        total = out.setdefault(group_of[gene], [0.0, 0])
+        total[0] += value_of(gene)
+        total[1] += 1
+    return out
+
+
+def hit(wanted: set[str], items: list[str]) -> int:
+    return int(bool(wanted & set(items)))
+
+
+def swapped(common: list[str], own: list[str]) -> list[str]:
+    keep = list(common[: TOP - SLOT_SWAP_K])
+    held = set(keep)
+    added = [item for item in own if item not in held][:SLOT_SWAP_K]
+    held |= set(added)
+    refill = [item for item in common[TOP - SLOT_SWAP_K: TOP] if item not in held][: SLOT_SWAP_K - len(added)]
+    return keep + added + refill
+
+
+def chance_of_ten(counts: list[int], size: int) -> float:
+    rates = []
+    for count in counts:
+        missing = 1.0
+        for i in range(TOP):
+            missing *= (size - count - i) / (size - i)
+        rates.append(1 - missing)
+    return sum(rates) / len(rates) if rates else 0.0
+
+
+def share_of(genes: list[str], group_of: dict[str, str], wanted: dict[str, set[str]], items_of) -> dict:
+    """The registered share of version 7, kept as context: the genes with a known treatment among the first ten of a list, pooled over genes, its range from resampling groups."""
+    per_group = by_group_sums(genes, group_of, lambda gene: hit(wanted[gene], items_of(gene)[:TOP]))
+    share, low, high, _values = pooled_mean(per_group)
+    return {"genes": sum(n for _s, n in per_group.values()), "groups": len(per_group), "genes_with_one": int(sum(s for s, _n in per_group.values())), "share": share, "low": low, "high": high,
+            "group_balanced": sum(s / n for s, n in per_group.values()) / len(per_group) if per_group else None}
+
+
+def difference_of(genes: list[str], group_of: dict[str, str], wanted: dict[str, set[str]], items_of, common: dict[str, list[str]]) -> dict:
+    """The share of a list minus the share of the common list, with version 7's sign-flip p and the smallest gap it could have seen."""
+    per_group = by_group_sums(genes, group_of, lambda gene: hit(wanted[gene], items_of(gene)[:TOP]) - hit(wanted[gene], common[gene][:TOP]))
+    share, low, high, values = pooled_mean(per_group)
+    by_group = {g: s / n for g, (s, n) in per_group.items()}
+    return {"difference": share, "low": low, "high": high, "group_balanced_difference": sum(by_group.values()) / len(by_group) if by_group else None,
+            "p": sign_flip_p(by_group), "smallest_gap_detectable": smallest_gap(values)}
+
+
+def swap_of(genes: list[str], group_of: dict[str, str], wanted: dict[str, set[str]], items_of, common: dict[str, list[str]]) -> dict:
+    """Genes gained and lost when the last slots of the common list's first ten are given to the list."""
+    deltas = {gene: hit(wanted[gene], swapped(common[gene], items_of(gene))) - hit(wanted[gene], common[gene][:TOP]) for gene in genes}
+    per_group = by_group_sums(genes, group_of, deltas.__getitem__)
+    share, low, high, values = pooled_mean(per_group)
+    return {"genes": len(genes), "groups": len(per_group), "gained": sum(1 for d in deltas.values() if d > 0), "lost": sum(1 for d in deltas.values() if d < 0), "net": sum(deltas.values()),
+            "net_share": share, "low": low, "high": high, "p": sign_flip_p({g: s / n for g, (s, n) in per_group.items()}), "smallest_gap_detectable": smallest_gap(values)}
+
+
+def found_of(genes: list[str], group_of: dict[str, str], answers_of, items_of) -> dict:
+    """Of the genes that have an answer of some kind, how many have one among the first ten of a list."""
+    with_answers = [gene for gene in genes if answers_of(gene)]
+    per_group = by_group_sums(with_answers, group_of, lambda gene: hit(answers_of(gene), items_of(gene)[:TOP]))
+    share, low, high, values = pooled_mean(per_group)
+    return {"genes": len(with_answers), "groups": len(per_group), "found": int(sum(s for s, _n in per_group.values())), "share": share, "low": low, "high": high,
+            "smallest_gap_detectable": smallest_gap(values)}
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# One track of one list
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+class Disagreements:
+    def __init__(self) -> None:
+        self.found: list[str] = []
+        self.compared = 0
+
+    def check(self, where: str, mine, reported) -> None:
+        """Two integers must be equal; two numbers of which one is a float agree to the rounding the report was written with; anything else, including a missing figure, must be equal."""
+        self.compared += 1
+        both_numbers = all(isinstance(v, (int, float, np.integer, np.floating)) and not isinstance(v, (bool, np.bool_)) for v in (mine, reported))
+        if both_numbers and not any(isinstance(v, (float, np.floating)) for v in (mine, reported)):
+            same = int(mine) == int(reported)
+        elif both_numbers:
+            same = abs(float(mine) - float(reported)) <= 10 ** -ROUNDED_TO
+        else:
+            same = mine == reported
+        if not same:
+            self.found.append(f"{where}: recounted {mine!r}, reported {reported!r}")
+
+
+def compare_figures(bad: Disagreements, where: str, mine: dict, reported: dict) -> None:
+    """Every figure of a group of figures, and a figure that is in one and missing from the other."""
+    for key in sorted(set(mine) | set(reported)):
+        bad.check(f"{where} {key}", mine.get(key, "(missing)"), reported.get(key, "(missing)"))
+
+
+def compare_rate(bad: Disagreements, where: str, mine: dict, reported: dict) -> None:
+    for key in ("leads", "hits", "groups", "rate", "low", "high", "group_balanced", "expected_hits", "chance_rate", "lift", "lift_low", "lift_high", "enough_to_tell", "label"):
+        bad.check(f"{where} {key}", mine[key], reported[key])
+
+
+def recount_track(bad: Disagreements, where: str, track: str, found: dict, leads: pd.DataFrame, answers: pd.DataFrame, popularity_answers: pd.DataFrame) -> None:
+    """Everything one track of one list reports, worked out again from its table of leads and its table of answers."""
+    mine = answers[answers["track"] == track]
+    known = mine[mine["says"] == "known_treatment"]
+    harmful = mine[mine["says"] == "harmful_or_failed"]
+    wanted: dict[str, set[str]] = defaultdict(set)
+    particular: dict[str, set[str]] = defaultdict(set)
+    by_tier: dict[str, dict[str, set[str]]] = defaultdict(lambda: defaultdict(set))
+    group_of: dict[str, str] = {}
+    tier_of: dict[tuple[str, str], str] = {}
+    for row in known.itertuples():
+        wanted[row.gene].add(row.item)
+        group_of[row.gene] = row.group
+        tier_of[(row.gene, row.item)] = row.tier
+        by_tier[row.gene][row.tier].add(row.item)
+        if row.shared == "0":
+            particular[row.gene].add(row.item)
+    harmful_of: dict[str, set[str]] = defaultdict(set)
+    for row in harmful.itertuples():
+        harmful_of[row.gene].add(row.item)
+    genes = sorted(wanted)
+    size = found["catalogue_size"]
+    chance = {gene: len(wanted[gene]) / size for gene in genes}
+
+    bad.check(f"{where} genes_tested", len(genes), found["genes_tested"])
+    bad.check(f"{where} disease_groups", len(set(group_of.values())), found["disease_groups"])
+    bad.check(f"{where} known_treatments", len(known), found["known_treatments"])
+    bad.check(f"{where} distinct_treatments", len(set(known["item"])), found["distinct_treatments"])
+    bad.check(f"{where} harmful_pairs", len(harmful), found["harmful_pairs"])
+    bad.check(f"{where} chance_of_ten", chance_of_ten([len(wanted[gene]) for gene in genes], size), found["chance_of_ten"])
+
+    # The table of leads is checked against the table of answers before anything is counted from it.
+    rows = leads[leads["track"] == track].copy()
+    rows["place"] = rows["place"].astype(int)
+    rows["hit"] = rows["hit"].astype(int)
+    rows["strength"] = rows["strength"].astype(float)
+    for row in rows.itertuples():
+        right = int(row.item in wanted.get(row.gene, ()))
+        if row.hit != right:
+            bad.found.append(f"{where} lead {row.gene} {row.item}: marked {row.hit} but the answers say {right}")
+        elif row.tier != tier_of.get((row.gene, row.item), ""):
+            bad.found.append(f"{where} lead {row.gene} {row.item}: tier {row.tier!r} but the answer is {tier_of.get((row.gene, row.item), '')!r}")
+        if row.gene in chance and abs(float(row.chance) - chance[row.gene]) > 1e-8:
+            bad.found.append(f"{where} lead {row.gene} {row.item}: chance {row.chance} but the answers say {chance[row.gene]:.8f}")
+    for gene, frame in rows.groupby("gene"):
+        if sorted(frame["place"]) != list(range(1, len(frame) + 1)):
+            bad.found.append(f"{where} {gene}: the places of its leads are not 1 to {len(frame)}")
+
+    def tallies_of(frame: pd.DataFrame) -> dict[str, tuple[int, int, float]]:
+        out: dict[str, list] = {}
+        for row in frame.itertuples():
+            total = out.setdefault(group_of.get(row.gene, row.group), [0, 0, 0.0])
+            total[0] += 1
+            total[1] += row.hit
+            total[2] += chance.get(row.gene, 0.0)
+        return {group: (t[0], t[1], t[2]) for group, t in out.items()}
+
+    def methods_of(row) -> set[str]:
+        return {row.kind.partition("/")[0]} | {kind.partition("/")[0] for kind in row.also_by.split(";") if kind}
+
+    # Every kind of lead is counted on the leads credited to it, and every method on every lead it proposed.
+    for kind, card in found["kinds"].items():
+        compare_rate(bad, f"{where} kind {kind}", base_rate(tallies_of(rows[rows["kind"] == kind]), card["testable"]), card)
+    unknown = sorted(set(rows["kind"]) - set(found["kinds"]))
+    bad.check(f"{where} kinds shown that the report has no card for", [], unknown)
+    shown_by_gene = {gene: frame.sort_values("place") for gene, frame in rows.groupby("gene")}
+
+    def own_list(method: str, gene: str) -> list[str]:
+        if gene not in shown_by_gene:
+            return []
+        grades = found["methods"][method]["grades"]
+        mine_here = []
+        for row in shown_by_gene[gene].itertuples():
+            if method not in methods_of(row):
+                continue
+            if row.kind.partition("/")[0] == method:
+                grade, number = row.kind.partition("/")[2], -row.strength
+            else:
+                grade = next(kind.partition("/")[2] for kind in row.also_by.split(";") if kind.partition("/")[0] == method)
+                number = 0.0
+            mine_here.append((grades.index(grade), number, row.item))
+        return [item for _, _, item in sorted(mine_here)]
+
+    def together_list(gene: str) -> list[str]:
+        return list(shown_by_gene[gene]["item"]) if gene in shown_by_gene else []
+
+    # The comparison list: items used by the most other disease groups, the gene's own group left out, from the lists popularity is counted over.
+    used_by: dict[str, set[str]] = defaultdict(set)
+    for row in popularity_answers[(popularity_answers["track"] == track) & (popularity_answers["says"] == "known_treatment")].itertuples():
+        used_by[row.item].add(row.group)
+    common: dict[str, list[str]] = {}
+    for gene in genes:
+        ranked = sorted(used_by, key=lambda item: (-len(used_by[item] - {group_of[gene]}), item))
+        common[gene] = [item for item in ranked if used_by[item] - {group_of[gene]}]
+
+    lists = {name: (lambda gene, m=name: own_list(m, gene)) for name in found["methods"]}
+    lists["every method together"] = together_list
+    for name, card in {**found["methods"], "every method together": found["every method together"]}.items():
+        lists_of = lists[name]
+        proposals = rows if name == "every method together" else rows[[name in methods_of(row) for row in rows.itertuples()]]
+        compare_rate(bad, f"{where} {name}", base_rate(tallies_of(proposals), card["testable"]), card["base_rate"])
+        bad.check(f"{where} {name} genes_with_a_lead", sum(1 for gene in genes if lists_of(gene)), card["genes_with_a_lead"])
+
+        # The registered share, kept as context, and the difference from the common list.
+        compare_figures(bad, f"{where} {name} share", share_of(genes, group_of, wanted, lists_of), card["share_in_first_ten"])
+        compare_figures(bad, f"{where} {name} difference", difference_of(genes, group_of, wanted, lists_of, common), card["compared_with_the_common_list"])
+        compare_figures(bad, f"{where} {name} slot swap", swap_of(genes, group_of, wanted, lists_of, common), card["slot_swap"])
+
+        # The answers particular to one disease, and every tier of popularity, found in the first ten.
+        compare_figures(bad, f"{where} {name} particular", found_of(genes, group_of, lambda gene: particular.get(gene, set()), lists_of), card["particular"])
+        for tier in TIERS:
+            compare_figures(bad, f"{where} {name} tier {tier}", found_of(genes, group_of, lambda gene, t=tier: by_tier.get(gene, {}).get(t, set()), lists_of), card["tiers"][tier])
+
+        counted_by_tier: dict[str, int] = defaultdict(int)
+        for row in proposals.itertuples():
+            if row.hit:
+                counted_by_tier[row.tier] += 1
+        for tier in TIERS:
+            bad.check(f"{where} {name} hits in tier {tier}", counted_by_tier.get(tier, 0), card["hits_by_tier"][tier])
+
+    # The comparison list itself, which is measured on the same figures as a method and has no base rate.
+    common_card = found["the treatments other diseases use"]
+    bad.check(f"{where} common genes_with_a_lead", sum(1 for gene in genes if common[gene]), common_card["genes_with_a_lead"])
+    common_of = common.__getitem__
+    compare_figures(bad, f"{where} common share", share_of(genes, group_of, wanted, common_of), common_card["share_in_first_ten"])
+    compare_figures(bad, f"{where} common particular", found_of(genes, group_of, lambda gene: particular.get(gene, set()), common_of), common_card["particular"])
+    for tier in TIERS:
+        compare_figures(bad, f"{where} common tier {tier}", found_of(genes, group_of, lambda gene, t=tier: by_tier.get(gene, {}).get(t, set()), common_of), common_card["tiers"][tier])
+
+    # What was shown that is known to be harmful or to have failed.
+    for name in found["methods"]:
+        bad.check(f"{where} {name} harmful shown", sum(len(harmful_of.get(gene, set()) & set(lists[name](gene)[:TOP])) for gene in genes), found["harmful_shown_in_the_first_ten"][name])
+    bad.check(f"{where} together harmful shown", sum(len(harmful_of.get(gene, set()) & set(together_list(gene)[:TOP])) for gene in genes), found["harmful_shown_in_the_first_ten"]["every method together"])
+
+
+def recount_family(bad: Disagreements, name: str, report: dict, leads: pd.DataFrame, answers: pd.DataFrame) -> None:
+    """One list, or one family of lists: every track of it, with popularity counted over the lists the report says it was counted over."""
+    in_family = answers[answers["family"] == name]
+    popularity = answers[answers["block"].isin(report["popularity_over"])]
+    for track, found in report["tracks"].items():
+        recount_track(bad, f"{name} {track}", track, found, leads[leads["family"] == name], in_family, popularity)
+
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("which", choices=["development", "score"])
+    ap.add_argument("--folder", type=Path, default=OUTPUTS, help="where the scorer wrote its files")
+    args = ap.parse_args(argv)
+
+    names = {"development": ("development.json", "development_leads.csv.gz", "development_answers.csv.gz"), "score": ("results.json", "test_leads.csv.gz", "test_answers.csv.gz")}[args.which]
+    report = json.loads((args.folder / names[0]).read_text(encoding="utf-8"))
+    leads = read_table(args.folder / names[1])
+    answers = read_table(args.folder / names[2])
+    families = {"development": report["list"]} if args.which == "development" else dict(report["lists"])
+    families["cdg_published"] = report["the_published_cdg_records"]
+
+    bad = Disagreements()
+    for name, found in families.items():
+        recount_family(bad, name, found, leads, answers)
+    for line in bad.found[:60]:
+        print(line)
+    if len(bad.found) > 60:
+        print(f"... and {len(bad.found) - 60} more")
+    print(f"recounted {bad.compared:,} figures from {len(leads):,} leads and {len(answers):,} answers: " + ("every one agrees" if not bad.found else f"{len(bad.found)} differ"))
+    return 1 if bad.found else 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())
