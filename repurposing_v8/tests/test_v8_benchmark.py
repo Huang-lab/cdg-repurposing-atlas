@@ -18,7 +18,7 @@ from pathlib import Path
 
 import pytest
 
-from rp8 import inputs, known, library, nominate, order, paths, resources
+from rp8 import inputs, known, library, nominate, order, paths, resources, universe
 from rp8.benchmark import ancestry, cdg_check, freeze, measure, score, truth
 from rp8.benchmark import estimators as est
 from rp8.candidates import Candidate, Nomination
@@ -94,6 +94,28 @@ def test_a_list_is_read_into_one_shape_with_every_answer_tiered_by_how_many_dise
     assert alone.groups_using_it == 1 and not alone.shared and alone.tier == "one", "no other group uses it, so it is particular to its disease"
     assert key.particular_by_gene(DRUG) == {"TOYD1": frozenset({D3[1]})}
     assert key.groups_using(DRUG)[D1[1]] == frozenset({"G1", "G2"}), "the harmful pair of G4 does not make G4 a user of the drug"
+
+
+def test_a_list_that_records_its_own_groups_is_read_with_them_and_not_with_the_groups_the_package_knows(tmp_path, monkeypatch):
+    """A gene that sits in a complex has a group of its own among the older lists, and that would split a disease of the new list that two such genes cause."""
+    monkeypatch.setattr(known, "group_of_gene", lambda: {"TOYA1": "OLD-A1", "TOYA2": "OLD-A2"})
+    path = write_list(tmp_path / "own.csv", [("TOYA1", "block_e:ONE", "positive_strict", D1, "x"), ("TOYA2", "block_e:ONE", "positive_strict", D1, "x"), ("TOYZ9", "block_e:TWO", "positive_strict", D2, "x")])
+    as_the_package_knows = truth.build({"own": path})
+    assert as_the_package_knows.groups(DRUG) == ("OLD-A1", "OLD-A2", "block_e:TWO"), "the older groups win for a gene they know, which is right for the older lists"
+    recorded = truth.build({"own": path}, own_groups=("own",))
+    assert recorded.groups(DRUG) == ("block_e:ONE", "block_e:TWO") and {a.gene: a.group for a in recorded.answers} == {"TOYA1": "block_e:ONE", "TOYA2": "block_e:ONE", "TOYZ9": "block_e:TWO"}
+    assert {a.item: a.groups_using_it for a in recorded.treatments(DRUG)} == {D1[1]: 1, D2[1]: 1}, "two genes of one disease are one user of the drug, so popularity counts the same groups"
+    assert {a.item: a.groups_using_it for a in as_the_package_knows.treatments(DRUG)} == {D1[1]: 2, D2[1]: 1}
+    older = write_list(tmp_path / "older.csv", [("TOYA1", "G1", "positive_strict", D1, "x")])
+    over_both = truth.build({"own": path}, popularity_from={"older": older, "own": path}, own_groups=("own",))
+    assert {a.item: a.groups_using_it for a in over_both.treatments(DRUG)} == {D1[1]: 2, D2[1]: 1}, "the older list's group for TOYA1 is the one the package knows, and the new list's is the one it recorded"
+
+
+def test_a_list_that_records_its_own_groups_but_none_for_a_row_has_that_gene_as_the_group(tmp_path, monkeypatch):
+    monkeypatch.setattr(known, "group_of_gene", lambda: {"TOYA1": "OLD-A1"})
+    path = write_list(tmp_path / "own.csv", [("TOYA1", "", "positive_strict", D1, "x")])
+    assert truth.build({"own": path}, own_groups=("own",)).groups(DRUG) == ("TOYA1",)
+    assert truth.build({"own": path}).groups(DRUG) == ("OLD-A1",)
 
 
 def test_where_each_answer_came_from_is_read_from_the_source_the_list_recorded(toy):
@@ -266,6 +288,62 @@ def test_a_method_that_reads_one_list_of_a_family_has_read_those_answers_and_not
     assert ancestry.shared((resources.BLOCK_B,), family, {resources.BLOCK_B: 0}) == [], "a list that contributed no answer here has been read for nothing"
 
 
+def test_answers_taken_from_a_source_that_draws_on_a_resource_count_for_that_resource_and_name_the_source():
+    """The new list is made of two sources that each record which approvals a drug has. A method that reads the approvals themselves, or a model trained on them, has read what those sources drew on."""
+    both = resources.joined({resources.DRUGCENTRAL, resources.MEDIC})
+    in_the_list = {resources.DRUGCENTRAL: 6, resources.MEDIC: 3, both: 1, resources.FDA: 2, resources.GENEREVIEWS: 8}
+    found = ancestry.shared((resources.FDA, resources.MATRIX, resources.CHEMBL, resources.DRUGCENTRAL), in_the_list)
+    by_name = {flag["resource"]: flag for flag in found}
+    assert set(by_name) == {resources.FDA, resources.MATRIX, resources.DRUGCENTRAL}, "ChEMBL is drawn on by neither source, so nothing is said of it"
+    assert by_name[resources.FDA] == {"resource": resources.FDA, "answers_from_it": 12, "answers": 20, "reads_the_list_itself": False,
+                                      "drawn_through": {resources.DRUGCENTRAL: 6, resources.MEDIC: 3, both: 1}}, "2 recorded as FDA, and every answer of the two sources, once each"
+    assert by_name[resources.MATRIX]["answers_from_it"] == 4 and by_name[resources.MATRIX]["drawn_through"] == {resources.MEDIC: 3, both: 1}
+    assert by_name[resources.DRUGCENTRAL]["answers_from_it"] == 7, "an answer both sources support is an answer of each"
+    assert "drawn_through" not in by_name[resources.DRUGCENTRAL], "a source is not said to draw on itself"
+    assert all(flag["answers_from_it"] <= flag["answers"] for flag in found), "no answer is counted twice, however many of the sources it was taken from draw on one resource"
+    assert ancestry.shared((resources.FDA,), {resources.GENEREVIEWS: 5}) == []
+
+
+def test_a_flag_for_a_resource_drawn_on_says_which_sources_the_answers_were_taken_from():
+    flag = {"resource": resources.FDA, "answers_from_it": 12, "answers": 20, "reads_the_list_itself": False, "drawn_through": {resources.DRUGCENTRAL: 6, resources.MEDIC: 3}}
+    sentence = ancestry.says(flag, "matrix")
+    assert sentence.startswith("Possible leakage") and "12 of the 20" in sentence and "(60%)" in sentence
+    assert "DrugCentral (6) and MeDIC (3)" in sentence and "draw on" in sentence and resources.FDA in sentence
+    direct = {"resource": resources.CHEMBL, "answers_from_it": 2, "answers": 12, "reads_the_list_itself": False}
+    assert "draw on" not in ancestry.says(direct, "target"), "a flag with no source drawn through says what it said before"
+
+
+def test_the_two_sources_of_the_new_list_say_what_they_draw_on_in_the_names_the_methods_use():
+    assert set(resources.DRAWS_ON) == {resources.DRUGCENTRAL, resources.MEDIC}
+    known_names = set(resources.IN_THE_INPUTS) | set(resources.REGULATORY_INDICATIONS)
+    for source, drawn in resources.DRAWS_ON.items():
+        assert drawn and set(drawn) <= known_names, f"{source} draws on a name that no method uses: {drawn}"
+    assert resources.parts_of(resources.FDA) == (resources.FDA,)
+    assert resources.parts_of(resources.joined({resources.MEDIC, resources.DRUGCENTRAL})) == (resources.DRUGCENTRAL, resources.MEDIC), "always in the same order, whichever way round they are asked for"
+    assert resources.joined({resources.MEDIC}) == resources.MEDIC and resources.joined(set()) == ""
+    assert resources.joined({resources.DRUGCENTRAL, "a source nobody named"}) == resources.DRUGCENTRAL and resources.joined({"a source nobody named"}) == "", "only the two sources of the list are named"
+    assert resources.DRAWS_ON == {resources.DRUGCENTRAL: (resources.FDA, resources.EMA), resources.MEDIC: (resources.FDA, resources.EMA, resources.MATRIX)}
+
+
+@pytest.mark.parametrize("source, drawn", [(resources.DRUGCENTRAL, resources.FDA), (resources.DRUGCENTRAL, resources.EMA), (resources.MEDIC, resources.FDA), (resources.MEDIC, resources.EMA), (resources.MEDIC, resources.MATRIX)])
+def test_the_answers_of_a_source_count_for_every_resource_it_draws_on(source, drawn):
+    found = ancestry.shared((drawn,), {source: 5, resources.GENEREVIEWS: 3})
+    assert found == [{"resource": drawn, "answers_from_it": 5, "answers": 8, "reads_the_list_itself": False, "drawn_through": {source: 5}}]
+
+
+def test_the_answers_of_a_source_count_for_no_resource_it_does_not_draw_on():
+    everything = set(resources.IN_THE_INPUTS) | set(resources.REGULATORY_INDICATIONS) | {resources.CPIC, resources.DDIEM, resources.GENEREVIEWS, resources.TREATABLE_ID, resources.PAPERS}
+    for source, drawn in resources.DRAWS_ON.items():
+        for name in sorted(everything - set(drawn) - {source}):
+            assert ancestry.shared((name,), {source: 5}) == [], f"{source} does not draw on {name}"
+    assert ancestry.shared((resources.MONARCH,), {resources.MEDIC: 5}) == [], "Monarch republishes the edges of MeDIC, but what a method reads of Monarch is the table of which gene causes which disease"
+
+
+def test_a_source_that_gave_no_answer_to_a_list_is_not_a_way_a_resource_reaches_it():
+    assert ancestry.shared((resources.MATRIX, resources.FDA), {resources.MEDIC: 0, resources.DRUGCENTRAL: 0, resources.GENEREVIEWS: 4}) == []
+    assert [flag["resource"] for flag in ancestry.shared((resources.MATRIX, resources.FDA), {resources.MEDIC: 0, resources.DRUGCENTRAL: 2, resources.GENEREVIEWS: 4})] == [resources.FDA]
+
+
 def test_the_answers_of_each_list_of_a_key_are_counted_by_the_list(toy):
     key, _ = toy
     assert key.block_counts(DRUG) == {"toy": 6} and key.block_counts(NUTRIENT) == {"toy": 2}
@@ -425,12 +503,39 @@ def test_a_list_that_may_not_be_read_is_refused_before_any_file_is_opened(marks,
     assert len(opened) == 2, "the key and the key that popularity is counted over"
 
 
+def test_the_new_list_is_read_with_the_groups_it_recorded_for_itself(marks, monkeypatch):
+    """The new list joins genes into disease groups itself, by the disease they share and by the complex they sit in, so its groups are read as recorded and not looked up among the groups of the older lists."""
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    (marks / "block_e_answers.csv").write_text("gene\n", encoding="utf-8")
+    seen = []
+    monkeypatch.setattr(truth, "build", lambda blocks, popularity_from=None, own_groups=(): seen.append((tuple(blocks), tuple(own_groups))))
+    score.answer_key(score.BY_NAME["first_look"])
+    assert seen == [(("block_e",), ("block_e",)), (("development", "block_b", "block_c", "block_d", "block_e"), ("block_e",))]
+
+
 def test_the_new_list_is_refused_even_after_the_freeze_until_it_has_been_built(marks, monkeypatch):
     (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
     monkeypatch.setattr(truth, "build", lambda *args, **kwargs: None)
     score.answer_key(score.BY_NAME["seen_before"])
     with pytest.raises(score.NotYet, match="block_e"):
         score.answer_key(score.BY_NAME["first_look"])
+
+
+def test_the_genes_the_new_list_leaves_out_are_the_ones_the_catalogue_and_every_older_list_name(marks, monkeypatch, tmp_path):
+    named = {"development": ["DEV2", "DEV1", "DEV1"], "block_b": ["BB1"], "block_c": ["CC1", "CC2"], "block_d": ["DD1"]}
+    lists = {name: write_list(tmp_path / f"{name}.csv", [(gene, "G", "positive_strict", D1, "x") for gene in genes]) for name, genes in named.items()}
+    monkeypatch.setattr(score, "LISTS", {**score.LISTS, **lists})
+    monkeypatch.setattr(universe, "cdg_genes", lambda: ("CDG2", "CDG1"))
+    with pytest.raises(score.NotYet):
+        score.genes_already_named()
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    assert score.genes_already_named() == {"CDG": ("CDG1", "CDG2"), "development": ("DEV1", "DEV2"), "block_b": ("BB1",), "block_c": ("CC1", "CC2"), "block_d": ("DD1",)}, "by the list that names it, sorted"
+
+
+def test_the_genes_a_list_names_are_read_from_its_gene_column_alone_once_each_and_without_blanks(tmp_path):
+    path = tmp_path / "list.csv"
+    path.write_text("gene,label,other\n B ,x,1\nA,x,2\n,x,3\n   ,x,4\nB,y,5\n", encoding="utf-8")
+    assert score._genes_of(path) == ("A", "B")
 
 
 def test_the_families_say_which_lists_each_is_made_of_and_what_popularity_is_counted_over():
@@ -636,9 +741,9 @@ def developed(tmp_path_factory):
     opened: list[tuple] = []
     real_build = truth.build
 
-    def watching(blocks, popularity_from=None):
+    def watching(blocks, popularity_from=None, own_groups=()):
         opened.append(tuple(sorted(blocks)) + tuple(sorted(popularity_from or ())))
-        return real_build(blocks, popularity_from)
+        return real_build(blocks, popularity_from, own_groups)
 
     monkeypatch.setattr(truth, "build", watching)
     report = score.run_development()

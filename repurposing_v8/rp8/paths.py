@@ -8,7 +8,8 @@ No other module of this package builds a path from `__file__` or climbs out of t
 The evaluation blocks in `inputs/truth/used_blocks/` had each been opened before this version was designed, so none of them is blind.
 Only the modules named by `MAY_READ_USED_BLOCKS` may read them, which keeps every engine, builder and page away from the answers.
 The answer list that no earlier version opened is built after the freeze and is read by nothing but the scorer, and only the modules named by `MAY_READ_BLOCK_E` may name it.
-Both lists of modules are paths relative to the package, never bare file names, so a module that happens to be called `score.py` somewhere else gets no such permission.
+The tables it is built from are read by nothing but its builder (`MAY_READ_BLOCK_E_SOURCES`), because a method that could read what the answers were made of could be fitted to them.
+All three lists of modules are paths relative to the package, never bare file names, so a module that happens to be called `score.py` somewhere else gets no such permission.
 """
 from __future__ import annotations
 
@@ -31,6 +32,8 @@ MODEL = INPUTS / "model"
 ENGINE_CACHES = INPUTS / "engine_caches"
 TRUTH = INPUTS / "truth"
 USED_BLOCKS = TRUTH / "used_blocks"
+# The tables that the answer list built after the freeze is made from. Only the module that builds it may name them, so that no method can read what the answers were made of.
+BLOCK_E_SOURCES = INPUTS / "block_e_sources"
 SAFETY = INPUTS / "safety"
 CDG_EVIDENCE = INPUTS / "cdg_evidence"
 CDG_CATALOG = INPUTS / "cdg_catalog"
@@ -52,6 +55,7 @@ BLOCK_E_ANSWERS = BENCHMARK_OUTPUTS / "block_e_answers.csv"
 # The modules of this package that may name a file of `inputs/truth/used_blocks/` or the new answer list, as paths relative to the package, enforced by `tests/test_v8_scaffold.py`.
 MAY_READ_USED_BLOCKS = ("rp8/paths.py", "rp8/benchmark/score.py")
 MAY_READ_BLOCK_E = ("rp8/paths.py", "rp8/benchmark/score.py", "rp8/benchmark/block_e.py")
+MAY_READ_BLOCK_E_SOURCES = ("rp8/paths.py", "rp8/benchmark/block_e.py")
 
 
 class NotForYou(PermissionError):

@@ -45,11 +45,12 @@ def test_only_the_paths_module_works_out_where_the_package_is():
 
 
 # The tests that name an answer list because what they check is the guard around it, the inputs, or the benchmark itself. Named by path: a file that merely shares a name gets no permission.
-TESTS_THAT_NAME_A_LIST = ("tests/test_v8_scaffold.py", "tests/test_v8_inputs.py", "tests/test_v8_known_and_borrowed.py", "tests/test_v8_benchmark.py")
-# The names that only the modules of `paths.MAY_READ_*` may use: the lists opened in earlier versions, and the list that no earlier version opened.
+TESTS_THAT_NAME_A_LIST = ("tests/test_v8_scaffold.py", "tests/test_v8_inputs.py", "tests/test_v8_known_and_borrowed.py", "tests/test_v8_benchmark.py", "tests/test_v8_block_e.py")
+# The names that only the modules of `paths.MAY_READ_*` may use: the lists opened in earlier versions, the list that no earlier version opened, and the tables that list is made from.
 RESTRICTED = (
     (("used_blocks", "block_c", "block_d"), paths.MAY_READ_USED_BLOCKS, ("USED_BLOCKS",)),
     (("block_e_answers",), paths.MAY_READ_BLOCK_E, ("BLOCK_E_ANSWERS",)),
+    (("block_e_sources",), paths.MAY_READ_BLOCK_E_SOURCES, ("BLOCK_E_SOURCES",)),
 )
 
 
@@ -61,6 +62,7 @@ def test_only_the_scorer_may_name_an_answer_list_that_has_been_opened_or_is_not_
     """
     assert paths.MAY_READ_USED_BLOCKS == ("rp8/paths.py", "rp8/benchmark/score.py")
     assert paths.MAY_READ_BLOCK_E == ("rp8/paths.py", "rp8/benchmark/score.py", "rp8/benchmark/block_e.py")
+    assert paths.MAY_READ_BLOCK_E_SOURCES == ("rp8/paths.py", "rp8/benchmark/block_e.py"), "what the answers were made of is read by the builder alone, and the scorer reads the answers and not their sources"
     for path in python_files():
         relative = path.relative_to(PACKAGE).as_posix()
         tree = ast.parse(path.read_text(encoding="utf-8"))
@@ -80,7 +82,7 @@ def test_only_the_scorer_may_name_an_answer_list_that_has_been_opened_or_is_not_
 def test_a_file_that_shares_the_name_of_the_scorer_gets_no_permission():
     """The test above reads the permission as a path. This is the case the version before it would have let through."""
     assert "rp8/engines/score.py" not in paths.MAY_READ_USED_BLOCKS and "rp8/pages/paths.py" not in paths.MAY_READ_USED_BLOCKS
-    assert all("/" in name for name in paths.MAY_READ_USED_BLOCKS + paths.MAY_READ_BLOCK_E), "a bare file name would be matched by any module of that name"
+    assert all("/" in name for name in paths.MAY_READ_USED_BLOCKS + paths.MAY_READ_BLOCK_E + paths.MAY_READ_BLOCK_E_SOURCES), "a bare file name would be matched by any module of that name"
 
 
 def test_the_guard_refuses_a_block_that_has_been_opened():

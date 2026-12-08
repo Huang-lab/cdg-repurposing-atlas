@@ -7,6 +7,7 @@ so a good score on that list proves less than it seems to, and the benchmark pri
 
 Two vocabularies live here. `IN_THE_INPUTS` names the resources that were copied into `inputs/`, with the name the manifest of the inputs gives each one, and a test holds the two together.
 The rest name where the answers of a list came from, which the lists record row by row in a free-text `source` column; `of_source` reads that column and no more.
+The list built after the freeze records its sources by name instead, and says what each of them draws on (`DRAWS_ON`), because a method can share a resource with a source without ever naming it.
 """
 from __future__ import annotations
 
@@ -70,6 +71,21 @@ UNKNOWN = "a source that is not recognised"
 # with every list of regulatory approvals, which is what `benchmark/ancestry.py` counts. A method that reads such a model names these among its inputs.
 REGULATORY_INDICATIONS = (FDA, EMA)
 
+# The two sources the list that no earlier version opened is made of (`benchmark/block_e.py`). Each records, for a drug, the diseases it is approved for. The list names the source of an answer by these names,
+# and an answer that both support by both, in the order of `ANSWER_SOURCES` and joined by `JOINED`, so that the list can say which source an answer came from and the flags still find what each source draws on.
+DRUGCENTRAL = "DrugCentral"
+MEDIC = "MeDIC"
+ANSWER_SOURCES = (DRUGCENTRAL, MEDIC)
+JOINED = " + "
+
+# What each of them draws on, in the names that the methods use for their inputs. A method does not have to name DrugCentral or MeDIC to share a resource with the list: the indications of DrugCentral count only
+# where the drug has an approval of the FDA, the EMA or the PMDA, and MeDIC was extracted from the labels of the FDA, the EMA, the PMDA and the CDSCO, with the drug and disease lists of Every Cure as an input.
+# The Monarch knowledge graph republishes the edges of MeDIC, but what a method of this package reads of Monarch is the table of which gene causes which disease, which is not that.
+DRAWS_ON = {
+    DRUGCENTRAL: (FDA, EMA),
+    MEDIC: (FDA, EMA, MATRIX),
+}
+
 # The lists that a method may read, as resources in their own right: a method that reads the answers of a list shares everything with it.
 THE_DEVELOPMENT_LIST = "the development list"
 BLOCK_B = "block B"
@@ -104,3 +120,13 @@ def of_source(source: str) -> str:
         if text.startswith(start):
             return name
     return UNKNOWN
+
+
+def joined(sources: set[str] | frozenset[str]) -> str:
+    """The name for an answer that these of the two sources of the new list support: always in the same order, and nothing where none does."""
+    return JOINED.join(name for name in ANSWER_SOURCES if name in sources)
+
+
+def parts_of(resource: str) -> tuple[str, ...]:
+    """The resources a recorded name stands for: itself, or each of the sources an answer was taken from when it was taken from both."""
+    return tuple(resource.split(JOINED))

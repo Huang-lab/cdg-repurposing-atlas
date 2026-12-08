@@ -157,16 +157,21 @@ def _resolve(row: dict, keys: dict) -> tuple[str | None, str | None]:
     return None, None
 
 
-def build(blocks: dict[str, Path], popularity_from: dict[str, Path] | None = None) -> Key:
+def build(blocks: dict[str, Path], popularity_from: dict[str, Path] | None = None, own_groups: tuple[str, ...] = ()) -> Key:
     """One answer key from however many lists, each named so that every result can say which list it came from.
 
     `popularity_from` names the lists that popularity is counted over. It defaults to the lists the answers come from. A new list passes the older lists as well,
     so that an answer is tiered by how often the same treatment was used anywhere, and not only by how often the new list happens to use it.
+    `own_groups` names the lists that record the disease group of each row themselves, and are read with those groups and not with the ones this package knows. The older lists
+    leave it to the package, which brings genes that share a complex into one group; the new list does that when it is built, for the genes of its own, and a gene that sits in a complex
+    would otherwise have a group of its own here, and split a disease that two such genes cause.
     """
     keys = {library.DRUG: library.key_of_entry(library.DRUG), library.NUTRIENT: library.key_of_entry(library.NUTRIENT)}
     groups = known.group_of_gene()
 
     def group_of(row: dict) -> str:
+        if row["block"] in own_groups:
+            return row.get("cluster_id") or row["gene"]
         return groups.get(row["gene"], row.get("cluster_id") or row["gene"])
 
     # Which disease groups use each item, so that a treatment particular to one disease can be told from one that many diseases use.

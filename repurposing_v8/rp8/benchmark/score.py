@@ -20,6 +20,7 @@ frozen. The first two are upper limits and none of them is blind; only the third
 """
 from __future__ import annotations
 
+import csv
 import datetime as dt
 import json
 import os
@@ -28,7 +29,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from .. import inputs, io, known, library, nominate, order, paths, resources
+from .. import inputs, io, known, library, nominate, order, paths, resources, universe
 from . import ancestry, cdg_check, freeze, measure, truth
 from . import estimators as est
 
@@ -116,6 +117,21 @@ def _require_readable(names: tuple[str, ...]) -> None:
         )
 
 
+def _genes_of(path) -> tuple[str, ...]:
+    """The genes a list names, sorted and once each. Nothing else of the list is read."""
+    with open(path, newline="", encoding="utf-8") as handle:
+        return tuple(sorted({row["gene"].strip() for row in csv.DictReader(handle) if row.get("gene", "").strip()}))
+
+
+def genes_already_named() -> dict[str, tuple[str, ...]]:
+    """Every gene that the catalogue of CDG genes or any list of an earlier version names, by the list that names it, which is what the list built after the freeze leaves out.
+
+    The builder of that list may not name the lists that were opened, so it asks here. It is refused before the freeze, like every other way to read them.
+    """
+    _require_readable((DEVELOPMENT, *SEEN_BEFORE))
+    return {"CDG": tuple(sorted(set(universe.cdg_genes()))), **{name: _genes_of(LISTS[name]) for name in (DEVELOPMENT, *SEEN_BEFORE)}}
+
+
 def answer_key(family: Family) -> tuple[truth.Key, truth.Key]:
     """The key of one family of lists, and the key that popularity is counted over, which for a newer family includes the older lists.
 
@@ -124,8 +140,8 @@ def answer_key(family: Family) -> tuple[truth.Key, truth.Key]:
     names = tuple(dict.fromkeys(family.lists + family.popularity_over))
     _require_readable(names)
     popularity_from = {name: LISTS[name] for name in family.popularity_over}
-    key = truth.build({name: LISTS[name] for name in family.lists}, popularity_from=popularity_from)
-    popularity = truth.build(popularity_from)
+    key = truth.build({name: LISTS[name] for name in family.lists}, popularity_from=popularity_from, own_groups=(FIRST_LOOK,))
+    popularity = truth.build(popularity_from, own_groups=(FIRST_LOOK,))
     return key, popularity
 
 
@@ -390,4 +406,4 @@ def run() -> dict:
 
 
 __all__ = ["DEVELOPMENT", "SEEN_BEFORE", "FIRST_LOOK", "LISTS", "FAMILIES", "BY_NAME", "FIRST_LOOK_FLOOR", "Family", "NotYet", "readable_now", "answer_key", "leads_for",
-           "floor_of", "measure_family", "run_development", "refusal_reason", "everything", "scorecard_rows", "kind_rows", "run"]
+           "floor_of", "measure_family", "run_development", "refusal_reason", "everything", "scorecard_rows", "kind_rows", "run", "genes_already_named"]
