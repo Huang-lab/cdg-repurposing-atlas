@@ -118,6 +118,35 @@ def test_a_list_that_records_its_own_groups_but_none_for_a_row_has_that_gene_as_
     assert truth.build({"own": path}).groups(DRUG) == ("OLD-A1",)
 
 
+def test_a_row_that_a_caller_names_as_not_a_row_of_its_list_is_left_out_by_its_identifier_and_no_other_row_is(tmp_path):
+    path = write_list(tmp_path / "toy.csv", TOY_ROWS)
+    whole = truth.build({"toy": path})
+    without = truth.build({"toy": path}, not_rows={"toy": {"T3": "a made-up reason"}})     # T3 is the row of TOYA2
+    assert whole.genes(DRUG) == ("TOYA1", "TOYA2", "TOYB1", "TOYC1", "TOYD1")
+    assert without.genes(DRUG) == ("TOYA1", "TOYB1", "TOYC1", "TOYD1") and len(without.answers) == len(whole.answers) - 1
+    other = write_list(tmp_path / "other.csv", [("OTHER1", "H1", "positive_strict", D2, "x"), ("OTHER2", "H2", "positive_strict", D2, "x"), ("OTHER3", "H3", "positive_strict", D3, "x")])
+    both = truth.build({"toy": path, "other": other}, not_rows={"toy": {"T3": "a made-up reason"}})
+    assert "OTHER3" in both.genes(DRUG) and "TOYA2" not in both.genes(DRUG), "the same identifier in another list is another row, and it is read"
+    assert truth.build({"toy": path}, not_rows={"another list": {"T3": "x"}}).genes(DRUG) == whole.genes(DRUG), "a row named for a list that is not being read is nothing to leave out"
+
+
+def test_a_row_that_is_left_out_is_left_out_of_popularity_as_well(tmp_path):
+    """Two diseases use one drug, so it is a shared answer, and when one of the two rows is not a row the other disease is the only one that uses it."""
+    path = write_list(tmp_path / "toy.csv", [("TOYA1", "G1", "positive_strict", D1, "x"), ("TOYB1", "G2", "positive_strict", D1, "x")])
+    assert {a.gene: a.groups_using_it for a in truth.build({"toy": path}).treatments(DRUG)} == {"TOYA1": 2, "TOYB1": 2}
+    left_out = truth.build({"toy": path}, not_rows={"toy": {"T2": "a made-up reason"}})
+    assert {a.gene: (a.groups_using_it, a.shared) for a in left_out.treatments(DRUG)} == {"TOYA1": (1, False)}
+    over_older = truth.build({"toy": path}, popularity_from={"toy": path}, not_rows={"toy": {"T2": "x"}})
+    assert {a.gene: a.groups_using_it for a in over_older.treatments(DRUG)} == {"TOYA1": 1}
+
+
+def test_a_row_named_as_not_a_row_that_is_not_in_the_list_stops_the_reading_and_says_which(tmp_path):
+    """An exception written for one file must not linger when the file is another: it would leave out nothing and say nothing."""
+    path = write_list(tmp_path / "toy.csv", TOY_ROWS)
+    with pytest.raises(ValueError, match=r"toy\.csv.*T99"):
+        truth.build({"toy": path}, not_rows={"toy": {"T3": "x", "T99": "y"}})
+
+
 def test_where_each_answer_came_from_is_read_from_the_source_the_list_recorded(toy):
     key, _ = toy
     assert key.resource_counts(DRUG) == {resources.CHEMBL: 1, resources.DDIEM: 1, resources.GENEREVIEWS: 4}
@@ -526,7 +555,7 @@ def test_the_new_list_is_read_with_the_groups_it_recorded_for_itself(marks, monk
     (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
     (marks / "block_e_answers.csv").write_text("gene\n", encoding="utf-8")
     seen = []
-    monkeypatch.setattr(truth, "build", lambda blocks, popularity_from=None, own_groups=(): seen.append((tuple(blocks), tuple(own_groups))))
+    monkeypatch.setattr(truth, "build", lambda blocks, popularity_from=None, own_groups=(), not_rows=None: seen.append((tuple(blocks), tuple(own_groups))))
     score.answer_key(score.BY_NAME["first_look"])
     assert seen == [(("block_e",), ("block_e",)), (("development", "block_b", "block_c", "block_d", "block_e"), ("block_e",))]
 
@@ -554,6 +583,39 @@ def test_the_genes_a_list_names_are_read_from_its_gene_column_alone_once_each_an
     path = tmp_path / "list.csv"
     path.write_text("gene,label,other\n B ,x,1\nA,x,2\n,x,3\n   ,x,4\nB,y,5\n", encoding="utf-8")
     assert score._genes_of(path) == ("A", "B")
+
+
+def test_the_genes_a_list_names_leave_out_the_rows_that_are_not_rows_of_it(tmp_path):
+    path = tmp_path / "list.csv"
+    path.write_text("truth_id,gene\nT1,A\nT2,and\nT3,B\nT4,and\n", encoding="utf-8")
+    assert score._genes_of(path, ("T2",)) == ("A", "B", "and"), "the other row of the same word is a row of the list and is read"
+    assert score._genes_of(path, ("T2", "T4")) == ("A", "B")
+
+
+def test_the_rows_that_are_not_rows_are_left_out_of_the_key_and_of_the_genes_every_older_list_names(marks, monkeypatch, tmp_path):
+    lists = {name: write_list(tmp_path / f"{name}.csv", [(gene, "G", "positive_strict", D1, "x") for gene in genes])
+             for name, genes in {"development": ["DEV1"], "block_b": ["BB1"], "block_c": ["CC1"], "block_d": ["DD1", "and", "DD2"]}.items()}
+    monkeypatch.setattr(score, "LISTS", {**score.LISTS, **lists})
+    monkeypatch.setattr(score, "NOT_A_ROW", {"block_d": {"T2": "its gene cell is not a gene"}})
+    monkeypatch.setattr(universe, "cdg_genes", lambda: ())
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    assert score.genes_already_named()["block_d"] == ("DD1", "DD2")
+    key, popularity = score.answer_key(score.BY_NAME["seen_before"])
+    assert "and" not in key.genes(DRUG) and "and" not in popularity.genes(DRUG) and {"DD1", "DD2", "BB1", "CC1"} <= set(key.genes(DRUG))
+
+
+def test_the_one_row_of_a_list_that_is_not_a_row_of_it_is_named_with_its_reason_and_it_is_the_row_the_reason_says():
+    assert set(score.NOT_A_ROW) == {"block_d"} and set(score.NOT_A_ROW["block_d"]) == {"T5D_0007"}
+    assert "and" in score.NOT_A_ROW["block_d"]["T5D_0007"] and "not a gene" in score.NOT_A_ROW["block_d"]["T5D_0007"]
+    with open(score.LISTS["block_d"], newline="", encoding="utf-8") as handle:
+        rows = list(csv.DictReader(handle))
+    named = [row for row in rows if row["truth_id"] == "T5D_0007"]
+    assert len(named) == 1 and named[0]["gene"] == "and", "the file is as version 7 had it, and the row the reason names is in it"
+    assert named[0]["intervention"] == "leucine" and "DIAMOND-BLACKFAN" in named[0]["disorder"], "it is the row of leucine for Diamond-Blackfan anaemia, which is how the protocol describes it"
+    others = [row["gene"] for row in rows if row["cluster_id"] == named[0]["cluster_id"] and row["truth_id"] != "T5D_0007"]
+    assert len(others) >= 2 and "RPS19" in others, "and the genes of that disorder have rows of their own, which is what the reason says, so the disease is still in the list"
+    assert [row["gene"] for row in rows].count("and") == 1, "and no other row has that word for a gene"
+    assert len({row["gene"] for row in rows if row["truth_id"] != "T5D_0007"}) == 24, "so the list has 24 genes and not 25, which is what the protocol says"
 
 
 def test_the_families_say_which_lists_each_is_made_of_and_what_popularity_is_counted_over():
@@ -759,9 +821,9 @@ def developed(tmp_path_factory):
     opened: list[tuple] = []
     real_build = truth.build
 
-    def watching(blocks, popularity_from=None, own_groups=()):
+    def watching(blocks, popularity_from=None, own_groups=(), not_rows=None):
         opened.append(tuple(sorted(blocks)) + tuple(sorted(popularity_from or ())))
-        return real_build(blocks, popularity_from, own_groups)
+        return real_build(blocks, popularity_from, own_groups, not_rows)
 
     monkeypatch.setattr(truth, "build", watching)
     report = score.run_development()

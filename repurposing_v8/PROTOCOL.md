@@ -35,6 +35,12 @@ That figure was version 6's.
 Version 8 does not state a share in this document.
 It states each answer's popularity, and the pages show the measured shares.
 
+One defect of an answer key that version 7 carried is also corrected, and it is a deviation from version 7 that is said here.
+One row of block D, `T5D_0007` (leucine for Diamond-Blackfan anaemia), has the word "and" in its gene cell, which is not a gene.
+It is left out when the list is read, by its identifier, and the file is as version 7 had it.
+Block D then has 24 genes and not 25, and no method is counted as missing a gene that was never one.
+Version 7's published figures carry the row, and its known defects now say so.
+
 ## 1. What is being tested
 
 The same function that builds a gene page.

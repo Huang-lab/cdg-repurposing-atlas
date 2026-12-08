@@ -103,6 +103,17 @@ def test_the_protocol_says_that_one_printout_of_the_rehearsal_went_further_than_
     assert "No pair of a gene and a drug was printed, opened or read, by a person or by an agent." in PROTOCOL
 
 
+def test_the_protocol_names_the_row_that_is_left_out_of_a_list_and_says_why_and_that_the_file_is_as_version_7_had_it():
+    left_out = [identifier for rows in score.NOT_A_ROW.values() for identifier in rows]
+    assert left_out, "a row is left out"
+    for identifier in left_out:
+        assert f"`{identifier}`" in PROTOCOL
+    assert '`T5D_0007` (leucine for Diamond-Blackfan anaemia), has the word "and" in its gene cell, which is not a gene' in PROTOCOL
+    assert "It is left out when the list is read, by its identifier, and the file is as version 7 had it." in PROTOCOL
+    assert "Block D then has 24 genes and not 25, and no method is counted as missing a gene that was never one." in PROTOCOL
+    assert "Version 7's published figures carry the row, and its known defects now say so." in PROTOCOL
+
+
 def test_the_protocol_has_the_sections_every_reader_looks_for():
     headings = [line for line in PROTOCOL.splitlines() if line.startswith("## ")]
     for needed in ("What is different from version 7", "What is being tested", "What is measured", "What it is compared with", "What is frozen, and when", "Amendments", "What this cannot tell anyone"):

@@ -248,3 +248,18 @@ Each is listed with what it touched.
 No score, no rank, no row of either table of leads, no figure in the registered test and no file named by the freeze record changed.
 The report card table changed only by four columns appended to it.
 The new tests are in `tests/test_v7_audit.py`.
+
+## Notes added on 8 December 2026, while building version 8: faults in the answer keys that were found after the score was taken
+
+These are notes, and not changes.
+No score, no rank, no figure, no table and no file named by the freeze record of this release changed, and nothing here was scored again.
+Version 8 reads the answer keys differently where it says so in its own protocol, and the differences are listed here so that a reader of this release can see what they are.
+
+1. One row of block D has the word "and" where a gene should be.
+   The row is `T5D_0007`, leucine for Diamond-Blackfan anaemia, and the ten genes of that disorder have rows of their own.
+   How the word came to be in the gene cell was not looked into.
+   Version 7 read it as a gene, so the nutrient track of the score tested 183 genes, and one of them was that word.
+   No method and no list could have found a treatment for it: no method proposes anything for a word, and leucine is used by three disease groups in the keys while the twelfth most used treatment is used by six.
+   So no count of genes with a known treatment in the first ten is changed by it, and every share of genes taken over the 183 is lower than it would have been over the 182, by about half of one percent of itself.
+   The file of block D is left as it was, because the inputs manifest that the freeze record names holds its hash.
+   Version 8 leaves the row out when it reads the list, by its identifier, and says so in its protocol, so that block D has 24 genes there and not 25.

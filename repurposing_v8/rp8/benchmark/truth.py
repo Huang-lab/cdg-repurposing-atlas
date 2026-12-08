@@ -3,6 +3,7 @@
 
 Lists of what is used for a genetic disease were built at different times, under different conventions, and version 6 scored them as they came.
 Three consequences followed, and all three are repaired here, on the label side only: no row is added, no row is removed, and nothing is decided by looking at what a method said.
+The one exception is a row that a caller names, by its identifier and with the reason, as not being a row of its list (`not_rows`); the files are never changed.
 
 **One item key.** The lists name a treatment by a catalogue identifier, and the same treatment appears under several. Reading every row through the same item key the methods use
 is what makes "the method ranked 3,232 things and the answer key names one of them" a sentence about one scale instead of two.
@@ -22,6 +23,7 @@ from __future__ import annotations
 
 import csv
 from collections import defaultdict
+from collections.abc import Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -140,12 +142,19 @@ def _says(label: str) -> str:
     return "other"
 
 
-def _rows(blocks: dict[str, Path]) -> list[dict]:
+def _rows(blocks: dict[str, Path], not_rows: Mapping[str, Mapping[str, str]] | None = None) -> list[dict]:
     raw: list[dict] = []
     for name, path in sorted(blocks.items()):
+        left_out = (not_rows or {}).get(name, {})
+        found: set[str] = set()
         with open(path, newline="", encoding="utf-8") as handle:
             for row in csv.DictReader(handle):
+                if row.get("truth_id") in left_out:
+                    found.add(row["truth_id"])
+                    continue
                 raw.append({**row, "block": name})
+        if found != set(left_out):
+            raise ValueError(f"{path.name}: {sorted(set(left_out) - found)} named as not a row of the list is not in it, so this is not the file that the exception was written for")
     return raw
 
 
@@ -157,7 +166,7 @@ def _resolve(row: dict, keys: dict) -> tuple[str | None, str | None]:
     return None, None
 
 
-def build(blocks: dict[str, Path], popularity_from: dict[str, Path] | None = None, own_groups: tuple[str, ...] = ()) -> Key:
+def build(blocks: dict[str, Path], popularity_from: dict[str, Path] | None = None, own_groups: tuple[str, ...] = (), not_rows: Mapping[str, Mapping[str, str]] | None = None) -> Key:
     """One answer key from however many lists, each named so that every result can say which list it came from.
 
     `popularity_from` names the lists that popularity is counted over. It defaults to the lists the answers come from. A new list passes the older lists as well,
@@ -165,6 +174,8 @@ def build(blocks: dict[str, Path], popularity_from: dict[str, Path] | None = Non
     `own_groups` names the lists that record the disease group of each row themselves, and are read with those groups and not with the ones this package knows. The older lists
     leave it to the package, which brings genes that share a complex into one group; the new list does that when it is built, for the genes of its own, and a gene that sits in a complex
     would otherwise have a group of its own here, and split a disease that two such genes cause.
+    `not_rows` names, by list and by identifier, the rows that are not rows of it, each with the reason. They are left out wherever the list is read, popularity included, and a row that is named
+    and is not in the file stops the reading, so that an exception written for one file cannot outlive it.
     """
     keys = {library.DRUG: library.key_of_entry(library.DRUG), library.NUTRIENT: library.key_of_entry(library.NUTRIENT)}
     groups = known.group_of_gene()
@@ -176,13 +187,13 @@ def build(blocks: dict[str, Path], popularity_from: dict[str, Path] | None = Non
 
     # Which disease groups use each item, so that a treatment particular to one disease can be told from one that many diseases use.
     used_by: dict[str, set[str]] = defaultdict(set)
-    for row in _rows(popularity_from if popularity_from is not None else blocks):
+    for row in _rows(popularity_from if popularity_from is not None else blocks, not_rows):
         track, item = _resolve(row, keys)
         if track is not None and _says(row["label"]) == "known_treatment":
             used_by[item].add(group_of(row))
 
     seen: dict[tuple[str, str], dict] = {}
-    for row in _rows(blocks):
+    for row in _rows(blocks, not_rows):
         track, item = _resolve(row, keys)
         gene = row["gene"]
         says = _says(row["label"])

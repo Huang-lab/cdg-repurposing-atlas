@@ -45,6 +45,11 @@ LISTS = {
     "block_d": paths.USED_BLOCKS / "block_d.csv",
     FIRST_LOOK: paths.BLOCK_E_ANSWERS,
 }
+# A row that sits in a list and is not a row of it, left out whenever the list is read, by its identifier and with the reason. The files are as version 7 had them.
+# This is a deviation from version 7, and the protocol and the known defects of version 7 say so.
+NOT_A_ROW = {
+    "block_d": {"T5D_0007": "its gene cell holds the word \"and\", which is not a gene; the genes of that disorder have rows of their own"},
+}
 HOW_EACH_LIST_WAS_USED = {
     DEVELOPMENT: "used to build the methods",
     "block_b": "used to judge the fixes between versions",
@@ -119,10 +124,10 @@ def _require_readable(names: tuple[str, ...]) -> None:
         )
 
 
-def _genes_of(path) -> tuple[str, ...]:
-    """The genes a list names, sorted and once each. Nothing else of the list is read."""
+def _genes_of(path, left_out=()) -> tuple[str, ...]:
+    """The genes a list names, sorted and once each, without the rows that are not rows of it. Nothing else of the list is read."""
     with open(path, newline="", encoding="utf-8") as handle:
-        return tuple(sorted({row["gene"].strip() for row in csv.DictReader(handle) if row.get("gene", "").strip()}))
+        return tuple(sorted({row["gene"].strip() for row in csv.DictReader(handle) if row.get("gene", "").strip() and row.get("truth_id") not in left_out}))
 
 
 def genes_already_named() -> dict[str, tuple[str, ...]]:
@@ -131,7 +136,7 @@ def genes_already_named() -> dict[str, tuple[str, ...]]:
     The builder of that list may not name the lists that were opened, so it asks here. It is refused before the freeze, like every other way to read them.
     """
     _require_readable((DEVELOPMENT, *SEEN_BEFORE))
-    return {"CDG": tuple(sorted(set(universe.cdg_genes()))), **{name: _genes_of(LISTS[name]) for name in (DEVELOPMENT, *SEEN_BEFORE)}}
+    return {"CDG": tuple(sorted(set(universe.cdg_genes()))), **{name: _genes_of(LISTS[name], NOT_A_ROW.get(name, {})) for name in (DEVELOPMENT, *SEEN_BEFORE)}}
 
 
 def answer_key(family: Family) -> tuple[truth.Key, truth.Key]:
@@ -142,8 +147,8 @@ def answer_key(family: Family) -> tuple[truth.Key, truth.Key]:
     names = tuple(dict.fromkeys(family.lists + family.popularity_over))
     _require_readable(names)
     popularity_from = {name: LISTS[name] for name in family.popularity_over}
-    key = truth.build({name: LISTS[name] for name in family.lists}, popularity_from=popularity_from, own_groups=(FIRST_LOOK,))
-    popularity = truth.build(popularity_from, own_groups=(FIRST_LOOK,))
+    key = truth.build({name: LISTS[name] for name in family.lists}, popularity_from=popularity_from, own_groups=(FIRST_LOOK,), not_rows=NOT_A_ROW)
+    popularity = truth.build(popularity_from, own_groups=(FIRST_LOOK,), not_rows=NOT_A_ROW)
     return key, popularity
 
 
