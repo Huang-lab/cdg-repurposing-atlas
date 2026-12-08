@@ -1,0 +1,128 @@
+"""The protocol says what the code does.
+
+The protocol is written before the score and frozen with the code, so a constant that is changed in one and not in the other would be a registered rule that is not the rule that was run.
+These tests read the protocol as text and hold every constant of the standard in it to the value the code has, and hold its form to the project's rules for a long document.
+"""
+from __future__ import annotations
+
+import re
+
+import pytest
+
+from rp8 import inputs, paths
+from rp8.benchmark import block_e, freeze, score
+from rp8.benchmark import estimators as est
+
+PROTOCOL = (paths.PACKAGE / "PROTOCOL.md").read_text(encoding="utf-8")
+WORDS = {3: "three", 5: "five", 7: "seven", 10: "ten"}
+
+
+def sentences_of(text: str) -> list[tuple[int, str]]:
+    """The lines that are prose: not headings, not table rows, not blank, and without the marker of a numbered list."""
+    return [(number, re.sub(r"^\s*\d+\. ", "", line)) for number, line in enumerate(text.splitlines(), 1) if line.strip() and not line.startswith(("#", "|", "```"))]
+
+
+def test_the_protocol_states_the_draws_the_seed_and_where_a_figure_is_too_few_to_tell():
+    assert f"{est.DRAWS:,} draws, seed {est.SEED}" in PROTOCOL
+    assert f"fewer than {est.ENOUGH_LEADS} leads, or from fewer than {est.ENOUGH_GROUPS} disease groups" in PROTOCOL
+
+
+def test_the_protocol_states_how_many_leads_are_looked_at_and_how_many_slots_are_swapped():
+    top, swapped = WORDS[est.TOP], WORDS[est.SLOT_SWAP_K]
+    assert f"first {top} leads" in PROTOCOL and f"first {top} is compared" in PROTOCOL
+    assert f"first {WORDS[est.TOP - est.SLOT_SWAP_K]} plus the method's first {swapped} leads" in PROTOCOL
+
+
+def test_the_protocol_states_the_rule_of_three_and_the_power_of_the_smallest_gap():
+    assert f"{est.NO_HIT_UPPER_BOUND:g} divided by the number of leads" in PROTOCOL and "rule of three" in PROTOCOL
+    assert round(est.Z_ALPHA, 2) == 1.96 and round(est.Z_POWER, 2) == 0.84, "two-sided 5% and 80% power"
+    assert "80% power at the 5% level" in PROTOCOL
+
+
+def test_the_protocol_names_every_tier_and_every_label_in_the_words_the_code_uses():
+    for tier in est.TIERS:
+        assert f"**{tier}**" in PROTOCOL, tier
+    for label in est.LABELS:
+        assert f"**{label}**" in PROTOCOL, label
+
+
+def test_the_protocol_states_the_floor_of_the_unopened_list_as_the_scorer_has_it():
+    floor = score.FIRST_LOOK_FLOOR
+    assert f"{floor['genes']} genes in at least {floor['groups']} disease groups" in PROTOCOL
+
+
+def test_the_protocol_names_the_file_of_the_order_and_the_module_of_the_freeze():
+    assert paths.KINDS_ORDER.relative_to(paths.PACKAGE).as_posix() in PROTOCOL
+    assert freeze.__name__.replace("rp8.", "rp8/").replace(".", "/") + ".py" in PROTOCOL
+
+
+def test_the_protocol_says_that_the_standard_was_written_after_version_7s_result_and_before_anything_here_was_scored():
+    assert "written after version 7's result was known" in PROTOCOL
+    assert "registered, in this document, before anything in version 8 was scored" in PROTOCOL
+
+
+def test_the_protocol_has_the_sections_every_reader_looks_for():
+    headings = [line for line in PROTOCOL.splitlines() if line.startswith("## ")]
+    for needed in ("What is different from version 7", "What is being tested", "What is measured", "What it is compared with", "What is frozen, and when", "Amendments", "What this cannot tell anyone"):
+        assert any(needed in heading for heading in headings), needed
+
+
+def test_every_line_of_the_protocol_is_one_sentence_or_less():
+    """Each full sentence on its own line, so that a change to one sentence shows as a change to one line."""
+    crowded = [(number, line[:80]) for number, line in sentences_of(PROTOCOL) if re.search(r"[.!?][\")*]* +[A-Z]", line)]
+    assert not crowded, crowded
+
+
+def test_the_protocol_uses_the_plain_dash_and_not_the_long_one():
+    assert "—" not in PROTOCOL
+
+
+@pytest.mark.parametrize("phrase", ["not blind", "possible leakage", "upper limit", "cannot be tested"])
+def test_the_protocol_keeps_the_phrases_that_the_pages_and_the_cards_repeat(phrase):
+    assert phrase in PROTOCOL
+
+
+def listed(items, joiner: str) -> str:
+    """A list as the protocol writes it: a, b and c."""
+    items = list(items)
+    return f"{', '.join(items[:-1])} {joiner} {items[-1]}"
+
+
+def test_the_protocol_states_what_a_treatment_is_as_the_builder_has_it():
+    assert f"an approval of {listed((f'the {name}' for name in block_e.APPROVED_BY), 'or')}" in PROTOCOL
+    assert f"`{block_e.INDICATION}`" in PROTOCOL and f"`{block_e.TREATS.removeprefix('biolink:')}`" in PROTOCOL
+    assert f"reliability of the pair {block_e.RELIABLE} and no flag" in PROTOCOL
+    assert f"coded in {' or '.join(prefix.removesuffix(':') for prefix in block_e.DISEASE_PREFIXES)}, with the reliability" in PROTOCOL
+
+
+def test_the_protocol_names_every_class_that_treats_a_symptom_and_no_other():
+    assert f"an ATC class among {listed(block_e.SYMPTOMATIC_ATC, 'and')}" in PROTOCOL
+    for code in re.findall(r"\b[A-Z]\d{2}\b", PROTOCOL.split("an ATC class among", 1)[1].split("\n", 1)[0]):
+        assert code in block_e.SYMPTOMATIC_ATC, code
+
+
+def test_the_protocol_states_the_associations_that_make_a_gene_causal_and_the_most_genes_a_disease_may_have():
+    plain, loss, gain = block_e.CAUSAL_ASSOCIATIONS
+    stem = plain.removesuffix(" in")
+    assert loss == f"{stem} (loss of function) in" and gain == f"{stem} (gain of function) in"
+    assert f'"{plain}"' in PROTOCOL and '"(loss of function)"' in PROTOCOL and '"(gain of function)"' in PROTOCOL
+    assert f"more than {WORDS[block_e.MOST_GENES_IN_A_DISEASE]} causal genes" in PROTOCOL
+
+
+def test_the_protocol_names_the_group_the_label_the_report_and_the_module_of_the_unopened_list():
+    assert f"`{block_e.GROUP_PREFIX}`" in PROTOCOL and f"`{block_e.LABEL}`" in PROTOCOL and f"`{block_e.REPORT_NAME}`" in PROTOCOL
+    assert block_e.__name__.replace("rp8.", "rp8/").replace(".", "/") + ".py" in PROTOCOL
+    assert paths.BLOCK_E_SOURCES.relative_to(paths.PACKAGE).as_posix() + "/" in PROTOCOL
+
+
+def test_the_protocol_names_the_release_of_every_source_the_unopened_list_is_made_from_in_the_sentence_that_names_the_source():
+    prefix = paths.BLOCK_E_SOURCES.relative_to(paths.INPUTS).as_posix() + "/"
+    pinned: dict[str, set[str]] = {}
+    for entry in inputs.manifest()["files"]:
+        if entry["path"].startswith(prefix):
+            name = entry["upstream"]["source"].replace(",", " ").split()[0]
+            pinned.setdefault(name, set()).update(re.findall(r"\d{4}-\d{2}-\d{2}|\d+\.\d+\.\d+|database version \d+", entry["upstream"]["release"]))
+    assert set(pinned) == {"DrugCentral", "MeDIC", "Orphadata", "MONDO", "HGNC"}
+    for name, pins in pinned.items():
+        assert pins, name
+        assert any(name in line and all(pin in line for pin in pins) for line in PROTOCOL.splitlines()), (name, sorted(pins))
