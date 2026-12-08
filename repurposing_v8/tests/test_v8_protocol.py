@@ -61,6 +61,30 @@ def test_the_protocol_says_that_the_standard_was_written_after_version_7s_result
     assert "registered, in this document, before anything in version 8 was scored" in PROTOCOL
 
 
+HEADINGS = {int(number): title for number, title in re.findall(r"^## (\d+)\. (.+)$", PROTOCOL, flags=re.MULTILINE)}
+# What each reference to a section of the protocol is about, by a phrase of its sentence, and a word of the title of the section that says it.
+WHAT_THE_REFERENCE_IS_ABOUT = {
+    "read by the scorer and by the table builder alike": "ordered",
+    "The label comes from the range of the lift": "range",
+}
+
+
+def test_every_reference_to_a_section_of_the_protocol_goes_to_the_section_that_says_what_it_points_to():
+    """The protocol cannot be corrected once it is frozen, so a reader who is sent to a section must find in it what they were sent for."""
+    mentioned = [(int(number), line) for _, line in sentences_of(PROTOCOL) for number in re.findall(r"\(section (\d+)\)", line)]
+    assert len(mentioned) == len(WHAT_THE_REFERENCE_IS_ABOUT), "a new reference to a section has to be added to this test, with what it is about"
+    for number, line in mentioned:
+        about = [word for phrase, word in WHAT_THE_REFERENCE_IS_ABOUT.items() if phrase in line]
+        assert len(about) == 1, line[:80]
+        assert number in HEADINGS and about[0] in HEADINGS[number].lower(), (number, HEADINGS.get(number), line[:80])
+
+
+def test_the_protocol_says_that_the_scorer_waits_for_the_freeze_record_and_does_not_say_that_the_record_was_written_before_it_is():
+    """The document is frozen with the methods, and what it says of the record cannot be a thing that has not happened when it is committed: it says what refuses, which is true then and after."""
+    assert "the scorer refuses to take one until the freeze record, which holds the hash of this document, has been written" in PROTOCOL
+    assert "the freeze record was written" not in PROTOCOL
+
+
 def test_the_protocol_has_the_sections_every_reader_looks_for():
     headings = [line for line in PROTOCOL.splitlines() if line.startswith("## ")]
     for needed in ("What is different from version 7", "What is being tested", "What is measured", "What it is compared with", "What is frozen, and when", "Amendments", "What this cannot tell anyone"):

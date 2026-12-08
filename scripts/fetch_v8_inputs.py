@@ -1133,9 +1133,9 @@ def hgnc_identifier(reference: str) -> str:
 
 def mondo_identifier(reference: str) -> str:
     """A term of MONDO as MONDO writes it: seven digits after the prefix. Orphadata drops the leading zeros of about one reference in five (16001 for MONDO:0016001), so a number is padded,
-    and a reference that is not a number of at most seven digits stops the run."""
+    and a reference that is not a number of at most seven digits, the digits being 0 to 9 and no others that Python calls a digit, stops the run."""
     number = (reference or "").strip().removeprefix("MONDO:")
-    if not number.isdigit() or len(number) > 7:
+    if not re.fullmatch(r"[0-9]{1,7}", number):
         raise SystemExit(f"a reference to MONDO that is not a number of at most seven digits: {reference!r}")
     return f"MONDO:{number.zfill(7)}"
 
@@ -1179,6 +1179,10 @@ def orphanet_genes_table(source) -> tuple[list[list[str]], dict[str, int], str]:
     return sorted(rows, key=lambda row: (number_first(row[0]), row[1:])), dict(counts), date
 
 
+# Orphadata gives about a thousand disorders the same term of MONDO twice, once in full and once without its leading zeros, so once they are written alike some of what was asked for is a repeat.
+REPEATED = "exact references that repeat another one of the same disorder once written alike"
+
+
 def orphanet_matches_table(source) -> tuple[list[list[str]], dict[str, int], str]:
     """Which disorder of Orphanet is the same as which term of MONDO or which concept of UMLS: only the references that Orphanet says are exact (its relation begins with E)."""
     rows, counts, date = set(), defaultdict(int), ""
@@ -1192,7 +1196,10 @@ def orphanet_matches_table(source) -> tuple[list[list[str]], dict[str, int], str
             if (reference.findtext("DisorderMappingRelation/Name") or "").split(" ")[0] != "E":
                 continue
             value = reference.findtext("Reference") or ""
-            rows.add((orpha, kind, mondo_identifier(value) if kind == "MONDO" else value.strip().removeprefix("UMLS:")))
+            row = (orpha, kind, mondo_identifier(value) if kind == "MONDO" else value.strip().removeprefix("UMLS:"))
+            if row in rows:
+                counts[REPEATED] += 1
+            rows.add(row)
             counts[f"exact references to {kind}"] += 1
     return sorted(rows, key=lambda row: (number_first(row[0]), row[1:])), dict(counts), date
 
@@ -1212,8 +1219,10 @@ SAME_CONCEPT = ("MONDO:equivalentTo", "MONDO:equivalentObsolete")
 
 
 def is_the_same_concept(line: str) -> bool:
-    """Whether the braces after a cross-reference of MONDO (`UMLS:C0000001 {source="MONDO:equivalentTo", source="MEDGEN"}`) say that it is the same concept as the term."""
-    return any(relation in SAME_CONCEPT for relation in re.findall(r'source="([^"]*)"', line.partition("{")[2]))
+    """Whether the braces at the end of a cross-reference of MONDO (`UMLS:C0000001 {source="MONDO:equivalentTo", source="MEDGEN"}`) say that it is the same concept as the term.
+    In the format of the ontology the modifiers are the last thing on a line, and a description in quotes before them is not read, whatever it holds."""
+    modifiers = re.search(r"\{([^{}]*)\}\s*$", line)
+    return modifiers is not None and any(relation in SAME_CONCEPT for relation in re.findall(r'source="([^"]*)"', modifiers.group(1)))
 
 
 def mondo_terms_table(lines) -> tuple[list[list[str]], dict[str, int], str]:

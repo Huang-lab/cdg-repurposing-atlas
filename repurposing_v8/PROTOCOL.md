@@ -3,7 +3,7 @@
 For non-commercial research use only.
 Every lead this package produces is a hypothesis for laboratory evaluation and never a clinical recommendation.
 
-This document was written and committed before any score was taken, and the freeze record was written before any score was taken.
+This document was written and committed before any score was taken, and the scorer refuses to take one until the freeze record, which holds the hash of this document, has been written.
 That order is the only thing that makes a benchmark result mean anything: a test whose rules are settled after the result is known is not a test.
 
 ## 0. What is different from version 7, and why
@@ -51,7 +51,7 @@ That method borrows a treatment established for a gene close by, and without thi
 
 **The order of the kinds of lead is the order that is scored.**
 In version 7 the leads were scored in one order and the figure beside each kind was ordered by another rule, so the score measured a list that was not the one on the page.
-Here the order is a file, written from the development list alone, named by the freeze record, and read by the scorer and by the table builder alike (section 7).
+Here the order is a file, written from the development list alone, named by the freeze record, and read by the scorer and by the table builder alike (section 6).
 
 ## 2. What is being tested against
 
@@ -100,7 +100,7 @@ A method is measured on everything it proposed, credited or not, and a kind of l
 The base rate of a kind of lead is the known treatments among every lead it showed for the test genes, the gene's own disease group held out, with nothing dropped.
 The chance rate is what picking the same number of catalogue items at random for the same genes would have found, worked out and not simulated.
 The lift is the base rate divided by the chance rate.
-The label comes from the range of the lift (section 6): the whole range above 1 is **better than guessing**, the whole range below 1 is **worse than guessing**, and a range that includes 1 is **not distinguishable from guessing**.
+The label comes from the range of the lift (section 5): the whole range above 1 is **better than guessing**, the whole range below 1 is **worse than guessing**, and a range that includes 1 is **not distinguishable from guessing**.
 A kind with fewer than 20 leads, or from fewer than 8 disease groups, is **too few to tell**: it shows its counts and never a rate, a range or a lift.
 A method that cannot be tested at all is **cannot be tested** and shows its counts.
 The method that raises a sugar donor is in that position: the table it reads was built for the 198 CDG genes and for no others.

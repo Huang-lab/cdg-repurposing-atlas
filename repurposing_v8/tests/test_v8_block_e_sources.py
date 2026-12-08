@@ -349,12 +349,29 @@ def test_a_reference_of_orphanet_to_mondo_is_written_with_the_seven_digits_mondo
     assert script.orphanet_matches_table(orphanet(exact))[0] == [("5", "MONDO", kept)]
 
 
-@pytest.mark.parametrize("written", ["MONDO:abc", "12345678", "1.5", "-3", "MONDO:", "MONDO:MONDO:1"])
+@pytest.mark.parametrize("written", ["MONDO:abc", "12345678", "1.5", "-3", "MONDO:", "MONDO:MONDO:1", "\u00b2", "\u0663", "\uff11\uff12", "MONDO:\u0660\u0660\u0661"])
 def test_a_reference_of_orphanet_to_mondo_that_is_not_a_number_of_at_most_seven_digits_stops_the_run(script, written):
+    """Digits are the ones from 0 to 9: a superscript two, an Arabic-Indic three and a full-width one are digits to Python and are not what MONDO writes, so they would be padded into a term that does not exist."""
     exact = f'<Disorder><OrphaCode>5</OrphaCode><ExternalReferenceList count="1">{reference("MONDO", written, EXACT)}</ExternalReferenceList></Disorder>'
     with pytest.raises(SystemExit) as stopped:
         script.orphanet_matches_table(orphanet(exact))
     assert "MONDO" in str(stopped.value) and repr(written) in str(stopped.value) and "at most seven digits" in str(stopped.value)
+
+
+def test_references_of_one_disorder_that_are_the_same_once_written_alike_are_one_row_and_each_repeat_is_counted(script):
+    """Orphadata gives about a thousand disorders the same term of MONDO twice, once in full and once without its leading zeros.
+    What was asked for is then more than what answered, and the difference is counted and stated, so that a table that lost references some other way would not look the same."""
+    twice = (f'<Disorder><OrphaCode>5</OrphaCode><ExternalReferenceList count="4">{reference("MONDO", "0016001", EXACT)}{reference("MONDO", "16001", EXACT)}'
+             f'{reference("UMLS", "C0000005", EXACT)}{reference("UMLS", "UMLS:C0000005", EXACT)}</ExternalReferenceList></Disorder>'
+             f'<Disorder><OrphaCode>6</OrphaCode><ExternalReferenceList count="3">{reference("MONDO", "16001", EXACT)}{reference("MONDO", "0016001", EXACT)}{reference("MONDO", "0016001", BROADER)}</ExternalReferenceList></Disorder>')
+    found, counts, _ = script.orphanet_matches_table(orphanet(twice))
+    assert found == [("5", "MONDO", "MONDO:0016001"), ("5", "UMLS", "C0000005"), ("6", "MONDO", "MONDO:0016001")], "one row for each disorder and term, and the same term of another disorder is not a repeat"
+    assert counts[script.REPEATED] == 3, "the second of each pair in the first disorder, and the second in the other; a reference that is not exact is not a repeat, it is not read"
+    assert len(found) + counts[script.REPEATED] == counts["exact references to MONDO"] + counts["exact references to UMLS"], "every exact reference is a row or a counted repeat"
+
+
+def test_a_table_with_no_repeated_reference_has_no_count_of_repeats(script):
+    assert script.REPEATED not in script.orphanet_matches_table(orphanet(*ALIGNMENTS))[1]
 
 
 def test_a_reference_of_orphanet_to_umls_is_the_concept_whether_or_not_it_carries_the_prefix(script):
@@ -457,6 +474,25 @@ def test_the_terms_of_mondo_that_are_not_obsolete_are_kept_with_what_they_cite_a
     assert version == "releases/2026-12-01"
     assert counts == {"terms": 6, "terms that are not obsolete": 5, "terms that are an inborn error of metabolism": 3, "genes that MONDO names by an identifier that is not HGNC's": 1,
                       "cross-references that MONDO does not say are the same concept": 6, "rows of kind umls": 3, "rows of kind sctid": 2, "rows of kind orphanet": 3, "rows of kind germline_gene": 3, "rows of kind metabolic": 3}
+
+
+@pytest.mark.parametrize("line, same", [
+    ('UMLS:C0000001 {source="MONDO:equivalentTo", source="MEDGEN"}', True),
+    ('SCTID:116 {source="MONDO:equivalentObsolete"}', True),
+    ('SCTID:115 {source="MONDO:equivalentTo"}  \r', True),
+    ('SCTID:112 {source="MONDO:relatedTo"}', False),
+    ('SCTID:113 {source="MEDGEN", source="MONDO:mondoIsBroaderThanSource"}', False),
+    ('SCTID:115', False),
+    ('SCTID:115 {}', False),
+    ('Orphanet:7 "a description with {a brace" {source="MONDO:equivalentTo"}', True),
+    ('Orphanet:7 "says {source="MONDO:equivalentTo"} here" {source="MONDO:relatedTo"}', False),
+    ('Orphanet:7 "says {source="MONDO:equivalentTo"}"', False),
+    ('Orphanet:7 {source="MONDO:relatedTo"} {source="MONDO:equivalentTo"}', True),
+    ('Orphanet:7 {source="MONDO:equivalentTo"} {source="MONDO:relatedTo"}', False),
+])
+def test_what_a_cross_reference_of_mondo_says_of_how_it_relates_is_read_from_the_braces_at_the_end_of_the_line_and_from_nowhere_else(script, line, same):
+    """In the format of the ontology the modifiers of a line are the last thing on it, and a quoted description before them is a description, whatever it holds, even what looks like a modifier."""
+    assert script.is_the_same_concept(line) is same
 
 
 def test_a_term_below_an_obsolete_term_is_not_metabolic_for_being_below_it_and_a_term_with_two_parents_is_metabolic_if_one_is(script):
@@ -856,6 +892,11 @@ def test_the_records_this_package_holds_have_a_record_for_each_file_that_say_the
             assert held[0] == script.THE_TABLES[name]
             counted = len({row[0] for row in held[1:]}) if name == "mondo_terms.csv.gz" else len(held) - 1
             assert counted == origin["answered"], f"{name} holds {counted} and its record says {origin['answered']}"
+        if name == "orphanet_matches.csv.gz":
+            checks = origin["checks"]
+            exact = checks["exact references to MONDO"] + checks["exact references to UMLS"]
+            assert origin["answered"] + checks[script.REPEATED] == exact, "every exact reference of Orphanet is a row of the table or a repeat that the record counts, so none was lost in being written alike"
+            assert checks[script.REPEATED] > 0, "Orphadata does repeat a term of MONDO, in full and without its zeros, so a record with no repeat is not of this release"
 
 
 def test_every_file_the_records_read_a_table_from_is_one_of_the_pins_and_is_the_file_the_pins_say(script):
@@ -913,13 +954,12 @@ def test_the_identifiers_in_the_tables_this_package_holds_are_written_the_way_th
     assert all(re.fullmatch(r"\d+", value) for table, name in ((held.dc_drugs, "pubchem_cids"), (held.medic_drugs, "pubchem_cids")) for value in listed(table, name))
     assert all(re.fullmatch(r"CHEBI:\d+", value) for table, name in ((held.dc_drugs, "chebi_ids"), (held.medic_drugs, "chebi_ids")) for value in listed(table, name))
     assert all(re.fullmatch(r"[A-Z]{14}-[A-Z]{10}-[A-Z]", value) for value in column(held.dc_drugs, "inchikey") if value)
-    assert all(re.fullmatch(r"C\d+", row["umls_cui"]) or row["umls_cui"] == "" for row in held.dc_indications) and all(re.fullmatch(r"\d+", row["snomed_id"]) or row["snomed_id"] == "" for row in held.dc_indications)
-    assert all(re.fullmatch(r"C\d+", row["value"]) for row in held.mondo if row["kind"] == "umls") and all(re.fullmatch(r"\d+", row["value"]) for row in held.mondo if row["kind"] in ("sctid", "orphanet"))
+    assert all(re.fullmatch(r"C[0-9]+", row["umls_cui"]) or row["umls_cui"] == "" for row in held.dc_indications) and all(re.fullmatch(r"[0-9]+", row["snomed_id"]) or row["snomed_id"] == "" for row in held.dc_indications)
+    assert all(re.fullmatch(r"C[0-9]+", row["value"]) for row in held.mondo if row["kind"] == "umls") and all(re.fullmatch(r"[0-9]+", row["value"]) for row in held.mondo if row["kind"] in ("sctid", "orphanet"))
     assert all(re.fullmatch(r"HGNC:\d+|[A-Za-z.]+:\S+", row["value"]) for row in held.mondo if row["kind"] == "germline_gene"), "a gene MONDO names by another reference than HGNC's keeps the reference it was given"
-    assert all(re.fullmatch(r"MONDO:\d{7}", value) for value in column(held.mondo, "mondo_id")), "a term of MONDO has seven digits"
-    assert all(re.fullmatch(r"MONDO:\d{7}", row["reference"]) for row in held.orphanet_matches if row["source"] == "MONDO"), "and so does what Orphanet matches to it, though Orphanet drops the zeros of some of them"
-    assert all(re.fullmatch(r"C\d{7}", row["reference"]) for row in held.orphanet_matches if row["source"] == "UMLS")
-    assert all(re.fullmatch(r"C\d+", row["reference"]) for row in held.orphanet_matches if row["source"] == "UMLS")
+    assert all(re.fullmatch(r"MONDO:[0-9]{7}", value) for value in column(held.mondo, "mondo_id")), "a term of MONDO has seven digits"
+    assert all(re.fullmatch(r"MONDO:[0-9]{7}", row["reference"]) for row in held.orphanet_matches if row["source"] == "MONDO"), "and so does what Orphanet matches to it, though Orphanet drops the zeros of some of them"
+    assert all(re.fullmatch(r"C[0-9]{7}", row["reference"]) for row in held.orphanet_matches if row["source"] == "UMLS")
     assert all(re.fullmatch(r"\d+", value) for value in column(held.orphanet_genes, "orpha") + column(held.orphanet_matches, "orpha") + column(held.orphanet_metabolic, "orpha"))
     assert all(re.fullmatch(r"\d+", value) for value in column(held.dc_drugs, "struct_id") + column(held.dc_indications, "struct_id") + listed(held.dc_drugs, "parent_ids"))
 
