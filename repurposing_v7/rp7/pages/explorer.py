@@ -20,7 +20,7 @@ import csv
 import re
 from collections import defaultdict
 
-from .. import paths
+from .. import paths, relations
 from . import parts
 from .shell import number, page
 
@@ -127,6 +127,8 @@ def _data(facts: dict) -> dict:
         "genes": _per_gene(facts),
         "rules": rules,
         "methods": methods,
+        # What one gene standing in for another means, taken from the module that decides it, so the page and the code cannot drift apart.
+        "standing_in": [{"grade": grade, "says": says} for grade, says in relations.MEANING.items()],
         "tables": facts["tables"],
         "facts": {
             "genes": {k: v for k, v in facts["genes"].items() if k != "limit"},
@@ -425,6 +427,15 @@ SCRIPT = r"""
             '<td class="num">' + (k.one == null ? 'too few to tell' : 'about 1 in ' + k.one) + '</td></tr>';
         }).join('') + '</tbody></table></div></div>';
     });
+    html += '<div class="card"><h3>What it means for one gene to stand in for another</h3>' +
+      '<p>Two of the five methods lean on this: one raises a gene that could cover for the broken one, and one borrows a treatment from a gene close by. ' +
+      'A gene is a backup for another when two ways of running the same reaction differ by exactly that one gene, when the two carry the same enzyme activities, ' +
+      'or when they are two names for one protein. Nothing is deleted for being a weak backup; it is shown as a weak one.</p>' +
+      '<ul class="clean">' + DATA.standing_in.map(function (s) {
+        return '<li>' + esc(s.says.charAt(0).toUpperCase() + s.says.slice(1)) + '.</li>';
+      }).join('') + '</ul>' +
+      '<p class="small muted">Two genes that sit side by side in one machine and cannot run it alone are not backups for each other, whatever their family says, ' +
+      'and raising one of them cannot cover for the other.</p></div>';
     html += '<div class="card"><h3>The tables behind every page</h3><p>Everything shown here is in these files, uncapped.</p><ul class="dl-list">' +
       DATA.tables.map(function (name) { return '<li><a href="tables/' + esc(name) + '" download>' + esc(TABLE_SAYS[name] || name) + '</a></li>'; }).join('') +
       '</ul></div>';

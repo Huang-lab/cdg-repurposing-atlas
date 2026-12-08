@@ -12,7 +12,7 @@ from __future__ import annotations
 import csv
 import json
 
-from .. import paths
+from .. import paths, relations
 from . import parts
 from .shell import esc, fonts, number
 
@@ -406,6 +406,19 @@ def build_slides(facts: dict) -> Slides:
       <p class="sm muted">Borrowing inherits the donor gene's cautions: every rule is applied again to the borrowed pair on the gene receiving it.</p>
     """)
 
+    deck.add("standing-in", "What it means for one gene to stand in for another", "light",
+             _eyebrow("The methods", "Two methods lean on it, so it is graded and never guessed"), f"""
+      <p class="lead">A gene is a backup for a broken one when two ways of running the same reaction differ by exactly that one gene, when the two carry the
+      same enzyme activities, or when they are two names for one protein.</p>
+      <div class="col" style="gap:13px">
+        {''.join(f'<div class="step"><span class="num">{position}</span><div>{esc(says[0].upper() + says[1:])}.</div></div>'
+                 for position, says in enumerate(relations.MEANING.values(), 1))}
+      </div>
+      <div class="panel"><p class="body">Two genes that sit side by side in one machine and cannot run it alone are not backups for each other, whatever their
+      family says, and raising one of them cannot cover for the other. Nothing is deleted here for being a weak backup: it is shown as a weak one, with the grade
+      beside it, which is the same rule the whole release follows.</p></div>
+    """)
+
     tx = by_name["transcription"]
     tx_kinds = "".join(
         f"<tr><td>{esc(kind['means'])}</td><td class=\"num\">{number(kind['leads'])}</td>"
@@ -445,17 +458,15 @@ def build_slides(facts: dict) -> Slides:
       </div>
     """)
 
-    which = ("The list the methods were built on", "A second list", "A third list", "A fourth list")
     block_rows = "".join(
-        f"<tr><td>{esc(which[index] if index < len(which) else 'Another list')}</td>"
-        f"<td class=\"num\">{number(key['by_block'][name])}</td><td>{esc(how)}</td></tr>"
-        for index, (name, how) in enumerate(bench["blocks"].items())
+        f"<tr><td>{esc(how[0].upper() + how[1:])}</td><td class=\"num\">{number(key['by_block'][name])}</td></tr>"
+        for name, how in sorted(bench["blocks"].items(), key=lambda pair: -key["by_block"][pair[0]])
     )
     deck.add("measured-against", "What it was measured against", "light",
              _eyebrow("How well it works", f"{number(key['answers'])} recorded answers, all of them for other diseases"), f"""
       <div class="row" style="gap:26px">
         <div class="col f1" style="gap:16px">
-          <table class="tbl"><thead><tr><th>Where the answers come from</th><th class="num">Answers</th><th>How it was used</th></tr></thead>
+          <table class="tbl"><thead><tr><th>How that list of answers was used</th><th class="num">Answers</th></tr></thead>
           <tbody>{block_rows}</tbody></table>
         </div>
         <div class="col f1" style="gap:16px">

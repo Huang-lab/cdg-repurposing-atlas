@@ -151,7 +151,7 @@ for the same reason and no other.
 1. The four pages are built from one stylesheet and one page frame, in `rp7/pages/shell.py`, with the pieces more than one page draws in `rp7/pages/parts.py`.
    The two fonts that were already copied into `inputs/` are now actually used; before this change the pages named a font that was never embedded, so they were drawn in
    whatever the machine had.
-2. The slides are nineteen slides on a canvas of a fixed size, scaled to the screen, with the keyboard, an overview grid, full screen and printing to a PDF, in place of a
+2. The slides are slides again, on a canvas of a fixed size scaled to the screen, with the keyboard, an overview grid, full screen and printing to a PDF, in place of a
    page of headings to scroll through.
 3. Two published tables changed in one column and in no other way.
    The reason printed beside a published record used to end with the grade of the evidence in a code, after the kind of study it came from had already been named in words.

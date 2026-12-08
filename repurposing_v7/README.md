@@ -36,7 +36,7 @@ Four pages, each a single file that needs no connection, with the two fonts and 
 | `index.html` | where to start: a gene finder, what a lead is and is not, every headline figure with the sentence that limits it |
 | `explorer.html` | the gene browser: a search and filter beside the list, then one page for each gene, with sections for what is never proposed, what the rules remove, and the methods |
 | `benchmark.html` | one card for each method, in counts, with a dot and its range beside what guessing and what the common treatments would have done |
-| `deck.html` | nineteen slides in six sections, on a fixed canvas scaled to the screen: arrows or space to move, `g` for the overview grid, `f` for full screen, and printing gives a PDF |
+| `deck.html` | the slides, in six sections, on a fixed canvas scaled to the screen: arrows or space to move, `g` for the overview grid, `f` for full screen, and printing gives a PDF |
 
 A gene has its own address, so `explorer.html#/gene/PMM2` can be linked to, bookmarked or cited, and the addresses earlier releases published land in the right place.
 Both a light and a dark theme are built in, a reader can force either, and every colour pairing was checked against the usual contrast bar in a browser.
