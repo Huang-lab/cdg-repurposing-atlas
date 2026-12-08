@@ -155,7 +155,7 @@ def for_gene(gene: str) -> list[Candidate]:
                     offer(Candidate(
                         gene=gene, track=library.DRUG, item=record.item, method=METHOD, grade="N1" if steps == 2 else "N2",
                         because=(f"{protein} is {steps} steps from {gene} along signed edges of the curated pathway, and the signs say that a drug that {pharm.verb(record)} {protein} moves it "
-                                 f"the way the disease needs; {pharm.name(record.item)} is recorded as {pharm.verb(record)} {protein} ({record.note})"),
+                                 f"the way the disease needs; {pharm.name(record.item)} is recorded as {pharm.acting(record)} {protein} ({record.note})"),
                         strength=pharm.drug_strength(record, min(1.0, weakest / 5.0) / (steps - 1)), via=protein,
                     ))
 

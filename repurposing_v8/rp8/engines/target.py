@@ -118,7 +118,7 @@ def for_gene(gene: str) -> list[Candidate]:
                 offer(Candidate(
                     gene=gene, track=library.DRUG, item=record.item, method=METHOD, grade="M3",
                     because=(f"{gene} {'switches on' if sign > 0 else 'switches off'} {neighbour} in the curated pathway, so {neighbour} moves {moves} when {gene} is {'lost' if direction == 'LoF' else 'overactive'}, "
-                             f"and {pharm.name(record.item)} is recorded as {pharm.verb(record)} {neighbour} ({record.note})"),
+                             f"and {pharm.name(record.item)} is recorded as {pharm.acting(record)} {neighbour} ({record.note})"),
                     strength=pharm.drug_strength(record, min(1.0, effort / 5.0)), via=neighbour,
                 ))
     if direction == "GoF":
@@ -130,7 +130,7 @@ def for_gene(gene: str) -> list[Candidate]:
                     offer(Candidate(
                         gene=gene, track=library.DRUG, item=record.item, method=METHOD, grade="M3",
                         because=(f"{driver} {'switches on' if sign > 0 else 'switches off'} {gene} in the curated pathway, so {pharm.name(record.item)}, "
-                                 f"which is recorded as {pharm.verb(record)} {driver} ({record.note}), turns {gene} down"),
+                                 f"which is recorded as {pharm.acting(record)} {driver} ({record.note}), turns {gene} down"),
                         strength=pharm.drug_strength(record, min(1.0, effort / 5.0)), via=driver,
                     ))
     return list(found.values())

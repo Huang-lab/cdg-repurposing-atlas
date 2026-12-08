@@ -102,7 +102,7 @@ RUN_THE_CARRIED_METHODS_ALONE = (
 def test_what_is_compared_is_the_five_methods_and_not_a_file_of_this_package():
     """The comparison is of a run that is given the five methods and a folder of its own, so it cannot be satisfied by the files this package holds, and it cannot change them."""
     assert [module.METHOD for module in engines.CARRIED_FROM_VERSION_7] == ["supply", "bypass", "donor", "borrowed", "transcription"]
-    assert set(module.METHOD for module in engines.ADDED_IN_VERSION_8) == {"target", "suppressor", "proximity", "lookalike"}
+    assert set(module.METHOD for module in engines.ADDED_IN_VERSION_8) == {"target", "suppressor", "proximity", "lookalike", "rescue"}
     assert not set(engines.CARRIED_FROM_VERSION_7) & set(engines.ADDED_IN_VERSION_8)
     assert engines.ALL == engines.CARRIED_FROM_VERSION_7 + engines.ADDED_IN_VERSION_8
 

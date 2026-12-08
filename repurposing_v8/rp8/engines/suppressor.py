@@ -92,7 +92,7 @@ def for_gene(gene: str) -> list[Candidate]:
                     how = "switches off" if sign < 0 else "switches on"
                     offer(Candidate(
                         gene=gene, track=library.DRUG, item=record.item, method=METHOD, grade="I1",
-                        because=(f"{regulator} {how} {gene} in the curated pathway, so {pharm.name(record.item)}, which is recorded as {pharm.verb(record)} {regulator} ({record.note}), "
+                        because=(f"{regulator} {how} {gene} in the curated pathway, so {pharm.name(record.item)}, which is recorded as {pharm.acting(record)} {regulator} ({record.note}), "
                                  f"raises {gene}"),
                         strength=pharm.drug_strength(record, min(1.0, effort / 5.0)), via=regulator,
                     ))
@@ -106,7 +106,7 @@ def for_gene(gene: str) -> list[Candidate]:
             if getattr(record, wanted):
                 offer(Candidate(
                     gene=gene, track=library.DRUG, item=record.item, method=METHOD, grade="I2",
-                    because=(f"{partner} binds {gene} in experiments (interaction score {score / 1000:.2f} of 1), and {pharm.name(record.item)} is recorded as {pharm.verb(record)} {partner} "
+                    because=(f"{partner} binds {gene} in experiments (interaction score {score / 1000:.2f} of 1), and {pharm.name(record.item)} is recorded as {pharm.acting(record)} {partner} "
                              f"({record.note}), the way the disease needs"),
                     strength=pharm.drug_strength(record, score / 1000), via=partner,
                 ))
@@ -122,7 +122,7 @@ def for_gene(gene: str) -> list[Candidate]:
                 if getattr(record, wanted):
                     offer(Candidate(
                         gene=gene, track=library.DRUG, item=record.item, method=METHOD, grade="I3",
-                        because=(f"{partner} binds {middle}, which binds {gene}, in experiments, and {pharm.name(record.item)} is recorded as {pharm.verb(record)} {partner} "
+                        because=(f"{partner} binds {middle}, which binds {gene}, in experiments, and {pharm.name(record.item)} is recorded as {pharm.acting(record)} {partner} "
                                  f"({record.note}), the way the disease needs"),
                         strength=round(pharm.drug_strength(record, math.sqrt(first * second) / 1000), 6), via=f"{middle}, {partner}",
                     ))

@@ -5,7 +5,7 @@ Every row this package produces is a hypothesis for laboratory evaluation and ne
 
 **In preparation.**
 The package is being built.
-The inputs are in, the five methods carried over from the previous release write what that release wrote, four methods have been added (target matching, the interaction-based suppressor, network proximity and look-alikes of what an enzyme makes or acts on), and nothing has been frozen or scored.
+The inputs are in, the five methods carried over from the previous release write what that release wrote, five methods have been added (target matching, the interaction-based suppressor, network proximity, look-alikes of what an enzyme makes or acts on, and genetic rescue in yeast, flies, worms and cells), and nothing has been frozen or scored.
 `python3 -I repurposing_v8/run.py status` says what each stage does and whether it has been built.
 
 ## What version 8 is for
@@ -55,7 +55,8 @@ tests/          the checks
 ```
 
 `scripts/vendor_v8_inputs.py`, at the root of the repository, is the one piece of code that touches both the previous release and this one; it is what put `inputs/` there, and `--check` proves each copy is still the file it came from.
-`scripts/fetch_v8_inputs.py` is the script that fetched the structure keys of PubChem, which the look-alike method compares compounds by; `--check` says whether the two files are the ones recorded in `scripts/v8_fetched_inputs.json`.
+`scripts/fetch_v8_inputs.py` is the script that fetched what version 7 did not hold: the structure keys of PubChem, which the look-alike method compares compounds by, and the table of which gene rescues which in yeast, flies, worms and cells, which the genetic-rescue method reads (made from two files of the Alliance of Genome Resources, whose addresses and hashes it records, since the two are too large to keep);
+`--check` says whether the files are the ones recorded in `scripts/v8_fetched_inputs.json`.
 `tests/test_v8_faithful_port.py` runs the carried methods again and shows that they write what the previous release wrote, byte for byte.
 
 ## Earlier versions

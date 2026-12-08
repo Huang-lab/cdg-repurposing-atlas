@@ -206,17 +206,19 @@ def test_what_the_five_carried_methods_say_about_the_cdg_genes_is_what_version_7
     assert set(found["shown_by_bin"]) == CARRIED_BINS
 
 
-ADDED_BINS = {"lookalike/L1", "lookalike/L2", "lookalike/L3", "proximity/N1", "proximity/N2"}
+ADDED_BINS = {"lookalike/L1", "lookalike/L2", "lookalike/L3", "proximity/N1", "proximity/N2", "rescue/G2", "rescue/G3"}
 
 
 def test_what_every_method_says_about_the_cdg_genes_is_what_was_measured():
     """The same count with the methods version 8 added. Target matching and the interaction-based suppressor reach none of the 198 genes, which is a finding about them and not a defect: they reason from
     drugs and proteins that are recorded, and these genes are mostly enzymes of glycosylation that no drug is recorded against the right way round. Network proximity reaches four, and three get leads shown
-    (the one lead for the fourth is removed by the register: a drug withdrawn from the market). The look-alike method reaches 111 and shows leads for 108, which is most of what the added methods add."""
+    (the one lead for the fourth is removed by the register: a drug withdrawn from the market). The look-alike method reaches 111 and shows leads for 108, which is most of what the added methods add.
+    The genetic-rescue method reaches 14 and shows leads for 12: all the leads of the other two are chemotherapy, which the register removes, and the leads it shows are the last two of its three grades,
+    because a first grade needs a finding about one or two human genes and a drug that acts the way the experiment needs, and none of the 198 has both."""
     found = nominate.summary(cdg_genes())
     assert found["genes"] == 198
-    assert (found["genes_with_a_lead"], found["leads_shown"]) == (192, 10554), found
-    assert found["genes_per_method"] == {"borrowed": 103, "bypass": 10, "donor": 28, "lookalike": 108, "proximity": 3, "supply": 145, "transcription": 146}, found["genes_per_method"]
+    assert (found["genes_with_a_lead"], found["leads_shown"]) == (193, 10600), found
+    assert found["genes_per_method"] == {"borrowed": 103, "bypass": 10, "donor": 28, "lookalike": 108, "proximity": 3, "rescue": 12, "supply": 145, "transcription": 146}, found["genes_per_method"]
     assert set(found["shown_by_bin"]) == CARRIED_BINS | ADDED_BINS
 
 
@@ -231,7 +233,7 @@ def test_the_methods_added_take_nothing_away_from_the_cdg_genes_and_only_add():
                 everything.add((gene, n.candidate.track, n.candidate.item))
                 credited[(gene, n.candidate.track, n.candidate.item)] = n.candidate.bin
     assert len(carried) == 9561 and carried <= everything, f"{len(carried - everything)} leads the carried methods showed are gone"
-    assert len(everything - carried) == 993 and {credited[lead] for lead in everything - carried} <= ADDED_BINS
+    assert len(everything - carried) == 1039 and {credited[lead] for lead in everything - carried} <= ADDED_BINS
     assert sum(1 for lead in carried if credited[lead] in ADDED_BINS) == 4
 
 
@@ -239,7 +241,7 @@ def test_the_weakest_method_still_produces_most_of_what_is_proposed():
     """Stated as a measured fact rather than left for a reader to discover.
 
     Raising the amount of a gene in a cancer cell line is the method with no measured record. It proposes more than nine of every ten leads that the five carried methods show for the CDG genes,
-    and more than eight of every ten with the methods version 8 added, which show 993 more. Nothing here hides that or deletes it; what the public tables do with it is a matter of caps and of showing
+    and more than eight of every ten with the methods version 8 added, which show 1,039 more. Nothing here hides that or deletes it; what the public tables do with it is a matter of caps and of showing
     the track record beside every lead.
     """
     def share(found: dict) -> float:

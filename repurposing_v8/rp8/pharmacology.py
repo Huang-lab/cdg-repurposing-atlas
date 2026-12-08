@@ -166,4 +166,10 @@ def name(item: str) -> str:
 
 
 def verb(record: Record) -> str:
+    """What the drug does, as the verb of a clause about the drug: `a drug that lowers or blocks the protein`."""
     return "raises or props up" if record.raises else "lowers or blocks"
+
+
+def acting(record: Record) -> str:
+    """The same, as the phrase that follows "is recorded as": `raising or propping up` or `lowering or blocking`."""
+    return "raising or propping up" if record.raises else "lowering or blocking"

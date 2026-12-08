@@ -137,3 +137,19 @@ def test_the_real_records_have_directions_and_the_gene_universe_names_them():
     assert set(pharm.directions().values()) >= {"LoF", "GoF", "mixed"}
     assert set(pharm.records()) <= set(pharm.targets()), "every protein with a directional record is a protein with a drug on it"
     assert all(pharm.name(record.item) for records in list(pharm.records().values())[:50] for record in records)
+
+
+def test_what_a_drug_does_is_said_as_a_verb_for_a_clause_about_the_drug_and_as_a_phrase_after_recorded_as():
+    raiser, lowerer = pharm.Record("X", "ACTIVATOR", True, False, 1.0, ""), pharm.Record("Y", "INHIBITOR", False, True, 1.0, "")
+    assert (pharm.verb(raiser), pharm.verb(lowerer)) == ("raises or props up", "lowers or blocks"), "a drug that raises or props up the protein"
+    assert (pharm.acting(raiser), pharm.acting(lowerer)) == ("raising or propping up", "lowering or blocking"), "is recorded as raising or propping up the protein"
+
+
+def test_no_sentence_of_a_method_says_recorded_as_and_then_a_verb_that_does_not_follow_it():
+    """Four methods write 'is recorded as ...' about what a drug does to a protein; a sentence that read 'is recorded as lowers or blocks' went unnoticed for two waves."""
+    import pandas as pd
+
+    candidates = pd.read_csv(paths.ENGINE_OUTPUTS / "candidates.csv.gz", dtype=str, keep_default_na=False, usecols=["method", "because"])
+    said = candidates[candidates["because"].str.contains("is recorded as ")]
+    assert set(said["method"]) == {"target", "suppressor", "proximity", "rescue"}, "the check has something to read from each of the four methods that write it"
+    assert not said["because"].str.contains(r"recorded as (?:raises|lowers)", regex=True).any()

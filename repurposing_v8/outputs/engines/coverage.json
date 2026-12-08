@@ -1,19 +1,20 @@
 {
-  "candidates_everywhere": 1020758,
-  "candidates_for_the_genes_used": 36768,
-  "genes_swept": 12720,
+  "candidates_everywhere": 1023126,
+  "candidates_for_the_genes_used": 36882,
+  "genes_swept": 12803,
   "genes_used": 433,
-  "genes_with_a_candidate_everywhere": 12233,
+  "genes_with_a_candidate_everywhere": 12323,
   "per_method_everywhere": {
     "borrowed": 8814,
     "bypass": 5277,
     "donor": 40,
     "lookalike": 45560,
     "proximity": 17468,
+    "rescue": 2277,
     "supply": 20606,
     "suppressor": 3631,
     "target": 5992,
-    "transcription": 913370
+    "transcription": 913461
   },
   "the_sweep_is_written_to": "candidates_every_gene.csv.gz, in the work folder outside the repository (CDG_V8_WORK)"
 }

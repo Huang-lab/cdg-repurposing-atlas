@@ -7,21 +7,22 @@
       "donor": 28,
       "lookalike": 108,
       "proximity": 3,
+      "rescue": 12,
       "supply": 145,
       "transcription": 146
     },
-    "genes_with_a_lead": 192,
-    "leads_shown": 10554,
+    "genes_with_a_lead": 193,
+    "leads_shown": 10600,
     "removed_by_rule": {
       "artefact.borrowed_record": 30,
       "artefact.leaving_group": 17,
       "artefact.product_of_a_degrading_enzyme": 61,
       "harm.already_tried_or_to_be_avoided": 18,
-      "harm.chemotherapy": 139,
+      "harm.chemotherapy": 144,
       "harm.makes_the_block_worse": 74,
       "unobtainable.not_a_human_medicine": 196,
       "unobtainable.not_a_supplement": 305,
-      "unobtainable.withdrawn": 3
+      "unobtainable.withdrawn": 21
     },
     "shown_by_bin": {
       "borrowed/R1": 8,
@@ -36,6 +37,8 @@
       "lookalike/L3": 673,
       "proximity/N1": 7,
       "proximity/N2": 33,
+      "rescue/G2": 4,
+      "rescue/G3": 42,
       "supply/S1": 1,
       "supply/S2": 291,
       "supply/S4": 11,
@@ -47,9 +50,9 @@
   },
   "genes_used": {
     "genes": 433,
-    "genes_with_a_lead": 420,
-    "leads": 33887,
-    "removed": 1735
+    "genes_with_a_lead": 421,
+    "leads": 33960,
+    "removed": 1770
   },
   "rules": 19
 }

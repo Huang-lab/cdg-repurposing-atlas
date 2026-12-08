@@ -21,6 +21,7 @@ COMPLEX_PORTAL = "Complex Portal"
 UNIPROT = "UniProt"
 LINCS = "Enrichr and LINCS L1000"
 PUBCHEM = "PubChem"
+ALLIANCE = "Alliance of Genome Resources"
 
 IN_THE_INPUTS = {
     CHEMBL: "ChEMBL",
@@ -33,6 +34,7 @@ IN_THE_INPUTS = {
     UNIPROT: "UniProt, reviewed human proteins",
     LINCS: "Enrichr, LINCS L1000 consensus signatures and GEO drug perturbations",
     PUBCHEM: "PubChem, 2D structure keys",
+    ALLIANCE: "Alliance of Genome Resources, genetic interactions and orthology",
 }
 
 # Where the entries of the two candidate catalogues came from. These are not inputs of any one method, because every method chooses its leads from the same two catalogues,

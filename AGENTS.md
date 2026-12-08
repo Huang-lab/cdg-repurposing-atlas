@@ -51,6 +51,7 @@ Everything, from the repository root:
 python3 -I scripts/vendor_v7_inputs.py --check
 python3 -I scripts/vendor_v8_inputs.py --check
 python3 -I scripts/fetch_v8_inputs.py structures --check
+python3 -I scripts/fetch_v8_inputs.py rescue --check
 CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests site/tests
 CDG_REQUIRE_ARCHIVES=1 repurposing_v8/.venv/bin/python -m pytest -q repurposing_v8/tests
 repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests repurposing_v5/tests repurposing_v4/tests site_v6/tests
