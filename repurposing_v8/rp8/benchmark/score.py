@@ -20,7 +20,6 @@ frozen. The first two are upper limits and none of them is blind; only the third
 """
 from __future__ import annotations
 
-import csv
 import datetime as dt
 import json
 import os
@@ -126,8 +125,7 @@ def _require_readable(names: tuple[str, ...]) -> None:
 
 def _genes_of(path, left_out=()) -> tuple[str, ...]:
     """The genes a list names, sorted and once each, without the rows that are not rows of it. Nothing else of the list is read."""
-    with open(path, newline="", encoding="utf-8") as handle:
-        return tuple(sorted({row["gene"].strip() for row in csv.DictReader(handle) if row.get("gene", "").strip() and row.get("truth_id") not in left_out}))
+    return tuple(sorted({row["gene"].strip() for row in truth.rows_of(path, left_out) if row.get("gene", "").strip()}))
 
 
 def genes_already_named() -> dict[str, tuple[str, ...]]:

@@ -265,10 +265,11 @@ Version 8 differs from this release in these two places and says so in its own p
    Version 8 leaves the row out when it reads the list, by its identifier, and says so in its protocol, so that block D has 24 genes there and not 25.
 
 2. Version 7 matched a drug that can also be eaten to a nutrient by the name that is left once its salt words are taken off, and took the last of the nutrient items that share one such name, in the order of their keys.
-   That is an accident of how the keys are written, and it matched the wrong item for nineteen drug items.
-   Ten sodium salts, sodium benzoate among them, became the one nutrient `sodium succinate hexahydrate`, five items of calcium became `calcium citrate`, three forms of vitamin C became `sodium ascorbate`, and testosterone and dehydroepiandrosterone became `testosterone sulfate` and `dehydroepiandrosterone sulfate`.
-   A drug that is matched to a nutrient is moved to the nutrient track, so 19 of the 351 nutrient answers of the four lists, 16 of the 240 in the development list and 3 of the 94 in block B, were answers for a sodium salt that were counted as answers for that one nutrient.
-   That item was used by twelve disease groups, which makes it one of the most used nutrients, and the list of the treatments that other diseases use is the bar of the registered test on nutrients.
+   That is an accident of how the keys are written, and it matched the wrong item for eighteen drug items.
+   Ten sodium salts became the one nutrient `sodium succinate hexahydrate`, which is right for sodium succinate and wrong for the other nine, sodium benzoate among them.
+   Five items of calcium became `calcium citrate`, ascorbate became `sodium ascorbate`, sapropterin dihydrochloride became `sapropterin`, and testosterone and dehydroepiandrosterone became `testosterone sulfate` and `dehydroepiandrosterone sulfate`.
+   A drug that is matched to a nutrient is moved to the nutrient track, so 19 of the 351 nutrient answers of the four lists, 16 of the 240 in the development list and 3 of the 94 in block B, were answers for a sodium salt that were counted as answers for that one nutrient, 18 of them for sodium benzoate and 1 for sodium chloride.
+   That item was used by twelve disease groups, which made it tied with glucose for the most used nutrient of the four lists, and the list of the treatments that other diseases use is the bar of the registered test on nutrients.
    Nothing was measured of how that test would have come out without it, because the score is not taken again.
-   Version 8 matches the nineteen drug items differently, and its protocol lists them.
-   The other 130 matches are the same, and no drug is matched that was not.
+   Version 8 matches the eighteen drug items differently, and its protocol lists them.
+   The other 131 matches are the same, and no drug is matched that was not.

@@ -6,6 +6,7 @@ These tests read the protocol as text and hold every constant of the standard in
 from __future__ import annotations
 
 import re
+from collections import Counter
 
 import pytest
 
@@ -57,6 +58,12 @@ def test_the_protocol_says_that_the_floor_was_set_after_the_size_of_the_list_was
     assert "The plan of this release proposed 60 genes in 40 disease groups, before anything was counted." in PROTOCOL
     assert "The rehearsal then showed 34 genes in 25 disease groups on the drug track and 15 genes in 11 on the nutrient track, so that neither track would have reached it." in PROTOCOL
     assert "The owner then set the floor at 30 genes in 20 disease groups, on 8 December 2026." in PROTOCOL
+    floor = score.FIRST_LOOK_FLOOR
+    rehearsed = {"drug": (34, 25), "nutrient": (15, 11)}
+    clears = {track: genes >= floor["genes"] and groups >= floor["groups"] for track, (genes, groups) in rehearsed.items()}
+    assert clears == {"drug": True, "nutrient": False}, "the sentence below says which track clears the floor on the sizes of the rehearsal"
+    assert "The rehearsal was run again after the matching of drug items to nutrient items was corrected (section 0), and the sizes are the same." in PROTOCOL
+    assert "On the sizes of the rehearsal the drug track clears the floor and the nutrient track does not, so that if the list comes out the same size nothing on the nutrient track is called blind, and its counts are shown." in PROTOCOL
     assert "That is a choice made after the size was known and before any method was scored, and it is said here." in PROTOCOL
     assert "The floor was proposed in the plan of this release before anything was counted" not in PROTOCOL
 
@@ -76,6 +83,7 @@ HEADINGS = {int(number): title for number, title in re.findall(r"^## (\d+)\. (.+
 WHAT_THE_REFERENCE_IS_ABOUT = {
     "read by the scorer and by the table builder alike": "ordered",
     "The label comes from the range of the lift": "range",
+    "after the matching of drug items to nutrient items was corrected": "different",
 }
 
 
@@ -118,24 +126,39 @@ def test_the_protocol_says_how_the_matching_of_drugs_to_nutrients_was_corrected_
     was, now = version_7_matching(), library.same_item_across_tracks()
     changed = {key for key in set(was) | set(now) if was.get(key) != now.get(key)}
     unmatched = {key for key in changed if key not in now}
-    assert (len(changed), len(unmatched), len(now) - (len(changed) - len(unmatched)), set(now) <= set(was)) == (19, 9, 130, True), "nineteen differ, nine of them are matched to nothing, 130 are as they were, none is new"
+    assert (len(changed), len(unmatched), len(now) - (len(changed) - len(unmatched)), set(now) <= set(was)) == (18, 9, 131, True), "eighteen differ, nine of them are matched to nothing, 131 are as they were, none is new"
     lists = {name: score.LISTS[name] for name in ("development", "block_b", "block_c", "block_d")}
+
+    def answers(track):
+        return {(a.gene, a.item, a.block) for a in truth.build(lists, not_rows=score.NOT_A_ROW).treatments(track)}
+
     with with_version_7_matching():
-        before = len(truth.build(lists, not_rows=score.NOT_A_ROW).treatments(library.NUTRIENT))
-    assert (before, len(truth.build(lists, not_rows=score.NOT_A_ROW).treatments(library.NUTRIENT))) == (351, 332), "nineteen of the 351 nutrient answers are drug answers now"
+        nutrients_before, drugs_before = answers(library.NUTRIENT), answers(library.DRUG)
+    nutrients_after, drugs_after = answers(library.NUTRIENT), answers(library.DRUG)
+    assert (len(nutrients_before), len(nutrients_after)) == (351, 332), "nineteen of the 351 nutrient answers are drug answers now"
+    assert len(nutrients_before - nutrients_after) == len(drugs_after - drugs_before) == 19 and not nutrients_after - nutrients_before and not drugs_before - drugs_after
+    named = Counter(library.items(library.DRUG)[item].name for _gene, item, _block in drugs_after - drugs_before)
+    assert named == {"SODIUM BENZOATE": 18, "SODIUM CHLORIDE": 1}, "the nineteen answers are eighteen for sodium benzoate and one for sodium chloride"
+    drugs, nutrients = library.items(library.DRUG), library.items(library.NUTRIENT)
+    where = {drugs[key].name: nutrients[value].name for key, value in now.items()}
+    assert [where[name] for name in ("sodium ascorbate", "sodium-ascorbate")] == ["sodium ascorbate"] * 2 and all(was[key] == now[key] for key in now if drugs[key].name in ("sodium ascorbate", "sodium-ascorbate"))
+    assert [name for name in ("calcium atom", "calcium gluconate", "ascorbate", "sapropterin dihydrochloride", "testosterone", "dehydroepiandrosterone") if where[name] != name] == [], "six items are matched to themselves"
+    assert sorted(drugs[key].name for key in changed if key in now and drugs[key].name not in where.values()) == ["CALCIUM ACETATE", "CALCIUM CARBONATE", "CALCIUM CHLORIDE"], "three salts of calcium are matched to the element"
     for sentence in (
         "A second defect of an answer key that version 7 carried is also corrected, and it is a deviation from version 7 that is said here.",
         "A drug that can also be eaten belongs to the nutrient track, and version 7 matched a drug to a nutrient by the name that is left once its salt words are taken off.",
         "Several nutrient items can share one such name, and version 7 took the last of them in the order of the keys, which is an accident of how the keys are written.",
-        "It made ten sodium salts, sodium benzoate among them, into the one nutrient `sodium succinate hexahydrate`, five items of calcium into `calcium citrate`, three forms of vitamin C into `sodium ascorbate`,"
-        " and testosterone and dehydroepiandrosterone into their sulfates.",
-        "Version 8 matches a drug to the nutrient that is its parent compound, which is the name itself: the free form, the element or the ion.",
-        "When there is no parent it matches the nutrient that is spelled like it apart from the water it holds, and otherwise it matches nothing.",
-        "Nineteen drug items are matched differently: nine sodium salts that are matched to nothing and stay drugs, five items of calcium that are matched to the element,"
-        " three forms of vitamin C that are matched to ascorbate, and testosterone and dehydroepiandrosterone, which are matched to themselves.",
+        "It made ten sodium salts into the one nutrient `sodium succinate hexahydrate`, which is right for sodium succinate and wrong for the other nine, sodium benzoate among them.",
+        "It made five items of calcium into `calcium citrate`, ascorbate into `sodium ascorbate`, sapropterin dihydrochloride into `sapropterin`, and testosterone and dehydroepiandrosterone into their sulfates.",
+        "Version 8 matches a drug to the nutrient that is the same compound, which is the item spelled like it apart from the water it holds.",
+        "When there is none it matches the nutrient that is its parent compound, which is the name itself: the free form, the element or the ion, and when there is neither it matches nothing.",
+        "Eighteen drug items are matched differently: nine sodium salts that are matched to nothing and stay drugs, three salts of calcium that are matched to the element,"
+        " and six items that are matched to themselves and not to another compound that shares their base name,"
+        " which are the element calcium, calcium gluconate, ascorbate, sapropterin dihydrochloride, testosterone and dehydroepiandrosterone.",
         "The tenth sodium salt is sodium succinate, which is the compound that `sodium succinate hexahydrate` names, and it keeps its match.",
-        "The other 130 matches are as version 7 had them, and no drug is matched that was not.",
-        "Nineteen of the 351 nutrient answers of the four older lists were answers for a sodium salt, and they are drug answers now.",
+        "The two spellings of sodium ascorbate were matched to the nutrient `sodium ascorbate` by version 7 and are matched to it now.",
+        "The other 131 matches are as version 7 had them, and no drug is matched that was not.",
+        "Nineteen of the 351 nutrient answers of the four older lists were answers for a sodium salt, eighteen for sodium benzoate and one for sodium chloride, and they are drug answers now.",
         "Version 7's published figures carry the old matching, and its known defects now say so.",
     ):
         assert sentence in PROTOCOL, sentence

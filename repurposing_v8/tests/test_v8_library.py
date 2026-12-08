@@ -142,15 +142,16 @@ THE_NUTRIENTS = ["calcium citrate", "calcium atom", "calcium gluconate", "testos
 
 
 @pytest.mark.parametrize("reverse", [False, True])
-def test_a_drug_item_is_matched_to_its_parent_compound_and_never_to_another_salt_or_conjugate_that_shares_its_base_name(matched, reverse):
+def test_a_drug_item_is_matched_to_the_same_compound_when_the_nutrients_hold_it_and_otherwise_to_its_parent_and_never_to_another_salt_or_conjugate_that_shares_its_base_name(matched, reverse):
     """The nutrient list holds `calcium atom`, `calcium citrate` and `calcium gluconate`, `testosterone` and `testosterone sulfate`, `ascorbate` and `sodium ascorbate`. Which of them a drug item was matched to used to be whichever came
-    last, in the order of the keys, so a salt of calcium became `calcium citrate` and testosterone became `testosterone sulfate`. The parent is the item that is the base name itself: the free form, the element or the ion.
-    The order of the list decides nothing, so the same answer has to come out of the list written either way round."""
+    last, in the order of the keys, so a salt of calcium became `calcium citrate` and testosterone became `testosterone sulfate`. A drug item is the nutrient item that is spelled like it, apart from the water, when there is one:
+    `sodium ascorbate` is not `ascorbate` and `calcium gluconate` is not the element, because the item of that name would be left a second item for the same compound. When there is none, it is the parent, which is
+    the base name itself: the free form, the element or the ion. The order of the list decides nothing, so the same answer has to come out of the list written either way round."""
     found = matched(SALTS, list(reversed(THE_NUTRIENTS)) if reverse else THE_NUTRIENTS)
     assert found == {
-        "calcium carbonate": "calcium atom", "calcium chloride": "calcium atom", "calcium atom": "calcium atom", "calcium gluconate": "calcium atom",
-        "testosterone": "testosterone", "ascorbate": "ascorbate", "sodium ascorbate": "ascorbate", "sodium-ascorbate": "ascorbate",
-        "sapropterin dihydrochloride": "sapropterin", "zinc sulfate": "zinc atom", "potassium iodide": "iodide",
+        "calcium carbonate": "calcium atom", "calcium chloride": "calcium atom", "calcium atom": "calcium atom", "calcium gluconate": "calcium gluconate",
+        "testosterone": "testosterone", "ascorbate": "ascorbate", "sodium ascorbate": "sodium ascorbate", "sodium-ascorbate": "sodium ascorbate",
+        "sapropterin dihydrochloride": "sapropterin dihydrochloride", "zinc sulfate": "zinc atom", "potassium iodide": "iodide",
     }
 
 
@@ -162,14 +163,17 @@ def test_a_salt_of_a_mineral_that_has_no_parent_among_the_nutrients_is_matched_t
     assert found == {}
 
 
-@pytest.mark.parametrize("drug, nutrient", [
-    ("SODIUM SUCCINATE", "sodium succinate hexahydrate"),         # the same compound, with and without its water
-    ("sodium succinate", "Sodium Succinate Hexahydrate"),
-    ("morphine sulfate pentahydrate", "morphine sulfate anhydrous"),
-    ("sodium-ascorbate", "sodium ascorbate"),                     # one name spelled two ways
+@pytest.mark.parametrize("drug, nutrient, parent", [
+    ("SODIUM SUCCINATE", "sodium succinate hexahydrate", None),   # the same compound, with and without its water
+    ("sodium succinate", "Sodium Succinate Hexahydrate", None),
+    ("morphine sulfate pentahydrate", "morphine sulfate anhydrous", "morphine"),
+    ("sodium-ascorbate", "sodium ascorbate", "ascorbate"),        # one name spelled two ways, and its parent beside it
+    ("calcium gluconate", "calcium gluconate", "calcium atom"),
 ])
-def test_two_names_that_differ_only_in_the_water_or_the_spelling_are_the_same_item_when_there_is_no_parent(matched, drug, nutrient):
-    assert matched([drug], [nutrient]) == {drug: nutrient}
+@pytest.mark.parametrize("parent_first", [False, True])
+def test_two_names_that_differ_only_in_the_water_or_the_spelling_are_the_same_item_with_or_without_a_parent_beside_it(matched, drug, nutrient, parent, parent_first):
+    nutrients = [nutrient] if parent is None else ([parent, nutrient] if parent_first else [nutrient, parent])
+    assert matched([drug], nutrients) == {drug: nutrient}
 
 
 def test_a_name_that_only_looks_alike_is_not_the_same_item(matched):
@@ -187,8 +191,24 @@ def test_a_drug_item_that_has_several_equally_good_parents_is_spelled_like_one_o
     """Two nutrient items can be the free form of one base name. The drug item is matched to the one it is spelled like, and when none is, nothing is guessed: the list has to say."""
     assert matched(["zinc"], ["zinc atom", "zinc(2+)"]) == {"zinc": "zinc(2+)"}, "`zinc(2+)` is spelled zinc once its charge is taken off"
     assert matched(["zinc"], ["zinc(2+)", "zinc atom"]) == {"zinc": "zinc(2+)"}
-    with pytest.raises(ValueError, match="'zinc chloride' is equally well matched to .*zinc atom.*zinc\\(2\\+\\)"):
-        matched(["zinc chloride"], ["zinc atom", "zinc(2+)"])
+    for nutrients in (["zinc atom", "zinc(2+)"], ["zinc(2+)", "zinc atom"]):
+        with pytest.raises(ValueError, match="'zinc chloride'.*zinc atom.*zinc\\(2\\+\\)"):
+            matched(["zinc chloride"], nutrients)   # the names come in their own order, whichever way the list is written
+
+
+def test_every_drug_item_that_cannot_be_told_from_several_nutrient_items_is_named_in_the_one_refusal(matched):
+    """The refusal comes once and names every such item, so that a list that has several is mended in one pass and not one pass for each."""
+    with pytest.raises(ValueError) as refused:
+        matched(["zinc chloride", "zinc sulfate", "magnesium sulfate", "iron sulfate"], ["zinc atom", "zinc(2+)", "magnesium(2+)", "magnesium atom", "iron atom"])
+    said = str(refused.value)
+    assert all(name in said for name in ("'zinc chloride'", "'zinc sulfate'", "'magnesium sulfate'")), said
+    assert "iron sulfate" not in said, "an item with one parent is not refused"
+    assert said.index("'magnesium sulfate'") < said.index("'zinc chloride'"), "in the order of the names, so that the message does not depend on the order of the list"
+
+
+def test_two_nutrient_items_spelled_alike_leave_the_drug_item_spelled_like_them_refused(matched):
+    with pytest.raises(ValueError, match="'sodium ascorbate'.*sodium ascorbate.*sodium ascorbate hydrate"):
+        matched(["sodium ascorbate"], ["sodium ascorbate", "sodium ascorbate hydrate", "ascorbate"])
 
 
 def test_the_words_that_say_how_much_water_and_the_word_that_says_an_element_is_meant_are_taken_off_by_one_function_each():
@@ -222,16 +242,19 @@ def test_one_track_moves_a_drug_item_that_is_matched_and_leaves_one_that_is_not(
 NINE_SODIUM_SALTS = ("SODIUM ACETATE", "SODIUM BENZOATE", "SODIUM BICARBONATE", "SODIUM CARBONATE", "SODIUM CHLORIDE", "SODIUM CITRATE", "SODIUM GLUCONATE", "SODIUM LACTATE", "sodium sulfate")
 WHAT_CHANGED_FROM_VERSION_7 = {
     **{name: ("sodium succinate hexahydrate", None) for name in NINE_SODIUM_SALTS},
-    **{name: ("calcium citrate", "calcium atom") for name in ("CALCIUM ACETATE", "CALCIUM CARBONATE", "CALCIUM CHLORIDE", "calcium atom", "calcium gluconate")},
-    **{name: ("sodium ascorbate", "ascorbate") for name in ("ascorbate", "sodium ascorbate", "sodium-ascorbate")},
+    **{name: ("calcium citrate", "calcium atom") for name in ("CALCIUM ACETATE", "CALCIUM CARBONATE", "CALCIUM CHLORIDE", "calcium atom")},
+    "calcium gluconate": ("calcium citrate", "calcium gluconate"),
+    "ascorbate": ("sodium ascorbate", "ascorbate"),
+    "sapropterin dihydrochloride": ("sapropterin", "sapropterin dihydrochloride"),
     "testosterone": ("testosterone sulfate", "testosterone"),
     "dehydroepiandrosterone": ("dehydroepiandrosterone sulfate", "dehydroepiandrosterone"),
 }
 
 
-def test_the_matching_differs_from_version_7s_in_nineteen_drug_items_and_in_no_other(version_7_matching):
-    """The deviation from version 7, item by item: nine sodium salts that are matched to nothing, five items of calcium that are matched to the element and not to one salt of it, three forms of vitamin C that are matched to
-    ascorbate and not to its sodium salt, and testosterone and dehydroepiandrosterone, which were matched to their sulfates. Every other drug item that was matched is matched as it was, and none is matched that was not."""
+def test_the_matching_differs_from_version_7s_in_eighteen_drug_items_and_in_no_other(version_7_matching):
+    """The deviation from version 7, item by item: nine sodium salts that are matched to nothing, three salts of calcium that are matched to the element and not to one salt of it, the element and calcium gluconate that are
+    matched to themselves and not to calcium citrate, ascorbate that is matched to itself and not to its sodium salt, sapropterin dihydrochloride that is matched to itself and not to sapropterin, and testosterone and
+    dehydroepiandrosterone, which were matched to their sulfates. Every other drug item that was matched is matched as it was, and none is matched that was not."""
     drugs, nutrients, was, now = library.items(DRUG), library.items(NUTRIENT), version_7_matching(), library.same_item_across_tracks()
     changed = {drugs[key].name: (nutrients[was[key]].name if key in was else None, nutrients[now[key]].name if key in now else None) for key in set(was) | set(now) if was.get(key) != now.get(key)}
     assert changed == WHAT_CHANGED_FROM_VERSION_7
@@ -248,15 +271,34 @@ def test_the_drugs_that_were_taken_for_foods_are_drugs_again_and_the_intended_ma
 
     assert where("SODIUM BENZOATE") == "drug: SODIUM BENZOATE" and where("SODIUM CHLORIDE") == "drug: SODIUM CHLORIDE"
     assert where("SODIUM SUCCINATE") == "nutrient: sodium succinate hexahydrate", "the same compound with its water"
-    assert where("CALCIUM CARBONATE") == "nutrient: calcium atom" and where("calcium gluconate") == "nutrient: calcium atom"
+    assert where("CALCIUM CARBONATE") == "nutrient: calcium atom" and where("calcium gluconate") == "nutrient: calcium gluconate"
     assert where("MAGNESIUM CARBONATE") == "nutrient: magnesium(2+)" and where("ZINC SULFATE") == "nutrient: zinc atom"
-    assert where("sapropterin dihydrochloride") == "nutrient: sapropterin" and where("SODIUM PHENYLACETATE") == "nutrient: phenylacetate"
+    assert where("sapropterin dihydrochloride") == "nutrient: sapropterin dihydrochloride" and where("SODIUM PHENYLACETATE") == "nutrient: phenylacetate"
+    assert where("sodium ascorbate") == "nutrient: sodium ascorbate" and where("sodium-ascorbate") == "nutrient: sodium ascorbate" and where("ascorbate") == "nutrient: ascorbate"
     assert where("POTASSIUM IODIDE") == "nutrient: iodide" and where("ARGININE HYDROCHLORIDE") == "nutrient: arginine" and where("testosterone") == "nutrient: testosterone"
 
 
-def test_every_match_is_to_the_parent_compound_or_to_the_same_name_apart_from_water():
+def test_every_match_is_to_the_same_name_apart_from_water_or_to_the_parent_when_no_nutrient_is_spelled_like_the_drug():
     drugs, nutrients = library.items(DRUG), library.items(NUTRIENT)
+    spelled = {}
+    for key, item in nutrients.items():
+        spelled.setdefault(library.without_water(item.name), []).append(key)
     for drug_key, nutrient_key in library.same_item_across_tracks().items():
         drug, nutrient = drugs[drug_key], nutrients[nutrient_key]
         assert library.base_name(drug.name) == library.base_name(nutrient.name)
-        assert library.free_form(nutrient.name) == library.base_name(drug.name) or library.without_water(nutrient.name) == library.without_water(drug.name), (drug.name, nutrient.name)
+        if library.without_water(drug.name) in spelled:
+            assert nutrient_key in spelled[library.without_water(drug.name)], f"{drug.name} has a nutrient item of its own name, and is matched to {nutrient.name}"
+        else:
+            assert library.free_form(nutrient.name) == library.base_name(drug.name), (drug.name, nutrient.name)
+
+
+def test_every_drug_item_that_has_a_nutrient_item_of_its_own_name_is_matched_to_that_item_in_the_real_catalogue():
+    """The review found `sodium ascorbate` sent to `ascorbate` while a nutrient item of that name stood beside it, which left one compound as two items. There are a hundred such names, and none may be matched elsewhere."""
+    drugs, nutrients, found = library.items(DRUG), library.items(NUTRIENT), library.same_item_across_tracks()
+    spelled = {}
+    for key, item in nutrients.items():
+        spelled.setdefault(library.without_water(item.name), []).append(key)
+    same_name = {key: spelled[library.without_water(item.name)] for key, item in drugs.items() if library.without_water(item.name) in spelled}
+    assert len(same_name) > 100, "the catalogue has about a hundred drug items that are also nutrient items by name"
+    assert all(len(keys) == 1 for keys in same_name.values()), "no name is held by two nutrient items"
+    assert {key: found.get(key) for key in same_name} == {key: keys[0] for key, keys in same_name.items()}

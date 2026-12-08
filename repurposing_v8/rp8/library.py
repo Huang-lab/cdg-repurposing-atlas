@@ -298,16 +298,22 @@ def one_track(track: str, key: str) -> tuple[str, str]:
 
 @lru_cache(maxsize=1)
 def same_item_across_tracks() -> dict[str, str]:
-    """Items of the drug track that are also in the nutrient track, matched to the nutrient item that is the parent of their base name.
+    """Items of the drug track that are also in the nutrient track: each is matched to the nutrient item that is the same compound, and failing that to the nutrient item that is the parent of its base name.
 
     An item that can be eaten belongs to the nutrient track, so that one thing is not offered twice as two different kinds of answer.
 
-    Several nutrient items can share one base name: `calcium atom`, `calcium citrate` and `calcium gluconate`, `testosterone` and `testosterone sulfate`, `ascorbate` and `sodium ascorbate`.
+    **The same compound comes first.** A drug item and a nutrient item that are spelled alike, apart from the water they hold, are one thing whatever else shares their base name: `sodium ascorbate` is the nutrient
+    `sodium ascorbate` and not `ascorbate`, and `calcium gluconate` is not the element. Matched to the parent instead, the nutrient item of that very name would be left standing as a second item for the same compound.
+
+    **Then the parent.** Several nutrient items can share one base name: `calcium atom`, `calcium citrate` and `calcium gluconate`, `testosterone` and `testosterone sulfate`, `ascorbate` and `sodium ascorbate`.
     Version 7 took the last of them in the order of the keys, which is an accident of how the keys are written, and it made ten sodium salts, sodium benzoate among them, into `sodium succinate hexahydrate`,
-    and testosterone into its sulfate. A drug item is now matched to the parent of its base name, which is the nutrient item that is that name and nothing more: the free form, the element or the ion.
-    A salt of calcium is calcium, a hydrochloride of arginine is arginine, and testosterone is testosterone. When there is no parent, it is matched to the item spelled like it apart from the water it holds,
-    which is the same compound, and otherwise to nothing: a salt of sodium is not a different salt of sodium. When two nutrient items are equally good the drug item is matched to the one spelled like it,
-    and when none is the list is asked to say which, because a guess here puts one drug in another's place on every gene's list.
+    and testosterone into its sulfate. A drug item that no nutrient item is spelled like is matched to the parent of its base name, which is the nutrient item that is that name and nothing more: the free form,
+    the element or the ion. A salt of calcium is calcium, a hydrochloride of arginine is arginine. Where there is no parent either it is matched to nothing, because a salt of sodium is not a different salt of sodium.
+
+    The words that make a salt are those of `base_name`, which cannot tell a salt from an ester or a conjugate. Where the nutrient list holds the compound under its own name the first rule finds it, as it finds
+    `testosterone` and not its sulfate. Where it does not, the compound is matched as a salt would be: `cortisone acetate` is matched to `cortisone`, which version 7 did as well and which is left as it was.
+
+    When two nutrient items are equally good, nothing is guessed: a wrong guess puts one drug in another's place on every gene's list. The matching stops once and names every drug item that the list has to settle.
     """
     nutrients = items(NUTRIENT)
     by_free_form: dict[str, list[str]] = defaultdict(list)
@@ -316,13 +322,14 @@ def same_item_across_tracks() -> dict[str, str]:
         by_free_form[free_form(item.name)].append(key)
         by_spelling[without_water(item.name)].append(key)
     found: dict[str, str] = {}
+    undecided: dict[str, list[str]] = {}
     for key, item in items(DRUG).items():
-        spelling = without_water(item.name)
-        candidates = by_free_form.get(base_name(item.name)) or by_spelling.get(spelling) or []
+        candidates = by_spelling.get(without_water(item.name)) or by_free_form.get(base_name(item.name)) or []
         if len(candidates) > 1:
-            candidates = [other for other in candidates if without_water(nutrients[other].name) == spelling] or candidates
-        if len(candidates) > 1:
-            raise ValueError(f"{item.name!r} is equally well matched to {sorted(nutrients[other].name for other in candidates)} among the things that can be eaten, and nothing says which it is")
-        if candidates:
+            undecided[item.name] = sorted(nutrients[other].name for other in candidates)
+        elif candidates:
             found[key] = candidates[0]
+    if undecided:
+        raise ValueError("a drug item that can also be eaten is matched to one nutrient item, and nothing says which for "
+                         + "; ".join(f"{name!r} (equally well matched to {', '.join(names)})" for name, names in sorted(undecided.items())))
     return found

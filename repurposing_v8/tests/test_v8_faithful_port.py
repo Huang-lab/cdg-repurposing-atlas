@@ -15,9 +15,9 @@ Version 7's files were written with `-I`, so agreeing with them under both seeds
 The one file that differs is `outputs/engines/coverage.json`, in one key: version 7 recorded the work folder of the machine that built it as an absolute path, and version 8 records it by name.
 
 One thing in what the carried methods share has been corrected on purpose: the matching of a drug item to the nutrient item that is the same thing (`library.same_item_across_tracks`), which version 7 got wrong for
-nineteen drug items. So the comparison with version 7's bytes is made with version 7's matching put in its place, which it is given in a fresh process, and it is as strong as it was: anything else that changed shows.
+eighteen drug items. So the comparison with version 7's bytes is made with version 7's matching put in its place, which it is given in a fresh process, and it is as strong as it was: anything else that changed shows.
 What the corrected matching changes is held to its own account (`test_the_corrected_matching_changes_what_the_five_carried_methods_write_only_on_the_items_it_matches_differently`): every row of the three tables
-that differs sits on one of the nineteen drug items or on a nutrient item that one of them was or is matched to, and no other row differs.
+that differs sits on one of the eighteen drug items or on a nutrient item that one of them was or is matched to, and no other row differs.
 """
 from __future__ import annotations
 
@@ -168,8 +168,8 @@ def table(path: Path) -> tuple[list[str], list[tuple[str, ...]]]:
 # What the corrected matching changes in what the five carried methods write, counted: the rows that are in one run and not in the other, in the three tables, and the leads and removals the summary counts.
 WHAT_THE_CORRECTION_CHANGES = {
     "outputs/engines/candidates.csv.gz": {"rows": 31804, "only_with_version_7s_matching": 106, "only_with_the_corrected_matching": 106},
-    "outputs/rank/leads.csv.gz": {"rows": (30011, 30000), "only_with_version_7s_matching": 145, "only_with_the_corrected_matching": 134},
-    "outputs/rank/removed.csv.gz": {"rows": (1164, 1161), "only_with_version_7s_matching": 8, "only_with_the_corrected_matching": 5},
+    "outputs/rank/leads.csv.gz": {"rows": (30011, 30000), "only_with_version_7s_matching": 152, "only_with_the_corrected_matching": 141},
+    "outputs/rank/removed.csv.gz": {"rows": (1164, 1161), "only_with_version_7s_matching": 9, "only_with_the_corrected_matching": 6},
 }
 
 
@@ -183,7 +183,7 @@ def test_the_corrected_matching_changes_what_the_five_carried_methods_write_only
     before, after = version_7_matching(), library.same_item_across_tracks()
     changed = {key for key in set(before) | set(after) if before.get(key) != after.get(key)}
     touched = {(library.DRUG, key) for key in changed} | {(library.NUTRIENT, before[key]) for key in changed if key in before} | {(library.NUTRIENT, after[key]) for key in changed if key in after}
-    assert len(changed) == 19 and len(touched) == 28
+    assert len(changed) == 18 and len(touched) == 30
 
     for name, counted in WHAT_THE_CORRECTION_CHANGES.items():
         head_was, rows_was = table(was / name)

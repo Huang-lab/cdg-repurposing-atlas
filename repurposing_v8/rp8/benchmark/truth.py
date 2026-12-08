@@ -23,7 +23,7 @@ from __future__ import annotations
 
 import csv
 from collections import defaultdict
-from collections.abc import Mapping
+from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -142,19 +142,28 @@ def _says(label: str) -> str:
     return "other"
 
 
+def rows_of(path: Path, left_out: Iterable[str] = ()) -> list[dict]:
+    """The rows of one list, without the rows that are named as not being rows of it. Every reader of a list goes through here, so that none of them reads a row that another leaves out.
+
+    A row that is named and is not in the file stops the reading, so that an exception written for one file cannot outlive it.
+    """
+    kept: list[dict] = []
+    found: set[str] = set()
+    with open(path, newline="", encoding="utf-8") as handle:
+        for row in csv.DictReader(handle):
+            if row.get("truth_id") in left_out:
+                found.add(row["truth_id"])
+            else:
+                kept.append(row)
+    if found != set(left_out):
+        raise ValueError(f"{path.name}: {sorted(set(left_out) - found)} named as not a row of the list is not in it, so this is not the file that the exception was written for")
+    return kept
+
+
 def _rows(blocks: dict[str, Path], not_rows: Mapping[str, Mapping[str, str]] | None = None) -> list[dict]:
     raw: list[dict] = []
     for name, path in sorted(blocks.items()):
-        left_out = (not_rows or {}).get(name, {})
-        found: set[str] = set()
-        with open(path, newline="", encoding="utf-8") as handle:
-            for row in csv.DictReader(handle):
-                if row.get("truth_id") in left_out:
-                    found.add(row["truth_id"])
-                    continue
-                raw.append({**row, "block": name})
-        if found != set(left_out):
-            raise ValueError(f"{path.name}: {sorted(set(left_out) - found)} named as not a row of the list is not in it, so this is not the file that the exception was written for")
+        raw += [{**row, "block": name} for row in rows_of(path, (not_rows or {}).get(name, {}))]
     return raw
 
 

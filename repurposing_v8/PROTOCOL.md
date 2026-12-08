@@ -44,13 +44,15 @@ Version 7's published figures carry the row, and its known defects now say so.
 A second defect of an answer key that version 7 carried is also corrected, and it is a deviation from version 7 that is said here.
 A drug that can also be eaten belongs to the nutrient track, and version 7 matched a drug to a nutrient by the name that is left once its salt words are taken off.
 Several nutrient items can share one such name, and version 7 took the last of them in the order of the keys, which is an accident of how the keys are written.
-It made ten sodium salts, sodium benzoate among them, into the one nutrient `sodium succinate hexahydrate`, five items of calcium into `calcium citrate`, three forms of vitamin C into `sodium ascorbate`, and testosterone and dehydroepiandrosterone into their sulfates.
-Version 8 matches a drug to the nutrient that is its parent compound, which is the name itself: the free form, the element or the ion.
-When there is no parent it matches the nutrient that is spelled like it apart from the water it holds, and otherwise it matches nothing.
-Nineteen drug items are matched differently: nine sodium salts that are matched to nothing and stay drugs, five items of calcium that are matched to the element, three forms of vitamin C that are matched to ascorbate, and testosterone and dehydroepiandrosterone, which are matched to themselves.
+It made ten sodium salts into the one nutrient `sodium succinate hexahydrate`, which is right for sodium succinate and wrong for the other nine, sodium benzoate among them.
+It made five items of calcium into `calcium citrate`, ascorbate into `sodium ascorbate`, sapropterin dihydrochloride into `sapropterin`, and testosterone and dehydroepiandrosterone into their sulfates.
+Version 8 matches a drug to the nutrient that is the same compound, which is the item spelled like it apart from the water it holds.
+When there is none it matches the nutrient that is its parent compound, which is the name itself: the free form, the element or the ion, and when there is neither it matches nothing.
+Eighteen drug items are matched differently: nine sodium salts that are matched to nothing and stay drugs, three salts of calcium that are matched to the element, and six items that are matched to themselves and not to another compound that shares their base name, which are the element calcium, calcium gluconate, ascorbate, sapropterin dihydrochloride, testosterone and dehydroepiandrosterone.
 The tenth sodium salt is sodium succinate, which is the compound that `sodium succinate hexahydrate` names, and it keeps its match.
-The other 130 matches are as version 7 had them, and no drug is matched that was not.
-Nineteen of the 351 nutrient answers of the four older lists were answers for a sodium salt, and they are drug answers now.
+The two spellings of sodium ascorbate were matched to the nutrient `sodium ascorbate` by version 7 and are matched to it now.
+The other 131 matches are as version 7 had them, and no drug is matched that was not.
+Nineteen of the 351 nutrient answers of the four older lists were answers for a sodium salt, eighteen for sodium benzoate and one for sodium chloride, and they are drug answers now.
 Version 7's published figures carry the old matching, and its known defects now say so.
 
 ## 1. What is being tested
@@ -253,8 +255,10 @@ A track needs at least 30 genes in at least 20 disease groups to be read as blin
 Its counts are shown, and nothing about it is called blind.
 The plan of this release proposed 60 genes in 40 disease groups, before anything was counted.
 The rehearsal then showed 34 genes in 25 disease groups on the drug track and 15 genes in 11 on the nutrient track, so that neither track would have reached it.
+The rehearsal was run again after the matching of drug items to nutrient items was corrected (section 0), and the sizes are the same.
 The owner then set the floor at 30 genes in 20 disease groups, on 8 December 2026.
 That is a choice made after the size was known and before any method was scored, and it is said here.
+On the sizes of the rehearsal the drug track clears the floor and the nutrient track does not, so that if the list comes out the same size nothing on the nutrient track is called blind, and its counts are shown.
 A test holds the floor to the constant that the scorer uses.
 
 **What was done before the freeze.**

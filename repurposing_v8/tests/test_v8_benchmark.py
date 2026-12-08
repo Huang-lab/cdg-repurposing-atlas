@@ -572,6 +572,7 @@ def test_the_genes_the_new_list_leaves_out_are_the_ones_the_catalogue_and_every_
     named = {"development": ["DEV2", "DEV1", "DEV1"], "block_b": ["BB1"], "block_c": ["CC1", "CC2"], "block_d": ["DD1"]}
     lists = {name: write_list(tmp_path / f"{name}.csv", [(gene, "G", "positive_strict", D1, "x") for gene in genes]) for name, genes in named.items()}
     monkeypatch.setattr(score, "LISTS", {**score.LISTS, **lists})
+    monkeypatch.setattr(score, "NOT_A_ROW", {}, raising=True)    # the row that the real block D names is not a row of these made-up lists
     monkeypatch.setattr(universe, "cdg_genes", lambda: ("CDG2", "CDG1"))
     with pytest.raises(score.NotYet):
         score.genes_already_named()
@@ -590,6 +591,26 @@ def test_the_genes_a_list_names_leave_out_the_rows_that_are_not_rows_of_it(tmp_p
     path.write_text("truth_id,gene\nT1,A\nT2,and\nT3,B\nT4,and\n", encoding="utf-8")
     assert score._genes_of(path, ("T2",)) == ("A", "B", "and"), "the other row of the same word is a row of the list and is read"
     assert score._genes_of(path, ("T2", "T4")) == ("A", "B")
+
+
+def test_the_genes_a_list_names_stop_the_reading_when_a_row_named_as_not_a_row_is_not_in_the_list(tmp_path):
+    """The rule of the key, held in the other reader too: an exception written for one file must not linger when the file is another, and here it would leave nothing out and say nothing."""
+    path = tmp_path / "list.csv"
+    path.write_text("truth_id,gene\nT1,A\nT2,and\n", encoding="utf-8")
+    with pytest.raises(ValueError, match=r"list\.csv.*T99"):
+        score._genes_of(path, ("T2", "T99"))
+    assert truth.rows_of(path, ("T2",)) == [{"truth_id": "T1", "gene": "A"}], "the one reader of the rows that both readers use"
+
+
+def test_the_genes_already_named_stop_when_the_list_does_not_hold_the_row_that_is_named_as_not_a_row(marks, monkeypatch, tmp_path):
+    lists = {name: write_list(tmp_path / f"{name}.csv", [(gene, "G", "positive_strict", D1, "x") for gene in genes])
+             for name, genes in {"development": ["DEV1"], "block_b": ["BB1"], "block_c": ["CC1"], "block_d": ["DD1", "DD2"]}.items()}
+    monkeypatch.setattr(score, "LISTS", {**score.LISTS, **lists})
+    monkeypatch.setattr(score, "NOT_A_ROW", {"block_d": {"T9": "a row that this file does not have"}})
+    monkeypatch.setattr(universe, "cdg_genes", lambda: ())
+    (marks / "PROTOCOL_FROZEN.json").write_text("{}", encoding="utf-8")
+    with pytest.raises(ValueError, match=r"block_d\.csv.*T9"):
+        score.genes_already_named()
 
 
 def test_the_rows_that_are_not_rows_are_left_out_of_the_key_and_of_the_genes_every_older_list_names(marks, monkeypatch, tmp_path):
