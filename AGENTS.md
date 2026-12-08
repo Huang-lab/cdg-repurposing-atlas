@@ -11,7 +11,7 @@ Add no agent as co-author unless the person who asked for the change says so.
 
 ## What is here
 
-`repurposing_v6/` is the latest version (version 6, released on 2 Dec 2026): two-track approved-human-drug and clean-supplementable-nutrient lists across all 198 CDG genes, combining verified CDG clinical and laboratory evidence (Tier E), structured S1 to S4 safety grades, a 68-pair tried-or-avoid safeguard table, and bug-fixed metabolic, chaperone, suppressor, backup-isoenzyme and nutrient/donor-loading engines.
+`repurposing_v6/` is an archive now (version 6, released on 2 Dec 2026): two-track approved-human-drug and clean-supplementable-nutrient lists across all 198 CDG genes, combining verified CDG clinical and laboratory evidence (Tier E), structured S1 to S4 safety grades, a 68-pair tried-or-avoid safeguard table, and bug-fixed metabolic, chaperone, suppressor, backup-isoenzyme and nutrient/donor-loading engines.
 Read `repurposing_v6/README.md`, `repurposing_v6/METHODS.md` and `repurposing_v6/benchmark/PROTOCOL_V6.md` before changing anything in version 6.
 `repurposing_v7/` is the latest version: it stands on its own, reading nothing outside its own folder, and `repurposing_v7/README.md` says what it is for and how to run it.
 `repurposing_v7/PROTOCOL.md` says how it was tested and was written before it was tested; `repurposing_v7/KNOWN_DEFECTS.md` says what is wrong with the result.

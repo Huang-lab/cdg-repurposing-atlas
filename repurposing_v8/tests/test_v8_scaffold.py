@@ -27,7 +27,7 @@ def python_files() -> list[Path]:
 def test_no_code_of_version_8_names_a_folder_outside_the_package():
     """A package that names another package cannot be read, run or checked on its own, whatever its documents claim."""
     for path in python_files():
-        if path.name == "test_v8_scaffold.py":
+        if path.relative_to(PACKAGE).as_posix() == "tests/test_v8_scaffold.py":
             continue
         text = path.read_text(encoding="utf-8")
         for name in OUTSIDE:
@@ -44,17 +44,43 @@ def test_only_the_paths_module_works_out_where_the_package_is():
         assert "parents[" not in text, f"{path.relative_to(PACKAGE)} climbs out of its own folder; ask rp8.paths instead"
 
 
-def test_only_the_scorer_may_name_a_block_that_has_been_opened():
-    """Blocks C and D were opened in earlier versions. An engine or a page that could read one could fit to it without anyone noticing."""
-    allowed = set(paths.MAY_READ_USED_BLOCKS)
-    assert allowed == {"paths.py", "score.py"}
+# The tests that name an answer list because what they check is the guard around it, the inputs, or the benchmark itself. Named by path: a file that merely shares a name gets no permission.
+TESTS_THAT_NAME_A_LIST = ("tests/test_v8_scaffold.py", "tests/test_v8_inputs.py", "tests/test_v8_known_and_borrowed.py")
+# The names that only the modules of `paths.MAY_READ_*` may use: the lists opened in earlier versions, and the list that no earlier version opened.
+RESTRICTED = (
+    (("used_blocks", "block_c", "block_d"), paths.MAY_READ_USED_BLOCKS, ("USED_BLOCKS",)),
+    (("block_e_answers",), paths.MAY_READ_BLOCK_E, ("BLOCK_E_ANSWERS",)),
+)
+
+
+def test_only_the_scorer_may_name_an_answer_list_that_has_been_opened_or_is_not_yet():
+    """Blocks C and D were opened in earlier versions, and the new answer list is built after the freeze. An engine or a page that could read one could fit to it without anyone noticing.
+
+    The permission is a path relative to the package and not a file name, so a module that happens to be called `score.py` or `paths.py` somewhere else gets none,
+    and the tests are held to it too, apart from the ones that check the guard itself.
+    """
+    assert paths.MAY_READ_USED_BLOCKS == ("rp8/paths.py", "rp8/benchmark/score.py")
+    assert paths.MAY_READ_BLOCK_E == ("rp8/paths.py", "rp8/benchmark/score.py", "rp8/benchmark/block_e.py")
     for path in python_files():
-        if path.name in allowed or path.name.startswith("test_v8_"):
-            continue
-        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
-            if isinstance(node, ast.Constant) and isinstance(node.value, str):
-                for forbidden in ("used_blocks", "block_c", "block_d"):
-                    assert forbidden not in node.value.lower(), f"{path.relative_to(PACKAGE)} names {node.value!r}"
+        relative = path.relative_to(PACKAGE).as_posix()
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for names, may, attributes in RESTRICTED:
+            if relative in may or relative in TESTS_THAT_NAME_A_LIST:
+                continue
+            for node in ast.walk(tree):
+                if isinstance(node, ast.Constant) and isinstance(node.value, str):
+                    for forbidden in names:
+                        assert forbidden not in node.value.lower(), f"{relative} names {node.value!r}"
+                if isinstance(node, ast.Attribute) and node.attr in attributes:
+                    raise AssertionError(f"{relative} reaches for paths.{node.attr}, which only {', '.join(may)} may")
+                if isinstance(node, ast.ImportFrom) and any(alias.name in attributes for alias in node.names):
+                    raise AssertionError(f"{relative} imports {', '.join(a.name for a in node.names)}, which only {', '.join(may)} may")
+
+
+def test_a_file_that_shares_the_name_of_the_scorer_gets_no_permission():
+    """The test above reads the permission as a path. This is the case the version before it would have let through."""
+    assert "rp8/engines/score.py" not in paths.MAY_READ_USED_BLOCKS and "rp8/pages/paths.py" not in paths.MAY_READ_USED_BLOCKS
+    assert all("/" in name for name in paths.MAY_READ_USED_BLOCKS + paths.MAY_READ_BLOCK_E), "a bare file name would be matched by any module of that name"
 
 
 def test_the_guard_refuses_a_block_that_has_been_opened():
@@ -62,6 +88,14 @@ def test_the_guard_refuses_a_block_that_has_been_opened():
         with pytest.raises(paths.NotForYou):
             paths.assert_not_used_block(paths.USED_BLOCKS / name)
     paths.assert_not_used_block(paths.TRUTH / "development.csv")
+
+
+def test_the_guard_refuses_the_answer_list_that_no_earlier_version_opened():
+    with pytest.raises(paths.NotForYou):
+        paths.assert_not_block_e(paths.BLOCK_E_ANSWERS)
+    paths.assert_not_block_e(paths.BENCHMARK_OUTPUTS / "results.json")
+    paths.assert_not_block_e(paths.TRUTH / "development.csv")
+    assert paths.BLOCK_E_ANSWERS.parent == paths.BENCHMARK_OUTPUTS and not paths.BLOCK_E_ANSWERS.is_file(), "it does not exist before the freeze, so there is nothing to look at"
 
 
 def test_the_package_writes_only_where_it_may():
@@ -163,12 +197,40 @@ def test_no_file_the_package_writes_may_name_the_machine_that_wrote_it():
     io.write_text(paths.work_dir() / "named_by_what_it_is.txt", "written to the work folder outside the repository")
 
 
+# The places a test needs are written in pieces, because the hygiene check refuses any line of code that holds a home folder, and a test of that guard is no exception.
+A_UNIX_HOME_WITH_A_LETTER_OUTSIDE_ASCII = "/".join(("", "Users", "zo\u00eb", "Projects", "CDG"))
+A_WINDOWS_HOME = "\\".join(("C:", "Users", "kuan", "work"))
+SOME_HOME_FOLDERS = ("Users", "home")
+
+
+def test_the_machine_path_guard_sees_a_place_however_a_format_spells_it(monkeypatch, tmp_path):
+    """A home folder with a letter outside ASCII is written by JSON as a code, and a Windows path has its backslashes doubled; the guard has to see both, and `/root` is a home like any other."""
+    for here in (A_UNIX_HOME_WITH_A_LETTER_OUTSIDE_ASCII, A_WINDOWS_HOME, "/root"):
+        monkeypatch.setattr(paths, "machine_paths", lambda here=here: (here,))
+        with pytest.raises(io.MachinePath):
+            io.write_json(paths.OUTPUTS / "a_record.json", {"where": here + "/candidates.csv.gz"})
+        with pytest.raises(io.MachinePath):
+            io.write_text(paths.OUTPUTS / "a_record.txt", f"at {here}")
+    assert not (paths.OUTPUTS / "a_record.json").exists() and not (paths.OUTPUTS / "a_record.txt").exists()
+
+
+def test_working_out_which_places_to_refuse_creates_nothing(monkeypatch, tmp_path):
+    """Asking is not allowed to have the side effect of making the work folder, which the version before did on every guarded write."""
+    work = tmp_path / "not_there_yet"
+    monkeypatch.setenv("CDG_V8_WORK", str(work))
+    assert str(work) in paths.machine_paths()
+    assert not work.exists()
+    monkeypatch.setattr(paths.Path, "home", classmethod(lambda cls: paths.Path("/root")))
+    assert "/root" in paths.machine_paths() and "/" not in paths.machine_paths()
+
+
 def test_nothing_committed_names_a_machine():
     """Every file under outputs/ and public/, gzipped or not, names no home folder, whichever machine it was built on."""
     import gzip
     import re
 
-    pattern = re.compile(rb"/Users/[A-Za-z0-9._-]+/|/home/[A-Za-z0-9._-]+/|[A-Za-z]:\\\\Users\\\\")
+    homes = [re.escape("/" + folder + "/").encode() + rb"[A-Za-z0-9._-]+/" for folder in SOME_HOME_FOLDERS]
+    pattern = re.compile(b"|".join(homes + [rb"[A-Za-z]:\\{1,2}" + SOME_HOME_FOLDERS[0].encode() + rb"\\{1,2}"]))
     needles = [name.encode("utf-8") for name in paths.machine_paths()]
     for root in (paths.OUTPUTS, paths.PUBLIC):
         for path in sorted(root.rglob("*")) if root.exists() else []:

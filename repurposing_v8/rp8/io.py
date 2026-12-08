@@ -33,10 +33,18 @@ class MachinePath(ValueError):
     """Raised when a file would name the machine that wrote it."""
 
 
+def _spellings(name: str) -> tuple[bytes, ...]:
+    """Every way a place can end up in a file: as it is, and as JSON writes it, which escapes a backslash and, for a name with a letter outside ASCII, writes the letter as a code."""
+    plain = name
+    escaped_ascii = json.dumps(name, ensure_ascii=True)[1:-1]
+    escaped_utf8 = json.dumps(name, ensure_ascii=False)[1:-1]
+    return tuple(sorted({form.encode("utf-8") for form in (plain, escaped_ascii, escaped_utf8)}))
+
+
 def _assert_no_machine_path(raw: bytes) -> None:
     """Refuse text that holds the home folder, the folder of the package or the work folder, so that no record can name the machine that built it."""
     for name in paths.machine_paths():
-        if name.encode("utf-8") in raw:
+        if any(form in raw for form in _spellings(name)):
             raise MachinePath(f"this file would contain {name!r}, a place on the machine that built it; name the work folder by what it is and not by where it is")
 
 

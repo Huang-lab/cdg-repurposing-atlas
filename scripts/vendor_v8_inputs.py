@@ -14,7 +14,10 @@ without needing version 7 beside it. Those hashes are read from the freeze recor
 
 usage, from the repository root:
     python3 -I scripts/vendor_v8_inputs.py            copy every file; write inputs/INPUTS_MANIFEST.json and tests/fixtures/carried_from_v7.json
-    python3 -I scripts/vendor_v8_inputs.py --check    write nothing; exit 1 when a copy differs from the file it came from
+    python3 -I scripts/vendor_v8_inputs.py --check    write nothing; exit 1 when a copy, the manifest or the record of what the carried methods wrote differs from what this script would write
+
+`--check` rebuilds the whole manifest from the commit the manifest records and compares it with the file byte for byte, so a changed role, upstream, origin or size is found and not only a changed hash.
+It does not ask git which commit last touched version 7's inputs, because a shallow clone cannot answer that: the commit is read from the manifest, and git is asked only whether the commit is in this clone.
 
 Inputs that version 8 fetches itself are not copied from anywhere, and each one is recorded in the manifest with its address, its release, the day it was taken and its hash (kind "fetched").
 """
@@ -68,16 +71,51 @@ def sha256_file(path: Path) -> str:
     return digest.hexdigest()
 
 
+def git(*args: str) -> subprocess.CompletedProcess:
+    return subprocess.run(["git", *args], capture_output=True, text=True, cwd=REPO)
+
+
 def commit_of_version_7_inputs() -> str:
     """The commit that last changed the files being copied, so a copy can be checked against git history and not only against the working tree.
 
     It is the last commit that touched `repurposing_v7/inputs/` and not the one the repository is at, so it does not move when an unrelated file is committed.
+    A manifest that names no commit, or one that names a commit the files were not taken from, would pass every later check and say nothing, so this refuses to guess:
+    it stops when git cannot answer, and when the files being copied are not the files of that commit.
     """
     try:
-        done = subprocess.run(["git", "log", "-1", "--format=%H", "--", "repurposing_v7/inputs"], capture_output=True, text=True, cwd=REPO, check=True)
-        return done.stdout.strip()
-    except (subprocess.CalledProcessError, FileNotFoundError):
-        return ""
+        done = git("log", "-1", "--format=%H", "--", "repurposing_v7/inputs")
+    except FileNotFoundError:
+        raise SystemExit("git is not installed, so the commit the inputs are copied from cannot be recorded; run this where git is") from None
+    commit = done.stdout.strip()
+    if done.returncode != 0 or not commit:
+        raise SystemExit(f"git does not say which commit last changed repurposing_v7/inputs ({done.stderr.strip() or 'no such commit'}); run this from a full clone of the repository")
+    changed = git("status", "--porcelain", "--", "repurposing_v7/inputs").stdout.strip()
+    if changed:
+        raise SystemExit(f"repurposing_v7/inputs has changes that are not committed, so no commit describes what would be copied; commit them first:\n{changed}")
+    return commit
+
+
+def recorded_commit() -> str:
+    """The commit the manifest on disk says the copies were taken from, or nothing when there is no manifest."""
+    return json.loads(MANIFEST.read_text(encoding="utf-8")).get("taken_from_commit", "") if MANIFEST.is_file() else ""
+
+
+def commit_is_here(commit: str) -> bool | None:
+    """True when this clone holds the commit, false when it holds the whole history and the commit is not in it, and nothing when git cannot say.
+
+    Not being able to say is not a fault: a source archive has no history, and a shallow clone, which is what the continuous check makes, has only the end of it.
+    """
+    try:
+        if git("rev-parse", "--is-shallow-repository").stdout.strip() != "false":
+            return None
+        return git("cat-file", "-e", f"{commit}^{{commit}}").returncode == 0
+    except FileNotFoundError:
+        return None
+
+
+def file_at_commit(commit: str, path: str) -> bytes | None:
+    done = subprocess.run(["git", "show", f"{commit}:{path}"], capture_output=True, cwd=REPO)
+    return done.stdout if done.returncode == 0 else None
 
 
 def version_7_manifest() -> dict:
@@ -139,16 +177,28 @@ def render(obj: dict) -> str:
     return json.dumps(obj, indent=2, sort_keys=True, ensure_ascii=True) + "\n"
 
 
-def main(argv: list[str] | None = None) -> int:
-    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("--check", action="store_true", help="write nothing; report what differs and exit 1")
-    args = ap.parse_args(argv)
+MANIFEST_NOTE = (
+    "Every file version 8 reads. A copied file is byte for byte the file named by its origin, which is a file of version 7's inputs; its earlier origin is what version 7 recorded for it. "
+    "A fetched file records its address, its release, the day it was taken and its hash. Version 8 reads nothing outside its own folder, "
+    "so this manifest is where a reader finds out what each input is and where it came from."
+)
 
-    commit = commit_of_version_7_inputs()
-    listed = entries(commit)
+
+def manifest_text(commit: str, listed: list[dict]) -> str:
+    """The manifest as it is written, and as `--check` expects to find it."""
+    return render({"note": MANIFEST_NOTE, "taken_from_commit": commit, "files": listed})
+
+
+def check() -> int:
+    """Write nothing. Every copy is the file it came from, the manifest is what this script would write, and so is the record of what the carried methods wrote."""
     problems: list[str] = []
-
-    if args.check:
+    commit = recorded_commit()
+    if not MANIFEST.is_file():
+        problems.append("inputs/INPUTS_MANIFEST.json is missing")
+    elif not (len(commit) == 40 and all(c in "0123456789abcdef" for c in commit)):
+        problems.append("inputs/INPUTS_MANIFEST.json names no commit the copies were taken from")
+    else:
+        listed = entries(commit)
         for entry in listed:
             copy = INPUTS / entry["path"]
             if entry["kind"] != "copied":
@@ -157,22 +207,35 @@ def main(argv: list[str] | None = None) -> int:
                 problems.append(f"missing copy: inputs/{entry['path']}")
             elif sha256_file(copy) != entry["sha256"]:
                 problems.append(f"differs from the file it came from: inputs/{entry['path']}")
-        if MANIFEST.is_file():
-            recorded = json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]
-            if [e["path"] for e in recorded] != [e["path"] for e in listed]:
-                problems.append("inputs/INPUTS_MANIFEST.json lists a different set of files")
-            for entry in recorded:
-                if entry["kind"] == "copied" and entry["origin"]["path"].startswith("repurposing_v7/") and sha256_file(REPO / entry["origin"]["path"]) != entry["sha256"]:
-                    problems.append(f"the file of version 7 has changed since it was copied: {entry['origin']['path']}")
-        else:
-            problems.append("inputs/INPUTS_MANIFEST.json is missing")
-        if not FIXTURE.is_file() or FIXTURE.read_text(encoding="utf-8") != render(carried_outputs()):
-            problems.append("tests/fixtures/carried_from_v7.json is not what version 7's freeze record gives")
-        for line in problems:
-            print(line)
-        print("every copied input is the file it came from" if not problems else "run: python3 -I scripts/vendor_v8_inputs.py")
-        return 1 if problems else 0
+        if MANIFEST.read_text(encoding="utf-8") != manifest_text(commit, listed):
+            problems.append("inputs/INPUTS_MANIFEST.json is not what this script writes from the files it copies (a path, a size, a hash, a role, an origin or the note differs)")
+        here = commit_is_here(commit)
+        if here is False:
+            problems.append(f"the commit the manifest says the copies were taken from, {commit}, is not in this repository")
+        elif here:
+            # The commit is only a claim until the files at that commit are the files that were copied.
+            for entry in listed:
+                if entry["kind"] == "copied":
+                    held = file_at_commit(commit, entry["origin"]["path"])
+                    if held is None or hashlib.sha256(held).hexdigest() != entry["sha256"]:
+                        problems.append(f"{entry['origin']['path']} at commit {commit[:7]} is not the file that was copied")
+    if not FIXTURE.is_file() or FIXTURE.read_text(encoding="utf-8") != render(carried_outputs()):
+        problems.append("tests/fixtures/carried_from_v7.json is not what version 7's freeze record gives")
+    for line in problems:
+        print(line)
+    print("every copied input is the file it came from" if not problems else "run: python3 -I scripts/vendor_v8_inputs.py")
+    return 1 if problems else 0
 
+
+def main(argv: list[str] | None = None) -> int:
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("--check", action="store_true", help="write nothing; report what differs and exit 1")
+    args = ap.parse_args(argv)
+    if args.check:
+        return check()
+
+    commit = commit_of_version_7_inputs()
+    listed = entries(commit)
     for entry in listed:
         if entry["kind"] != "copied":
             continue
@@ -180,15 +243,7 @@ def main(argv: list[str] | None = None) -> int:
         copy.parent.mkdir(parents=True, exist_ok=True)
         shutil.copyfile(REPO / entry["origin"]["path"], copy)
     total = sum(e["bytes"] for e in listed)
-    MANIFEST.write_text(render({
-        "note": (
-            "Every file version 8 reads. A copied file is byte for byte the file named by its origin, which is a file of version 7's inputs; its earlier origin is what version 7 recorded for it. "
-            "A fetched file records its address, its release, the day it was taken and its hash. Version 8 reads nothing outside its own folder, "
-            "so this manifest is where a reader finds out what each input is and where it came from."
-        ),
-        "taken_from_commit": commit,
-        "files": listed,
-    }), encoding="utf-8")
+    MANIFEST.write_text(manifest_text(commit, listed), encoding="utf-8")
     FIXTURE.parent.mkdir(parents=True, exist_ok=True)
     FIXTURE.write_text(render(carried_outputs()), encoding="utf-8")
     print(f"{len(listed)} inputs in repurposing_v8/inputs/ ({total:,} bytes), largest {max(e['bytes'] for e in listed):,}")

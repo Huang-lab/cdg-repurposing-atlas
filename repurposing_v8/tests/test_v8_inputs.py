@@ -12,6 +12,8 @@ The chain behind it, from the file of version 7 back to the archived file versio
 from __future__ import annotations
 
 import csv
+import importlib.util
+import json
 import os
 import subprocess
 import sys
@@ -30,6 +32,13 @@ ORIGINS_PRESENT = all((ARCHIVES / e["origin"]["path"]).is_file() for e in FILES 
 needs_archives = pytest.mark.skipif(
     not REQUIRED and not ORIGINS_PRESENT,
     reason="the files these copies came from are not here; set CDG_REQUIRE_ARCHIVES=1 in the whole repository to require this check",
+)
+
+
+THE_SCRIPT = ARCHIVES / "scripts" / "vendor_v8_inputs.py"
+needs_the_script = pytest.mark.skipif(
+    not REQUIRED and not THE_SCRIPT.is_file(),
+    reason="the script that copies the inputs lives beside the packages and is not here; set CDG_REQUIRE_ARCHIVES=1 in the whole repository to require this check",
 )
 
 
@@ -87,9 +96,124 @@ def test_every_copy_is_byte_for_byte_the_file_it_came_from():
 @needs_archives
 def test_the_script_that_copied_the_inputs_agrees_with_the_manifest():
     """The one script that touches both version 7 and this package says so too: every copy, the list of files in the manifest, and the record of what the carried methods wrote."""
-    script = ARCHIVES / "scripts" / "vendor_v8_inputs.py"
-    done = subprocess.run([sys.executable, "-I", str(script), "--check"], capture_output=True, text=True, cwd=ARCHIVES)
+    done = subprocess.run([sys.executable, "-I", str(THE_SCRIPT), "--check"], capture_output=True, text=True, cwd=ARCHIVES)
     assert done.returncode == 0, done.stdout + done.stderr
+
+
+def vendor_script():
+    """The script that copies the inputs, loaded as a module so that a test can point it at a changed manifest and at a git that says no. It is read from where the repository keeps it."""
+    spec = importlib.util.spec_from_file_location("vendor_v8_inputs", THE_SCRIPT)
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+def changed_manifest(tmp_path, change) -> Path:
+    record = json.loads(paths.INPUTS_MANIFEST.read_text(encoding="utf-8"))
+    change(record)
+    target = tmp_path / "INPUTS_MANIFEST.json"
+    target.write_text(json.dumps(record, indent=2, sort_keys=True, ensure_ascii=True) + "\n", encoding="utf-8")
+    return target
+
+
+@needs_archives
+@pytest.mark.parametrize("what", ["role", "bytes", "upstream", "earlier_origin", "origin_commit", "note", "order"])
+def test_the_check_finds_a_change_anywhere_in_the_manifest_and_not_only_in_a_hash(tmp_path, monkeypatch, capsys, what):
+    """The version before compared the list of paths and the hashes, so a changed role, size or origin passed. The whole manifest is rebuilt from what version 7 holds and compared byte for byte."""
+    def change(record):
+        first = record["files"][0]
+        if what == "role":
+            first["role"] += " (edited)"
+        elif what == "bytes":
+            first["bytes"] += 1
+        elif what == "upstream":
+            first["upstream"]["source"] += " (edited)"
+        elif what == "earlier_origin":
+            first["earlier_origin"]["recorded_by"] = "someone else"
+        elif what == "origin_commit":
+            first["origin"]["commit"] = "0" * 40
+        elif what == "note":
+            record["note"] += " (edited)"
+        else:
+            record["files"].reverse()
+
+    module = vendor_script()
+    assert module.check() == 0, "the manifest as committed is what the script writes"
+    monkeypatch.setattr(module, "MANIFEST", changed_manifest(tmp_path, change))
+    capsys.readouterr()
+    assert module.check() == 1
+    assert "is not what this script writes" in capsys.readouterr().out
+
+
+@needs_archives
+def test_a_manifest_that_names_no_commit_is_refused(tmp_path, monkeypatch, capsys):
+    module = vendor_script()
+    monkeypatch.setattr(module, "MANIFEST", changed_manifest(tmp_path, lambda record: record.update(taken_from_commit="")))
+    assert module.check() == 1
+    assert "names no commit" in capsys.readouterr().out
+
+
+@needs_archives
+def test_the_check_works_from_the_commit_the_manifest_records_and_not_from_what_git_says_now(monkeypatch):
+    """A shallow clone, which is what the continuous check gets, cannot say which commit last changed version 7's inputs. The check must not ask."""
+    module = vendor_script()
+    monkeypatch.setattr(module, "commit_of_version_7_inputs", lambda: (_ for _ in ()).throw(AssertionError("the check asked git which commit last changed the inputs")))
+    monkeypatch.setattr(module, "commit_is_here", lambda commit: None)
+    assert module.check() == 0
+
+
+@needs_archives
+def test_the_check_says_when_the_commit_it_is_told_is_not_in_the_history(monkeypatch, capsys):
+    module = vendor_script()
+    monkeypatch.setattr(module, "commit_is_here", lambda commit: False)
+    assert module.check() == 1
+    assert "is not in this repository" in capsys.readouterr().out
+
+
+@needs_archives
+def test_the_check_says_when_the_files_at_the_recorded_commit_are_not_the_files_that_were_copied(monkeypatch, capsys):
+    module = vendor_script()
+    monkeypatch.setattr(module, "commit_is_here", lambda commit: True)
+    monkeypatch.setattr(module, "file_at_commit", lambda commit, path: b"not the file")
+    assert module.check() == 1
+    assert "is not the file that was copied" in capsys.readouterr().out
+
+
+@needs_the_script
+def test_a_shallow_clone_or_a_missing_git_cannot_say_whether_the_commit_is_here(monkeypatch):
+    module = vendor_script()
+    def answer(out, code=0):
+        return lambda *args: subprocess.CompletedProcess([], code, stdout=out, stderr="")
+
+    monkeypatch.setattr(module, "git", answer("true\n"))
+    assert module.commit_is_here("a" * 40) is None
+    monkeypatch.setattr(module, "git", answer("", 128))
+    assert module.commit_is_here("a" * 40) is None
+
+    def no_git(*args):
+        raise FileNotFoundError("git")
+
+    monkeypatch.setattr(module, "git", no_git)
+    assert module.commit_is_here("a" * 40) is None
+
+
+@needs_the_script
+@pytest.mark.parametrize("failure", ["no git", "git fails", "no commit", "uncommitted changes"])
+def test_copying_refuses_to_record_a_commit_it_cannot_name(monkeypatch, failure):
+    """A manifest with an empty commit passes every later check and says nothing, so copying stops instead of writing one."""
+    module = vendor_script()
+
+    def git(*args):
+        if failure == "no git":
+            raise FileNotFoundError("git")
+        if args[0] == "log":
+            return subprocess.CompletedProcess([], 128 if failure == "git fails" else 0, stdout="" if failure != "uncommitted changes" else "a" * 40 + "\n", stderr="fatal: not a git repository")
+        return subprocess.CompletedProcess([], 0, stdout=" M the/folder/x.csv\n" if failure == "uncommitted changes" else "", stderr="")
+
+    monkeypatch.setattr(module, "git", git)
+    with pytest.raises(SystemExit) as stopped:
+        module.commit_of_version_7_inputs()
+    assert str(stopped.value), "it says why"
 
 
 def test_what_version_7_derived_is_copied_and_says_so():

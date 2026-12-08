@@ -14,6 +14,8 @@ from __future__ import annotations
 import importlib
 from dataclasses import dataclass, field
 
+from . import paths
+
 
 @dataclass(frozen=True)
 class Stage:
@@ -39,6 +41,22 @@ class Stage:
                 return False
             raise
         return callable(getattr(module, self.function, None))
+
+    @property
+    def is_done(self) -> bool:
+        """Whether a stage that runs once has already left its mark. A stage that may be run again is never done, because running it again is allowed."""
+        return self.once and paths.has_run(self.name)
+
+    def all_needs(self) -> tuple[str, ...]:
+        """Everything this stage depends on, directly or through another stage, so that a stage is not run on a result that was never taken."""
+        found: list[str] = []
+        pending = list(self.needs)
+        while pending:
+            name = pending.pop(0)
+            if name not in found:
+                found.append(name)
+                pending.extend(BY_NAME[name].needs)
+        return tuple(found)
 
     def call(self):
         module = importlib.import_module(self.module)

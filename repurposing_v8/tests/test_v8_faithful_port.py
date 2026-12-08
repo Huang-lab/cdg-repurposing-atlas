@@ -11,10 +11,12 @@ The one file that differs is `outputs/engines/coverage.json`, in one key: versio
 """
 from __future__ import annotations
 
+import contextlib
 import json
 import os
 import subprocess
 import sys
+from pathlib import Path
 
 import pytest
 
@@ -23,6 +25,42 @@ from rp8 import io, paths
 FIXTURE = json.loads((paths.TESTS / "fixtures" / "carried_from_v7.json").read_text(encoding="utf-8"))
 THE_ONE_DIFFERENCE = FIXTURE["the_one_difference"]
 STAGES_THAT_WRITE_THEM = ("universe", "engines", "nominate")
+# Where those stages write inside the package. A rerun that goes wrong must not leave these changed, and a rerun that goes right must leave them as they were.
+WHERE_THEY_WRITE = ("outputs/engines", "outputs/rank", "outputs/universe.json")
+
+
+def files_under(base: Path, place: str) -> list[Path]:
+    root = base / place
+    if root.is_file():
+        return [root]
+    return sorted(p for p in root.rglob("*") if p.is_file()) if root.is_dir() else []
+
+
+@contextlib.contextmanager
+def kept_and_put_back(base: Path = paths.PACKAGE, places: tuple[str, ...] = WHERE_THEY_WRITE):
+    """Rerunning a stage rewrites the files this package holds, so what was there is kept and put back, whatever the rerun did and whether or not it finished.
+
+    Without this a rerun that wrote something different would leave the package different, the next test would be comparing against the changed files,
+    and a person who ran the tests would find files modified that they never touched.
+    """
+    held = {path: path.read_bytes() for place in places for path in files_under(base, place)}
+    try:
+        yield
+    finally:
+        for place in places:
+            for path in files_under(base, place):
+                if path not in held:
+                    path.unlink()
+        for path, data in held.items():
+            if not path.is_file() or path.read_bytes() != data:
+                path.parent.mkdir(parents=True, exist_ok=True)
+                path.write_bytes(data)
+
+
+@pytest.fixture
+def put_back_what_was_there():
+    with kept_and_put_back():
+        yield
 
 
 def whole_files_agree() -> list[str]:
@@ -58,8 +96,9 @@ def test_the_difference_is_one_key_and_the_reason_is_written_down():
 
 
 @pytest.mark.parametrize("seed", ["0", "1"])
-def test_the_carried_stages_write_what_version_7_wrote_again_under_either_hash_seed(seed):
+def test_the_carried_stages_write_what_version_7_wrote_again_under_either_hash_seed(seed, put_back_what_was_there):
     """Run again from the inputs, in a fresh process, and compared with what version 7 wrote. This is the faithful-port checkpoint."""
+    before = {path: io.sha256_file(path) for place in WHERE_THEY_WRITE for path in files_under(paths.PACKAGE, place)}
     for stage in STAGES_THAT_WRITE_THEM:
         done = subprocess.run(
             [sys.executable, str(paths.PACKAGE / "run.py"), stage],
@@ -67,3 +106,30 @@ def test_the_carried_stages_write_what_version_7_wrote_again_under_either_hash_s
         )
         assert done.returncode == 0, done.stdout + done.stderr
     assert not whole_files_agree()
+    assert {path: io.sha256_file(path) for place in WHERE_THEY_WRITE for path in files_under(paths.PACKAGE, place)} == before, "rerunning the carried stages changed a file of this package"
+
+
+def test_what_a_rerun_changed_is_put_back(tmp_path):
+    """Shown on a folder of its own, so that a fault in the helper cannot damage the package: a file written over, a file taken away and a file left behind are all put right."""
+    rank = tmp_path / "outputs" / "rank"
+    rank.mkdir(parents=True)
+    (rank / "summary.json").write_bytes(b'{"a": 1}')
+    (rank / "rule_register.csv").write_bytes(b"x,y\n1,2\n")
+    (tmp_path / "outputs" / "universe.json").write_bytes(b"[]")
+    elsewhere = tmp_path / "inputs" / "kept.csv"
+    elsewhere.parent.mkdir()
+    elsewhere.write_bytes(b"not mine to touch")
+
+    with pytest.raises(RuntimeError), kept_and_put_back(tmp_path, ("outputs/rank", "outputs/universe.json")):
+        (rank / "summary.json").write_bytes(b"{}")
+        (rank / "rule_register.csv").unlink()
+        (rank / "left_by_a_rerun.csv").write_bytes(b"x")
+        (tmp_path / "outputs" / "universe.json").write_bytes(b"[1]")
+        elsewhere.write_bytes(b"changed outside the places")
+        raise RuntimeError("a rerun that did not finish")
+
+    assert (rank / "summary.json").read_bytes() == b'{"a": 1}'
+    assert (rank / "rule_register.csv").read_bytes() == b"x,y\n1,2\n"
+    assert (tmp_path / "outputs" / "universe.json").read_bytes() == b"[]"
+    assert not (rank / "left_by_a_rerun.csv").exists()
+    assert elsewhere.read_bytes() == b"changed outside the places", "only the places it was told about are put back"

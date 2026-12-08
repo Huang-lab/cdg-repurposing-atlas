@@ -7,6 +7,8 @@ No other module of this package builds a path from `__file__` or climbs out of t
 
 The evaluation blocks in `inputs/truth/used_blocks/` had each been opened before this version was designed, so none of them is blind.
 Only the modules named by `MAY_READ_USED_BLOCKS` may read them, which keeps every engine, builder and page away from the answers.
+The answer list that no earlier version opened is built after the freeze and is read by nothing but the scorer, and only the modules named by `MAY_READ_BLOCK_E` may name it.
+Both lists of modules are paths relative to the package, never bare file names, so a module that happens to be called `score.py` somewhere else gets no such permission.
 """
 from __future__ import annotations
 
@@ -42,9 +44,14 @@ FACTS_FILE = FACTS / "facts.json"
 
 FREEZE_RECORD = BENCHMARK_OUTPUTS / "PROTOCOL_FROZEN.json"
 SCORED_MARKER = BENCHMARK_OUTPUTS / "SCORED_MARKER.json"
+# The order of the kinds of lead, written from the development list alone and named by the freeze record, so that the order that is scored is the order that is shown.
+KINDS_ORDER = BENCHMARK_OUTPUTS / "kinds_order.json"
+# The answer list that no earlier version opened. It is written once, after the freeze and before the score, and nothing may read it but the scorer.
+BLOCK_E_ANSWERS = BENCHMARK_OUTPUTS / "block_e_answers.csv"
 
-# The modules of this package that may name a file of `inputs/truth/used_blocks/`, enforced by `tests/test_v8_scaffold.py`.
-MAY_READ_USED_BLOCKS = ("paths.py", "score.py")
+# The modules of this package that may name a file of `inputs/truth/used_blocks/` or the new answer list, as paths relative to the package, enforced by `tests/test_v8_scaffold.py`.
+MAY_READ_USED_BLOCKS = ("rp8/paths.py", "rp8/benchmark/score.py")
+MAY_READ_BLOCK_E = ("rp8/paths.py", "rp8/benchmark/score.py", "rp8/benchmark/block_e.py")
 
 
 class NotForYou(PermissionError):
@@ -58,9 +65,25 @@ def assert_not_used_block(path: str | Path) -> None:
         raise NotForYou(f"{resolved} is an evaluation block that has been opened; only {' and '.join(MAY_READ_USED_BLOCKS)} may read it")
 
 
+def assert_not_block_e(path: str | Path) -> None:
+    """Refuse the path of the answer list that no earlier version opened. Only the builder that writes it and the scorer that reads it may name it."""
+    if Path(path).resolve() == BLOCK_E_ANSWERS.resolve():
+        raise NotForYou(f"{Path(path).resolve()} is the answer list that has not been opened; only {' and '.join(MAY_READ_BLOCK_E)} may name it")
+
+
+def has_run(stage: str) -> bool:
+    """Whether a stage that runs once has left its mark: the freeze record, the answer list built after the freeze, and the marker of the score. Any other stage may be run again."""
+    marks = {"freeze": FREEZE_RECORD, "block_e": BLOCK_E_ANSWERS, "score": SCORED_MARKER}
+    return stage in marks and marks[stage].is_file()
+
+
+def _work_path() -> Path:
+    return Path(os.environ.get("CDG_V8_WORK") or Path.home() / ".cache" / "cdg_v8_work").expanduser()
+
+
 def work_dir() -> Path:
     """The folder outside the repository for caches, screenshots and anything else too large to keep: `CDG_V8_WORK`, by default `~/.cache/cdg_v8_work`."""
-    path = Path(os.environ.get("CDG_V8_WORK") or Path.home() / ".cache" / "cdg_v8_work").expanduser()
+    path = _work_path()
     path.mkdir(parents=True, exist_ok=True)
     return path
 
@@ -71,8 +94,8 @@ def machine_paths() -> tuple[str, ...]:
     No file this package writes may contain one of them. Such a path means nothing anywhere else, it says who ran the build, and in version 7 one reached a committed file
     that the freeze then named, which could not be corrected without scoring a second time. A record names the work folder by what it is and never by where it is.
     """
-    found = {str(Path.home()), str(PACKAGE), str(PACKAGE.parent), str(work_dir()), str(work_dir().resolve())}
-    return tuple(sorted(name for name in found if len(name) > 5))
+    found = {str(Path.home()), str(PACKAGE), str(PACKAGE.parent), str(_work_path()), str(_work_path().resolve())}
+    return tuple(sorted(name for name in found if len(name) > 1))   # not the root of the file system, which a container may call home, and which would match every path
 
 
 def in_package(path: str | Path) -> bool:
