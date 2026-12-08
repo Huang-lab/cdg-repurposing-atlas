@@ -239,8 +239,10 @@ The floor was proposed in the plan of this release before anything was counted, 
 The builder was written against small made-up tables whose lists were worked out by hand.
 It was then rehearsed on a throwaway copy of the real tables, to find out whether it runs on them and how large the list is.
 Only counts were read: the rows left at each step, and the genes, the disease groups and the answers of each track.
+One printout of the last rehearsal went further, and that is said here: it listed how many answers came from each record of a source, which names the drug by its number in DrugCentral and the disease by its number in MeDIC.
+No such number was looked up, no name of a gene, a drug or a disease was shown, and nothing in a rule or a method was chosen because of it.
 No pair of a gene and a drug was printed, opened or read, by a person or by an agent.
-The rules above were written while those counts were being read.
+The rules above were written while the counts were being read.
 That is a limit, and it is said here: the sizes were known when the rules were fixed, and the answers were not.
 
 **When it is built, and what it writes.**

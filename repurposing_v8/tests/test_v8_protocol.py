@@ -85,6 +85,14 @@ def test_the_protocol_says_that_the_scorer_waits_for_the_freeze_record_and_does_
     assert "the freeze record was written" not in PROTOCOL
 
 
+def test_the_protocol_says_that_one_printout_of_the_rehearsal_went_further_than_counts_and_what_it_showed():
+    """A pre-registration that said "only counts" of a rehearsal that once printed more would be a claim that is not true, so what was printed is said, and so is what was not."""
+    assert "One printout of the last rehearsal went further, and that is said here" in PROTOCOL
+    assert "which names the drug by its number in DrugCentral and the disease by its number in MeDIC" in PROTOCOL
+    assert "No such number was looked up, no name of a gene, a drug or a disease was shown, and nothing in a rule or a method was chosen because of it." in PROTOCOL
+    assert "No pair of a gene and a drug was printed, opened or read, by a person or by an agent." in PROTOCOL
+
+
 def test_the_protocol_has_the_sections_every_reader_looks_for():
     headings = [line for line in PROTOCOL.splitlines() if line.startswith("## ")]
     for needed in ("What is different from version 7", "What is being tested", "What is measured", "What it is compared with", "What is frozen, and when", "Amendments", "What this cannot tell anyone"):
