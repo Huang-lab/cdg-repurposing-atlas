@@ -625,7 +625,7 @@ def test_the_development_report_says_what_the_list_is_and_flags_the_method_that_
         flags = found["tracks"][track]["ancestry"]
         assert [flag["resource"] for flag in flags["borrowed"]] == [resources.THE_DEVELOPMENT_LIST] and flags["borrowed"][0]["reads_the_list_itself"]
         reads_chembl = {module.METHOD for module in nominate.METHODS if resources.CHEMBL in module.INPUT_RESOURCES}
-        assert reads_chembl == {"target", "suppressor", "proximity", "rescue"}, "the four methods that read the drug records of ChEMBL, and no other"
+        assert reads_chembl == {"target", "suppressor", "proximity", "rescue", "upstream"}, "the five methods that read the drug records of ChEMBL, and no other"
         reads_regulatory = {module.METHOD for module in nominate.METHODS if set(resources.REGULATORY_INDICATIONS) & set(module.INPUT_RESOURCES)}
         assert reads_regulatory == {"matrix"}, "the one model that someone else trained, which says one of its training sets is taken from regulatory authorities"
         for name in sorted(set(flags) - {"borrowed"}):

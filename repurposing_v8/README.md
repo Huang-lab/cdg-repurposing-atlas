@@ -5,7 +5,7 @@ Every row this package produces is a hypothesis for laboratory evaluation and ne
 
 **In preparation.**
 The package is being built.
-The inputs are in, the five methods carried over from the previous release write what that release wrote, six methods have been added (target matching, the interaction-based suppressor, network proximity, look-alikes of what an enzyme makes or acts on, genetic rescue in yeast, flies, worms and cells, and the scores of the MATRIX model of Every Cure), one earlier method was not brought back (a graph model, below), and nothing has been frozen or scored.
+The inputs are in, the five methods carried over from the previous release write what that release wrote, seven methods have been added (target matching, the interaction-based suppressor, network proximity, look-alikes of what an enzyme makes or acts on, genetic rescue in yeast, flies, worms and cells, the scores of the MATRIX model of Every Cure, and drugs that block an enzyme upstream of what a broken enzyme takes up, which version 7 had left out by mistake), one earlier method was not brought back (a graph model, below), and nothing has been frozen or scored.
 `python3 -I repurposing_v8/run.py status` says what each stage does and whether it has been built.
 
 ## What version 8 is for

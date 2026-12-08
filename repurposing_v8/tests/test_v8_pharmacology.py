@@ -146,10 +146,10 @@ def test_what_a_drug_does_is_said_as_a_verb_for_a_clause_about_the_drug_and_as_a
 
 
 def test_no_sentence_of_a_method_says_recorded_as_and_then_a_verb_that_does_not_follow_it():
-    """Four methods write 'is recorded as ...' about what a drug does to a protein; a sentence that read 'is recorded as lowers or blocks' went unnoticed for two waves."""
+    """Five methods write 'is recorded as ...' about what a drug does to a protein; a sentence that read 'is recorded as lowers or blocks' went unnoticed for two waves."""
     import pandas as pd
 
     candidates = pd.read_csv(paths.ENGINE_OUTPUTS / "candidates.csv.gz", dtype=str, keep_default_na=False, usecols=["method", "because"])
     said = candidates[candidates["because"].str.contains("is recorded as ")]
-    assert set(said["method"]) == {"target", "suppressor", "proximity", "rescue"}, "the check has something to read from each of the four methods that write it"
+    assert set(said["method"]) == {"target", "suppressor", "proximity", "rescue", "upstream"}, "the check has something to read from each of the five methods that write it"
     assert not said["because"].str.contains(r"recorded as (?:raises|lowers)", regex=True).any()
