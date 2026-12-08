@@ -9,30 +9,35 @@ from __future__ import annotations
 
 import pytest
 
-from rp8 import humangem, library, pharmacology as pharm, resources, structures
+from rp8 import humangem, library, nominate, pharmacology as pharm, resources, structures
 from rp8.engines import lookalike
 
 DRUG, NUTRIENT = library.DRUG, library.NUTRIENT
 
 
-def reaction(rid: str, genes: set[str], substrates: set[str], products: set[str], name: str = "") -> humangem.Reaction:
-    return humangem.Reaction(rid=rid, name=name or rid, substrates=frozenset(substrates), products=frozenset(products), genes=frozenset(genes), ways=(frozenset(genes),), reversible=False, too_many_ways=False)
+def reaction(rid: str, genes: set[str], substrates: set[str], products: set[str], name: str = "", reversible: bool = False) -> humangem.Reaction:
+    return humangem.Reaction(rid=rid, name=name or rid, substrates=frozenset(substrates), products=frozenset(products), genes=frozenset(genes), ways=(frozenset(genes),), reversible=reversible, too_many_ways=False)
 
 
 @pytest.fixture
 def world(monkeypatch):
     """Gene G runs one reaction that takes SUB (compound 1) and the coin COIN (compound 99) and makes PRO (compound 2). H has the same reaction and a gain of function.
-    S takes SUB and BOTH (compound 4), so SUB is used by three genes (G, H and S) and BOTH by two (B and S), and PRO by two (G and H).
+    S takes SUB and BOTH (compound 4), so SUB is used by four genes (G, H, S and B4GALT1) and BOTH by two (B and S), and PRO by three (G, H and B4GALT1). T carries compound 5 from outside to inside, V runs a reversible
+    reaction between compounds 6 and 7, and B4GALT1 (which a rule of the register is about) runs two reactions: one makes PRO and has the words N-acetyl-D-glucosamine in its name, one makes lactose (compound 8).
 
     OTHERS are a hundred and one reactions of other genes that use COIN, which makes it what every enzyme uses. NOKEYS (compound 3) has no structure keys. Who is alike to whom is `likeness`.
     """
-    species = {"SUB": "1", "PRO": "2", "NOKEYS": "3", "COIN": "99", "BOTH": "4"}
+    species = {"SUB": "1", "PRO": "2", "NOKEYS": "3", "COIN": "99", "BOTH": "4", "OUTSIDE": "5", "INSIDE": "5", "REVA": "6", "REVB": "7", "LACTOSE": "8"}
     reactions = {"R_G": reaction("R_G", {"G"}, {"SUB", "COIN"}, {"PRO"}, "the reaction of G"),
                  "R_H": reaction("R_H", {"H"}, {"SUB", "COIN"}, {"PRO"}, "the reaction of H"),
                  "R_N": reaction("R_N", {"N"}, {"NOKEYS"}, {"COIN"}),
                  "R_B1": reaction("R_B1", {"B"}, {"BOTH"}, {"COIN"}, "B uses it up"),
                  "R_B2": reaction("R_B2", {"B"}, {"COIN"}, {"BOTH"}, "B makes it"),
-                 "R_S": reaction("R_S", {"S"}, {"SUB", "BOTH"}, {"COIN"}, "the reaction of S")}
+                 "R_S": reaction("R_S", {"S"}, {"SUB", "BOTH"}, {"COIN"}, "the reaction of S"),
+                 "R_T": reaction("R_T", {"T"}, {"OUTSIDE"}, {"INSIDE"}, "transport of compound five"),
+                 "R_V": reaction("R_V", {"V"}, {"REVA"}, {"REVB"}, "a balance", reversible=True),
+                 "R_B4A": reaction("R_B4A", {"B4GALT1"}, {"SUB"}, {"PRO"}, "UDP-galactose:N-acetyl-D-glucosamine 4-beta-galactosyltransferase"),
+                 "R_B4B": reaction("R_B4B", {"B4GALT1"}, {"SUB", "COIN"}, {"LACTOSE"}, "lactose synthase")}
     for n in range(101):
         reactions[f"R_OTHER{n}"] = reaction(f"R_OTHER{n}", {f"OTHER{n}"}, {"COIN"}, {"COIN"})
     gene_reactions: dict[str, set[str]] = {}
@@ -41,7 +46,8 @@ def world(monkeypatch):
             gene_reactions.setdefault(gene, set()).add(rid)
     model = humangem.Model(
         reactions=reactions, gene_reactions={g: frozenset(r) for g, r in gene_reactions.items()},
-        metabolite_name={"SUB": "the substrate", "PRO": "the product", "NOKEYS": "a compound with no keys", "COIN": "the coin", "BOTH": "the compound both ways"},
+        metabolite_name={"SUB": "the substrate", "PRO": "the product", "NOKEYS": "a compound with no keys", "COIN": "the coin", "BOTH": "the compound both ways", "OUTSIDE": "the carried compound",
+                         "INSIDE": "the carried compound", "REVA": "one end of the balance", "REVB": "the other end", "LACTOSE": "lactose"},
         metabolite_inchi={}, metabolite_chebi={}, metabolite_pubchem=species, producers={}, consumers={}, rules_too_large=(),
     )
     likeness: dict[str, list[structures.Alike]] = {}
@@ -57,7 +63,7 @@ def world(monkeypatch):
     world.likeness = likeness
     lookalike._use_of_each_compound.cache_clear()
     monkeypatch.setattr(humangem, "read", lambda: model)
-    monkeypatch.setattr(structures, "metabolite_keys", lambda: {cid: None for cid in ("1", "2", "4", "99")})      # compound 3 has none
+    monkeypatch.setattr(structures, "metabolite_keys", lambda: {cid: None for cid in ("1", "2", "4", "5", "6", "7", "8", "99")})      # compound 3 has none
     monkeypatch.setattr(structures, "alike", lambda cid: tuple(sorted(likeness.get(cid, ()), key=lambda a: (-a.similarity, a.track, a.item))))
     monkeypatch.setattr(pharm, "directions", lambda: dict(world.directions))
     yield world
@@ -81,6 +87,22 @@ def test_the_compounds_of_an_enzyme_are_what_its_reactions_make_and_act_on_witho
 
 def test_a_compound_that_a_gene_makes_in_one_reaction_and_uses_in_another_is_one_that_it_makes(world):
     assert {cid: role for cid, (_name, role, _r) in lookalike.ligands("B").items()} == {"4": "makes"}
+
+
+def test_a_compound_a_carrier_moves_or_a_reversible_reaction_runs_both_ways_is_one_the_enzyme_acts_on_and_not_one_it_makes(world):
+    """The model writes a transport as the same compound on both sides, and a reversible reaction in a direction that is a convention. Neither makes a compound."""
+    assert {cid: role for cid, (_n, role, _r) in lookalike.ligands("T").items()} == {"5": "acts on"}
+    assert {cid: role for cid, (_n, role, _r) in lookalike.ligands("V").items()} == {"6": "acts on", "7": "acts on"}
+    a, b = world.items[:2]
+    world.alike("5", a, 0.95)
+    world.alike("7", b, 0.95)
+    assert graded("T") == {(DRUG, a): "L2"} and graded("V") == {(DRUG, b): "L2"}, "a stand-in for what is made is not said of a carrier or of one end of a balance"
+
+
+def test_on_the_real_model_a_carrier_or_a_flippase_makes_nothing():
+    for gene in ("MPDU1", "RFT1"):
+        roles = {role for _name, role, _reaction in lookalike.ligands(gene).values()}
+        assert roles <= {"acts on"}, f"{gene}: {roles}"
 
 
 def test_a_gene_the_model_does_not_know_has_no_compounds(world):
@@ -144,12 +166,25 @@ def test_a_thing_on_both_catalogues_is_one_lead_on_the_nutrient_track_and_is_cou
     assert library.items(NUTRIENT)[nutrient_entry].name in leads[0].because
 
 
+def test_the_register_reads_the_claim_and_not_the_name_of_the_reaction(world):
+    """B4GALT1 has a rule that removes a lead that says lactose, and another that says N-acetylglucosamine. One of its reactions has the second in its name. A look-alike of a compound of that reaction is not
+    a look-alike of N-acetylglucosamine and stays; a look-alike of lactose, which the rule is about, goes."""
+    a, b = world.items[:2]
+    world.alike("2", a, 0.95)                      # of the product of the reaction whose name has N-acetyl-D-glucosamine in it
+    world.alike("8", b, 0.95)                      # of lactose
+    found = {n.candidate.item: n for n in nominate.nominate("B4GALT1", methods=(lookalike,))}
+    assert found[a].shown, found[a].removed_because
+    assert "N-acetyl-D-glucosamine" in found[a].candidate.because, "the reader still sees the reaction"
+    assert not found[b].shown and "harm.makes_the_block_worse" in found[b].rules_fired
+    assert found[a].candidate.claim == f"{library.items(DRUG)[a].name} is a look-alike of the product"
+
+
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 # Order, the cap, and what is said
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def test_a_compound_that_fewer_enzymes_use_says_more_and_comes_first_at_equal_likeness(world):
-    """S acts on SUB, which three genes use, and on BOTH, which two do. An item as alike to the one as another is to the other comes after it."""
+    """S acts on SUB, which four genes use, and on BOTH, which two do. An item as alike to the one as another is to the other comes after it."""
     common, rare = world.items[:2]
     world.alike("1", common, 0.95)
     world.alike("4", rare, 0.95)
@@ -157,13 +192,13 @@ def test_a_compound_that_fewer_enzymes_use_says_more_and_comes_first_at_equal_li
     assert [c.item for c in second] == [rare, common]
     assert second[0].strength > second[1].strength
     assert lookalike.specificity("4") == pytest.approx(1 / 2, abs=1e-9), "two enzymes: one over the logarithm of four to the base two"
-    assert lookalike.specificity("1") == pytest.approx(1 / 2.321928094887362, abs=1e-9), "three enzymes: one over the logarithm of five"
+    assert lookalike.specificity("1") == pytest.approx(1 / 2.584962500721156, abs=1e-9), "four enzymes: one over the logarithm of six"
     assert lookalike.specificity("99") < lookalike.specificity("1"), "the coin is used by more than a hundred"
 
 
 def test_how_alike_still_counts_for_more_than_a_little_rarity_within_a_grade(world):
     close, far = world.items[:2]
-    world.alike("1", close, 0.99)                  # SUB, used by three genes
+    world.alike("1", close, 0.99)                  # SUB, used by four genes
     world.alike("4", far, 0.82)                    # BOTH, used by two
     second_and_third = {c.item: c.grade for c in lookalike.for_gene("S")}
     assert second_and_third == {close: "L2", far: "L3"}, "grades are by likeness; the weight orders leads within a grade and never moves one between grades"

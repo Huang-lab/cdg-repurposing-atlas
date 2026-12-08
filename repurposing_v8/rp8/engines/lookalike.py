@@ -10,13 +10,23 @@ what `target` asks and why the two find different things.
 uses (water, protons, ATP, the coenzymes: those in more than a hundred reactions of the model, `CURRENCY`) say nothing about one enzyme and are left out. Each is compared with every item of the two catalogues
 by their structure keys at PubChem (`structures.py`): how alike two compounds are, from 0 to 1.
 
-**What is not a look-alike.** An item whose structure keys are the compound's own is the compound or its mirror image, and is the business of the methods that give or take away a compound the body makes.
+**What the enzyme makes and what it acts on.** A compound is made where it is a product of a reaction that runs one way and does not also take it in. The model writes a reversible reaction in a direction
+that is a convention, and a transport as the same compound on both sides, so a compound met only in those is one the enzyme acts on: a stand-in for "what the enzyme makes" is not a thing to say of a carrier
+or of an enzyme whose product is only one end of a balance.
+
+**What is not a look-alike.** An item whose structure keys are the compound's own is left out. The keys do not see handedness, so they cannot tell the compound from its mirror image or from its stereoisomers:
+glucose, galactose and mannose have the same keys. Such an item may be the compound itself, or one of the sugars that differ from it only in where a hydroxyl points, and which of the two it is cannot be said,
+so it is not offered as a look-alike of the compound. A stereoisomer of what the body makes is what the methods that give or take away such a compound look for (supply, donor, bypass).
+
+**What the register reads.** The reason of a lead says which reaction it went through, which is context. The register reads only the claim, that the item is a look-alike of that compound, so that a rule
+that names a compound for a gene (lactose for `B4GALT1`, the steroids for `SRD5A3`) removes the look-alikes of that compound, as it should, and not a look-alike of another compound that happens to
+be taken in a reaction whose name contains the word.
 
 **Direction is judged only where it can be.** A stand-in for what an enzyme makes helps where the enzyme is lost and does nothing where it is overactive, so for a gain of function the products are not
 looked at. A look-alike of what the enzyme acts on can steady the enzyme or block it, which is the opposite, and nothing here can tell which, so those leads say that the direction is not judged.
 
 **What it cannot see.** The structure keys are coarse and do not see handedness, so the sugars with a nitrogen in the ring, which are the best-known look-alike treatments, are not found (they come out at
-about 0.5 against the sugar they imitate). A compound that resembles the substrate in how it binds and not in how it is built is not found either.
+about 0.5 against the sugar they imitate), and no stereoisomer is found, as above. A compound that resembles the substrate in how it binds and not in how it is built is not found either.
 
 | Grade | The compound |
 | --- | --- |
@@ -50,8 +60,8 @@ MEANING = {
     "L2": "is close to something the gene's enzyme acts on, and may bind where it binds, to steady the enzyme or to block it",
     "L3": "is alike to something the enzyme makes or acts on, less closely; the direction is not judged",
 }
-CANNOT = ("this cannot see handedness or a nitrogen in place of an oxygen, so it misses the best-known look-alike treatments, and a compound that resembles the substrate only in how it binds is not found; "
-          "it cannot say whether a look-alike of what the enzyme acts on steadies the enzyme or blocks it")
+CANNOT = ("this cannot see handedness or a nitrogen in place of an oxygen, so it misses the best-known look-alike treatments and every stereoisomer of a compound (glucose, galactose and mannose are the same to it), "
+          "and a compound that resembles the substrate only in how it binds is not found; it cannot say whether a look-alike of what the enzyme acts on steadies the enzyme or blocks it")
 
 # A compound that takes part in more reactions of the model than this is what every enzyme uses.
 CURRENCY = 100
@@ -80,18 +90,22 @@ def specificity(cid: str) -> float:
 def ligands(gene: str) -> dict[str, tuple[str, str, str]]:
     """The compounds of the reactions the gene's enzyme runs, by PubChem number, as (name, whether the enzyme makes it or acts on it, the reaction).
 
-    Only compounds with structure keys, and not the compounds that every enzyme uses. A compound the gene's reactions make is called a product even where another of its reactions uses it.
+    Only compounds with structure keys, and not the compounds that every enzyme uses. A compound is one the enzyme makes only where it is a product of a reaction that runs one way and that does not
+    also take it in: the model writes a reversible reaction in a direction that is a convention, and writes a transport as the same compound on both sides, so in neither is the compound made.
+    Those are compounds the enzyme acts on. A compound that is made in one reaction of the gene is a product even where another of its reactions uses it.
     """
     model = humangem.read()
     common = _use_of_each_compound()[0]
     found: dict[str, tuple[str, str, str]] = {}
     for rid in sorted(model.gene_reactions.get(gene, ())):
         reaction = model.reactions[rid]
-        for role, species_of_role in (("makes", reaction.products), ("acts on", reaction.substrates)):
-            for species in sorted(species_of_role):
+        taken_in = {model.metabolite_pubchem[s] for s in reaction.substrates if s in model.metabolite_pubchem}
+        for side, species_of_side in (("products", reaction.products), ("substrates", reaction.substrates)):
+            for species in sorted(species_of_side):
                 cid = model.metabolite_pubchem.get(species)
                 if cid is None or common[cid] > CURRENCY or cid not in structures.metabolite_keys():
                     continue
+                role = "makes" if side == "products" and cid not in taken_in and not reaction.reversible else "acts on"
                 held = found.get(cid)
                 if held is None or (role == "makes" and held[1] == "acts on"):
                     found[cid] = (model.metabolite_name.get(species) or species, role, reaction.name or rid)
@@ -128,7 +142,8 @@ def for_gene(gene: str) -> list[Candidate]:
             strength = round(alike.similarity * specificity(cid), 6)
             held = found.get(at)
             if held is None or (GRADES.index(grade), -strength) < (GRADES.index(held.grade), -held.strength):
-                found[at] = Candidate(gene=gene, track=at[0], item=at[1], method=METHOD, grade=grade, because=because, strength=strength, via=name)
+                found[at] = Candidate(gene=gene, track=at[0], item=at[1], method=METHOD, grade=grade, because=because, strength=strength, via=name,
+                                      claim=f"{what} is a look-alike of {name}")
     return _kept(found)
 
 

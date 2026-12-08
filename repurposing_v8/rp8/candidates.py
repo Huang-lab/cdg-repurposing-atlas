@@ -29,6 +29,12 @@ class Candidate:
     chebi_ids: frozenset[str] = frozenset()   # the metabolite this lead is, where the lead is a metabolite
     metal_element: str = ""         # the element, where the lead is a metal
     also_by: tuple[str, ...] = ()   # the other methods and grades that proposed this same lead
+    claim: str = ""                 # what the rule register reads where it must not read all of `because`: what the lead says the item is or does, without the context the sentence gives it
+
+    @property
+    def read_by_the_register(self) -> str:
+        """The words the register reads for this reason: the claim where a method gives one, and the whole sentence where it does not, which is how version 7 read every method's."""
+        return self.claim or self.because
 
     @property
     def bin(self) -> str:
@@ -62,9 +68,11 @@ def merge(one: Candidate, other: Candidate, rank_of_grade) -> Candidate:
     if (one.gene, one.track, one.item) != (other.gene, other.track, other.item):
         raise ValueError("these are not the same lead")
     first, second = sorted((one, other), key=lambda c: (rank_of_grade(c), c.method))
+    claim = f"{first.read_by_the_register}; and the method that looks for {second.method} says: {second.read_by_the_register}" if first.claim or second.claim else ""
     return replace(
         first,
         because=f"{first.because}; and the method that looks for {second.method} says: {second.because}",
+        claim=claim,
         lowers_a_supply=one.lowers_a_supply or other.lowers_a_supply,
         supplies_a_product=one.supplies_a_product or other.supplies_a_product,
         chebi_ids=one.chebi_ids | other.chebi_ids,

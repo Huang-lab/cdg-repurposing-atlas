@@ -141,6 +141,21 @@ def test_three_reasons_are_merged_in_the_order_the_methods_were_given(made_up_me
     assert found[0].candidate.because == ("the first reason; and the method that looks for madeuptwo says: the second reason; and the method that looks for madeupthree says: the third reason")
 
 
+def test_the_register_reads_the_claim_where_a_method_gives_one_and_the_whole_sentence_where_it_does_not(made_up_methods):
+    """A claim is what a lead says the item is or does, without the context the sentence gives it. Two reasons keep both, and no claim at all is no claim, which is how version 7's methods were read."""
+    from rp8.candidates import merge
+
+    plain = Candidate(gene="G", track=library.NUTRIENT, item=made_up_methods.nutrient, method="madeupone", grade="X1", because="the whole sentence")
+    with_claim = Candidate(gene="G", track=library.NUTRIENT, item=made_up_methods.nutrient, method="madeuptwo", grade="Y1", because="a long sentence about a reaction", claim="the claim")
+    assert plain.read_by_the_register == "the whole sentence" and with_claim.read_by_the_register == "the claim"
+    another_plain = Candidate(gene="G", track=library.NUTRIENT, item=made_up_methods.nutrient, method="madeupthree", grade="Z1", because="another sentence")
+    assert merge(plain, another_plain, nominate.how_direct).claim == "", "no claim in either: nothing to carry"
+    merged = merge(plain, with_claim, nominate.how_direct)
+    assert merged.read_by_the_register == "the whole sentence; and the method that looks for madeuptwo says: the claim"
+    assert merged.because == "the whole sentence; and the method that looks for madeuptwo says: a long sentence about a reaction", "the reader still sees all of it"
+    assert merge(with_claim, plain, nominate.how_direct) == merged, "the same two reasons in the other order are the same lead"
+
+
 def test_a_reason_removed_for_a_gene_that_has_no_such_rule_is_not_removed(made_up_methods):
     made_up_methods.says.update({"madeupone": "the first reason", "madeuptwo": "a look-alike of lactose"})
     assert all(n.shown for n in nominate.nominate("MPI", methods=made_up_methods.methods)), "the rule is about B4GALT1 and is read for no other gene"

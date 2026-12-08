@@ -5,8 +5,9 @@ PubChem describes every compound by 881 yes-or-no questions about its structure:
 Two compounds are alike to the degree that they answer yes to the same questions: the number of questions both answer yes to, divided by the number either answers yes to, which is 1 for the same keys
 and 0 for none in common (the Tanimoto coefficient). PubChem's own page of similar compounds uses 0.90 as its default, and that is the value `CLOSE` takes here.
 
-**What the keys do not see.** They do not record the handedness of a molecule, so a compound and its mirror image have the same keys and count as the same compound, which is why an item whose keys are
-identical to a metabolite's is that metabolite and not a look-alike of it. They are also coarse: a sugar and the ring with a nitrogen in place of the oxygen (migalastat and galactose) come out at about 0.5,
+**What the keys do not see.** They do not record the handedness of a molecule, so a compound, its mirror image and its stereoisomers have the same keys (glucose, galactose and mannose, which differ only in
+where a hydroxyl points, are the same to them). An item whose keys are identical to a metabolite's is therefore left out, not called a look-alike of it: it may be that metabolite, or a stereoisomer of it,
+and the keys cannot say which. They are also coarse: a sugar and the ring with a nitrogen in place of the oxygen (migalastat and galactose) come out at about 0.5,
 so this method misses the iminosugars that the best-known look-alike treatments are, and a page that says what the method finds has to say so.
 
 Nothing is fitted and no chemistry library is used. The keys are PubChem's, fetched once by `scripts/fetch_v8_inputs.py` and kept in `inputs/`, and the arithmetic is integer counting, so the result
@@ -87,7 +88,7 @@ def similarity(one: np.ndarray, other: np.ndarray) -> float:
 def alike(cid: str) -> tuple[Alike, ...]:
     """The items of the two catalogues whose structure keys are alike to those of one compound, from `FAIRLY_CLOSE` up, the closest first, each item at its closest entry.
 
-    An item with an entry whose keys are the compound's own is the compound, or its mirror image, and is left out.
+    An item with an entry whose keys are the compound's own is left out: it is the compound, its mirror image or a stereoisomer of it, which the keys cannot tell apart.
     """
     keys = metabolite_keys().get(cid)
     if keys is None:

@@ -66,11 +66,11 @@ def _merged(reasons: list[Candidate]) -> Candidate:
     return reduce(lambda one, other: merge(one, other, how_direct), reasons)
 
 
-def _judged(gene: str, because: str, facts: Candidate) -> list[rules.Decision]:
-    """What the register says about offering this item for this gene on the strength of one sentence, with what is known of the lead as a whole: what it is, and what it is to the gene's enzyme."""
+def _judged(gene: str, reason: Candidate, facts: Candidate) -> list[rules.Decision]:
+    """What the register says about offering this item for this gene on the strength of one reason, with what is known of the lead as a whole: what it is, and what it is to the gene's enzyme."""
     return rules.judge(
         gene, library.items(facts.track)[facts.item],
-        because=because,
+        because=reason.read_by_the_register,
         lowers_a_supply=facts.lowers_a_supply,
         supplies_a_product=facts.supplies_a_product,
         metal_element=facts.metal_element,
@@ -97,12 +97,12 @@ def nominate(gene: str, established=None, methods=None) -> list[Nomination]:
     for reasons in reasons_for(gene, established=established, methods=methods).values():
         everything = _merged(reasons)
         if len(reasons) == 1:
-            out.append(_nomination(everything, _judged(gene, everything.because, everything)))
+            out.append(_nomination(everything, _judged(gene, everything, everything)))
             continue
-        alone = [(reason, _judged(gene, reason.because, everything)) for reason in reasons]
+        alone = [(reason, _judged(gene, reason, everything)) for reason in reasons]
         standing = [reason for reason, decisions in alone if not rules.removed_by(decisions)]
         lead = _merged(standing) if standing else everything
-        out.append(_nomination(lead, _judged(gene, lead.because, everything)))
+        out.append(_nomination(lead, _judged(gene, lead, everything)))
         out += [_nomination(reason, decisions) for reason, decisions in alone if standing and rules.removed_by(decisions)]
     return sorted(out, key=lambda n: (n.candidate.track, n.candidate.method, n.candidate.grade, -n.candidate.strength, n.candidate.item, n.shown))
 
@@ -119,7 +119,10 @@ def shown_for(gene: str) -> list[Nomination]:
 
 
 def summary(genes: list[str], methods=None) -> dict:
-    """What the methods between them say about a list of genes, in counts, which is what the coverage figures on the pages are. `methods` is for a test that needs only some of them."""
+    """What the methods between them say about a list of genes, in counts, which is what the coverage figures on the pages are. `methods` is for a test that needs only some of them.
+
+    `removed_by_rule` counts each reason a rule removed, so a lead that stands on another reason adds to it too.
+    """
     shown: dict[str, int] = defaultdict(int)
     removed: dict[str, int] = defaultdict(int)
     genes_with_a_lead: set[str] = set()
@@ -152,6 +155,9 @@ def run(methods=None, into=None) -> dict:
 
     Two tables, not one. A reader who wants to know what is proposed reads the first; a reader who wants to know what was taken away, and by which rule, reads the second.
     Version 6 had only the first, so the second question had no answer at all.
+
+    A row of the second table is one of two things: a lead that no reason supports, which is not in the first table, or one reason that a rule took away from a lead that stands on another reason, which is.
+    So the second table counts what the register took away reason by reason, and a gene and item can be in both: the lead is shown on the reasons that stand and the reason that was removed is on record.
 
     These cover the genes that are used: the 198 CDG genes, which the release is about, and the genes of the answer keys, which the benchmark is about.
     The sweep over every gene a method reaches is a coverage statistic and lives in the work folder; `outputs/engines/coverage.json` carries its counts.

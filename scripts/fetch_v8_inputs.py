@@ -36,6 +36,7 @@ if TYPE_CHECKING:
 REPO = Path(__file__).resolve().parent.parent
 INPUTS = REPO / "repurposing_v8" / "inputs"
 RECORDS = REPO / "scripts" / "v8_fetched_inputs.json"
+MANIFEST = INPUTS / "INPUTS_MANIFEST.json"
 
 PUBCHEM = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound"
 PUBCHEM_RELEASE = "PubChem, rolling release as taken on the day recorded"
@@ -94,7 +95,10 @@ def compounds_of_the_model() -> list[str]:
 
 
 def ask(session: requests.Session, url: str, data: dict | None = None) -> str:
-    """One request, retried a few times when the service is busy; a compound it does not know is an empty answer and not an error."""
+    """One request, retried a few times when the service is busy; a compound it does not know is an empty answer and not an error.
+
+    PubChem answers the part of a batch that it knows and leaves the rest out, so a 404 means that none of the batch was known and nothing is lost by taking it as an empty answer.
+    """
     for attempt in range(6):
         response = session.post(url, data=data, timeout=180) if data else session.get(url, timeout=180)
         if response.status_code == 200:
@@ -182,16 +186,20 @@ def read_records() -> list[dict]:
 
 
 def check_structures() -> int:
-    """Write nothing. The two files are the ones the record names."""
+    """Write nothing. The two files are the ones the record names, by size and by hash, and the manifest of the inputs says the same of them."""
     problems = []
     listed = {entry["path"]: entry for entry in read_records()}
+    manifest = {entry["path"]: entry for entry in json.loads(MANIFEST.read_text(encoding="utf-8"))["files"]} if MANIFEST.is_file() else {}
     for path in (CATALOGUE_FILE, METABOLITE_FILE):
-        if path not in listed:
+        record, file = listed.get(path), INPUTS / path
+        if record is None:
             problems.append(f"scripts/{RECORDS.name} has no record of inputs/{path}")
-        elif not (INPUTS / path).is_file():
+        elif not file.is_file():
             problems.append(f"missing: inputs/{path}")
-        elif sha256_bytes((INPUTS / path).read_bytes()) != listed[path]["sha256"]:
+        elif (len(file.read_bytes()), sha256_bytes(file.read_bytes())) != (record["bytes"], record["sha256"]):
             problems.append(f"not the file that was fetched: inputs/{path}")
+        elif (manifest.get(path) or {}).get("sha256") != record["sha256"] or manifest[path].get("bytes") != record["bytes"]:
+            problems.append(f"the manifest of the inputs does not agree with scripts/{RECORDS.name} about inputs/{path}: run python3 -I scripts/vendor_v8_inputs.py")
     for line in problems:
         print(line)
     print("the fetched structure keys are the files recorded" if not problems else "run: python3 -I scripts/fetch_v8_inputs.py structures")

@@ -155,3 +155,14 @@ def test_the_same_keys_give_the_same_answer_in_the_same_order_every_time():
 def test_the_thresholds_are_the_ones_the_module_says_they_are():
     assert (structures.CLOSE, structures.FAIRLY_CLOSE) == (0.90, 0.80)
     assert paths.LIBRARY.joinpath("catalogue_structure_keys.csv.gz").is_file() and paths.MODEL.joinpath("metabolite_structure_keys.csv.gz").is_file()
+
+
+def test_the_hexoses_that_differ_only_in_where_a_hydroxyl_points_have_the_same_keys_and_are_not_offered_as_look_alikes_of_one_another():
+    """Glucose (5793), galactose (439357) and mannose (18950) are three compounds to a chemist and one to these keys, so an item that is one of them is left out as a look-alike of another. The module says so."""
+    from rp8.engines import lookalike
+
+    keys = structures.metabolite_keys()
+    assert (keys["5793"] == keys["439357"]).all() and (keys["5793"] == keys["18950"]).all()
+    offered = {library.items(a.track)[a.item].name.lower() for cid in ("5793", "439357", "18950") for a in structures.alike(cid)}
+    assert not offered & {"glucose", "galactose", "mannose"}, offered
+    assert "stereoisomer" in structures.__doc__ and "stereoisomer" in structures.alike.__doc__ and "stereoisomer" in lookalike.CANNOT
