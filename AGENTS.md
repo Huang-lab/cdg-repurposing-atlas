@@ -16,6 +16,8 @@ Read `repurposing_v6/README.md`, `repurposing_v6/METHODS.md` and `repurposing_v6
 `repurposing_v7/` is the latest version: it stands on its own, reading nothing outside its own folder, and `repurposing_v7/README.md` says what it is for and how to run it.
 `repurposing_v7/PROTOCOL.md` says how it was tested and was written before it was tested; `repurposing_v7/KNOWN_DEFECTS.md` says what is wrong with the result.
 Read all three before changing anything in version 7.
+`repurposing_v8/` is in preparation on the branch `v8-round` and is not published: it stands on its own in the same way, `repurposing_v8/README.md` says what it is for, and the site keeps serving version 7 until `site/latest.json` names the pages of version 8.
+Its inputs are copied from those of version 7 by `scripts/vendor_v8_inputs.py`, and `repurposing_v8/tests/test_v8_faithful_port.py` shows that the methods it carried over write what version 7 wrote.
 `repurposing_v6/`, `repurposing_v5/`, `repurposing_v4/` and `repurposing_v3/` are archives, and so is `site_v6/`, which keeps the public site as it stood for version 6.
 [`ARCHIVES.md`](ARCHIVES.md) is the one place that describes every archive and the rules that keep it reproducible, and it holds the command that rebuilds each one.
 Read it before touching anything in an archive: an archive stays frozen, and any change to one is a documented correction recorded in that package's `KNOWN_DEFECTS.md`.
@@ -36,6 +38,7 @@ The work is for non-commercial research use only: keep that statement on the lan
 - No citation is written from memory: every identifier in a public table comes from a record verified by script.
 - `python -I` ignores `PYTHONHASHSEED`, so every set iteration in an engine or builder is sorted deterministically; tests run engines and builders under two hash seeds without `-I`.
 - A work folder (`CDG_V6_WORK`, default `~/.cache/cdg_v6_work`) stays outside the repository for caches and Chrome screenshots, keeping every tracked file under 5 MB.
+- No record names the work folder, or any other place on the machine that built it, by its path: the writers of version 8 refuse to write one, because a freeze can name a file that holds one and then it cannot be corrected.
 - Run `python3 scripts/update_manifest.py` whenever a non-frozen file in a package is updated, so every `MANIFEST.sha256` stays exact.
 - No line-ending conversion is allowed (`.gitattributes`).
 
@@ -45,7 +48,9 @@ Everything, from the repository root:
 
 ```sh
 python3 -I scripts/vendor_v7_inputs.py --check
+python3 -I scripts/vendor_v8_inputs.py --check
 CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests site/tests
+CDG_REQUIRE_ARCHIVES=1 repurposing_v8/.venv/bin/python -m pytest -q repurposing_v8/tests
 repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests repurposing_v5/tests repurposing_v4/tests site_v6/tests
 repurposing_v7/.venv/bin/python -I -m ruff check .
 python3 -I site/publish.py --check

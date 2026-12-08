@@ -1,0 +1,1257 @@
+{
+  "files": [
+    {
+      "bytes": 95187,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v3/atlas/assets/fonts_embed.css",
+        "recorded_by": "version 7",
+        "sha256": "b8cf556aabfc10fcf93249defa43d1c646b19004f32f63ea41c5166f99e86604"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/assets/fonts_embed.css",
+        "sha256": "b8cf556aabfc10fcf93249defa43d1c646b19004f32f63ea41c5166f99e86604"
+      },
+      "path": "assets/fonts_embed.css",
+      "role": "the fonts, embedded, so a page needs nothing from outside",
+      "sha256": "b8cf556aabfc10fcf93249defa43d1c646b19004f32f63ea41c5166f99e86604",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 115432,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "derivation": "Derived: one row per CDG gene. The name of the disorder, the defect, the pathway, the compartment, the inheritance and what the protein does come from repurposing_v3/atlas/data/atlas.json; the disease forms from cdg_catalog/per_gene_summary.csv; the direction of the disease and the protein identifier from library/gene_universe.csv. The whole of atlas.json is 3.5 MB of which version 7 needs seven fields, so it is not copied.",
+        "kind_in_version_7": "derived",
+        "path": "",
+        "recorded_by": "version 7",
+        "sha256": ""
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/cdg_catalog/gene_catalog.csv",
+        "sha256": "93367ec1070ab330267bd48dae51a9f6603547a6b53d4191bf59b6ce9073b89d"
+      },
+      "path": "cdg_catalog/gene_catalog.csv",
+      "role": "one row per CDG gene: its disorder, its disease forms and the direction of the disease",
+      "sha256": "93367ec1070ab330267bd48dae51a9f6603547a6b53d4191bf59b6ce9073b89d",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    },
+    {
+      "bytes": 57683,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/methods/allele_strata_v4/cdg_198_modality_blueprint.csv",
+        "recorded_by": "version 7",
+        "sha256": "6bfa01da0c35bd84e3951658d3a62e6ef2dcb3180e0e28c18f5a08abe154fe83"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/cdg_catalog/modality_blueprint.csv",
+        "sha256": "6bfa01da0c35bd84e3951658d3a62e6ef2dcb3180e0e28c18f5a08abe154fe83"
+      },
+      "path": "cdg_catalog/modality_blueprint.csv",
+      "role": "for each CDG gene: how many patient variants change one amino acid, what the protein's architecture is, and whether a stabiliser is worth considering",
+      "sha256": "6bfa01da0c35bd84e3951658d3a62e6ef2dcb3180e0e28c18f5a08abe154fe83",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 17236,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/atlas_v5/cdg_198_per_gene_summary_v5.csv",
+        "recorded_by": "version 7",
+        "sha256": "f68950b4da7a99ad371b64afb8e8ce575eb6382a547e94abbfefc073006066c3"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/cdg_catalog/per_gene_summary.csv",
+        "sha256": "f68950b4da7a99ad371b64afb8e8ce575eb6382a547e94abbfefc073006066c3"
+      },
+      "path": "cdg_catalog/per_gene_summary.csv",
+      "role": "the disease forms of each CDG gene",
+      "sha256": "f68950b4da7a99ad371b64afb8e8ce575eb6382a547e94abbfefc073006066c3",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    },
+    {
+      "bytes": 46985,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/atlas_v5/cdg_v5_evidence_sources.csv",
+        "recorded_by": "version 7",
+        "sha256": "774c2a442b7a2bc0417b38e6551642063030e1ab4e763bbdab9287f2042824b1"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/cdg_evidence/sources.csv",
+        "sha256": "774c2a442b7a2bc0417b38e6551642063030e1ab4e763bbdab9287f2042824b1"
+      },
+      "path": "cdg_evidence/sources.csv",
+      "role": "every cited record, with the result of checking that it exists and says what is claimed",
+      "sha256": "774c2a442b7a2bc0417b38e6551642063030e1ab4e763bbdab9287f2042824b1",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    },
+    {
+      "bytes": 223536,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/atlas_v5/cdg_198_treatment_hypotheses_v5.csv",
+        "recorded_by": "version 7",
+        "sha256": "ba9dc961112becd2e673f6563a0f307fa96dc737b2ff0b7f59b0c0bfee7934c8"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/cdg_evidence/treatments.csv",
+        "sha256": "ba9dc961112becd2e673f6563a0f307fa96dc737b2ff0b7f59b0c0bfee7934c8"
+      },
+      "path": "cdg_evidence/treatments.csv",
+      "role": "what has been reported for a CDG gene in patients or in the laboratory",
+      "sha256": "ba9dc961112becd2e673f6563a0f307fa96dc737b2ff0b7f59b0c0bfee7934c8",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    },
+    {
+      "bytes": 18244,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/atlas_v5/cdg_198_tried_or_avoid_v5.csv",
+        "recorded_by": "version 7",
+        "sha256": "ecb33a551630d199f5e311c20e4cc71808c8c45b220e4a242d78b033890489c4"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/cdg_evidence/tried_or_avoid.csv",
+        "sha256": "ecb33a551630d199f5e311c20e4cc71808c8c45b220e4a242d78b033890489c4"
+      },
+      "path": "cdg_evidence/tried_or_avoid.csv",
+      "role": "what was tried without benefit, caused harm, or must be avoided",
+      "sha256": "ecb33a551630d199f5e311c20e4cc71808c8c45b220e4a242d78b033890489c4",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    },
+    {
+      "bytes": 193431,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/methods/cofactors_v5/components_long.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "21ef14d3b6092331beb3582bfcf3209adbecae65491a5ec9d0a30a91f4e7e49c"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/engine_caches/cofactor_components.csv.gz",
+        "sha256": "21ef14d3b6092331beb3582bfcf3209adbecae65491a5ec9d0a30a91f4e7e49c"
+      },
+      "path": "engine_caches/cofactor_components.csv.gz",
+      "role": "the parts of each nutrient score: cofactor, reaction product, transported metabolite and the rest",
+      "sha256": "21ef14d3b6092331beb3582bfcf3209adbecae65491a5ec9d0a30a91f4e7e49c",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 13289,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/methods/donor_augmentation_v5/donor_pairs_v5.csv",
+        "recorded_by": "version 7",
+        "sha256": "7c11a277af247e44595916184315b8a9d3e4ebc5777bd73ada261b0cad9db288"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/engine_caches/donor_pairs.csv",
+        "sha256": "7c11a277af247e44595916184315b8a9d3e4ebc5777bd73ada261b0cad9db288"
+      },
+      "path": "engine_caches/donor_pairs.csv",
+      "role": "the sugar donor a transferase or a transporter needs, and the nutrient that raises it",
+      "sha256": "7c11a277af247e44595916184315b8a9d3e4ebc5777bd73ada261b0cad9db288",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 676,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/methods/flux_v5/flux_accumulation/scope.json",
+        "recorded_by": "version 7",
+        "sha256": "01f8559f9db8f998d26b778c2703d22cd67d8fa30a6d91706209bbc1bda86ef3"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/engine_caches/flux_accumulation_scope.json",
+        "sha256": "01f8559f9db8f998d26b778c2703d22cd67d8fa30a6d91706209bbc1bda86ef3"
+      },
+      "path": "engine_caches/flux_accumulation_scope.json",
+      "role": "which genes and items the accumulation scores cover",
+      "sha256": "01f8559f9db8f998d26b778c2703d22cd67d8fa30a6d91706209bbc1bda86ef3",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 232,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/methods/flux_v5/flux_accumulation/scores_long.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "d5899ff018000e61fdc33decaadcc732dc91aa34b86a92d482234833536eb8ae"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/engine_caches/flux_accumulation_scores.csv.gz",
+        "sha256": "d5899ff018000e61fdc33decaadcc732dc91aa34b86a92d482234833536eb8ae"
+      },
+      "path": "engine_caches/flux_accumulation_scores.csv.gz",
+      "role": "drugs that relieve a metabolite the blocked enzyme lets build up",
+      "sha256": "d5899ff018000e61fdc33decaadcc732dc91aa34b86a92d482234833536eb8ae",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 774,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/methods/flux_v5/flux_bypass/scope.json",
+        "recorded_by": "version 7",
+        "sha256": "f6bbca55e93cb10ca46a8a7045e2526cf18cc66a707dd56ea1c6f711a0e5ea36"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/engine_caches/flux_bypass_scope.json",
+        "sha256": "f6bbca55e93cb10ca46a8a7045e2526cf18cc66a707dd56ea1c6f711a0e5ea36"
+      },
+      "path": "engine_caches/flux_bypass_scope.json",
+      "role": "which genes and items the bypass scores cover",
+      "sha256": "f6bbca55e93cb10ca46a8a7045e2526cf18cc66a707dd56ea1c6f711a0e5ea36",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 20745,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/methods/flux_v5/flux_bypass/scores_long.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "d9185d980c02aeffd3e2b25a47e1ca1b84a3dcbf7cb5d00dd8b316c1385d0239"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/engine_caches/flux_bypass_scores.csv.gz",
+        "sha256": "d9185d980c02aeffd3e2b25a47e1ca1b84a3dcbf7cb5d00dd8b316c1385d0239"
+      },
+      "path": "engine_caches/flux_bypass_scores.csv.gz",
+      "role": "nutrients that feed a route around the blocked step",
+      "sha256": "d9185d980c02aeffd3e2b25a47e1ca1b84a3dcbf7cb5d00dd8b316c1385d0239",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 1472532,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v3/methods/targets_v2/results/paralog_candidates.csv",
+        "recorded_by": "version 7",
+        "sha256": "5ce083fce8d74fca7becb00c833c878c8225b8b5575ca9bc25c6aff6c1c708fd"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/engine_caches/paralog_candidates.csv",
+        "sha256": "5ce083fce8d74fca7becb00c833c878c8225b8b5575ca9bc25c6aff6c1c708fd"
+      },
+      "path": "engine_caches/paralog_candidates.csv",
+      "role": "pairs of related genes with their sequence identity and enzyme numbers",
+      "sha256": "5ce083fce8d74fca7becb00c833c878c8225b8b5575ca9bc25c6aff6c1c708fd",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 3348431,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/methods/paralog_tx_v4/perturbation_approved_sigs_v4.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "33af19921214c94caf12a259c2d1bee68dda71bde687b0574476b5ab11d293cf"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/engine_caches/perturbation_signatures.csv.gz",
+        "sha256": "33af19921214c94caf12a259c2d1bee68dda71bde687b0574476b5ab11d293cf"
+      },
+      "path": "engine_caches/perturbation_signatures.csv.gz",
+      "role": "which genes a drug raises or lowers in cell lines",
+      "sha256": "33af19921214c94caf12a259c2d1bee68dda71bde687b0574476b5ab11d293cf",
+      "upstream": {
+        "record": "repurposing_v4/methods/paralog_tx_v4/run_summary.json",
+        "release": "",
+        "retrieved": "2026-11-28",
+        "source": "Enrichr, LINCS L1000 consensus signatures and GEO drug perturbations"
+      }
+    },
+    {
+      "bytes": 46809,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/methods/suppressor_drug_v4/string_v12_degrees_v4.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "b3c587898125eeb30f996213d46d400d581ab26cfe8b2a5f6738e9a9b0a217a8"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/engine_caches/string_degrees.csv.gz",
+        "sha256": "b3c587898125eeb30f996213d46d400d581ab26cfe8b2a5f6738e9a9b0a217a8"
+      },
+      "path": "engine_caches/string_degrees.csv.gz",
+      "role": "how many partners each protein has, so a hub is not mistaken for a specific partner",
+      "sha256": "b3c587898125eeb30f996213d46d400d581ab26cfe8b2a5f6738e9a9b0a217a8",
+      "upstream": {
+        "record": "repurposing_v4/methods/suppressor_drug_v4/run_summary.json",
+        "release": "12.0",
+        "retrieved": "2026-11-28",
+        "source": "STRING"
+      }
+    },
+    {
+      "bytes": 87737,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/methods/suppressor_drug_v4/string_v12_exp_db_edges_v4.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "9e47635c6a93233bbe0961c5feb0675aef7e07d2861b44d2419d033c6ef31897"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/engine_caches/string_edges.csv.gz",
+        "sha256": "9e47635c6a93233bbe0961c5feb0675aef7e07d2861b44d2419d033c6ef31897"
+      },
+      "path": "engine_caches/string_edges.csv.gz",
+      "role": "measured and curated interactions between human proteins",
+      "sha256": "9e47635c6a93233bbe0961c5feb0675aef7e07d2861b44d2419d033c6ef31897",
+      "upstream": {
+        "record": "repurposing_v4/methods/suppressor_drug_v4/run_summary.json",
+        "release": "12.0",
+        "retrieved": "2026-11-28",
+        "source": "STRING"
+      }
+    },
+    {
+      "bytes": 967510,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/L_drug_approved_v4.csv",
+        "recorded_by": "version 7",
+        "sha256": "ed303c9a2e5a3f230c1f0f4ac250ec2b30f66143dd1ce0f61d885e67de4967dc"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/library/drug_library.csv",
+        "sha256": "ed303c9a2e5a3f230c1f0f4ac250ec2b30f66143dd1ce0f61d885e67de4967dc"
+      },
+      "path": "library/drug_library.csv",
+      "role": "Track A: the approved human drugs that may be nominated",
+      "sha256": "ed303c9a2e5a3f230c1f0f4ac250ec2b30f66143dd1ce0f61d885e67de4967dc",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 8552,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/equivalence_v4.csv",
+        "recorded_by": "version 7",
+        "sha256": "0e0096dd6af0f1628d91a5fb60846c44cfb75d1da8d119b4b9d52df0a366a237"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/library/equivalence.csv",
+        "sha256": "0e0096dd6af0f1628d91a5fb60846c44cfb75d1da8d119b4b9d52df0a366a237"
+      },
+      "path": "library/equivalence.csv",
+      "role": "which library entries are the same item, so a salt and its base are never counted twice",
+      "sha256": "0e0096dd6af0f1628d91a5fb60846c44cfb75d1da8d119b4b9d52df0a366a237",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 616560,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/gene_universe_v5/gene_universe_v5.csv",
+        "recorded_by": "version 7",
+        "sha256": "da30af10ec109de61e12c0aaff18624c61bb1440ceabaf6208183c2c12ee7a15"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/library/gene_universe.csv",
+        "sha256": "da30af10ec109de61e12c0aaff18624c61bb1440ceabaf6208183c2c12ee7a15"
+      },
+      "path": "library/gene_universe.csv",
+      "role": "every human protein-coding gene, which of them are the 198 CDG genes, and the direction of each disease",
+      "sha256": "da30af10ec109de61e12c0aaff18624c61bb1440ceabaf6208183c2c12ee7a15",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 258515,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v3/shared/library_v2/gene_universe.csv",
+        "recorded_by": "version 7",
+        "sha256": "5694ebf542fb19ddff2e679055fe6db04b3467e8c2834f79f96b96336a5ab083"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/library/gene_universe_ensembl.csv",
+        "sha256": "5694ebf542fb19ddff2e679055fe6db04b3467e8c2834f79f96b96336a5ab083"
+      },
+      "path": "library/gene_universe_ensembl.csv",
+      "role": "the Ensembl identifier of each gene, which the metabolic model is labelled with",
+      "sha256": "5694ebf542fb19ddff2e679055fe6db04b3467e8c2834f79f96b96336a5ab083",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 44353,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/mendelian_druggable_universe_v4.txt",
+        "recorded_by": "version 7",
+        "sha256": "e25896b07b4bd9e2ea99387bb4dc7b6d65643e3dd4693b73226071abecf1e9c2"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/library/mendelian_druggable_universe.txt",
+        "sha256": "e25896b07b4bd9e2ea99387bb4dc7b6d65643e3dd4693b73226071abecf1e9c2"
+      },
+      "path": "library/mendelian_druggable_universe.txt",
+      "role": "the genes an earlier version scored, one of the sources of the scoring universe",
+      "sha256": "e25896b07b4bd9e2ea99387bb4dc7b6d65643e3dd4693b73226071abecf1e9c2",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 233746,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/L_nutr_clean_v4.csv",
+        "recorded_by": "version 7",
+        "sha256": "7ac0c7a01f4087fb70f6c8b207e60cd986e71ccfff6c0681f65e8ca9748c4a42"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/library/nutrient_library.csv",
+        "sha256": "7ac0c7a01f4087fb70f6c8b207e60cd986e71ccfff6c0681f65e8ca9748c4a42"
+      },
+      "path": "library/nutrient_library.csv",
+      "role": "Track B: the clean supplementable nutrients that may be nominated",
+      "sha256": "7ac0c7a01f4087fb70f6c8b207e60cd986e71ccfff6c0681f65e8ca9748c4a42",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 1970018,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v3/methods/metabolic_v2/model/Human-GEM_cdgx.xml.gz",
+        "recorded_by": "version 7",
+        "sha256": "31b6fadd0f9cd0a13e4afed732c6c13a054a5e0a5b277e4fce08ed76e18443eb"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/model/human_gem.xml.gz",
+        "sha256": "31b6fadd0f9cd0a13e4afed732c6c13a054a5e0a5b277e4fce08ed76e18443eb"
+      },
+      "path": "model/human_gem.xml.gz",
+      "role": "the human metabolic model: reactions, the metabolites they use and make, and which genes can run each one",
+      "sha256": "31b6fadd0f9cd0a13e4afed732c6c13a054a5e0a5b277e4fce08ed76e18443eb",
+      "upstream": {
+        "record": "repurposing_v3/METHODS.md",
+        "release": "2.1.1",
+        "retrieved": "",
+        "source": "Human-GEM, with the CDG patch of version 3"
+      }
+    },
+    {
+      "bytes": 140408,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/chembl_approved_bioactivities.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "ef8e65d16453445bedb150427216d163cc3a4161a8e994de91bad665cf75c04c"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/chembl_bioactivities.csv.gz",
+        "sha256": "ef8e65d16453445bedb150427216d163cc3a4161a8e994de91bad665cf75c04c"
+      },
+      "path": "networks/chembl_bioactivities.csv.gz",
+      "role": "measured binding of an approved drug to a human target",
+      "sha256": "ef8e65d16453445bedb150427216d163cc3a4161a8e994de91bad665cf75c04c",
+      "upstream": {
+        "record": "repurposing_v4/shared/library_v4/LIBRARY_V4_FROZEN.json",
+        "release": "35",
+        "retrieved": "2026-11-28",
+        "source": "ChEMBL"
+      }
+    },
+    {
+      "bytes": 50669,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/chembl_approved_mechanisms.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "bca738f608d4ba1c355a24cb17f11a375a5ea3057f386202a11fb1d62921a2d4"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/chembl_mechanisms.csv.gz",
+        "sha256": "bca738f608d4ba1c355a24cb17f11a375a5ea3057f386202a11fb1d62921a2d4"
+      },
+      "path": "networks/chembl_mechanisms.csv.gz",
+      "role": "the recorded mechanism of an approved drug on a human target",
+      "sha256": "bca738f608d4ba1c355a24cb17f11a375a5ea3057f386202a11fb1d62921a2d4",
+      "upstream": {
+        "record": "repurposing_v4/shared/library_v4/LIBRARY_V4_FROZEN.json",
+        "release": "35",
+        "retrieved": "2026-11-28",
+        "source": "ChEMBL"
+      }
+    },
+    {
+      "bytes": 65297,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/complexportal_human.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "a05f6a88d61df302f37b458dc5be250126bad8f58e072a83ae4f041638b4787d"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/complexportal_human.csv.gz",
+        "sha256": "a05f6a88d61df302f37b458dc5be250126bad8f58e072a83ae4f041638b4787d"
+      },
+      "path": "networks/complexportal_human.csv.gz",
+      "role": "which proteins sit together in one complex",
+      "sha256": "a05f6a88d61df302f37b458dc5be250126bad8f58e072a83ae4f041638b4787d",
+      "upstream": {
+        "record": "repurposing_v4/shared/library_v4/PATHWAY_COMPLEX_V4_FROZEN.json",
+        "release": "",
+        "retrieved": "2026-11-28",
+        "source": "Complex Portal, human complexes"
+      }
+    },
+    {
+      "bytes": 262714,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/hgnc_gene_groups_v4.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "f710450f5738858b4d73eee1f697e32611bf41e8a8766dcdca9ea643c39a131a"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/hgnc_gene_groups.csv.gz",
+        "sha256": "f710450f5738858b4d73eee1f697e32611bf41e8a8766dcdca9ea643c39a131a"
+      },
+      "path": "networks/hgnc_gene_groups.csv.gz",
+      "role": "the gene families HGNC names",
+      "sha256": "f710450f5738858b4d73eee1f697e32611bf41e8a8766dcdca9ea643c39a131a",
+      "upstream": {
+        "record": "repurposing_v4/shared/library_v4/HGNC_PARALOGS_V4_FROZEN.json",
+        "release": "",
+        "retrieved": "2026-11-28",
+        "source": "HGNC complete set"
+      }
+    },
+    {
+      "bytes": 114896,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/hgnc_paralog_pairs_v4.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "c3730b7eac876f84ebe3f289b5213fa7dd7881d459b4fcfe7c99accb6c4e0910"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/hgnc_paralog_pairs.csv.gz",
+        "sha256": "c3730b7eac876f84ebe3f289b5213fa7dd7881d459b4fcfe7c99accb6c4e0910"
+      },
+      "path": "networks/hgnc_paralog_pairs.csv.gz",
+      "role": "pairs of genes in one family, the starting point for a backup isoenzyme",
+      "sha256": "c3730b7eac876f84ebe3f289b5213fa7dd7881d459b4fcfe7c99accb6c4e0910",
+      "upstream": {
+        "record": "repurposing_v4/shared/library_v4/HGNC_PARALOGS_V4_FROZEN.json",
+        "release": "",
+        "retrieved": "2026-11-28",
+        "source": "HGNC complete set"
+      }
+    },
+    {
+      "bytes": 436284,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/omnipath_directed_human.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "58de56b5db3cdb5de460eef8af38c7bf45131ab3c13a9e57df67f4c0dddacb4c"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/omnipath_directed_human.csv.gz",
+        "sha256": "58de56b5db3cdb5de460eef8af38c7bf45131ab3c13a9e57df67f4c0dddacb4c"
+      },
+      "path": "networks/omnipath_directed_human.csv.gz",
+      "role": "signed, directed signalling between human proteins",
+      "sha256": "58de56b5db3cdb5de460eef8af38c7bf45131ab3c13a9e57df67f4c0dddacb4c",
+      "upstream": {
+        "record": "repurposing_v4/shared/library_v4/DRUG_GRAPH_V4_FROZEN.json",
+        "release": "",
+        "retrieved": "2026-11-28",
+        "source": "OmniPath, directed human interactions"
+      }
+    },
+    {
+      "bytes": 416778,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/reactome_uniprot_pathways.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "8504079972a141f0a8b14dc9fa857f76262260dd4559d4d843b7a78ae2b8d34b"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/reactome_gene_pathways.csv.gz",
+        "sha256": "8504079972a141f0a8b14dc9fa857f76262260dd4559d4d843b7a78ae2b8d34b"
+      },
+      "path": "networks/reactome_gene_pathways.csv.gz",
+      "role": "which genes take part in which pathway",
+      "sha256": "8504079972a141f0a8b14dc9fa857f76262260dd4559d4d843b7a78ae2b8d34b",
+      "upstream": {
+        "record": "repurposing_v4/shared/library_v4/PATHWAY_COMPLEX_V4_FROZEN.json",
+        "release": "",
+        "retrieved": "2026-11-28",
+        "source": "Reactome"
+      }
+    },
+    {
+      "bytes": 102552,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/reactome_chebi_pathways.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "54c909ff8e9e1d4ea212f3c72177d4253880009fab4b0dcb7962d380488c2551"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/reactome_metabolite_pathways.csv.gz",
+        "sha256": "54c909ff8e9e1d4ea212f3c72177d4253880009fab4b0dcb7962d380488c2551"
+      },
+      "path": "networks/reactome_metabolite_pathways.csv.gz",
+      "role": "which small molecules take part in which pathway",
+      "sha256": "54c909ff8e9e1d4ea212f3c72177d4253880009fab4b0dcb7962d380488c2551",
+      "upstream": {
+        "record": "repurposing_v4/shared/library_v4/PATHWAY_COMPLEX_V4_FROZEN.json",
+        "release": "",
+        "retrieved": "2026-11-28",
+        "source": "Reactome"
+      }
+    },
+    {
+      "bytes": 14297,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/pathway_v5/reactome_relation_human_v5.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "22e25885a059202588c17808784d3ae4ddd9706102bb2dd33553ac42a0e11790"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/reactome_pathway_tree.csv.gz",
+        "sha256": "22e25885a059202588c17808784d3ae4ddd9706102bb2dd33553ac42a0e11790"
+      },
+      "path": "networks/reactome_pathway_tree.csv.gz",
+      "role": "which pathway sits under which, used to keep to the metabolism part of the tree",
+      "sha256": "22e25885a059202588c17808784d3ae4ddd9706102bb2dd33553ac42a0e11790",
+      "upstream": {
+        "record": "repurposing_v5/shared/pathway_v5/PATHWAY_V5_FROZEN.json",
+        "release": "98",
+        "retrieved": "2026-11-30",
+        "source": "Reactome pathway relations"
+      }
+    },
+    {
+      "bytes": 108612,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/signed_adjacency_v4.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "dce1aabfcd6ed4e0bd5a79ec42ed1a4f5146286996a93539055c8d5c8571d7e5"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/signed_adjacency.csv.gz",
+        "sha256": "dce1aabfcd6ed4e0bd5a79ec42ed1a4f5146286996a93539055c8d5c8571d7e5"
+      },
+      "path": "networks/signed_adjacency.csv.gz",
+      "role": "which metabolite a gene makes, needs or transports, with the sign of the relation",
+      "sha256": "dce1aabfcd6ed4e0bd5a79ec42ed1a4f5146286996a93539055c8d5c8571d7e5",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "built by an earlier version of this work from the resources above"
+      }
+    },
+    {
+      "bytes": 220423,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/library_v4/uniprot_human_reviewed.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "c65916154a387d8e1ed131f2879bdb65ae65bc3ca264e5da93e163ef0fba72c9"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/networks/uniprot_human_reviewed.csv.gz",
+        "sha256": "c65916154a387d8e1ed131f2879bdb65ae65bc3ca264e5da93e163ef0fba72c9"
+      },
+      "path": "networks/uniprot_human_reviewed.csv.gz",
+      "role": "the reviewed human proteins, their families, their enzyme numbers and the diseases they cause",
+      "sha256": "c65916154a387d8e1ed131f2879bdb65ae65bc3ca264e5da93e163ef0fba72c9",
+      "upstream": {
+        "record": "repurposing_v4/shared/library_v4/DRUG_GRAPH_V4_FROZEN.json",
+        "release": "",
+        "retrieved": "2026-11-28",
+        "source": "UniProt, reviewed human proteins"
+      }
+    },
+    {
+      "bytes": 5654,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/safety_v5/class_table_v5.csv",
+        "recorded_by": "version 7",
+        "sha256": "69cf939591703fb60e72fd403fe60c34e5a711679c9c8724c6c6e287f4435952"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/safety/drug_classes.csv",
+        "sha256": "69cf939591703fb60e72fd403fe60c34e5a711679c9c8724c6c6e287f4435952"
+      },
+      "path": "safety/drug_classes.csv",
+      "role": "the drug classes a safety grade may fire on",
+      "sha256": "69cf939591703fb60e72fd403fe60c34e5a711679c9c8724c6c6e287f4435952",
+      "upstream": {
+        "record": "repurposing_v5/shared/safety_v5/sources_v5.json",
+        "release": "",
+        "retrieved": "2026-11-30",
+        "source": "US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits"
+      }
+    },
+    {
+      "bytes": 193584,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/safety_v5/drug_safety_v5.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "135fed958827f7c36263c59a7f35644345c840fd9950fd63cdd39ad947171ac9"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/safety/drug_safety.csv.gz",
+        "sha256": "135fed958827f7c36263c59a7f35644345c840fd9950fd63cdd39ad947171ac9"
+      },
+      "path": "safety/drug_safety.csv.gz",
+      "role": "boxed warnings, label findings and liver-injury rank for each drug",
+      "sha256": "135fed958827f7c36263c59a7f35644345c840fd9950fd63cdd39ad947171ac9",
+      "upstream": {
+        "record": "repurposing_v5/shared/safety_v5/sources_v5.json",
+        "release": "",
+        "retrieved": "2026-11-30",
+        "source": "US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits"
+      }
+    },
+    {
+      "bytes": 299272,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/safety_v5/label_quotes_v5.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "fe30fd9bb1cf025da10801c2e4215793c77358dad7a323bde7057c678517c900"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/safety/label_quotes.csv.gz",
+        "sha256": "fe30fd9bb1cf025da10801c2e4215793c77358dad7a323bde7057c678517c900"
+      },
+      "path": "safety/label_quotes.csv.gz",
+      "role": "the sentence of the label a safety reason is taken from",
+      "sha256": "fe30fd9bb1cf025da10801c2e4215793c77358dad7a323bde7057c678517c900",
+      "upstream": {
+        "record": "repurposing_v5/shared/safety_v5/sources_v5.json",
+        "release": "",
+        "retrieved": "2026-11-30",
+        "source": "US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits"
+      }
+    },
+    {
+      "bytes": 2871,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/safety_v5/nutrient_hazards_v5.csv",
+        "recorded_by": "version 7",
+        "sha256": "7484dff88d3e44bbb3d6843e2b3dd87039cb6cf3c7d6fa1ffdd371c487fbfbd8"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/safety/nutrient_hazards.csv",
+        "sha256": "7484dff88d3e44bbb3d6843e2b3dd87039cb6cf3c7d6fa1ffdd371c487fbfbd8"
+      },
+      "path": "safety/nutrient_hazards.csv",
+      "role": "the known hazards of a nutrient",
+      "sha256": "7484dff88d3e44bbb3d6843e2b3dd87039cb6cf3c7d6fa1ffdd371c487fbfbd8",
+      "upstream": {
+        "record": "repurposing_v5/shared/safety_v5/sources_v5.json",
+        "release": "",
+        "retrieved": "2026-11-30",
+        "source": "US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits"
+      }
+    },
+    {
+      "bytes": 12308,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/safety_v5/nutrient_items_v5.csv.gz",
+        "recorded_by": "version 7",
+        "sha256": "2b6b002d5c4ac05b80a60dbb86438e8b000cb0a49fa147b9f6ea76f1a7193d50"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/safety/nutrient_items.csv.gz",
+        "sha256": "2b6b002d5c4ac05b80a60dbb86438e8b000cb0a49fa147b9f6ea76f1a7193d50"
+      },
+      "path": "safety/nutrient_items.csv.gz",
+      "role": "which library entries the nutrient limits apply to",
+      "sha256": "2b6b002d5c4ac05b80a60dbb86438e8b000cb0a49fa147b9f6ea76f1a7193d50",
+      "upstream": {
+        "record": "repurposing_v5/shared/safety_v5/sources_v5.json",
+        "release": "",
+        "retrieved": "2026-11-30",
+        "source": "US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits"
+      }
+    },
+    {
+      "bytes": 14926,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/safety_v5/nutrient_limits_v5.csv",
+        "recorded_by": "version 7",
+        "sha256": "5497daf6aab2485f83020cacc393629fcde96eaf1fd41c0709817374caa90c17"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/safety/nutrient_limits.csv",
+        "sha256": "5497daf6aab2485f83020cacc393629fcde96eaf1fd41c0709817374caa90c17"
+      },
+      "path": "safety/nutrient_limits.csv",
+      "role": "the upper intake levels",
+      "sha256": "5497daf6aab2485f83020cacc393629fcde96eaf1fd41c0709817374caa90c17",
+      "upstream": {
+        "record": "repurposing_v5/shared/safety_v5/sources_v5.json",
+        "release": "",
+        "retrieved": "2026-11-30",
+        "source": "US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits"
+      }
+    },
+    {
+      "bytes": 24637,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/safety_v5/organ_flags_v5.csv",
+        "recorded_by": "version 7",
+        "sha256": "64d5a631459281e710b38f4b6c0bf6059765e2eb5348f9d3a6cb5b7df8238fb4"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/safety/organ_flags.csv",
+        "sha256": "64d5a631459281e710b38f4b6c0bf6059765e2eb5348f9d3a6cb5b7df8238fb4"
+      },
+      "path": "safety/organ_flags.csv",
+      "role": "which organs a disease and a drug each involve, so an overlap can be seen",
+      "sha256": "64d5a631459281e710b38f4b6c0bf6059765e2eb5348f9d3a6cb5b7df8238fb4",
+      "upstream": {
+        "record": "repurposing_v5/shared/safety_v5/sources_v5.json",
+        "release": "",
+        "retrieved": "2026-11-30",
+        "source": "US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits"
+      }
+    },
+    {
+      "bytes": 7679,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/safety_v5/sentences_v5.csv",
+        "recorded_by": "version 7",
+        "sha256": "67a0c89e6495e5e25af4fde4770bc86442767f07e4b16ed7a7f443ed568c1839"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/safety/sentences.csv",
+        "sha256": "67a0c89e6495e5e25af4fde4770bc86442767f07e4b16ed7a7f443ed568c1839"
+      },
+      "path": "safety/sentences.csv",
+      "role": "the plain sentence shown for each safety reason",
+      "sha256": "67a0c89e6495e5e25af4fde4770bc86442767f07e4b16ed7a7f443ed568c1839",
+      "upstream": {
+        "record": "repurposing_v5/shared/safety_v5/sources_v5.json",
+        "release": "",
+        "retrieved": "2026-11-30",
+        "source": "US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits"
+      }
+    },
+    {
+      "bytes": 10480,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/safety_v5/sources_v5.json",
+        "recorded_by": "version 7",
+        "sha256": "0bc6705f4e5f87fc3a07b6f05c3f5b10dde31a4d6079bef83ede23d4d4b70218"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/safety/sources.json",
+        "sha256": "0bc6705f4e5f87fc3a07b6f05c3f5b10dde31a4d6079bef83ede23d4d4b70218"
+      },
+      "path": "safety/sources.json",
+      "role": "where each safety table was downloaded from, and when",
+      "sha256": "0bc6705f4e5f87fc3a07b6f05c3f5b10dde31a4d6079bef83ede23d4d4b70218",
+      "upstream": {
+        "record": "repurposing_v5/shared/safety_v5/sources_v5.json",
+        "release": "",
+        "retrieved": "2026-11-30",
+        "source": "US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits"
+      }
+    },
+    {
+      "bytes": 139400,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/benchmark/truth_v4/truth_v4_v3B_regression.csv",
+        "recorded_by": "version 7",
+        "sha256": "d00d90348d40a9f550daa6df199075623f690620017cea7c6fc32b57f9859593"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/truth/block_b.csv",
+        "sha256": "d00d90348d40a9f550daa6df199075623f690620017cea7c6fc32b57f9859593"
+      },
+      "path": "truth/block_b.csv",
+      "role": "a second set of known treatments, opened in version 3",
+      "sha256": "d00d90348d40a9f550daa6df199075623f690620017cea7c6fc32b57f9859593",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    },
+    {
+      "bytes": 335072,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/benchmark/truth_v4/truth_v4_dev.csv",
+        "recorded_by": "version 7",
+        "sha256": "154a230e133f1cb43934561596c187ce46c59ee0ef1e1225d3ab1f30721b28eb"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/truth/development.csv",
+        "sha256": "154a230e133f1cb43934561596c187ce46c59ee0ef1e1225d3ab1f30721b28eb"
+      },
+      "path": "truth/development.csv",
+      "role": "known treatments of other genetic diseases, used while the methods were built",
+      "sha256": "154a230e133f1cb43934561596c187ce46c59ee0ef1e1225d3ab1f30721b28eb",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    },
+    {
+      "bytes": 15060,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/benchmark/truth_v4/sealed_C/truth_v4_sealed_C.csv",
+        "recorded_by": "version 7",
+        "sha256": "fa5e008fb06f96cbac335c83e0a4918182fed610f5b34e732e7f2ab5ca8da1dd"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/truth/used_blocks/block_c.csv",
+        "sha256": "fa5e008fb06f96cbac335c83e0a4918182fed610f5b34e732e7f2ab5ca8da1dd"
+      },
+      "path": "truth/used_blocks/block_c.csv",
+      "role": "a set opened once in version 4; not blind for this version",
+      "sha256": "fa5e008fb06f96cbac335c83e0a4918182fed610f5b34e732e7f2ab5ca8da1dd",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    },
+    {
+      "bytes": 255,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v4/shared/SEALED_C_HASHES.txt",
+        "recorded_by": "version 7",
+        "sha256": "66fa34d99d4fdb64d91854a4f7d84627812523f4b66d4e29c39ee538724f2614"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/truth/used_blocks/block_c_hashes.txt",
+        "sha256": "66fa34d99d4fdb64d91854a4f7d84627812523f4b66d4e29c39ee538724f2614"
+      },
+      "path": "truth/used_blocks/block_c_hashes.txt",
+      "role": "the hash the block C file had when it was sealed",
+      "sha256": "66fa34d99d4fdb64d91854a4f7d84627812523f4b66d4e29c39ee538724f2614",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    },
+    {
+      "bytes": 11679,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/benchmark/truth_v5/sealed_D/truth_v5_sealed_D.csv",
+        "recorded_by": "version 7",
+        "sha256": "b5760c141bc4d361b7bec71f2af5b6670f1658998112f45984d60715067fd401"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/truth/used_blocks/block_d.csv",
+        "sha256": "b5760c141bc4d361b7bec71f2af5b6670f1658998112f45984d60715067fd401"
+      },
+      "path": "truth/used_blocks/block_d.csv",
+      "role": "a set built from DDIEM and opened once in version 5; not blind for this version",
+      "sha256": "b5760c141bc4d361b7bec71f2af5b6670f1658998112f45984d60715067fd401",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    },
+    {
+      "bytes": 265,
+      "earlier_origin": {
+        "commit": "7e557bfa2d11dbe749fb3c1c248da8fb738642a3",
+        "kind_in_version_7": "copied",
+        "path": "repurposing_v5/shared/SEALED_D_HASHES.txt",
+        "recorded_by": "version 7",
+        "sha256": "79162f0303dc13624565a314f300ff0104fa855213a61cdec90a768785dcb5ba"
+      },
+      "kind": "copied",
+      "origin": {
+        "commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112",
+        "path": "repurposing_v7/inputs/truth/used_blocks/block_d_hashes.txt",
+        "sha256": "79162f0303dc13624565a314f300ff0104fa855213a61cdec90a768785dcb5ba"
+      },
+      "path": "truth/used_blocks/block_d_hashes.txt",
+      "role": "the hash the block D file had when it was sealed",
+      "sha256": "79162f0303dc13624565a314f300ff0104fa855213a61cdec90a768785dcb5ba",
+      "upstream": {
+        "record": "",
+        "release": "",
+        "retrieved": "",
+        "source": "curated by this work from published literature and trial registries"
+      }
+    }
+  ],
+  "note": "Every file version 8 reads. A copied file is byte for byte the file named by its origin, which is a file of version 7's inputs; its earlier origin is what version 7 recorded for it. A fetched file records its address, its release, the day it was taken and its hash. Version 8 reads nothing outside its own folder, so this manifest is where a reader finds out what each input is and where it came from.",
+  "taken_from_commit": "b1ba2d4e18c1f25f26bd926686f0ee9f6785b112"
+}

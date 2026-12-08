@@ -1,0 +1,47 @@
+{
+  "cdg_genes": {
+    "genes": 198,
+    "genes_per_method": {
+      "borrowed": 103,
+      "bypass": 10,
+      "donor": 28,
+      "supply": 145,
+      "transcription": 146
+    },
+    "genes_with_a_lead": 189,
+    "leads_shown": 9561,
+    "removed_by_rule": {
+      "artefact.borrowed_record": 6,
+      "artefact.leaving_group": 17,
+      "artefact.product_of_a_degrading_enzyme": 61,
+      "harm.already_tried_or_to_be_avoided": 17,
+      "harm.chemotherapy": 44,
+      "harm.makes_the_block_worse": 16,
+      "unobtainable.not_a_human_medicine": 184,
+      "unobtainable.not_a_supplement": 162
+    },
+    "shown_by_bin": {
+      "borrowed/R1": 8,
+      "borrowed/R2": 149,
+      "borrowed/R3": 85,
+      "bypass/B1": 12,
+      "bypass/B2": 16,
+      "donor/D1": 5,
+      "donor/D2": 24,
+      "supply/S1": 1,
+      "supply/S2": 291,
+      "supply/S4": 11,
+      "transcription/T1": 3,
+      "transcription/T2": 3531,
+      "transcription/T3": 5393,
+      "transcription/T4": 32
+    }
+  },
+  "genes_used": {
+    "genes": 433,
+    "genes_with_a_lead": 414,
+    "leads": 30011,
+    "removed": 1164
+  },
+  "rules": 19
+}

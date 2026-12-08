@@ -5,6 +5,7 @@ Treatment hypotheses for the 198 genes behind congenital disorders of glycosylat
 - **Use:** non-commercial research use only.
   Every lead is a hypothesis for a laboratory bench and never a clinical recommendation, a dose, or medical advice; see [Terms of use](#terms-of-use).
 - **Latest version:** [`repurposing_v7/`](repurposing_v7/README.md), with earlier versions kept as archives and described in [`ARCHIVES.md`](ARCHIVES.md).
+- **In preparation:** [`repurposing_v8/`](repurposing_v8/README.md), on its own branch and not yet published; the site serves version 7 until it is.
 - **Contact:** Huang Lab ([github.com/Huang-lab](https://github.com/Huang-lab)), and please open an issue for anything wrong or unclear.
 - **Data:** built from public databases and from published literature; no participant-level data.
 
@@ -76,10 +77,11 @@ bash scripts/check_hygiene.sh
 ```
 standalone_reports/   what is served: the pages and tables of the latest version only
 site/                 what is published: latest.json names the folder, publish.py copies it in, tests check the live site
-repurposing_v7/       the latest version: reads nothing outside its own folder
+repurposing_v7/       the latest published version: reads nothing outside its own folder
+repurposing_v8/       the version in preparation, built the same way and not yet published
 repurposing_v6/       an archive, with v5, v4 and v3 beside it (see ARCHIVES.md)
 site_v6/              the site as it stood for version 6, kept whole and no longer served
-scripts/, tests/      hygiene checks, secret-pattern tests, the manifest tool, and the script that copied the inputs of version 7 out of the archives
+scripts/, tests/      hygiene checks, secret-pattern tests, the manifest tool, and the scripts that copied the inputs of versions 7 and 8 in
 ```
 
 ## Terms of use

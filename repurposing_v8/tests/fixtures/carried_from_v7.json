@@ -1,0 +1,31 @@
+{
+  "coverage_record_without_the_key_that_named_a_folder": {
+    "candidates_everywhere": 914286,
+    "candidates_for_the_genes_used": 31804,
+    "genes_swept": 12302,
+    "genes_used": 433,
+    "genes_with_a_candidate_everywhere": 11764,
+    "per_method_everywhere": {
+      "borrowed": 8814,
+      "bypass": 5277,
+      "donor": 40,
+      "supply": 20606,
+      "transcription": 879549
+    }
+  },
+  "files": {
+    "outputs/engines/candidates.csv.gz": "cdb95b0133df08db51f30c11349358420477d99eb219da840eefbe58a00e1194",
+    "outputs/engines/coverage.json": "b9214b0ac2250ca2e958df9073441cd56a93a70429a9cf5cbe791a2d0b11ea55",
+    "outputs/rank/leads.csv.gz": "bd31c6663423810b01f8dcefa0285648f1b1c14ce2d7a0ad137e34ff4dd1f07f",
+    "outputs/rank/removed.csv.gz": "8b9107ca9717415396824e08e19007641d044f8e41f059101a293e238774b554",
+    "outputs/rank/rule_register.csv": "88e85d5288a97e662b9d00e10a000cdb44a0e49df101ab1ad91737b75a6b24c1",
+    "outputs/rank/summary.json": "97186bd7fcf1669db89bfa7f48b9a256f940fc4f3b4a85b26bf2c95d00d4bb53",
+    "outputs/universe.json": "6fe2c86668ea7966b11216b720aac17f0faabe3c4123af8ffc7f14c443a9705f"
+  },
+  "the_one_difference": {
+    "file": "outputs/engines/coverage.json",
+    "key": "the_sweep_is_written_to",
+    "why": "Version 7 recorded the work folder of the machine that built it, as an absolute path, in this one key, and the freeze then named the file, so it could not be corrected there. Version 8 records the work folder by name. Every other key is the same."
+  },
+  "what_this_is": "What the five methods carried from version 7 wrote there, as the freeze record of version 7 hashes it. A port that changes nothing writes the same bytes again, which tests/test_v8_faithful_port.py checks."
+}

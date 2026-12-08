@@ -1,0 +1,61 @@
+# CDG repurposing, version 8 (`repurposing_v8`)
+
+For non-commercial research use only.
+Every row this package produces is a hypothesis for laboratory evaluation and never a clinical recommendation, dose, or treatment guideline.
+
+**In preparation.**
+The package is scaffolded: the inputs are copied in, the five methods carried over from the previous release run and write what that release wrote, and nothing has been frozen or scored.
+`python3 -I repurposing_v8/run.py status` says what each stage does and whether it has been built.
+
+## What version 8 is for
+
+Four things.
+
+1. **Count every lead.**
+   The figure the previous release published for how often a kind of lead turned out to be a known treatment counted at most five leads from any one disease and kept the right ones first, which flattered the kinds that show the most leads.
+   Here every lead is counted, each figure has a range worked out by resampling whole diseases, and each is shown beside what a random pick would have found.
+2. **Ask two questions of every method, and keep a method that answers neither well.**
+   Is it better than guessing, and does it add something that simply knowing the common treatments does not.
+   The list of common treatments is context and never a gate: the answer keys record what has been tried before, so a method that proposes something new is bound to find less in them.
+3. **Open a new answer list only after the methods are frozen.**
+   It is built by rules fixed beforehand, from sources no earlier version used, and it excludes every CDG gene and every gene already in an earlier list.
+   Nothing that was frozen could have been chosen knowing what it holds.
+4. **Stand on its own.**
+   This package reads nothing outside its own folder.
+   Everything it needs was copied into `inputs/` once, and `inputs/INPUTS_MANIFEST.json` records for each file what it is for, where it came from and the hash of both the copy and the original.
+
+## Running it
+
+From the repository root, with the pinned environment of this package:
+
+```sh
+python3 -I repurposing_v8/run.py status
+repurposing_v8/.venv/bin/python -I repurposing_v8/run.py all
+repurposing_v8/.venv/bin/python -m pytest -q repurposing_v8/tests
+python3 scripts/update_manifest.py --check --package repurposing_v8
+```
+
+`run.py all` never freezes, never builds the new answer list and never scores.
+Those three stages are run by name, by a person, in that order, and refuse a second time, because a benchmark that can be scored again until it looks good measures the person running it and not the method.
+
+Build the environment with `uv venv repurposing_v8/.venv --python 3.12` and `uv pip install --python repurposing_v8/.venv/bin/python --require-hashes -r repurposing_v8/requirements.lock.txt`.
+Use `python -I`: it ignores `PYTHONHASHSEED`, which is what keeps a set in a method from iterating in a different order from one run to the next.
+
+## What is in this folder
+
+```
+run.py          the one entry point; run.py status lists every stage
+release.json    the one place a release number or a date is typed
+rp8/            the code: paths, writers, stages, methods, ranking
+inputs/         everything this package reads, copied in once, with INPUTS_MANIFEST.json
+outputs/        what each stage writes
+tests/          the checks
+```
+
+`scripts/vendor_v8_inputs.py`, at the root of the repository, is the one piece of code that touches both the previous release and this one; it is what put `inputs/` there, and `--check` proves each copy is still the file it came from.
+`tests/test_v8_faithful_port.py` runs the carried methods again and shows that they write what the previous release wrote, byte for byte.
+
+## Earlier versions
+
+`ARCHIVES.md` at the root of the repository describes every earlier version and the rules that keep it reproducible.
+Nothing in this package depends on one, and no document here asks a reader to open one.
