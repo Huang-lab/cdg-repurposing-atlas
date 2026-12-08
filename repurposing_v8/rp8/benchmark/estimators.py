@@ -25,7 +25,7 @@ import numpy as np
 
 DRAWS = 10_000
 SEED = 20261208
-# A figure with fewer leads than this, from fewer disease groups than that, shows its counts and the words "too few to tell", and never a rate.
+# A figure with fewer leads than this, or from fewer disease groups than that, shows its counts and the words "too few to tell", and never a rate, a range, a chance rate or a lift.
 ENOUGH_LEADS, ENOUGH_GROUPS = 20, 8
 TOP = 10
 # How many of the last slots of the common list's first ten are given to the method.
@@ -69,7 +69,12 @@ def tally(outcomes: Sequence[int], chances: Sequence[float]) -> Tally:
 
 @dataclass(frozen=True)
 class Estimate:
-    """A base rate: counts, a rate, its range and its lift over chance, all from the same leads."""
+    """A base rate: counts, a rate, its range and its lift over chance, all from the same leads.
+
+    Where there are too few leads to tell (`enough_to_tell` is false) only the counts are given: the leads, the known treatments, the disease groups and how many a random pick would have found.
+    The rate, the group-balanced rate, the range, the chance rate and the lift are all `None`, because a rate such as 3 in 11, printed to a few places, invites a reading it cannot bear,
+    and a reader who wants to divide the two counts can.
+    """
 
     leads: int
     hits: int
@@ -120,30 +125,30 @@ def estimate(tallies: Mapping[str, Tally], draws: int = DRAWS, seed: int = SEED)
     leads = sum(t.leads for t in given.values())
     hits = sum(t.hits for t in given.values())
     expected = sum(t.expected for t in given.values())
-    enough = leads >= ENOUGH_LEADS and len(given) >= ENOUGH_GROUPS
     if not leads:
         return Estimate(0, 0, 0, None, None, None, None, 0.0, None, None, None, None, False)
+    if leads < ENOUGH_LEADS or len(given) < ENOUGH_GROUPS:
+        return Estimate(leads, hits, len(given), None, None, None, None, expected, None, None, None, None, False)
 
     rate = hits / leads
     balanced = sum(t.hits / t.leads for t in given.values()) / len(given)
     chance = expected / leads if expected else None
     lift = hits / expected if expected else None
-    low = high = lift_low = lift_high = None
-    if enough:
-        draw_leads, draw_hits, draw_expected = resample(given, draws, seed)
-        usable = draw_leads > 0
-        low, high = _percentiles(draw_hits[usable] / draw_leads[usable])
-        has_chance = draw_expected > 0
-        if has_chance.any():
-            lift_low, lift_high = _percentiles(draw_hits[has_chance] / draw_expected[has_chance])
-        if hits == 0:
-            # Resampling cannot make a lead right that no group had right, so every draw says zero and the range would have no width, which is not what the data say:
-            # a kind with no hit among leads that chance would have got one right in, say, one time in three has shown nothing about being worse than guessing.
-            # The upper end is then the rule of three, the most a rate can be when none in this many was right, at 95%: three divided by the leads, and three divided by the hits chance would have found.
-            high = max(high, NO_HIT_UPPER_BOUND / leads)
-            if lift_high is not None and expected > 0:
-                lift_high = max(lift_high, NO_HIT_UPPER_BOUND / expected)
-    return Estimate(leads, hits, len(given), rate, low, high, balanced, expected, chance, lift, lift_low, lift_high, enough)
+    draw_leads, draw_hits, draw_expected = resample(given, draws, seed)
+    usable = draw_leads > 0
+    low, high = _percentiles(draw_hits[usable] / draw_leads[usable])
+    lift_low = lift_high = None
+    has_chance = draw_expected > 0
+    if has_chance.any():
+        lift_low, lift_high = _percentiles(draw_hits[has_chance] / draw_expected[has_chance])
+    if hits == 0:
+        # Resampling cannot make a lead right that no group had right, so every draw says zero and the range would have no width, which is not what the data say:
+        # a kind with no hit among leads that chance would have got one right in, say, one time in three has shown nothing about being worse than guessing.
+        # The upper end is then the rule of three, the most a rate can be when none in this many was right, at 95%: three divided by the leads, and three divided by the hits chance would have found.
+        high = max(high, NO_HIT_UPPER_BOUND / leads)
+        if lift_high is not None and expected > 0:
+            lift_high = max(lift_high, NO_HIT_UPPER_BOUND / expected)
+    return Estimate(leads, hits, len(given), rate, low, high, balanced, expected, chance, lift, lift_low, lift_high, True)
 
 
 def question_one(found: Estimate, testable: bool = True) -> str:

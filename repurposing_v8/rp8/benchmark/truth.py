@@ -107,6 +107,13 @@ class Key:
             out[answer.resource] += 1
         return dict(sorted(out.items()))
 
+    def block_counts(self, track: str) -> dict[str, int]:
+        """How many of the known treatments on a track each list of the key contributed, which is what says how much of the key a method that reads one of the lists has seen."""
+        out: dict[str, int] = defaultdict(int)
+        for answer in self.treatments(track):
+            out[answer.block] += 1
+        return dict(sorted(out.items()))
+
     def counts(self) -> dict:
         tracks = (library.DRUG, library.NUTRIENT)
         return {

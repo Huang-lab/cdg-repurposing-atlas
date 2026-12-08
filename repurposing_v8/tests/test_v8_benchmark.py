@@ -183,13 +183,15 @@ def test_chance_is_the_answers_a_gene_has_over_the_catalogue_and_is_summed_over_
     assert drug["catalogue_size"] == 100
     assert drug["methods"]["alpha"]["base_rate"]["expected_hits"] == pytest.approx(0.01 + 0.01 + 0.01 + 0.02 + 0.01, abs=1e-6), "A1 twice, A2, B1 (two answers over 100) and C1"
     assert drug["methods"]["beta"]["base_rate"]["expected_hits"] == pytest.approx(0.04, abs=1e-6)
-    assert drug["methods"]["alpha"]["base_rate"]["lift"] == pytest.approx(2 / 0.06, rel=1e-4)
+    assert drug["methods"]["alpha"]["base_rate"]["lift"] is None, "five leads from three groups are too few to tell, so no lift is printed; the two counts above are what a reader can divide"
 
 
 def test_a_card_with_few_leads_shows_counts_and_says_so_and_a_method_that_cannot_be_tested_says_that(measured):
     drug = measured["report"]["tracks"][DRUG]
     alpha = drug["methods"]["alpha"]
-    assert alpha["base_rate"]["enough_to_tell"] is False and alpha["base_rate"]["low"] is None and alpha["base_rate"]["label"] == "too few to tell"
+    assert alpha["base_rate"]["enough_to_tell"] is False and alpha["base_rate"]["label"] == "too few to tell"
+    assert [alpha["base_rate"][key] for key in ("rate", "low", "high", "group_balanced", "chance_rate", "lift", "lift_low", "lift_high")] == [None] * 8, "counts and no figure"
+    assert (alpha["base_rate"]["leads"], alpha["base_rate"]["hits"], alpha["base_rate"]["groups"]) == (5, 2, 3), "G1, G2 and G3"
     assert drug["methods"]["beta"]["base_rate"]["label"] == "cannot be tested" and drug["kinds"]["beta/B1"]["label"] == "cannot be tested"
     assert drug["kinds"]["beta/B2"]["label"] == "cannot be tested", "a kind with no leads of a method that cannot be tested is still that"
     assert drug["kinds"]["alpha/A2"]["label"] == "too few to tell"
@@ -244,7 +246,7 @@ def test_every_figure_of_the_table_of_leads_can_be_recomputed_from_the_table_alo
 
 def test_a_shared_resource_and_a_method_that_reads_the_list_are_both_found_and_a_method_with_neither_is_not():
     in_the_list = {resources.GENEREVIEWS: 10, resources.CHEMBL: 2}
-    found = ancestry.shared((resources.CHEMBL, resources.REACTOME, resources.THE_DEVELOPMENT_LIST), in_the_list, (resources.THE_DEVELOPMENT_LIST,))
+    found = ancestry.shared((resources.CHEMBL, resources.REACTOME, resources.THE_DEVELOPMENT_LIST), in_the_list, {resources.THE_DEVELOPMENT_LIST: 12})
     assert found == [
         {"resource": resources.CHEMBL, "answers_from_it": 2, "answers": 12, "reads_the_list_itself": False},
         {"resource": resources.THE_DEVELOPMENT_LIST, "answers_from_it": 12, "answers": 12, "reads_the_list_itself": True},
@@ -252,7 +254,51 @@ def test_a_shared_resource_and_a_method_that_reads_the_list_are_both_found_and_a
     assert ancestry.shared((resources.REACTOME, resources.HUMAN_GEM), in_the_list) == []
     sentence = ancestry.says(found[0], "target")
     assert sentence.startswith("Possible leakage") and "2 of the 12" in sentence and "(17%)" in sentence and "target" in sentence
-    assert "upper limit" in ancestry.says(found[1], "borrowed")
+    assert "upper limit" in ancestry.says(found[1], "borrowed") and "12 of the 12" in ancestry.says(found[1], "borrowed")
+
+
+def test_a_method_that_reads_one_list_of_a_family_has_read_those_answers_and_not_every_answer_of_the_family():
+    """Blocks B, C and D are scored as one family. The method that borrows from the answers of block B has read block B, which is a part of that family, and the flag must say how big a part."""
+    family = {resources.GENEREVIEWS: 20, resources.DDIEM: 10}
+    found = ancestry.shared((resources.BLOCK_B, resources.THE_DEVELOPMENT_LIST), family, {resources.BLOCK_B: 12})
+    assert found == [{"resource": resources.BLOCK_B, "answers_from_it": 12, "answers": 30, "reads_the_list_itself": True}], "the development list is not in this family, so it is not flagged"
+    assert "12 of the 30" in ancestry.says(found[0], "borrowed") and "(40%)" in ancestry.says(found[0], "borrowed")
+    assert ancestry.shared((resources.BLOCK_B,), family, {resources.BLOCK_B: 0}) == [], "a list that contributed no answer here has been read for nothing"
+
+
+def test_the_answers_of_each_list_of_a_key_are_counted_by_the_list(toy):
+    key, _ = toy
+    assert key.block_counts(DRUG) == {"toy": 6} and key.block_counts(NUTRIENT) == {"toy": 2}
+
+
+def test_the_catalogue_says_what_guessing_means_and_what_it_shares_with_the_list_once_for_every_method():
+    found = ancestry.the_catalogue("drugs", 200, {resources.CHEMBL: 150, resources.REPURPOSING_HUB: 100, resources.HUMAN_GEM: 10}, {resources.GENEREVIEWS: 8, resources.CHEMBL: 2})
+    assert found["items"] == 200 and found["sources"] == {resources.CHEMBL: 150, resources.REPURPOSING_HUB: 100, resources.HUMAN_GEM: 10}
+    guessing = found["what_guessing_means"]
+    assert guessing.startswith("Guessing means picking drugs at random from the catalogue of 200") and "ChEMBL (150), the Drug Repurposing Hub (100) and Human-GEM (10)" in guessing
+    assert "not a random sample of chemicals" in guessing
+    assert [flag["resource"] for flag in found["flags"]] == [resources.CHEMBL], "only a source that the list's answers also came from is a flag"
+    sentence = found["flags"][0]["says"]
+    assert "for every method alike" in sentence and "150 of which (75%)" in sentence and "2 of the 10 known treatments on this list (20%)" in sentence
+    nothing_shared = ancestry.the_catalogue("nutrients", 40, {resources.CHEBI: 40}, {resources.GENEREVIEWS: 5})
+    assert nothing_shared["flags"] == [] and "ChEBI (40)" in nothing_shared["what_guessing_means"]
+
+
+def test_a_catalogue_entry_is_traced_to_the_resource_it_came_from_by_how_its_source_begins():
+    assert resources.of_catalogue_source("chembl_approved_v4") == resources.CHEMBL and resources.of_catalogue_source("ChEMBL_REST") == resources.CHEMBL
+    assert resources.of_catalogue_source("chembl_approved_conn14") == resources.CHEMBL
+    assert resources.of_catalogue_source("RepurposingHub_20250818") == resources.REPURPOSING_HUB
+    assert resources.of_catalogue_source("ChEBI_257") == resources.CHEBI and resources.of_catalogue_source("HumanGEM_2.1.1") == resources.HUMAN_GEM
+    assert resources.of_catalogue_source("FDA_approved_Florinef") == resources.FEW_ADDED_ONE_BY_ONE and resources.of_catalogue_source("") == resources.FEW_ADDED_ONE_BY_ONE
+
+
+def test_the_real_catalogues_say_where_their_candidates_came_from():
+    drugs, nutrients = library.catalogue_sources(DRUG), library.catalogue_sources(NUTRIENT)
+    assert next(iter(drugs)) == resources.CHEMBL and next(iter(nutrients)) == resources.CHEBI, "the largest source of each, which is what a reader is told first"
+    for track, counts in ((DRUG, drugs), (NUTRIENT, nutrients)):
+        assert list(counts.values()) == sorted(counts.values(), reverse=True)
+        assert max(counts.values()) <= len(library.items(track)), "a candidate counts once for a source however many of its entries came from it"
+        assert set(counts) <= {resources.CHEMBL, resources.REPURPOSING_HUB, resources.CHEBI, resources.HUMAN_GEM, resources.FEW_ADDED_ONE_BY_ONE}
 
 
 def test_every_method_declares_where_its_inputs_come_from_and_what_it_was_learned_on():
@@ -430,7 +476,9 @@ def test_a_score_cannot_be_taken_from_a_test_even_when_everything_else_allows_it
 def a_family_report(measured: dict) -> dict:
     tracks = {}
     for track, found in measured["report"]["tracks"].items():
-        found = {**found, "ancestry": ancestry.for_methods((ALPHA, BETA), {resources.GENEREVIEWS: 3}, ()), "floor": {"large_enough": False}, "can_be_called_blind": False}
+        answers_from = {resources.GENEREVIEWS: 3, resources.CHEMBL: 1}
+        found = {**found, "ancestry": ancestry.for_methods((ALPHA, BETA), answers_from, {}), "floor": {"large_enough": False}, "can_be_called_blind": False,
+                 "catalogue": ancestry.the_catalogue(f"{track}s", 100, {resources.CHEMBL: 60, resources.CHEBI: 40}, answers_from)}
         tracks[track] = found
     return {"lists": {"toy": {"tracks": tracks}}}
 
@@ -445,10 +493,63 @@ def test_no_cell_of_the_scorecard_or_of_the_table_of_kinds_is_empty(measured):
     entries = {row["entry"] for row in score.scorecard_rows(report)}
     assert entries == {"alpha", "beta", measure.TOGETHER, measure.COMMON}
     beta = next(row for row in score.scorecard_rows(report) if row["entry"] == "beta" and row["track"] == DRUG)
-    assert beta["range_low"] == "cannot be tested" and beta["range_high"] == "cannot be tested", "where there is no figure, the cell says why"
-    assert beta["lift"] > 0, "a figure that does exist is a figure, whatever the method can be tested for"
+    assert all(beta[column] == "cannot be tested" for column in ("base_rate", "range_low", "range_high", "chance_rate", "lift", "lift_low", "lift_high")), "where there is no figure, the cell says why"
+    assert (beta["leads"], beta["known_treatments"], beta["disease_groups"]) == (2, 1, 1), "and the counts are counts: two leads for TOYB1, one of them right"
+    alpha = next(row for row in score.scorecard_rows(report) if row["entry"] == "alpha" and row["track"] == DRUG)
+    assert alpha["base_rate"] == "too few to tell" and alpha["lift"] == "too few to tell", "five leads from three groups: counts, and the words"
     common = next(row for row in score.scorecard_rows(report) if row["entry"] == measure.COMMON and row["track"] == DRUG)
     assert common["leads"] == score.NOT_APPLICABLE and common["genes_with_one_in_the_first_ten"] == 4
+
+
+def test_a_figure_that_exists_is_printed_as_a_figure_whatever_the_method_can_be_tested_for(measured):
+    """A method that cannot be tested but that has enough leads for a figure keeps the figure; the label beside it says what it is worth."""
+    report = a_family_report(measured)
+    enough = est.estimate({f"g{i}": est.Tally(leads=3, hits=1, expected=0.1) for i in range(8)})
+    report["lists"]["toy"]["tracks"][DRUG]["methods"]["beta"]["base_rate"] = {**enough.as_dict(), "label": "cannot be tested"}
+    beta = next(row for row in score.scorecard_rows(report) if row["entry"] == "beta" and row["track"] == DRUG)
+    assert beta["lift"] > 0 and beta["base_rate"] == pytest.approx(1 / 3) and beta["question_one"] == "cannot be tested"
+
+
+def test_the_pooled_row_carries_the_flags_of_every_method_and_every_row_says_what_was_looked_at(measured):
+    """The row of every method together rests on the inputs of all of them, so it says what any of them says. A row with no flag of its own says it looked and found none, in words."""
+    report = a_family_report(measured)
+    rows = {row["entry"]: row for row in score.scorecard_rows(report) if row["track"] == DRUG}
+    beta_says = report["lists"]["toy"]["tracks"][DRUG]["ancestry"]["beta"][0]["says"]
+    assert beta_says in rows["beta"]["possible_leakage"] and beta_says in rows[measure.TOGETHER]["possible_leakage"], "beta's flag is on beta's row and on the pooled row"
+    assert beta_says not in rows["alpha"]["possible_leakage"] and "none found in the inputs of this method" in rows["alpha"]["possible_leakage"]
+    assert "none found" not in rows[measure.TOGETHER]["possible_leakage"].partition(" | ")[0], "the pooled row does not say none when one of its methods has a flag"
+    catalogue = report["lists"]["toy"]["tracks"][DRUG]["catalogue"]["flags"][0]["says"]
+    assert all(catalogue in rows[name]["possible_leakage"] for name in ("alpha", "beta", measure.TOGETHER)), "what the catalogue shares with the list is shared by every method"
+    assert rows[measure.COMMON]["possible_leakage"] == score.NOT_APPLICABLE
+    quiet = {**report["lists"]["toy"]["tracks"][DRUG], "ancestry": {"alpha": [], "beta": []}, "catalogue": {"flags": []}}
+    assert score.possible_leakage(quiet, measure.TOGETHER) == "none found in the inputs of any method | none found in the catalogue every method chooses from"
+    assert score.possible_leakage(quiet, "alpha") == "none found in the inputs of this method | none found in the catalogue every method chooses from"
+
+
+def test_the_pooled_row_names_each_sentence_once_when_two_methods_share_a_flag(measured):
+    report = a_family_report(measured)
+    found = report["lists"]["toy"]["tracks"][DRUG]
+    same = {"resource": resources.CHEMBL, "answers_from_it": 1, "answers": 4, "reads_the_list_itself": False, "says": "Possible leakage: both read it."}
+    twice = {**found, "ancestry": {"alpha": [same], "beta": [same]}, "catalogue": {"flags": []}}
+    assert score.possible_leakage(twice, measure.TOGETHER).count("Possible leakage: both read it.") == 1
+
+
+def test_a_lead_the_register_lowered_keeps_the_kind_its_method_gave_it_and_says_both(toy):
+    """The kind is the method's own grade, so the track record of a kind is a record of the method. What the register did to a lead is counted beside it and carried on the lead."""
+    key, _ = toy
+    lowered = Nomination(candidate=lead("TOYA1", DRUG, D1, "alpha/A1").candidate, grade="A2", lowered_because=["a caution made up for the test"])
+
+    def leads_with_one_lowered(gene: str, track: str) -> list:
+        return [lowered if (gene, track) == ("TOYA1", DRUG) and n.candidate.item == D1[1] else n for n in toy_leads(gene, track)]
+
+    measured = measure.measure(key, key, leads_with_one_lowered, (ALPHA, BETA), SIZES, order_leads=keep_the_order)
+    kinds = measured["report"]["tracks"][DRUG]["kinds"]
+    assert kinds["alpha/A1"]["lowered_by_the_register"] == 1 and kinds["alpha/A2"]["lowered_by_the_register"] == 0 and kinds["beta/B1"]["lowered_by_the_register"] == 0
+    assert (kinds["alpha/A1"]["leads"], kinds["alpha/A2"]["leads"]) == (4, 1), "the lowered lead is still counted under the kind its method gave it"
+    row = next(r for r in measured["leads"] if r["gene"] == "TOYA1" and r["track"] == DRUG and r["item"] == D1[1])
+    assert (row["kind"], row["grade_shown"]) == ("alpha/A1", "A2")
+    others = [r for r in measured["leads"] if r is not row]
+    assert all(r["grade_shown"] == r["kind"].partition("/")[2] for r in others), "every other lead is shown at the grade its method gave it"
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------

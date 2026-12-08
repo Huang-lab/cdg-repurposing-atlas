@@ -22,7 +22,7 @@ from functools import lru_cache
 
 import pandas as pd
 
-from . import paths
+from . import paths, resources
 
 SALT_WORDS_RX = re.compile(
     r"\b(hydrochloride|dihydrochloride|hcl|sodium|disodium|potassium|calcium|magnesium|"
@@ -217,6 +217,24 @@ def items(track: str) -> dict[str, Item]:
             borrows_an_identifier=any(row.therapeutic_id in borrowed for row in rows),
         )
     return out
+
+
+@lru_cache(maxsize=2)
+def catalogue_sources(track: str) -> dict[str, int]:
+    """For each resource, how many candidates of a track have an entry that came from it, largest first.
+
+    A candidate built from entries of several sources counts once for every one of them, so the counts can add up to more than the catalogue holds.
+    """
+    frame = _read(track)
+    keys = _item_keys(frame)
+    sources_of_item: dict[str, set[str]] = defaultdict(set)
+    for row in frame.itertuples(index=False):
+        sources_of_item[keys[row.therapeutic_id]] |= {resources.of_catalogue_source(token) for token in (row.sources or "").split(";") if token.strip()}
+    counts: dict[str, int] = defaultdict(int)
+    for names in sources_of_item.values():
+        for name in names:
+            counts[name] += 1
+    return dict(sorted(counts.items(), key=lambda pair: (-pair[1], pair[0])))
 
 
 @lru_cache(maxsize=2)

@@ -26,19 +26,21 @@ def how_version_7_counted(outcomes_by_group: dict[str, list[int]], cap: int = 5)
 
 
 def test_every_lead_is_counted_and_the_old_five_lead_cap_is_gone():
-    """One group shows ten leads and three of them are right, another shows ten and none is. Every lead counted, that is 3 in 20. Version 7's way gave 3 in 10, twice as good."""
-    outcomes = {"A": [1, 1, 1, 0, 0, 0, 0, 0, 0, 0], "B": [0] * 10}
-    assert how_version_7_counted(outcomes) == (3, 10)
+    """Eight groups show ten leads each and three leads of one group are right. Every lead counted, that is 3 in 80. Version 7's way gave 3 in 40, twice as good."""
+    outcomes = {"A": [1, 1, 1, 0, 0, 0, 0, 0, 0, 0], **{f"B{i}": [0] * 10 for i in range(7)}}
+    assert how_version_7_counted(outcomes) == (3, 40)
     found = est.estimate({g: est.tally(o, [0.01] * len(o)) for g, o in outcomes.items()})
-    assert (found.leads, found.hits, found.groups) == (20, 3, 2)
-    assert found.rate == pytest.approx(0.15) and found.rate == 3 / 20
+    assert (found.leads, found.hits, found.groups) == (80, 3, 8)
+    assert found.enough_to_tell
+    assert found.rate == pytest.approx(0.0375) and found.rate == 3 / 80
 
 
 def test_a_group_with_many_leads_counts_in_proportion_to_its_leads():
-    outcomes = {"few": [1, 1], "many": [0] * 98}
+    outcomes = {"few": [1, 1], **{f"many{i}": [0] * 14 for i in range(7)}}
     found = est.estimate({g: est.tally(o, [0.01] * len(o)) for g, o in outcomes.items()})
-    assert found.rate == pytest.approx(2 / 100), "the many leads of one group are many leads"
-    assert found.group_balanced == pytest.approx((1.0 + 0.0) / 2), "the group-balanced mean is printed beside it and answers a different question"
+    assert (found.leads, found.hits, found.groups) == (100, 2, 8)
+    assert found.rate == pytest.approx(2 / 100), "the many leads of seven groups are many leads"
+    assert found.group_balanced == pytest.approx((1.0 + 0.0) / 8), "the group-balanced mean is printed beside it and answers a different question"
 
 
 def tallies(groups: int = 12, leads: int = 10, hit_every: int = 4, chance: float = 0.01) -> dict[str, Tally]:
@@ -67,14 +69,25 @@ def test_every_group_hit_gives_a_range_with_no_width():
     assert (found.rate, found.low, found.high) == (1.0, 1.0, 1.0)
 
 
-def test_a_kind_with_too_few_leads_or_too_few_diseases_shows_counts_and_no_range():
+def test_a_kind_with_too_few_leads_or_too_few_diseases_shows_counts_and_no_rate():
+    """Too few to tell is counts and nothing else: not a rate to a few places, not a range, not a chance rate, not a lift. The expected count stays, because it is a count."""
     few_leads = est.estimate({f"g{i}": Tally(leads=1, hits=0, expected=0.01) for i in range(10)})
-    assert not few_leads.enough_to_tell and few_leads.low is None and few_leads.high is None and few_leads.lift_low is None
     one_disease = est.estimate({"only": Tally(leads=500, hits=10, expected=5.0)})
-    assert not one_disease.enough_to_tell and one_disease.rate == pytest.approx(0.02), "the count is shown even where the range is not"
+    for found, counts in ((few_leads, (10, 0, 10)), (one_disease, (500, 10, 1))):
+        assert not found.enough_to_tell and (found.leads, found.hits, found.groups) == counts
+        assert (found.rate, found.group_balanced, found.low, found.high, found.chance_rate, found.lift, found.lift_low, found.lift_high) == (None,) * 8
+        assert est.question_one(found) == "too few to tell"
+    assert one_disease.expected_hits == pytest.approx(5.0)
     nothing = est.estimate({})
     assert nothing.leads == 0 and nothing.rate is None and not nothing.enough_to_tell
     assert (est.ENOUGH_LEADS, est.ENOUGH_GROUPS) == (20, 8)
+
+
+@pytest.mark.parametrize("leads_each,groups,enough", [(3, 7, False), (3, 8, True), (2, 10, True), (2, 9, False), (1, 20, True)])
+def test_the_edge_of_too_few_to_tell_is_twenty_leads_in_eight_groups(leads_each, groups, enough):
+    found = est.estimate({f"g{i:02d}": Tally(leads=leads_each, hits=0, expected=0.1) for i in range(groups)})
+    assert found.enough_to_tell is enough
+    assert (found.rate is not None) is enough and (found.chance_rate is not None) is enough
 
 
 def test_the_label_for_question_one_is_the_range_of_the_lift_against_one():

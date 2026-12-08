@@ -77,6 +77,7 @@ def build_world(tmp_path: Path) -> dict:
     The decoys are items that no list names, so a method that only ever shows them has no hit however many leads it has.
     """
     rng = random.Random(20261207)
+    lowering = random.Random(20261209)       # the register lowers a few leads; its own stream, so the rest of the world is the same world
     every_drug, every_nutrient = resolvable(DRUG, SIZES[DRUG]), resolvable(NUTRIENT, SIZES[NUTRIENT])
     drugs, decoy_drugs = every_drug[:30], every_drug[30:]
     nutrients, decoy_nutrients = every_nutrient[:16], every_nutrient[16:]
@@ -130,8 +131,10 @@ def build_world(tmp_path: Path) -> dict:
                 used.add(item)
                 method, _, grade = kind.partition("/")
                 also_by = tuple(sorted({other for other in ("alpha/A2", "beta/B1", "alpha/A1") if not other.startswith(method) and rng.random() < 0.15}))
+                grades = {module.METHOD: module.GRADES for module in METHODS}[method]
+                shown_at = grades[min(grades.index(grade) + 1, len(grades) - 1)] if lowering.random() < 0.15 else grade
                 shown.append(Nomination(candidate=Candidate(gene=gene, track=track, item=item[1], method=method, grade=grade, because="made up for a test",
-                                                            strength=round(rng.uniform(0, 3), 1), also_by=also_by), grade=grade))
+                                                            strength=round(rng.uniform(0, 3), 1), also_by=also_by), grade=shown_at))
             leads[(gene, track)] = shown
 
     def leads_for(gene: str, track: str) -> list:
@@ -223,6 +226,8 @@ def test_the_world_made_for_the_test_runs_every_path_of_the_arithmetic(world):
     gamma = world["document"]["list"]["tracks"][DRUG]["kinds"]["gamma/G1"]
     assert gamma["enough_to_tell"] and gamma["high"] == round(3 / gamma["leads"], 6), "the upper end of a kind with no hit is the rule of three"
     assert any(found["leads"] and not found["enough_to_tell"] and found["hits"] == 0 for found in kinds), "a kind with leads, none right and too few to say"
+    assert any(found["leads"] and found["hits"] > 0 and not found["enough_to_tell"] and found["rate"] is None and found["lift"] is None for found in kinds), "a kind with a known treatment and too few leads: counts, no rate"
+    assert all((found["rate"] is not None) == found["enough_to_tell"] for found in kinds), "a rate is printed exactly when there are enough leads to tell"
     assert any(found["leads"] == 0 for found in kinds), "a kind that nothing was given"
     assert {found["label"] for found in kinds} == {"better than guessing", "not distinguishable from guessing", "too few to tell", "cannot be tested"}
     cards = list(every_card(world))
@@ -236,6 +241,8 @@ def test_the_world_made_for_the_test_runs_every_path_of_the_arithmetic(world):
     assert (ties > 1).any(), "leads whose strengths tie, so that the order within a method is settled by the item"
     assert world["leads"]["also_by"].fillna("").astype(str).str.len().gt(0).any(), "a lead that more than one method said"
     assert set(world["leads"]["family"]) == {"development", "cdg_published"}
+    assert any(found["lowered_by_the_register"] > 0 for found in kinds) and any(found["lowered_by_the_register"] == 0 for found in kinds), "kinds with a lead the register lowered, and kinds with none"
+    assert (world["leads"]["grade_shown"] != world["leads"]["kind"].str.partition("/")[2]).any(), "a lead shown at a grade lower than the one its method gave"
 
 
 def test_the_recount_gives_a_range_that_lies_below_chance_the_word_it_is_worse_than_guessing(recount):
@@ -322,6 +329,7 @@ CHANGES = {
     "a tier of the common list": ((*LIST, measure.COMMON, "tiers", "one", "genes"), 1),
     "what was shown that is harmful": ((*LIST, "harmful_shown_in_the_first_ten", measure.TOGETHER), 1),
     "the chance of ten": ((*LIST, "chance_of_ten"), 0.01),
+    "the count of the leads of a kind that the register lowered": ((*LIST, "kinds", "alpha/A1", "lowered_by_the_register"), 1),
     "the count of genes tested": (("list", "tracks", NUTRIENT, "genes_tested"), 1),
     "a figure of the check on the published CDG records": (("the_published_cdg_records", "tracks", DRUG, measure.TOGETHER, "base_rate", "hits"), 1),
 }
@@ -376,6 +384,70 @@ def test_a_lead_given_the_wrong_tier_or_the_wrong_chance_is_found(recount, world
     leads.loc[leads[(leads["family"] == "development") & (leads["track"] == DRUG)].index[0], "chance"] = 0.5
     status, out = recounted(recount, put(tmp_path / "chance", world["document"], leads, world["answers"]), capsys)
     assert status == 1 and "chance" in out
+
+
+def test_a_lead_shown_at_a_grade_its_method_never_gave_or_a_better_one_is_found(recount, world, tmp_path, capsys):
+    leads = world["leads"].copy()
+    own = leads[(leads["family"] == "development") & (leads["track"] == DRUG) & (leads["kind"] == "alpha/A2") & (leads["grade_shown"] == "A2")].index[0]
+    leads.loc[own, "grade_shown"] = "A1"
+    status, out = recounted(recount, put(tmp_path, world["document"], leads, world["answers"]), capsys)
+    assert status == 1 and "neither the grade its method gave" in out, "the register only lowers a lead"
+    leads = world["leads"].copy()
+    leads.loc[own, "grade_shown"] = "B2"
+    status, out = recounted(recount, put(tmp_path / "other", world["document"], leads, world["answers"]), capsys)
+    assert status == 1 and "neither the grade its method gave" in out, "and a grade of another method is no grade of this one"
+
+
+def test_a_lead_lowered_in_the_table_and_not_in_the_report_is_found(recount, world, tmp_path, capsys):
+    leads = world["leads"].copy()
+    own = leads[(leads["family"] == "development") & (leads["track"] == DRUG) & (leads["kind"] == "alpha/A1") & (leads["grade_shown"] == "A1")].index[0]
+    leads.loc[own, "grade_shown"] = "A3"
+    status, out = recounted(recount, put(tmp_path, world["document"], leads, world["answers"]), capsys)
+    assert status == 1 and "lowered_by_the_register" in out
+
+
+KNOWN = pd.DataFrame({"block": ["development"] * 6 + ["block_b"] * 4, "resource": ["ChEMBL", "ChEMBL", "GeneReviews", "GeneReviews", "GeneReviews", "DDIEM", "ChEMBL", "GeneReviews", "DDIEM", "DDIEM"]})
+OVERLAPS = {
+    "catalogue": {"sources": {"ChEMBL": 80, "ChEBI": 20}, "flags": [{"resource": "ChEMBL", "answers_from_it": 3, "answers": 10}]},
+    "ancestry": {
+        "borrowed": [{"resource": "block B", "answers_from_it": 4, "answers": 10, "reads_the_list_itself": True}],
+        "target": [{"resource": "ChEMBL", "answers_from_it": 3, "answers": 10, "reads_the_list_itself": False}],
+        "supply": [],
+    },
+}
+
+
+def overlaps_found(recount, report: dict) -> list[str]:
+    bad = recount.Disagreements()
+    recount.recount_overlaps(bad, "a list", report, KNOWN)
+    return bad.found
+
+
+def test_what_a_method_and_the_catalogue_share_with_the_answers_is_recounted_from_where_each_answer_came_from(recount):
+    assert overlaps_found(recount, OVERLAPS) == []
+
+
+def test_a_method_said_to_have_read_every_answer_when_it_read_one_list_is_found(recount):
+    """The count that was wrong in the first draft: a method that reads block B was said to have read the answers of every list of its family."""
+    report = copy.deepcopy(OVERLAPS)
+    report["ancestry"]["borrowed"][0]["answers_from_it"] = 10
+    found = overlaps_found(recount, report)
+    assert len(found) == 1 and "borrowed flag block B answers from it" in found[0] and "recounted 4, reported 10" in found[0]
+
+
+def test_a_wrong_count_of_a_shared_resource_a_flag_that_is_missing_and_a_list_nobody_knows_are_found(recount):
+    report = copy.deepcopy(OVERLAPS)
+    report["ancestry"]["target"][0]["answers_from_it"] = 2
+    assert any("target flag ChEMBL answers from it" in line for line in overlaps_found(recount, report))
+    report = copy.deepcopy(OVERLAPS)
+    report["catalogue"]["flags"] = []
+    assert any("catalogue sources that the answers share and the report does not flag" in line and "ChEMBL" in line for line in overlaps_found(recount, report))
+    report = copy.deepcopy(OVERLAPS)
+    report["catalogue"]["flags"][0]["answers"] = 11
+    assert any("catalogue ChEMBL answers" in line for line in overlaps_found(recount, report))
+    report = copy.deepcopy(OVERLAPS)
+    report["ancestry"]["borrowed"][0]["resource"] = "block Z"
+    assert any("a list this recount does not know: block Z" in line for line in overlaps_found(recount, report))
 
 
 def test_leads_dropped_from_a_table_are_found_which_is_what_a_cap_does(recount, world, tmp_path, capsys):

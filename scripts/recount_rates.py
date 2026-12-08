@@ -84,10 +84,11 @@ def base_rate(tallies: dict[str, tuple[int, int, float]], testable: bool) -> dic
     if not leads:
         out["label"] = label(out, testable)
         return out
+    out.update(expected_hits=expected)
     enough = leads >= ENOUGH_LEADS and len(given) >= ENOUGH_GROUPS
-    out.update(rate=hits / leads, group_balanced=sum(t[1] / t[0] for t in given.values()) / len(given), expected_hits=expected,
-               chance_rate=expected / leads if expected else None, lift=hits / expected if expected else None, enough_to_tell=enough)
     if enough:
+        out.update(rate=hits / leads, group_balanced=sum(t[1] / t[0] for t in given.values()) / len(given),
+                   chance_rate=expected / leads if expected else None, lift=hits / expected if expected else None, enough_to_tell=True)
         names = sorted(given)
         group_leads = np.array([given[g][0] for g in names], dtype=np.int64)
         group_hits = np.array([given[g][1] for g in names], dtype=np.int64)
@@ -250,6 +251,35 @@ def compare_rate(bad: Disagreements, where: str, mine: dict, reported: dict) -> 
         bad.check(f"{where} {key}", mine[key], reported[key])
 
 
+# The lists that a method may read as an input, by the name the package gives each one as a resource, and the name the answer table gives the list.
+LISTS_READ_AS_INPUTS = {"the development list": "development", "block B": "block_b"}
+
+
+def recount_overlaps(bad: Disagreements, where: str, found: dict, known: pd.DataFrame) -> None:
+    """What the answers say about where they came from, against what the report says a method's inputs and the catalogue share with them.
+
+    A method that reads a list has read the answers of that list and no others; a method whose inputs include a resource shares the answers that came from it; and the catalogue every method chooses from
+    shares what it shares. Each count is made again here from the `block` and `resource` of each known treatment in the answer table.
+    """
+    by_resource = known["resource"].value_counts().to_dict()
+    by_block = known["block"].value_counts().to_dict()
+    total = len(known)
+    for flag in found["catalogue"]["flags"]:
+        bad.check(f"{where} catalogue {flag['resource']} answers from it", by_resource.get(flag["resource"], 0), flag["answers_from_it"])
+        bad.check(f"{where} catalogue {flag['resource']} answers", total, flag["answers"])
+    flagged = {flag["resource"] for flag in found["catalogue"]["flags"]}
+    bad.check(f"{where} catalogue sources that the answers share and the report does not flag", [], sorted(r for r in found["catalogue"]["sources"] if by_resource.get(r, 0) and r not in flagged))
+    for method, flags in found["ancestry"].items():
+        for flag in flags:
+            if flag["reads_the_list_itself"]:
+                block = LISTS_READ_AS_INPUTS.get(flag["resource"])
+                counted = by_block.get(block, 0) if block else f"(a list this recount does not know: {flag['resource']})"
+            else:
+                counted = by_resource.get(flag["resource"], 0)
+            bad.check(f"{where} {method} flag {flag['resource']} answers from it", counted, flag["answers_from_it"])
+            bad.check(f"{where} {method} flag {flag['resource']} answers", total, flag["answers"])
+
+
 def recount_track(bad: Disagreements, where: str, track: str, found: dict, leads: pd.DataFrame, answers: pd.DataFrame, popularity_answers: pd.DataFrame) -> None:
     """Everything one track of one list reports, worked out again from its table of leads and its table of answers."""
     mine = answers[answers["track"] == track]
@@ -280,6 +310,8 @@ def recount_track(bad: Disagreements, where: str, track: str, found: dict, leads
     bad.check(f"{where} distinct_treatments", len(set(known["item"])), found["distinct_treatments"])
     bad.check(f"{where} harmful_pairs", len(harmful), found["harmful_pairs"])
     bad.check(f"{where} chance_of_ten", chance_of_ten([len(wanted[gene]) for gene in genes], size), found["chance_of_ten"])
+    if "ancestry" in found:
+        recount_overlaps(bad, where, found, known)
 
     # The table of leads is checked against the table of answers before anything is counted from it.
     rows = leads[leads["track"] == track].copy()
@@ -287,6 +319,10 @@ def recount_track(bad: Disagreements, where: str, track: str, found: dict, leads
     rows["hit"] = rows["hit"].astype(int)
     rows["strength"] = rows["strength"].astype(float)
     for row in rows.itertuples():
+        method, _, own_grade = row.kind.partition("/")
+        grades = found["methods"][method]["grades"]
+        if row.grade_shown not in grades or grades.index(row.grade_shown) < grades.index(own_grade):
+            bad.found.append(f"{where} lead {row.gene} {row.item}: shown at grade {row.grade_shown!r}, which is neither the grade its method gave ({own_grade!r}) nor a lower one")
         right = int(row.item in wanted.get(row.gene, ()))
         if row.hit != right:
             bad.found.append(f"{where} lead {row.gene} {row.item}: marked {row.hit} but the answers say {right}")
@@ -312,7 +348,9 @@ def recount_track(bad: Disagreements, where: str, track: str, found: dict, leads
 
     # Every kind of lead is counted on the leads credited to it, and every method on every lead it proposed.
     for kind, card in found["kinds"].items():
-        compare_rate(bad, f"{where} kind {kind}", base_rate(tallies_of(rows[rows["kind"] == kind]), card["testable"]), card)
+        of_this_kind = rows[rows["kind"] == kind]
+        compare_rate(bad, f"{where} kind {kind}", base_rate(tallies_of(of_this_kind), card["testable"]), card)
+        bad.check(f"{where} kind {kind} lowered_by_the_register", int((of_this_kind["grade_shown"] != kind.partition("/")[2]).sum()), card["lowered_by_the_register"])
     unknown = sorted(set(rows["kind"]) - set(found["kinds"]))
     bad.check(f"{where} kinds shown that the report has no card for", [], unknown)
     shown_by_gene = {gene: frame.sort_values("place") for gene, frame in rows.groupby("gene")}

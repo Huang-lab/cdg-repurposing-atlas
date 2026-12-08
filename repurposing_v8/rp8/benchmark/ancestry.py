@@ -5,30 +5,34 @@ A method that reads a resource, and a list whose answers were taken from the sam
 so a good score on that list proves less than it seems to, and a reader has to be told. Nothing here decides whether the overlap matters: it counts how much of the list it touches
 and says so beside the method, in words, and the figures stay where they are. The flag is *possible leakage*, because an overlap in a source is not proof that the answer was used.
 
-Two kinds of overlap are found, and both are plain set arithmetic on names kept in `resources.py`:
+Three kinds of overlap are found, and all three are plain set arithmetic on names kept in `resources.py`:
 
 - **A shared resource.** The method's inputs include ChEMBL, and some of the list's answers were taken from ChEMBL. The flag says how many.
-- **The list itself.** The method reads the answers of the list, for other diseases, which is what the method that borrows a treatment from a close disease does. Every answer of the list is touched.
+- **The list itself.** The method reads the answers of a list, for other diseases, which is what the method that borrows a treatment from a close disease does. The flag says how many answers of the list
+  it has read, which is the answers of the lists it reads and not every answer of the family: a family of lists that holds only one list the method reads has been read only in part.
+- **The catalogue.** Every method chooses its leads from the same two catalogues, so a source that a catalogue and a list share is shared by every method at once. It is said once, beside the catalogue,
+  together with what guessing means, which is picking at random from that catalogue and not from all chemicals.
 
-A learned model has a third kind, which the same arithmetic covers: a model trained on regulatory indications shares a resource with every list of regulatory approvals.
+A learned model has a fourth kind, which the same arithmetic covers: a model trained on regulatory indications shares a resource with every list of regulatory approvals.
 """
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 
 
-def shared(method_inputs: Iterable[str], answers_by_resource: Mapping[str, int], names_of_the_list: Iterable[str] = ()) -> list[dict]:
+def shared(method_inputs: Iterable[str], answers_by_resource: Mapping[str, int], lists_read: Mapping[str, int] | None = None) -> list[dict]:
     """What a method's inputs have in common with a list: for each resource, how many of the list's answers came from it.
 
-    `answers_by_resource` is what the list records about where its answers came from, and `names_of_the_list` are the names the list is itself known by as an input:
-    a method that reads the list shares every one of its answers.
+    `answers_by_resource` is what the list records about where its answers came from. `lists_read` names the lists that a method may read as an input, by the name `resources.py` gives each one,
+    with the number of the list's answers that each one contributed: a method that reads such a list has read exactly those answers, and no more.
     """
     total = sum(answers_by_resource.values())
-    own = set(names_of_the_list)
+    read = dict(lists_read or {})
     found = []
     for resource in sorted(set(method_inputs)):
-        if resource in own:
-            found.append({"resource": resource, "answers_from_it": total, "answers": total, "reads_the_list_itself": True})
+        if resource in read:
+            if read[resource]:
+                found.append({"resource": resource, "answers_from_it": int(read[resource]), "answers": total, "reads_the_list_itself": True})
         elif answers_by_resource.get(resource):
             found.append({"resource": resource, "answers_from_it": int(answers_by_resource[resource]), "answers": total, "reads_the_list_itself": False})
     return found
@@ -36,19 +40,55 @@ def shared(method_inputs: Iterable[str], answers_by_resource: Mapping[str, int],
 
 def says(flag: dict, method: str) -> str:
     """The flag in the words a reader sees beside the method, with its limit in the same sentence."""
-    if flag["reads_the_list_itself"]:
-        return (f"Possible leakage: {method} reads the answers of {flag['resource']} for other diseases, so on this list it is measured with the disease's own group left out, "
-                f"and what it shows here is an upper limit.")
     share = flag["answers_from_it"] / flag["answers"] if flag["answers"] else 0.0
+    if flag["reads_the_list_itself"]:
+        return (f"Possible leakage: {method} reads the answers of {flag['resource']} for other diseases, which are {flag['answers_from_it']:,} of the {flag['answers']:,} known treatments on this list ({share:.0%}), "
+                f"so on this list it is measured with the disease's own group left out, and what it shows here is an upper limit.")
     return (f"Possible leakage: the inputs of {method} include {flag['resource']}, and {flag['answers_from_it']:,} of the {flag['answers']:,} known treatments on this list ({share:.0%}) "
             f"were taken from {flag['resource']}, so some of what it finds here it may have been given.")
 
 
-def for_methods(methods: Iterable, answers_by_resource: Mapping[str, int], names_of_the_list: Iterable[str] = ()) -> dict[str, list[dict]]:
+def for_methods(methods: Iterable, answers_by_resource: Mapping[str, int], lists_read: Mapping[str, int] | None = None) -> dict[str, list[dict]]:
     """Every method's flags against one list on one track, each with the sentence that goes on the card. A method that touches nothing gets an empty list, which is a finding too."""
-    names = tuple(names_of_the_list)
     out: dict[str, list[dict]] = {}
     for module in methods:
-        flags = shared(module.INPUT_RESOURCES, answers_by_resource, names)
+        flags = shared(module.INPUT_RESOURCES, answers_by_resource, lists_read)
         out[module.METHOD] = [{**flag, "says": says(flag, module.METHOD)} for flag in flags]
     return out
+
+
+def _joined(names: Iterable[str]) -> str:
+    names = list(names)
+    if not names:
+        return "no recorded source"
+    if len(names) == 1:
+        return names[0]
+    return ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def the_catalogue(noun: str, items: int, sources: Mapping[str, int], answers_by_resource: Mapping[str, int]) -> dict:
+    """The one catalogue that every method chooses from, in words: what a guess is, where the catalogue came from, and which of those sources the answers of the list also came from.
+
+    Every method proposes items of this catalogue, so what it shares with a list is shared by every method at once. That is why it is said here, once, and not beside each method.
+    """
+    total = sum(answers_by_resource.values())
+    flags = []
+    for resource, count in sources.items():
+        taken = int(answers_by_resource.get(resource, 0))
+        if taken:
+            flags.append({
+                "resource": resource, "items_from_it": int(count), "items": items, "answers_from_it": taken, "answers": total,
+                "says": (f"Possible leakage, for every method alike: all of them choose from one catalogue of {items:,} {noun}, {count:,} of which ({count / items:.0%}) came from {resource}, "
+                         f"and {taken:,} of the {total:,} known treatments on this list ({taken / total:.0%}) were also taken from {resource}, "
+                         f"so which {noun} are in the catalogue at all is not independent of this list."),
+            })
+    named = [f"{name} ({count:,})" for name, count in sources.items()]
+    return {
+        "items": items,
+        "sources": {name: int(count) for name, count in sources.items()},
+        "what_guessing_means": (
+            f"Guessing means picking {noun} at random from the catalogue of {items:,} that every method chooses from. That catalogue was assembled from {_joined(named)}, "
+            f"so it is already a field of compounds that some resource recorded and not a random sample of chemicals, which makes it a harder bar than picking at random from all of them."
+        ),
+        "flags": flags,
+    }

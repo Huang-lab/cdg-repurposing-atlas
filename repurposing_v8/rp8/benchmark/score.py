@@ -168,9 +168,12 @@ def measure_family(family: Family) -> dict:
     key, popularity = answer_key(family)
     measured = measure.measure(key, popularity, leads_for, nominate.METHODS)
     report = measured["report"]
-    names_of_the_family = [NAMED_AS_AN_INPUT[name] for name in family.lists if name in NAMED_AS_AN_INPUT]
     for track, found in report["tracks"].items():
-        found["ancestry"] = ancestry.for_methods(nominate.METHODS, key.resource_counts(track), names_of_the_family)
+        by_resource = key.resource_counts(track)
+        # The lists a method may read as an input, and how many of this family's answers each one contributed: a method that reads block B has read block B and not the other lists of its family.
+        lists_read = {NAMED_AS_AN_INPUT[name]: key.block_counts(track).get(name, 0) for name in family.lists if name in NAMED_AS_AN_INPUT}
+        found["ancestry"] = ancestry.for_methods(nominate.METHODS, by_resource, lists_read)
+        found["catalogue"] = ancestry.the_catalogue(f"{track}s", len(library.items(track)), library.catalogue_sources(track), by_resource)
         found["floor"] = floor_of(key, track)
         found["can_be_called_blind"] = family.name == "first_look" and found["floor"]["large_enough"]
     report.update({
@@ -282,6 +285,21 @@ def _cell(value, why: str):
     return value if value is not None else why
 
 
+def possible_leakage(found: dict, name: str) -> str:
+    """What a row of the scorecard says about where its inputs and the list meet, in the words of the card.
+
+    A method says what its own inputs share with the list. Every method together says what any method says, each sentence once, because the pooled figure rests on all their inputs.
+    Every row then says what the shared catalogue has in common with the list, because a source that the catalogue and the list share is shared by every method.
+    A part with nothing to say says what was looked at, and never just "none", which could be a result or a lost cell.
+    """
+    if name == measure.TOGETHER:
+        own = list(dict.fromkeys(flag["says"] for flags in found["ancestry"].values() for flag in flags)) or ["none found in the inputs of any method"]
+    else:
+        own = [flag["says"] for flag in found["ancestry"][name]] or ["none found in the inputs of this method"]
+    through_the_catalogue = [flag["says"] for flag in found["catalogue"]["flags"]] or ["none found in the catalogue every method chooses from"]
+    return " | ".join(own + through_the_catalogue)
+
+
 def scorecard_rows(report: dict) -> list[dict]:
     """One row for every method, for every method together and for the comparison list, on each track of each family, in plain columns.
 
@@ -304,7 +322,7 @@ def scorecard_rows(report: dict) -> list[dict]:
                     "slot_swap_genes_gained": swap["gained"], "slot_swap_genes_lost": swap["lost"], "slot_swap_net": swap["net"],
                     "slot_swap_p_not_a_gate": swap["p"], "slot_swap_smallest_gap_detectable": _cell(swap["smallest_gap_detectable"], "too few to tell"),
                     "genes_with_an_answer_particular_to_them": particular["genes"], "those_found_in_the_first_ten": particular["found"],
-                    "possible_leakage": " | ".join(flag["says"] for flag in found["ancestry"].get(name, [])) or "none found",
+                    "possible_leakage": possible_leakage(found, name),
                 })
             common = found[measure.COMMON]
             rows.append({
@@ -335,6 +353,7 @@ def kind_rows(report: dict) -> list[dict]:
                     "question_one": figures["label"], "leads": figures["leads"], "known_treatments": figures["hits"], "disease_groups": figures["groups"],
                     "base_rate": _cell(figures["rate"], why), "range_low": _cell(figures["low"], why), "range_high": _cell(figures["high"], why),
                     "chance_rate": _cell(figures["chance_rate"], why), "lift": _cell(figures["lift"], why), "lift_low": _cell(figures["lift_low"], why), "lift_high": _cell(figures["lift_high"], why),
+                    "lowered_by_the_register": figures["lowered_by_the_register"],
                 })
     return rows
 

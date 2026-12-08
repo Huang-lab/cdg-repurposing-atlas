@@ -9,7 +9,7 @@ Here the order of the kinds of lead is a file, `outputs/benchmark/kinds_order.js
 The scorer and the table builder both call `display_order`, which reads that file, so there is one order and it was fixed before any other list was opened.
 Until that file is written the kinds are in the order of how direct each method's reasoning is, which is what the methods are developed against, and `provisional()` says so.
 
-**What the order is.** A kind of lead (a method and a grade, such as `supply/S2`) is *main* when its range on the development list is above what picking at random would have found,
+**What the order is.** A kind of lead (a method and the grade the method itself gave, such as `supply/S2`; the grade the register lowered a lead to is a separate layer, see `benchmark/measure.py`) is *main* when its range on the development list is above what picking at random would have found,
 and *exploratory* when it is not: the range includes chance, or is below it, or there are too few leads to say, or the method cannot be tested.
 On each track the main kinds come first, the one with the highest low end of its range first, and the exploratory kinds follow in the order of how direct their reasoning is.
 A kind that the file does not name, because its method did not exist when the file was written, is exploratory and goes last: it has no record, and no record is not a good one.

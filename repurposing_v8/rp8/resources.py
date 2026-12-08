@@ -33,6 +33,18 @@ IN_THE_INPUTS = {
     LINCS: "Enrichr, LINCS L1000 consensus signatures and GEO drug perturbations",
 }
 
+# Where the entries of the two candidate catalogues came from. These are not inputs of any one method, because every method chooses its leads from the same two catalogues,
+# so they are said once beside the catalogue (`benchmark/ancestry.py`) and not beside each method. The catalogues record the source of each entry in a `sources` column.
+REPURPOSING_HUB = "the Drug Repurposing Hub"
+CHEBI = "ChEBI"
+FEW_ADDED_ONE_BY_ONE = "a few entries added one at a time in an earlier version"
+CATALOGUE_SOURCE_STARTS = (
+    ("chembl", CHEMBL),
+    ("RepurposingHub", REPURPOSING_HUB),
+    ("ChEBI", CHEBI),
+    ("HumanGEM", HUMAN_GEM),
+)
+
 # A table that an earlier version of this work wrote down by hand. No answer list was built from it, so it can never be what an answer list and a method have in common.
 CURATED_DONOR_TABLE = "a table of sugar donors written by hand in an earlier version"
 
@@ -62,6 +74,15 @@ SOURCE_STARTS = (
     ("CPIC", CPIC),
     ("DDIEM", DDIEM),
 )
+
+
+def of_catalogue_source(token: str) -> str:
+    """Which resource a catalogue entry came from, read from one token of the `sources` column it recorded. An entry that names none of them was added one at a time, and says so."""
+    text = (token or "").strip().lower()
+    for start, name in CATALOGUE_SOURCE_STARTS:
+        if text.startswith(start.lower()):
+            return name
+    return FEW_ADDED_ONE_BY_ONE
 
 
 def of_source(source: str) -> str:

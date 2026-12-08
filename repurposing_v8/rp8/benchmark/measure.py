@@ -16,6 +16,11 @@ a reader sees them in (`order.display_order`). Version 6 scored a ranker that ne
 
 The list of common treatments is context for the second question. It is never a gate, and a method that answers neither question well is still reported in full.
 
+**A kind of lead is the method's own grade.** The register of rules can lower a lead it has something against, one grade for each thing said against it (`nominate._lower`), and a reader sees
+the lowered grade beside the lead. The lead keeps its place in the order of its method's own grade and is counted under that grade's kind, because the kind is what the method claimed and the
+track record of a kind is a record of the method. The register's cautions are a separate layer and are kept beside it, not folded into it: every lead carries the grade it is shown at
+(`grade_shown`), and every kind says how many of its leads the register lowered (`lowered_by_the_register`), so a reader can see how far the figure of a kind and the grade on the page differ.
+
 **A method is measured on what it proposed, not on what it was credited with.** When two methods propose the same thing, `nominate` shows one lead and credits the more direct method. Counting only credited leads
 would measure the weaker method on what the stronger one did not already say, which is the leftover, so a method's own figures count every lead it proposed, credited or not. A *kind* of lead, which is what a
 reader sees beside a lead, is counted on the leads credited to it, because that is the lead the reader is looking at.
@@ -123,6 +128,7 @@ def measure_track(track: str, key: truth.Key, popularity: truth.Key, leads_for: 
     # One row for every lead shown to every test gene, which is the table every figure below is a sum of.
     lead_rows: list[dict] = []
     kind_rows: dict[str, list] = defaultdict(list)
+    lowered_by_kind: dict[str, int] = defaultdict(int)
     method_rows: dict[str, list] = defaultdict(list)
     together_rows: list = []
     hits_by_tier: dict[str, dict[str, int]] = defaultdict(lambda: defaultdict(int))
@@ -135,12 +141,13 @@ def measure_track(track: str, key: truth.Key, popularity: truth.Key, leads_for: 
             kind = nomination.candidate.bin
             together_rows.append((group, hit, chance))
             kind_rows[kind].append((group, hit, chance))
+            lowered_by_kind[kind] += int(nomination.grade != nomination.candidate.grade)
             for method in proposed_by(nomination):
                 method_rows[method].append((group, hit, chance))
                 if hit:
                     hits_by_tier[method][tier_of_pair[(gene, item)]] += 1
             lead_rows.append({
-                "track": track, "block": block_of[gene], "gene": gene, "group": group, "place": place, "item": item, "kind": kind,
+                "track": track, "block": block_of[gene], "gene": gene, "group": group, "place": place, "item": item, "kind": kind, "grade_shown": nomination.grade,
                 "also_by": ";".join(nomination.candidate.also_by), "strength": nomination.candidate.strength,
                 "hit": hit, "tier": tier_of_pair[(gene, item)] if hit else "", "chance": round(chance, 8),
             })
@@ -178,7 +185,7 @@ def measure_track(track: str, key: truth.Key, popularity: truth.Key, leads_for: 
             kind = f"{module.METHOD}/{grade}"
             base = est.estimate(_tallies(kind_rows.get(kind, [])))
             kinds_out[kind] = {"method": module.METHOD, "grade": grade, "means": module.MEANING[grade], "testable": module.CAN_BE_TESTED,
-                               **base.as_dict(), "label": est.question_one(base, module.CAN_BE_TESTED)}
+                               **base.as_dict(), "label": est.question_one(base, module.CAN_BE_TESTED), "lowered_by_the_register": lowered_by_kind.get(kind, 0)}
 
     harmful_total = sum(len(items) for items in harmful.values())
     harmful_shown = {name: sum(len(harmful[gene] & set(lists_of(gene)[:est.TOP])) for gene in genes)
