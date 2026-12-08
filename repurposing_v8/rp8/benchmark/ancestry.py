@@ -107,14 +107,20 @@ def the_catalogue(noun: str, items: int, sources: Mapping[str, int], answers_by_
     Every method proposes items of this catalogue, so what it shares with a list is shared by every method at once. That is why it is said here, once, and not beside each method.
     """
     total = sum(answers_by_resource.values())
+    reached = _reached(answers_by_resource)
     flags = []
     for resource, count in sources.items():
-        taken = int(answers_by_resource.get(resource, 0))
+        names = reached.get(resource, {})
+        taken = sum(names.values())
         if taken:
+            through = {recorded: answers for recorded, answers in sorted(names.items()) if resource not in resources.parts_of(recorded)}
+            where = (f"were also taken from {resource} or from sources that draw on it ({_joined(f'{name} ({answers:,})' for name, answers in through.items())})" if through
+                     else f"were also taken from {resource}")
             flags.append({
                 "resource": resource, "items_from_it": int(count), "items": items, "answers_from_it": taken, "answers": total,
+                **({"drawn_through": through} if through else {}),
                 "says": (f"Possible leakage, for every method alike: all of them choose from one catalogue of {items:,} {noun}, {count:,} of which ({count / items:.0%}) came from {resource}, "
-                         f"and {taken:,} of the {total:,} known treatments on this list ({taken / total:.0%}) were also taken from {resource}, "
+                         f"and {taken:,} of the {total:,} known treatments on this list ({taken / total:.0%}) {where}, "
                          f"so which {noun} are in the catalogue at all is not independent of this list."),
             })
     named = [f"{name} ({count:,})" for name, count in sources.items()]

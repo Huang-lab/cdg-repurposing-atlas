@@ -1131,6 +1131,15 @@ def hgnc_identifier(reference: str) -> str:
     return f"HGNC:{number}"
 
 
+def mondo_identifier(reference: str) -> str:
+    """A term of MONDO as MONDO writes it: seven digits after the prefix. Orphadata drops the leading zeros of about one reference in five (16001 for MONDO:0016001), so a number is padded,
+    and a reference that is not a number of at most seven digits stops the run."""
+    number = (reference or "").strip().removeprefix("MONDO:")
+    if not number.isdigit() or len(number) > 7:
+        raise SystemExit(f"a reference to MONDO that is not a number of at most seven digits: {reference!r}")
+    return f"MONDO:{number.zfill(7)}"
+
+
 def gene_reference(target: str) -> str:
     """A gene that a term of MONDO names, as an HGNC identifier where HGNC is who identifies it (identifiers.org writes it as a link), and as the reference it was given where another does, such as NCBI Gene.
     A gene that HGNC does not identify cannot be told from a gene that a list names, and the builder of the answer list leaves out a disease that holds one."""
@@ -1182,8 +1191,8 @@ def orphanet_matches_table(source) -> tuple[list[list[str]], dict[str, int], str
             counts[f"references to {kind}"] += 1
             if (reference.findtext("DisorderMappingRelation/Name") or "").split(" ")[0] != "E":
                 continue
-            value = (reference.findtext("Reference") or "").strip()
-            rows.add((orpha, kind, f"MONDO:{value.removeprefix('MONDO:')}" if kind == "MONDO" else value))
+            value = reference.findtext("Reference") or ""
+            rows.add((orpha, kind, mondo_identifier(value) if kind == "MONDO" else value.strip().removeprefix("UMLS:")))
             counts[f"exact references to {kind}"] += 1
     return sorted(rows, key=lambda row: (number_first(row[0]), row[1:])), dict(counts), date
 
@@ -1195,6 +1204,16 @@ def orphanet_metabolic_table(source) -> tuple[list[list[str]], dict[str, int], s
         if disorder.findtext("OrphaCode"):
             codes.add(disorder.findtext("OrphaCode"))
     return [[code] for code in sorted(codes, key=number_first)], {"disorders": len(codes)}, date
+
+
+# What MONDO writes in the braces after a cross-reference when the term and the reference are the same concept: equivalent, or equivalent to a concept that has since been made obsolete.
+# The others it writes are that the term is broader or narrower than the reference, or related to it, and a cross-reference that says nothing of how it relates is not taken to be the same.
+SAME_CONCEPT = ("MONDO:equivalentTo", "MONDO:equivalentObsolete")
+
+
+def is_the_same_concept(line: str) -> bool:
+    """Whether the braces after a cross-reference of MONDO (`UMLS:C0000001 {source="MONDO:equivalentTo", source="MEDGEN"}`) say that it is the same concept as the term."""
+    return any(relation in SAME_CONCEPT for relation in re.findall(r'source="([^"]*)"', line.partition("{")[2]))
 
 
 def mondo_terms_table(lines) -> tuple[list[list[str]], dict[str, int], str]:
@@ -1225,7 +1244,7 @@ def mondo_terms_table(lines) -> tuple[list[list[str]], dict[str, int], str]:
         elif key == "is_a":
             current["is_a"].append(value.split(" ")[0])
         elif key == "xref":
-            current["xref"].append(value.split(" ")[0])
+            current["xref"].append((value.split(" ")[0], is_the_same_concept(value)))
         elif key == "relationship":
             relation, _, target = value.partition(" ")
             if relation == "has_material_basis_in_germline_mutation_in":
@@ -1248,10 +1267,13 @@ def mondo_terms_table(lines) -> tuple[list[list[str]], dict[str, int], str]:
     kinds = {"UMLS:": "umls", "SCTID:": "sctid", "Orphanet:": "orphanet"}
     rows, counts = set(), defaultdict(int)
     for name, term in live.items():
-        for reference in term["xref"]:
+        for reference, same in term["xref"]:
             for prefix, kind in kinds.items():
                 if reference.startswith(prefix):
-                    rows.add((name, kind, reference[len(prefix):]))
+                    if same:
+                        rows.add((name, kind, reference[len(prefix):]))
+                    else:
+                        counts["cross-references that MONDO does not say are the same concept"] += 1
         for gene in term["genes"]:
             rows.add((name, "germline_gene", gene))
         if name in metabolic:

@@ -362,6 +362,24 @@ def test_the_catalogue_says_what_guessing_means_and_what_it_shares_with_the_list
     assert nothing_shared["flags"] == [] and "ChEBI (40)" in nothing_shared["what_guessing_means"]
 
 
+def test_a_resource_of_the_catalogue_that_a_source_of_the_list_draws_on_is_shared_with_the_list_for_every_method_and_the_flag_says_through_which():
+    """The same arithmetic as for the inputs of a method: the sources of the new list name no resource in their answers, so what they draw on counts for the catalogue as well."""
+    both = resources.joined({resources.DRUGCENTRAL, resources.MEDIC})
+    answers = {resources.DRUGCENTRAL: 6, resources.MEDIC: 3, both: 1, resources.GENEREVIEWS: 10}
+    found = ancestry.the_catalogue("drugs", 200, {resources.CHEMBL: 150, resources.FDA: 40, resources.MATRIX: 5}, answers)
+    flags = {flag["resource"]: flag for flag in found["flags"]}
+    assert set(flags) == {resources.FDA, resources.MATRIX}, "ChEMBL is drawn on by neither source, so nothing is said of it"
+    assert (flags[resources.FDA]["items_from_it"], flags[resources.FDA]["answers_from_it"], flags[resources.FDA]["answers"]) == (40, 10, 20), "every answer of the two sources, once each"
+    assert flags[resources.FDA]["drawn_through"] == {resources.DRUGCENTRAL: 6, resources.MEDIC: 3, both: 1}
+    assert (flags[resources.MATRIX]["answers_from_it"], flags[resources.MATRIX]["drawn_through"]) == (4, {resources.MEDIC: 3, both: 1})
+    sentence = flags[resources.FDA]["says"]
+    assert "for every method alike" in sentence and "40 of which (20%)" in sentence and "10 of the 20 known treatments on this list (50%)" in sentence
+    assert "DrugCentral (6), DrugCentral + MeDIC (1) and MeDIC (3)" in sentence and "draw on" in sentence, "the sources by name, as the flag of a method names them"
+    direct = ancestry.the_catalogue("drugs", 200, {resources.DRUGCENTRAL: 30}, answers)["flags"]
+    assert [flag["resource"] for flag in direct] == [resources.DRUGCENTRAL] and "drawn_through" not in direct[0] and "draw on" not in direct[0]["says"], "a source is not said to draw on itself"
+    assert [flag["answers_from_it"] for flag in direct] == [7], "an answer both sources support is an answer of each"
+
+
 def test_a_catalogue_entry_is_traced_to_the_resource_it_came_from_by_how_its_source_begins():
     assert resources.of_catalogue_source("chembl_approved_v4") == resources.CHEMBL and resources.of_catalogue_source("ChEMBL_REST") == resources.CHEMBL
     assert resources.of_catalogue_source("chembl_approved_conn14") == resources.CHEMBL

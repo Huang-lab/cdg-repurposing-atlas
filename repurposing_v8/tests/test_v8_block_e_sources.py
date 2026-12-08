@@ -342,6 +342,26 @@ def test_a_reference_of_orphanet_with_spaces_around_it_is_the_reference(script):
     assert script.orphanet_matches_table(orphanet(spaced))[0] == [("5", "MONDO", "MONDO:0000005"), ("5", "UMLS", "C0000005")]
 
 
+@pytest.mark.parametrize("written, kept", [("0000005", "MONDO:0000005"), ("MONDO:0000005", "MONDO:0000005"), ("16001", "MONDO:0016001"), ("9612", "MONDO:0009612"), ("MONDO:13028", "MONDO:0013028"), ("99", "MONDO:0000099")])
+def test_a_reference_of_orphanet_to_mondo_is_written_with_the_seven_digits_mondo_writes_whatever_zeros_orphanet_dropped(script, written, kept):
+    """Orphadata writes 16001 where MONDO writes MONDO:0016001, for about one reference in five, so a number that was not padded would match no term of MONDO and the disorder would lose the disease it is the same as."""
+    exact = f'<Disorder><OrphaCode>5</OrphaCode><ExternalReferenceList count="1">{reference("MONDO", written, EXACT)}</ExternalReferenceList></Disorder>'
+    assert script.orphanet_matches_table(orphanet(exact))[0] == [("5", "MONDO", kept)]
+
+
+@pytest.mark.parametrize("written", ["MONDO:abc", "12345678", "1.5", "-3", "MONDO:", "MONDO:MONDO:1"])
+def test_a_reference_of_orphanet_to_mondo_that_is_not_a_number_of_at_most_seven_digits_stops_the_run(script, written):
+    exact = f'<Disorder><OrphaCode>5</OrphaCode><ExternalReferenceList count="1">{reference("MONDO", written, EXACT)}</ExternalReferenceList></Disorder>'
+    with pytest.raises(SystemExit) as stopped:
+        script.orphanet_matches_table(orphanet(exact))
+    assert "MONDO" in str(stopped.value) and repr(written) in str(stopped.value) and "at most seven digits" in str(stopped.value)
+
+
+def test_a_reference_of_orphanet_to_umls_is_the_concept_whether_or_not_it_carries_the_prefix(script):
+    exact = f'<Disorder><OrphaCode>5</OrphaCode><ExternalReferenceList count="2">{reference("UMLS", "UMLS:C0000005", EXACT)}{reference("UMLS", "C0000006", EXACT)}</ExternalReferenceList></Disorder>'
+    assert script.orphanet_matches_table(orphanet(exact))[0] == [("5", "UMLS", "C0000005"), ("5", "UMLS", "C0000006")]
+
+
 def test_a_gene_that_orphanet_gives_two_hgnc_identifiers_stops_the_run_and_the_same_one_twice_does_not(script):
     twice = f'<Disorder><OrphaCode>7</OrphaCode><DisorderGeneAssociationList count="1">{association("PMM2", CAUSES, ("HGNC", "9115"), ("HGNC", "HGNC:9115"))}</DisorderGeneAssociationList></Disorder>'
     assert script.orphanet_genes_table(orphanet(twice))[0] == [("7", CAUSES, "HGNC:9115", "PMM2")]
@@ -368,11 +388,18 @@ name: inborn errors of metabolism
 id: MONDO:0000001
 name: disorder one
 is_a: MONDO:0019052 ! inborn errors of metabolism
-xref: UMLS:C0000001 {source="MONDO:equivalentTo"}
-xref: SCTID:111
-xref: Orphanet:100
-xref: OMIM:100000
-xref: UMLS_CUI:C0000777
+xref: UMLS:C0000001 {source="MONDO:equivalentTo", source="MEDGEN"}
+xref: SCTID:111 {source="MONDO:equivalentTo"}
+xref: SCTID:112 {source="MONDO:relatedTo"}
+xref: SCTID:113 {source="MONDO:mondoIsBroaderThanSource"}
+xref: SCTID:114 {source="MONDO:mondoIsNarrowerThanSource"}
+xref: SCTID:115
+xref: SCTID:116 {source="MONDO:equivalentObsolete"}
+xref: Orphanet:100 {source="OMIM:100000", source="MONDO:equivalentTo"}
+xref: Orphanet:101 {source="MONDO:equivalentObsolete"}
+xref: Orphanet:102 {source="MONDO:relatedTo"}
+xref: OMIM:100000 {source="MONDO:equivalentTo"}
+xref: UMLS_CUI:C0000777 {source="MONDO:equivalentTo"}
 relationship: has_material_basis_in_germline_mutation_in HGNC:9115 {source="x"} ! PMM2
 
 [Term]
@@ -387,14 +414,15 @@ id: MONDO:0000003
 name: disorder three
 is_a: MONDO:0000001 ! disorder one
 is_a: MONDO:0000009 ! unrelated
-xref: UMLS:C0000003
+xref: UMLS:C0000003 {source="MONDO:equivalentTo"}
+xref: UMLS:C0000333 {source="MONDO:relatedTo"}
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/ncbigene/55 ! GENE55
 relationship: part_of MONDO:0000009 ! unrelated
 
 [Term]
 id: MONDO:0000009
 name: unrelated
-xref: Orphanet:200
+xref: Orphanet:200 {source="MONDO:equivalentTo"}
 relationship: has_material_basis_in_germline_mutation_in http://identifiers.org/hgnc/9116 ! G
 
 [Typedef]
@@ -410,9 +438,10 @@ xref: UMLS:C0000042
 [Term]
 id: MONDO:0000008
 name: the last one, which no empty line follows
-xref: UMLS:C0000008"""
+xref: UMLS:C0000008 {source="MONDO:equivalentTo"}"""
 THE_TERMS = [
-    ["MONDO:0000001", "germline_gene", "HGNC:9115"], ["MONDO:0000001", "metabolic", "1"], ["MONDO:0000001", "orphanet", "100"], ["MONDO:0000001", "sctid", "111"], ["MONDO:0000001", "umls", "C0000001"],
+    ["MONDO:0000001", "germline_gene", "HGNC:9115"], ["MONDO:0000001", "metabolic", "1"], ["MONDO:0000001", "orphanet", "100"], ["MONDO:0000001", "orphanet", "101"], ["MONDO:0000001", "sctid", "111"],
+    ["MONDO:0000001", "sctid", "116"], ["MONDO:0000001", "umls", "C0000001"],
     ["MONDO:0000003", "germline_gene", "ncbigene:55"], ["MONDO:0000003", "metabolic", "1"], ["MONDO:0000003", "umls", "C0000003"],
     ["MONDO:0000008", "umls", "C0000008"],
     ["MONDO:0000009", "germline_gene", "HGNC:9116"], ["MONDO:0000009", "orphanet", "200"],
@@ -422,11 +451,12 @@ THE_TERMS = [
 
 def test_the_terms_of_mondo_that_are_not_obsolete_are_kept_with_what_they_cite_and_the_genes_they_name_and_whether_they_are_metabolic(script):
     found, counts, version = script.mondo_terms_table(THE_OBO.splitlines(keepends=True))
-    assert found == THE_TERMS, ("only UMLS, SCTID and Orphanet are kept of what a term cites, and only the relation of a germline mutation of what it names; an obsolete term is not here, and neither are its children's flags; "
+    assert found == THE_TERMS, ("only UMLS, SCTID and Orphanet are kept of what a term cites, and of those only what MONDO says is the same concept, equivalent or equivalent to a concept that is obsolete; "
+                                "and only the relation of a germline mutation of what it names; an obsolete term is not here, and neither are its children's flags; "
                                 "a term of another ontology is not; the term of metabolism is metabolic itself, and so is a term below any metabolic term; the last term is read although no line follows it")
     assert version == "releases/2026-12-01"
     assert counts == {"terms": 6, "terms that are not obsolete": 5, "terms that are an inborn error of metabolism": 3, "genes that MONDO names by an identifier that is not HGNC's": 1,
-                      "rows of kind umls": 3, "rows of kind sctid": 1, "rows of kind orphanet": 2, "rows of kind germline_gene": 3, "rows of kind metabolic": 3}
+                      "cross-references that MONDO does not say are the same concept": 6, "rows of kind umls": 3, "rows of kind sctid": 2, "rows of kind orphanet": 3, "rows of kind germline_gene": 3, "rows of kind metabolic": 3}
 
 
 def test_a_term_below_an_obsolete_term_is_not_metabolic_for_being_below_it_and_a_term_with_two_parents_is_metabolic_if_one_is(script):
@@ -615,7 +645,7 @@ def test_the_run_writes_the_nine_tables_and_the_notice_that_were_worked_out_by_h
     assert (folder / script.MEDIC_NOTICE).read_bytes() == THE_NOTICE.encode(), "the notice MeDIC asks to be shipped is kept as it is"
     said = capsys.readouterr().out
     assert "DrugCentral: 3 structures, 4 rows of what a drug is indicated for or not" in said and "MeDIC: 4 edges, 3 distinct, and 2 drugs" in said
-    assert "Orphanet: 3 associations of a gene with a disorder, 3 exact matches, 3 disorders of inborn errors of metabolism; MONDO: 12 rows of 5 terms; HGNC: 3 genes" in said
+    assert "Orphanet: 3 associations of a gene with a disorder, 3 exact matches, 3 disorders of inborn errors of metabolism; MONDO: 14 rows of 5 terms; HGNC: 3 genes" in said
     assert "now run: python3 -I scripts/vendor_v8_inputs.py" in said
 
 
@@ -886,7 +916,9 @@ def test_the_identifiers_in_the_tables_this_package_holds_are_written_the_way_th
     assert all(re.fullmatch(r"C\d+", row["umls_cui"]) or row["umls_cui"] == "" for row in held.dc_indications) and all(re.fullmatch(r"\d+", row["snomed_id"]) or row["snomed_id"] == "" for row in held.dc_indications)
     assert all(re.fullmatch(r"C\d+", row["value"]) for row in held.mondo if row["kind"] == "umls") and all(re.fullmatch(r"\d+", row["value"]) for row in held.mondo if row["kind"] in ("sctid", "orphanet"))
     assert all(re.fullmatch(r"HGNC:\d+|[A-Za-z.]+:\S+", row["value"]) for row in held.mondo if row["kind"] == "germline_gene"), "a gene MONDO names by another reference than HGNC's keeps the reference it was given"
-    assert all(re.fullmatch(r"MONDO:\d+", value) for value in column(held.mondo, "mondo_id")) and all(re.fullmatch(r"MONDO:\d+", row["reference"]) for row in held.orphanet_matches if row["source"] == "MONDO")
+    assert all(re.fullmatch(r"MONDO:\d{7}", value) for value in column(held.mondo, "mondo_id")), "a term of MONDO has seven digits"
+    assert all(re.fullmatch(r"MONDO:\d{7}", row["reference"]) for row in held.orphanet_matches if row["source"] == "MONDO"), "and so does what Orphanet matches to it, though Orphanet drops the zeros of some of them"
+    assert all(re.fullmatch(r"C\d{7}", row["reference"]) for row in held.orphanet_matches if row["source"] == "UMLS")
     assert all(re.fullmatch(r"C\d+", row["reference"]) for row in held.orphanet_matches if row["source"] == "UMLS")
     assert all(re.fullmatch(r"\d+", value) for value in column(held.orphanet_genes, "orpha") + column(held.orphanet_matches, "orpha") + column(held.orphanet_metabolic, "orpha"))
     assert all(re.fullmatch(r"\d+", value) for value in column(held.dc_drugs, "struct_id") + column(held.dc_indications, "struct_id") + listed(held.dc_drugs, "parent_ids"))

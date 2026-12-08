@@ -245,17 +245,18 @@
       }
     },
     {
-      "bytes": 292670,
+      "bytes": 292488,
       "kind": "fetched",
       "origin": {
-        "answered": 23401,
+        "answered": 23396,
         "asked_for": 31828,
         "checks": {
+          "cross-references that MONDO does not say are the same concept": 29,
           "genes that MONDO names by an identifier that is not HGNC's": 789,
           "rows of kind germline_gene": 7002,
           "rows of kind metabolic": 2050,
           "rows of kind orphanet": 9076,
-          "rows of kind sctid": 9026,
+          "rows of kind sctid": 8997,
           "rows of kind umls": 21662,
           "terms": 36102,
           "terms that are an inborn error of metabolism": 2050,
@@ -276,7 +277,7 @@
       },
       "path": "block_e_sources/mondo_terms.csv.gz",
       "role": "the terms of MONDO that are not obsolete, with the UMLS, SNOMED CT and Orphanet identifiers each cites, the gene each says a germline mutation in causes it, and whether it is an inborn error of metabolism, so that a disease is joined to the genes that cause it",
-      "sha256": "a6a3ea2fae08763e2d2fd09fde9548a0dec5efa941b3c79fdfc518644e4d5ad7",
+      "sha256": "563cc72833b9e2283b2a4af3ddb2c5b02f6cc41f663a4caa7b15d6df82e8d873",
       "upstream": {
         "record": "scripts/fetch_v8_inputs.py",
         "release": "MONDO, releases/2026-12-01",
@@ -318,10 +319,10 @@
       }
     },
     {
-      "bytes": 107208,
+      "bytes": 104667,
       "kind": "fetched",
       "origin": {
-        "answered": 19565,
+        "answered": 18504,
         "asked_for": 19565,
         "checks": {
           "exact references to MONDO": 9979,
@@ -344,7 +345,7 @@
       },
       "path": "block_e_sources/orphanet_matches.csv.gz",
       "role": "which disorder of Orphanet is exactly the same as which term of MONDO or which concept of UMLS, so that a disease that a source names by one of them is joined to the genes that cause it",
-      "sha256": "c99d813b8ca0078ac39611bca7ea4ad5135363e25ecc5aabe7a528bb8d74e1de",
+      "sha256": "80917d13ccf339825e6837a1a8903ab647045d1668bfa910d467e7a3f3c718d7",
       "upstream": {
         "record": "scripts/fetch_v8_inputs.py",
         "release": "Orphadata, products 1, 6 and 3_150, made 2026-06-23",
