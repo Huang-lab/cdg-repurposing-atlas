@@ -22,6 +22,8 @@ UNIPROT = "UniProt"
 LINCS = "Enrichr and LINCS L1000"
 PUBCHEM = "PubChem"
 ALLIANCE = "Alliance of Genome Resources"
+MATRIX = "Every Cure MATRIX"
+MONARCH = "Monarch"
 
 IN_THE_INPUTS = {
     CHEMBL: "ChEMBL",
@@ -35,6 +37,8 @@ IN_THE_INPUTS = {
     LINCS: "Enrichr, LINCS L1000 consensus signatures and GEO drug perturbations",
     PUBCHEM: "PubChem, 2D structure keys",
     ALLIANCE: "Alliance of Genome Resources, genetic interactions and orthology",
+    MATRIX: "Every Cure MATRIX scores, drug list and disease list",
+    MONARCH: "Monarch Initiative knowledge graph, causal gene-disease associations",
 }
 
 # Where the entries of the two candidate catalogues came from. These are not inputs of any one method, because every method chooses its leads from the same two catalogues,
@@ -61,6 +65,10 @@ CPIC = "CPIC guidelines"
 DDIEM = "DDIEM"
 PAPERS = "other published papers"
 UNKNOWN = "a source that is not recognised"
+
+# What a model that someone else trained says it was trained on, in the names the answers of a list use for their sources: a model trained on indications that regulatory authorities approved shares a resource
+# with every list of regulatory approvals, which is what `benchmark/ancestry.py` counts. A method that reads such a model names these among its inputs.
+REGULATORY_INDICATIONS = (FDA, EMA)
 
 # The lists that a method may read, as resources in their own right: a method that reads the answers of a list shares everything with it.
 THE_DEVELOPMENT_LIST = "the development list"

@@ -223,10 +223,11 @@ def test_what_version_7_derived_is_copied_and_says_so():
     assert "atlas.json" in derived[0]["earlier_origin"]["derivation"]
 
 
-def test_what_was_fetched_is_the_structure_keys_and_the_genetic_rescue_table_and_the_manifest_says_who_asked_for_what_and_how_much_came_back():
+def test_what_was_fetched_is_the_structure_keys_the_genetic_rescue_table_and_the_matrix_tables_and_the_manifest_says_who_asked_for_what_and_how_much_came_back():
     """A file that version 7 did not hold is fetched by a script that is kept, and the manifest says what it asked for, what answered, and where the script is."""
     fetched = {e["path"]: e for e in FILES if e["kind"] == "fetched"}
-    assert sorted(fetched) == ["library/catalogue_structure_keys.csv.gz", "model/metabolite_structure_keys.csv.gz", "networks/genetic_rescue.csv.gz"]
+    assert sorted(fetched) == ["library/catalogue_structure_keys.csv.gz", "model/metabolite_structure_keys.csv.gz", "networks/genetic_rescue.csv.gz",
+                               "networks/matrix_drug_entries.csv.gz", "networks/matrix_gene_disease.csv.gz", "networks/matrix_scores.csv.gz"]
     for path, entry in fetched.items():
         origin = entry["origin"]
         assert origin["script"] == "scripts/fetch_v8_inputs.py", path
@@ -236,12 +237,15 @@ def test_what_was_fetched_is_the_structure_keys_and_the_genetic_rescue_table_and
         if path.endswith("structure_keys.csv.gz"):
             assert origin["url"].startswith("https://pubchem.ncbi.nlm.nih.gov/"), path
             assert origin["answered"] / origin["asked_for"] > 0.9, f"{path}: PubChem answered for fewer than nine in ten"
-        else:
+        elif "genetic_rescue" in path:
             # What was asked is the rows of the Alliance's file that say one gene rescues another, and what answered is the rows of them that stand for genes of this package: a share that says how much of
             # the model organisms' findings reaches a human gene here, not how well a service answered, so no share is required.
             assert origin["url"].startswith("https://download.alliancegenome.org/"), path
             assert [item["url"].split("/")[4] for item in origin["read"]] == ["INTERACTION-GEN", "ORTHOLOGY-ALLIANCE"], f"{path}: the two files it was made from are recorded"
             assert all(item["bytes"] > 0 and len(item["sha256"]) == 64 for item in origin["read"]), path
+        else:
+            # The three tables of MATRIX are made of files that are pinned by commit or release, and each record names every file it was made of, with its size and its hash.
+            assert path.startswith("networks/matrix_") and all(item["bytes"] > 0 and len(item["sha256"]) == 64 and item["url"].startswith("https://") for item in origin["read"]), path
 
 
 def test_the_gene_catalog_covers_every_cdg_gene():

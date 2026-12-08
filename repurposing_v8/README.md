@@ -5,7 +5,7 @@ Every row this package produces is a hypothesis for laboratory evaluation and ne
 
 **In preparation.**
 The package is being built.
-The inputs are in, the five methods carried over from the previous release write what that release wrote, five methods have been added (target matching, the interaction-based suppressor, network proximity, look-alikes of what an enzyme makes or acts on, and genetic rescue in yeast, flies, worms and cells), and nothing has been frozen or scored.
+The inputs are in, the five methods carried over from the previous release write what that release wrote, six methods have been added (target matching, the interaction-based suppressor, network proximity, look-alikes of what an enzyme makes or acts on, genetic rescue in yeast, flies, worms and cells, and the scores of the MATRIX model of Every Cure), one earlier method was not brought back (a graph model, below), and nothing has been frozen or scored.
 `python3 -I repurposing_v8/run.py status` says what each stage does and whether it has been built.
 
 ## What version 8 is for
@@ -25,6 +25,25 @@ Four things.
    This package reads nothing outside its own folder.
    Everything it needs was copied into `inputs/` once, and `inputs/INPUTS_MANIFEST.json` records for each file what it is for, where it came from and the hash of both the copy and the original.
    What the previous release did not hold was fetched once by a script that is kept, and the manifest records for each such file the address asked, the release, the day, and how many of the entries asked for were answered.
+
+## What was not brought back
+
+Every method of the earlier versions could come back, as long as it could be given a base rate that a reader can see.
+One could not.
+
+**A graph model of drugs, diseases and genes (TxGNN).**
+Its authors trained it on a large knowledge graph and link to the trained model.
+This project could not have it: both links the authors give (in the README of the repository and in the README of its `reproduce` folder) answer with a Google sign-in page, and the repository has no release to download.
+`scripts/check_txgnn_access.py` asked on 8 December 2026 and kept what each place answered in `scripts/v8_txgnn_access.json`.
+The stage that tried the model first asked on 18 November 2026 and was given the same answer (`archive/3_stage4_txgnn_and_model_extension_2026-11-17/cdg_txgnn_fresh_access_v2.json`).
+A report by others that ran the authors' trained models on the authors' own protocol finds a mean average precision of 0.032 where the paper reports 0.437 (an open issue of the repository, number 29, opened on 2 April 2026).
+This project's own complete fit of the same model on the same graph (`archive/3_stage4_txgnn_and_model_extension_2026-11-17/txgnn_cdg_complete_fit_v1/`) ranked the known indications of held-out diseases no better than a random order.
+Its average precision was 0.0015, against 0.0018 for a random order and 0.085 for ranking drugs by how many diseases they already treat in the training data.
+The chance that it ranked a known indication above a random drug was 0.384, where 0.5 is a coin toss, and it put none of the known indications in the first twenty places.
+It was scored for 69 diseases of the CDG catalogue and for no disease of an answer list, so no rate of known treatments can be counted for it.
+A method without a base rate has no place in a release whose point is that every method has one, and the decision is recorded here so that it can be reversed by anyone who can supply a trained model with a stated origin.
+
+The chaperone docking of PMM2 and the proteomics of GLM101 in the first program are not methods of this kind either: each is evidence about particular CDG genes, and neither can be given a base rate across genes.
 
 ## Running it
 
@@ -55,7 +74,7 @@ tests/          the checks
 ```
 
 `scripts/vendor_v8_inputs.py`, at the root of the repository, is the one piece of code that touches both the previous release and this one; it is what put `inputs/` there, and `--check` proves each copy is still the file it came from.
-`scripts/fetch_v8_inputs.py` is the script that fetched what version 7 did not hold: the structure keys of PubChem, which the look-alike method compares compounds by, and the table of which gene rescues which in yeast, flies, worms and cells, which the genetic-rescue method reads (made from two files of the Alliance of Genome Resources, whose addresses and hashes it records, since the two are too large to keep);
+`scripts/fetch_v8_inputs.py` is the script that fetched what version 7 did not hold: the structure keys of PubChem, which the look-alike method compares compounds by, the table of which gene rescues which in yeast, flies, worms and cells, which the genetic-rescue method reads (made from two files of the Alliance of Genome Resources, whose addresses and hashes it records, since the two are too large to keep), and the three tables of what the MATRIX model of Every Cure says about which drug goes with which disease, which the MATRIX method reads (made from the ten shards of its public scores, its two lists, a table of Monarch and a table of ChEBI, each pinned by a commit or a release, a size and a hash, since together they are 3.75 GB);
 `--check` says whether the files are the ones recorded in `scripts/v8_fetched_inputs.json`.
 `tests/test_v8_faithful_port.py` runs the carried methods again and shows that they write what the previous release wrote, byte for byte.
 

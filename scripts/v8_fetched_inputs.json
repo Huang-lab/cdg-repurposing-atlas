@@ -81,5 +81,243 @@
       "retrieved": "2026-12-08",
       "source": "Alliance of Genome Resources, genetic interactions and orthology"
     }
+  },
+  {
+    "bytes": 19017,
+    "kind": "fetched",
+    "origin": {
+      "answered": 1394,
+      "asked_for": 1743,
+      "checks": {
+        "drugs": 1743,
+        "drugs reached by the chebi route": 52,
+        "drugs reached by the inchikey route": 1173,
+        "drugs reached by the name route": 1363,
+        "drugs that stand for an entry of a catalogue": 1394
+      },
+      "read": [
+        {
+          "bytes": 245953,
+          "sha256": "2565c1226371c889c0eaa7dd14481d861e3bd34e093d90535a58de24f5283cc7",
+          "url": "https://huggingface.co/datasets/everycure/drug-list/resolve/dc75f85084baf6f014bb8242cacf14e2b301715d/data/train-00000-of-00001.parquet"
+        },
+        {
+          "bytes": 92958296,
+          "sha256": "4ac8473140ab293bb406709c30f394d6694cf0dd85464259d31abb7ce88d120b",
+          "url": "https://ftp.ebi.ac.uk/pub/databases/chebi/archive/rel257/flat_files/structures.tsv.gz"
+        }
+      ],
+      "release": "the drug list of Every Cure at commit dc75f85084 and ChEBI release 257, matched to the catalogues of this package",
+      "retrieved": "2026-12-08",
+      "script": "scripts/fetch_v8_inputs.py",
+      "url": "https://huggingface.co/datasets/everycure/drug-list/resolve/dc75f85084baf6f014bb8242cacf14e2b301715d/data/train-00000-of-00001.parquet"
+    },
+    "path": "networks/matrix_drug_entries.csv.gz",
+    "role": "which entries of the two catalogues each drug of MATRIX stands for, by ChEBI identifier, by InChIKey and by name, so that the MATRIX method can offer an entry of a catalogue for a drug that MATRIX ranks",
+    "sha256": "7aa9a603d41451a243be2fc2c168c0e69e339fffb28a7f4b90b089501e24459e",
+    "upstream": {
+      "record": "scripts/fetch_v8_inputs.py",
+      "release": "the drug list of Every Cure at commit dc75f85084 and ChEBI release 257, matched to the catalogues of this package",
+      "retrieved": "2026-12-08",
+      "source": "Every Cure MATRIX scores, drug list and disease list"
+    }
+  },
+  {
+    "bytes": 171060,
+    "kind": "fetched",
+    "origin": {
+      "answered": 10629,
+      "asked_for": 13992,
+      "checks": {
+        "genes of the file that are not in this package": 33,
+        "of them for a disease with no list of drugs": 614,
+        "of them for a gene of this package": 13928,
+        "pairs of a gene and a disease": 11243,
+        "rows read": 14027,
+        "rows that say a gene causes a disease": 13992
+      },
+      "read": [
+        {
+          "bytes": 395672,
+          "sha256": "04df60a64886379d692db77651c0fc715272527ce5e14ef1ee9ad7c5573bf833",
+          "url": "https://data.monarchinitiative.org/monarch-kg/2026-11-11/tsv/gene_associations/gene_disease.9606.tsv.gz"
+        },
+        {
+          "bytes": 6201198,
+          "sha256": "55c20e9f411d0d78cd50800e6f38678d8baf3c63b087badf280a52908260a553",
+          "url": "https://huggingface.co/datasets/everycure/disease-list/resolve/c302a048c4018c94c855635a14849ca4a848e95f/data/train-00000-of-00001.parquet"
+        },
+        {
+          "bytes": 362103724,
+          "sha256": "fb413e4c5ab0442af5781cce11ba587eb69d0bea7ade26e9ad39dcbd5a48c193",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00000-of-00010.parquet"
+        },
+        {
+          "bytes": 371749087,
+          "sha256": "9a8433666ebe4033776081f937bc1c9d78013094caf043cbb459cb299f279575",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00001-of-00010.parquet"
+        },
+        {
+          "bytes": 376267326,
+          "sha256": "cfc1bf5f90fa1032f89a79cbda8ae696c0b233463deac519f7f976acf9b62fab",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00002-of-00010.parquet"
+        },
+        {
+          "bytes": 374828034,
+          "sha256": "fce360482436146244cd012e5f25915b5c648570997e2e20dab8fa81e64c0de8",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00003-of-00010.parquet"
+        },
+        {
+          "bytes": 369104540,
+          "sha256": "e87b6fb19f007f71f0eb04895dd394b77c4d5af7d957be3230eef73c2ff8edcf",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00004-of-00010.parquet"
+        },
+        {
+          "bytes": 370901081,
+          "sha256": "215c64546b3a5021c833731a55fd1d6ece2b8864e5a7db92412829e948e00a71",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00005-of-00010.parquet"
+        },
+        {
+          "bytes": 364989958,
+          "sha256": "3b59889008c2203360d639783da40d194b2d55411afbcdfe75b155dc072655ef",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00006-of-00010.parquet"
+        },
+        {
+          "bytes": 365158425,
+          "sha256": "f3390fe0d2f0329fd7c6c1d8e15cb4ec7420cf36ba380735d97b5e8e2abdc6ca",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00007-of-00010.parquet"
+        },
+        {
+          "bytes": 360511070,
+          "sha256": "fadb70af98278575c669b2497abd7a8835048f396c1f91293c403b11fb4d0650",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00008-of-00010.parquet"
+        },
+        {
+          "bytes": 338842794,
+          "sha256": "1afef8cda39e8c72422e45c4af77cb94ffa83bafebc6cf64d4bbfb9f5e406973",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00009-of-00010.parquet"
+        }
+      ],
+      "release": "Monarch knowledge graph release 2026-11-11; the disease list of Every Cure at commit c302a048c4",
+      "retrieved": "2026-12-08",
+      "script": "scripts/fetch_v8_inputs.py",
+      "url": "https://data.monarchinitiative.org/monarch-kg/2026-11-11/tsv/gene_associations/gene_disease.9606.tsv.gz"
+    },
+    "path": "networks/matrix_gene_disease.csv.gz",
+    "role": "which gene causes which disease, for the diseases that MATRIX has a list of drugs for, as Monarch gathers it from OMIM, Orphanet and ClinGen, so that the MATRIX method can read the list of drugs of the diseases a gene causes",
+    "sha256": "0ec2322c1fd09676bb2f66e37e5430e6084fe8fa73cd3e442adfbf5067f88fdd",
+    "upstream": {
+      "record": "scripts/fetch_v8_inputs.py",
+      "release": "Monarch knowledge graph release 2026-11-11; the disease list of Every Cure at commit c302a048c4",
+      "retrieved": "2026-12-08",
+      "source": "Monarch Initiative knowledge graph, causal gene-disease associations"
+    }
+  },
+  {
+    "bytes": 2876387,
+    "kind": "fetched",
+    "origin": {
+      "answered": 223560,
+      "asked_for": 39508102,
+      "checks": {
+        "diseases ranked": 22540,
+        "drugs ranked": 1743,
+        "rows of a drug or a disease that the lists mark as deleted or do not know": 184334,
+        "rows of an Every Cure drug marked as a known positive or a known negative": 0,
+        "rows read": 39508102,
+        "rows that share a score with another row of the same disease": 0,
+        "rows that share a score with another row of the same drug": 0,
+        "rows with no Every Cure drug": 63454,
+        "rows with no score": 0,
+        "the documentation says that one training set is taken from regulatory authorities": 1,
+        "the documentation says that the pairs used in training are left out of the table": 1,
+        "the documentation says that the pipeline trains models on curated drug-disease pairs": 1
+      },
+      "read": [
+        {
+          "bytes": 362103724,
+          "sha256": "fb413e4c5ab0442af5781cce11ba587eb69d0bea7ade26e9ad39dcbd5a48c193",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00000-of-00010.parquet"
+        },
+        {
+          "bytes": 371749087,
+          "sha256": "9a8433666ebe4033776081f937bc1c9d78013094caf043cbb459cb299f279575",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00001-of-00010.parquet"
+        },
+        {
+          "bytes": 376267326,
+          "sha256": "cfc1bf5f90fa1032f89a79cbda8ae696c0b233463deac519f7f976acf9b62fab",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00002-of-00010.parquet"
+        },
+        {
+          "bytes": 374828034,
+          "sha256": "fce360482436146244cd012e5f25915b5c648570997e2e20dab8fa81e64c0de8",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00003-of-00010.parquet"
+        },
+        {
+          "bytes": 369104540,
+          "sha256": "e87b6fb19f007f71f0eb04895dd394b77c4d5af7d957be3230eef73c2ff8edcf",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00004-of-00010.parquet"
+        },
+        {
+          "bytes": 370901081,
+          "sha256": "215c64546b3a5021c833731a55fd1d6ece2b8864e5a7db92412829e948e00a71",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00005-of-00010.parquet"
+        },
+        {
+          "bytes": 364989958,
+          "sha256": "3b59889008c2203360d639783da40d194b2d55411afbcdfe75b155dc072655ef",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00006-of-00010.parquet"
+        },
+        {
+          "bytes": 365158425,
+          "sha256": "f3390fe0d2f0329fd7c6c1d8e15cb4ec7420cf36ba380735d97b5e8e2abdc6ca",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00007-of-00010.parquet"
+        },
+        {
+          "bytes": 360511070,
+          "sha256": "fadb70af98278575c669b2497abd7a8835048f396c1f91293c403b11fb4d0650",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00008-of-00010.parquet"
+        },
+        {
+          "bytes": 338842794,
+          "sha256": "1afef8cda39e8c72422e45c4af77cb94ffa83bafebc6cf64d4bbfb9f5e406973",
+          "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691/data/scores/train-00009-of-00010.parquet"
+        },
+        {
+          "bytes": 245953,
+          "sha256": "2565c1226371c889c0eaa7dd14481d861e3bd34e093d90535a58de24f5283cc7",
+          "url": "https://huggingface.co/datasets/everycure/drug-list/resolve/dc75f85084baf6f014bb8242cacf14e2b301715d/data/train-00000-of-00001.parquet"
+        },
+        {
+          "bytes": 6201198,
+          "sha256": "55c20e9f411d0d78cd50800e6f38678d8baf3c63b087badf280a52908260a553",
+          "url": "https://huggingface.co/datasets/everycure/disease-list/resolve/c302a048c4018c94c855635a14849ca4a848e95f/data/train-00000-of-00001.parquet"
+        },
+        {
+          "bytes": 13310,
+          "sha256": "479e9045d454046882c94d0211bf33ba06eb77e0f647941fd9f536ee5896f3a2",
+          "url": "https://raw.githubusercontent.com/everycure-org/matrix/233511014e57e440f3e955a415971475b4fbda84/docs/src/pipeline/data_science/evaluation_deep_dive.md"
+        },
+        {
+          "bytes": 4245,
+          "sha256": "db68751d89569b1634b2293e27fcccb440243d37ec86ff00b752b9c591250f11",
+          "url": "https://raw.githubusercontent.com/everycure-org/matrix/233511014e57e440f3e955a415971475b4fbda84/docs/src/pipeline/data/ground_truth_lists.md"
+        }
+      ],
+      "release": "Every Cure MATRIX scores, Hugging Face dataset everycure/matrix-scores at commit 4a53314d0d, with the drug list at commit dc75f85084 and the disease list at commit c302a048c4",
+      "retrieved": "2026-12-08",
+      "script": "scripts/fetch_v8_inputs.py",
+      "url": "https://huggingface.co/datasets/everycure/matrix-scores/resolve/4a53314d0d354844464abd98409a406c42930691"
+    },
+    "path": "networks/matrix_scores.csv.gz",
+    "role": "the first 30 drugs of the list that MATRIX gives each disease a gene causes, with the place of the drug in the list of the disease and the place of the disease in the list of the drug, so that the MATRIX method can say which drugs MATRIX puts first for a disease and which of them it puts first only for that disease",
+    "sha256": "d44205cfcf87c5eea79a5b91662eb1a889f1b64148f3da789d6032e1f1e3c1aa",
+    "upstream": {
+      "record": "scripts/fetch_v8_inputs.py",
+      "release": "Every Cure MATRIX scores, Hugging Face dataset everycure/matrix-scores at commit 4a53314d0d, with the drug list at commit dc75f85084 and the disease list at commit c302a048c4",
+      "retrieved": "2026-12-08",
+      "source": "Every Cure MATRIX scores, drug list and disease list"
+    }
   }
 ]

@@ -304,7 +304,8 @@ def test_the_real_catalogues_say_where_their_candidates_came_from():
 def test_every_method_declares_where_its_inputs_come_from_and_what_it_was_learned_on():
     in_the_manifest = {entry["upstream"]["source"] for entry in json.loads(paths.INPUTS_MANIFEST.read_text(encoding="utf-8"))["files"]}
     names_of_inputs = set(resources.IN_THE_INPUTS)
-    other_names = {resources.CURATED_DONOR_TABLE, resources.THE_DEVELOPMENT_LIST, resources.BLOCK_B}
+    # A model that someone else trained names the sources of the answers it says it was trained on, which is how the benchmark finds what it shares with a list of approvals.
+    other_names = {resources.CURATED_DONOR_TABLE, resources.THE_DEVELOPMENT_LIST, resources.BLOCK_B, *resources.REGULATORY_INDICATIONS}
     for module in nominate.METHODS:
         assert module.INPUT_RESOURCES, f"{module.METHOD} does not say where its inputs come from"
         assert len(module.LEARNED_ON) > 20, f"{module.METHOD} does not say what it was learned on"
@@ -625,9 +626,16 @@ def test_the_development_report_says_what_the_list_is_and_flags_the_method_that_
         assert [flag["resource"] for flag in flags["borrowed"]] == [resources.THE_DEVELOPMENT_LIST] and flags["borrowed"][0]["reads_the_list_itself"]
         reads_chembl = {module.METHOD for module in nominate.METHODS if resources.CHEMBL in module.INPUT_RESOURCES}
         assert reads_chembl == {"target", "suppressor", "proximity", "rescue"}, "the four methods that read the drug records of ChEMBL, and no other"
+        reads_regulatory = {module.METHOD for module in nominate.METHODS if set(resources.REGULATORY_INDICATIONS) & set(module.INPUT_RESOURCES)}
+        assert reads_regulatory == {"matrix"}, "the one model that someone else trained, which says one of its training sets is taken from regulatory authorities"
         for name in sorted(set(flags) - {"borrowed"}):
-            assert [flag["resource"] for flag in flags[name]] == ([resources.CHEMBL] if name in reads_chembl else []), (
-                f"{name}: the development list took some of its answers from approved ChEMBL indications, so a method that reads ChEMBL carries that flag and one that reads nothing a list was built from has none")
+            seen = [flag["resource"] for flag in flags[name]]
+            if name in reads_regulatory:
+                # Ten of the 147 drug answers of the list were taken from FDA labels, which the model says it was trained on, so on that track it carries the flag; no nutrient answer was.
+                assert seen == ([resources.FDA] if track == DRUG else []), f"{name} on {track}: {seen}"
+            else:
+                assert seen == ([resources.CHEMBL] if name in reads_chembl else []), (
+                    f"{name}: the development list took some of its answers from approved ChEMBL indications, so a method that reads ChEMBL carries that flag and one that reads nothing a list was built from has none")
             assert not any(flag["reads_the_list_itself"] for flag in flags[name]), f"{name} reads no answers of any list"
         assert found["tracks"][track]["can_be_called_blind"] is False
     assert developed["development"]["the_published_cdg_records"]["label"].startswith("Not blind")

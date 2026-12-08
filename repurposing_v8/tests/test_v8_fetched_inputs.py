@@ -1,9 +1,11 @@
-"""The script that fetched the structure keys and the genetic rescue table, and the records that say what it asked for.
+"""The script that fetched the structure keys, the genetic rescue table and the MATRIX tables, and the records that say what it asked for.
 
 Nothing is fetched here: no test reaches a network. The script is given a made-up session that answers as PubChem does (a CSV of what it knows, an empty answer for what it does not, a refusal when it is busy)
 or as the Alliance does (two large files, the second after a refusal), and what it asks for is compared with what the inputs of this package hold now, so that a catalogue or a model that has changed
 since the keys were fetched shows up here and not as a gap in the look-alikes. The rules that turn the Alliance's genetic interactions into a table of which human gene rescues which are tested on a few made-up
 lines of its two files, each rule on the line that tests it.
+The MATRIX step is tested the same way: its places, the reading of its shards, the claims of Monarch and the routes from a drug to a catalogue entry on rows that are made up, the fetch of a large file (asked for
+again from where it stopped, and not read unless it is the file the address is known to give), and one whole run on made-up files whose tables were worked out by hand; then the pins, the records and the tables held here.
 The script lives beside the packages and not in this one, so these checks are skipped where it is not (a copy of this package on its own).
 """
 from __future__ import annotations
@@ -126,7 +128,10 @@ def test_it_asked_for_exactly_what_the_inputs_now_hold(script):
 def test_the_records_say_what_was_fetched_from_where_and_how_much_came_back(script):
     pubchem = ("https://pubchem.ncbi.nlm.nih.gov/", "PubChem, 2D structure keys")
     alliance = ("https://download.alliancegenome.org/", "Alliance of Genome Resources, genetic interactions and orthology")
-    from_where = {script.CATALOGUE_FILE: pubchem, script.METABOLITE_FILE: pubchem, script.RESCUE_FILE: alliance}
+    monarch = ("https://data.monarchinitiative.org/", "Monarch Initiative knowledge graph, causal gene-disease associations")
+    everycure = ("https://huggingface.co/datasets/everycure/", "Every Cure MATRIX scores, drug list and disease list")
+    from_where = {script.CATALOGUE_FILE: pubchem, script.METABOLITE_FILE: pubchem, script.RESCUE_FILE: alliance, script.MATRIX_GENE_DISEASE_FILE: monarch,
+                  script.MATRIX_DRUG_FILE: everycure, script.MATRIX_SCORE_FILE: everycure}
     records = {entry["path"]: entry for entry in script.read_records()}
     assert sorted(records) == sorted(from_where), "every file the script writes is recorded, and nothing else is"
     for path, entry in records.items():
@@ -155,7 +160,7 @@ def test_the_record_of_a_derived_table_names_the_files_of_the_source_it_was_made
 def folders_of_its_own(script, tmp_path, monkeypatch):
     """The fetched files, their records and the manifest of the inputs, copied where a test may change them, and the script pointed there."""
     inputs = tmp_path / "inputs"
-    for name in (script.CATALOGUE_FILE, script.METABOLITE_FILE, script.RESCUE_FILE):
+    for name in (script.CATALOGUE_FILE, script.METABOLITE_FILE, script.RESCUE_FILE, *script.THE_FILES["matrix"]):
         (inputs / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(paths.INPUTS / name, inputs / name)
     shutil.copy(paths.INPUTS_MANIFEST, inputs / "INPUTS_MANIFEST.json")
@@ -166,7 +171,7 @@ def folders_of_its_own(script, tmp_path, monkeypatch):
     return inputs
 
 
-@pytest.mark.parametrize("what, name", [("structures", "structure keys"), ("rescue", "genetic rescue table")])
+@pytest.mark.parametrize("what, name", [("structures", "structure keys"), ("rescue", "genetic rescue table"), ("matrix", "MATRIX tables")])
 def test_the_check_passes_on_the_files_this_package_holds(script, capsys, what, name):
     assert script.check(what) == 0
     assert f"the fetched {name} are the files recorded" in capsys.readouterr().out
@@ -511,10 +516,12 @@ class Files:
     and remembers what it was asked and what it said it was."""
 
     def __init__(self, answers: dict[str, list]):
-        self.answers, self.asked, self.headers = answers, [], {}
+        self.answers, self.asked, self.headers, self.ranges = answers, [], {}, []
 
-    def get(self, url, stream=False, timeout=None):
+    def get(self, url, stream=False, timeout=None, headers=None):
+        """`ranges` keeps what each request asked of the range (`None` where it asked for the whole file), in the order the requests were made."""
         self.asked.append(url)
+        self.ranges.append((headers or {}).get("Range"))
         answer = self.answers[url].pop(0)
         if isinstance(answer, Exception):
             raise answer
@@ -660,3 +667,577 @@ def test_a_rescue_run_needs_a_work_folder_outside_the_repository(script):
     with pytest.raises(SystemExit) as stopped:
         script.main(["rescue"])
     assert stopped.value.code == 2
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# MATRIX: the places, the reading of the scores, the claims of Monarch, the drugs and the fetch, on files that are made up
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def write_parquet(path: Path, columns: dict) -> Path:
+    """A parquet file with the columns given (a name and a pyarrow array for each)."""
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+
+    path.parent.mkdir(parents=True, exist_ok=True)
+    pq.write_table(pa.table(columns), path)
+    return path
+
+
+def score_columns(rows) -> dict:
+    """The columns of a shard of the table of scores that the script reads, and one it does not, for rows of (disease, drug, score, known positive, known negative)."""
+    import pyarrow as pa
+
+    disease, drug, score, positive, negative = zip(*rows)
+    return {"target": pa.array(disease, type=pa.string()), "source_ec_id": pa.array(drug, type=pa.string()), "transformed_treat_score": pa.array(score, type=pa.float64()),
+            "untransformed_treat_score": pa.array([0.0] * len(rows), type=pa.float64()), "is_known_positive": pa.array(positive, type=pa.bool_()), "is_known_negative": pa.array(negative, type=pa.bool_())}
+
+
+def test_a_row_is_placed_among_the_rows_of_its_group_by_its_score_and_a_tie_goes_to_the_smaller_code(script):
+    import numpy as np
+
+    group, other, score = np.array([0, 0, 0, 1, 1, 2]), np.array([5, 3, 4, 1, 2, 9]), np.array([0.5, 0.9, 0.9, 0.1, 0.2, 0.7])
+    place, size, shared = script.ranked(group, other, score, 4)
+    assert place.tolist() == [3, 1, 2, 2, 1, 1], "the best score is first, and of the two rows that share 0.9 the one with the smaller code (3, and not 4) is first"
+    assert size.tolist() == [3, 2, 1, 0], "a group with no row has the size 0"
+    assert shared == 2, "the two rows of the first group that share a score, each of which shares it with another row"
+    assert script.ranked(np.array([0, 0, 0, 0]), np.array([1, 2, 3, 4]), np.array([0.5, 0.5, 0.5, 0.1]), 1)[2] == 3, "three rows that share one score are three rows, and not two pairs"
+    assert script.ranked(np.array([0, 1]), np.array([1, 1]), np.array([0.5, 0.5]), 2)[2] == 0, "the same score in two groups is not a tie"
+
+
+def test_the_places_are_what_a_slow_count_gives_and_do_not_depend_on_the_order_the_rows_come_in(script):
+    import numpy as np
+
+    rng = np.random.default_rng(8)
+    n, groups = 400, 12
+    group, other, score = rng.integers(0, groups, n), rng.permutation(n), rng.integers(0, 6, n) / 5.0      # six scores for 400 rows, so a tie is everywhere
+    place, size, shared = script.ranked(group, other, score, groups)
+    slow = 0
+    for g in range(groups):
+        mine = sorted((i for i in range(n) if group[i] == g), key=lambda i: (-score[i], other[i]))
+        assert [int(place[i]) for i in mine] == list(range(1, len(mine) + 1)) and int(size[g]) == len(mine)
+        slow += sum(1 for i in mine if sum(score[j] == score[i] for j in mine) > 1)
+    assert shared == slow > 0
+    shuffled = rng.permutation(n)
+    again, again_size, again_shared = script.ranked(group[shuffled], other[shuffled], score[shuffled], groups)
+    assert again.tolist() == place[shuffled].tolist() and again_size.tolist() == size.tolist() and again_shared == shared
+
+
+def test_a_row_of_the_scores_is_kept_only_with_a_drug_of_the_list_a_disease_and_a_score_and_each_kind_of_row_left_out_is_counted_on_its_own(script, tmp_path):
+    nodes, drugs = ["D:1", "D:2"], ["X:1", "X:2"]
+    rows = [
+        ("D:2", "X:1", 0.5, False, False), ("D:1", "X:2", 0.7, None, None),     # kept, and a flag that is null is not a flag
+        ("D:1", None, 0.9, False, False),                                        # a drug that is not one of Every Cure's
+        ("D:3", "X:1", 0.4, False, False),                                       # a disease the list marks as deleted or does not know
+        ("D:1", "X:3", 0.3, False, False),                                       # a drug the list marks as deleted or does not know
+        (None, "X:1", 0.2, False, False),                                        # no disease
+        ("D:1", "X:1", None, False, False),                                      # no score
+        ("D:2", "X:2", 0.6, True, False), ("D:2", "X:2", 0.1, None, True),       # a known positive and a known negative (the other flag null): counted, and kept
+    ]
+    files = [write_parquet(tmp_path / "a.parquet", score_columns(rows[:4])), write_parquet(tmp_path / "b.parquet", score_columns(rows[4:]))]
+    node, drug, score, counted = script.read_scores(files, nodes, drugs)
+    assert [(nodes[n], drugs[d], float(s)) for n, d, s in zip(node, drug, score)] == [("D:2", "X:1", 0.5), ("D:1", "X:2", 0.7), ("D:2", "X:2", 0.6), ("D:2", "X:2", 0.1)], "in the order of the files"
+    assert counted == {"rows read": 9, "rows with no Every Cure drug": 1, "rows of a drug or a disease that the lists mark as deleted or do not know": 3, "rows with no score": 1,
+                       "rows of an Every Cure drug marked as a known positive or a known negative": 2}
+    assert list(counted) == list(script.SCORES_COUNTED[:5]), "named and ordered as the record says them"
+
+
+MONARCH_HEADER = ["id", "subject", "subject_label", "predicate", "object", "object_label", "negated", "primary_knowledge_source"]
+
+
+def monarch_text(rows) -> str:
+    """A made-up file of the claims of Monarch, for rows of (gene, predicate, disease, negated, source)."""
+    lines = ["\t".join(MONARCH_HEADER)]
+    for n, (gene, predicate, disease, negated, source) in enumerate(rows):
+        lines.append("\t".join([f"id:{n}", f"HGNC:{n}", gene, predicate, disease, "a disease", negated, source]))
+    return "\n".join(lines) + "\n"
+
+
+SCORED = {"MONDO:1": ("disease one", 40), "MONDO:2": ("disease two", 7)}
+
+
+def test_a_gene_causes_a_disease_only_where_monarch_says_causes_and_does_not_say_it_is_negated(script):
+    rows, counts = script.causal_pairs(io.StringIO(monarch_text([
+        ("PMM2", "biolink:causes", "MONDO:1", "", "infores:omim"), ("MPI", "biolink:causes", "MONDO:1", "False", "infores:omim"), ("GALE", "biolink:causes", "MONDO:1", "0", "infores:omim"),
+        ("PGM1", "biolink:causes", "MONDO:1", "True", "infores:omim"), ("SRD5A3", "biolink:causes", "MONDO:1", " true ", "infores:omim"), ("DPAGT1", "biolink:causes", "MONDO:1", "1", "infores:omim"),
+        ("PMM1", "biolink:contributes_to", "MONDO:1", "", "infores:omim"), ("PMM1", "biolink:associated_with_increased_likelihood_of", "MONDO:1", "", "infores:omim"),
+    ])), THE_UNIVERSE, SCORED)
+    assert [row[:2] for row in rows] == [["GALE", "MONDO:1"], ["MPI", "MONDO:1"], ["PMM2", "MONDO:1"]], "causes, and not negated: an empty field, False and 0; not True, true or 1; and not a risk"
+    assert counts["rows read"] == 8 and counts["rows that say a gene causes a disease"] == 3
+
+
+def test_a_pair_has_the_sources_that_say_so_once_each_in_order_without_the_prefix_and_a_row_is_a_gene_a_disease_its_name_and_the_length_of_its_list(script):
+    rows, _ = script.causal_pairs(io.StringIO(monarch_text([
+        ("PMM2", "biolink:causes", "MONDO:1", "", "infores:orphanet"), ("PMM2", "biolink:causes", "MONDO:1", "", "infores:omim"), ("PMM2", "biolink:causes", "MONDO:1", "", "infores:omim"),
+        ("PMM2", "biolink:causes", "MONDO:2", "", "clingen"),
+    ])), THE_UNIVERSE, SCORED)
+    assert rows == [["PMM2", "MONDO:1", "disease one", "omim;orphanet", "40"], ["PMM2", "MONDO:2", "disease two", "clingen", "7"]]
+
+
+def test_a_gene_outside_the_package_a_disease_with_no_list_and_a_row_of_another_claim_are_counted_and_not_read_and_the_order_is_that_of_the_gene_and_the_disease(script):
+    claims = [("PMM2", "biolink:causes", "MONDO:2", "", "infores:omim"), ("PMM2", "biolink:causes", "MONDO:1", "", "infores:omim"), ("MPI", "biolink:causes", "MONDO:2", "", "infores:omim"),
+              ("OUTSIDE1", "biolink:causes", "MONDO:1", "", "infores:omim"), ("OUTSIDE1", "biolink:causes", "MONDO:2", "", "infores:omim"), ("OUTSIDE2", "biolink:causes", "MONDO:2", "", "infores:omim"),
+              ("PGM1", "biolink:causes", "MONDO:77", "", "infores:omim"), ("PGM1", "biolink:causes", "MONDO:78", "", "infores:omim"), ("GALE", "biolink:causes", "MONDO:77", "", "infores:omim"),
+              ("PMM1", "biolink:has_phenotype", "MONDO:1", "", "infores:omim")]
+    rows, counts = script.causal_pairs(io.StringIO(monarch_text(claims)), THE_UNIVERSE, SCORED)
+    assert [row[:2] for row in rows] == [["MPI", "MONDO:2"], ["PMM2", "MONDO:1"], ["PMM2", "MONDO:2"]]
+    assert counts == {"rows read": 10, "rows that say a gene causes a disease": 9, "of them for a gene of this package": 6, "genes of the file that are not in this package": 2,
+                      "pairs of a gene and a disease": 6, "of them for a disease with no list of drugs": 3}, "a gene is counted once however many diseases it causes, and every count is said, whether or not it is zero"
+    assert list(counts) == list(script.MONARCH_COUNTED)
+    assert script.causal_pairs(io.StringIO(monarch_text(list(reversed(claims)))), THE_UNIVERSE, SCORED)[0] == rows, "the order of the file does not matter"
+
+
+def test_the_keys_of_a_compound_are_every_key_of_every_structure_it_has_and_a_structure_with_no_key_gives_none(script):
+    text = "id\tcompound_id\tstandard_inchi_key\n1\t101\tK1\n2\t101\tK1b\n3\t102\t\n4\t103\tK3\n5\t101\tK1\n"
+    assert script.inchikeys_of_chebi(io.StringIO(text), {"CHEBI:101", "CHEBI:102", "CHEBI:555"}) == {"CHEBI:101": {"K1", "K1b"}}, "only the compounds asked for, and no compound with no key"
+
+
+def test_a_name_is_compared_without_tags_accents_case_and_punctuation_and_a_leading_descriptor_of_handedness_is_taken_off_as_a_second_attempt(script):
+    assert script.normal_name("<i>N</i>-Acetyl-D-glucosamine, 6-sulfate") == "n acetyl d glucosamine 6 sulfate"
+    assert script.normal_name("Ciclosporín  A") == "ciclosporin a" and script.normal_name(None) == "" and script.normal_name("") == "" and script.normal_name("--") == ""
+    assert [script.without_stereo(name) for name in ("d glucose", "l leucine", "dl alanine", "alpha d glucose", "beta l fucose", "dopamine", "d", "vitamin d", "l dopa")] == \
+        ["glucose", "leucine", "alanine", "glucose", "fucose", "dopamine", "d", "vitamin d", "dopa"], "a descriptor is a whole word at the start, and a name that merely begins with the letter is not changed"
+
+
+def entry(track, therapeutic_id, name, chebi="", key="") -> dict:
+    return {"track": track, "therapeutic_id": therapeutic_id, "name": name, "chebi_id": chebi, "inchikey": key}
+
+
+def drug(drug_id, name, translator="", synonyms=(), aggregated=()) -> dict:
+    return {"id": drug_id, "name": name, "translator_id": translator, "synonyms": list(synonyms) if synonyms is not None else None, "aggregated_with": list(aggregated) if aggregated is not None else None}
+
+
+def test_an_entry_is_reached_by_the_chebi_identifier_by_the_inchikey_of_that_identifier_and_by_the_name_and_the_row_says_which_of_them_did(script):
+    library = [entry("drug", "D1", "Alpha", "CHEBI:101", "AAAAAAAAAAAAAA-AAAAAAAAAA-N"), entry("drug", "D2", "Beta Sodium", key="BBBBBBBBBBBBBB-AAAAAAAAAA-N"), entry("drug", "D3", "Gamma"),
+               entry("nutrient", "N1", "Alpha-like nutrient", key="AAAAAAAAAAAAAA-CCCCCCCCCC-N"), entry("drug", "D4", "Delta", chebi="CHEBI:104")]
+    drugs = [drug("EC:1", "alpha", "CHEBI:101"), drug("EC:2", "beta", "CHEBI:102", synonyms=["Beta Sodium"]), drug("EC:3", "gamma", "UNII:ABC"), drug("EC:4", "epsilon", "CHEBI:104"), drug("EC:5", "zeta")]
+    keys = {"CHEBI:101": {"AAAAAAAAAAAAAA-AAAAAAAAAA-N", "AAAAAAAAAAAAAA-CCCCCCCCCC-N"}, "CHEBI:102": {"BBBBBBBBBBBBBB-AAAAAAAAAA-N"}}
+    rows, counts = script.map_drugs(drugs, library, keys)
+    assert rows == [["EC:1", "alpha", "drug", "D1", "chebi+inchikey+name"], ["EC:1", "alpha", "nutrient", "N1", "inchikey"], ["EC:2", "beta", "drug", "D2", "inchikey+name"],
+                    ["EC:3", "gamma", "drug", "D3", "name"], ["EC:4", "epsilon", "drug", "D4", "chebi"]]
+    assert counts == {"drugs": 5, "drugs that stand for an entry of a catalogue": 4, "drugs reached by the chebi route": 2, "drugs reached by the inchikey route": 2, "drugs reached by the name route": 3}
+
+
+def test_the_first_block_of_an_inchikey_does_not_join_two_molecules_and_a_name_is_exact(script):
+    """Doxorubicin and epirubicin share the first block of their keys, which is the skeleton, and differ in the handedness, which is the second."""
+    library = [entry("drug", "D1", "Epirubicin", key="AOJJSUZBOXZQNB-VTZDEGQISA-N"), entry("drug", "D2", "Deltoid"), entry("drug", "D3", "Alphabet")]
+    drugs = [drug("EC:1", "doxorubicin", "CHEBI:28748"), drug("EC:2", "delta"), drug("EC:3", "alpha")]
+    assert script.map_drugs(drugs, library, {"CHEBI:28748": {"AOJJSUZBOXZQNB-TZSSRYMLSA-N"}})[0] == [], "the same skeleton, another handedness; a name that begins another name; a name that another name begins"
+
+
+def test_a_descriptor_of_handedness_is_ignored_on_either_side_and_two_entries_of_one_name_are_both_the_drugs(script):
+    library = [entry("drug", "D1", "D-Glucose"), entry("drug", "D2", "leucine"), entry("nutrient", "N1", "Leucine"), entry("drug", "D3", "Dopamine")]
+    drugs = [drug("EC:1", "glucose"), drug("EC:2", "L-Leucine"), drug("EC:3", "opamine")]
+    assert [row[:4] for row in script.map_drugs(drugs, library, {})[0]] == [["EC:1", "glucose", "drug", "D1"], ["EC:2", "L-Leucine", "drug", "D2"], ["EC:2", "L-Leucine", "nutrient", "N1"]]
+
+
+def test_a_name_a_synonym_or_a_name_of_a_folded_drug_reaches_an_entry_and_one_entry_can_be_the_entry_of_two_drugs(script):
+    library = [entry("drug", "D1", "Shared Name"), entry("drug", "D2", "Folded Salt"), entry("drug", "D3", "Synonym Name")]
+    drugs = [drug("EC:1", "first", synonyms=["Shared Name!"], aggregated=["folded salt"]), drug("EC:2", "second", synonyms=None, aggregated=["Shared name", "Synonym  Name"])]
+    assert [row[:4] for row in script.map_drugs(drugs, library, {})[0]] == [["EC:1", "first", "drug", "D1"], ["EC:1", "first", "drug", "D2"], ["EC:2", "second", "drug", "D1"], ["EC:2", "second", "drug", "D3"]]
+
+
+def test_the_rows_are_in_the_order_of_the_drug_and_the_entry_whatever_the_order_they_were_given_in(script):
+    library = [entry("nutrient", "N2", "Same"), entry("drug", "D9", "Same"), entry("drug", "D1", "Same")]
+    drugs = [drug("EC:2", "same"), drug("EC:1", "same")]
+    rows, _ = script.map_drugs(drugs, library, {})
+    assert [(row[0], row[2], row[3], row[4]) for row in rows] == [(d, t, i, "name") for d in ("EC:1", "EC:2") for t, i in (("drug", "D1"), ("drug", "D9"), ("nutrient", "N2"))]
+    assert script.map_drugs(list(reversed(drugs)), list(reversed(library)), {})[0] == rows
+
+
+def test_only_a_chebi_identifier_that_matrix_gives_a_drug_is_a_route_to_an_entry(script):
+    library = [entry("drug", "D1", "One", chebi="CHEBI:5"), entry("drug", "D2", "Two", chebi="UNII:5")]
+    assert script.map_drugs([drug("EC:1", "x", "CHEBI:5"), drug("EC:2", "y", "UNII:5"), drug("EC:3", "z", "")], library, {})[0] == [["EC:1", "x", "drug", "D1", "chebi"]]
+
+
+def pages_that_say(script, leave_out: str | None = None) -> dict[str, bytes]:
+    """The two pages of the documentation of MATRIX, made up, each saying what the script looks for in the words it looks for it in, broken over lines as a page is."""
+    said: dict[str, list[str]] = {}
+    for statement, (page, words) in script.THE_DOCUMENTATION_SAYS.items():
+        said.setdefault(page, []).append("" if statement == leave_out else words.replace(" ", "\n", 2))
+    return {page: ("# A page\n\n" + "\n\n".join(text) + "\n").encode("utf-8") for page, text in said.items()}
+
+
+def test_the_statements_about_the_training_are_made_only_where_the_pages_say_them_in_those_words(script, tmp_path):
+    work = tmp_path / "work"
+    work.mkdir()
+    for page, data in pages_that_say(script).items():
+        (work / page).write_bytes(data)
+    assert script.what_the_documentation_says(work) == {f"the documentation says that {statement}": 1 for statement in script.THE_DOCUMENTATION_SAYS}, "whatever way the lines are broken"
+    assert len(script.THE_DOCUMENTATION_SAYS) == 3
+    for n, (statement, (page, words)) in enumerate(sorted(script.THE_DOCUMENTATION_SAYS.items())):
+        other = tmp_path / f"other-{n}"
+        other.mkdir()
+        for name, data in pages_that_say(script, leave_out=statement).items():
+            (other / name).write_bytes(data)
+        with pytest.raises(SystemExit) as stopped:
+            script.what_the_documentation_says(other)
+        assert page in str(stopped.value) and words in str(stopped.value) and statement in str(stopped.value), statement
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# The fetch of a large file: a half-fetched file is asked for again from where it stopped, and a file is the file the address is known to give or it is not read
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+THE_URL = "https://made.up/a-large-file"
+THE_BYTES = bytes(range(256)) * 10
+
+
+def test_a_file_that_is_in_the_folder_is_used_as_it_is_and_nothing_is_asked(script, tmp_path):
+    target = tmp_path / "f.bin"
+    target.write_bytes(b"abc")
+    session = Files({})
+    assert script.download(session, THE_URL, target) == {"url": THE_URL, "bytes": 3, "sha256": script.sha256_bytes(b"abc")} and session.asked == []
+    target.write_bytes(b"")
+    session = Files({THE_URL: [Download(200, THE_BYTES)]})
+    assert script.download(session, THE_URL, target)["bytes"] == len(THE_BYTES) and session.asked == [THE_URL], "a file with nothing in it is not a file that was fetched"
+
+
+def test_a_file_is_written_under_another_name_and_renamed_when_it_is_whole_and_a_part_an_earlier_run_left_is_not_trusted(script, tmp_path):
+    target = tmp_path / "f.bin"
+    (tmp_path / "f.bin.part").write_bytes(b"left by a run that stopped, and not a part of this file")
+    session = Files({THE_URL: [Download(200, THE_BYTES)]})
+    got = script.download(session, THE_URL, target, expect=(len(THE_BYTES), script.sha256_bytes(THE_BYTES)))
+    assert target.read_bytes() == THE_BYTES and got == {"url": THE_URL, "bytes": len(THE_BYTES), "sha256": script.sha256_bytes(THE_BYTES)}
+    assert session.ranges == [None], "the part was not asked to be continued"
+    assert sorted(path.name for path in tmp_path.iterdir()) == ["f.bin"], "and it is gone"
+
+
+def test_a_file_that_stops_half_way_is_asked_for_again_from_where_it_stopped_and_is_whole_when_it_is_kept(script, tmp_path, monkeypatch):
+    monkeypatch.setattr(script.time, "sleep", lambda _seconds: None)
+    target = tmp_path / "f.bin"
+    session = Files({THE_URL: [Download(200, THE_BYTES, drops_after=1000), Download(503), Download(206, THE_BYTES[1000:])]})
+    got = script.download(session, THE_URL, target, expect=(len(THE_BYTES), script.sha256_bytes(THE_BYTES)))
+    assert session.ranges == [None, "bytes=1000-", "bytes=1000-"], "the first asks for the file; the next two ask for what comes after the thousand bytes that came, and the refusal did not lose them"
+    assert target.read_bytes() == THE_BYTES and got["bytes"] == len(THE_BYTES) and sorted(path.name for path in tmp_path.iterdir()) == ["f.bin"]
+
+
+def test_a_service_that_gives_the_whole_file_to_a_request_for_a_range_is_written_from_the_start_and_not_after_the_part(script, tmp_path, monkeypatch):
+    monkeypatch.setattr(script.time, "sleep", lambda _seconds: None)
+    target = tmp_path / "f.bin"
+    session = Files({THE_URL: [Download(200, THE_BYTES, drops_after=1000), Download(200, THE_BYTES)]})
+    script.download(session, THE_URL, target)
+    assert session.ranges == [None, "bytes=1000-"] and target.read_bytes() == THE_BYTES, "the whole file once, and not the part and then the whole file"
+
+
+def test_a_range_past_the_end_of_the_file_means_what_came_is_not_a_part_of_it_and_the_file_is_asked_for_from_the_start(script, tmp_path, monkeypatch):
+    monkeypatch.setattr(script.time, "sleep", lambda _seconds: None)
+    target = tmp_path / "f.bin"
+    session = Files({THE_URL: [Download(200, b"x" * 50, drops_after=20), Download(416), Download(200, THE_BYTES)]})
+    script.download(session, THE_URL, target)
+    assert session.ranges == [None, "bytes=20-", None] and target.read_bytes() == THE_BYTES
+
+
+def test_a_file_that_is_not_the_one_the_address_is_known_to_give_is_not_kept_when_it_was_fetched_and_not_removed_when_it_was_found(script, tmp_path):
+    right = (len(THE_BYTES), script.sha256_bytes(THE_BYTES))
+    other = bytearray(THE_BYTES)
+    other[7] ^= 1                                                   # the same size, one bit apart
+    fetched = tmp_path / "fetched.bin"
+    with pytest.raises(SystemExit) as stopped:
+        script.download(Files({THE_URL: [Download(200, bytes(other))]}), THE_URL, fetched, expect=right)
+    message = str(stopped.value)
+    assert THE_URL in message and right[1] in message and script.sha256_bytes(bytes(other)) in message and "nothing was read" in message and "remove it" not in message
+    assert not fetched.exists(), "a file that came and is not the file is not kept, so a second run asks again and does not trust it"
+    found = tmp_path / "found.bin"
+    found.write_bytes(b"a file that was put here")
+    session = Files({})
+    with pytest.raises(SystemExit) as stopped:
+        script.download(session, THE_URL, found, expect=right)
+    assert "remove it and run again" in str(stopped.value) and found.read_bytes() == b"a file that was put here" and session.asked == [], "a file that was there is not removed by a script that did not put it there"
+    short = tmp_path / "short.bin"
+    with pytest.raises(SystemExit):
+        script.download(Files({THE_URL: [Download(200, THE_BYTES[:-1])]}), THE_URL, short, expect=right)
+    assert not short.exists()
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# The whole run of the matrix step, on files that are made up: three diseases that genes cause, one that none does, four drugs, a tie, and every kind of row the script leaves out
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+TOY_ROWS_A = [
+    ("MONDO:1", "EC:1", 0.9, False, False), ("MONDO:1", "EC:2", 0.8, False, False), ("MONDO:2", "EC:2", 0.95, False, False), ("MONDO:2", "EC:1", 0.5, False, False),
+    ("MONDO:3", "EC:3", 0.99, False, False), ("MONDO:3", "EC:1", 0.3, False, False),
+    ("MONDO:9", "EC:1", 0.77, False, False),        # a disease that the list marks as deleted
+    ("MONDO:1", "EC:5", 0.55, False, False),        # a drug that the list marks as deleted
+    ("MONDO:1", None, 0.45, False, False),          # a drug that is not one of Every Cure's
+    ("MONDO:5", "EC:1", 0.95, False, False),        # a disease that no gene of the package causes: it takes a place in the list of its drug and has no row in the table
+]
+TOY_ROWS_B = [
+    ("MONDO:1", "EC:3", 0.7, False, False), ("MONDO:1", "EC:4", 0.6, False, False), ("MONDO:2", "EC:3", 0.4, False, False),
+    ("MONDO:2", "EC:4", 0.4, False, False),         # a tie with the row above: the drug with the smaller identifier is first
+    ("MONDO:3", "EC:2", 0.2, False, True),          # marked as a known negative: counted, and kept
+    ("MONDO:3", "EC:4", None, False, False),        # no score
+    ("MONDO:77", "EC:2", 0.1, False, False),        # a disease the list does not know
+    (None, "EC:1", 0.2, False, False),              # no disease
+    ("MONDO:5", "EC:3", 0.1, False, False),
+]
+TOY_DRUGS = [("EC:1", "alpha", "CHEBI:101", [], [], False), ("EC:2", "beta", "CHEBI:102", ["Beta Sodium"], [], False), ("EC:3", "gamma", "UNII:ABC", [], None, False),
+             ("EC:4", "delta", "CHEBI:104", None, [], False), ("EC:5", "gone", "CHEBI:105", [], [], True)]
+TOY_DISEASES = [("MONDO:1", "disease one", False), ("MONDO:2", "disease two", False), ("MONDO:3", "disease three", False), ("MONDO:4", "disease four", False),
+                ("MONDO:5", "disease five", False), ("MONDO:9", "disease gone", True)]
+TOY_CLAIMS = [
+    ("PMM2", "biolink:causes", "MONDO:1", "", "infores:omim"), ("PMM2", "biolink:causes", "MONDO:1", "", "infores:orphanet"), ("PMM2", "biolink:causes", "MONDO:2", "", "infores:clingen"),
+    ("MPI", "biolink:causes", "MONDO:3", "False", "infores:omim"), ("PGM1", "biolink:causes", "MONDO:4", "", "infores:omim"),      # a disease that has no list
+    ("PMM2", "biolink:associated_with_increased_likelihood_of", "MONDO:3", "", "infores:omim"), ("GALE", "biolink:causes", "MONDO:2", "True", "infores:omim"),
+    ("NOTINTHEPACKAGE", "biolink:causes", "MONDO:1", "", "infores:omim"),
+]
+TOY_DRUG_LIBRARY = ("therapeutic_id,name,chebi_id,inchikey\nD1,Alpha,CHEBI:101,AAAAAAAAAAAAAA-AAAAAAAAAA-N\nD2,Beta Sodium,,BBBBBBBBBBBBBB-AAAAAAAAAA-N\nD3,Gamma,,\n"
+                    "D5,Epidelta,,KKKKKKKKKKKKKK-ZZZZZZZZZZ-N\nD6,Deltoid,,\n")
+TOY_NUTRIENT_LIBRARY = "therapeutic_id,name,chebi_id,inchikey\nN1,Alpha-like nutrient,,AAAAAAAAAAAAAA-CCCCCCCCCC-N\n"
+TOY_STRUCTURES = ("id\tcompound_id\tstandard_inchi_key\n1\t101\tAAAAAAAAAAAAAA-AAAAAAAAAA-N\n2\t101\tAAAAAAAAAAAAAA-CCCCCCCCCC-N\n3\t102\tBBBBBBBBBBBBBB-AAAAAAAAAA-N\n"
+                  "4\t104\tKKKKKKKKKKKKKK-YYYYYYYYYY-N\n5\t105\t\n6\t999\tZZZZZZZZZZZZZZ-AAAAAAAAAA-N\n")
+# What the places are, worked out by hand. A disease's list is its drugs by score (a tie to the smaller identifier), a drug's list is its diseases by score:
+#   disease one:   alpha .9, beta .8, gamma .7, delta .6              alpha:  five .95, one .9, two .5, three .3
+#   disease two:   beta .95, alpha .5, gamma .4, delta .4 (the tie)   beta:   two .95, one .8, three .2
+#   disease three: gamma .99, alpha .3, beta .2                       gamma:  three .99, one .7, two .4, five .1
+#   disease five:  alpha .95, gamma .1                                delta:  one .6, two .4
+THE_SCORES = [
+    ["MONDO:1", "EC:1", "1", "2", "4", "0.900000"], ["MONDO:1", "EC:2", "2", "2", "3", "0.800000"], ["MONDO:1", "EC:3", "3", "2", "4", "0.700000"], ["MONDO:1", "EC:4", "4", "1", "2", "0.600000"],
+    ["MONDO:2", "EC:2", "1", "1", "3", "0.950000"], ["MONDO:2", "EC:1", "2", "3", "4", "0.500000"], ["MONDO:2", "EC:3", "3", "3", "4", "0.400000"], ["MONDO:2", "EC:4", "4", "2", "2", "0.400000"],
+    ["MONDO:3", "EC:3", "1", "1", "4", "0.990000"], ["MONDO:3", "EC:1", "2", "4", "4", "0.300000"], ["MONDO:3", "EC:2", "3", "3", "3", "0.200000"],
+]
+THE_CLAIMS = [["MPI", "MONDO:3", "disease three", "omim", "3"], ["PMM2", "MONDO:1", "disease one", "omim;orphanet", "4"], ["PMM2", "MONDO:2", "disease two", "clingen", "4"]]
+THE_ENTRIES = [["EC:1", "alpha", "drug", "D1", "chebi+inchikey+name"], ["EC:1", "alpha", "nutrient", "N1", "inchikey"], ["EC:2", "beta", "drug", "D2", "inchikey+name"], ["EC:3", "gamma", "drug", "D3", "name"]]
+
+
+def rows_of(path: Path) -> list[list[str]]:
+    with gzip.open(path, "rt", encoding="utf-8", newline="") as handle:
+        return list(csv.reader(handle))
+
+
+def made_up_matrix(script, inputs: Path, tmp_path: Path, monkeypatch, leave_out: str | None = None, shards=("shard-a.parquet", "shard-b.parquet"), tamper: dict | None = None):
+    """The script pointed at the folders of a test, with the files of MATRIX made up as above and a session that gives each of them once (`tamper` gives other bytes for a file than the ones its hash is of)."""
+    import pyarrow as pa
+
+    monkeypatch.setattr(script.time, "sleep", lambda _seconds: None)
+    (inputs / "library").mkdir(exist_ok=True)
+    (inputs / "library" / "gene_universe.csv").write_text("hgnc_symbol\n" + "\n".join(sorted(THE_UNIVERSE)) + "\n", encoding="utf-8")
+    (inputs / "library" / "drug_library.csv").write_text(TOY_DRUG_LIBRARY, encoding="utf-8")
+    (inputs / "library" / "nutrient_library.csv").write_text(TOY_NUTRIENT_LIBRARY, encoding="utf-8")
+    source = tmp_path / "source"
+    strings, lists = pa.string(), pa.list_(pa.string())
+    files = {
+        "shard-a.parquet": write_parquet(source / "shard-a.parquet", score_columns(TOY_ROWS_A)).read_bytes(),
+        "shard-b.parquet": write_parquet(source / "shard-b.parquet", score_columns(TOY_ROWS_B)).read_bytes(),
+        script.DRUG_LIST: write_parquet(source / script.DRUG_LIST, {
+            "id": pa.array([d[0] for d in TOY_DRUGS], type=strings), "name": pa.array([d[1] for d in TOY_DRUGS], type=strings), "translator_id": pa.array([d[2] for d in TOY_DRUGS], type=strings),
+            "synonyms": pa.array([d[3] for d in TOY_DRUGS], type=lists), "aggregated_with": pa.array([d[4] for d in TOY_DRUGS], type=lists), "deleted": pa.array([d[5] for d in TOY_DRUGS], type=pa.bool_())}).read_bytes(),
+        script.DISEASE_LIST: write_parquet(source / script.DISEASE_LIST, {
+            "id": pa.array([d[0] for d in TOY_DISEASES], type=strings), "name": pa.array([d[1] for d in TOY_DISEASES], type=strings), "deleted": pa.array([d[2] for d in TOY_DISEASES], type=pa.bool_())}).read_bytes(),
+        script.MONARCH_FILE: gzip.compress(monarch_text(TOY_CLAIMS).encode("utf-8")),
+        script.STRUCTURES: gzip.compress(TOY_STRUCTURES.encode("utf-8")),
+        **pages_that_say(script, leave_out),
+    }
+    urls = {name: f"https://made.up/{name}" for name in files}
+    names = (*shards, script.DRUG_LIST, script.DISEASE_LIST, script.MONARCH_FILE, script.STRUCTURES, script.GROUND_TRUTH_PAGE, script.EVALUATION_PAGE)
+    sources = {name: (urls[name], len(files[name]), script.sha256_bytes(files[name])) for name in names}
+    monkeypatch.setattr(script, "SHARD_NAMES", shards)
+    monkeypatch.setattr(script, "MATRIX_SOURCES", sources)
+    served = {**files, **(tamper or {})}
+    session = Files({urls[name]: [Download(200, served[name])] for name in names})
+    monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(Session=lambda: session))
+    return types.SimpleNamespace(session=session, urls=urls, files=files, work=tmp_path / "work", sources=sources)
+
+
+@pytest.fixture
+def a_matrix_run(script, folders_of_its_own, tmp_path, monkeypatch):
+    return made_up_matrix(script, folders_of_its_own, tmp_path, monkeypatch)
+
+
+def test_a_run_on_made_up_files_writes_the_places_the_claims_and_the_entries_that_were_worked_out_by_hand(script, a_matrix_run, capsys):
+    run = a_matrix_run
+    assert script.matrix(run.work) == 0
+    assert run.session.asked == [run.sources[name][0] for name in run.sources], "every file was asked for once, in the order of the table of sources"
+    assert run.session.headers["User-Agent"] == script.CLIENT and "@" not in script.CLIENT
+    assert sorted(path.name for path in run.work.iterdir()) == sorted(run.sources), "every file is kept in the work folder, and no half-fetched file is left"
+    assert rows_of(script.INPUTS / script.MATRIX_SCORE_FILE) == [script.MATRIX_SCORE_HEADER, *THE_SCORES]
+    assert rows_of(script.INPUTS / script.MATRIX_GENE_DISEASE_FILE) == [script.MATRIX_GENE_DISEASE_HEADER, *THE_CLAIMS]
+    assert rows_of(script.INPUTS / script.MATRIX_DRUG_FILE) == [script.MATRIX_DRUG_HEADER, *THE_ENTRIES]
+    said = capsys.readouterr().out
+    assert "reading the scores of 2 shards for 5 diseases and 4 drugs" in said and "3 pairs of a gene of this package and a disease with a list of drugs" in said
+    assert "3 of 4 drugs stand for an entry of a catalogue; 11 rows of scores written" in said and "now run: python3 -I scripts/vendor_v8_inputs.py" in said
+
+
+def test_the_places_count_every_disease_of_the_drug_and_not_only_the_diseases_that_genes_cause(script, a_matrix_run):
+    """Disease five is caused by no gene and has no row in the table, but it is the first of alpha's diseases: alpha is second for disease one, among four, and not first among three."""
+    script.matrix(a_matrix_run.work)
+    table = rows_of(script.INPUTS / script.MATRIX_SCORE_FILE)[1:]
+    assert not any(row[0] == "MONDO:5" for row in table)
+    assert next(row for row in table if row[:2] == ["MONDO:1", "EC:1"])[2:5] == ["1", "2", "4"]
+
+
+def test_the_records_of_a_run_say_what_each_table_was_made_from_how_many_came_back_and_what_was_counted(script, a_matrix_run):
+    run = a_matrix_run
+    script.matrix(run.work)
+    records = {entry["path"]: entry for entry in script.read_records()}
+    assert {script.CATALOGUE_FILE, script.METABOLITE_FILE, script.RESCUE_FILE} <= set(records), "the records of the other files are kept"
+    claims, entries, scores = (records[path] for path in script.THE_FILES["matrix"])
+
+    def read(*names):
+        return [{"url": run.urls[name], "bytes": len(run.files[name]), "sha256": script.sha256_bytes(run.files[name])} for name in names]
+
+    for path, record, source in ((script.MATRIX_GENE_DISEASE_FILE, claims, script.MONARCH_SOURCE_NAME), (script.MATRIX_DRUG_FILE, entries, script.MATRIX_SOURCE_NAME), (script.MATRIX_SCORE_FILE, scores, script.MATRIX_SOURCE_NAME)):
+        data = (script.INPUTS / path).read_bytes()
+        assert (record["bytes"], record["sha256"], record["kind"]) == (len(data), script.sha256_bytes(data), "fetched")
+        assert record["upstream"]["source"] == source and re.fullmatch(r"20\d\d-\d\d-\d\d", record["origin"]["retrieved"]) and record["origin"]["script"] == "scripts/fetch_v8_inputs.py"
+    assert claims["origin"]["read"] == read(script.MONARCH_FILE, script.DISEASE_LIST, *script.SHARD_NAMES)
+    assert entries["origin"]["read"] == read(script.DRUG_LIST, script.STRUCTURES)
+    assert scores["origin"]["read"] == read(*script.SHARD_NAMES, script.DRUG_LIST, script.DISEASE_LIST, script.EVALUATION_PAGE, script.GROUND_TRUTH_PAGE)
+    assert (claims["origin"]["asked_for"], claims["origin"]["answered"], claims["origin"]["url"]) == (6, 3, script.MONARCH_URL), "the claims that a gene causes a disease, and the pairs written"
+    assert (entries["origin"]["asked_for"], entries["origin"]["answered"], entries["origin"]["url"]) == (4, 3, run.urls[script.DRUG_LIST]), "the drugs, and the drugs that stand for an entry"
+    assert (scores["origin"]["asked_for"], scores["origin"]["answered"], scores["origin"]["url"]) == (19, 11, script.MATRIX_SCORES_URL), "the rows read, the rows written, and the address of the dataset the shards are in"
+    assert claims["origin"]["checks"] == {"rows read": 8, "rows that say a gene causes a disease": 6, "of them for a gene of this package": 5, "genes of the file that are not in this package": 1,
+                                         "pairs of a gene and a disease": 4, "of them for a disease with no list of drugs": 1}
+    assert entries["origin"]["checks"] == {"drugs": 4, "drugs that stand for an entry of a catalogue": 3, "drugs reached by the chebi route": 1, "drugs reached by the inchikey route": 2, "drugs reached by the name route": 3}
+    assert scores["origin"]["checks"] == {
+        "rows read": 19, "rows with no Every Cure drug": 1, "rows of a drug or a disease that the lists mark as deleted or do not know": 4, "rows with no score": 1,
+        "rows of an Every Cure drug marked as a known positive or a known negative": 1, "rows that share a score with another row of the same disease": 2, "rows that share a score with another row of the same drug": 0,
+        "diseases ranked": 4, "drugs ranked": 4, **{f"the documentation says that {statement}": 1 for statement in script.THE_DOCUMENTATION_SAYS}}
+
+
+def test_only_the_first_of_each_disease_are_kept_and_their_places_are_still_the_places_among_all_of_them(script, a_matrix_run, monkeypatch):
+    monkeypatch.setattr(script, "FIRST_OF_A_DISEASE", 2)
+    script.matrix(a_matrix_run.work)
+    assert rows_of(script.INPUTS / script.MATRIX_SCORE_FILE)[1:] == [row for row in THE_SCORES if int(row[2]) <= 2]
+
+
+def test_a_second_run_uses_the_files_it_has_and_writes_the_same_bytes_and_the_manifest_disagrees_until_it_is_vendored_again(script, a_matrix_run, capsys):
+    run = a_matrix_run
+    script.matrix(run.work)
+    first, asked = {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["matrix"]}, list(run.session.asked)
+    script.matrix(run.work)
+    assert run.session.asked == asked, "nothing is fetched again"
+    assert {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["matrix"]} == first
+    capsys.readouterr()
+    assert script.check("matrix") == 1
+    out = capsys.readouterr().out
+    assert "does not agree" in out and "vendor_v8_inputs.py" in out
+
+
+def test_the_tables_are_the_same_whatever_the_order_the_shards_are_read_in(script, folders_of_its_own, tmp_path, monkeypatch):
+    made = {}
+    for name, shards in (("one", ("shard-a.parquet", "shard-b.parquet")), ("two", ("shard-b.parquet", "shard-a.parquet"))):
+        run = made_up_matrix(script, folders_of_its_own, tmp_path / name, monkeypatch, shards=shards)
+        script.matrix(run.work)
+        made[name] = {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["matrix"]}
+    assert made["one"] == made["two"]
+
+
+def test_a_run_stops_before_anything_is_written_where_a_page_of_the_documentation_does_not_say_what_the_tables_lean_on(script, folders_of_its_own, tmp_path, monkeypatch):
+    before = {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["matrix"]}
+    records = script.RECORDS.read_bytes()
+    for n, (statement, (page, words)) in enumerate(sorted(script.THE_DOCUMENTATION_SAYS.items())):
+        run = made_up_matrix(script, folders_of_its_own, tmp_path / str(n), monkeypatch, leave_out=statement)
+        with pytest.raises(SystemExit) as stopped:
+            script.matrix(run.work)
+        assert page in str(stopped.value) and words in str(stopped.value), statement
+        assert {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["matrix"]} == before and script.RECORDS.read_bytes() == records, f"nothing was written ({statement})"
+
+
+def test_a_file_that_is_not_the_one_the_address_is_known_to_give_stops_the_run_before_it_is_read_and_is_not_kept(script, folders_of_its_own, tmp_path, monkeypatch):
+    run = made_up_matrix(script, folders_of_its_own, tmp_path, monkeypatch, tamper={script.DRUG_LIST: b"another file"})
+    before = {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["matrix"]}
+    with pytest.raises(SystemExit) as stopped:
+        script.matrix(run.work)
+    message = str(stopped.value)
+    assert run.urls[script.DRUG_LIST] in message and script.sha256_bytes(run.files[script.DRUG_LIST]) in message and "nothing was read" in message
+    assert sorted(path.name for path in run.work.iterdir()) == ["shard-a.parquet", "shard-b.parquet"], "the files that were right are kept, and the one that was not is not"
+    assert {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["matrix"]} == before
+
+
+def test_a_matrix_run_needs_a_work_folder_outside_the_repository_and_the_command_line_reaches_the_step_that_was_asked_for(script, monkeypatch, tmp_path):
+    with pytest.raises(SystemExit) as stopped:
+        script.main(["matrix"])
+    assert stopped.value.code == 2
+    reached = []
+    monkeypatch.setattr(script, "matrix", lambda work: reached.append(("matrix", work)) or 0)
+    monkeypatch.setattr(script, "rescue", lambda work: reached.append(("rescue", work)) or 0)
+    assert script.main(["matrix", "--work", str(tmp_path)]) == 0 and script.main(["rescue", "--work", str(tmp_path)]) == 0
+    assert reached == [("matrix", tmp_path), ("rescue", tmp_path)]
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# What was fetched: the pins, the records and the tables that this package holds
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def test_every_file_of_matrix_is_pinned_by_a_commit_or_a_release_and_by_a_size_and_a_hash(script):
+    sources = script.MATRIX_SOURCES
+    assert set(sources) == {*script.SHARD_NAMES, script.DRUG_LIST, script.DISEASE_LIST, script.MONARCH_FILE, script.STRUCTURES, script.GROUND_TRUTH_PAGE, script.EVALUATION_PAGE}
+    assert len(script.SHARD_NAMES) == len(script.SHARDS) == 10 and len(set(script.SHARD_NAMES)) == 10 and script.SHARD_NAMES[0] == "train-00000-of-00010.parquet"
+    assert all(url.startswith("https://") and size > 0 and re.fullmatch(r"[0-9a-f]{64}", sha) for url, size, sha in sources.values())
+    assert len({sha for _url, _size, sha in sources.values()}) == len(sources), "no two files are the same file"
+    assert all(sources[name][0] == f"{script.MATRIX_SCORES_URL}/data/scores/{name}" and f"/resolve/{script.MATRIX_SCORES_COMMIT}/" in sources[name][0] for name in script.SHARD_NAMES), "a commit, and not a branch that moves"
+    assert f"/drug-list/resolve/{script.MATRIX_DRUG_LIST_COMMIT}/" in sources[script.DRUG_LIST][0] and f"/disease-list/resolve/{script.MATRIX_DISEASE_LIST_COMMIT}/" in sources[script.DISEASE_LIST][0]
+    assert all(f"/everycure-org/matrix/{script.MATRIX_DOCS_COMMIT}/" in sources[name][0] for name in (script.GROUND_TRUTH_PAGE, script.EVALUATION_PAGE))
+    assert all(re.fullmatch(r"[0-9a-f]{40}", commit) for commit in (script.MATRIX_SCORES_COMMIT, script.MATRIX_DRUG_LIST_COMMIT, script.MATRIX_DISEASE_LIST_COMMIT, script.MATRIX_DOCS_COMMIT))
+    assert "/monarch-kg/2026-11-11/" in sources[script.MONARCH_FILE][0] and "/rel257/" in sources[script.STRUCTURES][0], "a release, and not the latest"
+    assert round(sum(sources[name][1] for name in script.SHARD_NAMES) / 1e9, 2) == 3.65, "the size the script says the shards come to"
+
+
+def test_each_record_of_a_matrix_table_names_the_files_it_was_made_from_by_address_size_and_hash_and_they_are_the_files_the_script_pins(script):
+    by_url = {url: (size, sha) for url, size, sha in script.MATRIX_SOURCES.values()}
+    wanted = {
+        script.MATRIX_GENE_DISEASE_FILE: [script.MONARCH_FILE, script.DISEASE_LIST, *script.SHARD_NAMES],
+        script.MATRIX_DRUG_FILE: [script.DRUG_LIST, script.STRUCTURES],
+        script.MATRIX_SCORE_FILE: [*script.SHARD_NAMES, script.DRUG_LIST, script.DISEASE_LIST, script.EVALUATION_PAGE, script.GROUND_TRUTH_PAGE],
+    }
+    records = {entry["path"]: entry for entry in script.read_records()}
+    for path, names in wanted.items():
+        read = records[path]["origin"]["read"]
+        assert [item["url"] for item in read] == [script.MATRIX_SOURCES[name][0] for name in names], path
+        assert all((item["bytes"], item["sha256"]) == by_url[item["url"]] for item in read), path
+    assert records[script.MATRIX_SCORE_FILE]["origin"]["url"] == script.MATRIX_SCORES_URL == f"{script.HUGGING_FACE}/matrix-scores/resolve/{script.MATRIX_SCORES_COMMIT}", "the dataset at the commit, which every shard is in"
+    assert records[script.MATRIX_DRUG_FILE]["origin"]["url"] == script.MATRIX_SOURCES[script.DRUG_LIST][0] and records[script.MATRIX_GENE_DISEASE_FILE]["origin"]["url"] == script.MONARCH_URL
+    releases = {path: records[path]["origin"]["release"] for path in wanted}
+    assert "2026-11-11" in releases[script.MATRIX_GENE_DISEASE_FILE] and script.MATRIX_DISEASE_LIST_COMMIT[:10] in releases[script.MATRIX_GENE_DISEASE_FILE]
+    assert script.MATRIX_DRUG_LIST_COMMIT[:10] in releases[script.MATRIX_DRUG_FILE] and "ChEBI release 257" in releases[script.MATRIX_DRUG_FILE]
+    assert all(commit[:10] in releases[script.MATRIX_SCORE_FILE] for commit in (script.MATRIX_SCORES_COMMIT, script.MATRIX_DRUG_LIST_COMMIT, script.MATRIX_DISEASE_LIST_COMMIT))
+
+
+def test_the_counts_of_the_records_agree_with_one_another_and_with_the_tables_that_were_written(script):
+    records = {entry["path"]: entry for entry in script.read_records()}
+    claims, entries, scores = (records[path] for path in script.THE_FILES["matrix"])
+    claim_rows, entry_rows, score_rows = (rows_of(paths.INPUTS / path)[1:] for path in script.THE_FILES["matrix"])
+    assert len(claim_rows) == claims["origin"]["answered"] == claims["origin"]["checks"]["pairs of a gene and a disease"] - claims["origin"]["checks"]["of them for a disease with no list of drugs"]
+    assert len(score_rows) == scores["origin"]["answered"]
+    assert len({row[0] for row in entry_rows}) == entries["origin"]["answered"] == entries["origin"]["checks"]["drugs that stand for an entry of a catalogue"]
+    assert entries["origin"]["asked_for"] == entries["origin"]["checks"]["drugs"] == scores["origin"]["checks"]["drugs ranked"], "the drugs that were matched are the drugs that have a place in a list"
+    assert {row[1] for row in claim_rows} == {row[0] for row in score_rows}, "every disease a gene causes has its first drugs, and no other disease has"
+    assert scores["origin"]["asked_for"] == scores["origin"]["checks"]["rows read"] and {row[3] for row in score_rows} <= {row[3] for row in score_rows}
+    assert all(scores["origin"]["checks"][f"the documentation says that {statement}"] == 1 for statement in script.THE_DOCUMENTATION_SAYS)
+
+
+def test_the_tables_that_were_fetched_have_the_columns_and_the_order_the_script_gives_them(script):
+    headers = {script.MATRIX_GENE_DISEASE_FILE: script.MATRIX_GENE_DISEASE_HEADER, script.MATRIX_DRUG_FILE: script.MATRIX_DRUG_HEADER, script.MATRIX_SCORE_FILE: script.MATRIX_SCORE_HEADER}
+    tables = {path: rows_of(paths.INPUTS / path) for path in headers}
+    assert all(table[0] == headers[path] and len(table) > 1_000 for path, table in tables.items())
+    claims, entries, scores = (tables[path][1:] for path in script.THE_FILES["matrix"])
+    universe = script.universe_symbols()
+    assert all(row[0] in universe for row in claims) and [row[:2] for row in claims] == sorted(row[:2] for row in claims) and len({tuple(row[:2]) for row in claims}) == len(claims)
+    assert all(set(row[3].split(";")) <= {"omim", "orphanet", "clingen"} and row[3].split(";") == sorted(set(row[3].split(";"))) and int(row[4]) >= 1 for row in claims)
+    assert [(row[0], row[2], row[3]) for row in entries] == sorted((row[0], row[2], row[3]) for row in entries) and len({tuple(row[:1] + row[2:4]) for row in entries}) == len(entries)
+    assert {row[2] for row in entries} == {script.DRUG_TRACK, script.NUTRIENT_TRACK}
+    assert all(row[4].split("+") == sorted(set(row[4].split("+"))) and set(row[4].split("+")) <= {"chebi", "inchikey", "name"} for row in entries)
+    assert [(row[0], int(row[2])) for row in scores] == sorted((row[0], int(row[2])) for row in scores) and len({(row[0], row[1]) for row in scores}) == len(scores)
+    assert all(1 <= int(row[2]) <= script.FIRST_OF_A_DISEASE and 1 <= int(row[3]) <= int(row[4]) and float(row[5]) > 0 for row in scores), "a place in the first thirty of the disease, and a place in the drug's diseases"
+    records = {entry["path"]: entry for entry in script.read_records()}
+    assert records[script.MATRIX_SCORE_FILE]["origin"]["checks"]["rows that share a score with another row of the same disease"] == 0
+    assert all(float(a[5]) >= float(b[5]) for a, b in zip(scores, scores[1:]) if a[0] == b[0]), "the score never rises as the place rises (two scores that differ in the seventh decimal are written the same: the places were counted before)"
+
+
+def test_the_names_the_script_gives_the_tracks_and_the_sources_are_the_names_of_the_package(script):
+    from rp8 import library, resources
+
+    assert (script.DRUG_TRACK, script.NUTRIENT_TRACK) == (library.DRUG, library.NUTRIENT)
+    assert script.MATRIX_SOURCE_NAME == resources.IN_THE_INPUTS[resources.MATRIX] and script.MONARCH_SOURCE_NAME == resources.IN_THE_INPUTS[resources.MONARCH]
+
+
+def test_the_figures_the_script_quotes_of_matrix_are_the_ones_of_its_records_and_of_its_pins(script):
+    records = {entry["path"]: entry for entry in script.read_records()}
+    claims, entries, scores = (records[path]["origin"] for path in script.THE_FILES["matrix"])
+    doc = " ".join(script.__doc__.split())
+    quoted = [f"{scores['checks']['drugs ranked']:,} drugs", f"{scores['checks']['diseases ranked']:,} diseases", f"{scores['checks']['rows read']:,} scores", f"{claims['asked_for']:,} claims",
+              f"{claims['answered']:,} pairs", f"{entries['answered']:,} of the {entries['asked_for']:,} drugs", f"{scores['answered']:,} rows"]
+    assert all(figure in doc for figure in quoted), [figure for figure in quoted if figure not in doc]
+    sizes = [size for _url, size, _sha in script.MATRIX_SOURCES.values()]
+    assert f"({round(sum(script.MATRIX_SOURCES[name][1] for name in script.SHARD_NAMES) / 1e9, 2)} GB)" in doc and f"({round(sum(sizes) / 1e9, 2)} GB together)" in doc
+    assert "matrix --work FOLDER" in script.__doc__ and "matrix --check" in script.__doc__

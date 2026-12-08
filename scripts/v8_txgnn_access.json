@@ -1,0 +1,53 @@
+{
+  "asked_on": "2026-12-08",
+  "client": "cdg-repurposing-fetch/1.0",
+  "drive_files": [
+    {
+      "answered_by": "accounts.google.com",
+      "asked": "https://drive.google.com/uc?export=download&id=1fxTFkjo2jvmz9k6vesDbCeucQjGRojLj",
+      "content_type": "text/html",
+      "id": "1fxTFkjo2jvmz9k6vesDbCeucQjGRojLj",
+      "kind": "a sign-in page",
+      "status": 200
+    },
+    {
+      "answered_by": "accounts.google.com",
+      "asked": "https://drive.google.com/uc?export=download&id=1BPHKejmUpERhLTY4negB4e6ZLmoE7dwq",
+      "content_type": "text/html",
+      "id": "1BPHKejmUpERhLTY4negB4e6ZLmoE7dwq",
+      "kind": "a sign-in page",
+      "status": 200
+    }
+  ],
+  "readmes": [
+    {
+      "drive_files_linked": [
+        "1fxTFkjo2jvmz9k6vesDbCeucQjGRojLj"
+      ],
+      "file": "README.md",
+      "sha256": "44621650f2f734fdb4778ee473e03f17477b7526f32b4d8b8b36113a5d3d5492",
+      "status": 200
+    },
+    {
+      "drive_files_linked": [
+        "1BPHKejmUpERhLTY4negB4e6ZLmoE7dwq"
+      ],
+      "file": "reproduce/README.md",
+      "sha256": "4733da59dd548c1faa132afef137510aa56c77ab65ffce09bd25359f619a0b79",
+      "status": 200
+    }
+  ],
+  "releases": {
+    "assets": 0,
+    "count": 0,
+    "status": 200
+  },
+  "report_of_others": {
+    "opened": "2026-04-02",
+    "state": "open",
+    "status": 200,
+    "title": "checkpoints reproduce at 0.032 mean AUPRC vs 0.437 published (13.7x gap)",
+    "url": "https://github.com/mims-harvard/TxGNN/issues/29"
+  },
+  "repository": "https://github.com/mims-harvard/TxGNN"
+}
