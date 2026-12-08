@@ -42,19 +42,27 @@
     }
   },
   {
-    "bytes": 574507,
+    "bytes": 573152,
     "kind": "fetched",
     "origin": {
       "answered": 22756,
       "asked_for": 44406,
+      "checks": {
+        "rows the Alliance labels the other way round": 0,
+        "rows the Alliance labels with the rescued gene first": 33046,
+        "rows whose two labels disagree": 0,
+        "rows with no label": 11360
+      },
       "read": [
         {
           "bytes": 37306783,
+          "generated": "2026-12-07 15:07",
           "sha256": "30017e6fe4635dcd053698a559171dedbbbfc19413545220ff96ffefe20bcfa4",
           "url": "https://download.alliancegenome.org/9.3.0/INTERACTION-GEN/COMBINED/INTERACTION-GEN_COMBINED_11.tsv.gz"
         },
         {
           "bytes": 15302140,
+          "generated": "2026-04-05 03:33",
           "sha256": "977ad252878d25a6cf486a9054448feff0e308e83e2fe5d6e8b6ec31c45491d4",
           "url": "https://download.alliancegenome.org/9.0.0/ORTHOLOGY-ALLIANCE/COMBINED/ORTHOLOGY-ALLIANCE_COMBINED_13.tsv.gz"
         }
@@ -66,7 +74,7 @@
     },
     "path": "networks/genetic_rescue.csv.gz",
     "role": "which human genes rescue the defect of which, as the model organisms (yeast, fly, worm and others) and human cells show it, mapped to human orthologs, with the kind of rescue and the publications, so that the genetic-rescue method can offer a drug that acts on a gene that rescues a disease gene",
-    "sha256": "5ab1dc8be8b6865458c270e77a9ebea52834fb63130262ba19f3ec75d6cee2fb",
+    "sha256": "aeacb78aff17d977c9536b1435ee83cdfd891051fa74ff2ab63c7af41322897f",
     "upstream": {
       "record": "scripts/fetch_v8_inputs.py",
       "release": "Alliance of Genome Resources 9.3.0 (genetic interactions) and 9.0.0 (orthology)",

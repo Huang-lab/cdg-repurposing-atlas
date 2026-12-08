@@ -10,6 +10,7 @@ the variant, gets nothing here, as in `suppressor`.
 
 **Direction is judged where the experiment says what it did, and not otherwise.** A synthetic rescue is a loss of the second gene, so the drug that is wanted lowers or blocks its protein. A dosage rescue is a gain,
 so the drug raises or props up the protein. A phenotypic or genetic suppression does not say which, so a drug that acts on the protein either way is offered, as the last grade, and says that the direction is not judged.
+That is only where nothing else says: when another finding of the same two genes says what was done, a finding that does not say is not used, because it would offer the drug that works against it.
 A drug that is recorded as acting on the gene's own protein the wrong way round (lowering a protein that is already lost) is not offered, because it would make the disease worse.
 
 **A finding about a family is not a finding about a gene.** A yeast gene can be the ortholog of two human genes or of sixty, and a finding about it is a finding about all of them: the table says how many human pairs
@@ -27,7 +28,7 @@ The strongest thirty leads of each grade are kept for a gene, by how many public
 | --- | --- |
 | `G1` | acts, the way the experiment needs, on a gene that rescued this one, in a finding that made one or two human pairs |
 | `G2` | the same, in a finding that made three or four human pairs, so which pair did it is less certain |
-| `G3` | acts on a gene that suppressed this one's defect, where the record does not say whether the gene was lost or added: the direction is not judged |
+| `G3` | acts on a gene that suppressed this one's defect, where no finding of the two genes says whether the gene was lost or added: the direction is not judged |
 """
 from __future__ import annotations
 
@@ -40,17 +41,6 @@ METHOD = "rescue"
 # This method says something about genes of every disease, not only about the 198, so it can be put to the benchmark.
 CAN_BE_TESTED = True
 INPUT_RESOURCES = (resources.CHEMBL, resources.ALLIANCE, resources.UNIPROT)
-LEARNED_ON = ("nothing: no parameter was fitted; the direction of each gene was read from UniProt, the action of each drug from ChEMBL, and the findings from the genetic interactions "
-              "that the Alliance of Genome Resources curates, with the two thresholds below, which were set by reasoning about families of genes and not by any answer list")
-
-GRADES = ("G1", "G2", "G3")
-MEANING = {
-    "G1": "acts, the way a model-organism experiment needs, on a gene that rescued this one, in a finding that made one or two human pairs",
-    "G2": "the same, in a finding that made three or four human pairs, so which pair did it is less certain",
-    "G3": "acts on a gene that suppressed this one's defect in a model organism, where the record does not say whether it was lost or added; the direction is not judged",
-}
-CANNOT = ("this rests on a mutant or a deletion in yeast, flies, worms or cell lines, which is not the patient's disease; most findings are one publication, "
-          "the finding rarely says how much the suppressing gene's activity was changed, and a drug that acts on a protein in a cell type or at a dose that is not the one the disease needs does nothing")
 
 # A finding that made at most this many human pairs is about a gene and not much of a family (one gene on one side and two on the other, or two of each is the next step).
 SMALL_FAMILY = 2
@@ -60,6 +50,22 @@ LARGEST_FAMILY = 4
 MOST_RESCUED = 30
 # The most leads kept for one gene in one grade.
 MOST_PER_GRADE = 30
+# The fifth value is the one of the table, which `scripts/fetch_v8_inputs.py` applies when it maps a gene of another species to the human genes it is an ortholog of (`LEAST_METHODS`): three.
+LEARNED_ON = (
+    "nothing: no parameter was fitted; the direction of each gene was read from UniProt, the action of each drug from ChEMBL and the findings from the genetic interactions that the Alliance of Genome Resources "
+    "curates. Five values were set by reasoning about families of genes and not by any answer list: an ortholog call counts when at least three methods made it, a finding that made at most "
+    f"{SMALL_FAMILY} pairs of human genes is about a gene and one that made more than {LARGEST_FAMILY} is about a family and is not used, a gene that rescues more than {MOST_RESCUED} genes is a general helper "
+    f"and is not used, and at most {MOST_PER_GRADE} leads are kept for a gene in a grade"
+)
+
+GRADES = ("G1", "G2", "G3")
+MEANING = {
+    "G1": "acts, the way a model-organism experiment needs, on a gene that rescued this one, in a finding that made one or two human pairs",
+    "G2": "the same, in a finding that made three or four human pairs, so which pair did it is less certain",
+    "G3": "acts on a gene that suppressed this one's defect in a model organism, where no finding of the two genes says whether it was lost or added; the direction is not judged",
+}
+CANNOT = ("this rests on a mutant or a deletion in yeast, flies, worms or cell lines, which is not the patient's disease; most findings are one publication, "
+          "the finding rarely says how much the suppressing gene's activity was changed, and a drug that acts on a protein in a cell type or at a dose that is not the one the disease needs does nothing")
 
 
 def _what_happened(finding: rescue.Finding, gene: str) -> str:
@@ -96,9 +102,12 @@ def for_gene(gene: str) -> list[Candidate]:
     # A drug recorded as acting on the gene's own protein the wrong way round would make a loss worse, so it is not offered through another gene either.
     worse = {r.item for r in records.get(gene, ()) if r.lowers}
     rescues = rescue.rescued_by_each(LARGEST_FAMILY)
+    accepted = [f for f in rescue.findings().get(gene, ()) if f.fan_out <= LARGEST_FAMILY and rescues.get(f.suppressor, 0) <= MOST_RESCUED]
+    # Where a finding of the same two genes says what was done, a finding that does not say adds nothing but the drug that works against it.
+    said = {f.suppressor for f in accepted if f.done != rescue.NOT_SAID}
     found: dict[str, Candidate] = {}
-    for finding in rescue.findings().get(gene, ()):
-        if finding.fan_out > LARGEST_FAMILY or rescues.get(finding.suppressor, 0) > MOST_RESCUED:
+    for finding in accepted:
+        if finding.done == rescue.NOT_SAID and finding.suppressor in said:
             continue
         grade = "G3" if finding.done == rescue.NOT_SAID else ("G1" if finding.fan_out <= SMALL_FAMILY else "G2")
         for record in records.get(finding.suppressor, ()):

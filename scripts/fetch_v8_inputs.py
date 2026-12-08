@@ -14,13 +14,18 @@ Nothing is computed here and no chemistry library is used: the keys are PubChem'
 **rescue**: what the model organisms say about which gene rescues which, for the genetic-rescue method. The Alliance of Genome Resources publishes the genetic interactions that BioGRID, FlyBase and WormBase
 curate, and the orthologs between the species, in two files. Every row that says one gene suppresses or rescues the defect of another is read, both genes are mapped to the human genes they are orthologs of,
 and one row is written for each (rescued human gene, suppressing human gene, kind of rescue, species) with how many publications say so, and how many human pairs the same finding made at the least (`fan_out`).
-Which gene is the one rescued is the convention of the sources: the first interactor of a row, the bait, is the gene whose defect is rescued, and the second, the hit, is the gene that rescues it. Canto, the curation
-tool of PomBase, words the relation between the bait and the hit as "synthetically rescued by", "rescued by overexpression of" and "rescued by" (for synthetic rescue, dosage rescue and phenotypic suppression),
-and BioGRID defines each of these kinds as one gene rescuing the defect of another. A check of FlyBase and WormBase agrees: of their 14,659 rows that say suppression, 14 have a gene with a name that starts `sup-` or `Su(`
-(`sup-9`, say), and it is the second interactor in all 14.
-Only the ortholog calls that at least three of the methods that call orthologs agreed on are used, or that all of them agreed on where fewer than three could make the call (`LEAST_METHODS`): a call that one or two
-methods of ten made is mostly a paralog, and it would have counted as a human gene that rescues another. Nothing is scored or filtered by what a gene is a target of: that is for the method. The two files are large and are kept in a
-work folder, not in the repository; their sizes and hashes are in the record.
+**Which gene is the one rescued** is read from the Alliance's own labels where it gives them: every row of its file can name the first interactor "suppressed gene" and the second "suppressor gene", and of the 44,406 rows
+that say rescue or suppression, 33,046 do (every row of FlyBase, nearly all of WormBase and most of BioGRID's), and in all 33,046 the suppressed gene is the first. A row that named them the other way round would be read
+the other way round, and a row whose two labels disagree is left out; both are counted in the record, and neither happens in this release. The rows with no label (all of BioGRID's synthetic rescue, and a few of
+WormBase's) follow the convention of their source: the first interactor, the bait, is the gene whose defect is rescued, and the second, the hit, is the gene that rescues it. Canto, the curation tool of PomBase, which
+follows BioGRID's conventions, words the relation between the bait and the hit as "synthetically rescued by", "rescued by overexpression of" and "rescued by" (for synthetic rescue, dosage rescue and phenotypic
+suppression). PomBase is cited for what the words mean and nothing of it is read: the Alliance's files do not carry S. pombe, and a row of a species that this script does not name stops the run.
+Only the ortholog calls that at least three of the methods that call orthologs agreed on are used, or that all of them agreed on where fewer than three could make the call (`LEAST_METHODS`). The file is the Alliance's
+stringent set, which also keeps the best match of a gene when one or two methods made the call; that is mostly a paralog, and it would have counted as a human gene that rescues another.
+**What a finding made.** A gene of a species can stand for several human genes (a family), so a row of the file can make several pairs. `fan_out` is how many pairs it made, not counting a gene paired with itself,
+and where several rows make the same pair, the finding is the narrowest of them: only the rows that made the fewest pairs are counted, with their publications, so that a family finding is not borrowed to
+make a finding about one gene look better supported. Nothing is scored or filtered by what a gene is a target of: that is for the method. The two files are large and are kept in a
+work folder, not in the repository; their sizes and hashes are in the record, and each file says which release it is and when it was made, which is checked and recorded before anything is read.
 
 usage, from the repository root:
     python3 -I scripts/fetch_v8_inputs.py structures                fetch, write the two files and their records
@@ -77,11 +82,19 @@ RESCUE_TERMS = {
     "MI:2379": "genetic suppression", "MI:1290": "genetic suppression", "MI:1291": "genetic suppression", "MI:1292": "genetic suppression", "MI:1294": "genetic suppression", "MI:2390": "genetic suppression",
 }
 RESCUE_SOURCES = ("biogrid", "flybase", "wormbase")
+# What the Alliance can call the interactors of a genetic interaction in its columns of experimental roles: the gene whose defect was suppressed, and the gene that suppressed it.
+SUPPRESSED_GENE, SUPPRESSOR_GENE = "MI:0582", "MI:0581"
 HUMAN_TAXON = "NCBITaxon:9606"
+# The species of the Alliance's two files (each file lists them in its header), by taxon. A row of a species that is not here stops the run, so that no source is left out without a word.
 ORGANISMS = {
     "9606": "Homo sapiens", "559292": "Saccharomyces cerevisiae", "10090": "Mus musculus", "7227": "Drosophila melanogaster", "6239": "Caenorhabditis elegans",
     "7955": "Danio rerio", "10116": "Rattus norvegicus", "8355": "Xenopus laevis", "8364": "Xenopus tropicalis",
 }
+# What the counts of a run are called, in the order they are said: how the rows were read, and what the Alliance's labels said of them.
+COUNTED = ("rows read", "between two species", "rows that stand for human genes",
+           "rows the Alliance labels with the rescued gene first", "rows the Alliance labels the other way round", "rows whose two labels disagree", "rows with no label")
+# The counts that are evidence of which way round the genes of a row are, which the record keeps.
+THE_LABELS = COUNTED[3:]
 # What a source calls a gene in the column of identifiers, which the orthology file names with a prefix of its own.
 ORTHOLOGY_PREFIX = {"flybase": "FB", "wormbase": "WB"}
 THE_FILES = {"structures": (CATALOGUE_FILE, METABOLITE_FILE), "rescue": (RESCUE_FILE,)}
@@ -174,11 +187,14 @@ def fetch_metabolites(session: requests.Session, cids: list[str]) -> list[list[s
 
 
 def record_of(path: str, data: bytes, role: str, url: str, today: str, asked: int, found: int,
-              source: str = "PubChem, 2D structure keys", release: str = PUBCHEM_RELEASE, read: list[dict] | None = None) -> dict:
-    """What the manifest of the inputs keeps about one fetched file. `read` lists the files of the source that a derived table was made from, each with its address, size and hash."""
+              source: str = "PubChem, 2D structure keys", release: str = PUBCHEM_RELEASE, read: list[dict] | None = None, checks: dict[str, int] | None = None) -> dict:
+    """What the manifest of the inputs keeps about one fetched file. `read` lists the files of the source that a derived table was made from, each with its address, size and hash,
+    and `checks` what was counted in them that a reader would want to see before trusting the table."""
     origin = {"url": url, "retrieved": today, "release": release, "asked_for": asked, "answered": found, "script": "scripts/fetch_v8_inputs.py"}
     if read:
         origin["read"] = read
+    if checks:
+        origin["checks"] = checks
     return {
         "path": path,
         "kind": "fetched",
@@ -299,75 +315,126 @@ def publication_of(field: str) -> tuple[str, str]:
     return (pubmed or (ids[0] if ids else "")), pubmed
 
 
+def role_of(field: str) -> str:
+    """The term in a column of experimental roles, or nothing where the Alliance gives none."""
+    match = re.search(r'"(MI:\d+)"', field)
+    return match.group(1) if match else ""
+
+
+def which_way_round(fields: list[str]) -> str:
+    """How the Alliance labels the two interactors of a row, in its two columns of experimental roles: `first` when the first is the suppressed gene and the second the suppressor (the way the
+    sources define bait and hit), `second` when it is the other way round, `disagree` when the labels contradict each other, and `none` when neither is labelled. One label is enough."""
+    first, second = role_of(fields[18]), role_of(fields[19])
+    as_defined = first == SUPPRESSED_GENE or second == SUPPRESSOR_GENE
+    other_way = first == SUPPRESSOR_GENE or second == SUPPRESSED_GENE
+    return "disagree" if as_defined and other_way else "first" if as_defined else "second" if other_way else "none"
+
+
 def rescue_pairs(lines, orthologs, universe: frozenset[str]) -> tuple[list[list[str]], dict[str, int]]:
     """One row for each (rescued human gene, suppressing human gene, kind of rescue, species), and what was read.
 
     Only a row between two genes of one species is read, and only one that both of whose genes stand for a human gene of this package. A gene that stands for several human genes (a family that one gene of
-    a yeast or a fly is the ortholog of) gives a pair for each, and the table says which gene of the species each came from and, in `fan_out`, how many pairs the finding made at the least: 1 is one gene of
-    the species on each side standing for one human gene each, and 60 is a yeast histone standing for sixty, which says that the family and not the gene did it.
+    a yeast or a fly is the ortholog of) gives a pair for each, and the table says which gene of the species each came from and, in `fan_out`, how many pairs the row made: 1 is one gene of the species
+    on each side standing for one human gene each, and 60 is a yeast histone standing for sixty, which says that the family and not the gene did it. A gene is not paired with itself, and the pair a
+    gene would make with itself is not counted. Where several rows make the same pair, the finding is the narrowest of them: the rows that made more pairs say less about this one, so they are
+    not counted, and neither are their publications.
+
+    The first interactor of a row is the gene that was rescued, unless the Alliance labels the interactors the other way round, which is then followed. A row of a species that is not in `ORGANISMS` stops
+    the run. The counts say what was read and what the labels said, and are all of `COUNTED`.
     """
     pairs: dict[tuple[str, str, str, str], dict] = {}
     counts: collections.Counter = collections.Counter()
+    counted_as = dict(zip(("first", "second", "disagree", "none"), THE_LABELS))
     for line in lines:
         if line.startswith("#"):
             continue
         fields = line.rstrip("\n").split("\t")
-        fields += ["-"] * (14 - len(fields))
+        fields += ["-"] * (20 - len(fields))
         term = re.search(r'"(MI:\d+)"', fields[11])
         if not term or term.group(1) not in RESCUE_TERMS or not any(source in fields[12] for source in RESCUE_SOURCES):
             continue
-        one, other = re.match(r"taxid:(\d+)", fields[9]), re.match(r"taxid:(\d+)", fields[10])
         counts["rows read"] += 1
+        way = which_way_round(fields)
+        counts[counted_as[way]] += 1
+        if way == "disagree":
+            continue
+        if way == "second":
+            for left, right in ((0, 1), (2, 3), (4, 5), (9, 10)):
+                fields[left], fields[right] = fields[right], fields[left]
+        one, other = re.match(r"taxid:(\d+)", fields[9]), re.match(r"taxid:(\d+)", fields[10])
         if not one or not other or one.group(1) != other.group(1):
             counts["between two species"] += 1
             continue
         taxon, kind = one.group(1), RESCUE_TERMS[term.group(1)]
+        if taxon not in ORGANISMS:
+            raise SystemExit(f"a row of the genetic interactions file is between genes of taxon {taxon}, which this script does not name: say which species it is in ORGANISMS, "
+                             f"and whether the orthology file covers it, before anything of it is read or left out")
         rescued, rescued_called = human_genes_of(taxon, fields[0], fields[2], fields[4], orthologs, universe)
         suppressors, suppressor_called = human_genes_of(taxon, fields[1], fields[3], fields[5], orthologs, universe)
         publication, pubmed = publication_of(fields[8])
-        made_one = False
-        fan_out = len(rescued) * len(suppressors)
-        for gene in sorted(rescued):
-            for suppressor in sorted(suppressors):
-                if gene == suppressor:
-                    continue
-                found = pairs.setdefault((gene, suppressor, kind, ORGANISMS.get(taxon, f"taxon {taxon}")),
-                                         {"publications": set(), "pmids": set(), "rows": 0, "rescued": set(), "suppressor": set(), "fan_out": fan_out})
-                found["rows"] += 1
-                found["fan_out"] = min(found["fan_out"], fan_out)
-                found["rescued"].add(rescued_called)
-                found["suppressor"].add(suppressor_called)
-                if publication:
-                    found["publications"].add(publication)
-                if pubmed:
-                    found["pmids"].add(pubmed)
-                made_one = True
-        counts["rows that stand for human genes"] += made_one
+        made = [(gene, suppressor) for gene in sorted(rescued) for suppressor in sorted(suppressors) if gene != suppressor]
+        for gene, suppressor in made:
+            key = (gene, suppressor, kind, ORGANISMS[taxon])
+            found = pairs.get(key)
+            if found is None or len(made) < found["fan_out"]:
+                found = pairs[key] = {"publications": set(), "pmids": set(), "rows": 0, "rescued": set(), "suppressor": set(), "fan_out": len(made)}
+            if len(made) > found["fan_out"]:
+                continue
+            found["rows"] += 1
+            found["rescued"].add(rescued_called)
+            found["suppressor"].add(suppressor_called)
+            if publication:
+                found["publications"].add(publication)
+            if pubmed:
+                found["pmids"].add(pubmed)
+        counts["rows that stand for human genes"] += bool(made)
     rows = [[gene, suppressor, kind, organism, "/".join(sorted(found["rescued"])[:3]), "/".join(sorted(found["suppressor"])[:3]), str(len(found["publications"])),
              ";".join(sorted(found["pmids"], key=int)[:3]), str(found["rows"]), str(found["fan_out"])]
             for (gene, suppressor, kind, organism), found in sorted(pairs.items())]
-    return rows, {key: counts[key] for key in ("rows read", "between two species", "rows that stand for human genes")}
+    return rows, {key: counts[key] for key in COUNTED}
 
 
 def download(session: requests.Session, url: str, target: Path) -> dict:
-    """The file at an address, kept in the work folder (and used from there if it is already there), with its size and its hash."""
+    """The file at an address, kept in the work folder (and used from there if it is already there), with its size and its hash.
+
+    A service that refuses, a connection that drops and a body that stops half-way are all asked again, up to six times; `requests` raises an `OSError` for the last two. A half-fetched file is never
+    kept: the file is written under another name and renamed when it is whole.
+    """
     if not target.is_file() or target.stat().st_size == 0:
         part = target.with_name(target.name + ".part")
         answered = None
         for attempt in range(6):
-            with session.get(url, stream=True, timeout=600) as response:
-                answered = response.status_code
-                if answered == 200:
-                    with open(part, "wb") as out:
-                        for chunk in response.iter_content(1 << 20):
-                            out.write(chunk)
-                    part.replace(target)
-                    break
+            try:
+                with session.get(url, stream=True, timeout=600) as response:
+                    answered = response.status_code
+                    if answered == 200:
+                        with open(part, "wb") as out:
+                            for chunk in response.iter_content(1 << 20):
+                                out.write(chunk)
+                        part.replace(target)
+                        break
+            except OSError as trouble:
+                answered = type(trouble).__name__
             time.sleep(3 + 4 * attempt)
         else:
+            part.unlink(missing_ok=True)
             raise SystemExit(f"{url}: could not be fetched, the last answer was {answered}")
     data = target.read_bytes()
     return {"url": url, "bytes": len(data), "sha256": sha256_bytes(data)}
+
+
+def declared_by(path: Path) -> dict[str, str]:
+    """What a file of the Alliance says of itself in the comments at the head of the file: the release it is (`release`) and when it was made (`generated`, UTC).
+    A key is not there where the file does not say."""
+    said: dict[str, str] = {}
+    with gzip.open(path, "rt", encoding="utf-8") as handle:
+        for line in handle:
+            if not line.startswith("#"):
+                break
+            match = re.match(r"#\s*(Alliance Database Version|(?:Date file|File) generated \(UTC\)):\s*(.+?)\s*$", line)
+            if match:
+                said["release" if match.group(1).startswith("Alliance") else "generated"] = match.group(2)
+    return said
 
 
 def rescue(work: Path) -> int:
@@ -378,12 +445,21 @@ def rescue(work: Path) -> int:
     session.headers["User-Agent"] = CLIENT
     work.mkdir(parents=True, exist_ok=True)
     genetic_url, orthology_url = f"{ALLIANCE}/{GENETIC_PATH}", f"{ALLIANCE}/{ORTHOLOGY_PATH}"
-    read = [download(session, url, work / Path(path).name) for url, path in ((genetic_url, GENETIC_PATH), (orthology_url, ORTHOLOGY_PATH))]
+    read = []
+    for url, path in ((genetic_url, GENETIC_PATH), (orthology_url, ORTHOLOGY_PATH)):
+        file = work / Path(path).name
+        got = download(session, url, file)
+        declared = declared_by(file)
+        if declared.get("release") != path.split("/")[0]:
+            raise SystemExit(f"{file} says it is release {declared.get('release') or 'nothing'}, and {url} is release {path.split('/')[0]}: "
+                             f"it is not the file that address gives, so nothing was read; remove it and run again")
+        read.append({**got, "generated": declared["generated"]} if "generated" in declared else got)
     with gzip.open(work / Path(ORTHOLOGY_PATH).name, "rt", encoding="utf-8") as handle:
         orthologs = read_orthologs(handle)
     with gzip.open(work / Path(GENETIC_PATH).name, "rt", encoding="utf-8") as handle:
         rows, counts = rescue_pairs(handle, orthologs, universe_symbols())
     print(f"read {counts['rows read']:,} rows that say one gene rescues or suppresses another; {counts['rows that stand for human genes']:,} stand for human genes; {len(rows):,} pairs written", flush=True)
+    print("what the Alliance's labels say of them: " + "; ".join(f"{name}: {counts[name]:,}" for name in THE_LABELS), flush=True)
     data = table(RESCUE_HEADER, rows)
     target = INPUTS / RESCUE_FILE
     target.parent.mkdir(parents=True, exist_ok=True)
@@ -391,7 +467,7 @@ def rescue(work: Path) -> int:
     role = ("which human genes rescue the defect of which, as the model organisms (yeast, fly, worm and others) and human cells show it, mapped to human orthologs, with the kind of rescue and the publications, "
             "so that the genetic-rescue method can offer a drug that acts on a gene that rescues a disease gene")
     record = record_of(RESCUE_FILE, data, role, genetic_url, today, counts["rows read"], counts["rows that stand for human genes"],
-                       source="Alliance of Genome Resources, genetic interactions and orthology", release=ALLIANCE_RELEASE, read=read)
+                       source="Alliance of Genome Resources, genetic interactions and orthology", release=ALLIANCE_RELEASE, read=read, checks={name: counts[name] for name in THE_LABELS})
     others = [entry for entry in read_records() if entry["path"] != RESCUE_FILE]
     RECORDS.write_text(json.dumps(sorted(others + [record], key=lambda entry: entry["path"]), indent=2, sort_keys=True, ensure_ascii=True) + "\n", encoding="utf-8")
     print(f"wrote inputs/{RESCUE_FILE}: {len(data):,} bytes; recorded in scripts/{RECORDS.name}; now run: python3 -I scripts/vendor_v8_inputs.py")

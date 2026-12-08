@@ -100,6 +100,43 @@ def test_a_suppression_that_does_not_say_gets_the_drug_either_way_as_the_last_gr
     assert graded() == {world.letters["A"]: "G3", world.letters["B"]: "G3"}
 
 
+@pytest.mark.parametrize("said, other_kind", [
+    ("synthetic rescue", "phenotypic suppression"),
+    ("dosage rescue", "genetic suppression"),
+])
+def test_a_suppression_that_does_not_say_is_not_used_where_another_finding_of_the_same_two_genes_says_what_was_done(world, said, other_kind):
+    """The activator would work against a loss that rescued, and the inhibitor against a gain that rescued: the finding that does not say would offer exactly the drug that the one that does
+    say argues against, as the last grade and beside the drug that fits."""
+    fits = world.letters["A"] if said == "synthetic rescue" else world.letters["B"]
+    world.add(finding("GENE", "SUPP", kind=said))
+    world.add(finding("GENE", "SUPP", kind=other_kind, organism="Drosophila melanogaster"))
+    assert graded() == {fits: "G1"}
+
+
+def test_a_finding_about_a_family_does_not_say_for_the_pair_and_the_suppression_that_does_not_say_is_used(world):
+    a, b = world.letters["A"], world.letters["B"]
+    world.add(finding("GENE", "SUPP", kind="synthetic rescue", fan_out=5))              # a family: not used, so it says nothing about this pair
+    world.add(finding("GENE", "SUPP", kind="phenotypic suppression"))
+    assert graded() == {a: "G3", b: "G3"}
+
+
+def test_the_finding_that_says_must_be_of_the_same_two_genes_to_take_the_place_of_the_one_that_does_not(world):
+    a, b = world.letters["A"], world.letters["B"]
+    world.add(finding("GENE", "SUPP", kind="phenotypic suppression"))
+    world.add(finding("ELSE", "SUPP", kind="synthetic rescue"))                          # SUPP rescued another gene by a loss
+    world.drug("OTHER", a, "INHIBITOR")
+    world.add(finding("GENE", "OTHER", kind="synthetic rescue"))                         # and another suppressor rescued this one by a loss
+    assert graded() == {a: "G1", b: "G3"}, "neither takes the place of the suppression of GENE by SUPP: the first is about another gene and the second about another suppressor"
+
+
+def test_a_pair_that_was_a_loss_in_one_study_and_a_gain_in_another_offers_the_drug_either_way_at_the_grade_of_each_finding(world):
+    a, b = world.letters["A"], world.letters["B"]
+    world.add(finding("GENE", "SUPP", kind="synthetic rescue", fan_out=1))
+    world.add(finding("GENE", "SUPP", kind="dosage rescue", fan_out=3))
+    world.add(finding("GENE", "SUPP", kind="phenotypic suppression"))
+    assert graded() == {a: "G1", b: "G2"}, "the loss gives the inhibitor, the gain the activator, and the finding that does not say adds nothing"
+
+
 def test_a_drug_with_an_action_that_has_no_direction_is_not_a_lead_for_any_kind(world):
     world.drug("SUPP", world.letters["C"], "MODULATOR")
     for kind in ("synthetic rescue", "dosage rescue", "phenotypic suppression"):
@@ -125,9 +162,11 @@ def test_a_drug_that_works_the_wrong_way_on_the_genes_own_protein_is_not_offered
     world.drug("GENE", a, "INHIBITOR")           # lowers a protein that is already lost: it would make the disease worse
     world.drug("GENE", b, "ACTIVATOR")           # raises it: nothing wrong with that
     world.drug("SUPP", c, "INHIBITOR")
+    world.drug("OTHER", a, "INHIBITOR")
+    world.drug("OTHER", b, "ACTIVATOR")
     world.add(finding("GENE", "SUPP", kind="synthetic rescue"))
-    world.add(finding("GENE", "SUPP", kind="phenotypic suppression"))
-    assert graded() == {c: "G1", b: "G3"}
+    world.add(finding("GENE", "OTHER", kind="phenotypic suppression"))
+    assert graded() == {c: "G1", b: "G3"}, "the inhibitor that is wrong for the gene is offered through neither, and the activator is offered where the direction is not judged"
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -168,11 +207,14 @@ def test_the_findings_about_families_are_not_counted_when_deciding_whether_a_gen
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 
 def test_a_drug_found_in_two_ways_is_one_lead_at_the_better_grade(world):
-    world.add(finding("GENE", "SUPP", kind="phenotypic suppression"))
-    world.add(finding("GENE", "SUPP", kind="synthetic rescue", fan_out=3))
-    world.add(finding("GENE", "SUPP", kind="synthetic rescue", organism="Drosophila melanogaster", fan_out=1))
-    assert graded() == {world.letters["A"]: "G1", world.letters["B"]: "G3"}
-    assert len(engine.for_gene("GENE")) == 2
+    a = world.letters["A"]
+    world.drug("OTHER", a, "INHIBITOR")
+    world.add(finding("GENE", "OTHER", kind="phenotypic suppression"))                   # the drug acts on another gene that suppressed it, where the direction is not said: G3
+    world.add(finding("GENE", "SUPP", kind="synthetic rescue", fan_out=3))               # and on this one that was lost: G2 in one species
+    assert {c.item: (c.grade, c.via) for c in engine.for_gene("GENE") if c.item == a} == {a: ("G2", "SUPP")}
+    world.add(finding("GENE", "SUPP", kind="synthetic rescue", organism="Drosophila melanogaster", fan_out=1))    # and G1 in another
+    assert {c.item: (c.grade, c.via) for c in engine.for_gene("GENE") if c.item == a} == {a: ("G1", "SUPP")}
+    assert len([c for c in engine.for_gene("GENE") if c.item == a]) == 1
 
 
 def drugs_of_their_own(world, *suppressors: str) -> dict[str, str]:
@@ -317,6 +359,15 @@ def test_the_method_declares_its_grades_where_its_inputs_come_from_and_that_it_c
     assert engine.LEARNED_ON.startswith("nothing") and engine.CANNOT
 
 
+def test_the_method_says_all_the_values_it_was_given_and_they_are_the_ones_the_module_holds():
+    said = engine.LEARNED_ON
+    assert said.count("Five values were set") == 1 and "not by any answer list" in said
+    for phrase in (f"at most {engine.SMALL_FAMILY} pairs of human genes", f"more than {engine.LARGEST_FAMILY} is about a family", f"rescues more than {engine.MOST_RESCUED} genes",
+                   f"at most {engine.MOST_PER_GRADE} leads", "at least three methods made it"):
+        assert phrase in said, phrase
+    assert (engine.SMALL_FAMILY, engine.LARGEST_FAMILY, engine.MOST_RESCUED, engine.MOST_PER_GRADE) == (2, 4, 30, 30)
+
+
 def test_a_gene_is_reached_when_it_has_a_lead_and_not_when_its_only_drugs_push_it_the_wrong_way(world):
     a = world.letters["A"]
     world.add(finding("GENE", "SUPP", kind="synthetic rescue"))
@@ -358,9 +409,11 @@ def test_every_lead_on_the_real_data_is_what_a_second_reading_of_the_rules_says_
         if directions.get(gene) != "LoF":
             return {}
         worse = {r.item for r in records.get(gene, ()) if r.lowers}
-        for row in rows_of.get(gene, ()):
+        usable = [row for row in rows_of.get(gene, ()) if int(row["fan_out"]) <= 4 and len(rescued_by[row["suppressor_gene"]]) <= 30]
+        said = {row["suppressor_gene"] for row in usable if row["kind"] in ("synthetic rescue", "dosage rescue")}
+        for row in usable:
             fan_out, kind, suppressor = int(row["fan_out"]), row["kind"], row["suppressor_gene"]
-            if fan_out > 4 or len(rescued_by[suppressor]) > 30:
+            if kind in ("phenotypic suppression", "genetic suppression") and suppressor in said:
                 continue
             for record in records.get(suppressor, ()):
                 if record.item in worse or (kind == "synthetic rescue" and not record.lowers) or (kind == "dosage rescue" and not record.raises):

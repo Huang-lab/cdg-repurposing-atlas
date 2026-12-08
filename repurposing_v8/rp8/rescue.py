@@ -13,7 +13,8 @@ that FlyBase and WormBase name for suppressing.
 gain: more of the second gene makes it better. A **phenotypic suppression** and a **genetic suppression** do not say, and the method does not guess.
 
 **A finding about a family is not a finding about a gene.** One yeast gene may be the ortholog of two human genes, of five, or of sixty (the histones), and a finding about it is then a finding about all of them. The
-table says, in `fan_out`, how many human pairs a finding made at the least: 1 is one gene of the species on each side standing for one human gene each. A method that reads the table must say how much of that it accepts.
+table says, in `fan_out`, how many human pairs a finding made: 1 is one gene of the species on each side standing for one human gene each, and a gene is never paired with itself. Where several rows of the source make the same
+pair, the finding is the narrowest of them, and its publications and rows are those of the rows that made the fewest pairs. A method that reads the table must say how much of a family it accepts.
 
 **A gene that rescues many genes says nothing about any one.** A suppressor that is recorded as rescuing dozens of different genes is a general helper (a chaperone, a regulator of growth, a gene that keeps a cell alive
 under any stress) and its link to any one gene is a fact about helpers. `rescued_by_each` counts, for each suppressor, how many different genes it rescues in findings the method accepts, which is what the hub test reads.
@@ -52,7 +53,7 @@ class Finding:
     publications: int
     pmids: tuple[str, ...]       # up to three PubMed numbers, the smallest first
     rows: int
-    fan_out: int                 # how many human pairs the finding made at the least
+    fan_out: int                 # how many human pairs the finding made, at the least of the rows that make it
 
     @property
     def done(self) -> str:
