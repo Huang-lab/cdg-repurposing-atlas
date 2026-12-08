@@ -69,6 +69,9 @@ No figure anywhere in this package depends on it.
 
 The next release writes the work folder by name instead of by path, and this file goes with it.
 
+On 7 December 2026 the repository's hygiene check was given an exemption for this one file, in `.hygieneignore`, with the reason written beside it, so that the check passes for every other file and fails on any new one.
+The file itself is unchanged and still hashes the same.
+
 ## 5. Most of what is proposed comes from the weakest method
 
 Of the leads for the 198 CDG genes, more than nine in ten come from the method that raises the amount of a gene in cancer cell lines.

@@ -16,3 +16,8 @@ repurposing_v3/benchmark/stack_v2/N1_nutr_primary/scores_long.csv.gz
 repurposing_v3/benchmark/stack_v2/N2_nutr_dev_plus_A/scores_long.csv.gz
 repurposing_v3/benchmark/stack_v2/N3_nutr_with_metabolic/scores_long.csv.gz
 repurposing_v3/benchmark/release/nutr_release/scores_long.csv.gz
+
+# Version 7's engine coverage record holds the absolute path of the work folder of the machine that built it (defect 4 of repurposing_v7/KNOWN_DEFECTS.md).
+# The freeze record names the file and its writers refuse to change it, so it cannot be corrected without taking the score a second time, which the one-score rule forbids.
+# Nothing reads it and no figure depends on it. Version 8 writes its work folder by name, so no later file needs an entry like this one.
+repurposing_v7/outputs/engines/coverage.json
