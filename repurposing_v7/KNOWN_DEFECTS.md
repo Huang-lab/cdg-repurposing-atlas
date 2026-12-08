@@ -45,6 +45,7 @@ Those numbers are on different scales and mean different things, which is exactl
 The consequence is visible on the gene pages.
 For MPI, a nutrient proposed because MPI needs it as a cofactor, a kind of lead that is right about 1 in 12, sits above galactose borrowed from a gene sharing a metabolite,
 a kind that is right about 1 in 3.
+Those are the figures as first published; counting every lead they are about 1 in 19 and about 1 in 5, which is defect 12 below, and the order is the same.
 
 This was found after the score was taken.
 Re-ordering the leads and scoring again is exactly what the one-score rule exists to prevent, because the new order would have been chosen knowing how the first came out.
@@ -72,14 +73,16 @@ The next release writes the work folder by name instead of by path, and this fil
 
 Of the leads for the 198 CDG genes, more than nine in ten come from the method that raises the amount of a gene in cancer cell lines.
 
-| Kind of lead | Judged | Were known treatments | About |
-| --- | --- | --- | --- |
-| raises the gene, one source | 433 | 7 | 1 in 62 |
-| raises a gene that can stand in | 246 | 4 | 1 in 62 |
-| raises the gene, two sources agree | 6 | 0 | too few to tell |
-| raises a gene that partly covers | 21 | 0 | too few to tell |
+| Kind of lead | Judged | Were known treatments | About | Counting every lead (defect 12) |
+| --- | --- | --- | --- | --- |
+| raises the gene, one source | 433 | 7 | 1 in 62 | 7 of 3,437, about 1 in 491 |
+| raises a gene that can stand in | 246 | 4 | 1 in 62 | 4 of 8,084, about 1 in 2,021 |
+| raises the gene, two sources agree | 6 | 0 | too few to tell | 0 of 6 |
+| raises a gene that partly covers | 21 | 0 | too few to tell | 0 of 65 |
 
-Compare the best kinds: a treatment borrowed from a gene sharing a metabolite is right about 1 in 3, and a nutrient feeding a route around the block about 1 in 4.
+The first three columns of figures are as first published.
+Compare the best kinds: as first published, a treatment borrowed from a gene sharing a metabolite was right about 1 in 3, and a nutrient feeding a route around the block about 1 in 4.
+Counting every lead, those are about 1 in 5 and about 1 in 7, and of the two kinds above the first is right about three times as often as picking at random would be and the second no more often.
 
 A change in messenger RNA in a cancer cell line is several steps from more working protein in a patient: more message is not always more protein,
 protein made is not always folded, and folded protein is not always where it is needed.
@@ -109,9 +112,13 @@ An answer key lists what somebody has written down.
 A lead that is not in a key is not known to be wrong, which is why every share of leads that turned out right is stated as "at least".
 
 Most entries are of the weaker kind, recorded on expert opinion rather than on a trial.
-Three quarters of the drug answers are treatments that some other disease also uses, which is why the bar is the common-treatments list and not chance,
-and why the same measures are also computed on only the answers particular to their own disease.
+Of the drug answers 59% (153 of 259) are treatments that some other disease also uses, and of the nutrient answers 88% (310 of 352),
+which is why the bar is the common-treatments list and not chance, and why the same measures are also computed on only the answers particular to their own disease.
 On that harder measure the numbers are small: 1 of 71 genes on the drug track and 9 of 40 on the nutrient track.
+
+An earlier version of this section, `PROTOCOL.md` and the docstrings of `score.py` and `truth.py` say that three quarters of the drug answers are shared.
+That was the share in version 6 and it is not the share in this answer key, which was counted on 7 December 2026 from the key itself.
+The frozen files are left exactly as they were frozen, and this is the correction; the pages now work the share out from the key instead of stating it.
 
 ## 9. Eight of the nineteen rules were written after seeing a known answer
 
@@ -138,6 +145,62 @@ No lead in this package has been tested at a bench by this project.
 No clinical specialist in CDG and no glycosylation biochemist has read these lists.
 Evidence levels on the published CDG records were graded from titles, abstracts and trial registries rather than from full texts, and that grading was done in an earlier version.
 
+## 12. The figure first published for each kind of lead flatters the kinds that show many leads
+
+The scorer counted how often a lead of each kind turned out to be a known treatment under a limit: no disease could contribute more than five leads to a kind, and where a disease had more, the ones that turned out right were kept and the others dropped.
+The limit was meant to stop one well-studied disease from setting a kind's number.
+What it does is count each disease on its best five leads, so a kind that shows dozens of leads for each of a few diseases is measured on its luckiest handful.
+The more leads a kind shows, the more that flatters it.
+
+This was found on 7 December 2026, after the score was taken, by recounting from the same leads and the same answer key.
+`rp7/benchmark/rate_audit.py` does the recount, and it refuses to go on unless counting the published way reproduces every published count exactly, which it does for all 13 kinds that have a lead.
+Counting every lead gives these figures for the kinds that can be judged, beside what picking the same number of leads at random would have found:
+
+| Kind of lead | As first published | Counting every lead | A random pick |
+| --- | --- | --- | --- |
+| supply, what the gene's own reaction makes, or something it carries | 15 of 86, 1 in 6 | 15 of 101, 1 in 7 | 1 in 511 |
+| supply, a cofactor the gene needs in order to work at all | 31 of 372, 1 in 12 | 31 of 598, 1 in 19 | 1 in 506 |
+| supply, something that takes part in a small pathway the gene is in | 6 of 112, 1 in 18 | 6 of 238, 1 in 40 | 1 in 507 |
+| bypass, feeds a route that reaches the whole of what the blocked step would have made | 9 of 36, 1 in 4 | 9 of 63, 1 in 7 | 1 in 747 |
+| borrowed, established for a gene in the same complex, or one that runs the same reaction | 17 of 66, 1 in 4 | 18 of 81, 1 in 4 | 1 in 705 |
+| borrowed, established for a gene that shares a specific metabolite | 108 of 300, 1 in 3 | 119 of 579, 1 in 5 | 1 in 604 |
+| borrowed, established for a gene on the same short pathway | 34 of 149, 1 in 4 | 39 of 213, 1 in 5 | 1 in 548 |
+| transcription, raises the gene itself, on one source of cell-line measurements | 7 of 433, 1 in 62 | 7 of 3,437, 1 in 491 | 1 in 1,448 |
+| transcription, raises a gene that can stand in for the broken one | 4 of 246, 1 in 62 | 4 of 8,084, 1 in 2,021 | 1 in 1,495 |
+
+Reading it:
+
+- The two kinds that raise the amount of a gene in cells show by far the most leads and were flattered the most: 1 in 62 became 1 in 491 and 1 in 2,021.
+- Of those two, the first found 7 known treatments where picking at random would have found about 2.4, which is about three times as many, and the second found 4 where about 5.4 would be found by chance, which is no better than guessing.
+  The method that proposes more than nine in ten of the leads for the CDG genes is therefore at, or not far above, the level of guessing.
+- Every other kind is between 13 and 157 times as good as a random pick.
+  A random pick is the weakest bar there is, and the bar that was registered was the common-treatments list, so this says only that those kinds are doing something real, not that they beat what is commonly used.
+
+What is not affected:
+
+- The registered test never used the limit.
+  The share of genes with a known treatment in the first ten leads is counted with nothing dropped, so section 1 stands as it was.
+- Each method's own record in the first ten leads, on the report card and in its plot, is counted without the limit too.
+- No method's track-record label changes when every lead is counted.
+  The three that had a track record still have one, the transcription method still has a weak one, and the donor method still cannot be tested.
+  The build stops with a message if that ever stops being true, because the correction on the pages says it.
+
+What was done, and what was not:
+
+- The figure for each kind of lead on the pages, on the slides, in the report card and in `RESULTS.md` now counts every lead, with the figure first published printed beside it and marked as such.
+- The report card table gained four columns at its end, and no existing column or row of it changed.
+- The two tables of leads hold the figure as first published beside every lead and are not changed.
+  A published row is not rewritten, and the figure for every kind is in the report card, one lookup by method and kind away.
+  `TABLES.md` says so beside the column, and the gene pages show the corrected figure on each lead.
+- The rule that keeps at most three leads of a weak kind on the first page of a gene used the figure as first published.
+  With the corrected figure one more kind, a nutrient on a small pathway the gene is in, would count as weak, and four leads, one each on four genes, would move off the first page.
+  That was worked out by applying the rule's own constants to the published tables.
+  The tables are not changed for it, and all four leads are in them either way.
+- Nothing in the scorer or its result was changed, because both are named by the freeze record and a second score is exactly what the one-score rule forbids.
+  The recount sits beside the scorer and does not replace it, and both are published.
+
+The next release counts every lead, and recomputes every figure a reader is shown with a second implementation that shares no code with the first, which is the check that would have caught this.
+
 ## Changes made on 7 December 2026: the pages and the slides were rebuilt in the format the earlier site used
 
 On 7 December 2026 the owner of the repository asked for everything in this release to be presented in the format the previous public site used: a portal with a
@@ -161,3 +224,24 @@ for the same reason and no other.
 5. The check that opens the published pages in a browser now also measures the contrast of every piece of text in both themes, finds text that is cut off, and finds anything
    that escapes the card it is in; it reads the slides one slide at a time.
    It found a fault in the new pages while they were being built, where the labels under a plot escaped their card on a narrow screen, and that was fixed before anything was published.
+
+## Corrections made on 7 December 2026: the figure for each kind of lead, and four smaller faults
+
+These are corrections of what was published, found after the score was taken, and not changes of presentation.
+Each is listed with what it touched.
+
+1. The figure for each kind of lead is recounted with nothing dropped, and shown first, with the figure as first published beside it (defect 12).
+   It touched the start page, the page on how well this works, the slides, the gene browser, `RESULTS.md`, `TABLES.md` and the report card table, which gained four columns at its end.
+2. The share of drug answers that some other disease also uses was typed as three quarters on the page on how well this works and in section 8 above.
+   The page now works it out from the answer key (59% for drugs and 88% for nutrients), and section 8 says so.
+3. The slide on the method that borrows a treatment said that a kind of lead borrowed from a gene sharing a metabolite had the best record of anything.
+   Counting every lead, the best record belongs to the kind borrowed from a gene in the same complex or running the same reaction, so the slide now names its best kind from the figures and says it is the best only where it is.
+4. Ten links to clinical trials were built from an identifier that the tables write with its prefix repeated, so they led nowhere.
+   They now lead to the trial.
+5. The reason the donor method cannot be tested began with a lower-case letter and had no full stop, on the page on how well this works, in the slides and in the gene browser.
+   It is now a sentence.
+6. The cards stacked inside one section on the page on how well this works touched one another; they now keep the distance the rest of the page keeps.
+
+No score, no rank, no row of either table of leads, no figure in the registered test and no file named by the freeze record changed.
+The report card table changed only by four columns appended to it.
+The new tests are in `tests/test_v7_audit.py`.

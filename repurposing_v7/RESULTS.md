@@ -20,23 +20,29 @@ Every figure here was measured on other genetic diseases, never on CDG, and on l
 
 ## How often a lead of each kind turned out to be a known treatment
 
-| Method | Kind | Judged | Were known treatments | From this many diseases | So about |
-| --- | --- | --- | --- | --- | --- |
-| supply | S1 | 86 | 15 | 45 | 1 in 6 |
-| supply | S2 | 372 | 31 | 105 | 1 in 12 |
-| supply | S3 | 1 | 1 | 1 | too few to tell |
-| supply | S4 | 112 | 6 | 44 | 1 in 18 |
-| bypass | B1 | 36 | 9 | 13 | 1 in 4 |
-| bypass | B2 | 10 | 1 | 2 | too few to tell |
-| donor | D1 | 0 | 0 | 0 | too few to tell |
-| donor | D2 | 0 | 0 | 0 | too few to tell |
-| borrowed | R1 | 66 | 17 | 28 | 1 in 4 |
-| borrowed | R2 | 300 | 108 | 79 | 1 in 3 |
-| borrowed | R3 | 149 | 34 | 49 | 1 in 4 |
-| transcription | T1 | 6 | 0 | 6 | too few to tell |
-| transcription | T2 | 433 | 7 | 119 | 1 in 62 |
-| transcription | T3 | 246 | 4 | 56 | 1 in 62 |
-| transcription | T4 | 21 | 0 | 6 | too few to tell |
+**A correction.**
+When this release was first published, the figure for a kind of lead counted no more than 5 leads from any one disease, and where a disease had more it kept the ones that turned out right and dropped the rest.
+A kind that shows many leads for each disease therefore looked better than it is, and the kinds that show by far the most leads were flattered the most.
+Every kind of lead now has a second figure that counts every lead it showed for those diseases, and that second figure is the one to read.
+The test that was written down in advance, and every count of genes with a known treatment in the first ten leads, never used that limit, so none of those results change, and no method's track-record label changes either.
+
+| Method | Kind | Judged | Were known treatments | From this many diseases | So about | A random pick would be right | First published as |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| supply | S1 | 101 | 15 | 45 | about 1 in 7 | about 1 in 511 | about 1 in 6 |
+| supply | S2 | 598 | 31 | 105 | about 1 in 19 | about 1 in 506 | about 1 in 12 |
+| supply | S3 | 1 | 1 | 1 | too few to tell | - | too few to tell |
+| supply | S4 | 238 | 6 | 44 | about 1 in 40 | about 1 in 507 | about 1 in 18 |
+| bypass | B1 | 63 | 9 | 13 | about 1 in 7 | about 1 in 747 | about 1 in 4 |
+| bypass | B2 | 36 | 1 | 2 | too few to tell | - | too few to tell |
+| donor | D1 | 0 | 0 | 0 | too few to tell | - | too few to tell |
+| donor | D2 | 0 | 0 | 0 | too few to tell | - | too few to tell |
+| borrowed | R1 | 81 | 18 | 28 | about 1 in 4 | about 1 in 705 | about 1 in 4 |
+| borrowed | R2 | 579 | 119 | 79 | about 1 in 5 | about 1 in 604 | about 1 in 3 |
+| borrowed | R3 | 213 | 39 | 49 | about 1 in 5 | about 1 in 548 | about 1 in 4 |
+| transcription | T1 | 6 | 0 | 6 | too few to tell | - | too few to tell |
+| transcription | T2 | 3,437 | 7 | 119 | about 1 in 491 | about 1 in 1,448 | about 1 in 62 |
+| transcription | T3 | 8,084 | 4 | 56 | about 1 in 2,021 | about 1 in 1,495 | about 1 in 62 |
+| transcription | T4 | 65 | 0 | 6 | too few to tell | - | too few to tell |
 
 ## What the methods cover
 

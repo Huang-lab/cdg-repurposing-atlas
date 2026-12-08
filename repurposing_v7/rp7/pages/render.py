@@ -13,7 +13,7 @@ import json
 
 from .. import io, paths
 from . import parts
-from .shell import esc, number, page
+from .shell import esc, number, page, share
 
 
 # What a track is called in front of a reader. The code calls them drug and nutrient; neither word belongs on a page on its own.
@@ -45,9 +45,14 @@ def _table_links(facts: dict) -> str:
     ) + "</ul>"
 
 
+def _used_by_another(key: dict, track: str) -> str:
+    """The share of the known treatments on a track that some other disease group uses too, worked out from the counts of the key and never typed."""
+    return share((key["known_treatments"][track] - key["particular_to_their_disease"][track]) / key["known_treatments"][track])
+
+
 def _best_and_worst(methods: dict) -> tuple[dict, dict]:
     judged = [kind for card in methods["cards"] for kind in card["kinds_of_lead"] if kind["enough_to_tell"]]
-    return min(judged, key=lambda k: k["about_one_in"]), max(judged, key=lambda k: k["about_one_in"])
+    return min(judged, key=parts.kind_order), max(judged, key=parts.kind_order)
 
 
 def _verdict(bench: dict) -> str:
@@ -117,10 +122,10 @@ def landing(facts: dict) -> str:
   <p><b>{esc(_verdict(bench))}</b> {esc(methods["with_a_track_record"])} of the {esc(methods["all"])} methods have a measured track record,
   {esc(methods["with_a_weak_record"])} has a weak one, and {esc(methods["that_cannot_be_tested"])} cannot be tested here at all.</p>
   <ul class="clean">
-    <li>The best kind of lead is right about <b>1 in {esc(best["about_one_in"])}</b>: {esc(best["means"])}.</li>
-    <li>The weakest kind that can be judged at all is right about <b>1 in {esc(worst["about_one_in"])}</b>: {esc(worst["means"])}.</li>
+    <li>The best kind of lead is right <b>{esc(parts.kind_rate(best))}</b>: {esc(best["means"])}.</li>
+    <li>The weakest kind that can be judged at all is right <b>{esc(parts.kind_rate(worst))}</b>: {esc(worst["means"])}.</li>
   </ul>
-  <p class="small muted" style="margin-top:10px">{esc(bench["limit"])}</p>
+  <p class="small muted" style="margin-top:10px">{esc(bench["rate_correction"]["now_counts_every_lead"])} {esc(bench["limit"])}</p>
   <p style="margin-top:12px"><a class="btn primary" href="benchmark.html">See what every method is worth, in counts</a></p>
 </section>
 
@@ -242,10 +247,13 @@ def _method_card(card: dict, scale: float) -> str:
         })
     plot = parts.rate_plot(rows, scale=scale, right_heading="Of the leads it showed") if rows else ""
 
+    # The figure and what a random pick would get sit beside the sentence, so that a narrow screen shows them without scrolling; the counts they rest on follow.
     kinds = "".join(
-        f"<tr><td>{esc(kind['means'])}</td><td class=\"num\">{number(kind['leads'])}</td>"
-        f"<td class=\"num\">{number(kind['known_treatments_among_them'])}</td><td class=\"num\">{number(kind['disease_groups'])}</td>"
-        f"<td class=\"num\">{('about 1 in ' + str(kind['about_one_in'])) if kind['enough_to_tell'] else 'too few to tell'}</td></tr>"
+        f"<tr><td>{esc(kind['means'])}</td>"
+        f"<td class=\"num\"><b>{esc(parts.kind_rate(kind))}</b></td><td class=\"num\">{esc(parts.kind_rate_by_chance(kind))}</td>"
+        f"<td class=\"num\">{number(kind['every_lead']['leads'])}</td><td class=\"num\">{number(kind['every_lead']['known_treatments'])}</td>"
+        f"<td class=\"num\">{number(kind['disease_groups'])}</td>"
+        f"<td class=\"num muted\">{esc(parts.kind_rate_as_first_published(kind))}</td></tr>"
         for kind in card["kinds_of_lead"]
     )
     harm = []
@@ -264,8 +272,9 @@ def _method_card(card: dict, scale: float) -> str:
   {plot}
   {why_not}
   <h4 style="margin-top:14px">How often each kind of lead from this method turned out to be a known treatment</h4>
-  <div class="tablewrap"><table class="t">
-    <thead><tr><th>What the lead says</th><th class="num">Judged</th><th class="num">Were known treatments</th><th class="num">From this many diseases</th><th class="num">So about</th></tr></thead>
+  <p class="small muted">Counting every lead it showed for the other diseases, beside what picking the same number at random would have got, and the figure first published.</p>
+  <div class="tablewrap"><table class="t kinds">
+    <thead><tr><th>What the lead says</th><th class="num">So about</th><th class="num">A random pick would be right</th><th class="num">Judged</th><th class="num">Were known treatments</th><th class="num">From this many diseases</th><th class="num">First published as</th></tr></thead>
     <tbody>{kinds}</tbody>
   </table></div>
   <p class="small muted" style="margin-top:10px">It put {esc(' and '.join(harm) if harm else 'nothing it was asked about')} in front of a reader.</p>
@@ -315,9 +324,10 @@ def benchmark(facts: dict) -> str:
   </table></div>
   <div class="kpis" style="margin-top:14px">
     {parts.kpi(number(key['known_treatments']['drug']), "known medicines, over " + number(key['genes']['drug']) + " genes",
-               "Three quarters of them are also used by some other disease, which is why the bar is the common-treatments list and not chance.")}
+               _used_by_another(key, "drug") + " of them are also used by some other disease, which is why the bar is the common-treatments list and not chance.")}
     {parts.kpi(number(key['known_treatments']['nutrient']), "known nutrients, over " + number(key['genes']['nutrient']) + " genes",
-               "An answer key lists only what somebody wrote down, so a lead that is not in it is not known to be wrong.")}
+               _used_by_another(key, "nutrient") + " of them are also used by some other disease. An answer key lists only what somebody wrote down, "
+               "so a lead that is not in it is not known to be wrong.")}
     {parts.kpi(number(key['particular_to_their_disease']['drug']) + " and " + number(key['particular_to_their_disease']['nutrient']),
                "of those answers are used by no other disease, which is the part that cannot be got by knowing the common ones",
                "On that harder measure the numbers are small, and each card below gives them.")}
@@ -328,6 +338,12 @@ def benchmark(facts: dict) -> str:
 <section id="methods" aria-labelledby="methods-h">
   <h2 id="methods-h">The methods, one at a time</h2>
   <p class="muted">{esc(methods['limit'])}</p>
+  <div class="card trust" id="correction" aria-labelledby="correction-h">
+    <h3 id="correction-h">A correction to the figure for each kind of lead</h3>
+    <p>{esc(bench['rate_correction']['what_happened'])}</p>
+    <p>{esc(bench['rate_correction']['what_to_read'])}</p>
+    <p class="small muted">{esc(bench['rate_correction']['what_does_not_change'])}</p>
+  </div>
   <div class="card">{parts.LEGEND}</div>
   {''.join(_method_card(card, scale) for card in methods['cards'])}
 </section>

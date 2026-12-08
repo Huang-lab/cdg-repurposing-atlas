@@ -76,6 +76,20 @@
           "disease_groups": 45,
           "enough_to_tell": true,
           "estimate": 0.16592,
+          "every_lead": {
+            "about_one_in": 7,
+            "as_published": {
+              "about_one_in": 6,
+              "known_treatments": 15,
+              "leads": 86
+            },
+            "by_chance_about_one_in": 511,
+            "disease_groups": 45,
+            "expected_by_chance": 0.2,
+            "known_treatments": 15,
+            "leads": 101,
+            "times_chance": 75.9
+          },
           "grade": "S1",
           "known_treatments_among_them": 15,
           "leads": 86,
@@ -87,6 +101,20 @@
           "disease_groups": 105,
           "enough_to_tell": true,
           "estimate": 0.08358,
+          "every_lead": {
+            "about_one_in": 19,
+            "as_published": {
+              "about_one_in": 12,
+              "known_treatments": 31,
+              "leads": 372
+            },
+            "by_chance_about_one_in": 506,
+            "disease_groups": 105,
+            "expected_by_chance": 1.18,
+            "known_treatments": 31,
+            "leads": 598,
+            "times_chance": 26.2
+          },
           "grade": "S2",
           "known_treatments_among_them": 31,
           "leads": 372,
@@ -98,6 +126,20 @@
           "disease_groups": 1,
           "enough_to_tell": false,
           "estimate": 0.17529,
+          "every_lead": {
+            "about_one_in": 1,
+            "as_published": {
+              "about_one_in": 6,
+              "known_treatments": 1,
+              "leads": 1
+            },
+            "by_chance_about_one_in": 1043,
+            "disease_groups": 1,
+            "expected_by_chance": 0.0,
+            "known_treatments": 1,
+            "leads": 1,
+            "times_chance": 1043.0
+          },
           "grade": "S3",
           "known_treatments_among_them": 1,
           "leads": 1,
@@ -109,6 +151,20 @@
           "disease_groups": 44,
           "enough_to_tell": true,
           "estimate": 0.05679,
+          "every_lead": {
+            "about_one_in": 40,
+            "as_published": {
+              "about_one_in": 18,
+              "known_treatments": 6,
+              "leads": 112
+            },
+            "by_chance_about_one_in": 507,
+            "disease_groups": 44,
+            "expected_by_chance": 0.47,
+            "known_treatments": 6,
+            "leads": 238,
+            "times_chance": 12.8
+          },
           "grade": "S4",
           "known_treatments_among_them": 6,
           "leads": 112,
@@ -117,6 +173,7 @@
         }
       ],
       "label": "tested",
+      "label_counting_every_lead": "tested",
       "label_says": "has a track record",
       "method": "supply",
       "of_cdg_genes": 198,
@@ -170,6 +227,20 @@
           "disease_groups": 13,
           "enough_to_tell": true,
           "estimate": 0.24291,
+          "every_lead": {
+            "about_one_in": 7,
+            "as_published": {
+              "about_one_in": 4,
+              "known_treatments": 9,
+              "leads": 36
+            },
+            "by_chance_about_one_in": 747,
+            "disease_groups": 13,
+            "expected_by_chance": 0.08,
+            "known_treatments": 9,
+            "leads": 63,
+            "times_chance": 106.7
+          },
           "grade": "B1",
           "known_treatments_among_them": 9,
           "leads": 36,
@@ -181,6 +252,20 @@
           "disease_groups": 2,
           "enough_to_tell": false,
           "estimate": 0.1587,
+          "every_lead": {
+            "about_one_in": 36,
+            "as_published": {
+              "about_one_in": 6,
+              "known_treatments": 1,
+              "leads": 10
+            },
+            "by_chance_about_one_in": 1043,
+            "disease_groups": 2,
+            "expected_by_chance": 0.03,
+            "known_treatments": 1,
+            "leads": 36,
+            "times_chance": 29.0
+          },
           "grade": "B2",
           "known_treatments_among_them": 1,
           "leads": 10,
@@ -189,6 +274,7 @@
         }
       ],
       "label": "tested",
+      "label_counting_every_lead": "tested",
       "label_says": "has a track record",
       "method": "bypass",
       "of_cdg_genes": 198,
@@ -241,6 +327,15 @@
           "about_one_in": null,
           "disease_groups": 0,
           "enough_to_tell": false,
+          "every_lead": {
+            "about_one_in": null,
+            "by_chance_about_one_in": null,
+            "disease_groups": 0,
+            "expected_by_chance": 0.0,
+            "known_treatments": 0,
+            "leads": 0,
+            "times_chance": null
+          },
           "grade": "D1",
           "known_treatments_among_them": 0,
           "leads": 0,
@@ -250,6 +345,15 @@
           "about_one_in": null,
           "disease_groups": 0,
           "enough_to_tell": false,
+          "every_lead": {
+            "about_one_in": null,
+            "by_chance_about_one_in": null,
+            "disease_groups": 0,
+            "expected_by_chance": 0.0,
+            "known_treatments": 0,
+            "leads": 0,
+            "times_chance": null
+          },
           "grade": "D2",
           "known_treatments_among_them": 0,
           "leads": 0,
@@ -257,12 +361,13 @@
         }
       ],
       "label": "untestable",
+      "label_counting_every_lead": "untestable",
       "label_says": "cannot be tested here",
       "method": "donor",
       "of_cdg_genes": 198,
       "speaks_for_cdg_genes": 28,
       "what_it_does": "Raises the sugar donor that a weakened transferase or carrier is short of, so the enzyme that is left can work harder.",
-      "why_not": "the table this method reads was built for the 198 CDG genes and for no others, so there is no other disease to test it on"
+      "why_not": "The table this method reads was built for the 198 CDG genes and for no others, so there is no other disease to test it on."
     },
     {
       "by_track": {
@@ -310,6 +415,20 @@
           "disease_groups": 28,
           "enough_to_tell": true,
           "estimate": 0.26431,
+          "every_lead": {
+            "about_one_in": 4,
+            "as_published": {
+              "about_one_in": 4,
+              "known_treatments": 17,
+              "leads": 66
+            },
+            "by_chance_about_one_in": 705,
+            "disease_groups": 28,
+            "expected_by_chance": 0.11,
+            "known_treatments": 18,
+            "leads": 81,
+            "times_chance": 156.6
+          },
           "grade": "R1",
           "known_treatments_among_them": 17,
           "leads": 66,
@@ -321,6 +440,20 @@
           "disease_groups": 79,
           "enough_to_tell": true,
           "estimate": 0.35835,
+          "every_lead": {
+            "about_one_in": 5,
+            "as_published": {
+              "about_one_in": 3,
+              "known_treatments": 108,
+              "leads": 300
+            },
+            "by_chance_about_one_in": 604,
+            "disease_groups": 79,
+            "expected_by_chance": 0.96,
+            "known_treatments": 119,
+            "leads": 579,
+            "times_chance": 124.1
+          },
           "grade": "R2",
           "known_treatments_among_them": 108,
           "leads": 300,
@@ -332,6 +465,20 @@
           "disease_groups": 49,
           "enough_to_tell": true,
           "estimate": 0.23325,
+          "every_lead": {
+            "about_one_in": 5,
+            "as_published": {
+              "about_one_in": 4,
+              "known_treatments": 34,
+              "leads": 149
+            },
+            "by_chance_about_one_in": 548,
+            "disease_groups": 49,
+            "expected_by_chance": 0.39,
+            "known_treatments": 39,
+            "leads": 213,
+            "times_chance": 100.4
+          },
           "grade": "R3",
           "known_treatments_among_them": 34,
           "leads": 149,
@@ -340,6 +487,7 @@
         }
       ],
       "label": "tested",
+      "label_counting_every_lead": "tested",
       "label_says": "has a track record",
       "method": "borrowed",
       "of_cdg_genes": 198,
@@ -393,6 +541,20 @@
           "disease_groups": 6,
           "enough_to_tell": false,
           "estimate": 0.00974,
+          "every_lead": {
+            "about_one_in": null,
+            "as_published": {
+              "about_one_in": 103,
+              "known_treatments": 0,
+              "leads": 6
+            },
+            "by_chance_about_one_in": 1375,
+            "disease_groups": 6,
+            "expected_by_chance": 0.0,
+            "known_treatments": 0,
+            "leads": 6,
+            "times_chance": 0.0
+          },
           "grade": "T1",
           "known_treatments_among_them": 0,
           "leads": 6,
@@ -404,6 +566,20 @@
           "disease_groups": 119,
           "enough_to_tell": true,
           "estimate": 0.01615,
+          "every_lead": {
+            "about_one_in": 491,
+            "as_published": {
+              "about_one_in": 62,
+              "known_treatments": 7,
+              "leads": 433
+            },
+            "by_chance_about_one_in": 1448,
+            "disease_groups": 119,
+            "expected_by_chance": 2.37,
+            "known_treatments": 7,
+            "leads": 3437,
+            "times_chance": 2.9
+          },
           "grade": "T2",
           "known_treatments_among_them": 7,
           "leads": 433,
@@ -415,6 +591,20 @@
           "disease_groups": 56,
           "enough_to_tell": true,
           "estimate": 0.01623,
+          "every_lead": {
+            "about_one_in": 2021,
+            "as_published": {
+              "about_one_in": 62,
+              "known_treatments": 4,
+              "leads": 246
+            },
+            "by_chance_about_one_in": 1495,
+            "disease_groups": 56,
+            "expected_by_chance": 5.41,
+            "known_treatments": 4,
+            "leads": 8084,
+            "times_chance": 0.7
+          },
           "grade": "T3",
           "known_treatments_among_them": 4,
           "leads": 246,
@@ -426,6 +616,20 @@
           "disease_groups": 6,
           "enough_to_tell": false,
           "estimate": 0.00503,
+          "every_lead": {
+            "about_one_in": null,
+            "as_published": {
+              "about_one_in": 199,
+              "known_treatments": 0,
+              "leads": 21
+            },
+            "by_chance_about_one_in": 1845,
+            "disease_groups": 6,
+            "expected_by_chance": 0.04,
+            "known_treatments": 0,
+            "leads": 65,
+            "times_chance": 0.0
+          },
           "grade": "T4",
           "known_treatments_among_them": 0,
           "leads": 21,
@@ -434,6 +638,7 @@
         }
       ],
       "label": "weak",
+      "label_counting_every_lead": "weak",
       "label_says": "has a weak track record",
       "method": "transcription",
       "of_cdg_genes": 198,
@@ -454,6 +659,13 @@
     "An answer key lists what somebody has written down, so a lead that is not in it is not known to be wrong. Every share of leads that turned out right is therefore a lower bound.",
     "Most known treatments are used by more than one disease, so a list that simply knows which treatments are common does well. That list, and not chance, is what every method is compared with."
   ],
+  "rate_correction": {
+    "most_leads_counted_from_one_disease_as_published": 5,
+    "now_counts_every_lead": "These figures count every lead a kind showed. When they were first published they counted no more than 5 leads from any one disease, which flattered the kinds that show many leads; the page on how well this works shows both.",
+    "what_does_not_change": "The test that was written down in advance, and every count of genes with a known treatment in the first ten leads, never used that limit, so none of those results change, and no method's track-record label changes either.",
+    "what_happened": "When this release was first published, the figure for a kind of lead counted no more than 5 leads from any one disease, and where a disease had more it kept the ones that turned out right and dropped the rest. A kind that shows many leads for each disease therefore looked better than it is, and the kinds that show by far the most leads were flattered the most.",
+    "what_to_read": "Every kind of lead now has a second figure that counts every lead it showed for those diseases, and that second figure is the one to read."
+  },
   "registered_test": {
     "drug": {
       "difference": -0.00297,

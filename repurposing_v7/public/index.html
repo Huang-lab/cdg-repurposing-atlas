@@ -121,6 +121,8 @@ main#view { padding-top: 22px; padding-bottom: 12px; display: flex; flex-directi
 .card.trust { border-left: 6px solid var(--warn); }
 .card.accent-left { border-left: 6px solid var(--accent); }
 .card.ok-left { border-left: 6px solid var(--ok-fg); }
+/* Cards stacked inside one section, such as one for each method, keep the same distance from each other as the cards of the page do. */
+section > .card + .card { margin-top: 20px; }
 .starttop { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
@@ -232,6 +234,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8
 table.t th, table.t td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
 table.t th { font-weight: 650; color: var(--muted); font-size: 12px; }
 table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The first column of a table of kinds of lead is a sentence. On a narrow screen it keeps a width it can be read at, and the table scrolls instead of breaking it word by word. */
+table.t.kinds th:first-child, table.t.kinds td:first-child { min-width: 14em; }
 .tablewrap { overflow-x: auto; min-width: 0; }
 .dl-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .dl-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
@@ -321,10 +325,10 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
   <p><b>On neither track did the methods together clearly beat a plain list of the treatments that other diseases use.</b> 3 of the 5 methods have a measured track record,
   1 has a weak one, and 1 cannot be tested here at all.</p>
   <ul class="clean">
-    <li>The best kind of lead is right about <b>1 in 3</b>: established for a gene that shares a specific metabolite.</li>
-    <li>The weakest kind that can be judged at all is right about <b>1 in 62</b>: raises the gene itself, on one source of cell-line measurements.</li>
+    <li>The best kind of lead is right <b>about 1 in 4</b>: established for a gene in the same complex, or one that runs the same reaction.</li>
+    <li>The weakest kind that can be judged at all is right <b>about 1 in 2,021</b>: raises a gene that can stand in for the broken one.</li>
   </ul>
-  <p class="small muted" style="margin-top:10px">Measured on other genetic diseases, never on CDG, and on lists that had all been opened before this version was designed, so every figure is an upper limit.</p>
+  <p class="small muted" style="margin-top:10px">These figures count every lead a kind showed. When they were first published they counted no more than 5 leads from any one disease, which flattered the kinds that show many leads; the page on how well this works shows both. Measured on other genetic diseases, never on CDG, and on lists that had all been opened before this version was designed, so every figure is an upper limit.</p>
   <p style="margin-top:12px"><a class="btn primary" href="benchmark.html">See what every method is worth, in counts</a></p>
 </section>
 

@@ -95,6 +95,14 @@ def _per_gene(facts: dict) -> dict:
     return out
 
 
+def _counts_sentence(kind: dict) -> str:
+    """The sentence the tables print beside a lead, with every lead counted instead of the few the first-published figure kept from each disease."""
+    every = kind["every_lead"]
+    if not kind["enough_to_tell"]:
+        return f"too few cases to tell ({number(every['known_treatments'])} of {number(every['leads'])} judged)"
+    return f"{parts.kind_rate(kind)} ({number(every['known_treatments'])} of {number(every['leads'])} judged, from {number(kind['disease_groups'])} diseases)"
+
+
 def _data(facts: dict) -> dict:
     register = {row["rule"]: row for row in _rows("rule_register")}
     removals = facts["rules"]["removals_by_rule"]
@@ -108,21 +116,28 @@ def _data(facts: dict) -> dict:
     ]
     methods = [
         {
+            "key": card["method"],
             "t": parts.method_title(card["method"]),
             "w": card["what_it_does"],
             "l": card["label_says"],
             "tag": parts.LABEL_TAG[card["label"]],
             "g": card["speaks_for_cdg_genes"],
             "shown": facts["shown_first_by_method"].get(card["method"], 0),
+            # Every figure for a kind of lead counts every lead it showed. The table beside a lead holds the figure first published, which counted at most a few from any one disease.
             "kinds": [
-                {"says": kind["means"], "one": kind["about_one_in"] if kind["enough_to_tell"] else None,
-                 "n": kind["leads"], "hit": kind["known_treatments_among_them"], "from": kind["disease_groups"]}
+                {"says": kind["means"], "one": kind["every_lead"]["about_one_in"] if kind["enough_to_tell"] else None,
+                 "rate": parts.kind_rate(kind), "chance": parts.kind_rate_by_chance(kind), "first": parts.kind_rate_as_first_published(kind),
+                 "counts": _counts_sentence(kind),
+                 "n": kind["every_lead"]["leads"], "hit": kind["every_lead"]["known_treatments"], "from": kind["disease_groups"]}
                 for kind in card["kinds_of_lead"]
             ],
             "why_not": card["why_not"],
         }
         for card in facts["methods"]["cards"]
     ]
+    kinds = [(card["method"], kind["means"]) for card in facts["methods"]["cards"] for kind in card["kinds_of_lead"]]
+    if len(kinds) != len(set(kinds)):
+        raise ValueError("two kinds of lead of one method are said in the same words, so a lead cannot be matched to its figure by what it says")
     return {
         "genes": _per_gene(facts),
         "rules": rules,
@@ -136,6 +151,7 @@ def _data(facts: dict) -> dict:
             "rules": {k: v for k, v in facts["rules"].items() if k not in ("limit", "removals_by_rule")},
             "guards": facts["safeguards"],
             "limits": facts["benchmark"]["limits"],
+            "correction": facts["benchmark"]["rate_correction"],
             "coverage_limit": facts["genes"]["limit"],
             "rules_limit": facts["rules"]["limit"],
             "track_limit": facts["methods"]["limit"],
@@ -148,6 +164,9 @@ SCRIPT = r"""
   'use strict';
   var DATA = JSON.parse(document.getElementById('data').textContent);
   var GENES = DATA.genes, NAMES = Object.keys(GENES).sort(), F = DATA.facts;
+  // The figure for each kind of lead counting every lead, found from the method and what the lead says. The table beside a lead holds the figure first published.
+  var KIND = {};
+  DATA.methods.forEach(function (m) { m.kinds.forEach(function (k) { KIND[m.key + '|' + k.says] = k; }); });
   var state = { tab: 'overview', gene: GENES.PMM2 ? 'PMM2' : NAMES[0], q: '', only: '', track: 'nutrient', avoidQ: '' };
 
   function $(id) { return document.getElementById(id); }
@@ -160,7 +179,11 @@ SCRIPT = r"""
     String(text || '').replace(/;/g, ' ').split(/\s+/).forEach(function (token) {
       token = token.replace(/,$/, '');
       if (token.indexOf('PMID:') === 0) { out.push('<a href="https://pubmed.ncbi.nlm.nih.gov/' + esc(token.slice(5)) + '/" target="_blank" rel="noopener noreferrer">paper ' + esc(token.slice(5)) + '</a>'); }
-      else if (token.indexOf('NCT') === 0) { out.push('<a href="https://clinicaltrials.gov/study/' + esc(token) + '" target="_blank" rel="noopener noreferrer">trial ' + esc(token) + '</a>'); }
+      else if (token.indexOf('NCT') === 0) {
+        // The tables write a trial as NCT:NCT01234567, and a link to that whole token goes nowhere.
+        var trial = token.replace(/^NCT:/, '');
+        out.push('<a href="https://clinicaltrials.gov/study/' + esc(trial) + '" target="_blank" rel="noopener noreferrer">trial ' + esc(trial) + '</a>');
+      }
     });
     return out.length ? '<div class="srcs">' + out.join('') + '</div>' : '';
   }
@@ -178,8 +201,10 @@ SCRIPT = r"""
       body = (x.q ? '<blockquote class="quote">' + esc(x.q) + '</blockquote>' : '') + records(x.rec) +
         '<div class="kv"><div><b>What this is</b>A record of something somebody saw and wrote down, not a prediction of this package.</div></div>';
     } else {
-      var rate = x.one == null ? 'too few cases to tell' : 'about 1 in ' + x.one;
-      head = '<span class="rank ' + badgeClass(x.one) + '" title="how often this kind of lead turned out to be a known treatment">' + esc(x.one == null ? '?' : '1/' + x.one) + '</span>' +
+      var kind = KIND[x.m + '|' + x.says];
+      var one = kind ? kind.one : x.one;
+      var rate = kind ? kind.rate : (x.one == null ? 'too few cases to tell' : 'about 1 in ' + x.one);
+      head = '<span class="rank ' + badgeClass(one) + '" title="how often this kind of lead turned out to be a known treatment, counting every lead">' + esc(one == null ? '?' : '1/' + n(one)) + '</span>' +
         '<span class="head-row"><span class="nm">' + esc(x.n) + '</span>' +
         '<span class="tag tag-soft">' + esc(x.says || 'proposed by a method') + '</span>' +
         (x.lo ? '<span class="tag tag-caution">lowered</span>' : '') +
@@ -187,12 +212,13 @@ SCRIPT = r"""
         '</span><span class="rk">#' + esc(x.k) + '</span>' +
         '<span class="why">' + esc(x.w) + '</span>';
       body = '<div class="kv">' +
-        '<div><b>How often this kind of lead is right</b>' + esc(x.r) + '</div>' +
+        '<div><b>How often this kind of lead is right</b>' + esc(kind ? kind.counts : x.r) +
+        (kind && kind.first !== kind.rate ? ' <span class="muted">First published as ' + esc(kind.first) + '.</span>' : '') + '</div>' +
         '<div><b>What the lead says</b>' + esc(x.says || 'proposed by a method') + '</div>' +
         '</div>' +
         (x.lo ? '<ul class="cavlist"><li>Lowered because ' + esc(x.lo) + '</li></ul>' : '') +
         (x.mk ? '<ul class="cavlist">' + x.mk.split(' | ').map(function (m) { return '<li>' + esc(m) + '</li>'; }).join('') + '</ul>' : '') +
-        '<p class="small muted">' + esc(rate) + ' means that of the leads of this kind judged on other genetic diseases, that share turned out to be a known treatment. It is not the chance that this one works.</p>';
+        '<p class="small muted">' + esc(rate) + ' means that, counting every lead of this kind judged on other genetic diseases, that share turned out to be a known treatment. It is not the chance that this one works.</p>';
     }
     return '<details class="lead"' + (open ? ' open' : '') + '><summary>' + head + '</summary><div class="lbody">' + body + '</div></details>';
   }
@@ -415,16 +441,19 @@ SCRIPT = r"""
     var html = '<div class="card"><h2>The five methods</h2>' +
       '<p>Each proposes candidates on its own, grades its own leads, and leaves every removal to the rules. A lead carries the name of the method that proposed it.</p>' +
       '<p class="small muted">' + esc(F.track_limit) + '</p>' +
-      '<p style="margin-top:12px"><a class="btn primary" href="benchmark.html">See every method in counts, with what it was measured against</a></p></div>';
+      '<p style="margin-top:12px"><a class="btn primary" href="benchmark.html">See every method in counts, with what it was measured against</a></p></div>' +
+      '<div class="card trust"><h3>A correction to the figure for each kind of lead</h3><p>' + esc(F.correction.what_happened) + '</p><p>' + esc(F.correction.what_to_read) + '</p>' +
+      '<p class="small muted">' + esc(F.correction.what_does_not_change) + '</p></div>';
     DATA.methods.forEach(function (m) {
       html += '<div class="card"><h3>' + esc(m.t) + ' <span class="tag ' + esc(m.tag) + '">' + esc(m.l) + '</span></h3>' +
         '<p>' + esc(m.w) + '</p>' +
         '<p class="muted">It speaks for <b>' + n(m.g) + '</b> genes, and ' + n(m.shown) + ' of the leads shown first came from it.</p>' +
         (m.why_not ? '<p class="small muted">' + esc(m.why_not) + '</p>' : '') +
-        '<div class="tablewrap"><table class="t"><thead><tr><th>What the lead says</th><th class="num">Judged</th><th class="num">Were known treatments</th><th class="num">From this many diseases</th><th class="num">So about</th></tr></thead><tbody>' +
+        '<div class="tablewrap"><table class="t kinds"><thead><tr><th>What the lead says</th><th class="num">So about</th><th class="num">A random pick would be right</th><th class="num">Judged</th><th class="num">Were known treatments</th><th class="num">From this many diseases</th><th class="num">First published as</th></tr></thead><tbody>' +
         m.kinds.map(function (k) {
-          return '<tr><td>' + esc(k.says) + '</td><td class="num">' + n(k.n) + '</td><td class="num">' + n(k.hit) + '</td><td class="num">' + n(k.from) + '</td>' +
-            '<td class="num">' + (k.one == null ? 'too few to tell' : 'about 1 in ' + k.one) + '</td></tr>';
+          return '<tr><td>' + esc(k.says) + '</td><td class="num"><b>' + esc(k.rate) + '</b></td><td class="num">' + esc(k.chance) + '</td>' +
+            '<td class="num">' + n(k.n) + '</td><td class="num">' + n(k.hit) + '</td><td class="num">' + n(k.from) + '</td>' +
+            '<td class="num muted">' + esc(k.first) + '</td></tr>';
         }).join('') + '</tbody></table></div></div>';
     });
     html += '<div class="card"><h3>What it means for one gene to stand in for another</h3>' +
@@ -512,7 +541,7 @@ def build(facts: dict) -> str:
         lede=(f"One page for each of the {number(facts['genes']['all'])} genes behind congenital disorders of glycosylation. "
               "What has already been published comes first, then what is proposed and why, then what is recorded as tried without benefit or to be avoided."),
         banner=("Every lead is a hypothesis for laboratory testing, never a clinical recommendation, a dose or a schedule. "
-                "The figure beside a lead says how often that kind of reasoning matched a known treatment on other genetic diseases, and never that this one works."),
+                "The figure beside a lead says how often that kind of reasoning matched a known treatment on other genetic diseases, counting every lead, and never that this one works."),
         body='<div class="empty">Opening the gene browser.</div>',
         here="explorer.html",
         tabs=tabs,

@@ -1,0 +1,188 @@
+{
+  "kinds": {
+    "borrowed/R1": {
+      "about_one_in": 4,
+      "as_published": {
+        "about_one_in": 4,
+        "known_treatments": 17,
+        "leads": 66
+      },
+      "by_chance_about_one_in": 705,
+      "disease_groups": 28,
+      "expected_by_chance": 0.11,
+      "known_treatments": 18,
+      "leads": 81,
+      "times_chance": 156.6
+    },
+    "borrowed/R2": {
+      "about_one_in": 5,
+      "as_published": {
+        "about_one_in": 3,
+        "known_treatments": 108,
+        "leads": 300
+      },
+      "by_chance_about_one_in": 604,
+      "disease_groups": 79,
+      "expected_by_chance": 0.96,
+      "known_treatments": 119,
+      "leads": 579,
+      "times_chance": 124.1
+    },
+    "borrowed/R3": {
+      "about_one_in": 5,
+      "as_published": {
+        "about_one_in": 4,
+        "known_treatments": 34,
+        "leads": 149
+      },
+      "by_chance_about_one_in": 548,
+      "disease_groups": 49,
+      "expected_by_chance": 0.39,
+      "known_treatments": 39,
+      "leads": 213,
+      "times_chance": 100.4
+    },
+    "bypass/B1": {
+      "about_one_in": 7,
+      "as_published": {
+        "about_one_in": 4,
+        "known_treatments": 9,
+        "leads": 36
+      },
+      "by_chance_about_one_in": 747,
+      "disease_groups": 13,
+      "expected_by_chance": 0.08,
+      "known_treatments": 9,
+      "leads": 63,
+      "times_chance": 106.7
+    },
+    "bypass/B2": {
+      "about_one_in": 36,
+      "as_published": {
+        "about_one_in": 6,
+        "known_treatments": 1,
+        "leads": 10
+      },
+      "by_chance_about_one_in": 1043,
+      "disease_groups": 2,
+      "expected_by_chance": 0.03,
+      "known_treatments": 1,
+      "leads": 36,
+      "times_chance": 29.0
+    },
+    "supply/S1": {
+      "about_one_in": 7,
+      "as_published": {
+        "about_one_in": 6,
+        "known_treatments": 15,
+        "leads": 86
+      },
+      "by_chance_about_one_in": 511,
+      "disease_groups": 45,
+      "expected_by_chance": 0.2,
+      "known_treatments": 15,
+      "leads": 101,
+      "times_chance": 75.9
+    },
+    "supply/S2": {
+      "about_one_in": 19,
+      "as_published": {
+        "about_one_in": 12,
+        "known_treatments": 31,
+        "leads": 372
+      },
+      "by_chance_about_one_in": 506,
+      "disease_groups": 105,
+      "expected_by_chance": 1.18,
+      "known_treatments": 31,
+      "leads": 598,
+      "times_chance": 26.2
+    },
+    "supply/S3": {
+      "about_one_in": 1,
+      "as_published": {
+        "about_one_in": 6,
+        "known_treatments": 1,
+        "leads": 1
+      },
+      "by_chance_about_one_in": 1043,
+      "disease_groups": 1,
+      "expected_by_chance": 0.0,
+      "known_treatments": 1,
+      "leads": 1,
+      "times_chance": 1043.0
+    },
+    "supply/S4": {
+      "about_one_in": 40,
+      "as_published": {
+        "about_one_in": 18,
+        "known_treatments": 6,
+        "leads": 112
+      },
+      "by_chance_about_one_in": 507,
+      "disease_groups": 44,
+      "expected_by_chance": 0.47,
+      "known_treatments": 6,
+      "leads": 238,
+      "times_chance": 12.8
+    },
+    "transcription/T1": {
+      "about_one_in": null,
+      "as_published": {
+        "about_one_in": 103,
+        "known_treatments": 0,
+        "leads": 6
+      },
+      "by_chance_about_one_in": 1375,
+      "disease_groups": 6,
+      "expected_by_chance": 0.0,
+      "known_treatments": 0,
+      "leads": 6,
+      "times_chance": 0.0
+    },
+    "transcription/T2": {
+      "about_one_in": 491,
+      "as_published": {
+        "about_one_in": 62,
+        "known_treatments": 7,
+        "leads": 433
+      },
+      "by_chance_about_one_in": 1448,
+      "disease_groups": 119,
+      "expected_by_chance": 2.37,
+      "known_treatments": 7,
+      "leads": 3437,
+      "times_chance": 2.9
+    },
+    "transcription/T3": {
+      "about_one_in": 2021,
+      "as_published": {
+        "about_one_in": 62,
+        "known_treatments": 4,
+        "leads": 246
+      },
+      "by_chance_about_one_in": 1495,
+      "disease_groups": 56,
+      "expected_by_chance": 5.41,
+      "known_treatments": 4,
+      "leads": 8084,
+      "times_chance": 0.7
+    },
+    "transcription/T4": {
+      "about_one_in": null,
+      "as_published": {
+        "about_one_in": 199,
+        "known_treatments": 0,
+        "leads": 21
+      },
+      "by_chance_about_one_in": 1845,
+      "disease_groups": 6,
+      "expected_by_chance": 0.04,
+      "known_treatments": 0,
+      "leads": 65,
+      "times_chance": 0.0
+    }
+  },
+  "most_leads_counted_from_one_disease_as_published": 5,
+  "what_this_is": "The same leads and the same answers as the published rates, recounted with nothing dropped. The published rates counted at most five leads from any one disease and kept the right ones first."
+}

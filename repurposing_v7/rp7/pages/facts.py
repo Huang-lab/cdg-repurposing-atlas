@@ -74,6 +74,7 @@ def build() -> dict:
             "passed": {track: bool(found["difference"] > 0 and found["p"] < 0.025) for track, found in report_card["registered_test"].items()},
             "limits": report_card["limits"],
             "limit": LIMITS["benchmark"],
+            "rate_correction": report_card["rate_correction"],
         },
         "safeguards": {
             "pairs": len(safeguards),

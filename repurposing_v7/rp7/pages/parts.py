@@ -63,6 +63,34 @@ def method_short(method: str) -> str:
     return METHOD_SHORT.get(method, method)
 
 
+def kind_rate(kind: dict) -> str:
+    """How often a lead of this kind turned out to be a known treatment, counting every lead, in words: about 1 in N, none in N, or too few to tell.
+
+    This is the figure to read. The one first published counted at most a few leads from any one disease and flattered the kinds that show many leads.
+    """
+    every = kind["every_lead"]
+    if not kind["enough_to_tell"]:
+        return "too few to tell"
+    if every["about_one_in"] is None:
+        return f"none in {number(every['leads'])}"
+    return f"about 1 in {number(every['about_one_in'])}"
+
+
+def kind_rate_as_first_published(kind: dict) -> str:
+    return f"about 1 in {number(kind['about_one_in'])}" if kind["enough_to_tell"] else "too few to tell"
+
+
+def kind_rate_by_chance(kind: dict) -> str:
+    """What picking the same number of leads at random would have got, as the same kind of figure, so that the two can be read side by side."""
+    by_chance = kind["every_lead"]["by_chance_about_one_in"]
+    return f"about 1 in {number(by_chance)}" if kind["enough_to_tell"] and by_chance else "-"
+
+
+def kind_order(kind: dict) -> float:
+    """Best first, by the figure to read. A kind with no known treatment among its leads is the weakest there is."""
+    return kind["every_lead"]["about_one_in"] or float("inf")
+
+
 def how_good(one_in: int | None) -> str:
     """The class of the small square beside a lead, so that a reader sees at a glance what the row behind the name is worth."""
     if one_in is None:
@@ -143,7 +171,8 @@ def record_links(records: str) -> str:
         if token.startswith("PMID:"):
             out.append(f'<a href="https://pubmed.ncbi.nlm.nih.gov/{esc(token[5:])}/" target="_blank" rel="noopener noreferrer">paper {esc(token[5:])}</a>')
         elif token.startswith("NCT"):
-            out.append(f'<a href="https://clinicaltrials.gov/study/{esc(token)}" target="_blank" rel="noopener noreferrer">trial {esc(token)}</a>')
+            trial = token.split(":", 1)[-1]  # the tables write a trial as NCT:NCT01234567, and a link to that whole token goes nowhere
+            out.append(f'<a href="https://clinicaltrials.gov/study/{esc(trial)}" target="_blank" rel="noopener noreferrer">trial {esc(trial)}</a>')
     return '<span class="srcs">' + "".join(out) + "</span>" if out else ""
 
 

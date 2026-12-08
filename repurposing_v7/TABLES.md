@@ -20,8 +20,8 @@ Every row this package produces is a hypothesis for laboratory evaluation and ne
 | `what_this_is` | a published record of something somebody saw, or a lead a method proposed |
 | `method` | which method proposed it, empty for a published record |
 | `kind_of_lead` | that method's own grade for this lead, from the most direct down |
-| `about_one_lead_in` | of leads of this kind shown for a test gene, about one in this many turned out to be a known treatment |
-| `track_record` | the same thing in words, with the counts it rests on |
+| `about_one_lead_in` | the figure first published: about one in this many leads of this kind turned out to be a known treatment, counting no more than 5 leads from any one disease and keeping the right ones first, so it flatters kinds that show many leads; `method_report_card.csv` has the figure that counts every lead |
+| `track_record` | in a table of leads, the same figure in words with the counts it rests on, as first published; in the report card, whether the method as a whole has a track record |
 | `why` | the reason, in a sentence that can be checked |
 | `records` | the published records behind it, where there are any |
 | `quote` | what one of those records says |
@@ -72,13 +72,17 @@ Every row this package produces is a hypothesis for laboratory evaluation and ne
 | `what_it_does` | what the method does, in a sentence |
 | `kind_of_lead` | that method's own grade for this lead, from the most direct down |
 | `what_that_means` | what this grade of lead means |
-| `leads_of_this_kind_judged` | how many leads of this kind were put to the answer keys |
-| `of_those_that_were_known_treatments` | how many of them turned out to be a known treatment |
+| `leads_of_this_kind_judged` | how many leads of this kind were counted in the figure first published, which is no more than 5 from any one disease and so fewer than were put to the answer keys |
+| `of_those_that_were_known_treatments` | how many of the leads counted in the figure first published turned out to be a known treatment |
 | `diseases_they_came_from` | how many separate diseases those leads came from |
-| `about_one_lead_in` | of leads of this kind shown for a test gene, about one in this many turned out to be a known treatment |
+| `about_one_lead_in` | the figure first published: about one in this many leads of this kind turned out to be a known treatment, counting no more than 5 leads from any one disease and keeping the right ones first, so it flatters kinds that show many leads; `method_report_card.csv` has the figure that counts every lead |
 | `enough_cases_to_tell` | whether there were enough to report a rate at all |
 | `cdg_genes_this_method_speaks_for` | how many of the 198 genes this method says anything about |
-| `track_record` | the same thing in words, with the counts it rests on |
+| `track_record` | in a table of leads, the same figure in words with the counts it rests on, as first published; in the report card, whether the method as a whole has a track record |
+| `leads_judged_counting_every_lead` | how many leads of this kind were put to the answer keys, every one of them |
+| `known_treatments_counting_every_lead` | how many of those turned out to be a known treatment |
+| `about_one_lead_in_counting_every_lead` | counting every lead, about one in this many turned out to be a known treatment; this is the figure to read, and it is empty where there were too few leads to say |
+| `a_random_pick_would_be_right_about_one_in` | what picking the same number of leads at random from the whole list would have got for the same genes, as about one in this many; empty where there were too few leads to say |
 
 ## `nutrient_leads.csv`
 
@@ -93,8 +97,8 @@ Every row this package produces is a hypothesis for laboratory evaluation and ne
 | `what_this_is` | a published record of something somebody saw, or a lead a method proposed |
 | `method` | which method proposed it, empty for a published record |
 | `kind_of_lead` | that method's own grade for this lead, from the most direct down |
-| `about_one_lead_in` | of leads of this kind shown for a test gene, about one in this many turned out to be a known treatment |
-| `track_record` | the same thing in words, with the counts it rests on |
+| `about_one_lead_in` | the figure first published: about one in this many leads of this kind turned out to be a known treatment, counting no more than 5 leads from any one disease and keeping the right ones first, so it flatters kinds that show many leads; `method_report_card.csv` has the figure that counts every lead |
+| `track_record` | in a table of leads, the same figure in words with the counts it rests on, as first published; in the report card, whether the method as a whole has a track record |
 | `why` | the reason, in a sentence that can be checked |
 | `records` | the published records behind it, where there are any |
 | `quote` | what one of those records says |

@@ -142,6 +142,8 @@ main#view { padding-top: 22px; padding-bottom: 12px; display: flex; flex-directi
 .card.trust { border-left: 6px solid var(--warn); }
 .card.accent-left { border-left: 6px solid var(--accent); }
 .card.ok-left { border-left: 6px solid var(--ok-fg); }
+/* Cards stacked inside one section, such as one for each method, keep the same distance from each other as the cards of the page do. */
+section > .card + .card { margin-top: 20px; }
 .starttop { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
@@ -253,6 +255,8 @@ table.t { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8
 table.t th, table.t td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
 table.t th { font-weight: 650; color: var(--muted); font-size: 12px; }
 table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+/* The first column of a table of kinds of lead is a sentence. On a narrow screen it keeps a width it can be read at, and the table scrolls instead of breaking it word by word. */
+table.t.kinds th:first-child, table.t.kinds td:first-child { min-width: 14em; }
 .tablewrap { overflow-x: auto; min-width: 0; }
 .dl-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .dl-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }

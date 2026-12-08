@@ -33,9 +33,11 @@ Every figure below is counted from the published tables, and [`repurposing_v7/KN
    On the nutrient track, 92 of 183 against 89.
    Neither gap is larger than the noise, and the protocol named that outcome in advance as one of three.
 3. **The methods differ far more than the headline does.**
-   Borrowing a treatment from a gene that shares a metabolite is right about 1 in 3; a nutrient feeding a route around the block, about 1 in 4; supplying what the broken step would have made, about 1 in 6.
-   Raising a gene in cancer cell lines is right about 1 in 62, and it proposes more than nine of every ten leads.
+   Counting every lead, borrowing a treatment from a gene that shares a metabolite is right about 1 in 5; a nutrient feeding a route around the block, about 1 in 7; supplying what the broken step would have made, about 1 in 7.
+   Raising a gene in cancer cell lines is right about 1 in 491 when it raises the gene itself, about three times as often as picking at random, and about 1 in 2,021 when it raises a gene that can stand in, which is no better than picking at random.
+   That method proposes more than nine of every ten leads.
    Three of the five methods have a measured track record, one is weak, and one cannot be tested here at all.
+   The figures first published counted at most five leads from any one disease and read 1 in 3, 1 in 4, 1 in 6 and 1 in 62; `repurposing_v7/KNOWN_DEFECTS.md` item 12 says what was wrong with that.
 4. **Nothing measured here is about CDG, and none of it is blind.**
    No answer key contains a CDG gene, and every list had been opened before this version was designed, so every figure is an upper limit.
 5. **55 gene and intervention pairs across 27 genes are never proposed**, because somebody has recorded them as tried without benefit, harmful, or to be avoided.

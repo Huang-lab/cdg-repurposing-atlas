@@ -269,8 +269,8 @@ def build_slides(facts: dict) -> Slides:
     bench, rules, guards = facts["benchmark"], facts["rules"], facts["safeguards"]
     key = bench["answer_key"]
     judged = [(card, kind) for card in methods["cards"] for kind in card["kinds_of_lead"] if kind["enough_to_tell"]]
-    best_card, best = min(judged, key=lambda pair: pair[1]["about_one_in"])
-    worst_card, worst = max(judged, key=lambda pair: pair[1]["about_one_in"])
+    best_card, best = min(judged, key=lambda pair: parts.kind_order(pair[1]))
+    worst_card, worst = max(judged, key=lambda pair: parts.kind_order(pair[1]))
     by_name = {card["method"]: card for card in methods["cards"]}
     passed = [track for track, yes in bench["passed"].items() if yes]
     verdict = ("On neither track was there a clear difference."
@@ -354,10 +354,10 @@ def build_slides(facts: dict) -> Slides:
         No figure here can say that, because no list of answers used here contains one of these genes.</p>
         <p class="sm muted">Two figures from two different methods are counted the same way, so they can be read side by side.</p></div>
       </div>
-      <div class="panel"><p class="body">The best kind of lead here is right about <b>1 in {esc(best['about_one_in'])}</b>
-      ({esc(parts.method_title(best_card['method']).lower())}: {esc(best['means'])}), and the weakest that can be judged at all about
-      <b>1 in {esc(worst['about_one_in'])}</b> ({esc(worst['means'])}).</p></div>
-    """)
+      <div class="panel"><p class="body">The best kind of lead here is right <b>{esc(parts.kind_rate(best))}</b>
+      ({esc(parts.method_title(best_card['method']).lower())}: {esc(best['means'])}), and the weakest that can be judged at all
+      <b>{esc(parts.kind_rate(worst))}</b> ({esc(worst['means'])}).</p></div>
+    """, source=bench["rate_correction"]["now_counts_every_lead"])
 
     # ------------------------------------------------------------------ the methods
     deck.section("The methods")
@@ -381,7 +381,7 @@ def build_slides(facts: dict) -> Slides:
         <div class="card"><span class="chip fair">{esc(supply['label_says'])}</span><h3>{esc(parts.method_title('supply'))}</h3>
           <p class="body">{esc(supply['what_it_does'])}</p>
           <p class="sm">Speaks for <b>{number(supply['speaks_for_cdg_genes'])}</b> genes. Its strongest kind of lead, what the gene's own reaction makes,
-          is right about <b>1 in {esc(supply['kinds_of_lead'][0]['about_one_in'])}</b>.</p></div>
+          is right <b>{esc(parts.kind_rate(supply['kinds_of_lead'][0]))}</b>.</p></div>
         <div class="card"><span class="chip fair">{esc(bypass['label_says'])}</span><h3>{esc(parts.method_title('bypass'))}</h3>
           <p class="body">{esc(bypass['what_it_does'])}</p>
           <p class="sm">Speaks for <b>{number(bypass['speaks_for_cdg_genes'])}</b> genes, which is few, because a route around a blocked step exists only
@@ -392,13 +392,14 @@ def build_slides(facts: dict) -> Slides:
     """)
 
     borrowed, donor = by_name["borrowed"], by_name["donor"]
+    borrowed_best = min((kind for kind in borrowed["kinds_of_lead"] if kind["enough_to_tell"]), key=parts.kind_order)
     deck.add("borrowed-donor", "Borrow from a gene next door, or raise the sugar donor", "light",
              _eyebrow("The methods", "The one with the best record, and the one that cannot be tested"), f"""
       <div class="grid2">
         <div class="card ok-left"><span class="chip good">{esc(borrowed['label_says'])}</span><h3>{esc(parts.method_title('borrowed'))}</h3>
           <p class="body">{esc(borrowed['what_it_does'])}</p>
-          <p class="sm">Speaks for <b>{number(borrowed['speaks_for_cdg_genes'])}</b> genes. A treatment borrowed from a gene that shares a specific
-          metabolite is right about <b>1 in {esc(borrowed['kinds_of_lead'][1]['about_one_in'])}</b>, the best record of anything here.</p></div>
+          <p class="sm">Speaks for <b>{number(borrowed['speaks_for_cdg_genes'])}</b> genes. Its best kind of lead, {esc(borrowed_best['means'])},
+          is right <b>{esc(parts.kind_rate(borrowed_best))}</b>{", the best record of any kind here" if borrowed_best is best else ""}.</p></div>
         <div class="card warn-left"><span class="chip thin">{esc(donor['label_says'])}</span><h3>{esc(parts.method_title('donor'))}</h3>
           <p class="body">{esc(donor['what_it_does'])}</p>
           <p class="sm">Speaks for <b>{number(donor['speaks_for_cdg_genes'])}</b> genes. {esc(donor['why_not'])}</p></div>
@@ -421,16 +422,16 @@ def build_slides(facts: dict) -> Slides:
 
     tx = by_name["transcription"]
     tx_kinds = "".join(
-        f"<tr><td>{esc(kind['means'])}</td><td class=\"num\">{number(kind['leads'])}</td>"
-        f"<td class=\"num\">{number(kind['known_treatments_among_them'])}</td>"
-        f"<td class=\"num\">{('about 1 in ' + str(kind['about_one_in'])) if kind['enough_to_tell'] else 'too few to tell'}</td></tr>"
+        f"<tr><td>{esc(kind['means'])}</td><td class=\"num\">{number(kind['every_lead']['leads'])}</td>"
+        f"<td class=\"num\">{number(kind['every_lead']['known_treatments'])}</td>"
+        f"<td class=\"num\">{esc(parts.kind_rate(kind))}</td><td class=\"num\">{esc(parts.kind_rate_by_chance(kind))}</td></tr>"
         for kind in tx["kinds_of_lead"]
     )
     deck.add("transcription", "The weakest method, and why it is still shown", "light",
              _eyebrow("The methods", "Most of what is proposed comes from the weakest method", "neg"), f"""
       <div class="row" style="gap:26px">
-        <div class="col f1" style="gap:16px">
-          <table class="tbl"><thead><tr><th>What the lead says</th><th class="num">Judged</th><th class="num">Were known</th><th class="num">So about</th></tr></thead>
+        <div class="col f1" style="gap:16px;flex:1.9 1 0">
+          <table class="tbl"><thead><tr><th>What the lead says</th><th class="num">Judged</th><th class="num">Were known</th><th class="num">So about</th><th class="num">At random</th></tr></thead>
           <tbody>{tx_kinds}</tbody></table>
         </div>
         <div class="card f1 warn-left"><h3>Why it is kept, with the figure beside it</h3>
@@ -500,16 +501,16 @@ def build_slides(facts: dict) -> Slides:
 
     kinds_rows = "".join(
         f"<tr><td>{esc(kind['means'])}</td><td>{esc(parts.method_title(card['method']))}</td>"
-        f"<td class=\"num\">{number(kind['leads'])}</td><td class=\"num\">{number(kind['known_treatments_among_them'])}</td>"
-        f"<td class=\"num\">about 1 in {esc(kind['about_one_in'])}</td></tr>"
-        for card, kind in sorted(judged, key=lambda pair: pair[1]["about_one_in"])
+        f"<td class=\"num\">{number(kind['every_lead']['leads'])}</td><td class=\"num\">{number(kind['every_lead']['known_treatments'])}</td>"
+        f"<td class=\"num\"><b>{esc(parts.kind_rate(kind))}</b></td><td class=\"num\">{esc(parts.kind_rate_by_chance(kind))}</td></tr>"
+        for card, kind in sorted(judged, key=lambda pair: parts.kind_order(pair[1]))
     )
     deck.add("what-a-kind-is-worth", "What each kind of lead is worth", "light",
              _eyebrow("How well it works", "Every kind that can be judged at all, best first"), f"""
-      <table class="tbl"><thead><tr><th>What the lead says</th><th>Method</th><th class="num">Judged</th><th class="num">Were known treatments</th><th class="num">So about</th></tr></thead>
+      <table class="tbl"><thead><tr><th>What the lead says</th><th>Method</th><th class="num">Judged</th><th class="num">Were known treatments</th><th class="num">So about</th><th class="num">A random pick</th></tr></thead>
       <tbody>{kinds_rows}</tbody></table>
       <p class="sm muted">{esc(methods['limit'])}</p>
-    """)
+    """, source=bench["rate_correction"]["now_counts_every_lead"])
 
     spread = facts["shown_first_by_method"]
     deck.add("where-leads-come-from", "Where the leads a reader sees come from", "light",
@@ -599,7 +600,7 @@ def build_slides(facts: dict) -> Slides:
           can also apply where nothing is left.</div></div>
         <div class="dcard f1"><div class="dcnt">03</div><div class="dtxt"><b>Take the figure for what it is</b></div>
           <div class="dcap">About 1 in N is how often that kind of reasoning matched a known treatment on other diseases. It is not the chance this one
-          works, and the row below may have the better record.</div></div>
+          works, and the row below may have the better record. The page on how well this works has the lower figure that counts every lead.</div></div>
         <div class="dcard f1"><div class="dcnt">04</div><div class="dtxt"><b>Check the cautions on the row</b></div>
           <div class="dcap">A lowered lead says why it was lowered, and a marked one carries its caution. Both are printed on the row rather than used
           to delete it.</div></div>
