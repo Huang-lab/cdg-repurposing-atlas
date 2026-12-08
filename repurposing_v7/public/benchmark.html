@@ -424,8 +424,10 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
   var marks = Array.prototype.slice.call(document.querySelectorAll('nav.tabs a[data-tab]'));
   var parts = marks.map(function (a) { return document.getElementById(a.getAttribute('data-tab')); });
   function here() {
+    // The section a reader is looking at is the last one whose top has passed the upper part of the window, not the last one that has merely scrolled past the bar.
+    var line = Math.max(140, window.innerHeight * 0.4);
     var best = 0;
-    parts.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= 120) best = i; });
+    parts.forEach(function (el, i) { if (el && el.getBoundingClientRect().top <= line) best = i; });
     marks.forEach(function (a, i) { if (i === best) { a.setAttribute('aria-current', 'page'); } else { a.removeAttribute('aria-current'); } });
   }
   window.addEventListener('scroll', here, { passive: true });
