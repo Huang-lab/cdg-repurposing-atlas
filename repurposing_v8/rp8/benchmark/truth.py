@@ -146,7 +146,9 @@ def rows_of(path: Path, left_out: Iterable[str] = ()) -> list[dict]:
     """The rows of one list, without the rows that are named as not being rows of it. Every reader of a list goes through here, so that none of them reads a row that another leaves out.
 
     A row that is named and is not in the file stops the reading, so that an exception written for one file cannot outlive it.
+    The names are asked about every row and again at the end, so they are kept as they are given, whatever they are given in: an iterator read once would leave nothing out and say nothing.
     """
+    left_out = frozenset(left_out)
     kept: list[dict] = []
     found: set[str] = set()
     with open(path, newline="", encoding="utf-8") as handle:

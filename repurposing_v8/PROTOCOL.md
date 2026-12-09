@@ -66,8 +66,8 @@ Two things are switched off when the benchmark calls it.
 
 The published-evidence overlay, so that nothing is handed back the answer it was given.
 
-The gene's own disease group, for the method that reads the answer keys.
-That method borrows a treatment established for a gene close by, and without this it would return the answer for the very gene being asked about.
+The gene's own disease group, for the methods that read the answer keys.
+Those methods borrow a treatment established for a gene close by (close by a shared reaction, complex or pathway, or by the clinical features recorded for its disease), and without this they would return the answer for the very gene being asked about.
 
 **The order of the kinds of lead is the order that is scored.**
 In version 7 the leads were scored in one order and the figure beside each kind was ordered by another rule, so the score measured a list that was not the one on the page.

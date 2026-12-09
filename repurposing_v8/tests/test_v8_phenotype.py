@@ -1,4 +1,4 @@
-"""Phenotype neighbours: a treatment is a lead for a gene when it is established for one of the five genes of other diseases whose recorded clinical features are most alike the gene's.
+"""Phenotype neighbours: a treatment is a lead for a gene when it is established for one of the five genes of other diseases, among the genes that something is established for, whose recorded clinical features are most alike the gene's.
 
 The likeness is checked on features small enough to work out on paper, the method on a world of a few made-up genes whose features are worked out the same way, so that every case is a sentence in this file: the grade that
 counts disease groups and not genes, the five that are asked and the sixth that is not, the gene of the same disease that is never asked even where it is the closest, the gene that shares nothing and is not alike at all.
@@ -267,10 +267,10 @@ def test_the_reason_names_who_lends_it_how_alike_the_closest_is_and_what_they_sh
     by_item = {c.item: c for c in engine.for_gene("QUERY")}
     first, single = by_item[world.drugs[0]], by_item[world.drugs[1]]
     name = library.items(DRUG)[world.drugs[0]].name
-    assert first.because == (f"{name} is established for ONE, TWO and FIVE, genes of 3 other diseases whose recorded clinical features are among the five closest to those of QUERY "
-                             "(the closest, ONE, is alike by 1.00 on a scale of 0 to 1, by the Human Phenotype Ontology; in common: Ataxia, Hepatomegaly and Hypoglycemia): "
+    assert first.because == (f"{name} is established for ONE, TWO and FIVE, genes of three other diseases, among the five genes with a treatment established whose recorded clinical features are closest to those of QUERY "
+                             "(the closest of them, ONE, is alike by 1.00 on a scale of 0 to 1, by the Human Phenotype Ontology; in common: Ataxia, Hepatomegaly and Hypoglycemia): "
                              "a treatment of one may help the other, which has not been shown")
-    assert "THREE, a gene of another disease" in single.because and "alike by 0.50 on a scale of 0 to 1" in single.because and "in common: Hepatomegaly and Seizure)" in single.because
+    assert "THREE, a gene of another disease, among the five genes with a treatment established" in single.because and "alike by 0.50 on a scale of 0 to 1" in single.because and "in common: Hepatomegaly and Seizure)" in single.because
     for candidate in by_item.values():
         assert not re.search(r"\b[A-Z]{2,}:\d+|\bf\d\b", candidate.because), "no identifier of the ontology and no code in a sentence that a reader sees"
         assert candidate.because.count("Human Phenotype Ontology") == 1
@@ -286,7 +286,16 @@ def test_the_reason_counts_the_diseases_that_lend_a_treatment_and_not_the_genes(
     world.groups.update({"TWO": "pair", "FIVE": "pair"})
     first = {c.item: c for c in engine.for_gene("QUERY")}[world.drugs[0]]
     assert first.grade == "F1" and first.strength == 2.0 + 1.0, "three genes in two diseases: two witnesses"
-    assert "is established for ONE, TWO and FIVE, genes of 2 other diseases whose" in first.because
+    assert "is established for ONE, TWO and FIVE, genes of two other diseases, among the five genes" in first.because, "the number of diseases is said in words, as the number of genes asked is"
+
+
+def test_a_gene_that_nothing_is_established_for_is_not_one_of_the_five_even_where_it_is_the_closest_of_all(world, monkeypatch):
+    """The five are the closest of the genes that something is established for, which is what the reason and the grades say, and not the five closest genes of all: a gene with nothing to lend takes no place."""
+    features = {gene: set(found) for gene, found in world.toy.features.items()}
+    features["CLOSE"] = set(features["QUERY"])
+    monkeypatch.setattr(reader, "held", lambda: terms_of(features))
+    assert reader.held().alike("QUERY", [gene for gene in features if gene != "QUERY"], 1) == [("CLOSE", 1.0)], "CLOSE is the closest gene of all, as alike QUERY as ONE is, and sorts first"
+    assert [gene for gene, _ in engine.alike_genes("QUERY")] == ["ONE", "TWO", "THREE", "FOUR", "FIVE"] and "CLOSE" not in engine.lenders()
 
 
 def test_the_group_function_that_is_given_is_the_one_that_chooses_the_five_and_counts_the_diseases(world):
@@ -340,8 +349,10 @@ def test_the_method_says_what_it_reads_what_it_was_learned_on_and_what_it_cannot
     assert set(engine.MEANING) == set(engine.GRADES) and all(engine.MEANING[grade] for grade in engine.GRADES)
     for words in ("the development list", "five", "three, ten and twenty", "the disease groups that lend it and not the genes", "better than guessing"):
         assert words in " ".join(engine.LEARNED_ON.split()), words
-    for words in ("merged over every disease", "already established for some gene"):
+    for words in ("merged over every disease", "already established for some gene", "chosen among the genes that something is established for"):
         assert words in engine.CANNOT, words
+    assert all("the five genes with a treatment established whose recorded clinical features are closest" in engine.MEANING[grade] for grade in engine.GRADES), "the meaning of a grade says whom the five are chosen from"
+    assert "among the genes that something is established for" in " ".join(engine.LEARNED_ON.split()), "and so does what it was learned on"
     assert resources.HPO in resources.IN_THE_INPUTS and borrowed.METHOD == "borrowed"
 
 

@@ -596,6 +596,16 @@ def test_the_genes_a_list_names_leave_out_the_rows_that_are_not_rows_of_it(tmp_p
     assert score._genes_of(path, ("T2", "T4")) == ("A", "B")
 
 
+def test_the_rows_named_as_not_rows_may_be_given_as_any_iterable_and_every_one_of_them_is_left_out(tmp_path):
+    """Asked about each row in turn and again at the end, so a name that is given once, as an iterator is, has to be kept: read once, it would leave nothing out and say nothing."""
+    path = tmp_path / "list.csv"
+    path.write_text("truth_id,gene\nT1,A\nT2,and\nT3,B\nT4,and\n", encoding="utf-8")
+    assert truth.rows_of(path, iter(("T2", "T4"))) == truth.rows_of(path, ("T2", "T4")) == [{"truth_id": "T1", "gene": "A"}, {"truth_id": "T3", "gene": "B"}]
+    assert truth.rows_of(path, (name for name in ("T2",))) == truth.rows_of(path, ["T2"]) == [{"truth_id": "T1", "gene": "A"}, {"truth_id": "T3", "gene": "B"}, {"truth_id": "T4", "gene": "and"}]
+    with pytest.raises(ValueError, match=r"list\.csv.*T99"):
+        truth.rows_of(path, iter(("T2", "T99")))
+
+
 def test_the_genes_a_list_names_stop_the_reading_when_a_row_named_as_not_a_row_is_not_in_the_list(tmp_path):
     """The rule of the key, held in the other reader too: an exception written for one file must not linger when the file is another, and here it would leave nothing out and say nothing."""
     path = tmp_path / "list.csv"

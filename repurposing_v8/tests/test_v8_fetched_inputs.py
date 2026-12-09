@@ -1450,6 +1450,17 @@ def test_an_annotation_to_a_term_the_ontology_does_not_hold_stops_the_run_becaus
     assert "HP:0000999" in str(stopped.value) and "not of one release" not in str(stopped.value) and "one release" in str(stopped.value) and "nothing was read" in str(stopped.value)
 
 
+def test_the_readme_says_what_every_fetch_of_the_script_brings_and_no_line_of_it_stops_in_the_middle_of_a_list(script):
+    """The paragraph about the script ended on a semicolon, with the item for the answer list built after the freeze missing, and the review of the phenotype method found it."""
+    said_of = {"structures": "structure keys of PubChem", "rescue": "genetic-rescue method", "matrix": "MATRIX method", "block_e": "answer list that no earlier version opened", "phenotype": "Human Phenotype Ontology"}
+    assert set(said_of) == set(script.THE_FILES), "a fetch that is added is added here, with what the README says of it"
+    readme = (paths.PACKAGE / "README.md").read_text(encoding="utf-8")
+    paragraph = next(block for block in readme.split("\n\n") if "`scripts/fetch_v8_inputs.py` is the script" in block)
+    for mode, words in said_of.items():
+        assert words in paragraph, f"the README does not say what `fetch_v8_inputs.py {mode}` brings: it should name {words!r}"
+    assert not [line for line in readme.splitlines() if line.rstrip().endswith(";")], "a line that ends on a semicolon is a list that was left unfinished"
+
+
 @pytest.mark.parametrize("annotations, says", [
     ("gene\tterm\n5373\tPMM2\n", "the columns are ['gene', 'term']"),
     ("", "the columns are ['']"),
