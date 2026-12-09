@@ -103,6 +103,34 @@ def test_every_column_that_says_what_a_lead_is_worth_is_held_to_the_score(recoun
 
 
 @needs_everything
+@pytest.mark.parametrize("table", ["approved_drug_leads", "nutrient_leads"])
+@pytest.mark.parametrize("was, becomes", [("yes", "no"), ("no", "yes")])
+def test_the_overlap_flag_beside_a_lead_is_held_to_the_score_and_not_to_the_package_alone(recount, monkeypatch, table, was, becomes):
+    """A lead whose method reads a source of the answers says yes and one whose method does not says no, and a change either way is found: the column is derived from the score's own flags for the method, with the counts of each flag made again."""
+    def change(frame):
+        place = frame.index[(frame["what_this_is"] == "lead") & (frame["possible_overlap"] == was)][0]
+        frame.loc[place, "possible_overlap"] = becomes
+        return frame
+
+    tamper(monkeypatch, recount, table, change)
+    found, _ = recounted(recount)
+    assert len(found) == 1 and "possible_overlap" in found[0], found[:3]
+
+
+@needs_everything
+def test_a_lead_that_has_no_list_to_be_counted_on_says_not_applicable_in_the_recount_as_in_the_table(recount, monkeypatch):
+    """Where the figure of a kind was counted on no list, there is nothing for its method to overlap, and the recount says so in the table's own words."""
+    def change(frame):
+        place = frame.index[(frame["what_this_is"] == "lead") & (frame["figure_from"] != "no lead of this kind was shown for a test gene")][0]
+        frame.loc[place, "possible_overlap"] = "not applicable"
+        return frame
+
+    tamper(monkeypatch, recount, "approved_drug_leads", change)
+    found, _ = recounted(recount)
+    assert len(found) == 1 and "possible_overlap" in found[0], "a lead that was counted on a list is never not applicable"
+
+
+@needs_everything
 def test_a_lead_given_the_figure_of_another_kind_is_found(recount, monkeypatch):
     """A lead whose kind was changed in the table keeps its old figure, and the figure of the kind it now says it is differs."""
     def change(frame):

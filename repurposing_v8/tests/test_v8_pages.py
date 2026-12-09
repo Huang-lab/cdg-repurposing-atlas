@@ -957,6 +957,15 @@ def test_the_six_numbers_of_the_start_page_are_in_rows_of_three_or_two_or_one_so
 
 
 @needs_the_pages
+def test_the_six_numbers_of_the_overview_of_the_gene_browser_are_laid_out_as_those_of_the_start_page_are(built):
+    page = built["explorer.html"]
+    grid = re.search(r"""'<div class="kpis( sixfold)?">' \+(.*?)'</div>' \+""", page, re.S)
+    assert grid and grid.group(2).count("kpi(") == 6, "the six numbers of the overview"
+    assert grid.group(1) == " sixfold", "six cards in a grid that fits as many as it can leave the last row part empty at some width, as the overview did at 1440 px"
+    assert re.search(r"\.kpis\.sixfold \{ grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);", page), "and the page carries the rule that sets it"
+
+
+@needs_the_pages
 def test_the_links_of_the_start_page_are_three_cards_across_and_the_tables_are_one_wide_card_under_them_with_their_files_in_two_columns(built):
     page = built["index.html"]
     grid = re.search(r'<div class="cols3">(.*?)</section>', page, re.S).group(1)

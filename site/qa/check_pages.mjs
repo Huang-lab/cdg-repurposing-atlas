@@ -265,14 +265,20 @@ async function main() {
           const gene = await evaluate("(document.getElementById('g-main')||{}).textContent || ''");
           check(`${at}: the gene page renders`, gene.length > 300, `${gene.length} characters`);
           check(`${at}: the gene asked for is the gene shown`, /PMM2/.test(gene));
-          for (const [tab, wants] of [['#/avoid', 'avoid'], ['#/rules', 'rule'], ['#/methods', 'method']]) {
+          // The page is opened on a gene, but a reader opens the first section, the overview, before any gene, so every section is scanned as a page is: a section that is only opened is not a section that was looked at.
+          for (const [tab, wants] of [['#/overview', 'gene'], ['#/genes', 'gene'], ['#/avoid', 'avoid'], ['#/rules', 'rule'], ['#/methods', 'method']]) {
             await evaluate(`location.hash = ${JSON.stringify(tab)}`);
-            await new Promise((r) => setTimeout(r, 250));
+            await new Promise((r) => setTimeout(r, 300));
             const shown = await evaluate("(document.getElementById('view')||{}).textContent || ''");
             check(`${at}: ${tab} opens its section`, new RegExp(wants, 'i').test(shown), shown.slice(0, 80));
+            await evaluate(IN_PAGE);
+            const section = `${at}, section ${tab.slice(2)}`;
+            found(`${section}: nothing escapes a card`, await evaluate('window.__qa.cardOverflow()'));
+            found(`${section}: no text is cut off`, await evaluate('window.__qa.cutText()'));
+            found(`${section}: no row of cards is left part empty`, await evaluate('window.__qa.partEmptyRows()'));
+            found(`${section}: every text clears the contrast bar`, await evaluate('window.__qa.contrast()'));
+            if (width < 600) found(`${section}: every tap target is big enough`, await evaluate('window.__qa.tapTargets()'));
           }
-          await evaluate(IN_PAGE);
-          found(`${at}: nothing escapes a card on the other sections`, await evaluate('window.__qa.cardOverflow()'));
           // A lead whose figure may be partly what its method was given says so in its row and in its opened body. The gene is found from the data the page carries, so that this stays true of whichever gene it is.
           const marked = await evaluate(`(() => {
             const data = JSON.parse(document.getElementById('data').textContent);

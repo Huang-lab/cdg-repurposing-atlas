@@ -14,7 +14,7 @@ sort order, a dropped lead, a wrong group, a hit marked wrongly) that nothing sm
 
 A third mode checks what is *shown*. The report card, the tables of kinds of lead and of methods, and the figure beside every lead of the two lead tables are held to what the score reported, and the figure
 beside a lead is held to the choice that its definition makes (the first look when its kind has enough leads and the track is large enough to be called blind, then the lists opened in earlier versions,
-then the list the methods were built on), made here again from the definition and not taken from the package. Together with the first two modes this closes the chain: a figure on a page is a figure
+then the list the methods were built on), made here again from the definition and not taken from the package, and so is whether the method of the lead reads a source that the answers of that list also draw on. Together with the first two modes this closes the chain: a figure on a page is a figure
 of the score, and a figure of the score is what two implementations count from the leads and the answers.
 
 The third mode checks what a table or a card should hold as well as what it does: a method with no card, a kind of lead with no row, a row that is there twice while another is missing, and a lead of a kind
@@ -476,6 +476,7 @@ def recount_family(bad: Disagreements, name: str, report: dict, leads: pd.DataFr
 BY_TRUST = ("first_look", "seen_before", "development")
 TOO_FEW = "too few to tell"
 NO_LEAD = "no lead of this kind was shown for a test gene"
+NOT_APPLICABLE = "not applicable"
 LEAD_TABLES = {"approved_drug_leads": "drug", "nutrient_leads": "nutrient"}
 FIGURE_COLUMNS = (("base_rate", "rate"), ("range_low", "low"), ("range_high", "high"), ("chance_rate", "chance_rate"), ("lift", "lift"), ("lift_low", "lift_low"), ("lift_high", "lift_high"))
 
@@ -669,6 +670,16 @@ def recount_shown(bad: Disagreements, results: dict, outputs: Path, published: P
             bad.check(f"{where} figure_from", row.figure_from, statuses[counted_on] if counted_on else NO_LEAD)
             bad.check(f"{where} figure_is_blind", row.figure_is_blind, "yes" if family == "first_look" else "no")
             bad.check(f"{where} leads_judged", int(row.leads_judged), figures["leads"])
+            # Whether the method of the lead reads a source that the answers of the list its figure was counted on also draw on: from the flags the score holds for that method on that list, the counts of every one of which
+            # `recount_overlaps` makes again from the answers, and not from the card or the package. Where the figure was counted on no list there is nothing to overlap.
+            if counted_on is None:
+                bad.check(f"{where} possible_overlap", row.possible_overlap, NOT_APPLICABLE)
+            elif row.method not in results["lists"][counted_on]["tracks"][track].get("ancestry", {}):
+                bad.compared += 1
+                bad.found.append(f"{where}: the score holds no flags, not even an empty list of them, for the method {row.method} on {counted_on}")
+            else:
+                flags = results["lists"][counted_on]["tracks"][track]["ancestry"][row.method]
+                bad.check(f"{where} possible_overlap", row.possible_overlap, "yes" if any(flag["answers_from_it"] > 0 for flag in flags) else "no")
             bad.check(f"{where} of_those_known_treatments", int(row.of_those_known_treatments), figures["hits"])
             if family is None:
                 for column, _key in FIGURE_COLUMNS:

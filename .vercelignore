@@ -1,5 +1,7 @@
 # What a deploy from the command line uploads is the folder of pages that vercel.json serves, and vercel.json.
 # Everything else is the earlier versions and their inputs, hundreds of megabytes that no page needs.
+# This is the allow-list shape that the Vercel documentation shows: ignore everything at the root, then take back what is wanted, the folder first and then what is in it.
 /*
 !/standalone_reports
+!/standalone_reports/**
 !/vercel.json

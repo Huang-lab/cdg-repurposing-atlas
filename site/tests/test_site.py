@@ -65,7 +65,8 @@ def test_vercel_serves_the_folder_that_is_published_and_asks_crawlers_to_stay_aw
 def test_a_deploy_from_the_command_line_uploads_the_served_folder_and_its_configuration_and_nothing_else():
     """The repository is mostly earlier versions and their inputs, which no page needs, so a deploy that uploaded all of it would be slow and could be refused for its size.
 
-    `git ls-files --ignored` reads the patterns the way the tool that reads them does, and is asked about every file the repository tracks.
+    `git ls-files --ignored` is asked about every file the repository tracks. It reads the patterns the way git reads them, which is how the Vercel documentation says its own file is read ("works similarly to a
+    .gitignore"), and the tool's own matcher is not run here: the first upload of a deploy says how many megabytes it sends, and that is about thirteen, where hundreds would mean the file was read differently.
     """
     if not (REPO / ".git").exists():
         pytest.skip("this is not a clone of the repository, so there is no list of tracked files to ask")

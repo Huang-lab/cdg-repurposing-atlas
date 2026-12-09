@@ -19,7 +19,8 @@ Two defects of the publication, and none of the result, are known.
 Found on 9 December 2026, while the pages were being checked.
 In version 7 that table was one file, `tables/approved_drug_leads.csv`.
 Here it is in two parts, because one file would be larger than a file kept in the repository may be.
-The old address is sent to the start page, where both parts are linked, so a script that fetched it now receives a web page and stops on it.
+The old address is sent to the start page, where both parts are linked, so that a link somebody kept leads to a page that says what changed.
+A script that fetches it is given that page with a success status, and a script that does not check what it was given may read the page as if it were the table.
 Read the two parts instead: `TABLES.md` names them and says what each column is.
 Three tables kept their names and have other columns here: the gene summary, the report card of the methods and the nutrient leads.
 The lead tables no longer have the two columns that gave the rate of version 7, because that rate was counted in a way that favoured the leads that were right, as `repurposing_v7/KNOWN_DEFECTS.md` says.
