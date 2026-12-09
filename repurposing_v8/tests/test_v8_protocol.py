@@ -177,7 +177,7 @@ def test_every_line_of_the_protocol_is_one_sentence_or_less():
 
 
 def test_the_protocol_uses_the_plain_dash_and_not_the_long_one():
-    assert "—" not in PROTOCOL
+    assert "\u2014" not in PROTOCOL
 
 
 @pytest.mark.parametrize("phrase", ["not blind", "possible leakage", "upper limit", "cannot be tested"])

@@ -343,7 +343,7 @@ def test_no_reason_in_the_real_tables_names_a_code_of_the_human_phenotype_ontolo
     for track in ("drug", "nutrient"):
         for row in real[track]:
             assert not re.search(r"\bHP:\d{3,}", row["why"]), row["why"][:200]
-            assert "—" not in row["why"], "the plain dash and never the long one"
+            assert "\u2014" not in row["why"], "the plain dash and never the long one"
 
 
 @needs_the_tables

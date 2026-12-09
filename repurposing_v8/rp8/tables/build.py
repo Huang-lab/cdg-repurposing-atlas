@@ -300,13 +300,26 @@ def table_files(name: str) -> list[Path]:
     return parts
 
 
+def read_file(path: Path) -> list[dict]:
+    """Every row of one file of a published table."""
+    with open(path, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
 def read_rows(name: str) -> list[dict]:
     """Every row of a published table, whether it is one file or several, as the dictionaries a csv reader gives."""
     rows: list[dict] = []
     for path in table_files(name):
-        with open(path, newline="", encoding="utf-8") as handle:
-            rows.extend(csv.DictReader(handle))
+        rows.extend(read_file(path))
     return rows
+
+
+def evidence() -> tuple[dict[str, list[dict]], dict[str, list[dict]]]:
+    """What is published for each CDG gene, in the order the evidence gives it, the strongest first: records of a benefit or a rescue, and records of symptom relief, kept apart.
+
+    A page that shows the records of a gene from more than one table puts them back in this order.
+    """
+    return _evidence()
 
 
 def published() -> list[dict]:
