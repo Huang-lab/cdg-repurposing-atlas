@@ -35,6 +35,7 @@ Every published record, report of symptom relief and lead for an approved medici
 | `also_proposed_by` | the other methods that proposed the same thing for this gene, each with its kind of lead |
 | `figure_from` | the family of lists the figure beside the lead was counted on, in words: the first look where the kind of lead has enough leads there and that list can be called blind, and otherwise the most trusted list that has enough, or the list that holds the most leads where none has enough; empty for a published record |
 | `figure_is_blind` | yes only where the figure was counted on the first look, and no everywhere else, because every other figure is an upper limit; empty for a published record |
+| `possible_overlap` | yes where a source the method that proposed the lead reads is also a source of the list its figure was counted on, so that part of the figure may be what the method was given, no where none was found, and not applicable where no list holds a lead of the kind; empty for a published record |
 | `leads_judged` | how many leads of this kind were put to the answer keys on that list, every one of them, with the disease group of each gene left out |
 | `of_those_known_treatments` | how many of those leads turned out to be a known treatment |
 | `base_rate` | the share of those leads that turned out to be a known treatment, or the reason there is none |
@@ -183,6 +184,7 @@ The same for nutrients and supplements.
 | `also_proposed_by` | the other methods that proposed the same thing for this gene, each with its kind of lead |
 | `figure_from` | the family of lists the figure beside the lead was counted on, in words: the first look where the kind of lead has enough leads there and that list can be called blind, and otherwise the most trusted list that has enough, or the list that holds the most leads where none has enough; empty for a published record |
 | `figure_is_blind` | yes only where the figure was counted on the first look, and no everywhere else, because every other figure is an upper limit; empty for a published record |
+| `possible_overlap` | yes where a source the method that proposed the lead reads is also a source of the list its figure was counted on, so that part of the figure may be what the method was given, no where none was found, and not applicable where no list holds a lead of the kind; empty for a published record |
 | `leads_judged` | how many leads of this kind were put to the answer keys on that list, every one of them, with the disease group of each gene left out |
 | `of_those_known_treatments` | how many of those leads turned out to be a known treatment |
 | `base_rate` | the share of those leads that turned out to be a known treatment, or the reason there is none |

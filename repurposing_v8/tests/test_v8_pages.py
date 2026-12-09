@@ -829,3 +829,191 @@ def test_a_list_with_no_answers_divides_nothing_where_an_overlap_is_put_in_words
         for found in card["by_list"]["first_look"].values():
             found["leakage"] = [{**e, "answers": 0, "answers_from_it": 0} for e in found["leakage"]]
     assert verdict.flagged(made) and slide_texts(made)["overlap"]
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# A figure that may be partly what its method was given says so wherever it is read
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def overlaps_in_the_card(found: dict, track: str, family) -> list:
+    """What the card file holds for a method on a list and a track, read as the file has it and not through the code that draws a page. A figure counted on no list has none."""
+    return found["by_list"][family][track]["leakage"] if family else []
+
+
+def slide_markups(facts: dict) -> dict[str, str]:
+    return {slide_id: markup for slide_id, _, markup in slides.build_slides(facts).slides}
+
+
+def a_figure(**more) -> dict:
+    return {"leads": 40, "hits": 4, "groups": 9, "enough_to_tell": True, "label": "better than guessing", "rate": 0.1, "low": 0.04, "high": 0.2, "chance_rate": 0.001,
+            "lift": 100.0, "lift_low": 40.0, "lift_high": 200.0, **more}
+
+
+CAUTION = 'class="tag tag-flag"'
+
+
+def test_the_caution_beside_a_figure_is_one_tag_and_one_sentence_under_the_plot_and_neither_where_no_row_has_it():
+    marked, plain = figures.lift_row("One", "first look", a_figure(), caution=True), figures.lift_row("Two", "first look", a_figure())
+    assert marked["caution"] == parts.OVERLAP_TAG and plain["caution"] == "", "a row is plain unless it is said to carry the caution"
+    one = parts.lift_plot([marked, plain], scale=(0.1, 1000.0))
+    assert one.count(CAUTION) == 1 and html.unescape(one).count(parts.OVERLAP_NOTE) == 1
+    both = parts.lift_plot([marked, figures.lift_row("Three", "first look", a_figure(), caution=True)], scale=(0.1, 1000.0))
+    assert both.count(CAUTION) == 2 and html.unescape(both).count(parts.OVERLAP_NOTE) == 1, "two marked rows are two tags and still one sentence"
+    nothing = parts.lift_plot([plain, plain], scale=(0.1, 1000.0))
+    assert CAUTION not in nothing and parts.OVERLAP_NOTE not in html.unescape(nothing)
+    quiet = parts.lift_plot([marked], scale=(0.1, 1000.0), note="")
+    assert quiet.count(CAUTION) == 1 and parts.OVERLAP_NOTE not in html.unescape(quiet), "a page that says it in its own place turns the sentence off"
+    assert f'title="{html.escape(parts.OVERLAP_TITLE)}"' in one, "the tag says in a hover what it means, for a reader who has not read the sentence"
+
+
+def test_the_caution_is_said_in_words_a_reader_who_has_never_seen_this_page_can_follow():
+    for said in (parts.OVERLAP_TAG, parts.OVERLAP_TITLE, parts.OVERLAP_NOTE):
+        assert said and "\u2014" not in said and not broken_rules_in([said]), said
+    assert parts.OVERLAP_NOTE.startswith("Possible overlap") and parts.OVERLAP_TAG in parts.OVERLAP_NOTE.lower(), "the sentence begins with the words of the tag, so that the two are read together"
+    assert parts.OVERLAP_NOTE.endswith("."), "a sentence"
+
+
+@needs_the_pages
+def test_a_method_of_the_report_chart_carries_the_caution_exactly_where_the_list_its_figure_was_counted_on_overlaps_what_it_reads(facts, card):
+    by_title = {found["title"]: found for found in card["cards"]}
+    marked = dict.fromkeys(report_card.TRACKS, 0)
+    for track in report_card.TRACKS:
+        for row in figures.method_rows(facts, track):
+            found = by_title[row["name"]]
+            expected = bool(overlaps_in_the_card(found, track, found["headline"][track]["counted_on"]))
+            assert bool(row["caution"]) == expected and row["caution"] in ("", parts.OVERLAP_TAG), (track, row["name"])
+            marked[track] += expected
+        for family, rows in figures.method_groups(facts, track).items():
+            for row in rows:
+                found = by_title[row["name"]]
+                assert found["headline"][track]["counted_on"] == family, "a method sits in the group of the list its figure was counted on"
+                assert bool(row["caution"]) == bool(overlaps_in_the_card(found, track, family)), (track, family, row["name"])
+    assert all(marked.values()), f"a method is marked on each track, or this checks nothing: {marked}"
+
+
+@needs_the_pages
+def test_the_report_marks_its_chart_rows_and_the_rows_of_the_card_of_each_method_and_says_what_the_mark_means_once_before_the_charts(built, facts, card):
+    page = built["benchmark.html"]
+    chart = re.search(r'<section class="card" id="one".*?</section>', page, re.S).group(0)
+    expected = sum(1 for track in report_card.TRACKS for row in figures.together_rows(facts, track) + figures.method_rows(facts, track) if row["caution"])
+    assert expected and chart.count(CAUTION) == expected, "the rows of every method together carry it as the rows of one method do"
+    said = html.unescape(chart).count(parts.OVERLAP_NOTE)
+    assert said == 1, "the sentence is said once for both tracks, and before the first chart that has the mark"
+    assert chart.index(parts.OVERLAP_NOTE) < chart.index(CAUTION), "and it comes before a reader meets the first mark"
+    for found in card["cards"]:
+        section = re.search(rf'<section class="card meth" id="method-{found["method"]}".*?</section>', page, re.S).group(0)
+        rows = sum(1 for track in report_card.TRACKS for family in report_card.FAMILIES if found["by_list"][family][track]["leads"] and found["by_list"][family][track]["leakage"])
+        anywhere = any(found["by_list"][family][track]["leakage"] for track in report_card.TRACKS for family in report_card.FAMILIES)
+        plot_marks = section.count(CAUTION) - (1 if anywhere else 0)
+        assert (plot_marks if found["can_be_tested"] else 0) == (rows if found["can_be_tested"] else 0), found["method"]
+        assert (f">{parts.OVERLAP_TAG}</span>" in section) == anywhere, f"{found['method']}: the card carries the tag exactly when something overlaps"
+        assert parts.OVERLAP_NOTE not in html.unescape(section), "a card says it in its own sentence, and not twice"
+
+
+@needs_the_pages
+def test_a_slide_of_the_methods_carries_the_caution_on_the_rows_it_applies_to_and_one_sentence_and_a_slide_with_no_such_row_says_nothing_of_it(facts):
+    markups, texts = slide_markups(facts), slide_texts(facts)
+    marked_slides = 0
+    for track in verdict.blind_tracks(facts):        # a track too small to be called blind has no slide of its methods, and says why on a slide of its own
+        for family, rows in figures.method_groups(facts, track).items():
+            slide_id = f"methods-{track}-{family.replace('_', '-')}"
+            marked = sum(1 for row in rows if row["caution"])
+            assert markups[slide_id].count(CAUTION) == marked, slide_id
+            assert texts[slide_id].count(parts.OVERLAP_NOTE) == (1 if marked else 0), slide_id
+            marked_slides += bool(marked)
+    assert marked_slides >= 2, "the real data has marked rows on more than one slide, or this checks little"
+
+
+@needs_the_pages
+def test_the_gene_browser_marks_each_lead_whose_figure_may_be_partly_what_its_method_was_given_and_names_the_source_in_the_words_of_the_report(built, card):
+    page = built["explorer.html"]
+    data = data_of(page)
+    assert data["overlap"] == {"tag": parts.OVERLAP_TAG, "title": parts.OVERLAP_TITLE}
+    kinds = {kind["kind"]: kind for found in card["cards"] for kind in found["kinds_of_lead"]}
+    by_method = {found["method"]: found for found in card["cards"]}
+    marked = dict.fromkeys(report_card.TRACKS, 0)
+    for track in report_card.TRACKS:
+        for name, found in data["kinds"][track].items():
+            family = kinds[name]["headline"][track]["counted_on"]
+            expected = [parts.leakage_words(entry) for entry in overlaps_in_the_card(by_method[found["m"]], track, family)]
+            assert found["leak"] == expected, (track, name)
+            marked[track] += bool(expected)
+    assert all(marked.values()), f"a kind of lead is marked on each track, or this checks nothing: {marked}"
+    drawing = page.split("function leadCard(")[1].split("/* ---------- the gene page")[0]
+    for needed in ("OVERLAP.tag", "OVERLAP.title", "k.leak", "Possible overlap, counted on"):
+        assert needed in drawing, f"a lead is not drawn with {needed}"
+    assert "A lead marked possible overlap" in page, "the page that says how to read a gene says what the mark means"
+
+
+@needs_the_pages
+def test_the_six_numbers_of_the_start_page_are_in_rows_of_three_or_two_or_one_so_that_no_row_is_left_part_empty(built):
+    page = built["index.html"]
+    block = re.search(r'<div class="kpis sixfold">(.*?)</section>', page, re.S)
+    assert block and block.group(1).count('<div class="kpi">') == 6
+    columns = [int(n) for n in re.findall(r"\.kpis\.sixfold \{ grid-template-columns: repeat\((\d+), minmax\(0, 1fr\)\);", shell.STYLE)]
+    assert columns == [3, 2], "three across, then two across when the screen narrows, then one across below that"
+    assert all(6 % n == 0 for n in columns)
+    assert re.search(r"\.kpis\.sixfold \{ grid-template-columns: minmax\(0, 1fr\); \}", shell.STYLE), "and one across on a phone"
+
+
+@needs_the_pages
+def test_the_links_of_the_start_page_are_three_cards_across_and_the_tables_are_one_wide_card_under_them_with_their_files_in_two_columns(built):
+    page = built["index.html"]
+    grid = re.search(r'<div class="cols3">(.*?)</section>', page, re.S).group(1)
+    assert grid.count('<article class="card">') == 3 and grid.count('<article class="card wide">') == 1
+    assert grid.index('<article class="card wide">') > grid.rindex('<article class="card">'), "the wide card is the last, under the three"
+    assert re.search(r"\.cols3 \{ display: grid; grid-template-columns: repeat\(3, minmax\(0, 1fr\)\);", shell.STYLE)
+    assert re.search(r"\.cols3 > \.wide \{ grid-column: 1 / -1; \}", shell.STYLE) and re.search(r"\.wide \.dl-list \{ display: block; column-count: 2;", shell.STYLE), "a list of links runs down two columns, which only a block does and a grid does not"
+    assert 'class="cols2"' not in page.split('id="go-h"')[1], "the links no longer use the grid that left one card alone beside empty space"
+
+
+@needs_the_pages
+def test_every_kind_of_tag_a_page_uses_has_a_style_in_that_page_or_it_would_be_printed_as_plain_words(built):
+    """The slides have a sheet of their own, so a tag that was added to the others and not to it is a word with no pill around it. That is what a reader of the slides saw before this was checked."""
+    for name in PAGES:
+        page = built[name]
+        style = "".join(re.findall(r"<style[^>]*>(.*?)</style>", page, re.S))
+        used = set(re.findall(r"\btag-[a-z]+\b", re.sub(r"<style[^>]*>.*?</style>", "", page, flags=re.S)))
+        defined = set(re.findall(r"\.(tag-[a-z]+)\b", style))
+        assert used <= defined, f"{name}: {sorted(used - defined)} have no style in the page"
+        assert used or name == "index.html", f"{name} draws tags, or this checks nothing"
+
+
+@needs_the_pages
+def test_a_row_of_every_method_together_carries_the_caution_when_a_method_that_made_a_lead_on_that_list_overlaps_its_answers(facts, card):
+    flagged = 0
+    for track in report_card.TRACKS:
+        rows = figures.together_rows(facts, track)
+        assert len(rows) == len(report_card.FAMILIES)
+        for family, row in zip(report_card.FAMILIES, rows, strict=True):
+            expected = any(found["by_list"][family][track]["leads"] and found["by_list"][family][track]["leakage"] for found in card["cards"])
+            assert bool(row["caution"]) == expected and row["caution"] in ("", parts.OVERLAP_TAG), (track, family)
+            flagged += expected
+    assert flagged >= 4, "the real data has the caution on the rows of every method together, or this checks little"
+
+
+@needs_the_pages
+def test_the_headline_slide_and_the_slide_on_the_small_track_say_possible_overlap_where_the_methods_together_may_have_been_given_part_of_the_answers(facts):
+    markups, texts = slide_markups(facts), slide_texts(facts)
+    blind = verdict.blind_tracks(facts)
+    for track in blind:
+        slide = f"question-one-{track}"
+        flagged = bool(figures.together_rows(facts, track)[0]["caution"])
+        assert ('class="chip flag"' in markups[slide]) == flagged, slide
+        assert texts[slide].count(parts.OVERLAP_NOTE) == (1 if flagged else 0), slide
+    assert any(figures.together_rows(facts, track)[0]["caution"] for track in blind), "the first look of the real data is flagged on a blind track, or this checks little"
+    for track in report_card.TRACKS:
+        if track in blind:
+            continue
+        flagged = any(row["caution"] for row in figures.together_rows(facts, track))
+        slide = f"too-small-{track}"
+        assert texts[slide].count(parts.OVERLAP_NOTE) == (1 if flagged else 0), f"{slide}: said once, in the caption, and not twice by the plot as well"
+        assert markups[slide].count(CAUTION) == sum(1 for row in figures.together_rows(facts, track) if row["caution"]), slide
+
+
+@needs_the_pages
+def test_every_tone_of_chip_a_slide_uses_has_a_style_in_the_slides(built):
+    page = built["deck.html"]
+    style = "".join(re.findall(r"<style[^>]*>(.*?)</style>", page, re.S))
+    used = set(re.findall(r'class="chip ([a-z]+)"', re.sub(r"<style[^>]*>.*?</style>", "", page, flags=re.S)))
+    assert used and used <= set(re.findall(r"\.chip\.([a-z]+)", style)), f"a chip with no style is plain words: {sorted(used - set(re.findall(r'.chip.([a-z]+)', style)))}"

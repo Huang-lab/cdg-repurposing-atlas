@@ -42,7 +42,7 @@ def _table_links(facts: dict) -> str:
             items.append(f'<li><a href="tables/{esc(files[0])}" download>{esc(_capital(says))}</a> <span class="muted">({number(rows)} rows)</span></li>')
         else:
             links = ", ".join(f'<a href="tables/{esc(name)}" download>part {number(i)} of {number(len(files))}</a>' for i, name in enumerate(files, 1))
-            items.append(f'<li>{esc(_capital(says))}: {links} <span class="muted">({number(rows)} rows)</span></li>')
+            items.append(f'<li><span>{esc(_capital(says))}: <span class="parts">{links}</span></span> <span class="muted">({number(rows)} rows)</span></li>')
     return '<ul class="dl-list">' + "".join(items) + "</ul>"
 
 
@@ -111,7 +111,7 @@ def landing(facts: dict) -> str:
 <section aria-labelledby="num-h">
   <h2 id="num-h">What is here, in numbers</h2>
   <p class="muted">Every figure is counted from the published tables, and each one carries the sentence that says what limits it.</p>
-  <div class="kpis">
+  <div class="kpis sixfold">
     {parts.kpi(number(genes["with_anything"]) + " of " + number(genes["all"]), "genes have a published record or at least one lead", genes["limit"])}
     {parts.kpi(number(genes["with_a_published_record"]), "genes have something already published for them", records["limit"])}
     {parts.kpi(number(outside), "published records and reports of symptom relief are no item of either list, such as a gene therapy or a diet, and are shown all the same",
@@ -144,7 +144,7 @@ def landing(facts: dict) -> str:
 
 <section aria-labelledby="go-h">
   <h2 id="go-h">Where to go next</h2>
-  <div class="cols2">
+  <div class="cols3">
     <article class="card">
       <h3>The genes</h3>
       <p>One page for each of the {esc(number(genes["all"]))} genes: what is already published, what is proposed and why, what was recorded as tried or to be avoided,
@@ -161,7 +161,7 @@ def landing(facts: dict) -> str:
       <p>The whole thing in order, for reading through rather than looking up: what a lead is, the methods, the test, the safeguards and the limits.</p>
       <p style="margin-top:10px"><a class="btn" href="deck.html">Open the slides</a></p>
     </article>
-    <article class="card">
+    <article class="card wide">
       <h3>The tables</h3>
       <p>Everything on these pages is in these files, uncapped, with one row for every candidate that was proposed.</p>
       {_table_links(facts)}
@@ -298,6 +298,8 @@ def _label_counts_table(facts: dict) -> str:
 
 def _one_section(facts: dict, scale: tuple[float, float]) -> str:
     drawn = [row["lift"] for track in TRACKS for row in figures.together_rows(facts, track) + figures.method_rows(facts, track) if row.get("lift")]
+    marked = any(row["caution"] for track in TRACKS for row in figures.together_rows(facts, track) + figures.method_rows(facts, track))
+    overlap_note = f'<p class="small muted">{esc(parts.OVERLAP_NOTE)} The card of each method, further down this page, says which source.</p>' if marked else ""
     why_by_tens = (f"The scale goes up by tens, because the lowest figure here is {times(min(drawn))} as often as chance and the highest is {times(max(drawn))} as often." if drawn
                    else "The scale goes up by tens.")
     blocks = []
@@ -306,9 +308,9 @@ def _one_section(facts: dict, scale: tuple[float, float]) -> str:
         note = "" if held["can_be_called_blind"] else f'<p class="small muted">{esc(verdict.too_small(facts, track))}</p>'
         blocks.append(
             f'<h3 style="margin-top:18px">{esc(_capital(TRACK_WORDS[track]))}</h3>{note}'
-            f"{parts.lift_plot(figures.together_rows(facts, track), scale=scale, right_heading='What the counts are')}"
+            f"{parts.lift_plot(figures.together_rows(facts, track), scale=scale, right_heading='What the counts are', note='')}"
             f'<h4 style="margin-top:16px">Each method on its own, on the most trusted list that has enough leads to tell</h4>'
-            f"{parts.lift_plot(figures.method_rows(facts, track), scale=scale, right_heading='What the counts are', legend=False)}"
+            f"{parts.lift_plot(figures.method_rows(facts, track), scale=scale, right_heading='What the counts are', legend=False, note='')}"
         )
     return f"""
 <section class="card" id="one" aria-labelledby="one-h">
@@ -316,6 +318,7 @@ def _one_section(facts: dict, scale: tuple[float, float]) -> str:
   <p>A dot is how many times as often as picking at random a method's leads turned out to be a known treatment, and the line around it is the range the counts allow.
   The dashed line at 1 is what picking at random does, so a line that crosses it could be chance. {esc(why_by_tens)}</p>
   <p class="small muted">{esc(facts["methods"]["limit"])}</p>
+  {overlap_note}
   {_label_counts_table(facts)}
   {''.join(blocks)}
 </section>
@@ -444,9 +447,10 @@ def _cdg_line(card: dict, top: int) -> str:
 
 def _method_card(facts: dict, card: dict, scale: tuple[float, float]) -> str:
     key = card["method"]
-    rows = [figures.lift_row(parts.TRACK_SHORT[track], figures.status_sub(family, facts["benchmark"]["headline"][family][track]), card["by_list"][family][track]["base_rate"])
+    rows = [figures.lift_row(parts.TRACK_SHORT[track], figures.status_sub(family, facts["benchmark"]["headline"][family][track]), card["by_list"][family][track]["base_rate"],
+                             caution=bool(report_card.overlap_on(card, family, track)))
             for track in TRACKS for family in FAMILIES if card["by_list"][family][track]["leads"]]
-    plot = parts.lift_plot(rows, scale=scale, legend=False) if card["can_be_tested"] and rows else ""
+    plot = parts.lift_plot(rows, scale=scale, legend=False, note="") if card["can_be_tested"] and rows else ""
     head = card["headline"]
     tags = "".join(" " + _tag(head[track]["figures"]["label"], parts.TRACK_SHORT[track] + ": ") for track in TRACKS) if card["can_be_tested"] else ' <span class="tag tag-soft">cannot be tested</span>'
     said = []
@@ -478,7 +482,8 @@ def _method_card(facts: dict, card: dict, scale: tuple[float, float]) -> str:
     why_not = f'<p class="small muted">{esc(card["why_not"])}</p>' if card["why_not"] else ""
     cannot = f'<p class="small"><b>What it cannot do:</b> {esc(parts.plainly(card["cannot"]))}.</p>' if card["cannot"] else ""
     acknowledgement = (f'<p class="small"><b>Acknowledgement.</b> {esc(facts["credits"]["hpo"]["statement"])}<br>{esc(facts["credits"]["hpo"]["citation"])}</p>' if key == "phenotype" else "")
-    overlap = '<p><span class="tag tag-caution">possible overlap with the answers</span> <span class="small muted">What this method reads may overlap with a list of answers it is counted on, so those figures are upper limits. The detail is under "For experts".</span></p>' if flags else ""
+    overlap = (f'<p><span class="tag tag-flag">{esc(parts.OVERLAP_TAG)}</span> <span class="small muted">What this method reads may overlap with a list of answers it is counted on, so those figures are upper limits. '
+               'The rows of the chart that carry the tag are the ones this applies to, and the detail is under "For experts".</span></p>') if flags else ""
     expert = (f'<details class="plain" style="margin-top:8px"><summary>For experts: the exact counts, what it was learned on, and what limits it</summary><div class="inner">'
               f'{"".join(said)}<p class="small"><b>What it was learned on:</b> {esc(parts.plainly(card["learned_on"]))}.</p>{cannot}'
               f'<p class="small"><b>What it reads:</b> {esc(inputs)}.</p>'

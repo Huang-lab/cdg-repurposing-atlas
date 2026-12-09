@@ -15,10 +15,10 @@ Treatment hypotheses for the 198 genes behind congenital disorders of glycosylat
 | Page | What it is |
 | --- | --- |
 | [`index.html`](standalone_reports/index.html) | where to start, with a gene finder |
-| [`explorer.html`](standalone_reports/explorer.html) | one page for each of the 198 genes (`/explorer`) |
+| [`explorer.html`](standalone_reports/explorer.html) | one page for each gene (`/explorer`) |
 | [`benchmark.html`](standalone_reports/benchmark.html) | how well each method works, in counts (`/benchmark`) |
 | [`deck.html`](standalone_reports/deck.html) | the whole thing in order, for reading through (`/deck`) |
-| [`tables/`](standalone_reports/tables/) | ten tables holding everything on those pages, uncapped; the one with the approved-medicine leads is in two parts |
+| [`tables/`](standalone_reports/tables/) | the tables holding everything on those pages, uncapped; the one with the approved-medicine leads is in two parts |
 
 Every address an earlier version published is redirected to the page that replaces it, so a link somebody kept still works.
 
@@ -34,6 +34,7 @@ Where a sentence is quoted word for word from [`repurposing_v8/RESULTS.md`](repu
    Picking medicines at random would have found 0.11%, so that is 7.9 times as often as chance.
    The list covers 25 disease groups, and allowing for that the true figure could be anywhere from 4.2 times to 14 times.
    That is better than guessing, and it is still a low rate in plain terms: about 1 lead in 110.
+   The "Use the scores of a public drug-matching model" method, on approved medicines: its inputs include the assessment reports of the European Medicines Agency, and 123 of the 123 known treatments on this list (100%) were taken from it or from sources that draw on it, so some of what it finds here it may have been given.
    On nutrients and supplements, the list built after the methods were frozen holds only 15 genes in 11 disease groups, below the 30 genes in 20 disease groups that were required before anything is called blind, so nothing on nutrients and supplements is called blind.
 3. **The methods together did not clearly add to a plain list of the treatments that other diseases use.**
    When the last 3 of that list's first 10 places for each gene were given to the methods' best 3 leads, 5 genes gained a known treatment and 1 lost one, of 34: a net change of +11.8 points, which the counts allow to be anywhere from -3.7 to +31.7 points.
@@ -63,6 +64,10 @@ bash scripts/check_hygiene.sh
 
 `run.py all` never freezes, never builds the unopened list of answers and never scores: those three stages are run by name, by a person, and refuse a second time.
 `site/publish.py` is the only thing that writes into `standalone_reports/`, and `site/latest.json` names the folder it copies in.
+
+Nothing in those commands deploys.
+`vercel.json` serves `standalone_reports/` as it is, with no build, and `.vercelignore` keeps a deploy from the command line to that folder and `vercel.json`, because the rest of the repository is earlier versions and their inputs, which no page needs.
+From the repository root, once you are logged in to Vercel, `npx vercel deploy --prod` publishes what is in `standalone_reports/`.
 
 ## Rules that protect the benchmarks and the archives
 

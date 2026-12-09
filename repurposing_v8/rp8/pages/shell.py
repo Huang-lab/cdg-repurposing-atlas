@@ -147,7 +147,18 @@ main#view { padding-top: 22px; padding-bottom: 12px; display: flex; flex-directi
 section > .card + .card { margin-top: 20px; }
 .starttop { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+/* A row of cards is whole, or it is one card across the whole width: three to a row and then one under them, and never one card left beside empty space. */
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cols3 > .wide { grid-column: 1 / -1; }
+/* In a card the whole width wide the files run down two columns, each with its name on the left and its number of rows on the right, so that a name that wraps does not push its count under it. */
+.wide .dl-list { display: block; column-count: 2; column-gap: 40px; }
+.wide .dl-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; break-inside: avoid; border-bottom: 1px solid var(--line); }
+.wide .dl-list li > :first-child { flex: 1 1 auto; min-width: 0; }
+.wide .dl-list li > .muted { flex: none; white-space: nowrap; }
+.dl-list .parts { white-space: nowrap; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+/* Six numbers fall in three rows of two, two rows of three or one column, and never in a row of four and a row of two. */
+.kpis.sixfold { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
 .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; display: flex; flex-direction: column; gap: 5px;
        min-width: 0; overflow-wrap: anywhere; }
 .kpi .val { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -168,6 +179,8 @@ ul.clean b, ol.clean b { color: var(--ink); }
 h2 .tag, h3 .tag, h4 .tag { font-family: var(--font-body); }
 .tag-bad { background: var(--bad-bg); color: var(--bad-fg); }
 .tag-caution { background: var(--caution-bg); color: var(--caution-fg); }
+/* A flag on how to read a figure is an outline, so that it is not mistaken for what the figure says, which is a filled tag. */
+.tag-flag { background: transparent; color: var(--caution-fg); box-shadow: inset 0 0 0 1.5px var(--caution-fg); }
 .rank { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; min-height: 24px; padding: 1px 8px; border-radius: 6px;
         font-weight: 750; font-size: 12px; flex-shrink: 0; }
 .r-known { background: var(--known-bg); color: var(--known-fg); }
@@ -294,7 +307,12 @@ table.t.lists td:nth-child(2) { min-width: 17em; }
 .dl-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
 footer.foot { color: var(--muted); font-size: 13px; margin-top: 28px; padding: 18px 0 34px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 
+@media (max-width: 1000px) {
+  .kpis.sixfold { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 900px) {
+  .cols3 { grid-template-columns: minmax(0, 1fr); }
+  .wide .dl-list { column-count: 1; }
   .starttop, .split { grid-template-columns: minmax(0, 1fr); }
   .side { position: static; }
   .list { max-height: 240px; }
@@ -303,6 +321,9 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 28px; padding: 1
   .plot-axis > :first-child, .plot-axis > :last-child, .plot-head > :first-child, .plot-head > :last-child { display: none; }
   .funnel .row { grid-template-columns: minmax(0, 1fr) 74px; }
   .funnel .track { grid-column: 1 / -1; order: 3; }
+}
+@media (max-width: 640px) {
+  .kpis.sixfold { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   /* a table of sentences with a few figures at the end becomes one block for each row, each figure with its name in front of it */

@@ -196,10 +196,17 @@ def position(value, lowest: float, highest: float) -> float:
     return max(0.0, min(100.0, 100.0 * (math.log10(value) - math.log10(lowest)) / (math.log10(highest) - math.log10(lowest))))
 
 
-def lift_plot(rows: list[dict], *, scale: tuple[float, float], right_heading: str = "What the counts are", legend: bool = True) -> str:
+# The caution beside a figure that was counted on a list whose answers the method's own inputs may have drawn on. It is said in the same words on every page, so that a reader who meets it once knows it everywhere.
+OVERLAP_TAG = "possible overlap"
+OVERLAP_TITLE = "What a method reads is also a source of the list this figure was counted on, so part of the figure may be what the method was given."
+OVERLAP_NOTE = "Possible overlap: some answers may be what a method was given."
+
+
+def lift_plot(rows: list[dict], *, scale: tuple[float, float], right_heading: str = "What the counts are", legend: bool = True, note: str = OVERLAP_NOTE) -> str:
     """One row for each thing measured: a name, a track with a dot and its range and a line at 1 (what picking at random does), and the counts behind the dot.
 
-    `rows` carry `name`, `sub`, `lift`, `low`, `high`, `says` and `tag`. A row with no lift draws no dot, because a figure that cannot be given is not drawn at zero.
+    `rows` carry `name`, `sub`, `lift`, `low`, `high`, `says` and `tag`, and `caution` where the figure may be partly what the method was given. A row with no lift draws no dot, because a figure that
+    cannot be given is not drawn at zero. `note` is said once under the plot when a row carries the caution; a page that says it in a place of its own passes an empty one.
     """
     lowest, highest = scale
     at_chance = position(1.0, lowest, highest)
@@ -216,6 +223,8 @@ def lift_plot(rows: list[dict], *, scale: tuple[float, float], right_heading: st
                 whisk = f'<span class="plot-whisk" style="left:{left:.2f}%;width:{max(0.4, right - left):.2f}%"></span>'
             dot = f'<span class="plot-dot" style="left:{position(row["lift"], lowest, highest):.2f}%" title="{esc(times(row["lift"]))}"></span>'
         tag = f' <span class="tag {esc(row["tag"][0])}">{esc(row["tag"][1])}</span>' if row.get("tag") else ""
+        if row.get("caution"):
+            tag += f' <span class="tag tag-flag" title="{esc(OVERLAP_TITLE)}">{esc(row["caution"])}</span>'
         out.append(
             f'<div class="plot-row"><span class="nm"><b>{esc(row["name"])}</b>{tag}'
             + (f'<span class="sub">{esc(row["sub"])}</span>' if row.get("sub") else "")
@@ -231,6 +240,8 @@ def lift_plot(rows: list[dict], *, scale: tuple[float, float], right_heading: st
     out.append(f'<div class="plot-axis"><span></span><span class="ticks">{"".join(ticks)}</span><span></span></div>')
     if legend:
         out.append(LIFT_LEGEND)
+    if note and any(row.get("caution") for row in rows):
+        out.append(f'<p class="small muted" style="margin-top:8px">{esc(note)}</p>')
     return "".join(out)
 
 

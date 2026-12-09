@@ -185,7 +185,28 @@ const IN_PAGE = String.raw`
     return Array.from(document.querySelectorAll('a[href]')).map((a) => a.getAttribute('href'))
       .filter((h) => h && !/^(https?:|mailto:|#)/.test(h));
   }
-  window.__qa = { pageOverflow, cardOverflow, cutText, contrast, tapTargets, links, text: () => document.body.innerText || '' };
+  // A row of cards that stops short of the right edge of its grid leaves empty space beside it, such as four cards and then two, or three and then a lone narrow one.
+  // A card that is the whole row ends at the edge, so it is not found. Only the grids of cards are looked at: the numbers, and the pairs and triples of cards.
+  function partEmptyRows() {
+    const bad = [];
+    document.querySelectorAll('.kpis, .cols2, .cols3').forEach((grid) => {
+      if (!visible(grid)) return;
+      const box = grid.getBoundingClientRect(), style = getComputedStyle(grid);
+      const edge = box.right - parseFloat(style.paddingRight || '0') - parseFloat(style.borderRightWidth || '0');
+      const ends = new Map();
+      Array.from(grid.children).forEach((child) => {
+        if (!visible(child)) return;
+        const r = child.getBoundingClientRect();
+        const row = Math.round(r.top);
+        ends.set(row, Math.max(ends.get(row) || 0, r.right));
+      });
+      Array.from(ends.values()).forEach((end, index, all) => {
+        if (end < edge - 2) bad.push({ grid: desc(grid), row: index + 1, of: all.length, emptyBeside: Math.round(edge - end) });
+      });
+    });
+    return bad;
+  }
+  window.__qa = { pageOverflow, cardOverflow, cutText, contrast, tapTargets, links, partEmptyRows, text: () => document.body.innerText || '' };
   return true;
 })()
 `;
@@ -231,6 +252,7 @@ async function main() {
         found(`${at}: nothing scrolls sideways`, await evaluate('window.__qa.pageOverflow()'));
         found(`${at}: nothing escapes the card it is in`, await evaluate('window.__qa.cardOverflow()'));
         found(`${at}: no text is cut off`, await evaluate('window.__qa.cutText()'));
+        found(`${at}: no row of cards is left part empty`, await evaluate('window.__qa.partEmptyRows()'));
         found(`${at}: every text clears the contrast bar`, await evaluate('window.__qa.contrast()'));
         if (width < 600) found(`${at}: every tap target is big enough`, await evaluate('window.__qa.tapTargets()'));
         const text = await evaluate('window.__qa.text()');
@@ -251,6 +273,31 @@ async function main() {
           }
           await evaluate(IN_PAGE);
           found(`${at}: nothing escapes a card on the other sections`, await evaluate('window.__qa.cardOverflow()'));
+          // A lead whose figure may be partly what its method was given says so in its row and in its opened body. The gene is found from the data the page carries, so that this stays true of whichever gene it is.
+          const marked = await evaluate(`(() => {
+            const data = JSON.parse(document.getElementById('data').textContent);
+            for (const symbol of Object.keys(data.genes).sort()) {
+              const shown = data.genes[symbol].t.drug;
+              if ((shown.main || []).slice(0, 5).some((x) => data.kinds.drug[data.kind_names[x.c]].leak.length)) return symbol;
+            }
+            return '';
+          })()`);
+          check(`${at}: the data has a gene whose first leads carry the overlap caution`, marked !== '');
+          if (marked) {
+            await evaluate(`location.hash = ${JSON.stringify('#/gene/' + marked)}`);
+            await new Promise((r) => setTimeout(r, 450));
+            await evaluate(IN_PAGE);
+            const flags = await evaluate("Array.from(document.querySelectorAll('#g-main details.lead .perf .tag-flag')).map((e) => e.textContent)");
+            check(`${at}: a lead of ${marked} carries the caution tag, in these words`, flags.length > 0 && flags.every((f) => f === 'possible overlap'), JSON.stringify(flags));
+            await evaluate("(() => { const d = Array.from(document.querySelectorAll('#g-main details.lead')).find((x) => x.querySelector('.tag-flag')); if (d) d.open = true; })()");
+            const opened = await evaluate("(() => { const d = Array.from(document.querySelectorAll('#g-main details.lead')).find((x) => x.open && x.querySelector('.tag-flag')); return d ? d.textContent : ''; })()");
+            check(`${at}: the opened lead of ${marked} says what the overlap is`, /Possible overlap, counted on/.test(opened) && /was given|may have been given|upper limit/.test(opened), opened.slice(0, 160));
+            found(`${at}: nothing escapes the opened lead`, await evaluate('window.__qa.cardOverflow()'));
+            found(`${at}: no text of the opened lead is cut off`, await evaluate('window.__qa.cutText()'));
+            found(`${at}: every text of the opened lead clears the contrast bar`, await evaluate('window.__qa.contrast()'));
+          }
+          await evaluate("location.hash = '#/gene/PMM2'");
+          await new Promise((r) => setTimeout(r, 300));
           // An address names a gene, and that gene is the one shown: in whatever case the symbol is written, however the list was searched, and however badly the address is escaped.
           const shownGene = async (hash) => {
             await evaluate(`location.hash = ${JSON.stringify(hash)}`);

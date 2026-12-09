@@ -41,13 +41,14 @@ PUBLISHED, SYMPTOM, MAIN, EXPLORATORY = "published record", "symptom report", "m
 TOO_FEW = "too few to tell"
 NO_LEAD = "no lead of this kind was shown for a test gene"
 NO_SOURCE = "no source was kept for this record"
+NOT_APPLICABLE = "not applicable"
 
 TABLES = ("approved_drug_leads", "nutrient_leads", "other_published_records", "removed_candidates", "tried_or_avoid", "gene_summary", "evidence_sources", "rule_register", "method_report_card", "kinds_of_lead")
 TRACKS = (library.DRUG, library.NUTRIENT)
 LEAD_COLUMNS = (
     "gene", "rank", "section", "name", "item", "what_this_is", "method", "kind_of_lead", "why", "records", "quote", "lowered_because", "shown_with", "shown_first", "also_proposed_by",
-    "figure_from", "figure_is_blind", "leads_judged", "of_those_known_treatments", "base_rate", "range_low", "range_high", "chance_rate", "lift", "lift_low", "lift_high", "question_one",
-    "disease_groups_that_use_it", "how_common_it_is",
+    "figure_from", "figure_is_blind", "possible_overlap", "leads_judged", "of_those_known_treatments", "base_rate", "range_low", "range_high", "chance_rate", "lift", "lift_low", "lift_high",
+    "question_one", "disease_groups_that_use_it", "how_common_it_is",
 )
 OTHER_COLUMNS = ("gene", "rank", "section", "name", "what_it_is", "why", "records", "quote")
 WHAT_AN_ENTRY_IS = {
@@ -104,22 +105,24 @@ def how_common(groups: int) -> str:
     return "no disease group in the lists" if groups < 1 else estimators.tier_of(groups)
 
 
-def _figure(headline: dict, statuses: dict[str, str]) -> dict:
+def _figure(headline: dict, statuses: dict[str, str], may_overlap: bool = False) -> dict:
     """The columns that carry what a kind of lead is worth, for one lead, from the headline of its kind on its track. A kind that cannot be told says so in words in every cell, as the scorecard does.
 
     `statuses` says in the scorer's own words what each family of lists is, so that the table names the list a figure was counted on in the words every other table uses.
+    `may_overlap` is whether what the method of the lead reads meets the answers of that list (`report_card.overlap_on`): the cell says yes or no where a list holds a lead of the kind, and not applicable where none does.
     """
     found = headline["figures"]
     counted_on = headline["counted_on"]
     status = statuses[counted_on] if counted_on else NO_LEAD
+    overlap = ("yes" if may_overlap else "no") if counted_on else NOT_APPLICABLE
     if headline["family"] is None:
         return {
-            "figure_from": status, "figure_is_blind": "no", "leads_judged": found.get("leads", 0), "of_those_known_treatments": found.get("hits", 0),
+            "figure_from": status, "figure_is_blind": "no", "possible_overlap": overlap, "leads_judged": found.get("leads", 0), "of_those_known_treatments": found.get("hits", 0),
             "base_rate": TOO_FEW, "range_low": TOO_FEW, "range_high": TOO_FEW, "chance_rate": TOO_FEW, "lift": TOO_FEW, "lift_low": TOO_FEW, "lift_high": TOO_FEW,
             "question_one": found.get("label", TOO_FEW),
         }
     return {
-        "figure_from": status, "figure_is_blind": "yes" if headline["family"] == "first_look" else "no",
+        "figure_from": status, "figure_is_blind": "yes" if headline["family"] == "first_look" else "no", "possible_overlap": overlap,
         "leads_judged": found["leads"], "of_those_known_treatments": found["hits"],
         "base_rate": found["rate"], "range_low": found["low"], "range_high": found["high"], "chance_rate": found["chance_rate"],
         "lift": found["lift"], "lift_low": found["lift_low"], "lift_high": found["lift_high"], "question_one": found["label"],
@@ -127,7 +130,7 @@ def _figure(headline: dict, statuses: dict[str, str]) -> dict:
 
 
 def _blank_figure() -> dict:
-    return {name: "" for name in ("figure_from", "figure_is_blind", "leads_judged", "of_those_known_treatments", "base_rate", "range_low", "range_high", "chance_rate", "lift", "lift_low", "lift_high", "question_one")}
+    return {name: "" for name in ("figure_from", "figure_is_blind", "possible_overlap", "leads_judged", "of_those_known_treatments", "base_rate", "range_low", "range_high", "chance_rate", "lift", "lift_low", "lift_high", "question_one")}
 
 
 def why_of_a_record(entry: dict) -> str:
@@ -203,7 +206,8 @@ def rows_for(gene: str, track: str, published: list[dict], symptoms: list[dict],
             "method": candidate.method, "kind_of_lead": candidate.grade, "why": candidate.because, "records": "", "quote": "",
             "lowered_because": " | ".join(nomination.lowered_because), "shown_with": " | ".join(nomination.marks),
             "shown_first": "yes" if room else "no", "also_proposed_by": ";".join(candidate.also_by),
-            **_figure(kinds[candidate.bin]["headline"][track], statuses), "disease_groups_that_use_it": groups, "how_common_it_is": how_common(groups),
+            **_figure(kinds[candidate.bin]["headline"][track], statuses, kinds[candidate.bin].get("overlaps", {}).get(track, False)),
+            "disease_groups_that_use_it": groups, "how_common_it_is": how_common(groups),
         })
     # The reports of symptom relief go between the two kinds of lead.
     at = sum(1 for row in ordered if row["section"] in (PUBLISHED, MAIN))
@@ -225,7 +229,8 @@ def removed_row(gene: str, nomination) -> dict:
 
 def build_gene_tables() -> dict:
     report = _report()
-    kinds = {kind["kind"]: kind for card in report["cards"] for kind in card["kinds_of_lead"]}
+    kinds = {kind["kind"]: {**kind, "overlaps": {track: bool(report_card.overlap_on(card, kind["headline"][track]["counted_on"], track)) for track in TRACKS}}
+             for card in report["cards"] for kind in card["kinds_of_lead"]}
     statuses = {family: found["status"] for family, found in report["lists"].items()}
     used = popularity()
     helps, eases = _evidence()

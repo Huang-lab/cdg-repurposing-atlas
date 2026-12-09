@@ -125,7 +125,18 @@ main#view { padding-top: 22px; padding-bottom: 12px; display: flex; flex-directi
 section > .card + .card { margin-top: 20px; }
 .starttop { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .cols2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
+/* A row of cards is whole, or it is one card across the whole width: three to a row and then one under them, and never one card left beside empty space. */
+.cols3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.cols3 > .wide { grid-column: 1 / -1; }
+/* In a card the whole width wide the files run down two columns, each with its name on the left and its number of rows on the right, so that a name that wraps does not push its count under it. */
+.wide .dl-list { display: block; column-count: 2; column-gap: 40px; }
+.wide .dl-list li { display: flex; align-items: center; justify-content: space-between; gap: 16px; break-inside: avoid; border-bottom: 1px solid var(--line); }
+.wide .dl-list li > :first-child { flex: 1 1 auto; min-width: 0; }
+.wide .dl-list li > .muted { flex: none; white-space: nowrap; }
+.dl-list .parts { white-space: nowrap; }
 .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 250px), 1fr)); gap: 12px; }
+/* Six numbers fall in three rows of two, two rows of three or one column, and never in a row of four and a row of two. */
+.kpis.sixfold { grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 14px; }
 .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 12px; padding: 15px 17px; display: flex; flex-direction: column; gap: 5px;
        min-width: 0; overflow-wrap: anywhere; }
 .kpi .val { font-family: var(--font-display); font-size: 32px; font-weight: 700; line-height: 1.05; color: var(--accent); font-variant-numeric: tabular-nums; }
@@ -146,6 +157,8 @@ ul.clean b, ol.clean b { color: var(--ink); }
 h2 .tag, h3 .tag, h4 .tag { font-family: var(--font-body); }
 .tag-bad { background: var(--bad-bg); color: var(--bad-fg); }
 .tag-caution { background: var(--caution-bg); color: var(--caution-fg); }
+/* A flag on how to read a figure is an outline, so that it is not mistaken for what the figure says, which is a filled tag. */
+.tag-flag { background: transparent; color: var(--caution-fg); box-shadow: inset 0 0 0 1.5px var(--caution-fg); }
 .rank { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; min-height: 24px; padding: 1px 8px; border-radius: 6px;
         font-weight: 750; font-size: 12px; flex-shrink: 0; }
 .r-known { background: var(--known-bg); color: var(--known-fg); }
@@ -272,7 +285,12 @@ table.t.lists td:nth-child(2) { min-width: 17em; }
 .dl-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
 footer.foot { color: var(--muted); font-size: 13px; margin-top: 28px; padding: 18px 0 34px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
 
+@media (max-width: 1000px) {
+  .kpis.sixfold { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
 @media (max-width: 900px) {
+  .cols3 { grid-template-columns: minmax(0, 1fr); }
+  .wide .dl-list { column-count: 1; }
   .starttop, .split { grid-template-columns: minmax(0, 1fr); }
   .side { position: static; }
   .list { max-height: 240px; }
@@ -281,6 +299,9 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 28px; padding: 1
   .plot-axis > :first-child, .plot-axis > :last-child, .plot-head > :first-child, .plot-head > :last-child { display: none; }
   .funnel .row { grid-template-columns: minmax(0, 1fr) 74px; }
   .funnel .track { grid-column: 1 / -1; order: 3; }
+}
+@media (max-width: 640px) {
+  .kpis.sixfold { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
   /* a table of sentences with a few figures at the end becomes one block for each row, each figure with its name in front of it */
@@ -348,7 +369,7 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
 <section aria-labelledby="num-h">
   <h2 id="num-h">What is here, in numbers</h2>
   <p class="muted">Every figure is counted from the published tables, and each one carries the sentence that says what limits it.</p>
-  <div class="kpis">
+  <div class="kpis sixfold">
     <div class="kpi"><span class="val">198 of 198</span><span class="lbl">genes have a published record or at least one lead</span><span class="sub"><b>What limits it:</b> A lead is a hypothesis for a laboratory, not a treatment, and a gene having one says nothing about whether it works.</span></div>
     <div class="kpi"><span class="val">77</span><span class="lbl">genes have something already published for them</span><span class="sub"><b>What limits it:</b> A published record is a report somebody wrote, and says it was a trial only where it says so. Where no source was kept, the row says that and cites nothing.</span></div>
     <div class="kpi"><span class="val">152</span><span class="lbl">published records and reports of symptom relief are no item of either list, such as a gene therapy or a diet, and are shown all the same</span><span class="sub"><b>What limits it:</b> They cannot be compared with a lead, because nothing in the lists of answers speaks for them.</span></div>
@@ -388,7 +409,7 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
 
 <section aria-labelledby="go-h">
   <h2 id="go-h">Where to go next</h2>
-  <div class="cols2">
+  <div class="cols3">
     <article class="card">
       <h3>The genes</h3>
       <p>One page for each of the 198 genes: what is already published, what is proposed and why, what was recorded as tried or to be avoided,
@@ -405,10 +426,10 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
       <p>The whole thing in order, for reading through rather than looking up: what a lead is, the methods, the test, the safeguards and the limits.</p>
       <p style="margin-top:10px"><a class="btn" href="deck.html">Open the slides</a></p>
     </article>
-    <article class="card">
+    <article class="card wide">
       <h3>The tables</h3>
       <p>Everything on these pages is in these files, uncapped, with one row for every candidate that was proposed.</p>
-      <ul class="dl-list"><li>Every approved medicine proposed for every gene, with its reason and what its kind of lead has done: <a href="tables/approved_drug_leads_part_1_of_2.csv" download>part 1 of 2</a>, <a href="tables/approved_drug_leads_part_2_of_2.csv" download>part 2 of 2</a> <span class="muted">(13,461 rows)</span></li><li><a href="tables/evidence_sources.csv" download>Every paper and trial cited, and whether it was found where it says it is</a> <span class="muted">(346 rows)</span></li><li><a href="tables/gene_summary.csv" download>One line for each gene: what it does, and how much is here for it</a> <span class="muted">(198 rows)</span></li><li><a href="tables/kinds_of_lead.csv" download>One line for each kind of lead and each list, with its counts, range and lift over chance</a> <span class="muted">(234 rows)</span></li><li><a href="tables/method_report_card.csv" download>One line for each method and each list, with the counts behind its record</a> <span class="muted">(90 rows)</span></li><li><a href="tables/nutrient_leads.csv" download>Every nutrient and supplement proposed for every gene, with its reason and what its kind of lead has done</a> <span class="muted">(2,414 rows)</span></li><li><a href="tables/other_published_records.csv" download>Everything published for a gene that is no item of either list, such as a gene therapy or a diet</a> <span class="muted">(152 rows)</span></li><li><a href="tables/removed_candidates.csv" download>Every candidate a rule removed, with the rule and the reason</a> <span class="muted">(1,073 rows)</span></li><li><a href="tables/rule_register.csv" download>Every rule, what it does to a candidate, and whether it was written after seeing a known answer</a> <span class="muted">(19 rows)</span></li><li><a href="tables/tried_or_avoid.csv" download>Every pair recorded as tried without benefit, harmful or to be avoided, which is never proposed</a> <span class="muted">(55 rows)</span></li></ul>
+      <ul class="dl-list"><li><span>Every approved medicine proposed for every gene, with its reason and what its kind of lead has done: <span class="parts"><a href="tables/approved_drug_leads_part_1_of_2.csv" download>part 1 of 2</a>, <a href="tables/approved_drug_leads_part_2_of_2.csv" download>part 2 of 2</a></span></span> <span class="muted">(13,461 rows)</span></li><li><a href="tables/evidence_sources.csv" download>Every paper and trial cited, and whether it was found where it says it is</a> <span class="muted">(346 rows)</span></li><li><a href="tables/gene_summary.csv" download>One line for each gene: what it does, and how much is here for it</a> <span class="muted">(198 rows)</span></li><li><a href="tables/kinds_of_lead.csv" download>One line for each kind of lead and each list, with its counts, range and lift over chance</a> <span class="muted">(234 rows)</span></li><li><a href="tables/method_report_card.csv" download>One line for each method and each list, with the counts behind its record</a> <span class="muted">(90 rows)</span></li><li><a href="tables/nutrient_leads.csv" download>Every nutrient and supplement proposed for every gene, with its reason and what its kind of lead has done</a> <span class="muted">(2,414 rows)</span></li><li><a href="tables/other_published_records.csv" download>Everything published for a gene that is no item of either list, such as a gene therapy or a diet</a> <span class="muted">(152 rows)</span></li><li><a href="tables/removed_candidates.csv" download>Every candidate a rule removed, with the rule and the reason</a> <span class="muted">(1,073 rows)</span></li><li><a href="tables/rule_register.csv" download>Every rule, what it does to a candidate, and whether it was written after seeing a known answer</a> <span class="muted">(19 rows)</span></li><li><a href="tables/tried_or_avoid.csv" download>Every pair recorded as tried without benefit, harmful or to be avoided, which is never proposed</a> <span class="muted">(55 rows)</span></li></ul>
     </article>
   </div>
 </section>

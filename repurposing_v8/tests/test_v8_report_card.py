@@ -298,3 +298,76 @@ def test_the_nutrient_first_look_of_the_real_score_is_below_the_floor_so_no_nutr
         for kind in card["kinds_of_lead"]:
             assert kind["headline"]["nutrient"]["family"] != "first_look"
         assert card["headline"]["nutrient"]["family"] != "first_look"
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# Where what a method reads meets the answers of the list its figure was counted on
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def a_card_with_overlaps(first_look: list, seen_before: list, development: list) -> dict:
+    """A method card of which only the overlaps are made up: the same list for both tracks, so that a track cannot be mistaken for a list."""
+    return {"by_list": {family: {track: {"leakage": found} for track in report_card.TRACKS} for family, found in (("first_look", first_look), ("seen_before", seen_before), ("development", development))}}
+
+
+def test_the_overlap_of_a_figure_is_the_overlap_of_the_list_it_was_counted_on_and_of_no_other_list():
+    one, two = {"resource": "ChEMBL", "answers": 10, "answers_from_it": 3}, {"resource": "block B", "answers": 8, "answers_from_it": 4}
+    card = a_card_with_overlaps(first_look=[], seen_before=[two], development=[one, two])
+    assert report_card.overlap_on(card, "first_look", "drug") == [], "a method can overlap an old list and still have nothing to flag on the list nobody had seen"
+    assert report_card.overlap_on(card, "seen_before", "nutrient") == [two]
+    assert report_card.overlap_on(card, "development", "drug") == [one, two], "every overlap of that list, in the order the scorer wrote them"
+
+
+def test_a_figure_counted_on_no_list_has_no_overlap_because_there_is_no_list_to_meet():
+    card = a_card_with_overlaps(first_look=[{"resource": "ChEMBL", "answers": 1, "answers_from_it": 1}], seen_before=[], development=[])
+    assert report_card.overlap_on(card, None, "drug") == []
+
+
+def test_the_overlaps_of_a_card_are_a_copy_so_that_a_reader_of_them_cannot_change_the_card():
+    entry = {"resource": "ChEMBL", "answers": 10, "answers_from_it": 3}
+    card = a_card_with_overlaps(first_look=[entry], seen_before=[], development=[])
+    report_card.overlap_on(card, "first_look", "drug").clear()
+    assert card["by_list"]["first_look"]["drug"]["leakage"] == [entry]
+
+
+@needs_the_score
+def test_every_overlap_of_the_real_score_is_found_through_the_one_definition_and_a_method_that_reads_nothing_shared_has_none_anywhere():
+    report = report_card.build()
+    seen = 0
+    for card in report["cards"]:
+        for family in report_card.FAMILIES:
+            for track in report_card.TRACKS:
+                held = card["by_list"][family][track]["leakage"]
+                assert report_card.overlap_on(card, family, track) == held
+                seen += len(held)
+    assert seen > 0, "the real score has overlaps, or this test checks nothing"
+    by_method = {card["method"]: card for card in report["cards"]}
+    for method in ("supply", "bypass", "transcription", "lookalike"):
+        assert all(not report_card.overlap_on(by_method[method], family, track) for family in report_card.FAMILIES for track in report_card.TRACKS), method
+
+
+def a_card_with_leads(key: str, **by_list) -> dict:
+    """A card with only what the overlap of a list needs. `by_list` maps a family to how many leads the method made on it and what overlaps there, the same on both tracks."""
+    nothing = (0, [])
+    return {"method": key, "by_list": {family: {track: {"leads": by_list.get(family, nothing)[0], "leakage": by_list.get(family, nothing)[1]} for track in report_card.TRACKS}
+                                       for family in report_card.FAMILIES}}
+
+
+def test_the_methods_that_overlap_on_a_list_are_those_that_made_a_lead_on_it_and_read_a_source_its_answers_draw_on():
+    one = {"resource": "ChEMBL", "answers": 10, "answers_from_it": 3}
+    cards = [a_card_with_leads("reads_and_leads", first_look=(5, [one])), a_card_with_leads("reads_but_made_no_lead", first_look=(0, [one])),
+             a_card_with_leads("leads_but_reads_nothing_shared", first_look=(7, [])), a_card_with_leads("overlaps_an_older_list_only", seen_before=(4, [one]))]
+    assert report_card.methods_that_overlap(cards, "first_look", "drug") == ["reads_and_leads"], "a method that made no lead on a list has no part in a figure counted on it"
+    assert report_card.methods_that_overlap(cards, "seen_before", "nutrient") == ["overlaps_an_older_list_only"]
+    assert report_card.methods_that_overlap(cards, "development", "drug") == []
+    assert report_card.methods_that_overlap([], "first_look", "drug") == []
+
+
+@needs_the_score
+def test_on_the_real_score_the_methods_that_overlap_the_first_look_are_found_and_each_made_a_lead_there():
+    report = report_card.build()
+    by_method = {card["method"]: card for card in report["cards"]}
+    for track in report_card.TRACKS:
+        found = report_card.methods_that_overlap(report["cards"], "first_look", track)
+        assert "matrix" in found and "supply" not in found, (track, found)
+        for method in found:
+            assert by_method[method]["by_list"]["first_look"][track]["leads"] > 0 and by_method[method]["by_list"]["first_look"][track]["leakage"]

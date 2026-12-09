@@ -108,6 +108,23 @@ def headline(by_family: Mapping[str, Mapping], blind: Mapping[str, bool]) -> dic
     return {"family": None, "counted_on": None, "figures": dict(first)}
 
 
+def overlap_on(card: Mapping, family: str | None, track: str) -> list[dict]:
+    """Where what a method reads meets the answers of the list a figure was counted on, as the card of the method holds it, for the list and the track of that figure.
+
+    Nothing where the figure was counted on no list (`family` is None), because there is no list to meet. A copy, so that a reader of it cannot change the card.
+    This is the one definition: a table, a chart, a slide and a gene page all ask it, so that none of them can disagree with the others about which figure carries the caution.
+    """
+    return list(card["by_list"][family][track]["leakage"]) if family else []
+
+
+def methods_that_overlap(cards, family: str, track: str) -> list[str]:
+    """The methods that made at least one lead on a list and track and read a source that the answers of that list also draw on, in the order of the cards.
+
+    A figure counted on every method together is partly theirs, and a method that made no lead on the list has no part in it, so it is not named however much its inputs overlap.
+    """
+    return [card["method"] for card in cards if card["by_list"][family][track]["leads"] and overlap_on(card, family, track)]
+
+
 def _read(path) -> dict:
     return json.loads(path.read_text(encoding="utf-8"))
 

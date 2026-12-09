@@ -263,6 +263,8 @@ def build_slides(facts: dict) -> Slides:
         else:
             title_of_it = f"On {TRACK_WORDS[track]}, the methods together were {label}"
         counted = f"{number(found['hits'])} of {number(found['leads'])} leads, from {number(found['groups'])} disease groups, counted on the first look."
+        overlapping = bool(report_card.methods_that_overlap(facts["report"]["cards"], BLIND, track))
+        said_overlap = (" " + parts.OVERLAP_NOTE) if overlapping else ""
         if tells:
             per_thousand = lambda share: round(1000 * share)  # noqa: E731
             methods_grid = dg.grid_of_squares(1000, per_thousand(found["rate"]), columns=40, cell=12, gap=3)
@@ -274,12 +276,12 @@ def build_slides(facts: dict) -> Slides:
         <div class="row" style="gap:24px;align-items:stretch">
           <div class="card pictcard f1">{methods_grid}<p class="cap">The methods' leads: about {number(per_thousand(found['rate']))} in every thousand were known treatments</p></div>
           <div class="card pictcard f1">{chance_grid}<p class="cap">Picking at random: about {number(per_thousand(found['chance_rate']))} in every thousand</p></div>
-          <div class="statcol">{stats}{dg.chip('blind', 'good')}</div>
+          <div class="statcol">{stats}{dg.chip('blind', 'good')}{dg.chip(parts.OVERLAP_TAG, 'flag') if overlapping else ''}</div>
         </div>"""
-            source = counted + " Each square stands for a thousandth of the leads."
+            source = counted + " Each square stands for a thousandth of the leads." + said_overlap
         else:
             body = f'<div class="card"><p class="strong">{number(found["hits"])} of {number(found["leads"])} leads were known treatments.</p>{_cap("That is too few to tell, so no rate is given.", "muted")}</div>'
-            source = counted
+            source = counted + said_overlap
         deck.add(f"question-one-{track}", f"Question one on {TRACK_WORDS[track]}", "light",
                  _eyebrow("How well it works", title_of_it, "" if better else "neg"), body, source=source)
 
@@ -288,8 +290,9 @@ def build_slides(facts: dict) -> Slides:
             tone = "" if status == "blind" else "neg"
             deck.add(f"methods-{track}-{family.replace('_', '-')}", f"Each method on {TRACK_WORDS[track]}, counted on {parts.FAMILY_WORDS[family]}", "light",
                      _eyebrow("How well it works", f"Each method on {TRACK_WORDS[track]}, counted on {parts.FAMILY_WORDS[family]} ({status})", tone), f"""
-          <div class="card">{parts.lift_plot(rows_of, scale=lift_scale, right_heading="What the counts are", legend=False)}</div>
-          {_cap("A line that crosses the dashed line could be chance. A method with no dot had too few leads to tell." + ("" if family == BLIND else " Every figure on this list is an upper limit."), "muted")}
+          <div class="card">{parts.lift_plot(rows_of, scale=lift_scale, right_heading="What the counts are", legend=False, note="")}</div>
+          {_cap("A line that crosses the dashed line could be chance." + ("" if family == BLIND else " Every figure on this list is an upper limit.")
+                + (" " + parts.OVERLAP_NOTE if any(row["caution"] for row in rows_of) else ""), "muted")}
         """, source=verdict.question_one_counts(facts, family, track))
 
         swap, particular, ours = found["slot_swap"], found["particular"], held["common"]["particular"]
@@ -334,8 +337,9 @@ def build_slides(facts: dict) -> Slides:
           {dg.gauge("Genes", floor['genes'], floor['needs_genes'], f"{number(floor['genes'])} of the {number(floor['needs_genes'])} needed")}
           {dg.gauge("Disease groups", floor['groups'], floor['needs_groups'], f"{number(floor['groups'])} of the {number(floor['needs_groups'])} needed")}
         </div>
-        <div class="card">{parts.lift_plot(figures.together_rows(facts, track), scale=lift_scale, right_heading="What the counts are", legend=False)}</div>
-        {_cap("So the figures here are counted on lists that were seen before. They are upper limits, and none of them is blind.", "muted")}
+        <div class="card">{parts.lift_plot(figures.together_rows(facts, track), scale=lift_scale, right_heading="What the counts are", legend=False, note="")}</div>
+        {_cap("So the figures here are counted on lists that were seen before. They are upper limits, and none of them is blind."
+              + (" " + parts.OVERLAP_NOTE if any(row["caution"] for row in figures.together_rows(facts, track)) else ""), "muted")}
       """, source=verdict.question_one_counts(facts, "seen_before", track))
 
     if said["standout"] or "silent" in said:

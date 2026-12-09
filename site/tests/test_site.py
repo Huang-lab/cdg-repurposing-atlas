@@ -19,6 +19,8 @@ import subprocess
 import sys
 from pathlib import Path
 
+import pytest
+
 SITE_DIR = Path(__file__).resolve().parents[1]
 REPO = SITE_DIR.parent
 SERVED = REPO / "standalone_reports"
@@ -58,6 +60,20 @@ def test_vercel_serves_the_folder_that_is_published_and_asks_crawlers_to_stay_aw
     assert headers["X-Robots-Tag"] == "noindex, nofollow" and headers["X-Content-Type-Options"] == "nosniff"
     assert "Referrer-Policy" in headers and "X-Frame-Options" in headers
     assert "Disallow: /" in read(SERVED / "robots.txt")
+
+
+def test_a_deploy_from_the_command_line_uploads_the_served_folder_and_its_configuration_and_nothing_else():
+    """The repository is mostly earlier versions and their inputs, which no page needs, so a deploy that uploaded all of it would be slow and could be refused for its size.
+
+    `git ls-files --ignored` reads the patterns the way the tool that reads them does, and is asked about every file the repository tracks.
+    """
+    if not (REPO / ".git").exists():
+        pytest.skip("this is not a clone of the repository, so there is no list of tracked files to ask")
+    listed = lambda *flags: {name for name in subprocess.run(["git", "ls-files", "-z", *flags], cwd=REPO, capture_output=True, text=True, check=True).stdout.split("\0") if name}  # noqa: E731
+    tracked, ignored = listed(), listed("--cached", "--ignored", "--exclude-from=.vercelignore")
+    uploaded = tracked - ignored
+    assert uploaded == {name for name in tracked if name == "vercel.json" or name.startswith("standalone_reports/")}, sorted(uploaded)[:8]
+    assert {"vercel.json", "standalone_reports/index.html", "standalone_reports/tables/gene_summary.csv"} <= uploaded
 
 
 def test_every_address_of_vercel_json_opens_a_file_that_is_served():
@@ -136,11 +152,15 @@ def test_every_sentence_with_a_figure_in_what_came_out_is_a_line_of_the_results_
         f"{safeguards['pairs']} gene and intervention pairs across {safeguards['genes']} genes are never proposed, because somebody has recorded them as tried without benefit, harmful, or to be avoided.",
     }
     assert genes["with_anything"] == genes["all"], "every gene has a lead, which is what the first sentence says"
-    section = read(REPO / "README.md").split("## What came out")[1].split("\n## ")[0]
+    readme = read(REPO / "README.md")
+    assert "\n## What came out\n" in readme, "the README has the section this test reads, under that heading"
+    section = readme.split("\n## What came out\n")[1].split("\n## ")[0]
     quoted, made = 0, set()
     for line in section.splitlines():
         text = re.sub(r"^\s*(?:\d+\.\s+)?", "", line).replace("**", "").strip()
-        if not re.search(r"\d", text) or text.startswith(("Where a sentence", "Every figure below")):
+        # What a reader meets is the words of a link and never its address, and the name of a file or a command is not a figure, so the digit of `repurposing_v8` is not one.
+        met = re.sub(r"`[^`]*`", "", re.sub(r"\[([^\]]*)\]\([^)]*\)", r"\1", text))
+        if not re.search(r"\d", met):
             continue
         if text in results:
             quoted += 1

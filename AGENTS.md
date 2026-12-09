@@ -29,6 +29,7 @@ The site serves version 8 because `site/latest.json` names `repurposing_v8/publi
 Read it before touching anything in an archive: an archive stays frozen, and any change to one is a documented correction recorded in that package's `KNOWN_DEFECTS.md`.
 `standalone_reports/` is what is served, and everything in it is public once deployed.
 Nothing is built or edited there: `site/latest.json` names one folder of finished pages, `python3 -I site/publish.py` copies that folder in, and `site/tests/test_site.py` checks what is served and how `vercel.json` serves it.
+`.vercelignore` keeps a deploy from the command line to `standalone_reports/` and `vercel.json`, because the rest of the repository is earlier versions that no page needs, and `site/tests/test_site.py` checks that too.
 The pages of version 6 are built by `site_v6/build_site.py` into `site_v6/served/`, from `site_v6/templates/` and the per-version facts files (`repurposing_v4/atlas_v4/site_facts_v4.json`, `repurposing_v5/atlas_v5/site_facts_v5.json` and `repurposing_v6/atlas_v6/site_facts_v6.json`).
 Every figure of those pages is a placeholder filled from a facts file, so no number is typed into a template.
 Public pages are written in plain English for readers who are not data scientists: no file names, column names or score codes in visible text, and every headline number states what limits it.

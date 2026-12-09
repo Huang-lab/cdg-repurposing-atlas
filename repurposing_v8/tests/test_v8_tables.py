@@ -107,10 +107,21 @@ def test_a_kind_that_cannot_be_told_says_so_in_every_cell_and_still_shows_its_co
     assert nothing["figure_from"] == build.NO_LEAD and nothing["leads_judged"] == 0
 
 
+def test_a_lead_says_whether_the_list_its_figure_was_counted_on_may_have_been_given_to_its_method_and_says_nothing_where_there_is_no_such_list():
+    drug = KINDS["supply/S1"]["headline"]["drug"]
+    assert build._figure(drug, STATUSES, True)["possible_overlap"] == "yes"
+    assert build._figure(drug, STATUSES, False)["possible_overlap"] == "no"
+    assert build._figure(drug, STATUSES)["possible_overlap"] == "no", "an overlap is only ever said where it was found"
+    nothing = build._figure(a_kind(first=figure(0, 0, "too few to tell"), seen=figure(0, 0, "too few to tell"), development=figure(0, 0, "too few to tell"))["headline"]["drug"], STATUSES, True)
+    assert nothing["possible_overlap"] == build.NOT_APPLICABLE and nothing["figure_from"] == build.NO_LEAD, "no list holds a lead of the kind, so there is no list to meet"
+    cannot_tell = build._figure(KINDS["bypass/B1"]["headline"]["drug"], STATUSES, True)
+    assert cannot_tell["possible_overlap"] == "yes" and cannot_tell["base_rate"] == build.TOO_FEW, "the counts of a kind that cannot be told are still counted on a list"
+
+
 def test_a_record_is_a_row_without_a_figure_because_it_is_not_a_prediction():
     row = build._record("TOYGENE", an_entry(ITEMS[0]), build.PUBLISHED, 3)
     assert row["section"] == row["what_this_is"] == "published record" and row["shown_first"] == "yes" and row["method"] == "" and row["kind_of_lead"] == ""
-    assert all(row[name] == "" for name in ("figure_from", "leads_judged", "base_rate", "lift", "question_one")), "nothing was proposed, so nothing is judged"
+    assert all(row[name] == "" for name in ("figure_from", "leads_judged", "base_rate", "lift", "question_one", "possible_overlap")), "nothing was proposed, so nothing is judged"
     assert (row["disease_groups_that_use_it"], row["how_common_it_is"]) == (3, "two or three") and row["why"].endswith("(a case series; TOY-CDG)")
 
 
@@ -327,11 +338,30 @@ def test_every_lead_of_the_real_tables_carries_the_figure_the_report_card_chose_
 
 
 @needs_the_tables
+def test_every_lead_of_the_real_tables_says_from_the_report_card_whether_its_figure_may_be_partly_what_its_method_was_given(real):
+    """Worked out here from the card of the method and the list its kind was counted on, and not through the builder, so that the builder cannot agree with itself."""
+    report = report_card.build()
+    by_method = {card["method"]: card for card in report["cards"]}
+    kinds = {kind["kind"]: kind for card in report["cards"] for kind in card["kinds_of_lead"]}
+    said = Counter()
+    for track in ("drug", "nutrient"):
+        for row in real[track]:
+            if row["what_this_is"] != "lead":
+                assert row["possible_overlap"] == "", "a record is not a prediction, so it has no figure to be partly given"
+                continue
+            family = kinds[f"{row['method']}/{row['kind_of_lead']}"]["headline"][track]["counted_on"]
+            expected = build.NOT_APPLICABLE if family is None else "yes" if by_method[row["method"]]["by_list"][family][track]["leakage"] else "no"
+            assert row["possible_overlap"] == expected, (row["gene"], row["method"], row["kind_of_lead"], track)
+            said[(track, expected)] += 1
+    assert said[("drug", "yes")] and said[("drug", "no")] and said[("nutrient", "yes")] and said[("nutrient", "no")], f"both answers are given on both tracks: {dict(said)}"
+
+
+@needs_the_tables
 def test_no_row_of_the_real_tables_has_an_empty_cell_where_a_figure_cannot_be_given_and_a_record_never_has_one(real):
     for track in ("drug", "nutrient"):
         for row in real[track]:
             if row["what_this_is"] == "lead":
-                assert all(row[name] != "" for name in ("figure_from", "figure_is_blind", "leads_judged", "of_those_known_treatments", "base_rate", "range_low", "range_high", "chance_rate", "lift", "question_one"))
+                assert all(row[name] != "" for name in ("figure_from", "figure_is_blind", "possible_overlap", "leads_judged", "of_those_known_treatments", "base_rate", "range_low", "range_high", "chance_rate", "lift", "question_one"))
                 assert row["why"] and row["method"] and row["kind_of_lead"]
             else:
                 assert row["figure_from"] == row["base_rate"] == row["question_one"] == "" and row["method"] == ""

@@ -58,6 +58,8 @@ p { margin: 0; }
 .chip.fair { background: #D6E6EE; color: #14232F; }
 .chip.thin { background: #E8E3D4; color: #14232F; }
 .chip.stop { background: #A24B0B; color: #F5F3EC; }
+/* a flag on how to read a figure is an outline, so that it is not mistaken for a verdict, which is a filled chip */
+.chip.flag { background: transparent; color: #5E4200; box-shadow: inset 0 0 0 2px #5E4200; }
 
 .blist { margin: 0; padding-left: 26px; display: flex; flex-direction: column; gap: 11px; font-size: 22px; line-height: 1.36; color: #14232F; }
 .blist.sm-list { font-size: 20.5px; gap: 9px; line-height: 1.35; }
@@ -93,6 +95,8 @@ p { margin: 0; }
 .tag-soft { background: #D6E6EE; color: #14232F; }
 .tag-bad { background: #F6E2DA; color: #9B2C16; }
 .tag-caution { background: #F6E8C4; color: #5E4200; }
+/* a flag on how to read a figure is an outline, so that it is not mistaken for what the figure says, which is a filled tag */
+.tag-flag { background: transparent; color: #5E4200; box-shadow: inset 0 0 0 2px #5E4200; }
 .plot-head, .plot-row { display: grid; grid-template-columns: 430px minmax(0, 1fr) 470px; gap: 6px 24px; align-items: center; font-size: 19px; }
 .plot-head { font-size: 17px; line-height: 1.2; }
 .plot-rows { display: grid; gap: 10px; margin-top: 8px; }

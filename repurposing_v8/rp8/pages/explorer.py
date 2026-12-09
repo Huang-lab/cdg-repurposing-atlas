@@ -92,6 +92,7 @@ def _kind_figures(facts: dict) -> tuple[list[str], dict]:
                     "line": parts.counts_sentence(figures, told=told),
                     "from": parts.FAMILY_WORDS[counted_on] if counted_on else "no list, because no lead of this kind was shown for a test gene",
                     "blind": chosen["family"] == "first_look",
+                    "leak": [parts.leakage_words(entry) for entry in report_card.overlap_on(card, counted_on, track)],
                     "fam": [[parts.FAMILY_WORDS[family], f"{number(kind['by_list'][family][track]['hits'])} of {number(kind['by_list'][family][track]['leads'])}", kind["by_list"][family][track]["label"]]
                             for family in report_card.FAMILIES],
                 }
@@ -209,6 +210,7 @@ def _data(facts: dict) -> dict:
         "standing_in": [{"grade": grade, "says": says} for grade, says in relations.MEANING.items()],
         "tables": [{"name": entry["name"], "files": entry["files"], "rows": entry["rows"], "says": parts.TABLE_SAYS[entry["name"]]} for entry in facts["tables"]],
         "tracks": TRACK_WORDS,
+        "overlap": {"tag": parts.OVERLAP_TAG, "title": parts.OVERLAP_TITLE},
         "hpo": {"statement": facts["credits"]["hpo"]["statement"], "citation": facts["credits"]["hpo"]["citation"]},
         "credits": parts.credit_list(facts),
         "facts": {
@@ -226,7 +228,7 @@ SCRIPT = r"""
 (function () {
   'use strict';
   var DATA = JSON.parse(document.getElementById('data').textContent);
-  var GENES = DATA.genes, NAMES = Object.keys(GENES).sort(), F = DATA.facts, K = DATA.kinds, KN = DATA.kind_names, WORDS = DATA.words;
+  var GENES = DATA.genes, NAMES = Object.keys(GENES).sort(), F = DATA.facts, K = DATA.kinds, KN = DATA.kind_names, WORDS = DATA.words, OVERLAP = DATA.overlap;
   var BY_METHOD = {};
   DATA.methods.forEach(function (m) { BY_METHOD[m.key] = m; });
   var state = { tab: 'overview', gene: GENES.PMM2 ? 'PMM2' : NAMES[0], q: '', only: '', track: 'drug', avoidQ: '', method: '' };
@@ -286,7 +288,8 @@ SCRIPT = r"""
       '<span class="tag tag-soft">' + esc(m.s) + '</span>' +
       (x.l ? '<span class="tag tag-caution">lowered</span>' : '') + (x.k ? '<span class="tag tag-caution">read the caution</span>' : '') +
       '</span><span class="rk">' + esc(m.t) + '</span>' +
-      '<span class="perf">Proposing method\'s performance: <span class="tag ' + esc(k.tag[0]) + '">' + esc(k.tag[1]) + '</span></span>' +
+      '<span class="perf">Proposing method\'s performance: <span class="tag ' + esc(k.tag[0]) + '">' + esc(k.tag[1]) + '</span>' +
+      (k.leak.length ? ' <span class="tag tag-flag" title="' + esc(OVERLAP.title) + '">' + esc(OVERLAP.tag) + '</span>' : '') + '</span>' +
       '<span class="why">' + esc(k.says) + '</span>';
     var also = (x.a || []).map(function (a) { var b = BY_METHOD[a.split('/')[0]]; return b ? b.t : a; });
     var body = '<p>' + esc(why(x.w)) + '</p>' +
@@ -297,6 +300,7 @@ SCRIPT = r"""
       '<div><b>How common the treatment is</b>' + esc(COMMON[x.h]) + (x.u ? ' It is used by ' + n(x.u) + ' ' + plural(x.u, 'group', 'groups') + '.' : '') + '</div>' +
       (also.length ? '<div><b>Also proposed by</b>' + esc(also.join(', ')) + '</div>' : '') +
       '</div>' +
+      (k.leak.length ? '<ul class="cavlist">' + k.leak.map(function (l, i) { return '<li>' + (i ? '' : '<b>Possible overlap, counted on ' + esc(k.from) + '.</b> ') + esc(l) + '</li>'; }).join('') + '</ul>' : '') +
       (x.l ? '<ul class="cavlist"><li>Lowered because ' + esc(x.l) + '</li></ul>' : '') +
       (x.k ? '<ul class="cavlist">' + x.k.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join('') + '</ul>' : '') +
       '<p class="small muted">This says how often leads of this kind turned out to be a known treatment on other genetic diseases. It is not the chance that this one works.</p>';
@@ -458,7 +462,8 @@ SCRIPT = r"""
       '<li><b>Then the main list.</b> The kinds of lead that were clearly better than guessing on the list the methods were built on, in an order that was fixed before any other list was opened. The first ' + n(F.leads.most_in_the_main_list) + ' are open and the rest are one click away.</li>' +
       '<li><b>Then reports of symptom relief,</b> kept apart.</li>' +
       '<li><b>Then the exploratory leads,</b> open by default and grouped by method. They are kinds of lead that could not be shown to be better than guessing, and each one says what its kind has done since.</li>' +
-      '<li><b>Beside every lead</b> is how often leads of its kind were a known treatment on other genetic diseases, what picking at random would have found, and which list that was counted on: only a list built after the methods were frozen is blind.</li>' +
+      '<li><b>Beside every lead</b> is how often leads of its kind were a known treatment on other genetic diseases, what picking at random would have found, and which list that was counted on: only a list built after the methods were frozen is blind. ' +
+      'A lead marked possible overlap comes from a method that reads a source its list of answers also draws on, so part of the figure may be what it was given.</li>' +
       '<li><b>Last, what to avoid.</b> Anything recorded as tried without benefit, harmful or to be avoided is listed and is never proposed.</li>' +
       '</ul></div></div>' +
       '<div class="kpis">' +

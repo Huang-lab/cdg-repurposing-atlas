@@ -50,12 +50,12 @@ def short_counts(found: dict) -> str:
     return f"{base} ({percent(found['rate'])}); at random {percent(found['chance_rate'])}"
 
 
-def lift_row(name: str, sub: str, found: dict, told: bool = True) -> dict:
-    """One row of a lift plot from a figure of the score. A figure that cannot be told draws no dot."""
+def lift_row(name: str, sub: str, found: dict, told: bool = True, caution: bool = False) -> dict:
+    """One row of a lift plot from a figure of the score. A figure that cannot be told draws no dot. `caution` is whether the method may have been given part of the answers the figure was counted on."""
     drawn = told and found["enough_to_tell"] and found["rate"] is not None and found["lift"] is not None
     return {
         "name": name, "sub": sub, "lift": found["lift"] if drawn else None, "low": found["lift_low"] if drawn else None, "high": found["lift_high"] if drawn else None,
-        "says": short_counts(found), "tag": parts.label_tag(found["label"], report_card.LABEL_TAG),
+        "says": short_counts(found), "tag": parts.label_tag(found["label"], report_card.LABEL_TAG), "caution": parts.OVERLAP_TAG if caution else "",
     }
 
 
@@ -80,7 +80,7 @@ def together_rows(facts: dict, track: str) -> list[dict]:
     rows = []
     for family in FAMILIES:
         held = facts["benchmark"]["headline"][family][track]
-        rows.append(lift_row("Every method together", status_sub(family, held), held["together"]))
+        rows.append(lift_row("Every method together", status_sub(family, held), held["together"], caution=bool(report_card.methods_that_overlap(facts["report"]["cards"], family, track))))
     return rows
 
 
@@ -96,7 +96,7 @@ def method_rows(facts: dict, track: str) -> list[dict]:
         family = headline["counted_on"]
         sub = status_sub(family, facts["benchmark"]["headline"][family][track]) if family else "no lead of this kind was shown for a test gene"
         rank = (0 if told and headline["family"] == BLIND else 1 if told else 2, -(found["lift"] or 0.0), card["method"])
-        chosen.append((rank, lift_row(card["title"], sub, found, told)))
+        chosen.append((rank, lift_row(card["title"], sub, found, told, bool(report_card.overlap_on(card, family, track)))))
     return [row for _, row in sorted(chosen, key=lambda pair: pair[0])]
 
 
@@ -115,7 +115,7 @@ def method_groups(facts: dict, track: str) -> dict[str, list[dict]]:
         family = headline["counted_on"]
         if family is None:
             continue
-        groups[family].append(((0 if told else 1, -(found["lift"] or 0.0), card["method"]), lift_row(card["title"], "", found, told)))
+        groups[family].append(((0 if told else 1, -(found["lift"] or 0.0), card["method"]), lift_row(card["title"], "", found, told, bool(report_card.overlap_on(card, family, track)))))
     return {family: [row for _, row in sorted(rows, key=lambda pair: pair[0])] for family, rows in groups.items() if rows}
 
 

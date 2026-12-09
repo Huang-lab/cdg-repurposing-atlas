@@ -209,6 +209,13 @@ jobs:
           python3 -I scripts/fetch_v8_inputs.py block_e --check
           python3 -I scripts/fetch_v8_inputs.py phenotype --check
           python3 -I scripts/check_txgnn_access.py --check
+      - name: Nothing the freeze names has changed since the freeze
+        run: python -I repurposing_v8/run.py verify
+      - name: The independent recount agrees with the package (development, score and the leads that are shown)
+        run: |
+          python scripts/recount_rates.py development
+          python scripts/recount_rates.py score
+          python scripts/recount_rates.py shown
       - name: v8 tests (self-containment, write guards, inputs and their provenance, the carried methods run again)
         run: python -m pytest -q repurposing_v8/tests
       - name: v8 file manifest (every file listed, every hash equal)

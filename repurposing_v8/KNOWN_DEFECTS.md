@@ -13,9 +13,23 @@ No defect of the result is known as this is written.
 A defect found later is added below, with the day it was found, what it affects, and what to read instead.
 The score is not taken again: it was taken once, and the stages that froze, built and scored refuse a second time.
 
-One cosmetic defect is known.
-`python3 -I repurposing_v8/run.py status` still heads its list "version 8, in preparation", because the word is in `release.json`, which the freeze names and which cannot be changed afterwards.
-It is on no page and in no table.
+Two defects of the publication, and none of the result, are known.
+
+**The old address of the table of approved medicines gives a page and not a table.**
+Found on 9 December 2026, while the pages were being checked.
+In version 7 that table was one file, `tables/approved_drug_leads.csv`.
+Here it is in two parts, because one file would be larger than a file kept in the repository may be.
+The old address is sent to the start page, where both parts are linked, so a script that fetched it now receives a web page and stops on it.
+Read the two parts instead: `TABLES.md` names them and says what each column is.
+Three tables kept their names and have other columns here: the gene summary, the report card of the methods and the nutrient leads.
+The lead tables no longer have the two columns that gave the rate of version 7, because that rate was counted in a way that favoured the leads that were right, as `repurposing_v7/KNOWN_DEFECTS.md` says.
+A script that asks for those columns by name stops on the missing ones.
+
+**`release.json` is out of date, and nothing that is shown depends on it.**
+Its status still says "in preparation", and its date is the day the package this one began from was made.
+The file is named by the freeze, so it cannot be changed afterwards without scoring again.
+`python3 -I repurposing_v8/run.py status` prints the status as the heading of its list.
+No page and no table shows either: the dates on the pages are those of the freeze and of the score, which are read from the records that say so.
 
 ## What limits every figure
 
