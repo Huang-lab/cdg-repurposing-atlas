@@ -946,6 +946,19 @@ def test_the_gene_browser_marks_each_lead_whose_figure_may_be_partly_what_its_me
 
 
 @needs_the_pages
+def test_slc35a2_is_an_example_gene_under_both_search_bars_and_one_list_of_genes_of_the_data_serves_both(built):
+    """The gene browser drops an example that is not in its data without saying so, so the list is held to the data here, and one list serves both bars so that they cannot drift apart as they had."""
+    data = data_of(built["explorer.html"])
+    under_the_start_page_bar = built["index.html"].split('<span class="muted">For example:</span>')[1].split("</p>")[0]
+    on_the_start_page = re.findall(r'<a class="chip" href="explorer\.html#/gene/([^"]+)">\1</a>', under_the_start_page_bar)
+    assert on_the_start_page == list(parts.EXAMPLE_GENES) == data["examples"], "the start page and the overview of the gene browser show the same genes in the same order"
+    assert "SLC35A2" in on_the_start_page and len(set(on_the_start_page)) == len(on_the_start_page), on_the_start_page
+    assert set(on_the_start_page) <= set(data["genes"]), sorted(set(on_the_start_page) - set(data["genes"]))
+    assert on_the_start_page.index("SLC35A2") < len(on_the_start_page) - 1, "it is not left to the end of a line that wraps"
+    assert re.search(r"var examples = DATA\.examples\.filter", built["explorer.html"]), "the overview of the gene browser reads that list and does not type its own"
+
+
+@needs_the_pages
 def test_the_six_numbers_of_the_start_page_are_in_rows_of_three_or_two_or_one_so_that_no_row_is_left_part_empty(built):
     page = built["index.html"]
     block = re.search(r'<div class="kpis sixfold">(.*?)</section>', page, re.S)

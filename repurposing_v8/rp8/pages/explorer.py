@@ -211,6 +211,7 @@ def _data(facts: dict) -> dict:
         "tables": [{"name": entry["name"], "files": entry["files"], "rows": entry["rows"], "says": parts.TABLE_SAYS[entry["name"]]} for entry in facts["tables"]],
         "tracks": TRACK_WORDS,
         "overlap": {"tag": parts.OVERLAP_TAG, "title": parts.OVERLAP_TITLE},
+        "examples": list(parts.EXAMPLE_GENES),
         "hpo": {"statement": facts["credits"]["hpo"]["statement"], "citation": facts["credits"]["hpo"]["citation"]},
         "credits": parts.credit_list(facts),
         "facts": {
@@ -445,7 +446,7 @@ SCRIPT = r"""
 
   /* ---------- the other sections ---------- */
   function overviewPage() {
-    var examples = ['PMM2', 'MPI', 'PGM1', 'SLC35C1', 'ALG1', 'CAD'].filter(function (name) { return GENES[name]; }).map(function (name) {
+    var examples = DATA.examples.filter(function (name) { return GENES[name]; }).map(function (name) {
       return '<a class="chip" href="#/gene/' + name + '">' + name + '</a>';
     }).join(' ');
     $('view').innerHTML =

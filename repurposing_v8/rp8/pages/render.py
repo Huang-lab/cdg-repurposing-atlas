@@ -79,7 +79,7 @@ def _verdict_card(facts: dict) -> str:
 def landing(facts: dict) -> str:
     genes, leads, rules, guards, records = facts["genes"], facts["leads"], facts["rules"], facts["safeguards"], facts["records"]
     options = "".join(f'<option value="{esc(row["gene"])}">' for row in tables.read_rows("gene_summary"))
-    examples = "".join(f'<a class="chip" href="explorer.html#/gene/{esc(gene)}">{esc(gene)}</a> ' for gene in ("PMM2", "MPI", "PGM1", "SLC35C1", "ALG1", "CAD", "NGLY1", "DHDDS"))
+    examples = "".join(f'<a class="chip" href="explorer.html#/gene/{esc(gene)}">{esc(gene)}</a> ' for gene in parts.EXAMPLE_GENES)
     outside = records["published_outside_the_lists"] + records["symptom_reports_outside_the_lists"]
 
     body = f"""

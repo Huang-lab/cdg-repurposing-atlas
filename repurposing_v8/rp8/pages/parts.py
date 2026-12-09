@@ -196,6 +196,9 @@ def position(value, lowest: float, highest: float) -> float:
     return max(0.0, min(100.0, 100.0 * (math.log10(value) - math.log10(lowest)) / (math.log10(highest) - math.log10(lowest))))
 
 
+# The genes offered as examples under both search bars, in the order they are shown. One list serves the start page and the overview of the gene browser, and a test holds each of them to the data.
+EXAMPLE_GENES = ("PMM2", "MPI", "PGM1", "SLC35A2", "SLC35C1", "ALG1", "CAD", "NGLY1", "DHDDS")
+
 # The caution beside a figure that was counted on a list whose answers the method's own inputs may have drawn on. It is said in the same words on every page, so that a reader who meets it once knows it everywhere.
 OVERLAP_TAG = "possible overlap"
 OVERLAP_TITLE = "What a method reads is also a source of the list this figure was counted on, so part of the figure may be what the method was given."

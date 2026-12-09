@@ -313,6 +313,13 @@ async function main() {
             await new Promise((r) => setTimeout(r, 350));
             return evaluate("((document.querySelector('#g-main h2') || {}).textContent || '').split(' ')[0]");
           };
+          // Each example under the search bar opens its own gene, and SLC35A2 is one of them.
+          await evaluate("location.hash = '#/overview'");
+          await new Promise((r) => setTimeout(r, 300));
+          const chips = await evaluate("Array.from(document.querySelectorAll('#view .card:has(#o-q) a.chip')).map((a) => [a.textContent, a.getAttribute('href')])");
+          check(`${at}: SLC35A2 is an example under the search bar of the overview`, chips.some(([name]) => name === 'SLC35A2'), JSON.stringify(chips));
+          check(`${at}: every example of the overview links to its own gene`, chips.length > 0 && chips.every(([name, href]) => href === `#/gene/${name}`), JSON.stringify(chips));
+          check(`${at}: the example SLC35A2 opens the gene SLC35A2`, (await shownGene('#/gene/SLC35A2')) === 'SLC35A2');
           await evaluate("location.hash = '#/genes'");
           await new Promise((r) => setTimeout(r, 250));
           const mixed = await evaluate("Array.from(document.querySelectorAll('#g-list .sym')).map((e) => e.textContent).filter((s) => s !== s.toUpperCase())");
@@ -330,6 +337,9 @@ async function main() {
           }
         }
         if (page === 'index.html') {
+          const chips = await evaluate("Array.from(document.querySelectorAll('.findgene a.chip')).map((a) => [a.textContent, a.getAttribute('href')])");
+          check(`${at}: SLC35A2 is an example under the search bar`, chips.some(([name]) => name === 'SLC35A2'), JSON.stringify(chips));
+          check(`${at}: every example under the search bar links to its own gene`, chips.length > 0 && chips.every(([name, href]) => href === `explorer.html#/gene/${name}`), JSON.stringify(chips));
           for (const typed of ['c18orf32', 'C18orf32', ' mpi ']) {
             const looked = await evaluate(`(() => { const box = document.getElementById('gene'); box.value = ${JSON.stringify(typed)}; box.dispatchEvent(new Event('input')); return { msg: document.getElementById('msg').textContent, href: document.getElementById('go').getAttribute('href') }; })()`);
             const symbol = typed.trim().toLowerCase() === 'mpi' ? 'MPI' : 'C18orf32';
