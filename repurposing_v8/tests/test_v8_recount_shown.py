@@ -22,8 +22,8 @@ needs_everything = pytest.mark.skipif(
 )
 
 
-def recounted(recount, outputs=None, tables=None, ranking=None) -> tuple[list[str], int]:
-    results = json.loads((paths.BENCHMARK_OUTPUTS / "results.json").read_text(encoding="utf-8"))
+def recounted(recount, outputs=None, tables=None, ranking=None, results=None) -> tuple[list[str], int]:
+    results = results or json.loads((paths.BENCHMARK_OUTPUTS / "results.json").read_text(encoding="utf-8"))
     bad = recount.Disagreements()
     recount.recount_shown(bad, results, outputs or paths.BENCHMARK_OUTPUTS, tables or paths.PUBLIC / "tables", ranking or paths.RANK_OUTPUTS)
     return bad.found, bad.compared
@@ -108,8 +108,9 @@ def test_every_column_that_says_what_a_lead_is_worth_is_held_to_the_score(recoun
 def test_the_overlap_flag_beside_a_lead_is_held_to_the_score_and_not_to_the_package_alone(recount, monkeypatch, table, was, becomes):
     """A lead whose method reads a source of the answers says yes and one whose method does not says no, and a change either way is found: the column is derived from the score's own flags for the method, with the counts of each flag made again."""
     def change(frame):
-        place = frame.index[(frame["what_this_is"] == "lead") & (frame["possible_overlap"] == was)][0]
-        frame.loc[place, "possible_overlap"] = becomes
+        rows = frame.index[(frame["what_this_is"] == "lead") & (frame["possible_overlap"] == was)]
+        assert len(rows), f"no lead of {table} says {was}, so this case would check nothing"
+        frame.loc[rows[0], "possible_overlap"] = becomes
         return frame
 
     tamper(monkeypatch, recount, table, change)
@@ -121,13 +122,31 @@ def test_the_overlap_flag_beside_a_lead_is_held_to_the_score_and_not_to_the_pack
 def test_a_lead_that_has_no_list_to_be_counted_on_says_not_applicable_in_the_recount_as_in_the_table(recount, monkeypatch):
     """Where the figure of a kind was counted on no list, there is nothing for its method to overlap, and the recount says so in the table's own words."""
     def change(frame):
-        place = frame.index[(frame["what_this_is"] == "lead") & (frame["figure_from"] != "no lead of this kind was shown for a test gene")][0]
-        frame.loc[place, "possible_overlap"] = "not applicable"
+        rows = frame.index[(frame["what_this_is"] == "lead") & (frame["figure_from"] != "no lead of this kind was shown for a test gene")]
+        assert len(rows), "no lead was counted on a list, so this case would check nothing"
+        frame.loc[rows[0], "possible_overlap"] = "not applicable"
         return frame
 
     tamper(monkeypatch, recount, "approved_drug_leads", change)
     found, _ = recounted(recount)
     assert len(found) == 1 and "possible_overlap" in found[0], "a lead that was counted on a list is never not applicable"
+
+
+@needs_everything
+def test_a_list_and_track_for_which_the_score_holds_no_flags_is_said_once_and_not_for_every_lead_counted_on_it(recount):
+    """Thousands of leads are counted on one list, so the cause of a missing block is one line, and not a line for each of them that hides it."""
+    results = json.loads((paths.BENCHMARK_OUTPUTS / "results.json").read_text(encoding="utf-8"))
+    del results["lists"]["first_look"]["tracks"]["drug"]["ancestry"]
+    found, _ = recounted(recount, results=results)
+    assert len(found) == 1 and "first_look drug" in found[0] and "flags" in found[0], found[:3]
+
+
+@needs_everything
+def test_a_method_the_score_holds_no_flags_for_is_found_on_the_lead_of_that_method_only(recount):
+    results = json.loads((paths.BENCHMARK_OUTPUTS / "results.json").read_text(encoding="utf-8"))
+    del results["lists"]["first_look"]["tracks"]["drug"]["ancestry"]["matrix"]
+    found, _ = recounted(recount, results=results)
+    assert found and all("matrix" in line and "first_look" in line for line in found), found[:3]
 
 
 @needs_everything

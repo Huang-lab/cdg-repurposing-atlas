@@ -655,6 +655,7 @@ def recount_shown(bad: Disagreements, results: dict, outputs: Path, published: P
             bad.check(f"method_report_card row {place} {column}", shown_cell, reported_cell)
 
     # The figure beside every lead of the two lead tables, against the choice made again from its definition.
+    said_once: set[tuple[str, str, str]] = set()
     for table, track in LEAD_TABLES.items():
         rows = read_published(published, table)
         leads = rows[rows["what_this_is"] == "lead"]
@@ -672,14 +673,19 @@ def recount_shown(bad: Disagreements, results: dict, outputs: Path, published: P
             bad.check(f"{where} leads_judged", int(row.leads_judged), figures["leads"])
             # Whether the method of the lead reads a source that the answers of the list its figure was counted on also draw on: from the flags the score holds for that method on that list, the counts of every one of which
             # `recount_overlaps` makes again from the answers, and not from the card or the package. Where the figure was counted on no list there is nothing to overlap.
+            held_flags = results["lists"][counted_on]["tracks"][track].get("ancestry") if counted_on else None
             if counted_on is None:
                 bad.check(f"{where} possible_overlap", row.possible_overlap, NOT_APPLICABLE)
-            elif row.method not in results["lists"][counted_on]["tracks"][track].get("ancestry", {}):
-                bad.compared += 1
-                bad.found.append(f"{where}: the score holds no flags, not even an empty list of them, for the method {row.method} on {counted_on}")
+            elif held_flags is None or row.method not in held_flags:
+                # Said once for the list, the track and the method, however many leads are counted on them, so that one cause is one line and not thousands that hide it.
+                cause = (counted_on, track, row.method if held_flags is not None else "")
+                if cause not in said_once:
+                    said_once.add(cause)
+                    bad.compared += 1
+                    named = f"the method {row.method} on {counted_on} {track}" if held_flags is not None else f"any method on {counted_on} {track}"
+                    bad.found.append(f"{table}: the score holds no flags, not even an empty list of them, for {named}, so the overlap beside the leads counted there cannot be held to it")
             else:
-                flags = results["lists"][counted_on]["tracks"][track]["ancestry"][row.method]
-                bad.check(f"{where} possible_overlap", row.possible_overlap, "yes" if any(flag["answers_from_it"] > 0 for flag in flags) else "no")
+                bad.check(f"{where} possible_overlap", row.possible_overlap, "yes" if any(flag["answers_from_it"] > 0 for flag in held_flags[row.method]) else "no")
             bad.check(f"{where} of_those_known_treatments", int(row.of_those_known_treatments), figures["hits"])
             if family is None:
                 for column, _key in FIGURE_COLUMNS:

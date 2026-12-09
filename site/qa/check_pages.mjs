@@ -266,11 +266,14 @@ async function main() {
           check(`${at}: the gene page renders`, gene.length > 300, `${gene.length} characters`);
           check(`${at}: the gene asked for is the gene shown`, /PMM2/.test(gene));
           // The page is opened on a gene, but a reader opens the first section, the overview, before any gene, so every section is scanned as a page is: a section that is only opened is not a section that was looked at.
-          for (const [tab, wants] of [['#/overview', 'gene'], ['#/genes', 'gene'], ['#/avoid', 'avoid'], ['#/rules', 'rule'], ['#/methods', 'method']]) {
+          // A section is known to have opened by something only it holds, so that an error or an empty state that happens to use the word is not taken for it: the six numbers of the overview, the list of genes, and the words of the others.
+          const SECTIONS = [['#/overview', { count: '#view .kpis .kpi', least: 6 }], ['#/genes', { count: '#g-list .sym', least: 100 }], ['#/avoid', { text: 'avoid' }], ['#/rules', { text: 'rule' }], ['#/methods', { text: 'method' }]];
+          for (const [tab, wants] of SECTIONS) {
             await evaluate(`location.hash = ${JSON.stringify(tab)}`);
             await new Promise((r) => setTimeout(r, 300));
             const shown = await evaluate("(document.getElementById('view')||{}).textContent || ''");
-            check(`${at}: ${tab} opens its section`, new RegExp(wants, 'i').test(shown), shown.slice(0, 80));
+            const held = wants.count ? await evaluate(`document.querySelectorAll(${JSON.stringify(wants.count)}).length`) : 0;
+            check(`${at}: ${tab} opens its section`, wants.count ? held >= wants.least : new RegExp(wants.text, 'i').test(shown), wants.count ? `${held} of ${wants.least} (${wants.count})` : shown.slice(0, 80));
             await evaluate(IN_PAGE);
             const section = `${at}, section ${tab.slice(2)}`;
             found(`${section}: nothing escapes a card`, await evaluate('window.__qa.cardOverflow()'));
