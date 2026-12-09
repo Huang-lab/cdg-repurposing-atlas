@@ -149,7 +149,7 @@ A method that copies treatments from a list of answers says so, and none found m
 
 ## What none of this can tell you
 
-- No list of answers contains a gene behind one of these disorders, so nothing measured here is about CDG itself: every figure comes from other genetic diseases, with the disease being asked about held out.
+- No list of answers contains a gene behind one of these disorders, so nothing measured here is about CDG itself: every figure comes from genes behind other genetic diseases whose treatments a published source records, with the disease being asked about held out.
 - Only the list that was built after the methods were frozen can be called blind, and only on a track where it is large enough to say anything.
   Every figure on the other lists is an upper limit.
 - A list of answers holds what somebody has written down, so a lead that is not on it is not known to be wrong, and every share of leads that turned out right is a lower bound.

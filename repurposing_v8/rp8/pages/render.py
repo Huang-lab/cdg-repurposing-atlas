@@ -153,7 +153,7 @@ def landing(facts: dict) -> str:
     </article>
     <article class="card">
       <h3>How well it works</h3>
-      <p>The standard, the lists of answers, both questions asked of every method, and one card for each method, in counts.</p>
+      <p>The standard, the lists of answers and where they come from, both questions asked of every method, and one card for each method, in counts.</p>
       <p style="margin-top:10px"><a class="btn" href="benchmark.html">Open the report card</a></p>
     </article>
     <article class="card">
@@ -222,7 +222,8 @@ def _list_row(facts: dict, family: str) -> str:
         held = facts["benchmark"]["headline"][family][track]
         cells.append(f'<td class="num" data-label="{esc(_capital(TRACK_WORDS[track]))}">{number(key["genes"][track])} genes in {number(key["disease_groups"][track])} groups<br><span class="muted">{esc(parts.status_words(family, held))}</span></td>')
     return (f'<tr><td><b>{esc(_capital(parts.FAMILY_WORDS[family]))}</b><br><span class="muted">{esc(_capital(used))}</span></td>'
-            f'<td>{esc(found["says"])}</td><td class="num" data-label="Answers">{number(key["answers"])}</td>{"".join(cells)}</tr>')
+            f'<td>{esc(found["says"])}<br><span class="muted">{esc(parts.made_from(family))}</span></td>'
+            f'<td class="num" data-label="Answers">{number(key["answers"])}</td>{"".join(cells)}</tr>')
 
 
 def _lists_section(facts: dict) -> str:
@@ -239,11 +240,14 @@ def _lists_section(facts: dict) -> str:
     return f"""
 <section class="card" id="lists" aria-labelledby="lists-h">
   <h2 id="lists-h">What it was measured against</h2>
-  <p>{esc(number(total))} recorded answers for other genetic diseases, in three families of lists, ordered by how far a figure counted on them can be trusted. None of them contains a gene behind one of these disorders.</p>
+  <p>{esc(number(total))} recorded answers, in three families of lists, ordered by how far a figure counted on them can be trusted.</p>
+  <p style="margin-top:8px"><b>What an answer is.</b> {esc(parts.WHAT_AN_ANSWER_IS)} {esc(parts.WHAT_A_DISEASE_GROUP_IS)}</p>
+  <p style="margin-top:8px"><b>Why no CDG gene is one.</b> {esc(parts.WHY_NO_CDG_GENE)}</p>
   <div class="tablewrap"><table class="t wide lists stack">
     <thead><tr><th>The list</th><th>What it is</th><th class="num">Answers</th><th class="num">Approved medicines</th><th class="num">Nutrients and supplements</th></tr></thead>
     <tbody>{''.join(_list_row(facts, family) for family in (BLIND, *[f for f in FAMILIES if f != BLIND]))}</tbody>
   </table></div>
+  <p class="small muted" style="margin-top:10px">{esc(parts.HOW_THE_OLDER_LISTS_WERE_MADE)}</p>
   <div class="kpis" style="margin-top:14px">
     {parts.kpi(number(first["known_treatments"]["drug"]) + " and " + number(first["known_treatments"]["nutrient"]), "known medicines and known nutrients on the first look, over "
                + number(first["genes"]["drug"]) + " and " + number(first["genes"]["nutrient"]) + " genes",

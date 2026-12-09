@@ -316,6 +316,17 @@ def test_the_readme_says_the_package_is_complete_and_names_the_documents_that_ar
     assert "`release.json` still records the status as in preparation" in text, "the one place that says in preparation is explained where a reader meets it"
 
 
+def test_the_readme_says_where_the_answers_come_from_and_names_every_source_the_pages_name():
+    """The pages say it in plain words beside the lists. The README says it for a reader who wants the process, and names the same sources, so that the two cannot tell different stories."""
+    text = (paths.PACKAGE / "README.md").read_text(encoding="utf-8")
+    assert "## Where the answers come from" in text
+    section = text.split("## Where the answers come from")[1].split("\n## ")[0]
+    assert "No CDG gene is on any list" in section and "not blind" in section
+    for name in ("GeneReviews", "ChEMBL", "FDA", "EMA", "DDIEM", "DrugCentral", "MeDIC"):
+        assert name in section, f"the README does not name {name}"
+    assert "expert opinion and case reports" in section and "AI assistant" in section
+
+
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 # What a reader of the results alone must not be left to guess
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------

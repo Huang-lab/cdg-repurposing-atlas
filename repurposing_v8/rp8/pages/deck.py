@@ -209,6 +209,7 @@ p { margin: 0; }
 .listcard h3 { color: #14232F; font-size: 29px; }
 .listcard .figs { font-family: 'EB Garamond', Georgia, serif; font-size: 54px; font-weight: 700; color: #14232F; line-height: 1; }
 .listcard .says { font-size: 21px; line-height: 1.3; color: #4A5865; }
+.listcard .made { font-size: 20px; line-height: 1.3; color: #14232F; min-height: 52px; }
 .listcard .ln { display: flex; flex-direction: column; gap: 6px; align-items: flex-start; font-size: 22px; color: #14232F; margin-top: 8px; }
 .listcard .ln .tn { color: #4A5865; font-weight: 600; font-size: 20px; }
 .card.q { gap: 16px; color: #1F6C8C; }

@@ -210,7 +210,17 @@ def build_slides(facts: dict) -> Slides:
             f'<div class="ln"><span class="tn">{esc(parts.TRACK_SHORT[track])}</span><b>{number(key["genes"][track])} genes, {number(key["disease_groups"][track])} groups</b>'
             f'{_status_chip(parts.status_words(family, bench["headline"][family][track]))}</div>' for track in TRACKS)
         return (f'<div class="card listcard">{dg.icon(glyph, "lg")}<h3>{esc(name)}</h3><p class="says">{esc(says)}</p>'
+                f'<p class="made">From {esc(parts.sources_line(family))}</p>'
                 f'<p class="figs">{number(key["answers"])} answers</p>{lines}</div>')
+
+    deck.add("what-an-answer-is", "What an answer is, and where it comes from", "light",
+             _eyebrow("How it was judged", "Every answer is a gene behind another disease, with a recorded treatment"), f"""
+      {dg.flow([dg.node("book", "A published source", "a review, a label or a table of medicines and diseases"),
+                dg.node("gene", "A gene", "behind another disease, never a CDG gene", "warm"),
+                dg.node("eye", "A method is shown", "the gene, and never the treatment"),
+                dg.node("check", "Its leads are counted", "as right where they include that treatment", "good")])}
+      {_cap("So a figure says how often a kind of reasoning was right where the answer was already written down. It does not say how often it is right for CDG.")}
+    """)
 
     deck.add("measured-against", "What it was measured against", "light",
              _eyebrow("How it was judged", f"{number(total_answers)} recorded answers, all for other diseases, on three kinds of list"), f"""
@@ -220,6 +230,7 @@ def build_slides(facts: dict) -> Slides:
         {list_card(BLIND, "lock", "First look", "Built after the freeze, never opened before")}
       </div>
       {_cap("Only the first look can be blind. The methods may have been shaped to the others, so every figure on them is an upper limit.")}
+      {_cap(parts.WHAT_A_DISEASE_GROUP_IS, "muted")}
     """)
 
     deck.add("two-questions", "The two questions", "light",

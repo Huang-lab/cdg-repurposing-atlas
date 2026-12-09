@@ -199,6 +199,45 @@ def position(value, lowest: float, highest: float) -> float:
 # The genes offered as examples under both search bars, in the order they are shown. One list serves the start page and the overview of the gene browser, and a test holds each of them to the data.
 EXAMPLE_GENES = ("PMM2", "MPI", "PGM1", "SLC35A2", "SLC35C1", "ALG1", "CAD", "NGLY1", "DHDDS")
 
+# What an answer of the benchmark is, why no CDG gene is one, and what each family of lists was made from: the answer to "what is it based on, if it is not CDG?".
+# It is said in these words wherever the lists are shown. The names of the sources are held to the files of the answers, in both directions, by `tests/test_v8_inputs.py`:
+# every kind of source a family's files hold is named, and no kind is named that they do not hold.
+WHAT_AN_ANSWER_IS = ("An answer is a gene behind a genetic disease other than CDG, paired with a treatment that a published source records for that disease, "
+                     "such as an expert review, a medicine label or a public table of medicines and diseases. "
+                     "A method is shown the gene and never the treatment, and its leads are counted as right where they include it.")
+WHAT_A_DISEASE_GROUP_IS = "A disease group is the genes behind one disease, or in one protein complex."
+WHY_NO_CDG_GENE = ("No CDG gene is on any list, so that a method is never scored on the genes it proposes for, and every answer was written down by somebody else. "
+                   "What is known about the CDG genes themselves is checked on its own, on the card of each method, and that check is not blind.")
+HOW_THE_OLDER_LISTS_WERE_MADE = ("The older lists were put together from these sources by AI assistants and scripts working to written rules, and no clinician has read them. "
+                                 "Most of their answers rest on expert opinion and case reports, not on trials.")
+# How a page names each kind of source, and the kinds each family of lists was made from, in the order they are said.
+SOURCE_NAMES = {
+    "GeneReviews": "GeneReviews", "table": "a published table", "FDA": "FDA labels", "EMA": "EMA reports", "CPIC": "a dosing guideline",
+    "ChEMBL": "ChEMBL", "papers": "papers", "DDIEM": "DDIEM", "DrugCentral": "DrugCentral", "MeDIC": "MeDIC",
+}
+SOURCES_OF = {
+    "development": ("GeneReviews", "table", "FDA", "ChEMBL", "papers"),
+    "seen_before": ("GeneReviews", "table", "FDA", "EMA", "CPIC", "papers", "DDIEM"),
+    "first_look": ("DrugCentral", "MeDIC"),
+}
+ABOUT_THE_DISEASES = {
+    "development": "The diseases are treatable inherited metabolic diseases.",
+    "seen_before": "The diseases are inherited metabolic diseases and rarer ones from other parts of medicine.",
+    "first_look": "Each disease is matched to the gene that causes it. They are rare inherited diseases from every part of medicine, and most are not metabolic.",
+}
+
+
+def sources_line(family: str) -> str:
+    """The sources a family of lists was made from, as one phrase: `GeneReviews, a published table and papers`."""
+    names = [SOURCE_NAMES[kind] for kind in SOURCES_OF[family]]
+    return names[0] if len(names) == 1 else ", ".join(names[:-1]) + " and " + names[-1]
+
+
+def made_from(family: str) -> str:
+    """What a list is made from and about, in one sentence of sources and one of diseases, for the row of that list."""
+    return f"Made from {sources_line(family)}. {ABOUT_THE_DISEASES[family]}"
+
+
 # The caution beside a figure that was counted on a list whose answers the method's own inputs may have drawn on. It is said in the same words on every page, so that a reader who meets it once knows it everywhere.
 OVERLAP_TAG = "possible overlap"
 OVERLAP_TITLE = "What a method reads is also a source of the list this figure was counted on, so part of the figure may be what the method was given."

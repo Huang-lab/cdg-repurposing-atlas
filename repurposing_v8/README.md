@@ -34,6 +34,29 @@ Four things.
    Everything it needs was copied into `inputs/` once, and `inputs/INPUTS_MANIFEST.json` records for each file what it is for, where it came from and the hash of both the copy and the original.
    What the previous release did not hold was fetched once by a script that is kept, and the manifest records for each such file the address asked, the release, the day, and how many of the entries asked for were answered.
 
+## Where the answers come from
+
+The lists of answers hold genes behind genetic diseases other than CDG, each with a treatment that a published source records for that disease.
+No CDG gene is on any list, so a method is never scored on the genes it proposes for, and every answer was written down by somebody else.
+What is known about the CDG genes themselves is checked on its own, and `PROTOCOL.md` section 9 says that check is not blind.
+The pages say the same in plain words beside the lists, and a test holds the sources they name to the files of the answers, in both directions.
+
+There are three families of lists.
+
+1. **The list the methods were built on, and one of the lists seen before.**
+   Both were put together on 19 November 2026 by one AI assistant, the truth builder of version 3, with five helper assistants that read GeneReviews chapters under one written brief.
+   The sources are a published table of treatable inherited metabolic disorders, 112 GeneReviews chapters on treatable inherited metabolic disorders, and the approved indications that ChEMBL records for inborn errors of metabolism.
+   Every row keeps a quote, a script found each quote in the cached source, and a second assistant re-read a random 15% of the rows against their sources and agreed with 189 of 192.
+   Most rows rest on expert opinion and case reports, not on trials.
+   `repurposing_v3/truth_v2/README.md` and `repurposing_v3/truth_v2/SELF_QA.md` say how.
+2. **The other two lists seen before.**
+   One was written in version 4 from FDA and EMA documents, GeneReviews chapters, a dosing guideline and papers, for rare diseases that are not metabolic.
+   The other was built in version 5 by a script from DDIEM, a curated database of treatments for inherited metabolic diseases.
+3. **The first look.**
+   It was built after the freeze by a script, from rules fixed before, from two public tables of which medicine treats which disease, DrugCentral and MeDIC.
+   Each disease is matched to the gene that causes it through Orphadata, only medicines approved by the FDA, the EMA or the PMDA count, and a disease with more than five causal genes is left out.
+   Most of its diseases are not inborn errors of metabolism, so even a blind figure on it is about diseases unlike CDG in kind.
+
 ## What was not brought back
 
 Every method of the earlier versions could come back, as long as it could be given a base rate that a reader can see.

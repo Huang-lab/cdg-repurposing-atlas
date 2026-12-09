@@ -315,3 +315,74 @@ def test_the_manifest_is_the_only_file_in_inputs_that_is_not_an_input():
     recorded = {Path(entry["path"]) for entry in FILES}
     found = {p.relative_to(paths.INPUTS) for p in paths.INPUTS.rglob("*") if p.is_file()}
     assert found - recorded == {Path("INPUTS_MANIFEST.json")}
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# What the pages say the answers were made from
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# A reader asked what the lists are based on, if not on CDG genes. The pages answer by naming the sources, so the names are held here to the files, in both directions:
+# every kind of source a family's files hold is named, and no kind is named that they do not hold. The check is here because only the tests of the inputs may name the lists that were opened.
+
+# How a row of an answer list names its source, in the order it is looked for: the published table is a paper too, and is told from the others by its number.
+KIND_OF_SOURCE = (
+    ("GeneReviews", "GeneReviews"), ("FDA", "FDA"), ("EMA", "EMA"), ("CPIC", "CPIC"), ("ChEMBL", "ChEMBL"), ("DDIEM", "DDIEM"),
+    ("PMID:33845862", "table"), ("PMID:", "papers"),
+)
+OLDER_LISTS = {
+    "development": (paths.TRUTH / "development.csv",),
+    "seen_before": (paths.TRUTH / "block_b.csv", paths.USED_BLOCKS / "block_c.csv", paths.USED_BLOCKS / "block_d.csv"),
+}
+WEAK_EVIDENCE = ("4", "5", "4 to 5")     # a case series or an expert's opinion: the grades below a trial
+
+
+def rows_of(path: Path) -> list[dict]:
+    with open(path, newline="", encoding="utf-8") as handle:
+        return list(csv.DictReader(handle))
+
+
+def kind_of_source(source: str) -> str:
+    for start, kind in KIND_OF_SOURCE:
+        if source.strip().startswith(start):
+            return kind
+    raise AssertionError(f"a source that the pages have no word for: {source[:40]!r}")
+
+
+@pytest.mark.parametrize("family", sorted(OLDER_LISTS))
+def test_the_pages_name_every_kind_of_source_an_older_list_was_made_from_and_no_kind_it_was_not(family):
+    from rp8.pages import parts
+    found = {kind_of_source(row["source"]) for path in OLDER_LISTS[family] for row in rows_of(path)}
+    assert set(parts.SOURCES_OF[family]) == found, (family, sorted(found), sorted(parts.SOURCES_OF[family]))
+
+
+def test_the_pages_name_the_two_tables_the_first_look_was_made_from_and_no_other():
+    from rp8.pages import parts
+    report = json.loads((paths.BENCHMARK_OUTPUTS / "block_e_report.json").read_text(encoding="utf-8"))
+    found = {name.strip() for said in report["answers_by_source"] for name in said.split("+")}
+    assert set(parts.SOURCES_OF["first_look"]) == found, (sorted(found), sorted(parts.SOURCES_OF["first_look"]))
+
+
+def test_every_kind_of_source_the_pages_name_has_words_and_the_words_are_in_the_line_of_its_list():
+    from rp8.pages import parts
+    assert set(parts.SOURCE_NAMES) == {kind for _start, kind in KIND_OF_SOURCE} | {"DrugCentral", "MeDIC"}
+    for family, kinds in parts.SOURCES_OF.items():
+        line = parts.sources_line(family)
+        assert all(parts.SOURCE_NAMES[kind] in line for kind in kinds), family
+        assert not any(parts.SOURCE_NAMES[kind] in line for kind in parts.SOURCE_NAMES if kind not in kinds), f"{family} names a source it was not made from: {line}"
+
+
+def test_most_answers_on_the_older_lists_rest_on_expert_opinion_and_case_reports_as_the_pages_say():
+    """A statement of the limit of the older lists, held to the grades the rows carry. It is read of both families together and of each, so that neither can be the one that carries the sentence."""
+    from rp8.pages import parts
+    assert "expert opinion and case reports" in parts.HOW_THE_OLDER_LISTS_WERE_MADE
+    for family, files in OLDER_LISTS.items():
+        rows = [row for path in files for row in rows_of(path)]
+        weak = sum(1 for row in rows if row["evidence_level"].strip() in WEAK_EVIDENCE)
+        assert weak * 2 > len(rows), f"{family}: {weak} of {len(rows)} rows rest on opinion or a case series, which is not most"
+
+
+def test_most_of_the_diseases_of_the_first_look_are_not_metabolic_as_the_pages_say():
+    from rp8.pages import parts
+    report = json.loads((paths.BENCHMARK_OUTPUTS / "block_e_report.json").read_text(encoding="utf-8"))
+    together = report["together"]
+    assert together["kept, of them an inborn error of metabolism"] * 2 < together["kept"], together
+    assert "not metabolic" in parts.ABOUT_THE_DISEASES["first_look"]

@@ -89,6 +89,8 @@ A method is not credited for what a rule produced that was written after somebod
 The catalogue of genes was assembled and reconciled by this project, and nobody outside it has reviewed it.
 The lists of answers were built from published sources, and no clinician and no glycosylation biochemist has read them.
 The older ones are mostly classic treatable inborn errors of metabolism, so they say more about those than about other diseases.
+The first look is the opposite: most of its diseases are not classed as inborn errors of metabolism, so even a blind figure on it is about diseases unlike CDG in kind.
+How far any of these figures carries over to CDG is a judgement and not a measurement.
 Nothing was tested at a bench by this project.
 
 **Some of what is read cannot be made again here.**

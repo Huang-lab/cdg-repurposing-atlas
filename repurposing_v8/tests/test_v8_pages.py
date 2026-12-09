@@ -1039,3 +1039,65 @@ def test_every_tone_of_chip_a_slide_uses_has_a_style_in_the_slides(built):
     style = "".join(re.findall(r"<style[^>]*>(.*?)</style>", page, re.S))
     used = set(re.findall(r'class="chip ([a-z]+)"', re.sub(r"<style[^>]*>.*?</style>", "", page, flags=re.S)))
     assert used and used <= set(re.findall(r"\.chip\.([a-z]+)", style)), f"a chip with no style is plain words: {sorted(used - set(re.findall(r'.chip.([a-z]+)', style)))}"
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# What the lists of answers are made of, said where a reader meets the lists
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# A reader asked what the lists are based on, if they hold no CDG gene. Every page that shows the lists now says what an answer is, why no CDG gene is one, and what each list was made from.
+# The sources are named in `parts` and held to the files of the answers by `tests/test_v8_inputs.py`, which is the only place that may name the lists that were opened.
+
+@needs_the_pages
+def test_the_report_says_what_an_answer_is_why_no_cdg_gene_is_one_and_what_each_list_was_made_from(built):
+    section = built["benchmark.html"].split('id="lists-h"')[1].split("</section>")[0]
+    text = flat_text(section)
+    for said in (parts.WHAT_AN_ANSWER_IS, parts.WHAT_A_DISEASE_GROUP_IS, parts.WHY_NO_CDG_GENE, parts.HOW_THE_OLDER_LISTS_WERE_MADE):
+        assert said in text, f"the section does not say: {said[:60]}"
+    rows = re.findall(r"<tr>(.*?)</tr>", section, re.S)
+    for family in report_card.FAMILIES:
+        mine = [row for row in rows if f"<b>{html.escape(render._capital(parts.FAMILY_WORDS[family]))}</b>" in row]
+        assert len(mine) == 1, family
+        assert parts.made_from(family) in flat_text(mine[0]), f"the row of {family} does not say what it was made from"
+
+
+@needs_the_pages
+def test_what_an_answer_is_is_said_before_the_lists_are_shown_and_in_the_words_of_the_question_that_was_asked(built):
+    """`what is the list of genes based on, if it is not CDG` has its answer in the first lines of the section, where the lists are named, and not in a limit at the end."""
+    section = built["benchmark.html"].split('id="lists-h"')[1].split("</section>")[0]
+    text = flat_text(section)
+    assert text.index(parts.WHAT_AN_ANSWER_IS) < text.index(parts.WHY_NO_CDG_GENE) < text.index("The list What it is")
+    said = parts.WHAT_AN_ANSWER_IS
+    assert "other than CDG" in said and "published source" in said and "never the treatment" in said
+    assert "No CDG gene is on any list" in parts.WHY_NO_CDG_GENE and "not blind" in parts.WHY_NO_CDG_GENE
+    assert "protein complex" in parts.WHAT_A_DISEASE_GROUP_IS
+
+
+def test_the_words_about_the_sources_hold_no_figure_and_no_long_dash():
+    said = [parts.WHAT_AN_ANSWER_IS, parts.WHAT_A_DISEASE_GROUP_IS, parts.WHY_NO_CDG_GENE, parts.HOW_THE_OLDER_LISTS_WERE_MADE, *parts.ABOUT_THE_DISEASES.values(), *parts.SOURCE_NAMES.values()]
+    for sentence in said:
+        assert not re.search(r"\d", sentence), f"a figure typed into the words about the sources: {sentence[:60]}"
+        assert "\u2014" not in sentence and "\u2013" not in sentence
+
+
+@needs_the_pages
+def test_the_deck_says_what_an_answer_is_in_a_picture_before_it_shows_the_lists_and_each_card_names_its_sources(facts):
+    made = slides.build_slides(facts)
+    names = [slide_id for slide_id, _, _ in made.slides]
+    assert names.index("what-an-answer-is") + 1 == names.index("measured-against"), "the picture of an answer comes just before the lists"
+    picture = made.slides[names.index("what-an-answer-is")][2]
+    assert 'class="flow"' in picture and picture.count('class="node') >= 4, "it is a picture of boxes and arrows, and not a paragraph"
+    texts = slide_texts(facts)
+    said = texts["what-an-answer-is"]
+    assert "never a CDG gene" in said and "never the treatment" in said and "does not say how often it is right for CDG" in said
+    lists = texts["measured-against"]
+    for family in report_card.FAMILIES:
+        assert parts.sources_line(family) in lists, f"the card of {family} does not name its sources"
+    assert parts.WHAT_A_DISEASE_GROUP_IS in lists
+
+
+@needs_the_pages
+def test_the_start_page_and_the_first_limit_say_what_the_other_diseases_are(built):
+    assert "where they come from" in flat_text(built["index.html"]), "the card that leads to the report says that it says where the answers come from"
+    first = report_card.LIMITS[0]
+    assert "about CDG" in first and "published source" in first, "the limit names what the other genetic diseases are, and is still about CDG"
+    assert first in flat_text(built["index.html"]) and first in flat_text(built["benchmark.html"])
