@@ -12,9 +12,15 @@ a test holds it to that. Where the two agree, two implementations of one definit
 What it cannot find: both were written by one author, so a misreading of a definition that is the same in both would pass. It finds what version 7 had, which was a rule in the arithmetic (a cap, a
 sort order, a dropped lead, a wrong group, a hit marked wrongly) that nothing small enough to check had ever been asked to show. The definitions themselves are what the protocol and a reviewer check.
 
+A third mode checks what is *shown*. The report card, the tables of kinds of lead and of methods, and the figure beside every lead of the two lead tables are held to what the score reported, and the figure
+beside a lead is held to the choice that its definition makes (the first look when its kind has enough leads and the track is large enough to be called blind, then the lists opened in earlier versions,
+then the list the methods were built on), made here again from the definition and not taken from the package. Together with the first two modes this closes the chain: a figure on a page is a figure
+of the score, and a figure of the score is what two implementations count from the leads and the answers.
+
 usage, from the repository root:
     python3 -I scripts/recount_rates.py development     the development list, before the freeze: development.json, development_leads.csv.gz, development_answers.csv.gz
     python3 -I scripts/recount_rates.py score           the score: results.json, test_leads.csv.gz, test_answers.csv.gz
+    python3 -I scripts/recount_rates.py shown           the report card and the published tables, against the score
 
 Exit status 0 when every recounted figure agrees, 1 when one does not. It writes nothing.
 """
@@ -31,6 +37,7 @@ import numpy as np
 import pandas as pd
 
 OUTPUTS = Path(__file__).resolve().parent.parent / "repurposing_v8" / "outputs" / "benchmark"
+PUBLISHED = Path(__file__).resolve().parent.parent / "repurposing_v8" / "public" / "tables"
 
 # The constants of the specification. They are checked against what the report says it used, so a report that used others is found.
 TOP = 10
@@ -456,11 +463,138 @@ def recount_family(bad: Disagreements, name: str, report: dict, leads: pd.DataFr
         recount_track(bad, f"{name} {track}", track, found, leads[leads["family"] == name], in_family, popularity)
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# What is shown
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+# The lists a reader should trust most first. The first look is read only when its track is large enough to be called blind.
+BY_TRUST = ("first_look", "seen_before", "development")
+TOO_FEW = "too few to tell"
+NO_LEAD = "no lead of this kind was shown for a test gene"
+LEAD_TABLES = {"approved_drug_leads": "drug", "nutrient_leads": "nutrient"}
+FIGURE_COLUMNS = (("base_rate", "rate"), ("range_low", "low"), ("range_high", "high"), ("chance_rate", "chance_rate"), ("lift", "lift"), ("lift_low", "lift_low"), ("lift_high", "lift_high"))
+
+
+def read_published(folder: Path, name: str) -> pd.DataFrame:
+    """A published table, whether it is one file or the parts of one, put back in order."""
+    single = folder / f"{name}.csv"
+    if single.is_file():
+        return pd.read_csv(single, dtype=str, keep_default_na=False)
+    parts = sorted(folder.glob(f"{name}_part_*_of_*.csv"))
+    if not parts:
+        raise SystemExit(f"{name} is not published in {folder}")
+    return pd.concat([pd.read_csv(part, dtype=str, keep_default_na=False) for part in parts], ignore_index=True)
+
+
+def chosen(by_family: dict[str, dict], blind: dict[str, bool]) -> tuple[str | None, str | None, dict]:
+    """Which list a figure beside a lead is read from, by its definition: the most trusted list on which the kind has enough leads to be told, and when none has, nothing is chosen and the counts are those of the
+    list that holds the most leads (the more trusted of two that hold as many). Returns the list chosen, the list the counts come from, and the figures."""
+    for family in BY_TRUST:
+        if by_family[family]["enough_to_tell"] and (family != "first_look" or blind[family]):
+            return family, family, by_family[family]
+    held = [(by_family[family]["leads"], -place, family) for place, family in enumerate(BY_TRUST) if by_family[family]["leads"]]
+    if held:
+        family = max(held)[2]
+        return None, family, by_family[family]
+    return None, None, by_family[BY_TRUST[0]]
+
+
+def same_text_or_number(bad: Disagreements, where: str, shown, reported) -> None:
+    """A cell of a published table against a figure of the report: a number to the rounding the report was written with, and words as they are."""
+    if isinstance(reported, (int, float)) and not isinstance(reported, bool):
+        try:
+            bad.check(where, float(shown), float(reported))
+        except ValueError:
+            bad.found.append(f"{where}: shown {shown!r}, reported {reported!r}")
+            bad.compared += 1
+    else:
+        bad.check(where, shown, reported if reported is not None else TOO_FEW)
+
+
+def recount_shown(bad: Disagreements, results: dict, outputs: Path, published: Path) -> None:
+    """The report card, the tables of methods and kinds, and the figure beside every lead, each held to the score."""
+    card = json.loads((outputs / "report_card.json").read_text(encoding="utf-8"))
+
+    def same(where: str, shown, reported) -> None:
+        bad.check(where, json.dumps(shown, sort_keys=True), json.dumps(reported, sort_keys=True))
+
+    for method_card in card["cards"]:
+        name = method_card["method"]
+        for family in BY_TRUST:
+            for track in ("drug", "nutrient"):
+                held = results["lists"][family]["tracks"][track]["methods"][name]
+                for key, value in held.items():
+                    same(f"card {name} {family} {track} {key}", method_card["by_list"][family][track][key], value)
+        for kind in method_card["kinds_of_lead"]:
+            for family in BY_TRUST:
+                for track in ("drug", "nutrient"):
+                    same(f"card {kind['kind']} {family} {track}", kind["by_list"][family][track], results["lists"][family]["tracks"][track]["kinds"][kind["kind"]])
+
+    statuses = {family: results["lists"][family]["status"] for family in BY_TRUST}
+    blind = {track: {family: results["lists"][family]["tracks"][track]["can_be_called_blind"] for family in BY_TRUST} for track in ("drug", "nutrient")}
+
+    # The table of kinds: one row for every kind on every list and track, with the figures of the score and nothing else.
+    kinds = read_published(published, "kinds_of_lead")
+    bad.check("kinds_of_lead rows", len(kinds), sum(len(results["lists"][f]["tracks"][t]["kinds"]) for f in BY_TRUST for t in ("drug", "nutrient")))
+    by_name = {(f, t, kind): figures for f in BY_TRUST for t in ("drug", "nutrient") for kind, figures in results["lists"][f]["tracks"][t]["kinds"].items()}
+    for row in kinds.itertuples():
+        figures = by_name[(row.family, row.track, row.kind)]
+        where = f"kinds_of_lead {row.family} {row.track} {row.kind}"
+        bad.check(f"{where} leads", int(row.leads), figures["leads"])
+        bad.check(f"{where} known_treatments", int(row.known_treatments), figures["hits"])
+        bad.check(f"{where} disease_groups", int(row.disease_groups), figures["groups"])
+        bad.check(f"{where} question_one", row.question_one, figures["label"])
+        for column, key in FIGURE_COLUMNS:
+            same_text_or_number(bad, f"{where} {column}", getattr(row, column), figures[key] if figures[key] is not None else figures["label"])
+
+    # The table of methods is the scorecard of the score with one column added.
+    scorecard = pd.read_csv(outputs / "scorecard.csv", dtype=str, keep_default_na=False)
+    methods = read_published(published, "method_report_card")
+    bad.check("method_report_card rows", len(methods), len(scorecard))
+    bad.check("method_report_card columns", list(methods.columns[:len(scorecard.columns)]), list(scorecard.columns))
+    for column in scorecard.columns:
+        for place, (shown_cell, reported_cell) in enumerate(zip(methods[column], scorecard[column])):
+            bad.check(f"method_report_card row {place} {column}", shown_cell, reported_cell)
+
+    # The figure beside every lead of the two lead tables, against the choice made again from its definition.
+    for table, track in LEAD_TABLES.items():
+        rows = read_published(published, table)
+        leads = rows[rows["what_this_is"] == "lead"]
+        for row in leads.itertuples():
+            kind = f"{row.method}/{row.kind_of_lead}"
+            where = f"{table} {row.gene} {row.item} {kind}"
+            family, counted_on, figures = chosen({f: results["lists"][f]["tracks"][track]["kinds"][kind] for f in BY_TRUST}, blind[track])
+            bad.check(f"{where} figure_from", row.figure_from, statuses[counted_on] if counted_on else NO_LEAD)
+            bad.check(f"{where} figure_is_blind", row.figure_is_blind, "yes" if family == "first_look" else "no")
+            bad.check(f"{where} leads_judged", int(row.leads_judged), figures["leads"])
+            bad.check(f"{where} of_those_known_treatments", int(row.of_those_known_treatments), figures["hits"])
+            if family is None:
+                for column, _key in FIGURE_COLUMNS:
+                    bad.check(f"{where} {column}", getattr(row, column), TOO_FEW)
+                bad.check(f"{where} question_one", row.question_one, figures["label"])
+            else:
+                for column, key in FIGURE_COLUMNS:
+                    same_text_or_number(bad, f"{where} {column}", getattr(row, column), figures[key])
+                bad.check(f"{where} question_one", row.question_one, figures["label"])
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("which", choices=["development", "score"])
+    ap.add_argument("which", choices=["development", "score", "shown"])
     ap.add_argument("--folder", type=Path, default=OUTPUTS, help="where the scorer wrote its files")
+    ap.add_argument("--tables", type=Path, default=PUBLISHED, help="where the published tables are, for the mode that checks what is shown")
     args = ap.parse_args(argv)
+
+    if args.which == "shown":
+        results = json.loads((args.folder / "results.json").read_text(encoding="utf-8"))
+        bad = Disagreements()
+        recount_shown(bad, results, args.folder, args.tables)
+        for line in bad.found[:60]:
+            print(line)
+        if len(bad.found) > 60:
+            print(f"... and {len(bad.found) - 60} more")
+        print(f"compared {bad.compared:,} figures of the report card and of the published tables with the score: " + ("every one agrees" if not bad.found else f"{len(bad.found)} differ"))
+        return 1 if bad.found else 0
 
     names = {"development": ("development.json", "development_leads.csv.gz", "development_answers.csv.gz"), "score": ("results.json", "test_leads.csv.gz", "test_answers.csv.gz")}[args.which]
     report = json.loads((args.folder / names[0]).read_text(encoding="utf-8"))
