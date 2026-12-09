@@ -4,8 +4,7 @@ Treatment hypotheses for the 198 genes behind congenital disorders of glycosylat
 
 - **Use:** non-commercial research use only.
   Every lead is a hypothesis for a laboratory bench and never a clinical recommendation, a dose, or medical advice; see [Terms of use](#terms-of-use).
-- **Latest version:** [`repurposing_v7/`](repurposing_v7/README.md), with earlier versions kept as archives and described in [`ARCHIVES.md`](ARCHIVES.md).
-- **In preparation:** [`repurposing_v8/`](repurposing_v8/README.md), on its own branch and not yet published; the site serves version 7 until it is.
+- **Latest version:** [`repurposing_v8/`](repurposing_v8/README.md), with earlier versions kept as archives and described in [`ARCHIVES.md`](ARCHIVES.md).
 - **Contact:** Huang Lab ([github.com/Huang-lab](https://github.com/Huang-lab)), and please open an issue for anything wrong or unclear.
 - **Data:** built from public databases and from published literature; no participant-level data.
 
@@ -19,29 +18,33 @@ Treatment hypotheses for the 198 genes behind congenital disorders of glycosylat
 | [`explorer.html`](standalone_reports/explorer.html) | one page for each of the 198 genes (`/explorer`) |
 | [`benchmark.html`](standalone_reports/benchmark.html) | how well each method works, in counts (`/benchmark`) |
 | [`deck.html`](standalone_reports/deck.html) | the whole thing in order, for reading through (`/deck`) |
-| [`tables/`](standalone_reports/tables/) | seven tables holding everything on those pages, uncapped |
+| [`tables/`](standalone_reports/tables/) | ten tables holding everything on those pages, uncapped; the one with the approved-medicine leads is in two parts |
 
 Every address an earlier version published is redirected to the page that replaces it, so a link somebody kept still works.
 
 ## What came out
 
-Every figure below is counted from the published tables, and [`repurposing_v7/KNOWN_DEFECTS.md`](repurposing_v7/KNOWN_DEFECTS.md) says what is wrong with each of them.
+Every figure below is counted from the published tables.
+Where a sentence is quoted word for word from [`repurposing_v8/RESULTS.md`](repurposing_v8/RESULTS.md), that document gives the ranges and the tables behind it, and [`repurposing_v8/KNOWN_DEFECTS.md`](repurposing_v8/KNOWN_DEFECTS.md) says what limits each figure.
 
-1. **190 of the 198 genes have a published record or a lead**, and 77 have something already published for them.
-   1,169 leads are shown first across all genes, out of 9,546 in all; a cap governs what is seen first and never what exists.
-2. **The test registered before anything was scored did not pass on either track.**
-   On the drug track the methods together put a known treatment in the first ten leads for 35 of 140 test genes, against 37 for a plain list of the treatments that other diseases use.
-   On the nutrient track, 92 of 183 against 89.
-   Neither gap is larger than the noise, and the protocol named that outcome in advance as one of three.
-3. **The methods differ far more than the headline does.**
-   Counting every lead, borrowing a treatment from a gene that shares a metabolite is right about 1 in 5; a nutrient feeding a route around the block, about 1 in 7; supplying what the broken step would have made, about 1 in 7.
-   Raising a gene in cancer cell lines is right about 1 in 491 when it raises the gene itself, about three times as often as picking at random, and about 1 in 2,021 when it raises a gene that can stand in, which is no better than picking at random.
-   That method proposes more than nine of every ten leads.
-   Three of the five methods have a measured track record, one is weak, and one cannot be tested here at all.
-   The figures first published counted at most five leads from any one disease and read 1 in 3, 1 in 4, 1 in 6 and 1 in 62; `repurposing_v7/KNOWN_DEFECTS.md` item 12 says what was wrong with that.
-4. **Nothing measured here is about CDG, and none of it is blind.**
-   No answer key contains a CDG gene, and every list had been opened before this version was designed, so every figure is an upper limit.
-5. **55 gene and intervention pairs across 27 genes are never proposed**, because somebody has recorded them as tried without benefit, harmful, or to be avoided.
+1. **Every one of the 198 genes has a lead, and 77 have something already published for them.**
+   6,770 of the 15,778 leads are shown first, and a cap governs what is seen first and never what exists.
+2. **On the list of answers that was built after the methods were frozen, the methods together were better than guessing on approved medicines, and it is still a low rate.**
+   On the list that was built after the methods were frozen, the methods together put a known treatment on 30 of 3,301 medicine leads (0.91%).
+   Picking medicines at random would have found 0.11%, so that is 7.9 times as often as chance.
+   The list covers 25 disease groups, and allowing for that the true figure could be anywhere from 4.2 times to 14 times.
+   That is better than guessing, and it is still a low rate in plain terms: about 1 lead in 110.
+   On nutrients and supplements, the list built after the methods were frozen holds only 15 genes in 11 disease groups, below the 30 genes in 20 disease groups that were required before anything is called blind, so nothing on nutrients and supplements is called blind.
+3. **The methods together did not clearly add to a plain list of the treatments that other diseases use.**
+   When the last 3 of that list's first 10 places for each gene were given to the methods' best 3 leads, 5 genes gained a known treatment and 1 lost one, of 34: a net change of +11.8 points, which the counts allow to be anywhere from -3.7 to +31.7 points.
+   A test on this many genes could only have seen a gap of about 27 points, so it neither shows a gain nor rules one out.
+4. **The methods differ more than the headline does.**
+   Taking the methods one by one, on the first look and on approved medicines.
+   Of the 12 methods that can be tested, 2 were better than guessing, 3 could not be told from guessing and 7 had too few leads to tell.
+   The "Act on the gene's own protein" method and the "Act on a protein linked to the gene's protein" method made no lead at all for any of the 198 genes behind these disorders, so whatever they scored on other diseases says nothing about CDG.
+5. **Nothing measured here is about CDG, and only one list of answers is blind.**
+   No list of answers contains a CDG gene, and every list but the one built after the freeze had been opened before, so every figure on those is an upper limit.
+6. **55 gene and intervention pairs across 27 genes are never proposed**, because somebody has recorded them as tried without benefit, harmful, or to be avoided.
    Not being on that list does not mean a thing is safe.
 
 ## Rebuild and verify
@@ -49,16 +52,16 @@ Every figure below is counted from the published tables, and [`repurposing_v7/KN
 From the repository root, with the pinned environment of the latest package:
 
 ```sh
-python3 -I scripts/vendor_v7_inputs.py --check
-repurposing_v7/.venv/bin/python -I repurposing_v7/run.py all
+python3 -I scripts/vendor_v8_inputs.py --check
+repurposing_v8/.venv/bin/python -I repurposing_v8/run.py all
 python3 -I site/publish.py
-CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests site/tests
-repurposing_v7/.venv/bin/python -I -m ruff check .
+CDG_REQUIRE_ARCHIVES=1 repurposing_v8/.venv/bin/python -m pytest -q repurposing_v8/tests site/tests
+repurposing_v8/.venv/bin/python -I -m ruff check .
 python3 scripts/update_manifest.py --check
 bash scripts/check_hygiene.sh
 ```
 
-`run.py all` never freezes and never scores: those two stages are run by name, by a person, and refuse a second time.
+`run.py all` never freezes, never builds the unopened list of answers and never scores: those three stages are run by name, by a person, and refuse a second time.
 `site/publish.py` is the only thing that writes into `standalone_reports/`, and `site/latest.json` names the folder it copies in.
 
 ## Rules that protect the benchmarks and the archives
@@ -70,25 +73,24 @@ bash scripts/check_hygiene.sh
 - A block that has been opened is used, not blind: a result on one is regression and not confirmation, and only the scorer may read it.
 - No citation is written from memory: every identifier in a public table comes from a checked record.
 - `python -I` ignores `PYTHONHASHSEED`, so every set iteration is sorted deterministically, and the tests run under two hash seeds.
-- A work folder (`CDG_V7_WORK`, under `~/.cache/`) stays outside the repository, so every tracked file stays under 5 MB.
+- A work folder (`CDG_V8_WORK`, under `~/.cache/`) stays outside the repository, so every tracked file stays under 5 MB.
 
 ## Layout
 
 ```
 standalone_reports/   what is served: the pages and tables of the latest version only
 site/                 what is published: latest.json names the folder, publish.py copies it in, tests check the live site
-repurposing_v7/       the latest published version: reads nothing outside its own folder
-repurposing_v8/       the version in preparation, built the same way and not yet published
-repurposing_v6/       an archive, with v5, v4 and v3 beside it (see ARCHIVES.md)
+repurposing_v8/       the latest published version: reads nothing outside its own folder
+repurposing_v7/       an archive, with v6, v5, v4 and v3 beside it (see ARCHIVES.md)
 site_v6/              the site as it stood for version 6, kept whole and no longer served
-scripts/, tests/      hygiene checks, secret-pattern tests, the manifest tool, and the scripts that copied the inputs of versions 7 and 8 in
+scripts/, tests/      hygiene checks, secret-pattern tests, the manifest tool, the independent recount of every rate, and the scripts that copied the inputs of versions 7 and 8 in
 ```
 
 ## Terms of use
 
 This work is for non-commercial research use only.
 Code and documents in this repository are MIT licensed ([`LICENSE`](LICENSE)); built pages and tables are shared for non-commercial research use only because third-party resources require it, and they are never medical advice.
-Tables derived from third-party databases keep the terms of those resources, which are recorded for each input in [`repurposing_v7/INPUTS.md`](repurposing_v7/INPUTS.md).
+Tables derived from third-party databases keep the terms of those resources, which are recorded for each input in [`repurposing_v8/INPUTS.md`](repurposing_v8/INPUTS.md).
 
 ## Conventions
 

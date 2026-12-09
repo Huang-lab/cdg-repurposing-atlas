@@ -12,6 +12,10 @@ Thirteen methods are in it: the five carried over from the previous release, whi
 One earlier method was not brought back (a graph model, below).
 `python3 -I repurposing_v8/run.py status` says what each stage does and whether it has been built.
 
+`release.json` still records the status as in preparation.
+That file is named by the freeze record, so it is never edited: it says what was true when the benchmark was frozen, which was before the pages existed.
+What the release actually contains is this document and the pages themselves.
+
 ## What version 8 is for
 
 Four things.

@@ -143,6 +143,7 @@ ul.clean b, ol.clean b { color: var(--ink); }
        background: var(--weak); color: var(--muted); white-space: normal; overflow-wrap: break-word; }
 .tag-ok { background: var(--ok-bg); color: var(--ok-fg); }
 .tag-soft { background: var(--soft); color: var(--ink); }
+h2 .tag, h3 .tag, h4 .tag { font-family: var(--font-body); }
 .tag-bad { background: var(--bad-bg); color: var(--bad-fg); }
 .tag-caution { background: var(--caution-bg); color: var(--caution-fg); }
 .rank { display: inline-flex; align-items: center; justify-content: center; min-width: 30px; min-height: 24px; padding: 1px 8px; border-radius: 6px;
@@ -196,8 +197,11 @@ details.lead > summary:hover { background: var(--panel-2); border-radius: 10px; 
 details.lead[open] > summary:hover { border-radius: 10px 10px 0 0; }
 details.lead .head-row { display: flex; flex-wrap: wrap; gap: 5px 7px; align-items: center; min-width: 0; }
 details.lead .nm { font-weight: 650; font-size: 15.5px; overflow-wrap: anywhere; }
-details.lead .rk { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+details.lead .rk { font-size: 12.5px; color: var(--muted); font-variant-numeric: tabular-nums; max-width: 12em; text-align: right; overflow-wrap: anywhere; text-wrap: balance; }
 details.lead .why { grid-column: 2 / -1; color: var(--muted); font-size: 13px; overflow-wrap: anywhere; }
+.perf { display: flex; flex-wrap: wrap; gap: 4px 8px; align-items: center; color: var(--muted); font-size: 13px; }
+details.lead .perf { grid-column: 2 / -1; }
+p.perf { margin: 4px 0 8px; }
 .lbody { padding: 12px 14px 14px; display: flex; flex-direction: column; gap: 10px; border-top: 1px solid var(--line); min-width: 0; }
 .kv { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 185px), 1fr)); gap: 8px 16px; font-size: 13px; }
 .kv b { display: block; color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .04em; margin-bottom: 2px; }
@@ -207,6 +211,23 @@ blockquote.quote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--ac
 .srcs { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; }
 .srcs a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 13px; font-family: var(--font-mono); }
 .empty { color: var(--muted); padding: 16px; border: 1px dashed var(--line); border-radius: 10px; font-size: 14px; }
+
+/* the sections of a gene page */
+.sect { min-width: 0; }
+.sect > * + * { margin-top: 10px; }
+details.sect > summary { cursor: pointer; list-style: none; min-height: 44px; display: flex; align-items: center; }
+details.sect > summary::-webkit-details-marker { display: none; }
+details.sect > summary h3 { margin: 0; }
+details.sect > summary h3::before { content: "\25B8\00a0"; color: var(--muted); }
+details.sect[open] > summary h3::before { content: "\25BE\00a0"; }
+details.plain > summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; }
+details.plain > summary::before, details.more > summary::before, details.method > summary::before { content: "\25B8"; color: var(--muted); margin-right: 8px; }
+details.plain[open] > summary::before, details.more[open] > summary::before, details.method[open] > summary::before { content: "\25BE"; }
+details.method, details.more { min-width: 0; }
+details.method { border-left: 3px solid var(--line); padding-left: 12px; margin-top: 12px; }
+details.method > * + *, details.more > * + * { margin-top: 8px; }
+details.method > summary, details.more > summary { cursor: pointer; font-weight: 650; min-height: 44px; display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; }
+.lbody > p { overflow-wrap: anywhere; }
 
 /* how often a kind of lead is right: a dot with the range around it */
 .plot-head, .plot-row { display: grid; grid-template-columns: minmax(170px, 290px) minmax(0, 1fr) minmax(130px, 200px); gap: 4px 14px; align-items: center; font-size: 13px; }
@@ -228,14 +249,24 @@ blockquote.quote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--ac
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 12.5px; color: var(--muted); margin-top: 10px; align-items: center; }
 .legend i { display: inline-block; width: 12px; height: 12px; border-radius: 50%; background: var(--accent); margin-right: 5px; vertical-align: -1px; }
 .legend i.mark { border-radius: 0; transform: rotate(45deg); border: 2px solid var(--muted); background: var(--panel); width: 9px; height: 9px; }
+.legend i.line { border-radius: 0; width: 0; height: 14px; background: none; border-left: 2px dashed var(--muted); margin-right: 8px; vertical-align: -3px; }
+.plot-chance { position: absolute; top: 0; bottom: 0; width: 0; border-left: 2px dashed var(--muted); }
 
 /* tables and downloads */
 table.t { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 8px; }
 table.t th, table.t td { text-align: left; padding: 8px 9px; border-bottom: 1px solid var(--line); vertical-align: top; overflow-wrap: break-word; }
 table.t th { font-weight: 650; color: var(--muted); font-size: 12px; }
+.meth p.small { margin-top: 7px; }
+table.t caption { text-align: left; color: var(--muted); font-size: 12.5px; padding: 0 9px 6px; caption-side: top; }
 table.t td.num, table.t th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.t th.num { white-space: normal; }
 /* The first column of a table of kinds of lead is a sentence. On a narrow screen it keeps a width it can be read at, and the table scrolls instead of breaking it word by word. */
 table.t.kinds th:first-child, table.t.kinds td:first-child { min-width: 14em; }
+/* A table reads at a width. On a narrow screen the card scrolls it sideways, and the text columns keep room to be read, instead of being squeezed into a word to a line. */
+table.t { min-width: 22em; }
+table.t td:first-child, table.t th:first-child { min-width: 7em; }
+table.t.wide, table.t.kinds { min-width: 44em; }
+table.t.lists td:nth-child(2) { min-width: 17em; }
 .tablewrap { overflow-x: auto; min-width: 0; }
 .dl-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .dl-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
@@ -247,11 +278,20 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 28px; padding: 1
   .list { max-height: 240px; }
   .plot-row, .plot-axis, .plot-head { grid-template-columns: minmax(0, 1fr); }
   .plot-row, .plot-axis { padding: 0 9px; }
-  .plot-axis > :first-child, .plot-axis > :last-child, .plot-head > :nth-child(2) { display: none; }
+  .plot-axis > :first-child, .plot-axis > :last-child, .plot-head > :first-child, .plot-head > :last-child { display: none; }
   .funnel .row { grid-template-columns: minmax(0, 1fr) 74px; }
   .funnel .track { grid-column: 1 / -1; order: 3; }
 }
 @media (max-width: 600px) {
+  /* a table of sentences with a few figures at the end becomes one block for each row, each figure with its name in front of it */
+  table.t.stack, table.t.stack tbody, table.t.stack tr, table.t.stack td { display: block; }
+  table.t.stack { min-width: 0; }
+  table.t.stack thead { display: none; }
+  table.t.stack tr { padding: 8px 0; border-bottom: 1px solid var(--line); }
+  table.t.stack td { min-width: 0 !important; border: 0; padding: 3px 9px; text-align: left; white-space: normal; }
+  table.t.stack td[data-label]::before { content: attr(data-label) ": "; font-weight: 650; color: var(--muted); }
+  details.lead > summary { grid-template-columns: auto minmax(0, 1fr); }
+  details.lead .rk { grid-column: 2 / -1; max-width: none; text-align: left; }
   html { scroll-padding-top: 16px; }
   nav.tabs { position: static; }
   nav.tabs .sp { display: none; }
@@ -274,7 +314,7 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
   <header class="top">
     <h1>Treatment hypotheses for the genes behind CDG</h1>
     <p class="lede">Congenital disorders of glycosylation are caused by faults in single genes. This site lists, for each of those genes, things that might be worth trying at a laboratory bench, and says for every one of them how often that kind of reasoning has turned out right on other genetic diseases.</p>
-    <div class="banner" role="note"><b>For non-commercial research use only.</b> Every lead is a hypothesis for laboratory testing, never a clinical recommendation, a dose or a schedule. Published reports for a gene come first and are marked as records; everything else is proposed by a method and carries that method's measured track record.</div>
+    <div class="banner" role="note"><b>For non-commercial research use only.</b> Every lead is a hypothesis for laboratory testing, never a clinical recommendation, a dose or a schedule. Published reports for a gene come first and are marked as records; everything else is proposed by a method and carries what that kind of method has done.</div>
   </header>
 </div>
 
@@ -295,8 +335,8 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
   </section>
   <section class="card" aria-labelledby="what-h">
     <h2 id="what-h">What a lead is, and what it is not</h2>
-    <p>A lead is a thing somebody could try at a laboratory bench, with a reason attached and a measure of how often that kind of
-    reasoning has turned out right on other genetic diseases.</p>
+    <p>A lead is a thing somebody could try at a laboratory bench, with a reason attached and a measure of how often that kind of lead turned out to be a known treatment on other genetic diseases,
+    beside what picking at random would have found.</p>
     <ul class="clean">
       <li>It is <b>not</b> a treatment, a dose, a schedule or advice.</li>
       <li>Some rows are not leads at all but <b>records</b>: something already published for that gene. Those are marked and come first.</li>
@@ -309,36 +349,31 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
   <h2 id="num-h">What is here, in numbers</h2>
   <p class="muted">Every figure is counted from the published tables, and each one carries the sentence that says what limits it.</p>
   <div class="kpis">
-    <div class="kpi"><span class="val">190 of 198</span><span class="lbl">genes have a published record or at least one lead</span><span class="sub"><b>What limits it:</b> A lead is a hypothesis for a laboratory, not a treatment, and a gene having one says nothing about whether it works.</span></div>
-    <div class="kpi"><span class="val">77</span><span class="lbl">genes have something already published for them</span><span class="sub"><b>What limits it:</b> A published record is a report somebody wrote, and only says it was a trial where it says so.</span></div>
-    <div class="kpi"><span class="val">1,169</span><span class="lbl">leads are shown first, of 9,546 in all</span><span class="sub"><b>What limits it:</b> A cap governs what is seen first and never what exists; every one is in the tables.</span></div>
-    <div class="kpi"><span class="val">507</span><span class="lbl">candidates a rule removed before anybody saw them</span><span class="sub"><b>What limits it:</b> A candidate is removed only for harm, for a known artefact of the reasoning, or because nobody can obtain the thing; everything else is shown one grade down.</span></div>
+    <div class="kpi"><span class="val">198 of 198</span><span class="lbl">genes have a published record or at least one lead</span><span class="sub"><b>What limits it:</b> A lead is a hypothesis for a laboratory, not a treatment, and a gene having one says nothing about whether it works.</span></div>
+    <div class="kpi"><span class="val">77</span><span class="lbl">genes have something already published for them</span><span class="sub"><b>What limits it:</b> A published record is a report somebody wrote, and says it was a trial only where it says so. Where no source was kept, the row says that and cites nothing.</span></div>
+    <div class="kpi"><span class="val">152</span><span class="lbl">published records and reports of symptom relief are no item of either list, such as a gene therapy or a diet, and are shown all the same</span><span class="sub"><b>What limits it:</b> They cannot be compared with a lead, because nothing in the lists of answers speaks for them.</span></div>
+    <div class="kpi"><span class="val">6,770</span><span class="lbl">leads are shown first, of 15,778 in all</span><span class="sub"><b>What limits it:</b> A cap governs what is seen first and never what exists; every one is in the tables.</span></div>
+    <div class="kpi"><span class="val">1,073</span><span class="lbl">candidates a rule removed before anybody saw them</span><span class="sub"><b>What limits it:</b> A candidate is removed only for harm, for a known artefact of the reasoning, or because nobody can obtain the thing; everything else is shown one grade down.</span></div>
     <div class="kpi"><span class="val">55 pairs</span><span class="lbl">are recorded as tried without benefit, harmful or to be avoided, and are never proposed</span><span class="sub"><b>What limits it:</b> A pair recorded as tried without benefit, harmful or to be avoided is never proposed; not being on that list does not mean a thing is safe.</span></div>
-    <div class="kpi"><span class="val">8 of 198</span><span class="lbl">genes have nothing at all, not even one lead</span><span class="sub"><b>What limits it:</b> Nothing passed the rules from the sources read here, which is not the same as nothing being possible.</span></div>
   </div>
 </section>
 
+
 <section class="card trust" aria-labelledby="test-h">
-  <h2 id="test-h">How well this works, and why none of it is blind</h2>
-  <p>Before anything was scored, one test was written down for each of the two tracks: do the methods together put a known treatment in the first ten leads
-  for more genes than a plain list of the treatments that other diseases use? That list knows nothing about the disease in front of it, and it is a strong one.</p>
-  <p><b>On neither track did the methods together clearly beat a plain list of the treatments that other diseases use.</b> 3 of the 5 methods have a measured track record,
-  1 has a weak one, and 1 cannot be tested here at all.</p>
-  <ul class="clean">
-    <li>The best kind of lead is right <b>about 1 in 4</b>: established for a gene in the same complex, or one that runs the same reaction.</li>
-    <li>The weakest kind that can be judged at all is right <b>about 1 in 2,021</b>: raises a gene that can stand in for the broken one.</li>
-  </ul>
-  <p class="small muted" style="margin-top:10px">These figures count every lead a kind showed. When they were first published they counted no more than 5 leads from any one disease, which flattered the kinds that show many leads; the page on how well this works shows both. Measured on other genetic diseases, never on CDG, and on lists that had all been opened before this version was designed, so every figure is an upper limit.</p>
-  <p style="margin-top:12px"><a class="btn primary" href="benchmark.html">See what every method is worth, in counts</a></p>
+  <h2 id="test-h">How well this works, in plain words</h2>
+  <p>The standard used here was written after the result of version 7 was known, because version 7 compared the methods with a plain list of the treatments that other diseases use and that comparison was judged too strict: a list of known treatments mostly records what has been used before, so a method that finds something new gets fewer chances to be counted right. It was written down, and every method and rule was frozen, on 9 December 2026 (UTC), before anything in this release was scored. A new list of answers was built after the freeze, and everything was scored once, on 9 December 2026 (UTC).</p>
+  <ul class="clean"><li><b>The methods together, on the one list nobody had seen.</b> On the list that was built after the methods were frozen, the methods together put a known treatment on 30 of 3,301 medicine leads (0.91%). Picking medicines at random would have found 0.11%, so that is 7.9 times as often as chance. The list covers 25 disease groups, and allowing for that the true figure could be anywhere from 4.2 times to 14 times. That is better than guessing, and it is still a low rate in plain terms: about 1 lead in 110.</li><li><b>Against a plain list of common treatments.</b> They did not clearly add to a plain list of the treatments that other diseases use. When the last 3 of that list&#x27;s first 10 places for each gene were given to the methods&#x27; best 3 leads, 5 genes gained a known treatment and 1 lost one, of 34: a net change of +11.8 points, which the counts allow to be anywhere from -3.7 to +31.7 points. A test on this many genes could only have seen a gap of about 27 points, so it neither shows a gain nor rules one out. Of the 28 genes whose known treatment is used by no other disease group, the methods&#x27; first 10 leads held it for 4 of them (the counts allow from 3.2% to 30%), which a list of common treatments cannot do.</li><li><b>The highest figure.</b> The highest figure belongs to the &quot;Act on the gene&#x27;s own protein&quot; method: 12 of its 45 leads were known treatments, 165 times as often as chance (from 28 times to 236 times). Those leads come from only 8 disease groups, so a few diseases carry the result: counted so that every disease group weighs the same, the rate is 18%, and the low end of the range for the rate is 5.9%.</li><li><b>Nutrients.</b> On nutrients and supplements, the list built after the methods were frozen holds only 15 genes in 11 disease groups, below the 30 genes in 20 disease groups that were required before anything is called blind, so nothing on nutrients and supplements is called blind.</li><li><b>A possible overlap with the answers.</b> The &quot;Use the scores of a public drug-matching model&quot; method, on approved medicines: its inputs include the assessment reports of the European Medicines Agency, and 123 of the 123 known treatments on this list (100%) were taken from it or from sources that draw on it, so some of what it finds here it may have been given.</li><li><b>A possible overlap with the answers.</b> The &quot;Use the scores of a public drug-matching model&quot; method, on nutrients and supplements: its inputs include the assessment reports of the European Medicines Agency, and 21 of the 21 known treatments on this list (100%) were taken from it or from sources that draw on it, so some of what it finds here it may have been given.</li><li><b>Every other list.</b> Every figure counted on the other lists is an upper limit: the methods were written while looking at one of them, and the rest were opened in earlier versions, so a method may have been shaped to them. A list of answers also holds only what somebody wrote down, so a lead that is not on it is not known to be wrong.</li><li><b>The published records of the CDG genes.</b> On the published records of the CDG genes themselves, which is not blind because some of the rules were written after those records were read: for the 12 genes with a published medicine, the methods together had it in the first 10 leads for 0 and a plain list of common treatments for 5; for the 22 genes with a published nutrient, the methods together had it in the first 10 leads for 14 and a plain list of common treatments for 0.</li><li><b>Methods that say nothing about CDG.</b> The &quot;Act on the gene&#x27;s own protein&quot; method and the &quot;Act on a protein linked to the gene&#x27;s protein&quot; method made no lead at all for any of the 198 genes behind these disorders, so whatever they scored on other diseases says nothing about CDG.</li></ul>
+  <p class="small muted" style="margin-top:10px">Of the 12 methods that can be tested, 2 were better than guessing, 3 could not be told from guessing and 7 had too few leads to tell. Measured on other genetic diseases, never on CDG. Only the list built after the methods were frozen can be called blind, and only on a track where it is large enough; every figure on the other lists is an upper limit.</p>
+  <p style="margin-top:12px"><a class="btn primary" href="benchmark.html">See what every method did, in counts</a></p>
 </section>
+
 
 <div class="cols2">
   <section class="card" aria-labelledby="graded-h">
     <h2 id="graded-h">Graded, not deleted</h2>
     <p>19 rules decide what becomes of a candidate: 11 remove it, 6 lower it,
     2 mark it with a caution that is then printed beside it.</p>
-    <p>A candidate is removed only for harm, for a known artefact of the reasoning, or because nobody can obtain the thing.
-    Everything else stays visible one grade down, with the reason beside it.</p>
+    <p>A candidate is removed only for harm, for a known artefact of the reasoning, or because nobody can obtain the thing; everything else is shown one grade down.</p>
     <p class="small muted">8 of the 19 rules were written after somebody had seen a treatment that is
     already known. A rule of that kind cannot also be evidence that a method found the answer, and each one says so.</p>
   </section>
@@ -362,8 +397,7 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
     </article>
     <article class="card">
       <h3>How well it works</h3>
-      <p>One card for each method, in counts: what it did on other genetic diseases, what guessing would have done, and how often each kind of lead
-      turned out to be a known treatment.</p>
+      <p>The standard, the lists of answers, both questions asked of every method, and one card for each method, in counts.</p>
       <p style="margin-top:10px"><a class="btn" href="benchmark.html">Open the report card</a></p>
     </article>
     <article class="card">
@@ -374,7 +408,7 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
     <article class="card">
       <h3>The tables</h3>
       <p>Everything on these pages is in these files, uncapped, with one row for every candidate that was proposed.</p>
-      <ul class="dl-list"><li><a href="tables/approved_drug_leads.csv" download>every approved medicine proposed for every gene, with its reason and its track record</a></li><li><a href="tables/evidence_sources.csv" download>every paper and trial cited, and whether it was found where it says it is</a></li><li><a href="tables/gene_summary.csv" download>one line for each gene: what it does, and how much is here for it</a></li><li><a href="tables/method_report_card.csv" download>one line for each method and each kind of lead, with the counts behind its track record</a></li><li><a href="tables/nutrient_leads.csv" download>every nutrient and supplement proposed for every gene, with its reason and its track record</a></li><li><a href="tables/rule_register.csv" download>every rule, what it does to a candidate, and whether it was written after seeing a known answer</a></li><li><a href="tables/tried_or_avoid.csv" download>every pair recorded as tried without benefit, harmful or to be avoided, which is never proposed</a></li></ul>
+      <ul class="dl-list"><li>Every approved medicine proposed for every gene, with its reason and what its kind of lead has done: <a href="tables/approved_drug_leads_part_1_of_2.csv" download>part 1 of 2</a>, <a href="tables/approved_drug_leads_part_2_of_2.csv" download>part 2 of 2</a> <span class="muted">(13,461 rows)</span></li><li><a href="tables/evidence_sources.csv" download>Every paper and trial cited, and whether it was found where it says it is</a> <span class="muted">(346 rows)</span></li><li><a href="tables/gene_summary.csv" download>One line for each gene: what it does, and how much is here for it</a> <span class="muted">(198 rows)</span></li><li><a href="tables/kinds_of_lead.csv" download>One line for each kind of lead and each list, with its counts, range and lift over chance</a> <span class="muted">(234 rows)</span></li><li><a href="tables/method_report_card.csv" download>One line for each method and each list, with the counts behind its record</a> <span class="muted">(90 rows)</span></li><li><a href="tables/nutrient_leads.csv" download>Every nutrient and supplement proposed for every gene, with its reason and what its kind of lead has done</a> <span class="muted">(2,414 rows)</span></li><li><a href="tables/other_published_records.csv" download>Everything published for a gene that is no item of either list, such as a gene therapy or a diet</a> <span class="muted">(152 rows)</span></li><li><a href="tables/removed_candidates.csv" download>Every candidate a rule removed, with the rule and the reason</a> <span class="muted">(1,073 rows)</span></li><li><a href="tables/rule_register.csv" download>Every rule, what it does to a candidate, and whether it was written after seeing a known answer</a> <span class="muted">(19 rows)</span></li><li><a href="tables/tried_or_avoid.csv" download>Every pair recorded as tried without benefit, harmful or to be avoided, which is never proposed</a> <span class="muted">(55 rows)</span></li></ul>
     </article>
   </div>
 </section>
@@ -382,7 +416,7 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
 <section class="card" aria-labelledby="limits-h">
   <h2 id="limits-h">What limits all of this</h2>
   <ul class="clean">
-    <li>No answer key contains a CDG gene, so nothing measured here is about CDG itself; every figure comes from other genetic diseases.</li><li>Every list of answers had been opened before this version was designed, so every figure is an upper limit and none of it is blind.</li><li>An answer key lists what somebody has written down, so a lead that is not in it is not known to be wrong. Every share of leads that turned out right is therefore a lower bound.</li><li>Most known treatments are used by more than one disease, so a list that simply knows which treatments are common does well. That list, and not chance, is what every method is compared with.</li>
+    <li>No list of answers contains a gene behind one of these disorders, so nothing measured here is about CDG itself: every figure comes from other genetic diseases, with the disease being asked about held out.</li><li>Only the list that was built after the methods were frozen can be called blind, and only on a track where it is large enough to say anything. Every figure on the other lists is an upper limit.</li><li>A list of answers holds what somebody has written down, so a lead that is not on it is not known to be wrong, and every share of leads that turned out right is a lower bound.</li><li>Most known treatments are used by more than one disease, so a list that simply knows which treatments are common does well. The methods are measured against that list as well as against chance.</li><li>The standard these figures were measured against was written after the result of version 7 was known, and was registered before anything in this version was scored.</li>
     <li>Nothing here was tested at a bench by this project, and no clinical specialist and no glycosylation biochemist has read these lists.</li>
     <li>Every lead is a hypothesis for a laboratory. No dose, route or schedule is given or implied anywhere.</li>
   </ul>
@@ -412,13 +446,15 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
 (function () {
   var box = document.getElementById('gene'), go = document.getElementById('go'), msg = document.getElementById('msg');
   var known = {};
-  Array.prototype.forEach.call(document.querySelectorAll('#genes option'), function (o) { known[o.value] = 1; });
-  function typed() { return (box.value || '').trim().toUpperCase(); }
-  function target() { var g = typed(); return 'explorer.html' + (g ? '#/gene/' + encodeURIComponent(g) : ''); }
+  // A symbol is looked up without regard to case, and the gene is then named as the data names it: C18orf32 is not C18ORF32.
+  Array.prototype.forEach.call(document.querySelectorAll('#genes option'), function (o) { known[o.value.toUpperCase()] = o.value; });
+  function typed() { return (box.value || '').trim(); }
+  function real() { return known[typed().toUpperCase()] || ''; }
+  function target() { var g = real() || typed(); return 'explorer.html' + (g ? '#/gene/' + encodeURIComponent(g) : ''); }
   function update() {
     var g = typed();
     go.setAttribute('href', target());
-    msg.textContent = (g && !known[g]) ? 'No gene of that name is in these lists.' : '';
+    msg.textContent = (g && !real()) ? 'No gene of that name is in these lists.' : '';
   }
   box.addEventListener('input', update);
   box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); location.href = target(); } });

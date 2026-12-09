@@ -313,6 +313,7 @@ def test_the_readme_says_the_package_is_complete_and_names_the_documents_that_ar
     for name in ("RESULTS.md", "TABLES.md", "INPUTS.md", "RULES.md", "KNOWN_DEFECTS.md", "PROTOCOL.md"):
         assert f"`{name}`" in text and (paths.PACKAGE / name).is_file(), name
     assert "run.py docs" in text and "public/" in text
+    assert "`release.json` still records the status as in preparation" in text, "the one place that says in preparation is explained where a reader meets it"
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------

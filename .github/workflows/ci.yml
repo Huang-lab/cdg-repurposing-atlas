@@ -6,7 +6,8 @@ name: CI
 # five tables, the links, the plain words and the routes), that the facts of the site equal what the tables give, and the v5 file manifest.
 # The v7 job checks the tests of version 7, that every input is the file it was copied from, and its file manifest; the v7-standalone job copies repurposing_v7/ on its own
 # into an empty folder and runs its tests there, which is what proves the claim that the package reads nothing outside itself.
-# The v8 and v8-standalone jobs do the same for version 8, which is in preparation: its inputs are copied from those of version 7, and its tests include running the carried methods again to show they write what version 7 wrote.
+# The v8 and v8-standalone jobs do the same for version 8, the latest version: its inputs are copied from those of version 7, its tests include running the carried methods again to show they write what version 7 wrote,
+# that the generated documents are what their builder gives now, and a recount of every displayed rate with a second implementation.
 # The v6 job checks the v6 tests (the scaffold and its read guards, the engines, the freeze record and the stack, and the public pages), that the 52 files frozen before the benchmark was scored still hash the same,
 # and the v6 file manifest.
 # The site_v6 job checks the site as it stood for version 6, which is kept whole in site_v6/ and is no longer served: that its two built pages equal their templates and the facts of versions 4, 5 and 6,

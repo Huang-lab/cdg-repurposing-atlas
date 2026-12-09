@@ -93,6 +93,19 @@ def test_every_address_an_earlier_version_published_still_leads_somewhere():
         assert address in answered, f"{address} was published once and now leads nowhere"
 
 
+def test_every_file_the_site_of_version_7_served_is_served_again_under_the_same_name_or_redirected():
+    """The same promise for version 7, whose pages and tables are kept whole in `repurposing_v7/public/`.
+
+    Version 8 writes the table of approved-medicine leads in two parts, because one file would be too large, so the address that version 7 served for it is redirected to the start page, which lists every table.
+    """
+    served = {("/" + str(p.relative_to(SERVED))) for p in SERVED.rglob("*") if p.is_file()}
+    answered = served | {r["source"] for r in vercel().get("rewrites", [])} | {r["source"] for r in vercel().get("redirects", [])}
+    old_site = REPO / "repurposing_v7" / "public"
+    assert (old_site / "index.html").is_file(), "the pages of version 7 are kept where this test reads them"
+    gone = [address for address in ("/" + str(p.relative_to(old_site)) for p in sorted(old_site.rglob("*")) if p.is_file()) if address not in answered]
+    assert not gone, f"these files were served by version 7 and now lead nowhere: {gone}"
+
+
 def test_the_documents_at_the_root_describe_the_site_that_is_served():
     """What `repurposing_v4/tests/test_v4_review.py` and `repurposing_v5/tests/test_v5_public_pages.py` asked of the root documents, asked here where the live site is known."""
     for name in ROOT_DOCUMENTS:
@@ -106,6 +119,35 @@ def test_the_documents_at_the_root_describe_the_site_that_is_served():
     assert "non-commercial research use only" in readme.lower(), "the README states the terms of use"
     assert "not blind" in readme, "the README says that the benchmark blocks are not blind"
     assert "never a clinical recommendation" in readme, "the README says what a lead is not"
+
+
+def test_every_sentence_with_a_figure_in_what_came_out_is_a_line_of_the_results_word_for_word_or_is_made_from_the_facts():
+    """The README is written by hand, so what keeps a typed figure from drifting from the one the pages show is that none is typed freely.
+
+    A sentence with a figure in it is either a line of `RESULTS.md`, which the package generates and tests against the facts, or one of the three below, which are made here from the facts file that every page is made from.
+    """
+    package = publish.source_dir().parent
+    facts = json.loads(read(package / "outputs" / "facts" / "facts.json"))
+    results = set(read(package / "RESULTS.md").splitlines())
+    genes, leads, safeguards = facts["genes"], facts["leads"], facts["safeguards"]
+    from_the_facts = {
+        f"Every one of the {genes['all']} genes has a lead, and {genes['with_a_published_record']} have something already published for them.",
+        f"{leads['shown_first']:,} of the {leads['all']:,} leads are shown first, and a cap governs what is seen first and never what exists.",
+        f"{safeguards['pairs']} gene and intervention pairs across {safeguards['genes']} genes are never proposed, because somebody has recorded them as tried without benefit, harmful, or to be avoided.",
+    }
+    assert genes["with_anything"] == genes["all"], "every gene has a lead, which is what the first sentence says"
+    section = read(REPO / "README.md").split("## What came out")[1].split("\n## ")[0]
+    quoted, made = 0, set()
+    for line in section.splitlines():
+        text = re.sub(r"^\s*(?:\d+\.\s+)?", "", line).replace("**", "").strip()
+        if not re.search(r"\d", text) or text.startswith(("Where a sentence", "Every figure below")):
+            continue
+        if text in results:
+            quoted += 1
+        else:
+            assert text in from_the_facts, f"a figure in the README that is neither a line of the results nor made from the facts: {text[:110]}"
+            made.add(text)
+    assert quoted >= 6 and made == from_the_facts, "the README quotes the results and says each of the three that come from the facts"
 
 
 def test_the_documents_at_the_root_put_each_sentence_on_its_own_line():
@@ -128,6 +170,7 @@ ARCHIVE_TEST_FOLDERS = (
     Path("repurposing_v4") / "tests",
     Path("repurposing_v5") / "tests",
     Path("repurposing_v6") / "tests",
+    Path("repurposing_v7") / "tests",
     Path("site_v6") / "tests",
 )
 READS = (".read_bytes()", ".read_text()", ".exists()", ".is_file()", ".iterdir()", ".glob(", "read(")
