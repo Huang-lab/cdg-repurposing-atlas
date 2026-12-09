@@ -6,6 +6,8 @@ Four decisions shape these tables. The first three answer something that went wr
 **What is published first is what is published.** For each gene and track the rows are in this order: the records that somebody published for the gene, then the leads of the *main list*
 (the kinds of lead whose range on the development list was wholly above chance, in the order fixed from that list alone before anything else was opened), then the reports of symptom relief,
 then the *exploratory* leads. The order of the kinds is read from `outputs/benchmark/kinds_order.json` by `rp8/order.py`, so the order that was scored is the order that is shown.
+A record that no single entry of the two lists answers to (a gene or cell therapy, a diet, a procedure, a medicine that is only in trials, a whole class of medicines) cannot sit in the table of a track,
+and is a row of `other_published_records.csv` instead, so that everything published for a gene is in a table and the summary of the gene counts exactly what its rows show.
 
 **A cap governs what is seen first, never what exists.** Twelve leads of the main list are shown first, and ten of each method among the exploratory leads. Every other row is in the table, uncapped,
 and everything a rule removed is in `removed_candidates.csv` beside it, so that nobody has to take on trust that a list has no holes.
@@ -38,13 +40,16 @@ MOST_SHOWN_FROM_EACH_EXPLORATORY_METHOD = 10
 PUBLISHED, SYMPTOM, MAIN, EXPLORATORY = "published record", "symptom report", "main list", "exploratory"
 TOO_FEW = "too few to tell"
 NO_LEAD = "no lead of this kind was shown for a test gene"
+NO_SOURCE = "no source was kept for this record"
 
-TABLES = ("approved_drug_leads", "nutrient_leads", "removed_candidates", "tried_or_avoid", "gene_summary", "evidence_sources", "rule_register", "method_report_card", "kinds_of_lead")
+TABLES = ("approved_drug_leads", "nutrient_leads", "other_published_records", "removed_candidates", "tried_or_avoid", "gene_summary", "evidence_sources", "rule_register", "method_report_card", "kinds_of_lead")
+TRACKS = (library.DRUG, library.NUTRIENT)
 LEAD_COLUMNS = (
     "gene", "rank", "section", "name", "item", "what_this_is", "method", "kind_of_lead", "why", "records", "quote", "lowered_because", "shown_with", "shown_first", "also_proposed_by",
     "figure_from", "figure_is_blind", "leads_judged", "of_those_known_treatments", "base_rate", "range_low", "range_high", "chance_rate", "lift", "lift_low", "lift_high", "question_one",
     "disease_groups_that_use_it", "how_common_it_is",
 )
+OTHER_COLUMNS = ("gene", "rank", "section", "name", "what_it_is", "why", "records", "quote")
 WHAT_AN_ENTRY_IS = {
     "every method together": "All thirteen methods taken as one list, with the leads of one gene merged, so that a lead two methods propose counts once.",
     "the treatments other diseases use": "The treatments that the most other disease groups use, with the gene's own disease group left out. It knows nothing about the disease in front of it.",
@@ -73,7 +78,7 @@ def _evidence() -> tuple[dict[str, list[dict]], dict[str, list[dict]]]:
                     break
             entry = {
                 "intervention": row["intervention"], "item": item, "kind": row["intervention_kind"],
-                "what_was_seen": row["group_label"], "how_strong": row["evidence_level"], "study": row["study_design"],
+                "what_was_seen": row["group_label"], "how_strong": row["evidence_level"], "study": row["study_design"], "form": row["disease_form"],
                 "records": row.get("evidence_records", ""), "quote": row.get("evidence_quote", ""),
             }
             (eases if row["group"] == "4" else helps)[row["gene"]].append(entry)
@@ -125,14 +130,39 @@ def _blank_figure() -> dict:
     return {name: "" for name in ("figure_from", "figure_is_blind", "leads_judged", "of_those_known_treatments", "base_rate", "range_low", "range_high", "chance_rate", "lift", "lift_low", "lift_high", "question_one")}
 
 
+def why_of_a_record(entry: dict) -> str:
+    """What was seen, the kind of study, and the form of the disease it was seen in: two forms of one disease can each have a record of the same treatment, and a reader has to be able to tell them apart."""
+    return f"{entry['what_was_seen']} ({'; '.join(part for part in (entry['study'], entry['form']) if part)})"
+
+
+def place_records(entries: list[dict]) -> tuple[dict[str, list[dict]], list[dict]]:
+    """The records of one gene, sorted to where they are shown: for each track, those whose item the list of that track holds, and apart from them those that no list holds.
+
+    A record whose item is in both lists (mannose is a medicine and a nutrient) is a row of both tables, because each table is the whole of one track.
+    A record with no item, or an item that neither list holds, is a row of the table of other published records: a gene or cell therapy, a diet, a procedure, a class of medicines.
+    """
+    per_track = {track: [entry for entry in entries if entry["item"] and library.items(track).get(entry["item"])] for track in TRACKS}
+    placed = {id(entry) for found in per_track.values() for entry in found}
+    return per_track, [entry for entry in entries if id(entry) not in placed]
+
+
+def other_rows(gene: str, published: list[dict], symptoms: list[dict]) -> list[dict]:
+    """The records of one gene that no list holds, numbered from one: the published records first, then the reports of symptom relief, as everywhere else."""
+    ordered = [(PUBLISHED, entry) for entry in published] + [(SYMPTOM, entry) for entry in symptoms]
+    return [
+        {"gene": gene, "rank": place, "section": section, "name": entry["intervention"], "what_it_is": entry["kind"], "why": why_of_a_record(entry), "records": entry["records"] or NO_SOURCE, "quote": entry["quote"]}
+        for place, (section, entry) in enumerate(ordered, 1)
+    ]
+
+
 def _record(gene: str, entry: dict, section: str, groups: int) -> dict:
     """One published record or one report of symptom relief, as a row: a record of something somebody saw, and not a lead, so it carries no figure."""
     return {
         "gene": gene, "section": section, "name": entry["intervention"], "item": entry["item"],
         "what_this_is": section, "method": "", "kind_of_lead": "",
         # The kind of study is what a reader can use; the grade behind it is the same fact in a code, so it is not repeated here.
-        "why": f"{entry['what_was_seen']} ({entry['study']})",
-        "records": entry["records"], "quote": entry["quote"], "lowered_because": "", "shown_with": "", "shown_first": "yes", "also_proposed_by": "",
+        "why": why_of_a_record(entry),
+        "records": entry["records"] or NO_SOURCE, "quote": entry["quote"], "lowered_because": "", "shown_with": "", "shown_first": "yes", "also_proposed_by": "",
         **_blank_figure(), "disease_groups_that_use_it": groups, "how_common_it_is": how_common(groups),
     }
 
@@ -202,16 +232,17 @@ def build_gene_tables() -> dict:
     catalogue = {row["gene"]: row for row in csv.DictReader(open(paths.CDG_CATALOG / "gene_catalog.csv", newline="", encoding="utf-8"))}
 
     rows: dict[str, list[dict]] = {library.DRUG: [], library.NUTRIENT: []}
-    summary_rows, removed_rows = [], []
+    summary_rows, removed_rows, other = [], [], []
     for gene in cdg_genes():
         found = nominate.nominate(gene)
         shown = [n for n in found if n.shown]
         counts = {}
-        for track in (library.DRUG, library.NUTRIENT):
-            published = [e for e in helps.get(gene, ()) if e["item"] and library.items(track).get(e["item"])]
-            symptoms = [e for e in eases.get(gene, ()) if e["item"] and library.items(track).get(e["item"])]
-            made, counts[track] = rows_for(gene, track, published, symptoms, shown, kinds, statuses, used)
+        published, outside_published = place_records(helps.get(gene, []))
+        symptoms, outside_symptoms = place_records(eases.get(gene, []))
+        for track in TRACKS:
+            made, counts[track] = rows_for(gene, track, published[track], symptoms[track], shown, kinds, statuses, used)
             rows[track].extend(made)
+        other.extend(other_rows(gene, outside_published, outside_symptoms))
         removed_rows.extend(removed_row(gene, n) for n in found if not n.shown)
 
         info = catalogue.get(gene, {})
@@ -219,14 +250,16 @@ def build_gene_tables() -> dict:
             "gene": gene, "disorder": info.get("disorder", ""), "disease_forms": info.get("disease_forms", ""),
             "what_the_protein_does": info.get("defect", ""), "pathway": info.get("pathway", ""),
             "published_records": len(helps.get(gene, ())), "symptom_reports": len(eases.get(gene, ())),
+            "published_records_outside_the_lists": len(outside_published), "symptom_reports_outside_the_lists": len(outside_symptoms),
             "drug_leads": counts[library.DRUG]["leads"], "nutrient_leads": counts[library.NUTRIENT]["leads"],
             "drug_leads_in_the_main_list": counts[library.DRUG]["main"], "nutrient_leads_in_the_main_list": counts[library.NUTRIENT]["main"],
             "drug_rows_shown_first": counts[library.DRUG]["shown_first"], "nutrient_rows_shown_first": counts[library.NUTRIENT]["shown_first"],
             "leads_removed_by_a_rule": sum(1 for n in found if not n.shown),
-            "has_anything": "yes" if (helps.get(gene) or counts[library.DRUG]["leads"] or counts[library.NUTRIENT]["leads"]) else "no",
+            # Something is a row of a table, so a gene has something when anything was published for it or any lead was proposed.
+            "has_anything": "yes" if (helps.get(gene) or eases.get(gene) or counts[library.DRUG]["leads"] or counts[library.NUTRIENT]["leads"]) else "no",
         })
 
-    return {"drug": rows[library.DRUG], "nutrient": rows[library.NUTRIENT], "summary": summary_rows, "removed": removed_rows}
+    return {"drug": rows[library.DRUG], "nutrient": rows[library.NUTRIENT], "other": other, "summary": summary_rows, "removed": removed_rows}
 
 
 def build_safeguards() -> list[dict]:
@@ -326,6 +359,7 @@ def run() -> dict:
         "nutrient_leads": write_in_parts("nutrient_leads", pd.DataFrame(tables["nutrient"], columns=list(LEAD_COLUMNS))),
         "removed_candidates": write_in_parts("removed_candidates", pd.DataFrame(tables["removed"])),
     }
+    io.write_csv(folder / "other_published_records.csv", pd.DataFrame(tables["other"], columns=list(OTHER_COLUMNS)))
     io.write_csv(folder / "gene_summary.csv", pd.DataFrame(tables["summary"]))
     io.write_csv(folder / "tried_or_avoid.csv", pd.DataFrame(build_safeguards()))
     io.write_csv(folder / "rule_register.csv", pd.DataFrame(rules.register_rows()))
@@ -338,7 +372,7 @@ def run() -> dict:
     return {
         "genes": len(tables["summary"]),
         "genes_with_anything": sum(1 for row in tables["summary"] if row["has_anything"] == "yes"),
-        "drug_rows": len(tables["drug"]), "nutrient_rows": len(tables["nutrient"]), "removed_rows": len(tables["removed"]),
+        "drug_rows": len(tables["drug"]), "nutrient_rows": len(tables["nutrient"]), "other_published_records": len(tables["other"]), "removed_rows": len(tables["removed"]),
         "rows_shown_first": sum(1 for row in rows if row["shown_first"] == "yes"),
         "main_list_rows": sum(1 for row in rows if row["section"] == MAIN), "exploratory_rows": sum(1 for row in rows if row["section"] == EXPLORATORY),
         "tables": len(TABLES), "files_of_the_largest_table": len(parts["approved_drug_leads"]),

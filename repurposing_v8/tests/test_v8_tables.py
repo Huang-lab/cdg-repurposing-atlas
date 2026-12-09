@@ -6,7 +6,10 @@ The real tables are checked against the report card and against the builder itse
 from __future__ import annotations
 
 import csv
+import os
 import re
+import subprocess
+import sys
 from collections import Counter
 
 import pandas as pd
@@ -61,7 +64,7 @@ def fixed_order(monkeypatch, tmp_path):
 
 
 def an_entry(item: str, what: str = "something somebody saw") -> dict:
-    return {"intervention": f"as written {item}", "item": item, "kind": "approved drug", "what_was_seen": what, "how_strong": "E3", "study": "a case series", "records": "PMID:1", "quote": "it helped"}
+    return {"intervention": f"as written {item}", "item": item, "kind": "approved drug", "what_was_seen": what, "how_strong": "E3", "study": "a case series", "form": "TOY-CDG", "records": "PMID:1", "quote": "it helped"}
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -108,7 +111,7 @@ def test_a_record_is_a_row_without_a_figure_because_it_is_not_a_prediction():
     row = build._record("TOYGENE", an_entry(ITEMS[0]), build.PUBLISHED, 3)
     assert row["section"] == row["what_this_is"] == "published record" and row["shown_first"] == "yes" and row["method"] == "" and row["kind_of_lead"] == ""
     assert all(row[name] == "" for name in ("figure_from", "leads_judged", "base_rate", "lift", "question_one")), "nothing was proposed, so nothing is judged"
-    assert (row["disease_groups_that_use_it"], row["how_common_it_is"]) == (3, "two or three") and row["why"].endswith("(a case series)")
+    assert (row["disease_groups_that_use_it"], row["how_common_it_is"]) == (3, "two or three") and row["why"].endswith("(a case series; TOY-CDG)")
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -168,6 +171,46 @@ def test_the_columns_of_a_lead_table_are_the_ones_named_in_the_module_and_each_r
     for row in rows:
         assert set(row) == set(build.LEAD_COLUMNS), set(row) ^ set(build.LEAD_COLUMNS)
     assert len(set(build.LEAD_COLUMNS)) == len(build.LEAD_COLUMNS)
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# What is published and no entry of the two lists answers to
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+IN_BOTH = sorted(set(library.items(DRUG)) & set(library.items(NUTRIENT)))[0]
+ONLY_A_NUTRIENT = sorted(set(library.items(NUTRIENT)) - set(library.items(DRUG)))[0]
+
+
+def test_a_record_goes_to_the_table_of_each_track_whose_list_holds_its_item_and_one_that_no_list_holds_goes_to_the_table_of_other_records():
+    in_a_drug, in_both, in_a_nutrient = an_entry(ITEMS[0]), an_entry(IN_BOTH), an_entry(ONLY_A_NUTRIENT)
+    a_therapy = {**an_entry(""), "intervention": "gene therapy", "kind": "gene or cell therapy"}
+    unknown = {**an_entry("an item that no list holds"), "intervention": "a medicine that is only in trials"}
+    per_track, outside = build.place_records([in_a_drug, in_both, in_a_nutrient, a_therapy, unknown])
+    assert per_track[DRUG] == [in_a_drug, in_both] and per_track[NUTRIENT] == [in_both, in_a_nutrient], "a record whose item is in both lists is in both tables, because each table is the whole of one track"
+    assert outside == [a_therapy, unknown], "the first thing a reader of a gene sees is what has been published for it, so none of it is left out"
+
+
+def test_the_rows_of_other_records_are_numbered_from_one_with_the_published_records_before_the_reports_of_symptom_relief():
+    therapy = {**an_entry(""), "intervention": "gene therapy", "kind": "gene or cell therapy", "what_was_seen": "worked in a laboratory model"}
+    diet = {**an_entry(""), "intervention": "a diet", "kind": "diet"}
+    rows = build.other_rows("TOYGENE", [therapy, diet], [{**diet, "intervention": "a medicine for the symptom"}])
+    assert [(row["rank"], row["section"], row["name"], row["what_it_is"]) for row in rows] == [
+        (1, "published record", "gene therapy", "gene or cell therapy"), (2, "published record", "a diet", "diet"), (3, "symptom report", "a medicine for the symptom", "diet")]
+    assert all(set(row) == set(build.OTHER_COLUMNS) for row in rows) and all(row["gene"] == "TOYGENE" and row["records"] == "PMID:1" and row["quote"] == "it helped" for row in rows)
+    assert rows[0]["why"] == "worked in a laboratory model (a case series; TOY-CDG)"
+
+
+def test_a_record_that_kept_no_source_says_so_instead_of_leaving_the_cell_empty_where_a_reader_would_ask_where_it_was_published():
+    bare = {**an_entry(ITEMS[0]), "records": "", "quote": ""}
+    assert build._record("TOYGENE", bare, build.PUBLISHED, 0)["records"] == build.NO_SOURCE
+    assert build.other_rows("TOYGENE", [bare], [])[0]["records"] == build.NO_SOURCE
+    assert build._record("TOYGENE", an_entry(ITEMS[0]), build.PUBLISHED, 0)["records"] == "PMID:1", "a source that is kept is shown as it is"
+
+
+def test_two_records_of_one_gene_that_differ_only_in_the_form_of_the_disease_are_two_rows_that_say_so():
+    ad, ar = {**an_entry(ITEMS[0]), "form": "TOY-CDG(ad)"}, {**an_entry(ITEMS[0]), "form": "TOY-CDG(ar)"}
+    rows, _ = build.rows_for("TOYGENE", DRUG, [ad, ar], [], [], KINDS, STATUSES, {})
+    assert len({row["why"] for row in rows}) == 2 and "TOY-CDG(ad)" in rows[0]["why"] and "TOY-CDG(ar)" in rows[1]["why"]
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -239,7 +282,7 @@ needs_the_tables = pytest.mark.skipif(not (paths.PUBLIC / "tables" / "gene_summa
 @pytest.fixture(scope="module")
 def real():
     rows = build.read_rows("approved_drug_leads"), build.read_rows("nutrient_leads")
-    return {"drug": rows[0], "nutrient": rows[1], "summary": build.read_rows("gene_summary")}
+    return {"drug": rows[0], "nutrient": rows[1], "other": build.read_rows("other_published_records"), "summary": build.read_rows("gene_summary")}
 
 
 @needs_the_tables
@@ -318,6 +361,65 @@ def test_the_summary_of_a_gene_agrees_with_its_rows(real):
             assert int(summary[shown_column]) == sum(1 for r in mine if r["shown_first"] == "yes"), (gene, track)
 
 
+def the_records_of_the_evidence() -> tuple[dict[str, set], dict[str, set]]:
+    """What the evidence holds for each gene, as the pairs of a name and a reason that the tables show: the published records, and the reports of symptom relief."""
+    helps, eases = build._evidence()
+    return ({gene: {(e["intervention"], build.why_of_a_record(e)) for e in found} for gene, found in helps.items()},
+            {gene: {(e["intervention"], build.why_of_a_record(e)) for e in found} for gene, found in eases.items()})
+
+
+def shown_records(real, section: str) -> dict[str, set]:
+    """What the three tables show of one section, for each gene."""
+    found: dict[str, set] = {}
+    for rows in (real["drug"], real["nutrient"], real["other"]):
+        for row in rows:
+            if row["section"] == section:
+                found.setdefault(row["gene"], set()).add((row["name"], row["why"]))
+    return found
+
+
+@needs_the_tables
+def test_every_published_record_and_every_report_of_symptom_relief_is_a_row_of_one_of_the_tables(real):
+    """A table that shows 55 of 141 published records, and a summary that says 141, disagree with each other, and the reader of a gene with a gene therapy published for it is told there is nothing."""
+    helps, eases = the_records_of_the_evidence()
+    assert shown_records(real, build.PUBLISHED) == helps
+    assert shown_records(real, build.SYMPTOM) == eases
+    assert sum(len(found) for found in helps.values()) > 100 and sum(len(found) for found in eases.values()) > 60, "the real evidence is what is being compared"
+
+
+@needs_the_tables
+def test_the_summary_of_a_gene_counts_what_its_rows_show_of_published_records_and_of_symptom_reports(real):
+    by_gene = {row["gene"]: row for row in real["summary"]}
+    for gene, summary in by_gene.items():
+        outside = [row for row in real["other"] if row["gene"] == gene]
+        assert int(summary["published_records_outside_the_lists"]) == sum(1 for row in outside if row["section"] == build.PUBLISHED), gene
+        assert int(summary["symptom_reports_outside_the_lists"]) == sum(1 for row in outside if row["section"] == build.SYMPTOM), gene
+        for column, section in (("published_records", build.PUBLISHED), ("symptom_reports", build.SYMPTOM)):
+            shown = {(row["name"], row["why"]) for rows in (real["drug"], real["nutrient"], real["other"]) for row in rows if row["gene"] == gene and row["section"] == section}
+            assert int(summary[column]) == len(shown), (gene, column)
+
+
+@needs_the_tables
+def test_a_gene_is_said_to_have_something_exactly_when_one_of_the_tables_has_a_row_for_it(real):
+    has_a_row = {row["gene"] for rows in (real["drug"], real["nutrient"], real["other"]) for row in rows}
+    for summary in real["summary"]:
+        assert (summary["has_anything"] == "yes") == (summary["gene"] in has_a_row), summary["gene"]
+
+
+@needs_the_tables
+def test_the_rows_of_other_records_are_numbered_from_one_for_each_gene_and_every_cell_is_filled(real):
+    by_gene: dict[str, list[dict]] = {}
+    for row in real["other"]:
+        by_gene.setdefault(row["gene"], []).append(row)
+        assert set(row) == set(build.OTHER_COLUMNS)
+        assert all(row[name] for name in ("gene", "rank", "section", "name", "what_it_is", "why")), row
+        assert row["records"], "a record says where it was published, or says that no source was kept"
+    for gene, rows in by_gene.items():
+        assert [int(row["rank"]) for row in rows] == list(range(1, len(rows) + 1)), gene
+        assert [row["section"] for row in rows] == sorted((row["section"] for row in rows), key=[build.PUBLISHED, build.SYMPTOM].index), gene
+    assert len(real["other"]) > 100, "most of what has been published for these genes is not an item of either list"
+
+
 @needs_the_tables
 def test_the_removed_candidates_are_the_ones_a_rule_took_away_and_each_names_the_rule_and_the_reason():
     removed = build.read_rows("removed_candidates")
@@ -343,3 +445,27 @@ def test_the_real_tables_are_what_the_builder_writes_now(tmp_path, monkeypatch):
     assert rebuilt.keys() == committed.keys()
     for name in committed:
         assert rebuilt[name] == committed[name], f"{name} is not what the builder writes now"
+
+
+@needs_the_tables
+def test_the_tables_and_the_report_card_are_built_the_same_way_whatever_the_hash_seed():
+    """A set that iterates in a different order would reorder the rows of a table or the entries of the card, which is how a build stops being reproducible.
+
+    `-I` makes the runner ignore the seed, which is the cure and also what hides the fault, so each seed gets a process of its own, started without it. The first line printed is a canary: ten words in a set,
+    which come out in an order that depends on nothing but the seed, so that a test run where both processes were given the same seed cannot pass by agreeing.
+    """
+    program = (
+        "import hashlib, json, sys; sys.path.insert(0, 'repurposing_v8');"
+        "from rp8.benchmark import report_card; from rp8.tables import build;"
+        "digest = lambda value: hashlib.sha256(json.dumps(value, sort_keys=True, default=str).encode()).hexdigest();"
+        "print(list({'alpha', 'beta', 'gamma', 'delta', 'epsilon', 'zeta', 'eta', 'theta', 'iota', 'kappa'}));"
+        "tables = build.build_gene_tables(); card, kinds = build.build_method_tables();"
+        "print(digest(tables)); print(digest(card.to_csv())); print(digest(kinds.to_csv())); print(digest(build.build_safeguards())); print(digest(report_card.build()))"
+    )
+    seen = {}
+    for seed in ("0", "1"):
+        done = subprocess.run([sys.executable, "-c", program], capture_output=True, text=True, env={**os.environ, "PYTHONHASHSEED": seed}, cwd=paths.PACKAGE.parent)
+        assert done.returncode == 0, done.stderr[-2000:]
+        seen[seed] = done.stdout.splitlines()
+    assert seen["0"][0] != seen["1"][0], "the two processes ran with the same hash seed, so agreeing proves nothing"
+    assert seen["0"][1:] == seen["1"][1:] and len(seen["0"]) == 6, "a table or the card depends on the hash seed"

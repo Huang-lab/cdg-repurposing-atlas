@@ -17,6 +17,10 @@ beside a lead is held to the choice that its definition makes (the first look wh
 then the list the methods were built on), made here again from the definition and not taken from the package. Together with the first two modes this closes the chain: a figure on a page is a figure
 of the score, and a figure of the score is what two implementations count from the leads and the answers.
 
+The third mode checks what a table or a card should hold as well as what it does: a method with no card, a kind of lead with no row, a row that is there twice while another is missing, and a lead of a kind
+the score has never heard of are each said by name, and none stops the recount. On the card it holds to the score the lists and their tracks, every figure of every method and kind, the figure chosen to be
+read for each, the check on the published records of CDG, the genes a method speaks for (against the ranking), and the section and place of every kind (against the order fixed before the score).
+
 usage, from the repository root:
     python3 -I scripts/recount_rates.py development     the development list, before the freeze: development.json, development_leads.csv.gz, development_answers.csv.gz
     python3 -I scripts/recount_rates.py score           the score: results.json, test_leads.csv.gz, test_answers.csv.gz
@@ -38,6 +42,7 @@ import pandas as pd
 
 OUTPUTS = Path(__file__).resolve().parent.parent / "repurposing_v8" / "outputs" / "benchmark"
 PUBLISHED = Path(__file__).resolve().parent.parent / "repurposing_v8" / "public" / "tables"
+RANKED = Path(__file__).resolve().parent.parent / "repurposing_v8" / "outputs" / "rank"
 
 # The constants of the specification. They are checked against what the report says it used, so a report that used others is found.
 TOP = 10
@@ -511,34 +516,126 @@ def same_text_or_number(bad: Disagreements, where: str, shown, reported) -> None
         bad.check(where, shown, reported if reported is not None else TOO_FEW)
 
 
-def recount_shown(bad: Disagreements, results: dict, outputs: Path, published: Path) -> None:
-    """The report card, the tables of methods and kinds, and the figure beside every lead, each held to the score."""
-    card = json.loads((outputs / "report_card.json").read_text(encoding="utf-8"))
+TRACKS = ("drug", "nutrient")
 
-    def same(where: str, shown, reported) -> None:
-        bad.check(where, json.dumps(shown, sort_keys=True), json.dumps(reported, sort_keys=True))
+
+def same_json(bad: Disagreements, where: str, shown, reported) -> None:
+    """Two things of the report that must be the same whatever they are made of: a number, a sentence, a list, a nest of both."""
+    bad.check(where, json.dumps(shown, sort_keys=True), json.dumps(reported, sort_keys=True))
+
+
+def same_names(bad: Disagreements, where: str, shown, reported) -> None:
+    """Two collections of names that must hold the same names once each. What the one lacks and the other has is said by name, and so is a name that is there twice; a count alone would pass a table
+    that repeats one row and leaves another out."""
+    shown, reported = list(shown), list(reported)
+    bad.compared += 1
+    for name in sorted(set(reported) - set(shown), key=str):
+        bad.found.append(f"{where}: {name} is missing from what is shown")
+    for name in sorted(set(shown) - set(reported), key=str):
+        bad.found.append(f"{where}: {name} is shown and the score does not have it")
+    for name in sorted({name for name in shown if shown.count(name) > 1}, key=str):
+        bad.found.append(f"{where}: {name} is shown twice")
+
+
+def recount_lists_of_the_card(bad: Disagreements, results: dict, card: dict) -> None:
+    """What the card says each family of lists is, and what each track of it holds, against the score."""
+    same_names(bad, "card: the families of lists", card["lists"], results["lists"])
+    for family, found in card["lists"].items():
+        held = results["lists"].get(family)
+        if held is None:
+            continue
+        for key in ("status", "says", "lists", "how_each_list_was_used", "answer_key", "popularity_over"):
+            same_json(bad, f"card {family} {key}", found[key], held[key])
+        for track, shown in found["tracks"].items():
+            scored = held["tracks"][track]
+            for key in ("genes_tested", "disease_groups", "known_treatments", "distinct_treatments", "harmful_pairs", "catalogue_size", "chance_of_ten", "floor", "can_be_called_blind", "blind"):
+                same_json(bad, f"card {family} {track} {key}", shown[key], scored[key])
+            same_json(bad, f"card {family} {track} what_guessing_means", shown["what_guessing_means"], scored["catalogue"]["what_guessing_means"])
+            same_json(bad, f"card {family} {track} every_method_together", shown["every_method_together"], scored["every method together"])
+            same_json(bad, f"card {family} {track} the_common_list", shown["the_common_list"], scored["the treatments other diseases use"])
+
+
+def recount_methods_of_the_card(bad: Disagreements, results: dict, card: dict, order: dict, ranking: dict) -> None:
+    """Every method of the score has a card, and each card holds its figures, its kinds of lead, the figure chosen to be read for each, the section and place of each kind, and its check on the published records of CDG."""
+    held = {family: {track: results["lists"][family]["tracks"][track] for track in TRACKS} for family in BY_TRUST}
+    flags = {track: {family: held[family][track]["can_be_called_blind"] for family in BY_TRUST} for track in TRACKS}
+    names = [method_card["method"] for method_card in card["cards"]]
+    for family in BY_TRUST:
+        for track in TRACKS:
+            same_names(bad, f"card: the methods of the score on {family} {track}", names, held[family][track]["methods"])
+    kinds_of_the_score = sorted({kind for family in BY_TRUST for track in TRACKS for kind in held[family][track]["kinds"]})
+    same_names(bad, "card: the kinds of lead of every method", [kind["kind"] for method_card in card["cards"] for kind in method_card["kinds_of_lead"]], kinds_of_the_score)
+    records = results["the_published_cdg_records"]
+    same_json(bad, "card the published records of CDG label", card["the_published_records_of_cdg"]["label"], records["label"])
+    same_json(bad, "card the published records of CDG records", card["the_published_records_of_cdg"]["records"], records["records"])
 
     for method_card in card["cards"]:
         name = method_card["method"]
+        if name not in held["development"]["drug"]["methods"]:
+            continue                      # already said, by name, above
+        same_names(bad, f"card {name}: the kinds of lead", [kind["kind"] for kind in method_card["kinds_of_lead"]], [kind for kind in kinds_of_the_score if kind.partition("/")[0] == name])
         for family in BY_TRUST:
-            for track in ("drug", "nutrient"):
-                held = results["lists"][family]["tracks"][track]["methods"][name]
-                for key, value in held.items():
-                    same(f"card {name} {family} {track} {key}", method_card["by_list"][family][track][key], value)
+            for track in TRACKS:
+                for key, value in held[family][track]["methods"][name].items():
+                    same_json(bad, f"card {name} {family} {track} {key}", method_card["by_list"][family][track].get(key, "(missing)"), value)
+        for track in TRACKS:
+            by_family = {family: held[family][track]["methods"][name]["base_rate"] for family in BY_TRUST}
+            family, counted_on, figures = chosen(by_family, flags[track])
+            same_json(bad, f"card {name} headline {track}", method_card["headline"][track], {"family": family, "counted_on": counted_on, "figures": figures})
+            asked = method_card["cdg_check"][track]
+            scored = records["tracks"][track]
+            mine = scored["methods"][name]["share_in_first_ten"]
+            for key, value in (
+                ("genes", mine["genes"]), ("disease_groups", mine["groups"]), ("genes_with_one_in_the_first_ten", mine["genes_with_one"]), ("share", mine["share"]), ("low", mine["low"]), ("high", mine["high"]),
+                ("common_list_genes_with_one", scored["the treatments other diseases use"]["share_in_first_ten"]["genes_with_one"]),
+                ("every_method_together_genes_with_one", scored["every method together"]["share_in_first_ten"]["genes_with_one"]), ("label", records["label"]),
+            ):
+                same_json(bad, f"card {name} cdg_check {track} {key}", asked[key], value)
+        same_json(bad, f"card {name} speaks_for_cdg_genes", method_card["speaks_for_cdg_genes"], ranking["genes_per_method"].get(name, 0))
+        same_json(bad, f"card {name} of_cdg_genes", method_card["of_cdg_genes"], ranking["genes"])
+
+        main_kind = {track: False for track in TRACKS}
         for kind in method_card["kinds_of_lead"]:
             for family in BY_TRUST:
-                for track in ("drug", "nutrient"):
-                    same(f"card {kind['kind']} {family} {track}", kind["by_list"][family][track], results["lists"][family]["tracks"][track]["kinds"][kind["kind"]])
+                for track in TRACKS:
+                    scored_kind = held[family][track]["kinds"].get(kind["kind"], "(missing)")
+                    same_json(bad, f"card {kind['kind']} {family} {track}", kind["by_list"][family][track], scored_kind)
+            for track in TRACKS:
+                by_family = {family: held[family][track]["kinds"].get(kind["kind"]) for family in BY_TRUST}
+                if None not in by_family.values():
+                    family, counted_on, figures = chosen(by_family, flags[track])
+                    same_json(bad, f"card {kind['kind']} headline {track}", kind["headline"][track], {"family": family, "counted_on": counted_on, "figures": figures})
+                # The fixed order says which kinds are main and where each stands; a kind it does not name is exploratory and goes after those it does.
+                ordered = order["order"].get(track, [])
+                exploratory = kind["kind"] in order["exploratory"].get(track, []) or kind["kind"] not in ordered
+                main_kind[track] = main_kind[track] or not exploratory
+                same_json(bad, f"card {kind['kind']} {track} section", kind["section"][track], "exploratory" if exploratory else "main list")
+                bad.check(f"card {kind['kind']} {track} is named by the fixed order", kind["kind"] in ordered, True)
+                if kind["kind"] in ordered:
+                    same_json(bad, f"card {kind['kind']} {track} place", kind["place"][track], ordered.index(kind["kind"]))
+        for track in TRACKS:
+            same_json(bad, f"card {name} has_a_main_kind {track}", method_card["has_a_main_kind"][track], main_kind[track])
+
+
+def recount_shown(bad: Disagreements, results: dict, outputs: Path, published: Path, ranking: Path) -> None:
+    """The report card, the tables of methods and kinds, and the figure beside every lead, each held to the score. What the card holds is checked, and so is what it should hold and does not."""
+    card = json.loads((outputs / "report_card.json").read_text(encoding="utf-8"))
+    order = json.loads((outputs / "kinds_order.json").read_text(encoding="utf-8"))
+    summary = json.loads((ranking / "summary.json").read_text(encoding="utf-8"))["cdg_genes"]
+    recount_lists_of_the_card(bad, results, card)
+    recount_methods_of_the_card(bad, results, card, order, summary)
 
     statuses = {family: results["lists"][family]["status"] for family in BY_TRUST}
-    blind = {track: {family: results["lists"][family]["tracks"][track]["can_be_called_blind"] for family in BY_TRUST} for track in ("drug", "nutrient")}
+    blind = {track: {family: results["lists"][family]["tracks"][track]["can_be_called_blind"] for family in BY_TRUST} for track in TRACKS}
 
     # The table of kinds: one row for every kind on every list and track, with the figures of the score and nothing else.
     kinds = read_published(published, "kinds_of_lead")
-    bad.check("kinds_of_lead rows", len(kinds), sum(len(results["lists"][f]["tracks"][t]["kinds"]) for f in BY_TRUST for t in ("drug", "nutrient")))
-    by_name = {(f, t, kind): figures for f in BY_TRUST for t in ("drug", "nutrient") for kind, figures in results["lists"][f]["tracks"][t]["kinds"].items()}
+    by_name = {(f, t, kind): figures for f in BY_TRUST for t in TRACKS for kind, figures in results["lists"][f]["tracks"][t]["kinds"].items()}
+    same_names(bad, "kinds_of_lead: the rows (list, track, kind)", list(zip(kinds["family"], kinds["track"], kinds["kind"])), by_name)
     for row in kinds.itertuples():
-        figures = by_name[(row.family, row.track, row.kind)]
+        figures = by_name.get((row.family, row.track, row.kind))
+        if figures is None:
+            continue                      # said, by name, above
         where = f"kinds_of_lead {row.family} {row.track} {row.kind}"
         bad.check(f"{where} leads", int(row.leads), figures["leads"])
         bad.check(f"{where} known_treatments", int(row.known_treatments), figures["hits"])
@@ -563,7 +660,12 @@ def recount_shown(bad: Disagreements, results: dict, outputs: Path, published: P
         for row in leads.itertuples():
             kind = f"{row.method}/{row.kind_of_lead}"
             where = f"{table} {row.gene} {row.item} {kind}"
-            family, counted_on, figures = chosen({f: results["lists"][f]["tracks"][track]["kinds"][kind] for f in BY_TRUST}, blind[track])
+            by_family = {f: results["lists"][f]["tracks"][track]["kinds"].get(kind) for f in BY_TRUST}
+            if None in by_family.values():
+                bad.compared += 1
+                bad.found.append(f"{where}: the score has no kind {kind}")
+                continue
+            family, counted_on, figures = chosen(by_family, blind[track])
             bad.check(f"{where} figure_from", row.figure_from, statuses[counted_on] if counted_on else NO_LEAD)
             bad.check(f"{where} figure_is_blind", row.figure_is_blind, "yes" if family == "first_look" else "no")
             bad.check(f"{where} leads_judged", int(row.leads_judged), figures["leads"])
@@ -583,12 +685,13 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("which", choices=["development", "score", "shown"])
     ap.add_argument("--folder", type=Path, default=OUTPUTS, help="where the scorer wrote its files")
     ap.add_argument("--tables", type=Path, default=PUBLISHED, help="where the published tables are, for the mode that checks what is shown")
+    ap.add_argument("--ranking", type=Path, default=RANKED, help="where the ranking wrote its summary, for the mode that checks what is shown")
     args = ap.parse_args(argv)
 
     if args.which == "shown":
         results = json.loads((args.folder / "results.json").read_text(encoding="utf-8"))
         bad = Disagreements()
-        recount_shown(bad, results, args.folder, args.tables)
+        recount_shown(bad, results, args.folder, args.tables, args.ranking)
         for line in bad.found[:60]:
             print(line)
         if len(bad.found) > 60:

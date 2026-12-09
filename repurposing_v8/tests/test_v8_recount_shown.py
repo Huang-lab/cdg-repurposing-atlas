@@ -22,10 +22,10 @@ needs_everything = pytest.mark.skipif(
 )
 
 
-def recounted(recount, outputs=None, tables=None) -> tuple[list[str], int]:
+def recounted(recount, outputs=None, tables=None, ranking=None) -> tuple[list[str], int]:
     results = json.loads((paths.BENCHMARK_OUTPUTS / "results.json").read_text(encoding="utf-8"))
     bad = recount.Disagreements()
-    recount.recount_shown(bad, results, outputs or paths.BENCHMARK_OUTPUTS, tables or paths.PUBLIC / "tables")
+    recount.recount_shown(bad, results, outputs or paths.BENCHMARK_OUTPUTS, tables or paths.PUBLIC / "tables", ranking or paths.RANK_OUTPUTS)
     return bad.found, bad.compared
 
 
@@ -139,8 +139,8 @@ def test_a_row_of_the_table_of_methods_that_was_changed_or_left_out_is_found(rec
 
 @pytest.fixture
 def card_folder(tmp_path):
-    """The three files of the score that the recount reads for the card, copied, so that a test can change the card and nothing else."""
-    for name in ("results.json", "report_card.json", "scorecard.csv"):
+    """The files of the score that the recount reads for the card, copied, so that a test can change the card and nothing else."""
+    for name in ("results.json", "report_card.json", "scorecard.csv", "kinds_order.json"):
         shutil.copy(paths.BENCHMARK_OUTPUTS / name, tmp_path / name)
     return tmp_path
 
@@ -160,3 +160,102 @@ def test_a_figure_of_the_report_card_that_was_changed_is_found(recount, card_fol
 @needs_everything
 def test_the_same_files_unchanged_are_not_found_different(recount, card_folder):
     assert recounted(recount, outputs=card_folder)[0] == []
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# What the card must hold, and not only what it holds
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def changed_card(card_folder, change) -> None:
+    """Write the card with one change made to it. `change` is given the card as it was read and changes it in place."""
+    card = json.loads((card_folder / "report_card.json").read_text(encoding="utf-8"))
+    change(card)
+    (card_folder / "report_card.json").write_text(json.dumps(card), encoding="utf-8")
+
+
+def card_of(card: dict, method: str) -> dict:
+    return next(entry for entry in card["cards"] if entry["method"] == method)
+
+
+@needs_everything
+def test_a_method_that_is_missing_from_the_card_is_found_though_nothing_in_it_disagrees(recount, card_folder):
+    changed_card(card_folder, lambda card: card["cards"].remove(card_of(card, "target")))
+    found, _ = recounted(recount, outputs=card_folder)
+    assert found and any("methods" in line and "target" in line for line in found), found[:3]
+
+
+@needs_everything
+def test_a_kind_of_lead_that_is_missing_from_the_card_of_its_method_is_found(recount, card_folder):
+    changed_card(card_folder, lambda card: card_of(card, "target")["kinds_of_lead"].pop())
+    found, _ = recounted(recount, outputs=card_folder)
+    assert found and any("kinds of lead" in line for line in found), found[:3]
+
+
+@needs_everything
+def test_a_headline_of_the_card_that_names_another_list_or_other_figures_is_found(recount, card_folder):
+    def change(card):
+        method = card_of(card, "target")
+        method["headline"]["drug"]["counted_on"] = "development"
+        method["kinds_of_lead"][0]["headline"]["nutrient"]["figures"]["hits"] += 1
+    changed_card(card_folder, change)
+    found, _ = recounted(recount, outputs=card_folder)
+    assert len(found) == 2 and any("target headline drug" in line for line in found) and any("headline nutrient" in line for line in found), found
+
+
+@needs_everything
+def test_the_check_on_the_published_records_of_cdg_is_held_to_the_score(recount, card_folder):
+    def change(card):
+        method = card_of(card, "matrix")
+        method["cdg_check"]["drug"]["genes_with_one_in_the_first_ten"] += 3
+        method["cdg_check"]["nutrient"]["label"] = "Blind."
+    changed_card(card_folder, change)
+    found, _ = recounted(recount, outputs=card_folder)
+    assert len(found) == 2 and any("cdg_check drug genes_with_one_in_the_first_ten" in line for line in found) and any("cdg_check nutrient label" in line for line in found), found
+
+
+@needs_everything
+def test_the_section_and_the_place_of_a_kind_and_the_flag_of_its_method_are_held_to_the_fixed_order(recount, card_folder):
+    def change(card):
+        method = card_of(card, "transcription")
+        kind = method["kinds_of_lead"][0]
+        kind["section"]["drug"] = "main list" if kind["section"]["drug"] == "exploratory" else "exploratory"
+        kind["place"]["nutrient"] += 1
+        method["has_a_main_kind"]["drug"] = not method["has_a_main_kind"]["drug"]
+    changed_card(card_folder, change)
+    found, _ = recounted(recount, outputs=card_folder)
+    assert any("section" in line for line in found) and any("place" in line for line in found) and any("has_a_main_kind" in line for line in found), found
+
+
+@needs_everything
+def test_the_genes_a_method_speaks_for_are_held_to_the_ranking_the_card_says_it_is_counted_from(recount, card_folder):
+    shutil.copy(paths.RANK_OUTPUTS / "summary.json", card_folder / "summary.json")
+    changed_card(card_folder, lambda card: card_of(card, "matrix").update(speaks_for_cdg_genes=card_of(card, "matrix")["speaks_for_cdg_genes"] + 1))
+    found, _ = recounted(recount, outputs=card_folder, ranking=card_folder)
+    assert len(found) == 1 and "speaks_for_cdg_genes" in found[0], found
+
+
+@needs_everything
+def test_a_row_of_the_table_of_kinds_for_a_kind_the_score_does_not_have_is_reported_and_does_not_stop_the_recount(recount, monkeypatch):
+    tamper(monkeypatch, recount, "kinds_of_lead", lambda frame: frame.assign(kind=["not/aKind"] + list(frame["kind"][1:])))
+    found, _ = recounted(recount)
+    assert any("not/aKind" in line for line in found), "the row is reported by name"
+    assert any("kinds_of_lead" in line and "missing" in line for line in found), "and so is the kind that now has no row"
+
+
+@needs_everything
+def test_a_table_of_kinds_that_repeats_one_row_and_leaves_out_another_is_not_passed_for_having_the_right_number_of_rows(recount, monkeypatch):
+    tamper(monkeypatch, recount, "kinds_of_lead", lambda frame: frame.assign(**{column: list(frame[column][:1]) + list(frame[column][:1]) + list(frame[column][2:]) for column in frame.columns}))
+    found, _ = recounted(recount)
+    assert found and any("twice" in line or "missing" in line for line in found), found[:3]
+
+
+@needs_everything
+def test_a_lead_of_a_kind_the_score_does_not_have_is_reported_and_does_not_stop_the_recount(recount, monkeypatch):
+    def change(frame):
+        place = first_lead(frame)
+        frame.loc[place, "kind_of_lead"] = "ZZ"
+        return frame
+
+    tamper(monkeypatch, recount, "approved_drug_leads", change)
+    found, _ = recounted(recount)
+    assert any("supply/ZZ" in line or "/ZZ" in line for line in found), found[:3]
