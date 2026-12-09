@@ -1,0 +1,186 @@
+{
+  "answers": 161,
+  "answers_by_source": {
+    "DrugCentral": 116,
+    "DrugCentral + MeDIC": 26,
+    "MeDIC": 19
+  },
+  "by_track": {
+    "drug": {
+      "answers": 123,
+      "genes": 34,
+      "groups": 25
+    },
+    "nutrient": {
+      "answers": 21,
+      "genes": 15,
+      "groups": 11
+    }
+  },
+  "floor": {
+    "genes": 30,
+    "groups": 20,
+    "large_enough": {
+      "drug": true,
+      "nutrient": false
+    }
+  },
+  "genes_known_to_hgnc": 45617,
+  "left_out": {
+    "genes_named_by_each_list": {
+      "CDG": 198,
+      "block_b": 65,
+      "block_c": 30,
+      "block_d": 24,
+      "development": 170
+    },
+    "groups_left_out": 360,
+    "identifiers_left_out": 714,
+    "symbols_of_a_list_that_hgnc_does_not_know": []
+  },
+  "rules": {
+    "approved_by": [
+      "FDA",
+      "EMA",
+      "PMDA"
+    ],
+    "atc_classes_hold_for": [
+      "DrugCentral",
+      "MeDIC"
+    ],
+    "causal_associations": [
+      "Disease-causing germline mutation(s) in",
+      "Disease-causing germline mutation(s) (loss of function) in",
+      "Disease-causing germline mutation(s) (gain of function) in"
+    ],
+    "label": "positive_strict",
+    "medic_reliability": "HIGH",
+    "most_genes_in_a_disease": 5,
+    "no_atc_class_among": [
+      "N01",
+      "N02",
+      "N03",
+      "N04",
+      "N05",
+      "N06",
+      "M01",
+      "M03",
+      "R05",
+      "R06",
+      "A02",
+      "A03",
+      "A04",
+      "A06",
+      "A07"
+    ]
+  },
+  "sources": [
+    {
+      "bytes": 5951,
+      "path": "block_e_sources/MEDIC_NOTICE.md",
+      "release": "MeDIC 2.0.0 (made 2026-11-01)",
+      "sha256": "b039275789fe641e095d45e6d4565e50eae5ad3bee9e5ddd0d8592c2f3fb682c",
+      "source": "MeDIC, release 2.0.0, as the Monarch Initiative mirrors it"
+    },
+    {
+      "bytes": 206706,
+      "path": "block_e_sources/drugcentral_drugs.csv.gz",
+      "release": "DrugCentral 2027, database dump of 2026-09-25 (database version 56, made 2026-09-02)",
+      "sha256": "fbeb1a6c5cb2a0b9f17a204d57bf19846d7ff1539c298592e403a3532f0fc9f3",
+      "source": "DrugCentral, University of New Mexico"
+    },
+    {
+      "bytes": 572850,
+      "path": "block_e_sources/drugcentral_indications.csv.gz",
+      "release": "DrugCentral 2027, database dump of 2026-09-25 (database version 56, made 2026-09-02)",
+      "sha256": "95e5ce12ab80c0767cd2905632932f54b6db5646c7791efeffcc27f02c921c41",
+      "source": "DrugCentral, University of New Mexico"
+    },
+    {
+      "bytes": 511792,
+      "path": "block_e_sources/hgnc.csv.gz",
+      "release": "HGNC complete set, monthly archive of 2026-12-01",
+      "sha256": "beae25332c8d59f782824733826a6e01f05aef352a8ec8afb9bee990de71d529",
+      "source": "HGNC complete set"
+    },
+    {
+      "bytes": 79310,
+      "path": "block_e_sources/medic_drugs.csv.gz",
+      "release": "MeDIC 2.0.0 (made 2026-11-01)",
+      "sha256": "74cec6f20f8b486a6904390b5f77c82c236e322a8856d4e5a6f33d7e3e52289e",
+      "source": "MeDIC, release 2.0.0, as the Monarch Initiative mirrors it"
+    },
+    {
+      "bytes": 244699,
+      "path": "block_e_sources/medic_edges.csv.gz",
+      "release": "MeDIC 2.0.0 (made 2026-11-01)",
+      "sha256": "aa65caee96257db7cab4aaa89da89632ae4fb1bbc2b09d75024a500c74bc3273",
+      "source": "MeDIC, release 2.0.0, as the Monarch Initiative mirrors it"
+    },
+    {
+      "bytes": 292488,
+      "path": "block_e_sources/mondo_terms.csv.gz",
+      "release": "MONDO, releases/2026-12-01",
+      "sha256": "563cc72833b9e2283b2a4af3ddb2c5b02f6cc41f663a4caa7b15d6df82e8d873",
+      "source": "MONDO Disease Ontology, Monarch Initiative"
+    },
+    {
+      "bytes": 76041,
+      "path": "block_e_sources/orphanet_genes.csv.gz",
+      "release": "Orphadata, products 1, 6 and 3_150, made 2026-06-23",
+      "sha256": "f796c17eaa00e30902dbbd4c5e97c99541ec94d0bd704cae1fa0f999a1dd264c",
+      "source": "Orphadata, Orphanet (INSERM)"
+    },
+    {
+      "bytes": 104667,
+      "path": "block_e_sources/orphanet_matches.csv.gz",
+      "release": "Orphadata, products 1, 6 and 3_150, made 2026-06-23",
+      "sha256": "80917d13ccf339825e6837a1a8903ab647045d1668bfa910d467e7a3f3c718d7",
+      "source": "Orphadata, Orphanet (INSERM)"
+    },
+    {
+      "bytes": 2888,
+      "path": "block_e_sources/orphanet_metabolic.csv.gz",
+      "release": "Orphadata, products 1, 6 and 3_150, made 2026-06-23",
+      "sha256": "8df76075e5a620ab3ffb07461f2117d0b7f581ae916cdcbcfecaf7f14289df32",
+      "source": "Orphadata, Orphanet (INSERM)"
+    }
+  ],
+  "steps": {
+    "DrugCentral": {
+      "disease records": 2290,
+      "disease records with a drug that is an entry of the catalogues": 1919,
+      "indication rows": 12231,
+      "of a drug approved by the FDA, the EMA or the PMDA": 11263,
+      "of a drug with no ATC class that treats a symptom, and that is not a salt of one that has": 8456
+    },
+    "MeDIC": {
+      "disease records": 1395,
+      "disease records with a drug that is an entry of the catalogues": 745,
+      "of a disease coded in MONDO or UMLS": 10878,
+      "of a drug that DrugCentral does not class as one that treats a symptom": 3607,
+      "treats edges": 13002,
+      "with the reliability of the pair HIGH and no flag": 4806
+    }
+  },
+  "tables": {
+    "dc_drugs": 5116,
+    "dc_indications": 42515,
+    "hgnc": 45585,
+    "medic_drugs": 4857,
+    "medic_edges": 22745,
+    "mondo": 48787,
+    "orphanet_genes": 8503,
+    "orphanet_matches": 18504,
+    "orphanet_metabolic": 1132
+  },
+  "together": {
+    "disease records with a drug that is an entry of the catalogues": 2664,
+    "kept": 42,
+    "kept, of them an inborn error of metabolism": 6,
+    "left out: more causal genes than the most a disease may have": 11,
+    "left out: the disease holds a gene that is left out": 40,
+    "of them that reach a causal gene": 93
+  },
+  "what_this_is": "The answer list that no earlier version opened, built after the methods were frozen from DrugCentral and MeDIC, for genes that no earlier list and no catalogue of CDG genes names. This file holds counts and the hash of every source, and no pair of a gene and a drug."
+}
