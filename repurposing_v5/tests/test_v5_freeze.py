@@ -137,6 +137,10 @@ def test_a_builder_that_stops_is_recorded_as_the_result_and_the_run_does_not_sco
 
 def test_a_full_run_on_a_stand_in_block_scores_the_registered_models_once(tmp_path, monkeypatch):
     """A stand-in for block D (a slice of the development labels) and for block C (a slice of block B), small draws and two models: the path of the real run."""
+    if not F.scorer.PYTHON.is_file():
+        # A fresh checkout has no environment folder in the package: it is not kept in the repository, and a runner installs the pinned packages into its own interpreter.
+        # The scorer is a frozen file and names that folder, so the test points it at the interpreter that is running the tests, which holds the same pinned packages.
+        monkeypatch.setattr(F.scorer, "PYTHON", Path(sys.executable))
     repo = tiny_repo(tmp_path, monkeypatch)
     record_path, marker = repo / "frozen.json", repo / "marker.json"
     F.write_freeze(record_path, repo, head="abc123")
