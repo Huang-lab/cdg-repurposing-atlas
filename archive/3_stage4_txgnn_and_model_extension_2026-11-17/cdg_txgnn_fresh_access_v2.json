@@ -1,0 +1,54 @@
+{
+  "request": "Fresh relation-specific TxGNN inference for the existing CDG assessment, prioritizing exact SLC35A2 disease mapping",
+  "official_repository": "https://github.com/mims-harvard/TxGNN",
+  "source_revision": "0e0203c3939f7d12da27aaf10e55daaff5424023",
+  "checkpoint_access": [
+    {
+      "official_route": "README_example",
+      "requested_url": "https://drive.google.com/uc?export=download&id=1fxTFkjo2jvmz9k6vesDbCeucQjGRojLj",
+      "checked_at_utc": "2026-11-18T03:24:13.191793+00:00",
+      "http_status": 200,
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://drive.usercontent.google.com/download?id%3D1fxTFkjo2jvmz9k6vesDbCeucQjGRojLj%26export%3Ddownload&followup=https://drive.usercontent.google.com/download?id%3D1fxTFkjo2jvmz9k6vesDbCeucQjGRojLj%26export%3Ddownload&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S1512804780:1794972253563030",
+      "content_type": "text/html; charset=utf-8",
+      "content_length": null,
+      "prefix_sha256": "40460be5fe59a65b088055de62e8b77d57e7970587f6c5116bdc55cdb02441de",
+      "archive_signature": false,
+      "page_title": null,
+      "state": "no_usable_checkpoint_returned"
+    },
+    {
+      "official_route": "reproduction_checkpoints",
+      "requested_url": "https://drive.google.com/uc?export=download&id=1BPHKejmUpERhLTY4negB4e6ZLmoE7dwq",
+      "checked_at_utc": "2026-11-18T03:24:13.613452+00:00",
+      "http_status": 200,
+      "final_url": "https://accounts.google.com/v3/signin/identifier?continue=https://drive.usercontent.google.com/download?id%3D1BPHKejmUpERhLTY4negB4e6ZLmoE7dwq%26export%3Ddownload&followup=https://drive.usercontent.google.com/download?id%3D1BPHKejmUpERhLTY4negB4e6ZLmoE7dwq%26export%3Ddownload&passive=1209600&service=wise&flowName=WebLiteSignIn&flowEntry=ServiceLogin&dsh=S1477503264:1794972253961960",
+      "content_type": "text/html; charset=utf-8",
+      "content_length": null,
+      "prefix_sha256": "9fb0120d0c93937a7a56144f08c337fd0c2b42c1210532d975f58f2a96d92dfa",
+      "archive_signature": false,
+      "page_title": null,
+      "state": "no_usable_checkpoint_returned"
+    }
+  ],
+  "fresh_model_inference_executed": false,
+  "training_executed": false,
+  "saved_lookup_used_as_substitute": false,
+  "previous_deliverables_modified": false,
+  "official_release_check": {
+    "url": "https://api.github.com/repos/mims-harvard/TxGNN/releases",
+    "http_status": 200,
+    "releases": 0,
+    "assets": []
+  },
+  "required_checkpoint_files": [
+    "config.pkl",
+    "model.pt"
+  ],
+  "additional_compatibility_requirements": [
+    "Official checkpoint provenance and intended training/fine-tuning split",
+    "Matching graph release and disease/drug node ordering",
+    "Relation-specific indication and contraindication scoring"
+  ],
+  "blocker": "Both author-linked download endpoints returned Google sign-in HTML, not a model archive. No fresh inference was executed.",
+  "next_required_input": "Author-provided compatible config.pkl and model.pt, or an accessible official checkpoint download with provenance."
+}

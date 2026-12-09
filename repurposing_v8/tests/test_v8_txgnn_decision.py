@@ -1,8 +1,8 @@
 """Whether a trained TxGNN model can be had, and whether the README says what was found.
 
 Nothing is fetched here: no test reaches a network. The script that asks is given a session that is made up, the record it wrote on the day it asked is read as it is, and each figure the README quotes about the model
-is held to the file of the earlier stage that it comes from, so that a figure typed in a sentence cannot drift from the table. The script and the archive live beside the packages and not in this one, so these checks
-are skipped where they are not (a copy of this package on its own).
+is held to the file of the earlier stage that it comes from, so that a figure typed in a sentence cannot drift from the table. The script and three files of the earlier stage live beside the packages and not in this one
+(the repository tracks those three files and no others of that folder, and the last test here holds it to that), so these checks are skipped where they are not (a copy of this package on its own).
 """
 from __future__ import annotations
 
@@ -12,6 +12,7 @@ import importlib.util
 import json
 import os
 import re
+import subprocess
 import sys
 import types
 
@@ -24,6 +25,10 @@ REQUIRED = os.environ.get("CDG_REQUIRE_ARCHIVES") == "1"
 THE_SCRIPT = ARCHIVES / "scripts" / "check_txgnn_access.py"
 THE_RECORD = ARCHIVES / "scripts" / "v8_txgnn_access.json"
 THE_STAGE = ARCHIVES / "archive" / "3_stage4_txgnn_and_model_extension_2026-11-17"
+# The three files of that stage that the checks below read. `.gitignore` hides the rest of the folder and lets these through, so that a checkout has them.
+THE_ACCESS_OF_THE_STAGE = THE_STAGE / "cdg_txgnn_fresh_access_v2.json"
+THE_METRICS = THE_STAGE / "txgnn_cdg_complete_fit_v1" / "evaluation" / "heldout_macro_metrics.csv"
+THE_REPORT = THE_STAGE / "txgnn_cdg_complete_fit_v1" / "report_txgnn_cdg_complete_fit_v1.md"
 pytestmark = pytest.mark.skipif(
     not REQUIRED and not (THE_SCRIPT.is_file() and THE_STAGE.is_dir()),
     reason="the script that asks and the archive of the stage that tried the model live beside the packages and are not here; set CDG_REQUIRE_ARCHIVES=1 in the whole repository to require this check",
@@ -261,7 +266,7 @@ def test_the_record_that_was_made_says_that_neither_link_gives_a_model_and_the_r
 
 
 def test_the_two_files_asked_for_are_the_two_the_earlier_stage_asked_for_and_it_was_given_the_same_answer(script):
-    earlier = json.loads((THE_STAGE / "cdg_txgnn_fresh_access_v2.json").read_text(encoding="utf-8"))
+    earlier = json.loads(THE_ACCESS_OF_THE_STAGE.read_text(encoding="utf-8"))
     record = json.loads(THE_RECORD.read_text(encoding="utf-8"))
     ids = [re.search(r"id=([A-Za-z0-9_-]+)", item["requested_url"]).group(1) for item in earlier["checkpoint_access"]]
     assert sorted(ids) == sorted(d["id"] for d in record["drive_files"])
@@ -273,7 +278,7 @@ def test_the_readme_quotes_what_the_record_and_the_earlier_stage_found(script):
     text = (paths.PACKAGE / "README.md").read_text(encoding="utf-8")
     readme = " ".join(text.split())
     record = json.loads(THE_RECORD.read_text(encoding="utf-8"))
-    earlier = json.loads((THE_STAGE / "cdg_txgnn_fresh_access_v2.json").read_text(encoding="utf-8"))
+    earlier = json.loads(THE_ACCESS_OF_THE_STAGE.read_text(encoding="utf-8"))
 
     def said(day: str) -> str:
         date = datetime.date.fromisoformat(day)
@@ -283,15 +288,34 @@ def test_the_readme_quotes_what_the_record_and_the_earlier_stage_found(script):
     assert f"opened on {said(record['report_of_others']['opened'])}" in readme and f"number {script.REPORT_ISSUE}" in readme and "an open issue" in readme and record["report_of_others"]["state"] == "open"
     title = record["report_of_others"]["title"]
     assert "0.032" in title and "0.437" in title and "mean average precision of 0.032 where the paper reports 0.437" in readme
-    with open(THE_STAGE / "txgnn_cdg_complete_fit_v1" / "evaluation" / "heldout_macro_metrics.csv", newline="", encoding="utf-8") as handle:
+    with open(THE_METRICS, newline="", encoding="utf-8") as handle:
         rows = {(row["relation"], row["method"]): row for row in csv.DictReader(handle)}
     own, chance, common = (rows[("indication", method)] for method in ("TxGNN_seed1", "seeded_random", "train_popularity"))
     assert f"average precision was {float(own['average_precision']):.4f}, against {float(chance['average_precision']):.4f} for a random order and {float(common['average_precision']):.3f} for ranking drugs" in readme
     assert float(own["average_precision"]) < float(chance["average_precision"]) < float(common["average_precision"]), "no better than a random order"
     assert f"above a random drug was {float(own['auroc']):.3f}, where 0.5 is a coin toss" in readme and float(own["auroc"]) < 0.5
     assert float(own["recall20"]) == 0.0 and "none of the known indications in the first twenty places" in readme
-    report = (THE_STAGE / "txgnn_cdg_complete_fit_v1" / "report_txgnn_cdg_complete_fit_v1.md").read_text(encoding="utf-8")
+    report = THE_REPORT.read_text(encoding="utf-8")
     assert "**69 mapped native disease contexts**" in report and "scored for 69 diseases of the CDG catalogue" in readme
     assert "scripts/check_txgnn_access.py" in readme and f"scripts/{THE_RECORD.name}" in readme
     cited = re.findall(r"`(archive/[^`]+)`", text)
     assert len(cited) == 2 and all((ARCHIVES / path).exists() for path in cited), cited
+
+
+def test_a_checkout_has_the_three_files_of_the_earlier_stage_that_these_checks_read():
+    """The folder of the earlier stages is not in the repository, apart from these three files, which `.gitignore` lets through.
+
+    If the line that lets them through were lost, the files would still be on the author's disk and every check above would pass, and the first run anywhere else would fail: that is how the job of this version first failed on GitHub.
+    So this asks git and not the disk: a file that is ignored or never added is not in a checkout.
+    """
+    try:
+        inside = subprocess.run(["git", "rev-parse", "--is-inside-work-tree"], cwd=ARCHIVES, capture_output=True, text=True)
+    except FileNotFoundError:
+        pytest.skip("git is not installed, so it cannot be asked what a checkout holds")
+    if inside.returncode != 0:
+        pytest.skip("this is not a checkout of the repository, so there is nothing for git to say about what is in it")
+    named = [path.relative_to(ARCHIVES).as_posix() for path in (THE_ACCESS_OF_THE_STAGE, THE_METRICS, THE_REPORT)]
+    kept = subprocess.run(["git", "ls-files", "--", *named], cwd=ARCHIVES, capture_output=True, text=True, check=True).stdout.split()
+    assert sorted(kept) == sorted(named), f"not in the repository: {sorted(set(named) - set(kept))}; add a line for each to the end of the archive rules of .gitignore"
+    stray = subprocess.run(["git", "ls-files", "--", "archive"], cwd=ARCHIVES, capture_output=True, text=True, check=True).stdout.split()
+    assert sorted(stray) == sorted(named), f"the repository holds more of the folder of the earlier stages than the three files it is meant to: {sorted(set(stray) - set(named))}"

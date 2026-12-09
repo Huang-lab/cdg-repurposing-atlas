@@ -24,6 +24,20 @@ Nothing in that folder is served any more.
 Open `site_v6/served/index.html` in a browser to read that site offline; `site_v6/served/CDG_progression.html` beside it records how the project changed across versions 3, 4, 5 and 6.
 Nothing in that folder is served any more.
 
+## The folder `archive/`
+
+The folder `archive/` holds the reports, the bundles and the model fits of the stages of the work that came before version 3, and it stays on the author's disk.
+It is not part of the repository, and no package, page or table needs it.
+Three small files of it are the exception, because the tests of version 8 hold what its README says about the graph model (TxGNN) to them:
+
+- `archive/3_stage4_txgnn_and_model_extension_2026-11-17/cdg_txgnn_fresh_access_v2.json`, what that stage was answered when it asked for a trained model;
+- `archive/3_stage4_txgnn_and_model_extension_2026-11-17/txgnn_cdg_complete_fit_v1/report_txgnn_cdg_complete_fit_v1.md`, the report of the fit that stage made itself;
+- `archive/3_stage4_txgnn_and_model_extension_2026-11-17/txgnn_cdg_complete_fit_v1/evaluation/heldout_macro_metrics.csv`, the table of that fit's held-out metrics.
+
+Together they are 18 KB, they hold no raw data and no path of any machine, and `.gitignore` lets them through by name.
+To keep another file of that folder, add a line for it to `.gitignore` and say here why.
+`repurposing_v8/tests/test_v8_txgnn_decision.py` holds these three to being tracked, and holds the repository to no others of the folder.
+
 ## Rules that protect the archives
 
 - Files named by a freeze record are hash-checked and are never edited: `repurposing_v3/benchmark/B_FREEZE.json`, each `repurposing_v3/methods/*/PROTOCOL_FROZEN.json`, `repurposing_v3/shared/SEALED_HASHES.txt`, `repurposing_v4/benchmark/PROTOCOL_FROZEN_V4.json`, `repurposing_v4/shared/SEALED_C_HASHES.txt`, `repurposing_v5/benchmark/PROTOCOL_FROZEN_V5.json`, `repurposing_v5/shared/SEALED_D_HASHES.txt`, and `repurposing_v6/benchmark/PROTOCOL_FROZEN_V6.json`.

@@ -72,6 +72,7 @@ This project's own complete fit of the same model on the same graph (`archive/3_
 Its average precision was 0.0015, against 0.0018 for a random order and 0.085 for ranking drugs by how many diseases they already treat in the training data.
 The chance that it ranked a known indication above a random drug was 0.384, where 0.5 is a coin toss, and it put none of the known indications in the first twenty places.
 It was scored for 69 diseases of the CDG catalogue and for no disease of an answer list, so no rate of known treatments can be counted for it.
+The rest of that folder stays on the author's disk; the repository keeps the three files that this paragraph quotes, so that every figure in it can be checked (`ARCHIVES.md` says which and why).
 A method without a base rate has no place in a release whose point is that every method has one, and the decision is recorded here so that it can be reversed by anyone who can supply a trained model with a stated origin.
 
 The chaperone docking of PMM2 and the proteomics of GLM101 in the first program are not methods of this kind either: each is evidence about particular CDG genes, and neither can be given a base rate across genes.
