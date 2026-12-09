@@ -5,7 +5,7 @@ Every row this package produces is a hypothesis for laboratory evaluation and ne
 
 **In preparation.**
 The package is being built.
-The inputs are in, the five methods carried over from the previous release write what that release wrote, seven methods have been added (target matching, the interaction-based suppressor, network proximity, look-alikes of what an enzyme makes or acts on, genetic rescue in yeast, flies, worms and cells, the scores of the MATRIX model of Every Cure, and drugs that block an enzyme upstream of what a broken enzyme takes up, which version 7 had left out by mistake), one earlier method was not brought back (a graph model, below), and nothing has been frozen or scored.
+The inputs are in, the five methods carried over from the previous release write what that release wrote, eight methods have been added (target matching, the interaction-based suppressor, network proximity, look-alikes of what an enzyme makes or acts on, genetic rescue in yeast, flies, worms and cells, the scores of the MATRIX model of Every Cure, drugs that block an enzyme upstream of what a broken enzyme takes up, which version 7 had left out by mistake, and treatments borrowed from genes whose diseases look alike in the clinic), one earlier method was not brought back (a graph model, below), and nothing has been frozen or scored.
 `python3 -I repurposing_v8/run.py status` says what each stage does and whether it has been built.
 
 ## What version 8 is for
@@ -75,8 +75,17 @@ tests/          the checks
 
 `scripts/vendor_v8_inputs.py`, at the root of the repository, is the one piece of code that touches both the previous release and this one; it is what put `inputs/` there, and `--check` proves each copy is still the file it came from.
 `scripts/fetch_v8_inputs.py` is the script that fetched what version 7 did not hold: the structure keys of PubChem, which the look-alike method compares compounds by, the table of which gene rescues which in yeast, flies, worms and cells, which the genetic-rescue method reads (made from two files of the Alliance of Genome Resources, whose addresses and hashes it records, since the two are too large to keep), and the three tables of what the MATRIX model of Every Cure says about which drug goes with which disease, which the MATRIX method reads (made from the ten shards of its public scores, its two lists, a table of Monarch and a table of ChEBI, each pinned by a commit or a release, a size and a hash, since together they are 3.75 GB);
+It also fetched the two tables of the Human Phenotype Ontology that the phenotype-neighbours method reads (which clinical features are recorded for the diseases of each gene, and the features, with what each is a kind of, how many genes show it and its weight), made from two files of release v2026-09-01, each pinned by a size and a hash and too large to keep.
 `--check` says whether the files are the ones recorded in `scripts/v8_fetched_inputs.json`.
 `tests/test_v8_faithful_port.py` runs the carried methods again and shows that they write what the previous release wrote, byte for byte.
+
+## What this package uses of the work of others
+
+This package uses the Human Phenotype Ontology (release v2026-09-01).
+Find out more at http://www.human-phenotype-ontology.org.
+The HPO is free to use if the Human Phenotype Ontology Consortium is acknowledged and cited, the release is shown wherever its files are displayed, and neither the content of the files nor the relations in them is altered (https://hpo.jax.org/app/license).
+The tables made of it keep the identifiers, names and parents of the features as released, hold a part of the release (the branch of phenotypic abnormalities, the genes of this package), and add counts and weights in columns of their own.
+To cite it: Gargano MA et al. The Human Phenotype Ontology in 2024: phenotypes around the world. Nucleic Acids Res. 2024;52(D1):D1333-D1346. doi:10.1093/nar/gkad1005.
 
 ## Earlier versions
 

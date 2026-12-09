@@ -163,9 +163,20 @@ def test_a_reason_removed_for_a_gene_that_has_no_such_rule_is_not_removed(made_u
 
 def test_on_the_real_pipeline_the_sugar_that_raises_the_donor_is_not_removed_for_a_look_alike_of_lactose():
     """B4GALT1 uses the donor UDP-galactose, so galactose raises it. The look-alike method also finds galactose alike to lactose, which the model says B4GALT1 makes, and the register removes that reason
-    (lactose is not what is missing). Version 8's first run had it remove the donor's reason for galactose with it, because the two sentences were read as one."""
-    found = {(n.candidate.method, n.shown) for n in nominate.nominate("B4GALT1") if library.items(n.candidate.track)[n.candidate.item].name.lower() == "galactose"}
-    assert ("donor", True) in found and ("lookalike", False) in found, found
+    (lactose is not what is missing). Version 8's first run had it remove the donor's reason for galactose with it, because the two sentences were read as one.
+
+    The two methods on their own show the donor's lead and remove the look-alike's. With every method the same lead is credited to the phenotype method, because galactose is established for two genes whose diseases look
+    like B4GALT1-CDG in the clinic and that is a grade more direct than the second of the donor (`candidates.merge` settles it by the grades and not by which method is newer); the donor's reason is kept beside it,
+    and the one reason that is removed is still the look-alike's."""
+    def galactose(methods=None):
+        return [n for n in nominate.nominate("B4GALT1", methods=methods) if library.items(n.candidate.track)[n.candidate.item].name.lower() == "galactose"]
+
+    alone = {(n.candidate.method, n.shown) for n in galactose([engines.donor, engines.lookalike])}
+    assert ("donor", True) in alone and ("lookalike", False) in alone, alone
+    every = galactose()
+    shown = [n.candidate for n in every if n.shown]
+    assert len(shown) == 1 and any(name.startswith("donor/") for name in (shown[0].bin, *shown[0].also_by)), "the lead is shown, and the donor's reason is one of its reasons"
+    assert [n.candidate.method for n in every if not n.shown] == ["lookalike"], "the reason that is removed is the look-alike's and no other"
 
 
 def test_a_thing_that_can_be_eaten_is_offered_once():
@@ -206,7 +217,7 @@ def test_what_the_five_carried_methods_say_about_the_cdg_genes_is_what_version_7
     assert set(found["shown_by_bin"]) == CARRIED_BINS
 
 
-ADDED_BINS = {"lookalike/L1", "lookalike/L2", "lookalike/L3", "matrix/X1", "matrix/X2", "matrix/X3", "proximity/N1", "proximity/N2", "rescue/G2", "rescue/G3", "upstream/U1", "upstream/U2", "upstream/U3"}
+ADDED_BINS = {"lookalike/L1", "lookalike/L2", "lookalike/L3", "matrix/X1", "matrix/X2", "matrix/X3", "phenotype/F1", "phenotype/F2", "proximity/N1", "proximity/N2", "rescue/G2", "rescue/G3", "upstream/U1", "upstream/U2", "upstream/U3"}
 
 
 def test_what_every_method_says_about_the_cdg_genes_is_what_was_measured():
@@ -215,23 +226,30 @@ def test_what_every_method_says_about_the_cdg_genes_is_what_was_measured():
     (the one lead for the fourth is removed by the register: a drug withdrawn from the market). The look-alike method reaches 111 and shows leads for 108, which is most of what the added methods add.
     The genetic-rescue method reaches 14 and shows leads for 12: all the leads of the other two are chemotherapy, which the register removes, and the leads it shows are the last two of its three grades,
     because a first grade needs a finding about one or two human genes and a drug that acts the way the experiment needs, and none of the 198 has both.
-    The MATRIX method reaches 183 genes and shows leads for all of them, which is most of what the added methods add (4,118 of the 5,192 leads that only they propose): it does not reason from the gene, it reads
+    The MATRIX method reaches 183 genes and shows leads for all of them, which is most of what the added methods add (4,098 of the 6,237 leads that only they propose): it does not reason from the gene, it reads
     what a model of drugs and diseases says about the diseases the gene causes, so it has something to say wherever Monarch links the gene to a disease that MATRIX scores. Its first grade, the drugs that stand out
-    for a disease and not for every disease, is the smallest (313 leads); the grade of the drugs that MATRIX puts first for a great many diseases is the second largest (1,783).
+    for a disease and not for every disease, is the smallest (313 leads); the grade of the drugs that MATRIX puts first for a great many diseases is the second largest (1,762).
+    The phenotype method reaches 184 genes and shows leads for all of them: a gene needs a clinical feature recorded in the Human Phenotype Ontology and, among the five genes of other disease groups whose features are
+    closest, one that has something established. 105 leads are credited to it in its first grade (two or more other diseases lend the item) and 1,036 in its second (one does).
+    72 of the 1,141 are leads that a carried method proposes too and that the rule of `candidates.merge` credits to the phenotype method, which is how the genes of borrowed, donor and supply that have a lead credited
+    to them come to be fewer than for the carried methods alone (95, 27 and 142 where those were 103, 28 and 145); no lead is lost by it, and the rest are 1,045 leads that no other method proposes.
     The method that lowers a supply makes 58 leads for 18 of the genes, and the register removes 17 of them (nine of chemotherapy, three that block the making of glucosylceramide for a gene that puts sugars on
     proteins, three that would deepen the very block, two of a drug withdrawn from the market), which leaves nothing for three of the genes (B4GALT1, CAD and TREX1) and shows 41 leads for the other 15.
     39 are credited to it (6, 20 and 13 in its three grades); the other two are leads that a method of a more direct grade proposes too.
-    The total is 14,753 and was 14,776 before the matching of drug items to nutrient items was corrected, which is 23 fewer, and all of them are leads of the MATRIX method. A lead is one gene, one item and one method,
+    The total is 15,798. Without the phenotype method it is 14,753, which was 14,776 before the matching of drug items to nutrient items was corrected, which is 23 fewer, and all of them are leads of the MATRIX method. A lead is one gene, one item and one method,
     so entries that were one nutrient item under the old matching and are not now, or the other way round, change the count, and the method keeps the strongest thirty leads of a grade for a gene, so a lead at the edge
     of those thirty moves with them. It lost 31 leads and gained 8. The leads on the sulfates of testosterone and of dehydroepiandrosterone (18, and one on testosterone) are on the two nutrients themselves now, where the method
     proposed them already; the calcium items no longer become `calcium citrate` (6) and nine sodium salts no longer become `sodium succinate hexahydrate` (4); the sodium salts are leads of their own again (7 gained);
     and three leads at the edge of the strongest thirty moved (two lost, one gained). The other methods show as many leads as before, 21 of them on another item (`test_v8_faithful_port.py` holds what else changed)."""
     found = nominate.summary(cdg_genes())
     assert found["genes"] == 198
-    assert (found["genes_with_a_lead"], found["leads_shown"]) == (198, 14753), found
-    assert found["genes_per_method"] == {"borrowed": 103, "bypass": 10, "donor": 28, "lookalike": 108, "matrix": 183, "proximity": 3, "rescue": 12, "supply": 145, "transcription": 146, "upstream": 15}, found["genes_per_method"]
+    assert (found["genes_with_a_lead"], found["leads_shown"]) == (198, 15798), found
+    assert found["genes_per_method"] == {"borrowed": 95, "bypass": 10, "donor": 27, "lookalike": 108, "matrix": 183, "phenotype": 184, "proximity": 3, "rescue": 12, "supply": 142, "transcription": 146, "upstream": 15}, found["genes_per_method"]
     assert set(found["shown_by_bin"]) == CARRIED_BINS | ADDED_BINS
-    assert {name: found["shown_by_bin"][name] for name in ("matrix/X1", "matrix/X2", "matrix/X3")} == {"matrix/X1": 313, "matrix/X2": 2098, "matrix/X3": 1783}
+    assert {name: found["shown_by_bin"][name] for name in ("matrix/X1", "matrix/X2", "matrix/X3")} == {"matrix/X1": 313, "matrix/X2": 2098, "matrix/X3": 1762}
+    assert {name: found["shown_by_bin"][name] for name in ("phenotype/F1", "phenotype/F2")} == {"phenotype/F1": 105, "phenotype/F2": 1036}
+    without = nominate.summary(cdg_genes(), methods=[module for module in nominate.METHODS if module.METHOD != "phenotype"])
+    assert without["leads_shown"] == 14753 and found["leads_shown"] - without["leads_shown"] == 1045, "the phenotype method adds 1,045 leads that no other method proposes"
     assert {name: found["shown_by_bin"][name] for name in ("upstream/U1", "upstream/U2", "upstream/U3")} == {"upstream/U1": 6, "upstream/U2": 20, "upstream/U3": 13}
 
 
@@ -239,8 +257,9 @@ def test_the_methods_added_take_nothing_away_from_the_cdg_genes_and_only_add():
     """No lead that the five carried methods showed is lost, and every other lead is one that only the added methods propose. Where an added method and a carried one propose the same lead it is credited to the more direct
     of the two (which the grades decide, and not which method is newer), so a few move to the added method; they are still shown, with both reasons, and each method is still measured on everything it proposed.
 
-    82 of the 9,561 are credited to a method added since: 76 to the MATRIX method (a lead that supply or the raising of a gene proposes and that MATRIX puts first for one of the gene's diseases, in a grade that is more
-    direct than theirs), 4 to the look-alike method and 2 to the method that lowers a supply. (The figure of 80 that an earlier version of this note gave was the 76 and the 4 of the look-alike method, all put to MATRIX.)
+    153 of the 9,561 are credited to a method added since: 75 to the MATRIX method (a lead that supply or the raising of a gene proposes and that MATRIX puts first for one of the gene's diseases, in a grade that is more
+    direct than theirs), 72 to the phenotype method (a lead that a carried method proposes and that the genes whose diseases look alike in the clinic lend as well, where the grade of the phenotype method is the more direct:
+    15 in its first grade and 57 in its second), 4 to the look-alike method and 2 to the method that lowers a supply.
     That is the rule of `candidates.merge` for every method, and it was checked, and chosen to be kept, that it is not applied differently to a method that reads a model's score and not a mechanism: the lead is still
     shown with the reason of the method of mechanism beside it, and the benchmark counts that method's figures on it all the same (`benchmark/measure.py`). The numbers are asserted so that a change to them is seen."""
     carried, everything, credited = set(), set(), {}
@@ -251,16 +270,16 @@ def test_the_methods_added_take_nothing_away_from_the_cdg_genes_and_only_add():
                 everything.add((gene, n.candidate.track, n.candidate.item))
                 credited[(gene, n.candidate.track, n.candidate.item)] = n.candidate.bin
     assert len(carried) == 9561 and carried <= everything, f"{len(carried - everything)} leads the carried methods showed are gone"
-    assert len(everything - carried) == 5192 and {credited[lead] for lead in everything - carried} <= ADDED_BINS
+    assert len(everything - carried) == 6237 and {credited[lead] for lead in everything - carried} <= ADDED_BINS
     moved = [credited[lead].split("/")[0] for lead in carried if credited[lead] in ADDED_BINS]
-    assert {method: moved.count(method) for method in sorted(set(moved))} == {"lookalike": 4, "matrix": 76, "upstream": 2}, "a method added since proposes some leads that a carried method proposes too, and where its grade is the more direct it is credited"
+    assert {method: moved.count(method) for method in sorted(set(moved))} == {"lookalike": 4, "matrix": 75, "phenotype": 72, "upstream": 2}, "a method added since proposes some leads that a carried method proposes too, and where its grade is the more direct it is credited"
 
 
 def test_the_weakest_method_still_produces_most_of_what_is_proposed():
     """Stated as a measured fact rather than left for a reader to discover.
 
     Raising the amount of a gene in a cancer cell line is the method with no measured record. It proposes more than nine of every ten leads that the five carried methods show for the CDG genes,
-    and still more than half (six in ten) with the methods version 8 added, which show 5,192 more, 4,118 of them from the MATRIX method. Nothing here hides that or deletes it; what the public tables do
+    and still more than half (56 in 100) with the methods version 8 added, which show 6,237 more, 4,098 of them credited to the MATRIX method and 1,069 to the phenotype method. Nothing here hides that or deletes it; what the public tables do
     with it is a matter of caps and of showing the track record beside every lead.
     """
     def share(found: dict) -> float:

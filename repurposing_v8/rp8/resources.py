@@ -25,6 +25,7 @@ PUBCHEM = "PubChem"
 ALLIANCE = "Alliance of Genome Resources"
 MATRIX = "Every Cure MATRIX"
 MONARCH = "Monarch"
+HPO = "Human Phenotype Ontology"
 
 IN_THE_INPUTS = {
     CHEMBL: "ChEMBL",
@@ -40,6 +41,7 @@ IN_THE_INPUTS = {
     ALLIANCE: "Alliance of Genome Resources, genetic interactions and orthology",
     MATRIX: "Every Cure MATRIX scores, drug list and disease list",
     MONARCH: "Monarch Initiative knowledge graph, causal gene-disease associations",
+    HPO: "Human Phenotype Ontology, genes to phenotype annotations and the ontology",
 }
 
 # Where the entries of the two candidate catalogues came from. These are not inputs of any one method, because every method chooses its leads from the same two catalogues,

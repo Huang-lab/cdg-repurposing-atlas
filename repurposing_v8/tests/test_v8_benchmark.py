@@ -441,8 +441,11 @@ def test_every_method_declares_where_its_inputs_come_from_and_what_it_was_learne
 
 
 def test_the_methods_that_read_answers_say_so_and_the_others_do_not():
+    """Two methods read the answers of a list: the one that borrows what is established for a gene that acts alike, and the one that borrows it from genes whose diseases look alike in the clinic.
+    The benchmark asks the same question of a method as the path that blanks the held-out disease group does (`nominate.reads_the_answers`), so the two cannot come apart."""
     reading = {module.METHOD for module in nominate.METHODS if {resources.THE_DEVELOPMENT_LIST, resources.BLOCK_B} & set(module.INPUT_RESOURCES)}
-    assert reading == {"borrowed"}
+    assert reading == {"borrowed", "phenotype"}
+    assert reading == {module.METHOD for module in nominate.METHODS if nominate.reads_the_answers(module)}
 
 
 def test_the_published_cdg_records_become_a_key_tiered_by_how_many_diseases_use_the_same_item(toy):
@@ -892,12 +895,15 @@ def test_the_development_report_says_what_the_list_is_and_flags_the_method_that_
     assert found["family"] == "development" and found["status"] == "used to build the methods" and "none of it is blind" in found["says"]
     for track in (DRUG, NUTRIENT):
         flags = found["tracks"][track]["ancestry"]
-        assert [flag["resource"] for flag in flags["borrowed"]] == [resources.THE_DEVELOPMENT_LIST] and flags["borrowed"][0]["reads_the_list_itself"]
+        reading = {module.METHOD for module in nominate.METHODS if nominate.reads_the_answers(module)}
+        assert reading == {"borrowed", "phenotype"}
+        for name in sorted(reading):
+            assert [flag["resource"] for flag in flags[name]] == [resources.THE_DEVELOPMENT_LIST] and flags[name][0]["reads_the_list_itself"], f"{name} reads the answers of the list and the report says so"
         reads_chembl = {module.METHOD for module in nominate.METHODS if resources.CHEMBL in module.INPUT_RESOURCES}
         assert reads_chembl == {"target", "suppressor", "proximity", "rescue", "upstream"}, "the five methods that read the drug records of ChEMBL, and no other"
         reads_regulatory = {module.METHOD for module in nominate.METHODS if set(resources.REGULATORY_INDICATIONS) & set(module.INPUT_RESOURCES)}
         assert reads_regulatory == {"matrix"}, "the one model that someone else trained, which says one of its training sets is taken from regulatory authorities"
-        for name in sorted(set(flags) - {"borrowed"}):
+        for name in sorted(set(flags) - reading):
             seen = [flag["resource"] for flag in flags[name]]
             if name in reads_regulatory:
                 # Ten of the 147 drug answers of the list were taken from FDA labels, which the model says it was trained on, so on that track it carries the flag; no nutrient answer was.

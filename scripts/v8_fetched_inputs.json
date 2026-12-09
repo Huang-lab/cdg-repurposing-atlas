@@ -680,5 +680,97 @@
       "retrieved": "2026-12-08",
       "source": "Every Cure MATRIX scores, drug list and disease list"
     }
+  },
+  {
+    "bytes": 825709,
+    "kind": "fetched",
+    "origin": {
+      "answered": 256589,
+      "asked_for": 333983,
+      "checks": {
+        "annotation rows read": 333983,
+        "genes the file names that are not in this package": 45,
+        "genes with a feature in the table": 5225,
+        "of them for a gene that is not in this package": 3333,
+        "of them to a term outside the branch of phenotypic abnormalities": 16984,
+        "of them to an obsolete term": 0,
+        "of them used": 313666,
+        "pairs of a gene and a term": 256589,
+        "terms of the branch": 19177,
+        "terms of the branch that no gene is annotated to": 7359
+      },
+      "licence": "the licence of the HPO (https://hpo.jax.org/app/license, read on 8 December 2026): its files are free to use if the Human Phenotype Ontology Consortium is acknowledged and cited, the release is shown wherever its files are displayed, and neither the content of the files nor the relations in them is altered; the identifiers, names and parents of the terms are kept as released, the tables hold a part of the release (the branch of phenotypic abnormalities, the genes of this package), and the counts and weights are this script's own, in columns of their own",
+      "read": [
+        {
+          "bytes": 10863613,
+          "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
+          "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo"
+        },
+        {
+          "bytes": 20821704,
+          "sha256": "507a17bff9c49e6329fbd88b1f91734fa7e9fdea5c06304044c0892eb6ab248c",
+          "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_phenotype.txt"
+        }
+      ],
+      "release": "Human Phenotype Ontology, release v2026-09-01 (ontology data version hp/releases/2026-09-01)",
+      "retrieved": "2026-12-08",
+      "script": "scripts/fetch_v8_inputs.py",
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_phenotype.txt"
+    },
+    "path": "networks/phenotype_gene_terms.csv.gz",
+    "role": "which clinical features (terms of the Human Phenotype Ontology) are recorded for the diseases of each gene, once each, so that the phenotype-neighbours method can say how alike two genes are",
+    "sha256": "c145eefdca0567237f787259923abf5641a08da31654fd6abe9972b674c5ba3d",
+    "upstream": {
+      "record": "scripts/fetch_v8_inputs.py",
+      "release": "Human Phenotype Ontology, release v2026-09-01 (ontology data version hp/releases/2026-09-01)",
+      "retrieved": "2026-12-08",
+      "source": "Human Phenotype Ontology, genes to phenotype annotations and the ontology"
+    }
+  },
+  {
+    "bytes": 210912,
+    "kind": "fetched",
+    "origin": {
+      "answered": 11818,
+      "asked_for": 19177,
+      "checks": {
+        "annotation rows read": 333983,
+        "genes the file names that are not in this package": 45,
+        "genes with a feature in the table": 5225,
+        "of them for a gene that is not in this package": 3333,
+        "of them to a term outside the branch of phenotypic abnormalities": 16984,
+        "of them to an obsolete term": 0,
+        "of them used": 313666,
+        "pairs of a gene and a term": 256589,
+        "terms of the branch": 19177,
+        "terms of the branch that no gene is annotated to": 7359
+      },
+      "licence": "the licence of the HPO (https://hpo.jax.org/app/license, read on 8 December 2026): its files are free to use if the Human Phenotype Ontology Consortium is acknowledged and cited, the release is shown wherever its files are displayed, and neither the content of the files nor the relations in them is altered; the identifiers, names and parents of the terms are kept as released, the tables hold a part of the release (the branch of phenotypic abnormalities, the genes of this package), and the counts and weights are this script's own, in columns of their own",
+      "read": [
+        {
+          "bytes": 10863613,
+          "sha256": "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22",
+          "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/hp.obo"
+        },
+        {
+          "bytes": 20821704,
+          "sha256": "507a17bff9c49e6329fbd88b1f91734fa7e9fdea5c06304044c0892eb6ab248c",
+          "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_phenotype.txt"
+        }
+      ],
+      "release": "Human Phenotype Ontology, release v2026-09-01 (ontology data version hp/releases/2026-09-01)",
+      "retrieved": "2026-12-08",
+      "script": "scripts/fetch_v8_inputs.py",
+      "url": "https://github.com/obophenotype/human-phenotype-ontology/releases/download/v2026-09-01/genes_to_phenotype.txt"
+    },
+    "path": "networks/phenotype_terms.csv.gz",
+    "role": "the clinical features of the Human Phenotype Ontology that some gene is annotated to, with the features each is a kind of, how many genes show it and its weight, so that two genes are alike to the degree that they share the features that few genes have",
+    "sha256": "c96b880f754c301a28a4ecc54dc8601c2b20a3424d9337a138d657fbb348160e",
+    "upstream": {
+      "record": "scripts/fetch_v8_inputs.py",
+      "release": "Human Phenotype Ontology, release v2026-09-01 (ontology data version hp/releases/2026-09-01)",
+      "retrieved": "2026-12-08",
+      "source": "Human Phenotype Ontology, genes to phenotype annotations and the ontology"
+    }
   }
 ]

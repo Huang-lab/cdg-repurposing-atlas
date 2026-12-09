@@ -22,10 +22,9 @@ from __future__ import annotations
 from collections import defaultdict
 from functools import reduce
 
-from . import library, rules
+from . import library, resources, rules
 from .candidates import Candidate, Nomination, merge
 from . import engines
-from .engines import borrowed
 
 # Every method, and the five of version 7 that version 8 carried over unchanged. A test that has to show the carried methods say what they said there asks for the second and for nothing else,
 # because a method added since can propose a lead that a carried one proposed too, and a lead that is shared is credited to the more direct of the two.
@@ -46,15 +45,24 @@ def _to_one_track(candidate: Candidate) -> Candidate:
     return Candidate(**{**candidate.__dict__, "track": track, "item": key})
 
 
+# The lists of answers that a method may read. A method that names one of them among its inputs reads the answers, and is the kind that has to be told what it is allowed to have seen.
+THE_LISTS_A_METHOD_MAY_READ = (resources.THE_DEVELOPMENT_LIST, resources.BLOCK_B)
+
+
+def reads_the_answers(module) -> bool:
+    """Whether a method reads the answers of a list, which it says itself by naming the list among its inputs. The benchmark says the same of it beside every figure of that list (`benchmark/ancestry.py`)."""
+    return bool(set(THE_LISTS_A_METHOD_MAY_READ) & set(module.INPUT_RESOURCES))
+
+
 def reasons_for(gene: str, established=None, methods=None) -> dict[tuple[str, str, str], list[Candidate]]:
     """What every method has to say about one gene, by lead, with each method's reason kept apart: the leads in the order they were first proposed, the reasons of a lead in the order of the methods.
 
-    `established` is for the benchmark: it says what the one method that reads the answer keys is allowed to have seen, so a disease group can be held out.
+    `established` is for the benchmark: it says what the methods that read the answer keys are allowed to have seen, so a disease group can be held out.
     Left out, every method sees what a release sees. `methods` is for a test that needs only some of the methods; left out, it is all of them.
     """
     found: dict[tuple[str, str, str], list[Candidate]] = {}
     for module in (METHODS if methods is None else methods):
-        extra = {"established": established} if established is not None and module is borrowed else {}
+        extra = {"established": established} if established is not None and reads_the_answers(module) else {}
         for candidate in module.for_gene(gene, **extra):
             candidate = _to_one_track(candidate)
             found.setdefault((candidate.gene, candidate.track, candidate.item), []).append(candidate)

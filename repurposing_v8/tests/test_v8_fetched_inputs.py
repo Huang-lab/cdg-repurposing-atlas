@@ -6,17 +6,22 @@ since the keys were fetched shows up here and not as a gap in the look-alikes. T
 lines of its two files, each rule on the line that tests it.
 The MATRIX step is tested the same way: its places, the reading of its shards, the claims of Monarch and the routes from a drug to a catalogue entry on rows that are made up, the fetch of a large file (asked for
 again from where it stopped, and not read unless it is the file the address is known to give), and one whole run on made-up files whose tables were worked out by hand; then the pins, the records and the tables held here.
+The phenotype step is tested the same way: the reading of an ontology and of its annotations on a few made-up terms and genes, each rule on the line that tests it, one whole run on made-up files whose tables were worked out by hand,
+and then the pins, the records and the tables held here, which are recounted by a second reading that shares no code with the script.
 The tables of the answer list built after the freeze have a file of tests of their own, which reads a dump of PostgreSQL that it writes itself.
 The script lives beside the packages and not in this one, so these checks are skipped where it is not (a copy of this package on its own).
 """
 from __future__ import annotations
 
+import collections
 import csv
 import gzip
 import importlib.util
 import io
 import json
+import math
 import os
+import random
 import re
 import shutil
 import sys
@@ -136,11 +141,12 @@ def test_the_records_say_what_was_fetched_from_where_and_how_much_came_back(scri
     orphadata = ("https://www.orphadata.com/data/xml/", "Orphadata, Orphanet (INSERM)")
     mondo = ("https://github.com/monarch-initiative/mondo/releases/", "MONDO Disease Ontology, Monarch Initiative")
     hgnc = ("https://storage.googleapis.com/public-download-files/hgnc/", "HGNC complete set")
+    hpo = ("https://github.com/obophenotype/human-phenotype-ontology/releases/", "Human Phenotype Ontology, genes to phenotype annotations and the ontology")
     in_the_folder_of_the_tables_of_the_answer_list = {f"{script.BLOCK_E_DIR}/{name}": where for name, where in {
         "drugcentral_indications.csv.gz": drugcentral, "drugcentral_drugs.csv.gz": drugcentral, "medic_edges.csv.gz": medic, "medic_drugs.csv.gz": medic, "MEDIC_NOTICE.md": medic,
         "orphanet_genes.csv.gz": orphadata, "orphanet_matches.csv.gz": orphadata, "orphanet_metabolic.csv.gz": orphadata, "mondo_terms.csv.gz": mondo, "hgnc.csv.gz": hgnc}.items()}
     from_where = {script.CATALOGUE_FILE: pubchem, script.METABOLITE_FILE: pubchem, script.RESCUE_FILE: alliance, script.MATRIX_GENE_DISEASE_FILE: monarch,
-                  script.MATRIX_DRUG_FILE: everycure, script.MATRIX_SCORE_FILE: everycure, **in_the_folder_of_the_tables_of_the_answer_list}
+                  script.MATRIX_DRUG_FILE: everycure, script.MATRIX_SCORE_FILE: everycure, script.HPO_GENE_TERMS_FILE: hpo, script.HPO_TERMS_FILE: hpo, **in_the_folder_of_the_tables_of_the_answer_list}
     records = {entry["path"]: entry for entry in script.read_records()}
     assert sorted(records) == sorted(from_where), "every file the script writes is recorded, and nothing else is"
     for path, entry in records.items():
@@ -169,7 +175,7 @@ def test_the_record_of_a_derived_table_names_the_files_of_the_source_it_was_made
 def folders_of_its_own(script, tmp_path, monkeypatch):
     """The fetched files, their records and the manifest of the inputs, copied where a test may change them, and the script pointed there."""
     inputs = tmp_path / "inputs"
-    for name in (script.CATALOGUE_FILE, script.METABOLITE_FILE, script.RESCUE_FILE, *script.THE_FILES["matrix"]):
+    for name in (script.CATALOGUE_FILE, script.METABOLITE_FILE, script.RESCUE_FILE, *script.THE_FILES["matrix"], *script.THE_FILES["phenotype"]):
         (inputs / name).parent.mkdir(parents=True, exist_ok=True)
         shutil.copy(paths.INPUTS / name, inputs / name)
     shutil.copy(paths.INPUTS_MANIFEST, inputs / "INPUTS_MANIFEST.json")
@@ -180,7 +186,8 @@ def folders_of_its_own(script, tmp_path, monkeypatch):
     return inputs
 
 
-@pytest.mark.parametrize("what, name", [("structures", "structure keys"), ("rescue", "genetic rescue table"), ("matrix", "MATRIX tables"), ("block_e", "tables of the answer list built after the freeze")])
+@pytest.mark.parametrize("what, name", [("structures", "structure keys"), ("rescue", "genetic rescue table"), ("matrix", "MATRIX tables"), ("block_e", "tables of the answer list built after the freeze"),
+                                        ("phenotype", "phenotype tables")])
 def test_the_check_passes_on_the_files_this_package_holds(script, capsys, what, name):
     assert script.check(what) == 0
     assert f"the fetched {name} are the files recorded" in capsys.readouterr().out
@@ -1250,3 +1257,436 @@ def test_the_figures_the_script_quotes_of_matrix_are_the_ones_of_its_records_and
     sizes = [size for _url, size, _sha in script.MATRIX_SOURCES.values()]
     assert f"({round(sum(script.MATRIX_SOURCES[name][1] for name in script.SHARD_NAMES) / 1e9, 2)} GB)" in doc and f"({round(sum(sizes) / 1e9, 2)} GB together)" in doc
     assert "matrix --work FOLDER" in script.__doc__ and "matrix --check" in script.__doc__
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# The phenotype tables: the reading of an ontology and its annotations, a whole run on made-up files, and the tables held here, recounted
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+TOY_ONTOLOGY = """format-version: 1.2
+data-version: hp/releases/2026-09-01
+ontology: hp
+
+[Term]
+id: HP:0000001
+name: All
+
+[Term]
+id: HP:0000118
+name: Phenotypic abnormality
+is_a: HP:0000001 ! All
+
+[Term]
+id: HP:0000005
+name: Mode of inheritance
+is_a: HP:0000001 ! All
+
+[Term]
+id: HP:0000007
+name: Autosomal recessive inheritance
+is_a: HP:0000005 ! Mode of inheritance
+
+[Term]
+id: HP:0000707
+name: Abnormality of the nervous system
+is_a: HP:0000118 ! Phenotypic abnormality
+
+[Term]
+id: HP:0001250
+name: Seizure
+is_a: HP:0000707 {source="HPO:probinson"} ! Abnormality of the nervous system
+
+[Term]
+id: HP:0001263
+name: Global developmental delay
+is_a: HP:0000707 ! Abnormality of the nervous system
+is_obsolete: false
+
+[Term]
+id: HP:0001939
+name: Abnormality of metabolism/homeostasis
+is_a: HP:0000118 ! Phenotypic abnormality
+
+[Term]
+id: HP:0001943
+name: Hypoglycemia
+is_a: HP:0001939 ! Abnormality of metabolism/homeostasis
+is_a: HP:0000005 ! Mode of inheritance
+
+[Term]
+id: HP:0002000
+name: Abnormality of the skeletal system, general
+is_a: HP:0000118 ! Phenotypic abnormality
+
+[Term]
+id: HP:0009999
+name: Obsolete something
+is_obsolete: true
+is_a: HP:0000118 ! Phenotypic abnormality
+
+[Typedef]
+id: part_of
+name: part of
+"""
+ANNOTATION_COLUMNS = ("ncbi_gene_id", "gene_symbol", "hpo_id", "hpo_name", "frequency", "disease_id")
+
+
+def annotations_of(*rows: tuple[str, ...]) -> str:
+    return "".join("\t".join(row) + "\n" for row in (ANNOTATION_COLUMNS, *rows))
+
+
+# Eight rows. PMM2 has seizures from two diseases and an inheritance, MPI two features, PGM1 one, XIST is not a gene of this package, and one row names an obsolete term.
+TOY_ROWS = (
+    ("5373", "PMM2", "HP:0001250", "Seizure", "-", "OMIM:212065"),
+    ("5373", "PMM2", "HP:0001250", "Seizure", "1/2", "ORPHA:79318"),
+    ("5373", "PMM2", "HP:0000007", "Autosomal recessive inheritance", "-", "OMIM:212065"),
+    ("4351", "MPI", "HP:0001943", "Hypoglycemia", "-", "OMIM:602579"),
+    ("4351", "MPI", "HP:0001263", "Global developmental delay", "-", "OMIM:602579"),
+    ("5236", "PGM1", "HP:0001943", "Hypoglycemia", "-", "OMIM:614921"),
+    ("7503", "XIST", "HP:0001250", "Seizure", "-", "OMIM:000000"),
+    ("5373", "PMM2", "HP:0009999", "Obsolete something", "-", "OMIM:212065"),
+)
+TOY_ANNOTATIONS = annotations_of(*TOY_ROWS)
+# Worked out by hand. Three genes show a feature, so a term that one of them shows is weighed ln(3) and one that two show ln(3/2), in whole millionths: 1,098,612 and 405,465.
+# The root of the branch is not a term, the branch of inheritance is not read, the obsolete term is not read, the second parent of Hypoglycemia (inheritance) is not a parent in the branch,
+# and the skeletal system, which no gene is annotated to, is not in the table.
+PAIRS_BY_HAND = [["MPI", "HP:0001263"], ["MPI", "HP:0001943"], ["PGM1", "HP:0001943"], ["PMM2", "HP:0001250"]]
+TERMS_BY_HAND = [
+    ["HP:0000707", "Abnormality of the nervous system", "", "2", "405465"],
+    ["HP:0001250", "Seizure", "HP:0000707", "1", "1098612"],
+    ["HP:0001263", "Global developmental delay", "HP:0000707", "1", "1098612"],
+    ["HP:0001939", "Abnormality of metabolism/homeostasis", "", "2", "405465"],
+    ["HP:0001943", "Hypoglycemia", "HP:0001939", "2", "405465"],
+]
+COUNTED_BY_HAND = {
+    "annotation rows read": 8, "of them to an obsolete term": 1, "of them to a term outside the branch of phenotypic abnormalities": 1, "of them for a gene that is not in this package": 1,
+    "of them used": 5, "pairs of a gene and a term": 4, "genes with a feature in the table": 3, "genes the file names that are not in this package": 1,
+    "terms of the branch": 6, "terms of the branch that no gene is annotated to": 1,
+}
+
+
+def read_toy(script, annotations: str = TOY_ANNOTATIONS, ontology: str = TOY_ONTOLOGY, symbols=THE_UNIVERSE):
+    names, parent_ids, obsolete, _version = script.read_ontology(io.StringIO(ontology))
+    return script.phenotype_tables(names, parent_ids, obsolete, io.StringIO(annotations), frozenset(symbols))
+
+
+def test_an_ontology_is_read_as_terms_with_their_names_parents_and_obsolete_marks_and_the_header_says_the_release(script):
+    names, parent_ids, obsolete, version = script.read_ontology(io.StringIO(TOY_ONTOLOGY))
+    assert version == "hp/releases/2026-09-01"
+    assert names["HP:0001250"] == "Seizure" and "part_of" not in names and len(names) == 11, "a stanza that is not a term is not read"
+    assert parent_ids["HP:0001250"] == ("HP:0000707",), "a modifier in braces and the comment after the exclamation mark are not read: the first word of the line is the parent"
+    assert parent_ids["HP:0001943"] == ("HP:0001939", "HP:0000005") and parent_ids["HP:0000001"] == (), "every parent is kept, in the order the file gives them, and a term with none has none"
+    assert obsolete == {"HP:0009999"}
+    assert script.read_ontology(io.StringIO("[Term]\nid: HP:0000001\nname: All\n"))[3] == "", "a file that does not say which release it is says nothing"
+    assert script.read_ontology(io.StringIO("[Term]\nid: HP:0000001\nname: All\ndata-version: hp/releases/2020-01-01\n"))[3] == "", "only the header says the release, and not a line of a term"
+
+
+@pytest.mark.parametrize("text, says", [
+    ("[Term]\nid: GO:0000001\nname: x\n", "'GO:0000001'"),
+    ("[Term]\nid: HP:0000001\nname: All\nis_a: GO:0000001 ! x\n", "'GO:0000001'"),
+    ("[Term]\nid: HP:0000001\nname: All\nis_a: \n", "''"),
+    ("[Term]\nid: HP:12345\nname: x\n", "'HP:12345'"),
+    ("[Term]\nid: HP:00012345\nname: x\n", "'HP:00012345'"),
+    ("[Term]\nid: HP:0000001x\nname: x\n", "'HP:0000001x'"),
+    ("[Term]\nid: HP:0000001\nname: All\nis_a: HP:0000118x ! x\n", "'HP:0000118x'"),
+])
+def test_a_term_or_a_parent_that_is_not_one_of_the_ontologys_stops_the_run_and_nothing_is_read(script, text, says):
+    with pytest.raises(SystemExit) as stopped:
+        script.read_ontology(io.StringIO(text))
+    assert says in str(stopped.value) and "nothing was read" in str(stopped.value)
+
+
+def test_the_tables_hold_the_branch_of_phenotypic_abnormalities_and_the_genes_of_the_package_and_were_worked_out_by_hand(script):
+    pairs, terms, counted = read_toy(script)
+    assert pairs == PAIRS_BY_HAND, "the inheritance of PMM2, the obsolete term and XIST are not here, and the seizures of PMM2 from two diseases are one pair"
+    assert terms == TERMS_BY_HAND
+    assert counted == COUNTED_BY_HAND and list(counted) == list(script.HPO_COUNTED), "what is counted, in the order it is said"
+    assert not any(row[0] == script.PHENOTYPIC_ABNORMALITY for row in terms), "the root of the branch is not a feature"
+    assert "HP:0000005" not in {parent for row in terms for parent in row[2].split(";")}, "a parent outside the branch is not a parent"
+
+
+def test_every_row_that_was_read_is_counted_in_one_of_four_places(script):
+    _pairs, _terms, counted = read_toy(script)
+    assert counted["annotation rows read"] == len(TOY_ROWS)
+    assert (counted["of them to an obsolete term"] + counted["of them to a term outside the branch of phenotypic abnormalities"] + counted["of them for a gene that is not in this package"]
+            + counted["of them used"]) == counted["annotation rows read"]
+    _pairs, _terms, none = read_toy(script, symbols=())
+    assert none["of them used"] == 0 and none["of them for a gene that is not in this package"] == 6 and none["genes the file names that are not in this package"] == 4 and none["genes with a feature in the table"] == 0
+    assert read_toy(script, symbols=())[:2] == ([], []), "no gene of the package, no table, and no logarithm of nothing"
+
+
+def test_a_gene_is_counted_once_for_a_term_however_many_of_the_terms_below_it_it_is_annotated_to(script):
+    """PGM1 has seizures and developmental delay, both kinds of an abnormality of the nervous system, which three genes now show, so it is the whole population and the term says nothing: its weight is nothing."""
+    more = annotations_of(*TOY_ROWS, ("5236", "PGM1", "HP:0001250", "Seizure", "-", "OMIM:614921"), ("5236", "PGM1", "HP:0001263", "Global developmental delay", "-", "OMIM:614921"))
+    _pairs, terms, _counted = read_toy(script, annotations=more)
+    by_term = {row[0]: row for row in terms}
+    assert by_term["HP:0000707"][3:] == ["3", "0"], "three genes of three, counted once each, and the logarithm of one is nothing"
+    assert by_term["HP:0001250"][3:] == ["2", "405465"] and by_term["HP:0001263"][3:] == ["2", "405465"]
+
+
+def test_a_term_that_no_gene_is_annotated_to_is_not_in_the_table_and_is_counted(script):
+    _pairs, terms, counted = read_toy(script)
+    assert "HP:0002000" not in {row[0] for row in terms} and counted["terms of the branch that no gene is annotated to"] == 1 and counted["terms of the branch"] == 6
+
+
+def test_a_name_with_a_comma_is_written_and_read_back_as_it_is(script):
+    more = annotations_of(*TOY_ROWS, ("4351", "MPI", "HP:0002000", "Abnormality of the skeletal system, general", "-", "OMIM:602579"))
+    _pairs, terms, _counted = read_toy(script, annotations=more)
+    written = script.table(script.HPO_TERMS_HEADER, terms)
+    read_back = list(csv.reader(io.StringIO(gzip.decompress(written).decode("utf-8"))))
+    assert ["HP:0002000", "Abnormality of the skeletal system, general", "", "1", "1098612"] in read_back
+
+
+def test_the_tables_are_the_same_whatever_the_order_of_the_annotations(script):
+    shuffled = list(TOY_ROWS)
+    random.Random(7).shuffle(shuffled)
+    assert shuffled != list(TOY_ROWS)
+    assert read_toy(script, annotations=annotations_of(*shuffled)) == read_toy(script)
+
+
+def test_an_annotation_to_a_term_the_ontology_does_not_hold_stops_the_run_because_the_two_files_are_not_of_one_release(script):
+    with pytest.raises(SystemExit) as stopped:
+        read_toy(script, annotations=annotations_of(*TOY_ROWS, ("4351", "MPI", "HP:0000999", "Something", "-", "OMIM:602579")))
+    assert "HP:0000999" in str(stopped.value) and "not of one release" not in str(stopped.value) and "one release" in str(stopped.value) and "nothing was read" in str(stopped.value)
+
+
+@pytest.mark.parametrize("annotations, says", [
+    ("gene\tterm\n5373\tPMM2\n", "the columns are ['gene', 'term']"),
+    ("", "the columns are ['']"),
+    (annotations_of(("5373", "PMM2", "HP:0001250", "Seizure", "-")), "a line has 5 columns and the file has 6"),
+])
+def test_a_header_that_is_not_the_one_read_and_a_line_with_the_wrong_number_of_columns_stop_the_run(script, annotations, says):
+    with pytest.raises(SystemExit) as stopped:
+        read_toy(script, annotations=annotations)
+    assert says in str(stopped.value) and "nothing was read" in str(stopped.value)
+
+
+def test_a_blank_line_is_not_an_annotation(script):
+    assert read_toy(script, annotations=TOY_ANNOTATIONS + "\n\n") == read_toy(script)
+
+
+def test_a_space_at_the_end_of_a_line_is_not_part_of_what_it_says(script):
+    names, parent_ids, _obsolete, version = script.read_ontology(io.StringIO("data-version: hp/releases/2026-09-01 \n\n[Term]\nid: HP:0000118 \nname: Phenotypic abnormality \nis_a: HP:0000001 \n"))
+    assert version == "hp/releases/2026-09-01" and names == {"HP:0000118": "Phenotypic abnormality"} and parent_ids == {"HP:0000118": ("HP:0000001",)}
+
+
+def test_a_stanza_of_a_term_that_has_no_identifier_changes_nothing_of_the_term_before_it(script):
+    text = "[Term]\nid: HP:0000118\nname: Phenotypic abnormality\n\n[Term]\nname: Nobody\nis_a: HP:0000001\nis_obsolete: true\n\n[Typedef]\nname: part of\n"
+    names, parent_ids, obsolete, _version = script.read_ontology(io.StringIO(text))
+    assert names == {"HP:0000118": "Phenotypic abnormality"} and parent_ids == {"HP:0000118": ()} and obsolete == frozenset()
+
+
+def test_a_loop_through_the_root_does_not_make_the_root_a_feature_of_its_own_branch(script):
+    looped = TOY_ONTOLOGY.replace("name: Phenotypic abnormality\nis_a: HP:0000001 ! All\n", "name: Phenotypic abnormality\nis_a: HP:0000001 ! All\nis_a: HP:0000707 ! Abnormality of the nervous system\n")
+    assert looped != TOY_ONTOLOGY
+    _pairs, terms, _counted = read_toy(script, ontology=looped)
+    assert script.PHENOTYPIC_ABNORMALITY not in {row[0] for row in terms} | {parent for row in terms for parent in row[2].split(";")}
+
+
+def test_a_weight_is_rounded_to_the_nearest_millionth_and_not_cut(script):
+    """Five genes show a feature, so a feature that one gene shows is weighed ln(5) = 1.6094379..., which is 1,609,438 millionths and not 1,609,437; two genes, ln(2.5) = 0.9162907..., 916,291; three, ln(5/3) = 0.5108256..., 510,826."""
+    rows = [("1", "G1", "HP:0001250", "Seizure", "-", "OMIM:1"), ("2", "G2", "HP:0001263", "Global developmental delay", "-", "OMIM:2"), ("3", "G3", "HP:0001943", "Hypoglycemia", "-", "OMIM:3"),
+            ("4", "G4", "HP:0001943", "Hypoglycemia", "-", "OMIM:4"), ("5", "G5", "HP:0001943", "Hypoglycemia", "-", "OMIM:5")]
+    _pairs, terms, _counted = read_toy(script, annotations=annotations_of(*rows), symbols={"G1", "G2", "G3", "G4", "G5"})
+    assert {row[0]: row[3:] for row in terms} == {"HP:0001250": ["1", "1609438"], "HP:0001263": ["1", "1609438"], "HP:0000707": ["2", "916291"], "HP:0001943": ["3", "510826"], "HP:0001939": ["3", "510826"]}
+
+
+def test_the_parents_of_a_term_are_written_in_order_and_only_those_in_the_branch(script):
+    both = TOY_ONTOLOGY.replace("[Term]\nid: HP:0002000\n", "[Term]\nid: HP:0002001\nname: Both\nis_a: HP:0001939 ! b\nis_a: HP:0000707 ! a\nis_a: HP:0000005 ! outside\n\n[Term]\nid: HP:0002000\n")
+    _pairs, terms, _counted = read_toy(script, ontology=both, annotations=annotations_of(*TOY_ROWS, ("5236", "PGM1", "HP:0002001", "Both", "-", "OMIM:614921")))
+    assert [row[2] for row in terms if row[0] == "HP:0002001"] == ["HP:0000707;HP:0001939"], "in the order of the identifiers, and the parent in the branch of inheritance is not one"
+
+
+def test_a_loop_in_an_ontology_ends_and_does_not_run_for_ever(script):
+    above = script.ancestors_of({"A": ("B",), "B": ("A",), "C": ("A",)})
+    assert above("C") == {"A", "B"} and above("A") <= {"A", "B"}
+    assert script.ancestors_of({"A": (), "B": ("A",), "C": ("A", "B")})("C") == {"A", "B"}, "the terms above a term, whatever the number of steps, once each"
+
+
+def made_up_phenotype(script, inputs: Path, tmp_path: Path, monkeypatch, ontology: str = TOY_ONTOLOGY, annotations: str = TOY_ANNOTATIONS, tamper: dict | None = None):
+    """The script pointed at the folders of a test, with the two files of the HPO made up as above and a session that gives each of them once (`tamper` gives other bytes for a file than the ones its hash is of)."""
+    monkeypatch.setattr(script.time, "sleep", lambda _seconds: None)
+    (inputs / "library").mkdir(exist_ok=True)
+    (inputs / "library" / "gene_universe.csv").write_text("hgnc_symbol\n" + "\n".join(sorted(THE_UNIVERSE)) + "\n", encoding="utf-8")
+    files = {script.HPO_ONTOLOGY: ontology.encode("utf-8"), script.HPO_ANNOTATIONS: annotations.encode("utf-8")}
+    urls = {name: f"https://made.up/hpo/{name}" for name in files}
+    sources = {name: (urls[name], len(files[name]), script.sha256_bytes(files[name])) for name in files}
+    monkeypatch.setattr(script, "HPO_SOURCES", sources)
+    served = {**files, **(tamper or {})}
+    session = Files({urls[name]: [Download(200, served[name])] for name in files})
+    monkeypatch.setitem(sys.modules, "requests", types.SimpleNamespace(Session=lambda: session))
+    return types.SimpleNamespace(session=session, urls=urls, files=files, work=tmp_path / "work", sources=sources)
+
+
+@pytest.fixture
+def a_phenotype_run(script, folders_of_its_own, tmp_path, monkeypatch):
+    return made_up_phenotype(script, folders_of_its_own, tmp_path, monkeypatch)
+
+
+def test_the_two_files_are_fetched_once_kept_in_the_work_folder_and_the_two_tables_and_their_records_are_written(script, a_phenotype_run, capsys):
+    run = a_phenotype_run
+    assert script.phenotype(run.work) == 0
+    assert run.session.asked == [run.urls[script.HPO_ONTOLOGY], run.urls[script.HPO_ANNOTATIONS]], "each file was asked for once, the ontology first"
+    assert run.session.headers["User-Agent"] == script.CLIENT and "@" not in script.CLIENT
+    assert sorted(path.name for path in run.work.iterdir()) == sorted(run.sources), "both files are kept in the work folder, and no half-fetched file is left"
+    assert rows_of(script.INPUTS / script.HPO_GENE_TERMS_FILE) == [script.HPO_GENE_TERMS_HEADER, *PAIRS_BY_HAND]
+    assert rows_of(script.INPUTS / script.HPO_TERMS_FILE) == [script.HPO_TERMS_HEADER, *TERMS_BY_HAND]
+    records = {entry["path"]: entry for entry in script.read_records()}
+    for path in script.THE_FILES["phenotype"]:
+        data = (script.INPUTS / path).read_bytes()
+        record = records[path]
+        assert (record["bytes"], record["sha256"], record["kind"]) == (len(data), script.sha256_bytes(data), "fetched")
+        assert record["origin"]["read"] == [{"url": run.sources[name][0], "bytes": run.sources[name][1], "sha256": run.sources[name][2]} for name in (script.HPO_ONTOLOGY, script.HPO_ANNOTATIONS)]
+        assert record["origin"]["release"] == script.HPO_RELEASE == record["upstream"]["release"] and record["upstream"]["source"] == script.HPO_SOURCE_NAME
+        assert record["origin"]["licence"] == script.HPO_LICENCE and record["origin"]["checks"] == COUNTED_BY_HAND
+    pairs, terms = (records[path]["origin"] for path in script.THE_FILES["phenotype"])
+    assert (pairs["asked_for"], pairs["answered"]) == (8, 4), "the rows read, and the pairs they made"
+    assert (terms["asked_for"], terms["answered"]) == (6, 5), "the terms of the branch, and the terms that some gene shows"
+    said = capsys.readouterr().out
+    assert "read 8 annotations; 5 are of a term of the branch of phenotypic abnormalities and a gene of this package, which make 4 pairs of 3 genes and 5 terms" in said
+    assert "annotation rows read: 8; of them to an obsolete term: 1" in said and "terms of the branch that no gene is annotated to: 1" in said, "what was counted is said in the output of the run as well"
+    assert {entry["path"] for entry in script.read_records()} >= {script.CATALOGUE_FILE, script.METABOLITE_FILE, script.RESCUE_FILE}, "the records of the other files are kept"
+
+
+def test_a_second_phenotype_run_uses_the_files_it_already_has_and_writes_the_same_bytes(script, a_phenotype_run):
+    run = a_phenotype_run
+    script.phenotype(run.work)
+    first = {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["phenotype"]}
+    asked = list(run.session.asked)
+    script.phenotype(run.work)
+    assert run.session.asked == asked, "nothing is fetched again"
+    assert {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["phenotype"]} == first
+
+
+def test_the_manifest_of_the_inputs_disagrees_after_a_phenotype_run_until_it_is_vendored_again(script, a_phenotype_run, capsys):
+    script.phenotype(a_phenotype_run.work)
+    capsys.readouterr()
+    assert script.check("phenotype") == 1
+    out = capsys.readouterr().out
+    assert "does not agree" in out and "vendor_v8_inputs.py" in out
+
+
+def test_a_file_that_is_not_the_one_the_release_gives_stops_the_run_before_it_is_read_and_is_not_kept(script, folders_of_its_own, tmp_path, monkeypatch):
+    run = made_up_phenotype(script, folders_of_its_own, tmp_path, monkeypatch, tamper={"genes_to_phenotype.txt": b"another file, of the same name"})
+    before = {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["phenotype"]}
+    with pytest.raises(SystemExit) as stopped:
+        script.phenotype(run.work)
+    message = str(stopped.value)
+    assert run.urls[script.HPO_ANNOTATIONS] in message and "is known to give" in message and "nothing was read" in message
+    assert not (run.work / script.HPO_ANNOTATIONS).exists(), "what came was not kept"
+    assert {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["phenotype"]} == before, "the tables were not touched"
+
+
+@pytest.mark.parametrize("header, says", [("data-version: hp/releases/2026-08-01\n", "says it is hp/releases/2026-08-01"), ("ontology: hp\n", "says it is nothing")])
+def test_an_ontology_that_says_it_is_another_release_than_the_one_pinned_stops_the_run(script, folders_of_its_own, tmp_path, monkeypatch, header, says):
+    """The hash decides which file it is. What the file says of itself is the second check, and the record keeps the release it asked for."""
+    other = TOY_ONTOLOGY.replace("data-version: hp/releases/2026-09-01\n", header)
+    run = made_up_phenotype(script, folders_of_its_own, tmp_path, monkeypatch, ontology=other)
+    before = {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["phenotype"]}
+    with pytest.raises(SystemExit) as stopped:
+        script.phenotype(run.work)
+    assert says in str(stopped.value) and f"is {script.HPO_DATA_VERSION}" in str(stopped.value) and "nothing was read" in str(stopped.value)
+    assert {path: (script.INPUTS / path).read_bytes() for path in script.THE_FILES["phenotype"]} == before, "the tables were not touched"
+
+
+def test_a_phenotype_run_needs_a_work_folder_outside_the_repository_and_the_command_line_reaches_it(script, a_phenotype_run, monkeypatch):
+    with pytest.raises(SystemExit) as stopped:
+        script.main(["phenotype"])
+    assert stopped.value.code == 2
+    assert script.main(["phenotype", "--work", str(a_phenotype_run.work)]) == 0 and sorted(path.name for path in a_phenotype_run.work.iterdir()) == sorted(a_phenotype_run.sources)
+
+
+def test_every_file_of_the_phenotype_tables_is_pinned_by_a_release_and_by_a_size_and_a_hash(script):
+    sources = script.HPO_SOURCES
+    assert set(sources) == {script.HPO_ONTOLOGY, script.HPO_ANNOTATIONS}
+    assert all(url == f"https://github.com/obophenotype/human-phenotype-ontology/releases/download/{script.HPO_TAG}/{name}" and size > 0 and re.fullmatch(r"[0-9a-f]{64}", sha)
+               for name, (url, size, sha) in sources.items())
+    assert len({sha for _url, _size, sha in sources.values()}) == 2 and "/latest/" not in "".join(url for url, _size, _sha in sources.values()), "a release, and not the latest"
+    assert re.fullmatch(r"v\d{4}-\d{2}-\d{2}", script.HPO_TAG) and script.HPO_DATA_VERSION == f"hp/releases/{script.HPO_TAG[1:]}"
+    assert script.HPO_TAG in script.HPO_RELEASE and script.HPO_DATA_VERSION in script.HPO_RELEASE
+
+
+def test_each_record_of_a_phenotype_table_names_the_two_files_it_was_made_from_by_address_size_and_hash_and_they_are_the_files_the_script_pins(script):
+    records = {entry["path"]: entry for entry in script.read_records()}
+    names = (script.HPO_ONTOLOGY, script.HPO_ANNOTATIONS)
+    for path in script.THE_FILES["phenotype"]:
+        origin = records[path]["origin"]
+        assert [item["url"] for item in origin["read"]] == [script.HPO_SOURCES[name][0] for name in names], path
+        assert all((item["bytes"], item["sha256"]) == tuple(script.HPO_SOURCES[name][1:]) for item, name in zip(origin["read"], names)), path
+        assert origin["release"] == script.HPO_RELEASE and origin["url"] == script.HPO_SOURCES[script.HPO_ANNOTATIONS][0] and origin["retrieved"][:2] == "20"
+        assert records[path]["upstream"]["source"] == script.HPO_SOURCE_NAME
+
+
+def test_the_record_says_under_what_licence_the_tables_are_kept_and_what_the_conditions_of_it_are(script):
+    licence = " ".join(script.HPO_LICENCE.split())
+    for words in ("https://hpo.jax.org/app/license", "acknowledged and cited", "the release is shown wherever its files are displayed", "neither the content of the files nor the relations in them is altered",
+                  "kept as released", "a part of the release"):
+        assert words in licence, words
+    assert all(entry["origin"]["licence"] == script.HPO_LICENCE for entry in script.read_records() if entry["path"] in script.THE_FILES["phenotype"])
+
+
+def test_the_name_the_script_gives_the_source_of_the_phenotype_tables_is_the_name_of_the_package(script):
+    from rp8 import resources
+
+    assert script.HPO_SOURCE_NAME == resources.IN_THE_INPUTS[resources.HPO]
+
+
+def test_the_counts_of_the_phenotype_records_agree_with_one_another_and_with_the_tables_that_were_written(script):
+    records = {entry["path"]: entry for entry in script.read_records()}
+    pairs, terms = (records[path]["origin"] for path in script.THE_FILES["phenotype"])
+    pair_rows, term_rows = (rows_of(paths.INPUTS / path)[1:] for path in script.THE_FILES["phenotype"])
+    assert pairs["checks"] == terms["checks"] and list(pairs["checks"]) == sorted(script.HPO_COUNTED), "one reading made both tables, and the record keeps its counts in the order of the keys"
+    counted = pairs["checks"]
+    assert len(pair_rows) == pairs["answered"] == counted["pairs of a gene and a term"] and len(term_rows) == terms["answered"]
+    assert pairs["asked_for"] == counted["annotation rows read"] and terms["asked_for"] == counted["terms of the branch"]
+    assert counted["terms of the branch"] - counted["terms of the branch that no gene is annotated to"] == len(term_rows)
+    assert len({gene for gene, _term in pair_rows}) == counted["genes with a feature in the table"]
+    assert (counted["of them to an obsolete term"] + counted["of them to a term outside the branch of phenotypic abnormalities"] + counted["of them for a gene that is not in this package"]
+            + counted["of them used"]) == counted["annotation rows read"], "every annotation that was read is in one of the four"
+    assert counted["of them used"] >= counted["pairs of a gene and a term"], "the same pair is given by more than one disease"
+
+
+def test_the_phenotype_tables_that_were_fetched_are_recounted_by_a_second_reading_that_shares_no_code_with_the_script(script):
+    """The tables say, for each term, how many genes show it or a term below it, and its weight. Nothing here calls the script's own propagation: the parents the table lists are walked again."""
+    pairs, terms = (rows_of(paths.INPUTS / path) for path in script.THE_FILES["phenotype"])
+    assert pairs[0] == script.HPO_GENE_TERMS_HEADER and terms[0] == script.HPO_TERMS_HEADER
+    pairs, terms = pairs[1:], terms[1:]
+    universe = script.universe_symbols()
+    assert pairs == sorted(pairs) and len({tuple(pair) for pair in pairs}) == len(pairs) and all(gene in universe for gene, _term in pairs), "in order, once each, and genes of this package"
+    assert [row[0] for row in terms] == sorted(row[0] for row in terms) and len({row[0] for row in terms}) == len(terms)
+    parent_ids = {row[0]: [parent for parent in row[2].split(";") if parent] for row in terms}
+    assert all(re.fullmatch(r"HP:\d{7}", term) for term in parent_ids) and "HP:0000118" not in parent_ids, "the root of the branch is not a term of it"
+    assert all(set(found) <= set(parent_ids) for found in parent_ids.values()), "every parent of a term is a term of the table, because a gene that shows a term shows what it is a kind of"
+    assert all(list(found) == sorted(found) for found in parent_ids.values())
+
+    def above(term: str) -> set[str]:
+        seen, queue = set(), list(parent_ids[term])
+        while queue:
+            parent = queue.pop()
+            if parent not in seen:
+                seen.add(parent)
+                queue.extend(parent_ids[parent])
+        return seen
+
+    genes_of: dict[str, set[str]] = collections.defaultdict(set)
+    for gene, term in pairs:
+        assert term in parent_ids, f"{term} is the term of a pair and is not in the table of terms"
+        for each in {term} | above(term):
+            genes_of[each].add(gene)
+    population = len({gene for gene, _term in pairs})
+    assert set(genes_of) == set(parent_ids), "every term of the table is shown by some gene, and every term that some gene shows is in the table"
+    for term, _name, _parents, genes, weight in terms:
+        assert len(genes_of[term]) == int(genes) >= 1, term
+        exact = 1_000_000 * math.log(population / int(genes))
+        assert int(weight) == round(exact), term
+        assert abs(exact % 1 - 0.5) > 1e-6, f"{term}: a weight this near a rounding boundary could come out differently on another machine"
+
+
+def test_the_figures_the_script_quotes_of_the_phenotype_tables_are_the_ones_of_its_records(script):
+    records = {entry["path"]: entry for entry in script.read_records()}
+    pairs, terms = (records[path]["origin"] for path in script.THE_FILES["phenotype"])
+    doc = " ".join(script.__doc__.split())
+    quoted = [f"({pairs['asked_for']:,} rows)", f"({terms['asked_for']:,} terms)", f"the {pairs['checks']['genes the file names that are not in this package']} genes the file names that the package does not have",
+              f"({pairs['answered']:,} pairs of {pairs['checks']['genes with a feature in the table']:,} genes)", f"annotated to ({terms['answered']:,})"]
+    assert all(figure in doc for figure in quoted), [figure for figure in quoted if figure not in doc]
+    assert "phenotype --work FOLDER" in script.__doc__ and "phenotype --check" in script.__doc__ and script.HPO_TAG in script.__doc__

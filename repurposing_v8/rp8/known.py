@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """What is already established for a gene, and which disease group a gene belongs to.
 
-Two methods need this and nothing else does: the one that borrows a treatment from a disease close by, and the benchmark.
+Three readers need this and nothing else does: the two methods that borrow a treatment, from a disease close by in the biology (`borrowed`) and from one whose clinical features look alike (`phenotype`), and the benchmark.
 It is kept apart from both so that a reader can see, in one place, exactly what the package treats as a known answer and where each one came from.
 
 Three sources, and the difference between them matters:

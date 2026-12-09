@@ -49,15 +49,29 @@ every term of MONDO that is not obsolete with the identifiers it cites and the g
 is left out belong to the builder and were frozen with the methods; none of them is applied here. The large files are kept in a work folder and not in the repository, each is pinned by its size and its hash, and a file that is not exactly that one
 stops the run and is not read: the files of Orphadata are the ones the service holds now and are not versioned, so a newer release stops the run too. The notice that MeDIC asks to be shipped with its data is kept beside the tables.
 
+**phenotype**: what the Human Phenotype Ontology says of the clinical features of the diseases of each gene, for the phenotype-neighbours method. The HPO is a vocabulary of the signs and symptoms of disease (a seizure,
+an enlarged liver, low blood sugar), arranged so that each term is a kind of a broader one, and its annotation file says, for every gene, which features the diseases of that gene are recorded with. Two files of one release (v2026-09-01)
+are read: the ontology and the annotations (333,983 rows). **Only the branch of phenotypic abnormalities is kept**, below its root (19,177 terms): the other branches say how a disease is inherited, when it begins, how it runs and
+how often a feature is seen, and none of them is a clinical feature. **Only the genes of this package are kept**: the 45 genes the file names that the package does not have are RNA genes, loci and symbols that have since been retired.
+Two tables are written and neither says anything about treatment: the pairs of a gene and a term as the annotations give them (256,589 pairs of 5,225 genes), each once however many diseases of the gene give it, and the terms of the branch
+that some gene is annotated to (11,818), with their names, the terms they are a kind of (within the branch), how many genes are annotated to the term or to a term below it, and the weight of the term: the natural logarithm of how many
+times rarer than the whole population of genes the term is, in millionths and rounded to a whole number, so that everything that is compared afterwards is whole numbers and the same on every machine. **Frequency is not read**: a feature that the annotation
+says is rare in a disease is a feature of the gene. How alike two genes are is for the method to say, and nothing is chosen here. The two files are kept in a work folder and not in the repository; each is pinned by its size and its hash
+(the release, which is a tag, and not the file that is the latest), and a file that is not exactly that one stops the run and is not read. The licence of the HPO asks that the Consortium is acknowledged and cited, that the release is shown
+wherever its files are displayed, and that neither the content of the files nor the relations in them is altered: the identifiers, names and parents of the terms are kept as the release gives them, the tables hold a part of the release and say so,
+and the counts and the weights are this script's own and are columns of their own (`licence` of the record).
+
 usage, from the repository root:
     python3 -I scripts/fetch_v8_inputs.py structures                fetch, write the two files and their records
     python3 -I scripts/fetch_v8_inputs.py rescue --work FOLDER      fetch the two Alliance files into FOLDER, write the table and its record
     python3 -I scripts/fetch_v8_inputs.py matrix --work FOLDER      fetch the files of MATRIX, Monarch and ChEBI into FOLDER, write the three tables and their records
     python3 -I scripts/fetch_v8_inputs.py block_e --work FOLDER     fetch the files of DrugCentral, MeDIC, Orphadata, MONDO and HGNC into FOLDER, write the nine tables, the notice of MeDIC and their records
+    python3 -I scripts/fetch_v8_inputs.py phenotype --work FOLDER   fetch the ontology and the annotations of the HPO into FOLDER, write the two tables and their records
     python3 -I scripts/fetch_v8_inputs.py structures --check        write nothing; say whether the files are the ones recorded
     python3 -I scripts/fetch_v8_inputs.py rescue --check
     python3 -I scripts/fetch_v8_inputs.py matrix --check
     python3 -I scripts/fetch_v8_inputs.py block_e --check
+    python3 -I scripts/fetch_v8_inputs.py phenotype --check
 """
 from __future__ import annotations
 
@@ -69,12 +83,14 @@ import gzip
 import hashlib
 import io
 import json
+import math
 import re
 import sys
 import time
 import unicodedata
 import xml.etree.ElementTree as ET
 from collections import defaultdict
+from collections.abc import Iterable
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -176,8 +192,39 @@ SCORES_COUNTED = ("rows read", "rows with no Every Cure drug", "rows of a drug o
                   "rows of an Every Cure drug marked as a known positive or a known negative", "rows that share a score with another row of the same disease", "rows that share a score with another row of the same drug")
 MONARCH_COUNTED = ("rows read", "rows that say a gene causes a disease", "of them for a gene of this package", "genes of the file that are not in this package",
                    "pairs of a gene and a disease", "of them for a disease with no list of drugs")
-THE_FILES = {"structures": (CATALOGUE_FILE, METABOLITE_FILE), "rescue": (RESCUE_FILE,), "matrix": (MATRIX_GENE_DISEASE_FILE, MATRIX_DRUG_FILE, MATRIX_SCORE_FILE)}
-THE_NAMES = {"structures": "structure keys", "rescue": "genetic rescue table", "matrix": "MATRIX tables", "block_e": "tables of the answer list built after the freeze"}
+# The Human Phenotype Ontology, for the phenotype-neighbours method. The release is a tag, and each of its two files is pinned by the size and the hash that the release states for it.
+HPO_TAG = "v2026-09-01"
+HPO_URL = f"https://github.com/obophenotype/human-phenotype-ontology/releases/download/{HPO_TAG}"
+HPO_DATA_VERSION = "hp/releases/2026-09-01"     # what the ontology says of itself in its header
+HPO_RELEASE = f"Human Phenotype Ontology, release {HPO_TAG} (ontology data version {HPO_DATA_VERSION})"
+HPO_ONTOLOGY, HPO_ANNOTATIONS = "hp.obo", "genes_to_phenotype.txt"
+HPO_SOURCES = {
+    HPO_ONTOLOGY: (f"{HPO_URL}/{HPO_ONTOLOGY}", 10863613, "93dace952fcb3ec4728818857f6ba76bc2d5312f4d83266519b8694b8e798f22"),
+    HPO_ANNOTATIONS: (f"{HPO_URL}/{HPO_ANNOTATIONS}", 20821704, "507a17bff9c49e6329fbd88b1f91734fa7e9fdea5c06304044c0892eb6ab248c"),
+}
+# What the manifest of the inputs calls the source, which `rp8.resources` names the same way (a test holds the two together).
+HPO_SOURCE_NAME = "Human Phenotype Ontology, genes to phenotype annotations and the ontology"
+HPO_GENE_TERMS_FILE = "networks/phenotype_gene_terms.csv.gz"
+HPO_TERMS_FILE = "networks/phenotype_terms.csv.gz"
+HPO_GENE_TERMS_HEADER = ["gene", "term"]
+HPO_TERMS_HEADER = ["term", "name", "parents", "genes", "weight"]
+HPO_ANNOTATION_HEADER = ["ncbi_gene_id", "gene_symbol", "hpo_id", "hpo_name", "frequency", "disease_id"]
+# The branch of the ontology that holds the clinical features of a disease. Its other branches say how a disease is inherited, when it begins, how it runs and how often a feature is seen.
+PHENOTYPIC_ABNORMALITY = "HP:0000118"
+HPO_TERM = re.compile(r"HP:\d{7}")
+# A weight is a whole number of millionths: the natural logarithm of how many times rarer than the whole population of genes a term is.
+WEIGHT_UNIT = 1_000_000
+HPO_LICENCE = (
+    "the licence of the HPO (https://hpo.jax.org/app/license, read on 8 December 2026): its files are free to use if the Human Phenotype Ontology Consortium is acknowledged and cited, the release is shown wherever its files "
+    "are displayed, and neither the content of the files nor the relations in them is altered; the identifiers, names and parents of the terms are kept as released, the tables hold a part of the release (the branch of "
+    "phenotypic abnormalities, the genes of this package), and the counts and weights are this script's own, in columns of their own"
+)
+# What the reading of the annotations counts, in the order it is said.
+HPO_COUNTED = ("annotation rows read", "of them to an obsolete term", "of them to a term outside the branch of phenotypic abnormalities", "of them for a gene that is not in this package", "of them used",
+               "pairs of a gene and a term", "genes with a feature in the table", "genes the file names that are not in this package", "terms of the branch", "terms of the branch that no gene is annotated to")
+THE_FILES = {"structures": (CATALOGUE_FILE, METABOLITE_FILE), "rescue": (RESCUE_FILE,), "matrix": (MATRIX_GENE_DISEASE_FILE, MATRIX_DRUG_FILE, MATRIX_SCORE_FILE),
+             "phenotype": (HPO_GENE_TERMS_FILE, HPO_TERMS_FILE)}
+THE_NAMES = {"structures": "structure keys", "rescue": "genetic rescue table", "matrix": "MATRIX tables", "block_e": "tables of the answer list built after the freeze", "phenotype": "phenotype tables"}
 RDF = "{http://www.w3.org/1999/02/22-rdf-syntax-ns#}resource"
 SBML = "{http://www.sbml.org/sbml/level3/version1/core}"
 
@@ -1427,6 +1474,156 @@ def block_e(work: Path) -> int:
 THE_FILES["block_e"] = BLOCK_E_FILES
 
 
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# phenotype: the clinical features of the diseases of each gene, from the Human Phenotype Ontology
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def read_ontology(lines: Iterable[str]) -> tuple[dict[str, str], dict[str, tuple[str, ...]], frozenset[str], str]:
+    """The terms of an ontology file in the OBO format: the name of each, the terms it is a kind of (`is_a`), the terms that are obsolete, and the release the header says the file is (nothing where it does not say).
+
+    Only the stanzas of terms are read. A line of `is_a` can carry a modifier in braces and a comment after the exclamation mark, neither of which is read: the first word of the line is the parent.
+    A term whose identifier is not one of the ontology's stops the run, because a line that is read as something else would be left out without a word.
+    """
+    names: dict[str, str] = {}
+    parents: dict[str, list[str]] = {}
+    obsolete: set[str] = set()
+    version, state, term = "", "header", ""
+    for raw in lines:
+        line = raw.rstrip("\n")
+        if line.startswith("["):
+            state, term = ("term" if line == "[Term]" else "other"), ""
+            continue
+        key, _, value = line.partition(": ")
+        if state == "header":
+            if key == "data-version":
+                version = value.strip()
+        elif state == "term":
+            if key == "id":
+                term = value.strip()
+                if not HPO_TERM.fullmatch(term):
+                    raise SystemExit(f"{HPO_ONTOLOGY}: a term has the identifier {term!r}, which is not one of the ontology's (HP: and seven digits), so nothing was read")
+                names.setdefault(term, "")
+                parents.setdefault(term, [])
+            elif term and key == "name":
+                names[term] = value.strip()
+            elif term and key == "is_a":
+                parent = (value.split() or [""])[0]
+                if not HPO_TERM.fullmatch(parent):
+                    raise SystemExit(f"{HPO_ONTOLOGY}: the term {term} is a kind of {parent!r}, which is not one of the ontology's, so nothing was read")
+                parents[term].append(parent)
+            elif term and key == "is_obsolete" and value.strip() == "true":
+                obsolete.add(term)
+    return names, {term: tuple(found) for term, found in parents.items()}, frozenset(obsolete), version
+
+
+def ancestors_of(parents: dict[str, tuple[str, ...]]):
+    """A function that gives, for a term, every term above it, whatever the number of steps. The terms are met in any order, so what has been worked out is kept."""
+    kept: dict[str, frozenset[str]] = {}
+
+    def above(term: str) -> frozenset[str]:
+        if term not in kept:
+            kept[term] = frozenset()        # a loop in the ontology would end here and not run for ever
+            found: set[str] = set()
+            for parent in parents.get(term, ()):
+                found.add(parent)
+                found |= above(parent)
+            kept[term] = frozenset(found)
+        return kept[term]
+    return above
+
+
+def phenotype_tables(names: dict[str, str], parents: dict[str, tuple[str, ...]], obsolete: frozenset[str], annotations: Iterable[str], symbols: frozenset[str]) -> tuple[list[list[str]], list[list[str]], dict[str, int]]:
+    """The two tables of the HPO, as rows, and what was counted on the way.
+
+    **The branch** is every term below the root of the phenotypic abnormalities, the root itself not included, and no obsolete term. A term is in it if the root is among the terms above it.
+    **The pairs** are the rows of the annotations that name a term of the branch and a gene of this package, once each, however many diseases of the gene give the pair.
+    **A term** is in the second table if some gene is annotated to it or to a term below it, with the parents it has in the branch (the root is not one), the number of such genes, and its weight.
+    A line that does not have the columns of the file, a file whose first line is not the header it was read with, and an annotation to a term the ontology does not hold each stop the run.
+    """
+    above = ancestors_of(parents)
+    in_the_branch = {term for term in names if term != PHENOTYPIC_ABNORMALITY and term not in obsolete and PHENOTYPIC_ABNORMALITY in above(term)}
+    lines = iter(annotations)
+    header = next(lines, "").rstrip("\n").split("\t")
+    if header != HPO_ANNOTATION_HEADER:
+        raise SystemExit(f"{HPO_ANNOTATIONS}: the columns are {header}, and the columns this script reads are {HPO_ANNOTATION_HEADER}, so nothing was read")
+    counted = dict.fromkeys(HPO_COUNTED, 0)
+    named: set[str] = set()
+    pairs: set[tuple[str, str]] = set()
+    for raw in lines:
+        if not raw.strip():
+            continue
+        row = raw.rstrip("\n").split("\t")
+        if len(row) != len(HPO_ANNOTATION_HEADER):
+            raise SystemExit(f"{HPO_ANNOTATIONS}: a line has {len(row)} columns and the file has {len(HPO_ANNOTATION_HEADER)}, so nothing was read")
+        gene, term = row[1], row[2]
+        if term not in names:
+            raise SystemExit(f"{HPO_ANNOTATIONS}: an annotation names {term}, which the ontology does not hold, so these are not the files of one release and nothing was read")
+        counted["annotation rows read"] += 1
+        named.add(gene)
+        if term in obsolete:
+            counted["of them to an obsolete term"] += 1
+        elif term not in in_the_branch:
+            counted["of them to a term outside the branch of phenotypic abnormalities"] += 1
+        elif gene not in symbols:
+            counted["of them for a gene that is not in this package"] += 1
+        else:
+            counted["of them used"] += 1
+            pairs.add((gene, term))
+    terms_of: dict[str, set[str]] = {}
+    for gene, term in pairs:
+        terms_of.setdefault(gene, set()).update({term} | (above(term) & in_the_branch))
+    population = len(terms_of)
+    genes_with: dict[str, int] = {}
+    for terms in terms_of.values():
+        for term in terms:
+            genes_with[term] = genes_with.get(term, 0) + 1
+    term_rows = [[term, names[term], ";".join(sorted(parent for parent in parents[term] if parent in in_the_branch)), str(count), str(round(WEIGHT_UNIT * math.log(population / count)))]
+                 for term, count in sorted(genes_with.items())]
+    counted["pairs of a gene and a term"] = len(pairs)
+    counted["genes with a feature in the table"] = population
+    counted["genes the file names that are not in this package"] = len(named - symbols)
+    counted["terms of the branch"] = len(in_the_branch)
+    counted["terms of the branch that no gene is annotated to"] = len(in_the_branch) - len(genes_with)
+    return [list(pair) for pair in sorted(pairs)], term_rows, counted
+
+
+def phenotype(work: Path) -> int:
+    import requests     # only a fetch needs it, so that `--check` runs with nothing installed
+
+    today = datetime.date.today().isoformat()
+    session = requests.Session()
+    session.headers["User-Agent"] = CLIENT
+    work.mkdir(parents=True, exist_ok=True)
+    read = [download(session, url, work / name, expect=(size, sha)) for name, (url, size, sha) in HPO_SOURCES.items()]
+    with open(work / HPO_ONTOLOGY, encoding="utf-8") as handle:
+        names, parents, obsolete, version = read_ontology(handle)
+    if version != HPO_DATA_VERSION:
+        raise SystemExit(f"{work / HPO_ONTOLOGY} says it is {version or 'nothing'}, and {HPO_SOURCES[HPO_ONTOLOGY][0]} is {HPO_DATA_VERSION}: it is not the file that address gives, so nothing was read; remove it and run again")
+    with open(work / HPO_ANNOTATIONS, encoding="utf-8") as handle:
+        pairs, terms, counted = phenotype_tables(names, parents, obsolete, handle, universe_symbols())
+    print(f"read {counted['annotation rows read']:,} annotations; {counted['of them used']:,} are of a term of the branch of phenotypic abnormalities and a gene of this package, "
+          f"which make {counted['pairs of a gene and a term']:,} pairs of {counted['genes with a feature in the table']:,} genes and {len(terms):,} terms", flush=True)
+    print("what was counted: " + "; ".join(f"{name}: {counted[name]:,}" for name in HPO_COUNTED), flush=True)
+    written = {
+        HPO_GENE_TERMS_FILE: (table(HPO_GENE_TERMS_HEADER, pairs), "which clinical features (terms of the Human Phenotype Ontology) are recorded for the diseases of each gene, once each, so that the phenotype-neighbours method can say how alike two genes are",
+                              counted["annotation rows read"], len(pairs)),
+        HPO_TERMS_FILE: (table(HPO_TERMS_HEADER, terms), "the clinical features of the Human Phenotype Ontology that some gene is annotated to, with the features each is a kind of, how many genes show it and its weight, so that two genes are alike "
+                         "to the degree that they share the features that few genes have", counted["terms of the branch"], len(terms)),
+    }
+    records = []
+    for path, (data, role, asked, found) in written.items():
+        target = INPUTS / path
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_bytes(data)
+        records.append(record_of(path, data, role, HPO_SOURCES[HPO_ANNOTATIONS][0], today, asked, found, source=HPO_SOURCE_NAME, release=HPO_RELEASE, read=read,
+                                 checks={name: counted[name] for name in HPO_COUNTED}, licence=HPO_LICENCE))
+        print(f"wrote inputs/{path}: {len(data):,} bytes")
+    others = [entry for entry in read_records() if entry["path"] not in written]
+    RECORDS.write_text(json.dumps(sorted(others + records, key=lambda entry: entry["path"]), indent=2, sort_keys=True, ensure_ascii=True) + "\n", encoding="utf-8")
+    print(f"recorded in scripts/{RECORDS.name}; now run: python3 -I scripts/vendor_v8_inputs.py")
+    return 0
+
+
 def read_records() -> list[dict]:
     return json.loads(RECORDS.read_text(encoding="utf-8")) if RECORDS.is_file() else []
 
@@ -1456,14 +1653,14 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("what", choices=sorted(THE_FILES))
     ap.add_argument("--check", action="store_true", help="write nothing; say whether the files are the ones recorded")
-    ap.add_argument("--work", type=Path, help="rescue, matrix and block_e: the folder the large files of the source are kept in, outside the repository")
+    ap.add_argument("--work", type=Path, help="rescue, matrix, block_e and phenotype: the folder the large files of the source are kept in, outside the repository")
     args = ap.parse_args(argv)
     if args.check:
         return check(args.what)
-    if args.what in ("rescue", "matrix", "block_e"):
+    if args.what in ("rescue", "matrix", "block_e", "phenotype"):
         if args.work is None:
             ap.error(f"{args.what} needs --work, a folder outside the repository for the large files")
-        return {"rescue": rescue, "matrix": matrix, "block_e": block_e}[args.what](args.work)
+        return {"rescue": rescue, "matrix": matrix, "block_e": block_e, "phenotype": phenotype}[args.what](args.work)
     return structures()
 
 

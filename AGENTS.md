@@ -55,6 +55,7 @@ python3 -I scripts/fetch_v8_inputs.py structures --check
 python3 -I scripts/fetch_v8_inputs.py rescue --check
 python3 -I scripts/fetch_v8_inputs.py matrix --check
 python3 -I scripts/fetch_v8_inputs.py block_e --check
+python3 -I scripts/fetch_v8_inputs.py phenotype --check
 python3 -I scripts/check_txgnn_access.py --check
 CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests site/tests
 CDG_REQUIRE_ARCHIVES=1 repurposing_v8/.venv/bin/python -m pytest -q repurposing_v8/tests
