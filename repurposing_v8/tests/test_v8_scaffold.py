@@ -97,7 +97,7 @@ def test_the_guard_refuses_the_answer_list_that_no_earlier_version_opened():
         paths.assert_not_block_e(paths.BLOCK_E_ANSWERS)
     paths.assert_not_block_e(paths.BENCHMARK_OUTPUTS / "results.json")
     paths.assert_not_block_e(paths.TRUTH / "development.csv")
-    assert paths.BLOCK_E_ANSWERS.parent == paths.BENCHMARK_OUTPUTS and not paths.BLOCK_E_ANSWERS.is_file(), "it does not exist before the freeze, so there is nothing to look at"
+    assert paths.BLOCK_E_ANSWERS.parent == paths.BENCHMARK_OUTPUTS, "it is written beside the other results of the benchmark, and whether it has been built yet is not what this test is about"
 
 
 def test_the_package_writes_only_where_it_may():

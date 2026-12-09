@@ -11,6 +11,7 @@ import json
 import platform
 import re
 import subprocess
+from pathlib import Path
 
 import pytest
 
@@ -78,10 +79,14 @@ def package(tmp_path, monkeypatch):
     git(tmp_path, "init", "-q")
     git(tmp_path, "add", "-A")
     git(tmp_path, "commit", "-q", "-m", "the package")
+    # Everything the package keeps in the folder of the benchmark follows that folder into the package of its own, whatever it is called: the freeze record and the order of the kinds, and what the scorer
+    # asks about besides them, the list that is built after the freeze and the mark that the score was taken. Those two stayed the real ones, which was only right while neither had been made.
+    in_the_benchmark_folder = {name: root / "outputs" / "benchmark" / value.name for name, value in vars(paths).items() if isinstance(value, Path) and value.parent == paths.BENCHMARK_OUTPUTS}
+    assert {"FREEZE_RECORD", "KINDS_ORDER", "SCORED_MARKER"} <= set(in_the_benchmark_folder) and len(in_the_benchmark_folder) >= 4
     for name, value in {
         "PACKAGE": root, "RELEASE": root / "release.json", "CODE": root / "rp8", "INPUTS": root / "inputs", "INPUTS_MANIFEST": root / "inputs" / "INPUTS_MANIFEST.json",
         "OUTPUTS": root / "outputs", "ENGINE_OUTPUTS": root / "outputs" / "engines", "RANK_OUTPUTS": root / "outputs" / "rank", "BENCHMARK_OUTPUTS": root / "outputs" / "benchmark",
-        "KINDS_ORDER": root / "outputs" / "benchmark" / "kinds_order.json", "FREEZE_RECORD": root / "outputs" / "benchmark" / "PROTOCOL_FROZEN.json",
+        **in_the_benchmark_folder,
     }.items():
         monkeypatch.setattr(paths, name, value)
     return root
