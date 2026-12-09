@@ -184,18 +184,18 @@ def floor_of(key: truth.Key, track: str) -> dict:
     }
 
 
-def blind_in_words(family: Family, floor: dict) -> str:
-    """Whether a figure on one track of one family can be called blind, in words that a row of a table read alone cannot be mistaken about.
+def blind_on(family: Family, floor: dict) -> tuple[bool, str]:
+    """Whether a figure on one track of one family can be called blind, and the same in words that a row of a table read alone cannot be mistaken about.
 
-    Only the list that no earlier version opened can be blind, and only on a track where it is large enough. A track where it is not says so with its counts and what it needs,
-    and nothing on it is called blind, which is what the protocol says of it.
+    Only the list that no earlier version opened can be blind, and only on a track where it is large enough. A track where it is not says so with its counts and what it needs, and nothing on it
+    is called blind, which is what the protocol says of it. The flag that the pages read and the words that every row carries come out of this one decision, so they cannot disagree.
     """
     if family.name != "first_look":
-        return "no: every figure on this list is an upper limit"
+        return False, f"no: every figure on {'this list' if len(family.lists) == 1 else 'these lists'} is an upper limit"
     if floor["large_enough"]:
-        return "yes: the list was built after the methods were frozen"
-    return (f"too few to tell: the list holds {floor['genes']} genes in {floor['groups']} disease groups on this track and {floor['needs_genes']} in {floor['needs_groups']} are needed, "
-            "so nothing on this track is called blind")
+        return True, "yes: the list was built after the methods were frozen, and the scorecard flags where the inputs of a method overlap it"
+    return False, (f"too few to tell: the list holds {floor['genes']} genes in {floor['groups']} disease groups on this track, and at least {floor['needs_genes']} genes in at least {floor['needs_groups']} disease groups are needed, "
+                   "so nothing on this track is called blind")
 
 
 def measure_family(family: Family) -> dict:
@@ -210,8 +210,7 @@ def measure_family(family: Family) -> dict:
         found["ancestry"] = ancestry.for_methods(nominate.METHODS, by_resource, lists_read)
         found["catalogue"] = ancestry.the_catalogue(f"{track}s", len(library.items(track)), library.catalogue_sources(track), by_resource)
         found["floor"] = floor_of(key, track)
-        found["can_be_called_blind"] = family.name == "first_look" and found["floor"]["large_enough"]
-        found["blind"] = blind_in_words(family, found["floor"])
+        found["can_be_called_blind"], found["blind"] = blind_on(family, found["floor"])
     report.update({
         "family": family.name, "status": family.status, "says": family.says, "lists": list(family.lists), "popularity_over": list(family.popularity_over),
         "how_each_list_was_used": {name: HOW_EACH_LIST_WAS_USED[name] for name in family.lists},
@@ -429,4 +428,4 @@ def run() -> dict:
 
 
 __all__ = ["DEVELOPMENT", "SEEN_BEFORE", "FIRST_LOOK", "LISTS", "FAMILIES", "BY_NAME", "FIRST_LOOK_FLOOR", "Family", "NotYet", "readable_now", "answer_key", "leads_for",
-           "floor_of", "blind_in_words", "measure_family", "run_development", "refusal_reason", "everything", "scorecard_rows", "kind_rows", "run", "genes_already_named"]
+           "floor_of", "blind_on", "measure_family", "run_development", "refusal_reason", "everything", "scorecard_rows", "kind_rows", "run", "genes_already_named"]

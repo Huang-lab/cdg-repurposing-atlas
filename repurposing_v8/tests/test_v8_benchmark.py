@@ -760,7 +760,7 @@ def a_family_report(measured: dict) -> dict:
     tracks = {}
     for track, found in measured["report"]["tracks"].items():
         answers_from = {resources.GENEREVIEWS: 3, resources.CHEMBL: 1}
-        found = {**found, "ancestry": ancestry.for_methods((ALPHA, BETA), answers_from, {}), "floor": {"large_enough": False}, "can_be_called_blind": False, "blind": "no: every figure on this list is an upper limit",
+        found = {**found, "ancestry": ancestry.for_methods((ALPHA, BETA), answers_from, {}), "floor": {"large_enough": False}, "can_be_called_blind": False, "blind": NO_ON_ONE_LIST,
                  "catalogue": ancestry.the_catalogue(f"{track}s", 100, {resources.CHEMBL: 60, resources.CHEBI: 40}, answers_from)}
         tracks[track] = found
     return {"lists": {"toy": {"family": "toy", "status": "used to build the methods", "tracks": tracks}}}
@@ -786,21 +786,28 @@ def test_no_cell_of_the_scorecard_or_of_the_table_of_kinds_is_empty(measured):
 
 FLOOR = score.FIRST_LOOK_FLOOR
 THE_FLOOR_AS_REPORTED = {"needs_genes": FLOOR["genes"], "needs_groups": FLOOR["groups"]}
+NO_ON_ONE_LIST = "no: every figure on this list is an upper limit"
+NO_ON_SEVERAL_LISTS = "no: every figure on these lists is an upper limit"
+YES = "yes: the list was built after the methods were frozen, and the scorecard flags where the inputs of a method overlap it"
 
 
-@pytest.mark.parametrize("name, genes, groups, large_enough, says", [
-    ("development", 400, 300, True, "no: every figure on this list is an upper limit"),
-    ("seen_before", 1, 1, False, "no: every figure on this list is an upper limit"),
-    ("first_look", FLOOR["genes"], FLOOR["groups"], True, "yes: the list was built after the methods were frozen"),
-    ("first_look", FLOOR["genes"] - 1, FLOOR["groups"] + 50, False,
-     f"too few to tell: the list holds {FLOOR['genes'] - 1} genes in {FLOOR['groups'] + 50} disease groups on this track and {FLOOR['genes']} in {FLOOR['groups']} are needed, so nothing on this track is called blind"),
-    ("first_look", FLOOR["genes"] + 50, FLOOR["groups"] - 1, False,
-     f"too few to tell: the list holds {FLOOR['genes'] + 50} genes in {FLOOR['groups'] - 1} disease groups on this track and {FLOOR['genes']} in {FLOOR['groups']} are needed, so nothing on this track is called blind"),
+def too_few(genes: int, groups: int) -> str:
+    return (f"too few to tell: the list holds {genes} genes in {groups} disease groups on this track, and at least {FLOOR['genes']} genes in at least {FLOOR['groups']} disease groups are needed, "
+            "so nothing on this track is called blind")
+
+
+@pytest.mark.parametrize("name, genes, groups, large_enough, blind, says", [
+    ("development", 400, 300, True, False, NO_ON_ONE_LIST),
+    ("seen_before", 1, 1, False, False, NO_ON_SEVERAL_LISTS),
+    ("seen_before", 400, 300, True, False, NO_ON_SEVERAL_LISTS),
+    ("first_look", FLOOR["genes"], FLOOR["groups"], True, True, YES),
+    ("first_look", FLOOR["genes"] - 1, FLOOR["groups"] + 50, False, False, too_few(FLOOR["genes"] - 1, FLOOR["groups"] + 50)),
+    ("first_look", FLOOR["genes"] + 50, FLOOR["groups"] - 1, False, False, too_few(FLOOR["genes"] + 50, FLOOR["groups"] - 1)),
 ])
-def test_a_track_is_called_blind_only_on_the_list_that_was_not_opened_and_only_where_it_is_large_enough(name, genes, groups, large_enough, says):
-    """The words are made in one place and copied to every row, so a row read alone is never taken for a blind one. The same two numbers decide the words and the flag the pages read."""
+def test_a_track_is_called_blind_only_on_the_list_that_was_not_opened_and_only_where_it_is_large_enough(name, genes, groups, large_enough, blind, says):
+    """The flag the pages read and the words every row carries come out of one decision, and the words name what is counted, so a row read alone is never taken for a blind one."""
     floor = {"genes": genes, "groups": groups, **THE_FLOOR_AS_REPORTED, "large_enough": large_enough}
-    assert score.blind_in_words(score.BY_NAME[name], floor) == says
+    assert score.blind_on(score.BY_NAME[name], floor) == (blind, says)
 
 
 def test_every_row_of_the_scorecard_and_of_the_kinds_says_the_list_it_rests_on_and_whether_it_is_blind_on_its_track(measured):
@@ -809,19 +816,23 @@ def test_every_row_of_the_scorecard_and_of_the_kinds_says_the_list_it_rests_on_a
     toy = report["lists"]["toy"]
     large = {"genes": FLOOR["genes"], "groups": FLOOR["groups"], **THE_FLOOR_AS_REPORTED, "large_enough": True}
     small = {"genes": 7, "groups": 5, **THE_FLOOR_AS_REPORTED, "large_enough": False}
-    first_look = score.BY_NAME["first_look"]
+    first_look, seen_before = score.BY_NAME["first_look"], score.BY_NAME["seen_before"]
 
-    def track(found, floor):
-        return {**found, "floor": floor, "can_be_called_blind": floor["large_enough"], "blind": score.blind_in_words(first_look, floor)}
+    def track(found, family, floor):
+        blind, says = score.blind_on(family, floor)
+        return {**found, "floor": floor, "can_be_called_blind": blind, "blind": says}
 
-    report["lists"]["first_look"] = {"family": "first_look", "status": first_look.status, "tracks": {DRUG: track(toy["tracks"][DRUG], large), NUTRIENT: track(toy["tracks"][NUTRIENT], small)}}
+    report["lists"]["seen_before"] = {"family": "seen_before", "status": seen_before.status, "tracks": {name: track(toy["tracks"][name], seen_before, large) for name in (DRUG, NUTRIENT)}}
+    report["lists"]["first_look"] = {"family": "first_look", "status": first_look.status, "tracks": {DRUG: track(toy["tracks"][DRUG], first_look, large), NUTRIENT: track(toy["tracks"][NUTRIENT], first_look, small)}}
     for table in (score.scorecard_rows(report), score.kind_rows(report)):
         by = {(row["family"], row["track"]): (row["list_status"], row["blind"]) for row in table}
         assert by == {
-            ("toy", DRUG): ("used to build the methods", "no: every figure on this list is an upper limit"),
-            ("toy", NUTRIENT): ("used to build the methods", "no: every figure on this list is an upper limit"),
-            ("first_look", DRUG): ("first look", "yes: the list was built after the methods were frozen"),
-            ("first_look", NUTRIENT): ("first look", f"too few to tell: the list holds 7 genes in 5 disease groups on this track and {FLOOR['genes']} in {FLOOR['groups']} are needed, so nothing on this track is called blind"),
+            ("toy", DRUG): ("used to build the methods", NO_ON_ONE_LIST),
+            ("toy", NUTRIENT): ("used to build the methods", NO_ON_ONE_LIST),
+            ("seen_before", DRUG): ("seen before", NO_ON_SEVERAL_LISTS),
+            ("seen_before", NUTRIENT): ("seen before", NO_ON_SEVERAL_LISTS),
+            ("first_look", DRUG): ("first look", YES),
+            ("first_look", NUTRIENT): ("first look", too_few(7, 5)),
         }
         assert len([row for row in table if (row["family"], row["track"]) == ("first_look", NUTRIENT)]) > 1, "every row of the track says it, the pooled row and the comparison list included"
     cards = [row for row in score.scorecard_rows(report) if row["family"] == "first_look" and row["track"] == NUTRIENT]
@@ -966,7 +977,7 @@ def test_the_development_report_says_what_the_list_is_and_flags_the_method_that_
                 assert seen == ([resources.CHEMBL] if name in reads_chembl else []), (
                     f"{name}: the development list took some of its answers from approved ChEMBL indications, so a method that reads ChEMBL carries that flag and one that reads nothing a list was built from has none")
             assert not any(flag["reads_the_list_itself"] for flag in flags[name]), f"{name} reads no answers of any list"
-        assert found["tracks"][track]["can_be_called_blind"] is False and found["tracks"][track]["blind"] == "no: every figure on this list is an upper limit"
+        assert found["tracks"][track]["can_be_called_blind"] is False and found["tracks"][track]["blind"] == NO_ON_ONE_LIST
     assert developed["development"]["the_published_cdg_records"]["label"].startswith("Not blind")
     assert set(found["learned_on"]) == {module.METHOD for module in nominate.METHODS}
 
