@@ -253,22 +253,35 @@ def build_slides(facts: dict) -> Slides:
     for track in blind:
         held = bench["headline"][BLIND][track]
         found = held["together"]
-        per_thousand = lambda share: round(1000 * share)  # noqa: E731
-        methods_grid = dg.grid_of_squares(1000, per_thousand(found["rate"]), columns=40, cell=12, gap=3)
-        chance_grid = dg.grid_of_squares(1000, per_thousand(found["chance_rate"]), columns=40, cell=12, gap=3)
-        deck.add(f"question-one-{track}", f"Question one on {TRACK_WORDS[track]}", "light",
-                 _eyebrow("How well it works", f"On {TRACK_WORDS[track]}, {times(found['lift'])} as often as picking at random"), f"""
+        tells, label = found["enough_to_tell"], found["label"]
+        better = tells and label == "better than guessing"
+        # The title says what the label says, as the sentence of the verdict does, and a figure that cannot be told is not drawn.
+        if not tells:
+            title_of_it = f"On {TRACK_WORDS[track]}, the methods together had too few leads to tell"
+        elif better:
+            title_of_it = f"On {TRACK_WORDS[track]}, {times(found['lift'])} as often as picking at random"
+        else:
+            title_of_it = f"On {TRACK_WORDS[track]}, the methods together were {label}"
+        counted = f"{number(found['hits'])} of {number(found['leads'])} leads, from {number(found['groups'])} disease groups, counted on the first look."
+        if tells:
+            per_thousand = lambda share: round(1000 * share)  # noqa: E731
+            methods_grid = dg.grid_of_squares(1000, per_thousand(found["rate"]), columns=40, cell=12, gap=3)
+            chance_grid = dg.grid_of_squares(1000, per_thousand(found["chance_rate"]), columns=40, cell=12, gap=3)
+            stats = _stat(parts.times_range(found["lift_low"], found["lift_high"]), "times as often as picking at random: the range the counts allow", "good" if better else "")
+            if found["rate"]:
+                stats += _stat(f"1 in {number(round(1 / found['rate']))}", "of the leads was a known treatment: still a low rate in plain terms")
+            body = f"""
         <div class="row" style="gap:24px;align-items:stretch">
           <div class="card pictcard f1">{methods_grid}<p class="cap">The methods' leads: about {number(per_thousand(found['rate']))} in every thousand were known treatments</p></div>
           <div class="card pictcard f1">{chance_grid}<p class="cap">Picking at random: about {number(per_thousand(found['chance_rate']))} in every thousand</p></div>
-          <div class="statcol">
-            {_stat(parts.times_range(found['lift_low'], found['lift_high']), 'times as often as picking at random: the range the counts allow', 'good')}
-            {_stat(f"1 in {number(round(1 / found['rate']))}", 'of the leads was a known treatment: still a low rate in plain terms')}
-            {dg.chip('blind', 'good')}
-          </div>
-        </div>
-      """, source=(f"{number(found['hits'])} of {number(found['leads'])} leads, from {number(found['groups'])} disease groups, counted on the first look. "
-                   "Each square stands for a thousandth of the leads."))
+          <div class="statcol">{stats}{dg.chip('blind', 'good')}</div>
+        </div>"""
+            source = counted + " Each square stands for a thousandth of the leads."
+        else:
+            body = f'<div class="card"><p class="strong">{number(found["hits"])} of {number(found["leads"])} leads were known treatments.</p>{_cap("That is too few to tell, so no rate is given.", "muted")}</div>'
+            source = counted
+        deck.add(f"question-one-{track}", f"Question one on {TRACK_WORDS[track]}", "light",
+                 _eyebrow("How well it works", title_of_it, "" if better else "neg"), body, source=source)
 
         for family, rows_of in figures.method_groups(facts, track).items():
             status = parts.status_words(family, bench["headline"][family][track])
@@ -325,7 +338,7 @@ def build_slides(facts: dict) -> Slides:
         {_cap("So the figures here are counted on lists that were seen before. They are upper limits, and none of them is blind.", "muted")}
       """, source=verdict.question_one_counts(facts, "seen_before", track))
 
-    if said["standout"] or said["flagged"] or "silent" in said:
+    if said["standout"] or "silent" in said:
         blocks = []
         standout_methods = set()
         for track in said["standout"]:
@@ -348,24 +361,23 @@ def build_slides(facts: dict) -> Slides:
             tie = f' <b>{esc("The method with the highest figure is one of them.")}</b>' if standout_methods & set(names) else ""
             extra.append(f'<div class="card warn-left"><h3>Nothing for the CDG genes</h3><p class="sm">{esc(both)}: no lead for any of the {number(of)} genes behind CDG, '
                          f"so what they scored on other diseases says nothing about CDG.{tie}</p></div>")
-        if said["flagged"]:
-            grouped: dict[tuple[str, str], list[dict]] = {}
-            for card in facts["report"]["cards"]:
-                for track in blind:
-                    for entry in card["by_list"][BLIND][track]["leakage"]:
-                        grouped.setdefault((card["title"], TRACK_WORDS[track]), []).append(entry)
-            lines = ""
-            for (title, track_words), entries in grouped.items():
-                lines += f'<p class="strong sm">{esc(title)}, on {esc(track_words)}</p>'
-                lines += "".join(f'<div class="ovl"><span>{esc(entry["resource"])}</span><span class="track"><span class="bar" style="width:{100.0 * entry["answers_from_it"] / entry["answers"]:.1f}%"></span></span>'
-                                 f'<b>{number(entry["answers_from_it"])} of {number(entry["answers"])}</b></div>' for entry in entries)
-            extra.append(f'<div class="card warn-left"><h3>Possible overlap with the answers</h3>'
-                         f'<p class="sm">Known treatments on the list that also come from a source the method reads:</p>{lines}</div>')
         deck.add("highest-figure", "The highest figure, and what to read beside it", "light",
                  _eyebrow("How well it works", "One figure stands out, and what to read beside it" if said["standout"] else "What to read beside the figures", "neg"), f"""
         <div class="grid2">{''.join(blocks)}</div>
         <div class="grid2">{''.join(extra)}</div>
       """, source="Every figure on the other lists is an upper limit.")
+
+    if said["flagged"]:
+        cards = []
+        for card, track, entries in verdict.overlaps(facts):      # the same list the sentences are made from, so that no method or track is left out
+            bars = "".join(f'<div class="ovl"><span>{esc(entry["resource"])}</span><span class="track"><span class="bar" style="width:{100.0 * parts.share_of_answers(entry):.1f}%"></span></span>'
+                           f'<b>{number(entry["answers_from_it"])} of {number(entry["answers"])}</b></div>' for entry in entries)
+            cards.append(f'<div class="card warn-left"><h3>{esc(card["title"])}</h3><p class="sm muted">On {esc(TRACK_WORDS[track])}, the known treatments on the first look that also come from a source it reads:</p>{bars}</div>')
+        deck.add("overlap", "Where what a method reads meets the answers", "light",
+                 _eyebrow("How well it works", "Some answers come from sources a method reads", "neg"), f"""
+        <div class="grid2">{''.join(cards)}</div>
+        {_cap("Where a method reads the same source as an answer, some of what it finds there it may have been given.", "muted")}
+      """, source="Every figure for a method that reads one of these sources is an upper limit.")
 
     cdg = facts["report"]["cards"][0]["cdg_check"]
     cdg_size = min(dg.fitted(cdg[track]["genes"], 780, 6, 40) for track in TRACKS)
@@ -404,7 +416,8 @@ def build_slides(facts: dict) -> Slides:
             held, status = first_or_seen(track)
             found = held["together"]
             if number_of == 0:
-                cells.append(cell(figures.tag(found["label"]), f"{times(found['lift'])} as often as picking at random", f"{number(found['hits'])} of {number(found['leads'])} leads were known treatments", status))
+                said_of_it = f"{times(found['lift'])} as often as picking at random" if found["enough_to_tell"] else "too few leads to tell"
+                cells.append(cell(figures.tag(found["label"]), said_of_it, f"{number(found['hits'])} of {number(found['leads'])} leads were known treatments", status))
             elif number_of == 1:
                 swap = found["slot_swap"]
                 cells.append(cell(figures.swap_tag(verdict.how_it_stands(swap)), f"{signed_share(swap['net_share'], exact=True)} net", parts.swap_counts(swap), status))

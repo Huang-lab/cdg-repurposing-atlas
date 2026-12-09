@@ -12,6 +12,7 @@ The real browser checks (sizes, contrast, tap targets, overflow, both themes) ar
 from __future__ import annotations
 
 import ast
+import copy
 import html
 import json
 import os
@@ -24,7 +25,7 @@ import pytest
 
 from rp8 import paths
 from rp8.benchmark import report_card
-from rp8.pages import deck, diagrams, explorer, figures, parts, render, slides, verdict
+from rp8.pages import deck, diagrams, explorer, figures, parts, render, shell, slides, verdict
 from rp8.tables import build as tables
 
 PAGES = ("index.html", "benchmark.html", "explorer.html", "deck.html")
@@ -168,7 +169,7 @@ NOT_IN_FRONT_OF_A_READER = {
     "a block of answers": r"\bBlock [A-E]\b|" + "used" + r"[_ ]blocks|block[_ ][a-e]\b(?!\w)",
     "a name from the package": r"\b[a-z]+_[a-z_]+\b|\brp\d\b|\bstage \d\b|PROTOCOL|\bMANIFEST\b",
     "a machine path": r"/(?:Users|home|tmp|private|var)/\w|\b[A-Z]:\\",
-    "a dash that is not a hyphen": "—",
+    "a dash that is not a hyphen": "\u2014",
     "a value the code forgot to fill": r"\bnan\b|\bNaN\b|\bundefined\b|\{\{|\}\}|\bNone\b(?! of\b)|\[object|%s|\{[a-z_]+\}",
 }
 
@@ -210,7 +211,7 @@ def test_the_gene_browser_says_nothing_a_reader_would_have_to_translate_either(b
     assert broken_rules_in(data["words"], leave_out=("a score code",)) == []
     # the script itself, which is the other place a page keeps words, holds none of what the package keeps to itself either
     script = "\n".join(re.findall(r"<script>(.*?)</script>", page, re.S))
-    assert not re.search(r"HP:\d|" + "used" + "_blocks|—", script)
+    assert not re.search(r"HP:\d|" + "used" + "_blocks|\u2014", script)
 
 
 @needs_the_pages
@@ -706,3 +707,125 @@ def test_the_slides_hold_to_the_rules_for_plain_words_that_the_pages_hold_to(fac
     for slide_id, text in slide_texts(facts).items():
         assert not re.search(r"\bp\s*[=<]\s*0|\bCI\b|\bAUROC\b|\bSE\b", text), f"{slide_id} has a statistic's symbol in front of a reader"
         assert not re.search(r"\b[a-z_]+\.(?:csv|json|py|gz)\b", text), f"{slide_id} names a file"
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# What the review of the pages found
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def test_this_package_writes_no_long_dash_of_its_own_in_a_file_of_tests_or_pages():
+    """A long dash in a test is how a long dash is found in a page, and the rule of this repository is the plain dash. A test that has to name one writes its code point."""
+    for path in [*(paths.PACKAGE / "tests").glob("test_v8_pages.py"), *(paths.PACKAGE / "rp8" / "pages").glob("*.py")]:
+        assert "\u2014" not in path.read_text(encoding="utf-8").replace("\\u2014", ""), f"{path.name} writes a long dash"
+
+
+def test_data_written_into_a_script_cannot_end_the_script_or_open_a_comment():
+    nasty = {"quote": "a </script><script>x()</script> and <!-- and ]]> and & and \u2028 and \u2029", "more": ["</SCRIPT>", {"k": "<b>bold</b>"}]}
+    text = shell.safe_json(nasty)
+    assert not any(mark in text for mark in "<>&"), "no mark that a parser of html reads can be left in the data"
+    assert json.loads(text) == nasty, "the escapes read back as the same data"
+    assert "\\u003c/script\\u003e" in text
+
+
+@needs_the_pages
+def test_the_data_block_of_the_gene_browser_holds_no_angle_bracket_and_still_reads_back(built):
+    block = re.search(r'<script id="data" type="application/json">(.*?)</script>', built["explorer.html"], re.S).group(1)
+    assert not any(mark in block for mark in "<>&")
+    assert data_of(built["explorer.html"])["hpo"]["statement"].startswith("This product uses the Human Phenotype Ontology")
+
+
+def test_the_slides_write_what_they_put_in_a_script_the_same_safe_way():
+    source = (paths.PACKAGE / "rp8" / "pages" / "deck.py").read_text(encoding="utf-8")
+    assert "json.dumps" not in source and "safe_json(" in source
+
+
+def test_the_gene_browser_and_the_start_page_find_a_symbol_without_regard_to_case_and_name_the_gene_as_the_data_does(built):
+    """The one symbol with a lower case letter in it is the reason: whatever is typed or linked is put in capitals to be looked up, and so cannot be found in the data as it is written."""
+    page = built["explorer.html"]
+    assert "var UPPER = {}" in page and "UPPER[typed.toUpperCase()]" in page and "UPPER[asked.toUpperCase()]" in page
+    assert "GENES[g]" not in page.split("function open()")[1].split("box.addEventListener")[0], "the gene a reader typed is not looked up as typed"
+    start = built["index.html"]
+    assert "known[o.value.toUpperCase()] = o.value" in start and "function real()" in start
+    assert ".trim().toUpperCase(); }" not in start, "what is typed is not changed to capitals before it is used in an address"
+
+
+def test_an_address_that_names_a_gene_shows_that_gene_and_one_that_names_none_says_so(built):
+    page = built["explorer.html"]
+    block = page.split("function fromHash()")[1].split("window.addEventListener('hashchange'")[0]
+    assert "try { asked = decodeURIComponent(gene[1]); } catch" in block, "an address that is badly escaped does not stop the page"
+    assert "matching().indexOf(name) < 0" in block and "state.q = ''; state.only = ''" in block, "a search left over does not hide the gene that was asked for"
+    assert "state.q = asked" in block, "an address that names no gene is shown as a search that finds nothing"
+
+
+def test_reports_of_symptom_relief_are_listed_whether_or_not_a_method_proposed_a_lead(built):
+    detail = built["explorer.html"].split("function geneDetail()")[1].split("function matching()")[0]
+    assert detail.count("reportsHtml") == 3, "defined once, and listed both when there are leads and when there are none"
+    assert "No method proposed anything for" in detail.split("reportsHtml;")[0] or "+ reportsHtml;" in detail
+
+
+@needs_the_pages
+def test_a_blind_track_whose_methods_together_cannot_be_told_gets_a_slide_that_says_so_and_claims_no_lift(facts):
+    track = verdict.blind_tracks(facts)[0]
+    made = copy.deepcopy(facts)
+    made["benchmark"]["headline"]["first_look"][track]["together"].update({"enough_to_tell": False, "label": "too few to tell", "lift": None, "lift_low": None, "lift_high": None})
+    text = slide_texts(made)[f"question-one-{track}"]
+    assert "too few to tell" in text and "times as often" not in text and "better than" not in text
+    assert "too few to tell" in verdict.lines(made)["together"][track]
+    assert "too few leads to tell" in slide_texts(made)["verdict"], "and so does the picture of the whole result"
+
+
+@needs_the_pages
+def test_a_blind_track_where_the_methods_were_worse_than_guessing_is_named_by_its_label_and_a_rate_of_none_is_not_divided(facts):
+    track = verdict.blind_tracks(facts)[0]
+    made = copy.deepcopy(facts)
+    made["benchmark"]["headline"]["first_look"][track]["together"].update({"hits": 0, "rate": 0.0, "low": 0.0, "high": 0.01, "lift": 0.0, "lift_low": 0.0, "lift_high": 3.0, "label": "worse than guessing"})
+    text = slide_texts(made)[f"question-one-{track}"]
+    assert "worse than guessing" in text and "of the leads was a known treatment" not in text and "better than guessing" not in text
+    assert verdict.lines(made)["together"][track].endswith("That is worse than guessing.")
+
+
+@needs_the_pages
+def test_a_blind_track_where_the_methods_could_not_be_told_from_guessing_does_not_headline_a_lift(facts):
+    track = verdict.blind_tracks(facts)[0]
+    made = copy.deepcopy(facts)
+    made["benchmark"]["headline"]["first_look"][track]["together"].update({"label": "not distinguishable from guessing"})
+    text = slide_texts(made)[f"question-one-{track}"]
+    assert "not distinguishable from guessing" in text and "as often as picking at random" not in text.split("the range the counts allow")[0].replace("times as often as picking at random: ", "")
+
+
+@needs_the_pages
+def test_every_overlap_a_sentence_names_is_on_the_slide_whichever_track_it_is_on(facts):
+    said = verdict.flagged(facts)
+    shown = verdict.overlaps(facts)
+    assert len(said) == len(shown) and shown, "a sentence for each method and track, made from one list"
+    text = slide_texts(facts)["overlap"]
+    for card, track, entries in shown:
+        assert card["title"] in text and parts.TRACK_WORDS[track] in text, f"{card['method']} on {track} is not on the slide"
+        for entry in entries:
+            assert f"{entry['answers_from_it']:,} of {entry['answers']:,}" in text
+    assert any(track not in verdict.blind_tracks(facts) for _card, track, _entries in shown), "the data has an overlap on a track that is not blind, which the slide used to leave out"
+
+
+@needs_the_pages
+def test_an_overlap_on_a_track_that_is_not_blind_is_on_the_slide_when_it_is_the_only_one(facts):
+    made = copy.deepcopy(facts)
+    blind = verdict.blind_tracks(made)
+    for card in made["report"]["cards"]:
+        for track in blind:
+            card["by_list"]["first_look"][track]["leakage"] = []
+    assert verdict.flagged(made), "an overlap is still named"
+    text = slide_texts(made)["overlap"]
+    assert "Some answers come from sources a method reads" in text and "EMA assessment reports" in text
+
+
+@needs_the_pages
+def test_a_list_with_no_answers_divides_nothing_where_an_overlap_is_put_in_words(facts):
+    entry = next(entry for card in facts["report"]["cards"] for found in card["by_list"]["first_look"].values() for entry in found["leakage"])
+    empty = {**entry, "answers": 0, "answers_from_it": 0}
+    assert parts.share_of_answers(empty) == 0.0 and parts.share_of_answers(entry) == entry["answers_from_it"] / entry["answers"]
+    assert "0 of the 0" in parts.leakage_words(empty)
+    made = copy.deepcopy(facts)
+    for card in made["report"]["cards"]:
+        for found in card["by_list"]["first_look"].values():
+            found["leakage"] = [{**e, "answers": 0, "answers_from_it": 0} for e in found["leakage"]]
+    assert verdict.flagged(made) and slide_texts(made)["overlap"]

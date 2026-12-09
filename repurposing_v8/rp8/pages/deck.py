@@ -10,9 +10,7 @@ and there is no slide about earlier releases beyond the one sentence that says w
 """
 from __future__ import annotations
 
-import json
-
-from .shell import esc, fonts
+from .shell import esc, fonts, safe_json
 from .slides import build_slides
 
 CANVAS_CSS = """
@@ -45,6 +43,7 @@ p { margin: 0; }
 .col { display: flex; flex-direction: column; gap: 16px; }
 .f1 { flex: 1; min-width: 0; }
 .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+.grid2 > :only-child { grid-column: 1 / -1; }
 .grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
 .grid4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
 
@@ -413,7 +412,7 @@ def build(facts: dict) -> str:
             f'aria-label="Slide {position}: {esc(title)}">{numbered}</div>'
         )
     menu = [[index, name] for index, name in deck.sections]
-    script = VIEWER_JS.replace("__MENU__", json.dumps(menu, separators=(",", ":")))
+    script = VIEWER_JS.replace("__MENU__", safe_json(menu))
     return f"""<!doctype html>
 <html lang="en">
 <head>

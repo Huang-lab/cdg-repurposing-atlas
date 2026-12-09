@@ -171,18 +171,24 @@ def question_one_counts(facts: dict, family: str, track: str) -> str:
     return f"Of the {number(total)} methods that can be tested, {counts_of_labels(counts)}."
 
 
+def overlaps(facts: dict) -> list[tuple[dict, str, list[dict]]]:
+    """Every method and track whose inputs share a source with the list built after the freeze, as the card of the method, the track and the overlaps, in the order of the cards.
+
+    Whether the track is large enough to call that list blind does not matter here: a source that the inputs and the answers share is shared either way.
+    The sentences and the slides are both made from this one list, so that neither can leave one out.
+    """
+    return [(card, track, card["by_list"][BLIND][track]["leakage"])
+            for card in facts["report"]["cards"] for track in report_card.TRACKS if card["by_list"][BLIND][track]["leakage"]]
+
+
 def flagged(facts: dict) -> list[str]:
     """The methods whose inputs share a source with the list built after the freeze, each with the strongest overlap on each track, in words."""
     out = []
-    for card in facts["report"]["cards"]:
-        for track in report_card.TRACKS:
-            entries = card["by_list"][BLIND][track]["leakage"]
-            if not entries:
-                continue
-            strongest = max(entries, key=lambda entry: entry["answers_from_it"] / entry["answers"])
-            said = named(facts, card["method"])
-            overlap = parts.leakage_words(strongest)
-            out.append(f"{said[:1].upper() + said[1:]}, on {parts.TRACK_WORDS[track]}: {overlap[:1].lower() + overlap[1:]}")
+    for card, track, entries in overlaps(facts):
+        strongest = max(entries, key=parts.share_of_answers)
+        said = named(facts, card["method"])
+        overlap = parts.leakage_words(strongest)
+        out.append(f"{said[:1].upper() + said[1:]}, on {parts.TRACK_WORDS[track]}: {overlap[:1].lower() + overlap[1:]}")
     return out
 
 

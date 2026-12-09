@@ -341,6 +341,15 @@ THEME_TOGGLE = """
 """
 
 
+def safe_json(data) -> str:
+    """Data for a script block, written so that nothing inside it can end the block or open a comment, whatever a record, a quotation or a licence says.
+
+    The three marks that an html parser reads are written as escapes, which a JSON parser and a script both read back as the same characters.
+    Every other character beyond plain text is already an escape, because `json.dumps` writes them so.
+    """
+    return json.dumps(data, separators=(",", ":")).replace("<", "\\u003c").replace(">", "\\u003e").replace("&", "\\u0026")
+
+
 def esc(text) -> str:
     return html.escape(str(text if text is not None else ""), quote=True)
 
@@ -388,7 +397,7 @@ def page(
         entries = "".join(f'<a href="{esc(target)}" data-tab="{esc(name)}">{esc(label)}</a>' for name, target, label in tabs)
         bar = f'<nav class="tabs" aria-label="Sections of this page"><div class="wrap">{entries}<span class="sp"></span>{controls}</div></nav>'
     # The data goes in before the page script runs, not after it: a script that looks for an element further down the page finds nothing.
-    embedded = f'<script id="data" type="application/json">{json.dumps(data, separators=(",", ":"))}</script>' if data else ""
+    embedded = f'<script id="data" type="application/json">{safe_json(data)}</script>' if data else ""
     return f"""<!doctype html>
 <html lang="en">
 <head>

@@ -230,6 +230,9 @@ SCRIPT = r"""
   var BY_METHOD = {};
   DATA.methods.forEach(function (m) { BY_METHOD[m.key] = m; });
   var state = { tab: 'overview', gene: GENES.PMM2 ? 'PMM2' : NAMES[0], q: '', only: '', track: 'drug', avoidQ: '', method: '' };
+  // A symbol is looked up without regard to case, and the gene is then named as the data names it: C18orf32 is not C18ORF32.
+  var UPPER = {};
+  NAMES.forEach(function (name) { UPPER[name.toUpperCase()] = name; });
 
   function $(id) { return document.getElementById(id); }
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
@@ -331,8 +334,11 @@ SCRIPT = r"""
         return '<button type="button" data-tr="' + tr + '" aria-pressed="' + (view === tr) + '"' + (count ? '' : ' disabled') + '>' + esc(DATA.tracks[tr].replace(/^./, function (c) { return c.toUpperCase(); })) + ' (' + n(count) + ')</button>';
       }).join('') + '</div>';
 
+    var reportsHtml = reports.length ?
+      '<section class="sect"><h3>Reported to ease a symptom (' + reports.length + ')</h3><p class="small muted">Kept apart from everything else: these were seen in patients with the gene, aimed at a symptom and not at the cause.</p>' +
+      reports.map(function (r) { return recordCard(r, false); }).join('') + '</section>' : '';
     if (!t.n) {
-      h += '<div class="empty">No method proposed anything for <b>' + esc(state.gene) + '</b> that survived the rules. That is a statement about what was read here, not about what is possible.</div>';
+      h += '<div class="empty">No method proposed anything for <b>' + esc(state.gene) + '</b> that survived the rules. That is a statement about what was read here, not about what is possible.</div>' + reportsHtml;
     } else {
       var shownMain = t.main.filter(function (x) { return !x.x; }), restMain = t.main.filter(function (x) { return x.x; });
       h += '<section class="sect"><h3>The main list (' + n(t.nm) + ')</h3><p class="small muted">' + esc(F.sections_limit) + '</p>';
@@ -342,11 +348,7 @@ SCRIPT = r"""
         h += '<details class="more"><summary>Show the other ' + n(restMain.length) + ' ' + plural(restMain.length, 'lead', 'leads') + ' of the main list</summary>' +
           restMain.map(function (x, i) { return leadCard(x, view, shownMain.length + i + 1); }).join('') + '</details>';
       }
-      h += '</section>';
-      if (reports.length) {
-        h += '<section class="sect"><h3>Reported to ease a symptom (' + reports.length + ')</h3><p class="small muted">Kept apart from everything else: these were seen in patients with the gene, aimed at a symptom and not at the cause.</p>' +
-          reports.map(function (r) { return recordCard(r, false); }).join('') + '</section>';
-      }
+      h += '</section>' + reportsHtml;
       var total = 0, shownExpl = 0;
       t.expl.forEach(function (e) { total += e[1].length + e[2]; shownExpl += e[1].length; });
       h += '<details class="sect expl" open><summary><h3>Exploratory leads (' + n(total) + ')</h3></summary>' +
@@ -473,9 +475,10 @@ SCRIPT = r"""
       '</ul><p style="margin-top:12px"><a class="btn primary" href="benchmark.html">See how every method did, in counts</a></p></div>';
     var box = $('o-q'), msg = $('o-msg');
     function open() {
-      var g = (box.value || '').trim().toUpperCase();
-      if (!g) { return; }
-      if (!GENES[g]) { msg.textContent = 'No gene of that name is in these lists.'; return; }
+      var typed = (box.value || '').trim();
+      if (!typed) { return; }
+      var g = UPPER[typed.toUpperCase()];
+      if (!g) { msg.textContent = 'No gene of that name is in these lists.'; return; }
       location.hash = '#/gene/' + encodeURIComponent(g);
     }
     box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); open(); } });
@@ -608,8 +611,15 @@ SCRIPT = r"""
     var h = (location.hash || '').replace(/^#\/?/, '');
     var gene = h.match(/^(?:gene|nutrient|drug)\/(.+)$/);
     if (gene) {
-      var name = decodeURIComponent(gene[1]).toUpperCase();
-      if (GENES[name]) { state.gene = name; }
+      var asked;
+      try { asked = decodeURIComponent(gene[1]); } catch (err) { asked = gene[1]; }      // an address that is badly escaped is still an address that names no gene
+      var name = UPPER[asked.toUpperCase()];
+      if (name) {
+        state.gene = name;
+        if (matching().indexOf(name) < 0) { state.q = ''; state.only = ''; }          // what was typed or chosen before must not hide the gene that was asked for
+      } else {
+        state.q = asked; state.only = '';                                              // the search shows what was asked for, and the list says that nothing matches it
+      }
       if (gene[0].indexOf('nutrient/') === 0) { state.track = 'nutrient'; }
       if (gene[0].indexOf('drug/') === 0) { state.track = 'drug'; }
       return 'genes';

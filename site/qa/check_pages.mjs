@@ -208,6 +208,8 @@ async function main() {
   const open = async (page, width, height, theme, hash = '') => {
     await cdp.send('Emulation.setDeviceMetricsOverride', { width, height, deviceScaleFactor: 1, mobile: width < 600 }, sessionId);
     await cdp.send('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-color-scheme', value: theme }] }, sessionId);
+    // A page is opened from nothing, so that what one check left in it (a search typed, a gene chosen) cannot be what the next check finds: a change of the address alone does not reload a page.
+    await cdp.send('Page.navigate', { url: 'about:blank' }, sessionId);
     const before = cdp.events.length;
     await cdp.send('Page.navigate', { url: base + page + hash }, sessionId);
     await new Promise((r) => setTimeout(r, 900));
@@ -249,6 +251,34 @@ async function main() {
           }
           await evaluate(IN_PAGE);
           found(`${at}: nothing escapes a card on the other sections`, await evaluate('window.__qa.cardOverflow()'));
+          // An address names a gene, and that gene is the one shown: in whatever case the symbol is written, however the list was searched, and however badly the address is escaped.
+          const shownGene = async (hash) => {
+            await evaluate(`location.hash = ${JSON.stringify(hash)}`);
+            await new Promise((r) => setTimeout(r, 350));
+            return evaluate("((document.querySelector('#g-main h2') || {}).textContent || '').split(' ')[0]");
+          };
+          await evaluate("location.hash = '#/genes'");
+          await new Promise((r) => setTimeout(r, 250));
+          const mixed = await evaluate("Array.from(document.querySelectorAll('#g-list .sym')).map((e) => e.textContent).filter((s) => s !== s.toUpperCase())");
+          for (const symbol of mixed || []) {
+            check(`${at}: ${symbol} opens from its own address`, (await shownGene('#/gene/' + encodeURIComponent(symbol))) === symbol);
+            check(`${at}: ${symbol} opens from an address in capitals`, (await shownGene('#/gene/' + encodeURIComponent(symbol.toUpperCase()))) === symbol);
+            check(`${at}: ${symbol} opens from an address in lower case`, (await shownGene('#/gene/' + encodeURIComponent(symbol.toLowerCase()))) === symbol);
+          }
+          await evaluate("(() => { const box = document.getElementById('g-q'); if (box) { box.value = 'zzzz no such lead'; box.dispatchEvent(new Event('input')); } })()");
+          check(`${at}: a link to a gene shows that gene, whatever was typed in the search`, (await shownGene('#/gene/MPI')) === 'MPI');
+          for (const bad of ['%E0%A4%A', 'NOSUCHGENE']) {
+            await open(page, width, 900, theme, `#/gene/${bad}`);
+            const shown = await evaluate("(document.getElementById('view') || {}).textContent || ''");
+            check(`${at}: an address that names no gene says so (${bad})`, /No gene matches that/.test(shown), shown.slice(0, 80));
+          }
+        }
+        if (page === 'index.html') {
+          for (const typed of ['c18orf32', 'C18orf32', ' mpi ']) {
+            const looked = await evaluate(`(() => { const box = document.getElementById('gene'); box.value = ${JSON.stringify(typed)}; box.dispatchEvent(new Event('input')); return { msg: document.getElementById('msg').textContent, href: document.getElementById('go').getAttribute('href') }; })()`);
+            const symbol = typed.trim().toLowerCase() === 'mpi' ? 'MPI' : 'C18orf32';
+            check(`${at}: "${typed}" is found, and named as the data names it`, looked && looked.msg === '' && looked.href === `explorer.html#/gene/${symbol}`, JSON.stringify(looked));
+          }
         }
       }
     }

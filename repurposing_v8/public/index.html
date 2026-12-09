@@ -446,13 +446,15 @@ try { var t = localStorage.getItem('cdg-theme'); if (t) { document.documentEleme
 (function () {
   var box = document.getElementById('gene'), go = document.getElementById('go'), msg = document.getElementById('msg');
   var known = {};
-  Array.prototype.forEach.call(document.querySelectorAll('#genes option'), function (o) { known[o.value] = 1; });
-  function typed() { return (box.value || '').trim().toUpperCase(); }
-  function target() { var g = typed(); return 'explorer.html' + (g ? '#/gene/' + encodeURIComponent(g) : ''); }
+  // A symbol is looked up without regard to case, and the gene is then named as the data names it: C18orf32 is not C18ORF32.
+  Array.prototype.forEach.call(document.querySelectorAll('#genes option'), function (o) { known[o.value.toUpperCase()] = o.value; });
+  function typed() { return (box.value || '').trim(); }
+  function real() { return known[typed().toUpperCase()] || ''; }
+  function target() { var g = real() || typed(); return 'explorer.html' + (g ? '#/gene/' + encodeURIComponent(g) : ''); }
   function update() {
     var g = typed();
     go.setAttribute('href', target());
-    msg.textContent = (g && !known[g]) ? 'No gene of that name is in these lists.' : '';
+    msg.textContent = (g && !real()) ? 'No gene of that name is in these lists.' : '';
   }
   box.addEventListener('input', update);
   box.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); location.href = target(); } });

@@ -160,9 +160,14 @@ def counts_sentence(found: dict, told: bool = True) -> str:
             f"(from {times(found['lift_low'])} to {times(found['lift_high'])})")
 
 
+def share_of_answers(entry: dict) -> float:
+    """The share of the known treatments on a list that come from a source a method reads, which is nothing on a list that holds none, so that no list can be divided by nothing."""
+    return entry["answers_from_it"] / entry["answers"] if entry["answers"] else 0.0
+
+
 def leakage_words(entry: dict) -> str:
     """One possible overlap between what a method was given and a list of answers, in words, from its counts and not from the scorer's own sentence, which names the package's own lists."""
-    shown = percent(entry["answers_from_it"] / entry["answers"])
+    shown = percent(share_of_answers(entry))
     resource = resource_in_words(entry["resource"])
     if entry["reads_the_list_itself"]:
         return (f"It copies treatments from {resource} to the genes nearest the one asked about, and those are {entry['answers_from_it']} of the {entry['answers']} known treatments on this list ({shown}). "
