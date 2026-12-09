@@ -20,6 +20,7 @@ import pytest
 
 from rp8 import paths
 from rp8.docs import build_docs
+from rp8.benchmark import report_card
 from rp8.pages import parts, render, verdict
 from rp8.tables import build as tables
 
@@ -147,9 +148,11 @@ def test_the_document_of_tables_gives_each_table_its_rows_and_its_files_as_they_
 def test_the_document_of_inputs_lists_every_file_of_the_manifest_once_with_where_it_came_from(made):
     manifest = json.loads(paths.INPUTS_MANIFEST.read_text(encoding="utf-8"))
     rows = [line for line in made["INPUTS.md"].splitlines() if line.startswith("| `")]
-    assert len(rows) == len(manifest["files"])
-    for entry, row in zip(manifest["files"], rows, strict=True):
-        assert row.startswith(f"| `{entry['path']}` |") and entry["upstream"]["source"] in row
+    by_path = {line.split("`")[1]: line for line in rows}
+    assert len(rows) == len(by_path) == len(manifest["files"]), "every file once"
+    for entry in manifest["files"]:
+        row = by_path[entry["path"]]
+        assert entry["role"] in row and entry["upstream"]["source"] in row
         assert (entry["upstream"]["release"] or "not recorded") in row and (entry["upstream"]["retrieved"] or "not recorded") in row
     assert manifest["taken_from_commit"] in made["INPUTS.md"]
 
@@ -225,7 +228,6 @@ def test_the_tables_of_the_results_hold_the_figures_of_the_facts_for_every_list_
 
 
 def report_tracks():
-    from rp8.benchmark import report_card
     return report_card.TRACKS
 
 
@@ -239,10 +241,10 @@ def test_a_method_that_cannot_be_tested_or_has_no_figure_says_so_in_the_table_of
             mine = [row for row in rows if row.startswith(f"| {card['title']} | {build_docs.TRACK_NAMES[track]} |")]
             assert len(mine) == 1, (card["method"], track)
             if not card["can_be_tested"]:
-                assert mine[0].endswith("| cannot be tested |") and "times" not in mine[0]
+                assert "| cannot be tested |" in mine[0] and "times" not in mine[0]
             else:
                 figures = card["headline"][track]["figures"]
-                assert f"| {figures['leads']:,} | {figures['hits']:,} | {figures['groups']:,} |" in mine[0] and mine[0].endswith(f"| {figures['label']} |")
+                assert f"| {figures['leads']:,} | {figures['hits']:,} | {figures['groups']:,} |" in mine[0] and f"| {figures['label']} | " in mine[0]
     cover = made["RESULTS.md"].split("## What the methods cover")[1].split("## What none of this")[0]
     for card in facts["report"]["cards"]:
         assert f"| {card['title']} | {card['speaks_for_cdg_genes']:,} of {card['of_cdg_genes']:,} | {'yes' if card['reads_the_list_itself'] else 'no'} |" in cover
@@ -250,8 +252,10 @@ def test_a_method_that_cannot_be_tested_or_has_no_figure_says_so_in_the_table_of
 
 @needs_the_facts
 def test_a_figure_that_cannot_be_told_is_not_given_as_a_lift_in_a_row_of_the_results(made):
-    for line in made["RESULTS.md"].splitlines():
-        if line.startswith("|") and "too few to tell |" in line.rsplit("|", 3)[-3] + "|":
+    block = made["RESULTS.md"].split("## Every method")[1].split("## What the methods cover")[0]
+    for line in block.splitlines():
+        cells = [cell.strip() for cell in line.strip("|").split(" | ")]
+        if line.startswith("| ") and len(cells) > 7 and cells[7] == "too few to tell":
             assert " times (" not in line, f"a lift is given where the figure cannot be told: {line[:120]}"
 
 
@@ -309,3 +313,109 @@ def test_the_readme_says_the_package_is_complete_and_names_the_documents_that_ar
     for name in ("RESULTS.md", "TABLES.md", "INPUTS.md", "RULES.md", "KNOWN_DEFECTS.md", "PROTOCOL.md"):
         assert f"`{name}`" in text and (paths.PACKAGE / name).is_file(), name
     assert "run.py docs" in text and "public/" in text
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# What a reader of the results alone must not be left to guess
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def method_rows(results: str) -> list[str]:
+    block = results.split("## Every method")[1].split("## What the methods cover")[0]
+    return [line for line in block.splitlines() if line.startswith("| ") and not line.startswith(("| Method", "| ---"))]
+
+
+def cells(row: str) -> list[str]:
+    return [cell.strip() for cell in row.strip().strip("|").split(" | ")]
+
+
+@needs_the_facts
+def test_every_method_row_says_how_much_of_the_answers_the_inputs_of_the_method_also_hold_on_the_list_it_is_counted_on(made, facts):
+    """A figure of a method that was given part of the answers is an upper limit, and a reader of the results alone is told so in the row, as a reader of the published table and of the report is."""
+    rows, flagged = method_rows(made["RESULTS.md"]), 0
+    assert cells(rows[0])[0] and "Inputs overlap the answers" in made["RESULTS.md"].split("## Every method")[1].split("\n| ---")[0]
+    for card in facts["report"]["cards"]:
+        for track in report_card.TRACKS:
+            if not card["can_be_tested"]:
+                continue
+            head = card["headline"][track]
+            mine = [row for row in rows if row.startswith(f"| {card['title']} | {build_docs.TRACK_NAMES[track]} |")]
+            assert len(mine) == 1
+            cell = cells(mine[0])[-1]
+            if not head["counted_on"]:
+                assert cell == "not applicable", "a method with no lead on any list has no list to compare"
+                continue
+            entries = card["by_list"][head["counted_on"]][track]["leakage"]
+            if not entries:
+                assert cell == "none found", (card["method"], track)
+                continue
+            flagged += 1
+            strongest = max(entries, key=parts.share_of_answers)
+            assert parts.percent(parts.share_of_answers(strongest)) in cell and parts.resource_in_words(strongest["resource"]) in cell, (card["method"], track)
+            assert ("copies" in cell) == strongest["reads_the_list_itself"], (card["method"], track)
+            assert (len(entries) > 1) == ("other source" in cell), (card["method"], track)
+    assert flagged >= 3, "a test that finds no overlap to flag shows nothing"
+    block = made["RESULTS.md"].split("## Every method")[1].split("## What the methods cover")[0]
+    assert "may have been given" in block, "the table says what the last column means"
+
+
+@needs_the_facts
+def test_where_no_list_has_enough_leads_the_table_of_methods_says_which_list_it_shows_and_that_is_the_one_that_holds_the_most(made, facts):
+    block = made["RESULTS.md"].split("## Every method")[1].split("## What the methods cover")[0]
+    intro = block.split("| Method |")[0]
+    assert "holds the most" in intro and "too few to tell" in intro, "the table says what a row shows where no list has enough"
+    rows, checked = method_rows(made["RESULTS.md"]), 0
+    for card in facts["report"]["cards"]:
+        for track in report_card.TRACKS:
+            head = card["headline"][track]
+            if not card["can_be_tested"] or head["family"] is not None:
+                continue
+            row = next(row for row in rows if row.startswith(f"| {card['title']} | {build_docs.TRACK_NAMES[track]} |"))
+            held = [(card["by_list"][family][track]["base_rate"]["leads"], -place, family) for place, family in enumerate(report_card.FAMILIES) if card["by_list"][family][track]["base_rate"]["leads"]]
+            if held:
+                assert cells(row)[2] == parts.FAMILY_WORDS[max(held)[2]].capitalize(), (card["method"], track)
+                checked += 1
+            else:
+                assert cells(row)[2] == "no lead of this kind was shown for a test gene"
+            assert cells(row)[6] == "too few to tell" and cells(row)[7] == "too few to tell"
+    assert checked >= 3
+
+
+@needs_the_facts
+def test_the_table_of_what_methods_cover_says_which_methods_copy_treatments_from_the_lists_of_answers_and_does_not_call_that_the_only_overlap(made, facts):
+    cover = made["RESULTS.md"].split("## What the methods cover")[1].split("## What none of this")[0]
+    assert "| Method | Genes it speaks for | Copies treatments from the lists of answers |" in cover
+    assert "may have been given" in made["RESULTS.md"].split("## Every method")[1], "the other overlap, through shared sources, is said in the table of methods"
+
+
+@needs_the_facts
+def test_a_statement_of_the_label_counts_that_gains_a_sentence_is_still_one_sentence_to_a_line(monkeypatch):
+    real = verdict.lines
+
+    def lines(facts):
+        out = real(facts)
+        out["counts_of_the_labels"] = {track: f"{text} A second sentence." for track, text in out["counts_of_the_labels"].items()}
+        return out
+
+    monkeypatch.setattr(verdict, "lines", lines)
+    text = build_docs.results_document()
+    holding = [line for line in text.splitlines() if "A second sentence." in line]
+    assert holding and all(line == "A second sentence." for line in holding), "the second sentence is on a line of its own"
+
+
+def origin_rank(source: str) -> int:
+    """Where a file's origin puts it in the document of inputs: a resource, then what this work curated, then what an earlier version computed from the resources before it."""
+    return 2 if source.startswith("built by an earlier version") else 1 if source.startswith("curated by this work") else 0
+
+
+def test_the_document_of_inputs_says_once_that_nothing_outside_the_folder_is_read_and_lists_the_resources_before_what_was_made_from_them(made):
+    manifest = json.loads(paths.INPUTS_MANIFEST.read_text(encoding="utf-8"))
+    text = made["INPUTS.md"]
+    assert text.count("reads nothing outside its own folder") == 1, "said once, and not by both the document and the note of the manifest"
+    for sentence in build_docs.sentences(manifest["note"]):
+        assert text.count(sentence) == 1, f"the note of the manifest is said once, and this sentence is not: {sentence}"
+    rows = [cells(line) for line in text.splitlines() if line.startswith("| `")]
+    assert [row[0].strip("`") for row in rows] == [entry["path"] for entry in sorted(manifest["files"], key=lambda e: (origin_rank(e["upstream"]["source"]), e["path"]))]
+    ranks = [origin_rank(row[2]) for row in rows]
+    assert ranks == sorted(ranks) and set(ranks) == {0, 1, 2}, "a file made from the resources above is below them"
+    first_made = next(index for index, rank in enumerate(ranks) if rank == 2)
+    assert any(rank == 0 for rank in ranks[:first_made]) and all("resources above" in row[2] for row in rows if origin_rank(row[2]) == 2)

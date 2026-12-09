@@ -213,18 +213,22 @@ def tables_document(facts: dict | None = None) -> str:
     return _finish(lines)
 
 
+def _origin_rank(source: str) -> int:
+    """Where a file's origin puts it in the document: a resource first, then what this work curated, and last what an earlier version computed from the resources before it."""
+    return 2 if source.startswith(NOT_A_SOURCE[0]) else 1 if source.startswith(NOT_A_SOURCE[1]) else 0
+
+
 def inputs_document() -> str:
     facts = _facts()
     manifest = json.loads(paths.INPUTS_MANIFEST.read_text(encoding="utf-8"))
-    entries = manifest["files"]
-    built = [entry for entry in entries if entry["upstream"]["source"].startswith(NOT_A_SOURCE[0])]
-    release = facts["release"]["name"]
+    entries = sorted(manifest["files"], key=lambda entry: (_origin_rank(entry["upstream"]["source"]), entry["path"]))
+    built = [entry for entry in entries if _origin_rank(entry["upstream"]["source"]) == 2]
     lines = [HEADER + "# What this package reads, and where it came from\n", TERMS,
-             f"\n{release.capitalize()} reads nothing outside its own folder.",
-             "Everything below was copied in or fetched once, and the copy is checked against this record before any stage runs.\n",
+             "\nEverything below was copied in or fetched once, and the copy is checked against this record before any stage runs.",
+             f"Taken from commit `{manifest['taken_from_commit']}`.\n",
              *sentences(manifest["note"]),
-             f"\nTaken from commit `{manifest['taken_from_commit']}`.\n",
-             "\n| File | What it is for | Where it came from | Release | When |",
+             "The files from a resource come first, then what this work curated, then what an earlier version computed from the resources above.\n",
+             "| File | What it is for | Where it came from | Release | When |",
              "| --- | --- | --- | --- | --- |"]
     for entry in entries:
         upstream = entry["upstream"]
@@ -301,6 +305,17 @@ def _plain_row(family: str, track: str, held: dict) -> str:
             f"| {parts.signed_share(against['difference'], exact=True)} ({parts.signed_range(against['low'], against['high'])}) | {parts.one_in(against['p'])} | {parts.points(against['smallest_gap_detectable'])} |")
 
 
+def _overlap(entries: list[dict]) -> str:
+    """How much of the known treatments on a list a method's own inputs also hold, as the report says it: the strongest source, and how many others there are."""
+    if not entries:
+        return "none found"
+    strongest = max(entries, key=parts.share_of_answers)
+    where, share = parts.resource_in_words(strongest["resource"]), parts.percent(parts.share_of_answers(strongest))
+    said = f"copies {where}: {share} of the answers" if strongest["reads_the_list_itself"] else f"{share} of the answers come from {where}"
+    others = len(entries) - 1
+    return said + (f", and {parts.plural(others, 'other source')}" if others else "")
+
+
 def _method_rows(facts: dict) -> list[str]:
     rows = []
     for card in facts["report"]["cards"]:
@@ -308,13 +323,14 @@ def _method_rows(facts: dict) -> list[str]:
             headline = card["headline"][track]
             figures = headline["figures"]
             if not card["can_be_tested"]:
-                rows.append(f"| {card['title']} | {TRACK_NAMES[track]} | cannot be tested | | | | | cannot be tested |")
+                rows.append(f"| {card['title']} | {TRACK_NAMES[track]} | cannot be tested | - | - | - | - | cannot be tested | not applicable |")
                 continue
             family = headline["counted_on"]
             counted = parts.FAMILY_WORDS[family].capitalize() if family else "no lead of this kind was shown for a test gene"
             told = headline["family"] is not None
             lift = f"{parts.times(figures['lift'])} ({parts.times_range(figures['lift_low'], figures['lift_high'])})" if told else "too few to tell"
-            rows.append(f"| {card['title']} | {TRACK_NAMES[track]} | {counted} | {number(figures['leads'])} | {number(figures['hits'])} | {number(figures['groups'])} | {lift} | {figures['label']} |")
+            overlap = _overlap(card["by_list"][family][track]["leakage"]) if family else "not applicable"
+            rows.append(f"| {card['title']} | {TRACK_NAMES[track]} | {counted} | {number(figures['leads'])} | {number(figures['hits'])} | {number(figures['groups'])} | {lift} | {figures['label']} | {overlap} |")
     return rows
 
 
@@ -345,7 +361,8 @@ def results_document() -> str:
             lines.append(_found_row(family, track, head[family][track]))
     lines.append("")
     for track, text in said["counts_of_the_labels"].items():
-        lines.extend([f"Taking the methods one by one, on the first look and on {TRACK_NAMES[track]}.", text])
+        lines.append(f"Taking the methods one by one, on the first look and on {TRACK_NAMES[track]}.")
+        lines.extend(sentences(text))
 
     lines.append("\n## Question two: does a method add to a list of common treatments?\n")
     for track, text in said["adds_to_the_common_list"].items():
@@ -381,17 +398,23 @@ def results_document() -> str:
     lines.extend(sentences(said["published_records"]))
 
     lines.append("\n## Every method\n")
-    lines.append("Each method on the most trusted list that has enough of its leads to tell, and on that list only: the first look where it is blind, then the lists seen before, then the list the methods were built on.\n")
-    lines.append("| Method | Track | Counted on | Leads | Known treatments | Disease groups | Times as often as picking at random (range) | Said as |")
-    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
+    lines.append("Each method is shown on the most trusted list that has enough of its leads to tell, and on that list only: the first look where it is blind, then the lists seen before, then the list the methods were built on.")
+    lines.append("Where no list has enough, the row shows the list that holds the most of the method's leads, and says too few to tell.\n")
+    lines.append("| Method | Track | Counted on | Leads | Known treatments | Disease groups | Times as often as picking at random (range) | Said as | Inputs overlap the answers |")
+    lines.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     lines.extend(_method_rows(facts))
+    lines.extend(["",
+                  "The last column is about the list the row was counted on.",
+                  "It says what share of that list's known treatments came from a source the method reads, or from a source that draws on it, and which source that is.",
+                  "A method that was given part of the answers may have been given some of what it finds, so a large share makes its figure an upper limit even where the list is blind.",
+                  "A method that copies treatments from a list of answers says so, and none found means that no source of its inputs is also a source of that list."])
 
     lines.append("\n## What the methods cover\n")
-    lines.append("| Method | Genes it speaks for | Reads the list of answers itself |")
+    lines.append("| Method | Genes it speaks for | Copies treatments from the lists of answers |")
     lines.append("| --- | --- | --- |")
     for card in facts["report"]["cards"]:
         lines.append(f"| {card['title']} | {number(card['speaks_for_cdg_genes'])} of {number(card['of_cdg_genes'])} | {'yes' if card['reads_the_list_itself'] else 'no'} |")
-    lines.append(f"\n{parts.plural(methods['that_cannot_be_tested'], 'method')} cannot be tested this way, and {number(methods['that_read_a_list_of_answers'])} read the lists of answers themselves, which the pages say beside their figures.")
+    lines.append(f"\n{parts.plural(methods['that_cannot_be_tested'], 'method')} cannot be tested this way, and {number(methods['that_read_a_list_of_answers'])} copy treatments from the lists of answers themselves, which the pages say beside their figures.")
 
     lines.append("\n## What none of this can tell you\n")
     for line in bench["limits"]:

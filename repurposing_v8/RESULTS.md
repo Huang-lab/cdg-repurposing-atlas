@@ -90,40 +90,46 @@ On the published records of the CDG genes themselves, which is not blind because
 
 ## Every method
 
-Each method on the most trusted list that has enough of its leads to tell, and on that list only: the first look where it is blind, then the lists seen before, then the list the methods were built on.
+Each method is shown on the most trusted list that has enough of its leads to tell, and on that list only: the first look where it is blind, then the lists seen before, then the list the methods were built on.
+Where no list has enough, the row shows the list that holds the most of the method's leads, and says too few to tell.
 
-| Method | Track | Counted on | Leads | Known treatments | Disease groups | Times as often as picking at random (range) | Said as |
-| --- | --- | --- | --- | --- | --- | --- | --- |
-| Give back what the broken step made | approved medicines | The first look | 1 | 0 | 1 | too few to tell | too few to tell |
-| Give back what the broken step made | nutrients and supplements | The lists seen before | 330 | 24 | 38 | 40 times (26 to 58) | better than guessing |
-| Feed a route around the block | approved medicines | no lead of this kind was shown for a test gene | 0 | 0 | 0 | too few to tell | too few to tell |
-| Feed a route around the block | nutrients and supplements | The list the methods were built on | 53 | 3 | 9 | 45 times (0.0 to 80) | not distinguishable from guessing |
-| Raise the sugar donor | approved medicines | cannot be tested | | | | | cannot be tested |
-| Raise the sugar donor | nutrients and supplements | cannot be tested | | | | | cannot be tested |
-| Borrow from a gene next door | approved medicines | The lists seen before | 102 | 20 | 22 | 292 times (169 to 480) | better than guessing |
-| Borrow from a gene next door | nutrients and supplements | The lists seen before | 183 | 32 | 29 | 91 times (57 to 135) | better than guessing |
-| Raise the gene itself in cells | approved medicines | The first look | 2,017 | 3 | 24 | 1.2 times (0.0 to 3.2) | not distinguishable from guessing |
-| Raise the gene itself in cells | nutrients and supplements | The lists seen before | 113 | 0 | 23 | 0.0 times (0.0 to 14) | not distinguishable from guessing |
-| Act on the gene's own protein | approved medicines | The first look | 45 | 12 | 8 | 165 times (28 to 236) | better than guessing |
-| Act on the gene's own protein | nutrients and supplements | The first look | 5 | 1 | 1 | too few to tell | too few to tell |
-| Act on a protein linked to the gene's protein | approved medicines | The list the methods were built on | 53 | 0 | 3 | too few to tell | too few to tell |
-| Act on a protein linked to the gene's protein | nutrients and supplements | The list the methods were built on | 6 | 0 | 2 | too few to tell | too few to tell |
-| Act on a protein a few steps away | approved medicines | The first look | 153 | 2 | 11 | 10 times (0.0 to 27) | not distinguishable from guessing |
-| Act on a protein a few steps away | nutrients and supplements | The first look | 5 | 0 | 1 | too few to tell | too few to tell |
-| Use a look-alike of the natural substrate | approved medicines | The lists seen before | 189 | 1 | 19 | 9.2 times (0.0 to 38) | not distinguishable from guessing |
-| Use a look-alike of the natural substrate | nutrients and supplements | The lists seen before | 534 | 15 | 29 | 15 times (6.7 to 30) | better than guessing |
-| Copy a rescue found in a model organism | approved medicines | The lists seen before | 37 | 3 | 6 | too few to tell | too few to tell |
-| Copy a rescue found in a model organism | nutrients and supplements | no lead of this kind was shown for a test gene | 0 | 0 | 0 | too few to tell | too few to tell |
-| Use the scores of a public drug-matching model | approved medicines | The first look | 901 | 17 | 22 | 22 times (7.0 to 35) | better than guessing |
-| Use the scores of a public drug-matching model | nutrients and supplements | The lists seen before | 156 | 8 | 31 | 29 times (8.6 to 55) | better than guessing |
-| Block a step before the broken one | approved medicines | The lists seen before | 73 | 6 | 11 | 180 times (56 to 378) | better than guessing |
-| Block a step before the broken one | nutrients and supplements | no lead of this kind was shown for a test gene | 0 | 0 | 0 | too few to tell | too few to tell |
-| Borrow from genes with alike clinical features | approved medicines | The first look | 176 | 3 | 24 | 16 times (0.0 to 51) | not distinguishable from guessing |
-| Borrow from genes with alike clinical features | nutrients and supplements | The lists seen before | 352 | 37 | 38 | 65 times (38 to 99) | better than guessing |
+| Method | Track | Counted on | Leads | Known treatments | Disease groups | Times as often as picking at random (range) | Said as | Inputs overlap the answers |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Give back what the broken step made | approved medicines | The first look | 1 | 0 | 1 | too few to tell | too few to tell | none found |
+| Give back what the broken step made | nutrients and supplements | The lists seen before | 330 | 24 | 38 | 40 times (26 to 58) | better than guessing | none found |
+| Feed a route around the block | approved medicines | no lead of this kind was shown for a test gene | 0 | 0 | 0 | too few to tell | too few to tell | not applicable |
+| Feed a route around the block | nutrients and supplements | The list the methods were built on | 53 | 3 | 9 | 45 times (0.0 to 80) | not distinguishable from guessing | none found |
+| Raise the sugar donor | approved medicines | cannot be tested | - | - | - | - | cannot be tested | not applicable |
+| Raise the sugar donor | nutrients and supplements | cannot be tested | - | - | - | - | cannot be tested | not applicable |
+| Borrow from a gene next door | approved medicines | The lists seen before | 102 | 20 | 22 | 292 times (169 to 480) | better than guessing | copies the answers of an earlier list: 46% of the answers |
+| Borrow from a gene next door | nutrients and supplements | The lists seen before | 183 | 32 | 29 | 91 times (57 to 135) | better than guessing | copies the answers of an earlier list: 84% of the answers |
+| Raise the gene itself in cells | approved medicines | The first look | 2,017 | 3 | 24 | 1.2 times (0.0 to 3.2) | not distinguishable from guessing | none found |
+| Raise the gene itself in cells | nutrients and supplements | The lists seen before | 113 | 0 | 23 | 0.0 times (0.0 to 14) | not distinguishable from guessing | none found |
+| Act on the gene's own protein | approved medicines | The first look | 45 | 12 | 8 | 165 times (28 to 236) | better than guessing | none found |
+| Act on the gene's own protein | nutrients and supplements | The first look | 5 | 1 | 1 | too few to tell | too few to tell | none found |
+| Act on a protein linked to the gene's protein | approved medicines | The list the methods were built on | 53 | 0 | 3 | too few to tell | too few to tell | 3.1% of the answers come from ChEMBL, a public database of medicines and the proteins they act on |
+| Act on a protein linked to the gene's protein | nutrients and supplements | The list the methods were built on | 6 | 0 | 2 | too few to tell | too few to tell | 0.89% of the answers come from ChEMBL, a public database of medicines and the proteins they act on |
+| Act on a protein a few steps away | approved medicines | The first look | 153 | 2 | 11 | 10 times (0.0 to 27) | not distinguishable from guessing | none found |
+| Act on a protein a few steps away | nutrients and supplements | The first look | 5 | 0 | 1 | too few to tell | too few to tell | none found |
+| Use a look-alike of the natural substrate | approved medicines | The lists seen before | 189 | 1 | 19 | 9.2 times (0.0 to 38) | not distinguishable from guessing | none found |
+| Use a look-alike of the natural substrate | nutrients and supplements | The lists seen before | 534 | 15 | 29 | 15 times (6.7 to 30) | better than guessing | none found |
+| Copy a rescue found in a model organism | approved medicines | The lists seen before | 37 | 3 | 6 | too few to tell | too few to tell | none found |
+| Copy a rescue found in a model organism | nutrients and supplements | no lead of this kind was shown for a test gene | 0 | 0 | 0 | too few to tell | too few to tell | not applicable |
+| Use the scores of a public drug-matching model | approved medicines | The first look | 901 | 17 | 22 | 22 times (7.0 to 35) | better than guessing | 100% of the answers come from the assessment reports of the European Medicines Agency, and 2 other sources |
+| Use the scores of a public drug-matching model | nutrients and supplements | The lists seen before | 156 | 8 | 31 | 29 times (8.6 to 55) | better than guessing | none found |
+| Block a step before the broken one | approved medicines | The lists seen before | 73 | 6 | 11 | 180 times (56 to 378) | better than guessing | none found |
+| Block a step before the broken one | nutrients and supplements | no lead of this kind was shown for a test gene | 0 | 0 | 0 | too few to tell | too few to tell | not applicable |
+| Borrow from genes with alike clinical features | approved medicines | The first look | 176 | 3 | 24 | 16 times (0.0 to 51) | not distinguishable from guessing | none found |
+| Borrow from genes with alike clinical features | nutrients and supplements | The lists seen before | 352 | 37 | 38 | 65 times (38 to 99) | better than guessing | copies the answers of an earlier list: 84% of the answers |
+
+The last column is about the list the row was counted on.
+It says what share of that list's known treatments came from a source the method reads, or from a source that draws on it, and which source that is.
+A method that was given part of the answers may have been given some of what it finds, so a large share makes its figure an upper limit even where the list is blind.
+A method that copies treatments from a list of answers says so, and none found means that no source of its inputs is also a source of that list.
 
 ## What the methods cover
 
-| Method | Genes it speaks for | Reads the list of answers itself |
+| Method | Genes it speaks for | Copies treatments from the lists of answers |
 | --- | --- | --- |
 | Give back what the broken step made | 142 of 198 | no |
 | Feed a route around the block | 10 of 198 | no |
@@ -139,7 +145,7 @@ Each method on the most trusted list that has enough of its leads to tell, and o
 | Block a step before the broken one | 15 of 198 | no |
 | Borrow from genes with alike clinical features | 184 of 198 | yes |
 
-1 method cannot be tested this way, and 2 read the lists of answers themselves, which the pages say beside their figures.
+1 method cannot be tested this way, and 2 copy treatments from the lists of answers themselves, which the pages say beside their figures.
 
 ## What none of this can tell you
 

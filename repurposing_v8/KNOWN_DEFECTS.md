@@ -13,6 +13,10 @@ No defect of the result is known as this is written.
 A defect found later is added below, with the day it was found, what it affects, and what to read instead.
 The score is not taken again: it was taken once, and the stages that froze, built and scored refuse a second time.
 
+One cosmetic defect is known.
+`python3 -I repurposing_v8/run.py status` still heads its list "version 8, in preparation", because the word is in `release.json`, which the freeze names and which cannot be changed afterwards.
+It is on no page and in no table.
+
 ## What limits every figure
 
 **Nothing measured here is about CDG.**

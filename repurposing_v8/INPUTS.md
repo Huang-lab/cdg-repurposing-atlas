@@ -6,19 +6,17 @@
 For non-commercial research use only.
 Every row this package produces is a hypothesis for laboratory evaluation and never a clinical recommendation.
 
-Version 8 reads nothing outside its own folder.
 Everything below was copied in or fetched once, and the copy is checked against this record before any stage runs.
+Taken from commit `b1ba2d4e18c1f25f26bd926686f0ee9f6785b112`.
 
 Every file version 8 reads.
 A copied file is byte for byte the file named by its origin, which is a file of version 7's inputs; its earlier origin is what version 7 recorded for it.
 A fetched file records its address, its release, the day it was taken and its hash.
 Version 8 reads nothing outside its own folder, so this manifest is where a reader finds out what each input is and where it came from.
-
-Taken from commit `b1ba2d4e18c1f25f26bd926686f0ee9f6785b112`.
+The files from a resource come first, then what this work curated, then what an earlier version computed from the resources above.
 
 | File | What it is for | Where it came from | Release | When |
 | --- | --- | --- | --- | --- |
-| `assets/fonts_embed.css` | the fonts, embedded, so a page needs nothing from outside | built by an earlier version of this work from the resources above | not recorded | not recorded |
 | `block_e_sources/MEDIC_NOTICE.md` | the notice that MeDIC asks to be shipped with its data: whose data it holds, what was done to it, and under what terms, which this package keeps beside the tables made from it | MeDIC, release 2.0.0, as the Monarch Initiative mirrors it | MeDIC 2.0.0 (made 2026-11-01) | 2026-12-08 |
 | `block_e_sources/drugcentral_drugs.csv.gz` | what each structure of DrugCentral is: its InChIKey, the structures it is a form of, the authorities that approved it, its ATC classes and its ChEMBL, PubChem and ChEBI identifiers, so that a drug is an entry of a catalogue only by an identifier that the two share | DrugCentral, University of New Mexico | DrugCentral 2027, database dump of 2026-09-25 (database version 56, made 2026-09-02) | 2026-12-08 |
 | `block_e_sources/drugcentral_indications.csv.gz` | what DrugCentral says each drug is indicated for, contraindicated in or used for off the label, by the disease and its UMLS and SNOMED CT identifiers, so that the builder of the answer list made after the freeze can read which diseases a drug is approved for | DrugCentral, University of New Mexico | DrugCentral 2027, database dump of 2026-09-25 (database version 56, made 2026-09-02) | 2026-12-08 |
@@ -29,29 +27,10 @@ Taken from commit `b1ba2d4e18c1f25f26bd926686f0ee9f6785b112`.
 | `block_e_sources/orphanet_genes.csv.gz` | which gene Orphanet says is involved in which rare disorder, and in what way (the words Orphanet uses for it), by the HGNC identifier of the gene, so that a disease is joined to the genes that cause it | Orphadata, Orphanet (INSERM) | Orphadata, products 1, 6 and 3_150, made 2026-06-23 | 2026-12-08 |
 | `block_e_sources/orphanet_matches.csv.gz` | which disorder of Orphanet is exactly the same as which term of MONDO or which concept of UMLS, so that a disease that a source names by one of them is joined to the genes that cause it | Orphadata, Orphanet (INSERM) | Orphadata, products 1, 6 and 3_150, made 2026-06-23 | 2026-12-08 |
 | `block_e_sources/orphanet_metabolic.csv.gz` | the disorders of the classification of rare inborn errors of metabolism of Orphanet, so that the answer list can say which of its diseases are one | Orphadata, Orphanet (INSERM) | Orphadata, products 1, 6 and 3_150, made 2026-06-23 | 2026-12-08 |
-| `cdg_catalog/gene_catalog.csv` | one row per CDG gene: its disorder, its disease forms and the direction of the disease | curated by this work from published literature and trial registries | not recorded | not recorded |
-| `cdg_catalog/modality_blueprint.csv` | for each CDG gene: how many patient variants change one amino acid, what the protein's architecture is, and whether a stabiliser is worth considering | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `cdg_catalog/per_gene_summary.csv` | the disease forms of each CDG gene | curated by this work from published literature and trial registries | not recorded | not recorded |
-| `cdg_evidence/sources.csv` | every cited record, with the result of checking that it exists and says what is claimed | curated by this work from published literature and trial registries | not recorded | not recorded |
-| `cdg_evidence/treatments.csv` | what has been reported for a CDG gene in patients or in the laboratory | curated by this work from published literature and trial registries | not recorded | not recorded |
-| `cdg_evidence/tried_or_avoid.csv` | what was tried without benefit, caused harm, or must be avoided | curated by this work from published literature and trial registries | not recorded | not recorded |
-| `engine_caches/cofactor_components.csv.gz` | the parts of each nutrient score: cofactor, reaction product, transported metabolite and the rest | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `engine_caches/donor_pairs.csv` | the sugar donor a transferase or a transporter needs, and the nutrient that raises it | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `engine_caches/flux_accumulation_scope.json` | which genes and items the accumulation scores cover | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `engine_caches/flux_accumulation_scores.csv.gz` | drugs that relieve a metabolite the blocked enzyme lets build up | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `engine_caches/flux_bypass_scope.json` | which genes and items the bypass scores cover | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `engine_caches/flux_bypass_scores.csv.gz` | nutrients that feed a route around the blocked step | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `engine_caches/paralog_candidates.csv` | pairs of related genes with their sequence identity and enzyme numbers | built by an earlier version of this work from the resources above | not recorded | not recorded |
 | `engine_caches/perturbation_signatures.csv.gz` | which genes a drug raises or lowers in cell lines | Enrichr, LINCS L1000 consensus signatures and GEO drug perturbations | not recorded | 2026-11-28 |
 | `engine_caches/string_degrees.csv.gz` | how many partners each protein has, so a hub is not mistaken for a specific partner | STRING | 12.0 | 2026-11-28 |
 | `engine_caches/string_edges.csv.gz` | measured and curated interactions between human proteins | STRING | 12.0 | 2026-11-28 |
 | `library/catalogue_structure_keys.csv.gz` | the 2D structure keys that PubChem gives each entry of the two candidate catalogues, by InChIKey, so that the look-alike method can say how alike a candidate is to a compound the body makes | PubChem, 2D structure keys | PubChem, rolling release as taken on the day recorded | 2026-12-08 |
-| `library/drug_library.csv` | Track A: the approved human drugs that may be nominated | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `library/equivalence.csv` | which library entries are the same item, so a salt and its base are never counted twice | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `library/gene_universe.csv` | every human protein-coding gene, which of them are the 198 CDG genes, and the direction of each disease | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `library/gene_universe_ensembl.csv` | the Ensembl identifier of each gene, which the metabolic model is labelled with | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `library/mendelian_druggable_universe.txt` | the genes an earlier version scored, one of the sources of the scoring universe | built by an earlier version of this work from the resources above | not recorded | not recorded |
-| `library/nutrient_library.csv` | Track B: the clean supplementable nutrients that may be nominated | built by an earlier version of this work from the resources above | not recorded | not recorded |
 | `model/human_gem.xml.gz` | the human metabolic model: reactions, the metabolites they use and make, and which genes can run each one | Human-GEM, with the CDG patch of version 3 | 2.1.1 | not recorded |
 | `model/metabolite_structure_keys.csv.gz` | the 2D structure keys that PubChem gives each metabolite of the human metabolic model that has a PubChem compound number, so that the look-alike method can compare a candidate with what an enzyme makes or uses | PubChem, 2D structure keys | PubChem, rolling release as taken on the day recorded | 2026-12-08 |
 | `networks/chembl_bioactivities.csv.gz` | measured binding of an approved drug to a human target | ChEMBL | 35 | 2026-11-28 |
@@ -69,7 +48,6 @@ Taken from commit `b1ba2d4e18c1f25f26bd926686f0ee9f6785b112`.
 | `networks/reactome_gene_pathways.csv.gz` | which genes take part in which pathway | Reactome | not recorded | 2026-11-28 |
 | `networks/reactome_metabolite_pathways.csv.gz` | which small molecules take part in which pathway | Reactome | not recorded | 2026-11-28 |
 | `networks/reactome_pathway_tree.csv.gz` | which pathway sits under which, used to keep to the metabolism part of the tree | Reactome pathway relations | 98 | 2026-11-30 |
-| `networks/signed_adjacency.csv.gz` | which metabolite a gene makes, needs or transports, with the sign of the relation | built by an earlier version of this work from the resources above | not recorded | not recorded |
 | `networks/uniprot_human_reviewed.csv.gz` | the reviewed human proteins, their families, their enzyme numbers and the diseases they cause | UniProt, reviewed human proteins | not recorded | 2026-11-28 |
 | `safety/drug_classes.csv` | the drug classes a safety grade may fire on | US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits | not recorded | 2026-11-30 |
 | `safety/drug_safety.csv.gz` | boxed warnings, label findings and liver-injury rank for each drug | US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits | not recorded | 2026-11-30 |
@@ -80,12 +58,33 @@ Taken from commit `b1ba2d4e18c1f25f26bd926686f0ee9f6785b112`.
 | `safety/organ_flags.csv` | which organs a disease and a drug each involve, so an overlap can be seen | US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits | not recorded | 2026-11-30 |
 | `safety/sentences.csv` | the plain sentence shown for each safety reason | US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits | not recorded | 2026-11-30 |
 | `safety/sources.json` | where each safety table was downloaded from, and when | US DailyMed labels, FDA DILIrank, ChEMBL boxed warnings and NAM upper intake limits | not recorded | 2026-11-30 |
+| `cdg_catalog/gene_catalog.csv` | one row per CDG gene: its disorder, its disease forms and the direction of the disease | curated by this work from published literature and trial registries | not recorded | not recorded |
+| `cdg_catalog/per_gene_summary.csv` | the disease forms of each CDG gene | curated by this work from published literature and trial registries | not recorded | not recorded |
+| `cdg_evidence/sources.csv` | every cited record, with the result of checking that it exists and says what is claimed | curated by this work from published literature and trial registries | not recorded | not recorded |
+| `cdg_evidence/treatments.csv` | what has been reported for a CDG gene in patients or in the laboratory | curated by this work from published literature and trial registries | not recorded | not recorded |
+| `cdg_evidence/tried_or_avoid.csv` | what was tried without benefit, caused harm, or must be avoided | curated by this work from published literature and trial registries | not recorded | not recorded |
 | `truth/block_b.csv` | a second set of known treatments, opened in version 3 | curated by this work from published literature and trial registries | not recorded | not recorded |
 | `truth/development.csv` | known treatments of other genetic diseases, used while the methods were built | curated by this work from published literature and trial registries | not recorded | not recorded |
 | `truth/used_blocks/block_c.csv` | a set opened once in version 4; not blind for this version | curated by this work from published literature and trial registries | not recorded | not recorded |
 | `truth/used_blocks/block_c_hashes.txt` | the hash the block C file had when it was sealed | curated by this work from published literature and trial registries | not recorded | not recorded |
 | `truth/used_blocks/block_d.csv` | a set built from DDIEM and opened once in version 5; not blind for this version | curated by this work from published literature and trial registries | not recorded | not recorded |
 | `truth/used_blocks/block_d_hashes.txt` | the hash the block D file had when it was sealed | curated by this work from published literature and trial registries | not recorded | not recorded |
+| `assets/fonts_embed.css` | the fonts, embedded, so a page needs nothing from outside | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `cdg_catalog/modality_blueprint.csv` | for each CDG gene: how many patient variants change one amino acid, what the protein's architecture is, and whether a stabiliser is worth considering | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `engine_caches/cofactor_components.csv.gz` | the parts of each nutrient score: cofactor, reaction product, transported metabolite and the rest | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `engine_caches/donor_pairs.csv` | the sugar donor a transferase or a transporter needs, and the nutrient that raises it | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `engine_caches/flux_accumulation_scope.json` | which genes and items the accumulation scores cover | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `engine_caches/flux_accumulation_scores.csv.gz` | drugs that relieve a metabolite the blocked enzyme lets build up | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `engine_caches/flux_bypass_scope.json` | which genes and items the bypass scores cover | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `engine_caches/flux_bypass_scores.csv.gz` | nutrients that feed a route around the blocked step | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `engine_caches/paralog_candidates.csv` | pairs of related genes with their sequence identity and enzyme numbers | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `library/drug_library.csv` | Track A: the approved human drugs that may be nominated | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `library/equivalence.csv` | which library entries are the same item, so a salt and its base are never counted twice | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `library/gene_universe.csv` | every human protein-coding gene, which of them are the 198 CDG genes, and the direction of each disease | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `library/gene_universe_ensembl.csv` | the Ensembl identifier of each gene, which the metabolic model is labelled with | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `library/mendelian_druggable_universe.txt` | the genes an earlier version scored, one of the sources of the scoring universe | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `library/nutrient_library.csv` | Track B: the clean supplementable nutrients that may be nominated | built by an earlier version of this work from the resources above | not recorded | not recorded |
+| `networks/signed_adjacency.csv.gz` | which metabolite a gene makes, needs or transports, with the sign of the relation | built by an earlier version of this work from the resources above | not recorded | not recorded |
 
 ## What this package uses of the work of others
 
