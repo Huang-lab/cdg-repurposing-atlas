@@ -254,14 +254,39 @@ def compare_rate(bad: Disagreements, where: str, mine: dict, reported: dict) -> 
 # The lists that a method may read as an input, by the name the package gives each one as a resource, and the name the answer table gives the list.
 LISTS_READ_AS_INPUTS = {"the development list": "development", "block B": "block_b"}
 
+# The list that was built after the freeze names the source of an answer, or both sources joined by " + " in a fixed order when both support it, and neither source names the resources it draws on. The definition,
+# in the words of the package's account of the overlaps, is that a source counts for what it is said to draw on: DrugCentral counts an indication only where the drug has an approval of the FDA, the EMA or the PMDA;
+# MeDIC was extracted from the labels of the FDA, the EMA, the PMDA and the CDSCO, with the drug and disease lists of Every Cure as an input. The names are the ones the methods use for their inputs.
+# This is a copy of facts and not of code, and a test holds it to the package's table, so that a change in one that is not made in the other is found.
+ANSWER_SOURCES_JOINED_BY = " + "
+SOURCES_DRAW_ON = {
+    "DrugCentral": ("FDA labels and approvals", "EMA assessment reports"),
+    "MeDIC": ("FDA labels and approvals", "EMA assessment reports", "Every Cure MATRIX"),
+}
+
+
+def answers_reaching(known: pd.DataFrame) -> dict[str, int]:
+    """For each resource, how many known treatments stand for it: recorded as that resource, recorded as one of the sources a joined name joins, or recorded as a source that is said to draw on it.
+
+    An answer is counted once for a resource however many of its sources reach it, because what is counted is answers. For every list but the one built after the freeze this is the plain count of each name.
+    """
+    reached: dict[str, int] = defaultdict(int)
+    for recorded in known["resource"]:
+        names = set(str(recorded).split(ANSWER_SOURCES_JOINED_BY))
+        for part in tuple(names):
+            names |= set(SOURCES_DRAW_ON.get(part, ()))
+        for name in names:
+            reached[name] += 1
+    return dict(reached)
+
 
 def recount_overlaps(bad: Disagreements, where: str, found: dict, known: pd.DataFrame) -> None:
     """What the answers say about where they came from, against what the report says a method's inputs and the catalogue share with them.
 
     A method that reads a list has read the answers of that list and no others; a method whose inputs include a resource shares the answers that came from it; and the catalogue every method chooses from
-    shares what it shares. Each count is made again here from the `block` and `resource` of each known treatment in the answer table.
+    shares what it shares. Each count is made again here from the `block` and `resource` of each known treatment in the answer table, a source counting for the resources it draws on (see `answers_reaching`).
     """
-    by_resource = known["resource"].value_counts().to_dict()
+    by_resource = answers_reaching(known)
     by_block = known["block"].value_counts().to_dict()
     total = len(known)
     for flag in found["catalogue"]["flags"]:

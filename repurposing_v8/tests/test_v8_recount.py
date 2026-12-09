@@ -450,6 +450,51 @@ def test_a_wrong_count_of_a_shared_resource_a_flag_that_is_missing_and_a_list_no
     assert any("a list this recount does not know: block Z" in line for line in overlaps_found(recount, report))
 
 
+# The list that was built after the freeze names its sources and not the resources they draw on, and an answer that both sources support names both.
+THE_NEW_LIST = pd.DataFrame({"block": ["block_e"] * 5, "resource": ["DrugCentral", "DrugCentral", "MeDIC", "DrugCentral + MeDIC", "DrugCentral + MeDIC"]})
+THE_NEW_LIST_REACHES = {"DrugCentral": 4, "MeDIC": 3, "FDA labels and approvals": 5, "EMA assessment reports": 5, "Every Cure MATRIX": 3}
+OVERLAPS_OF_THE_NEW_LIST = {
+    "catalogue": {"sources": {"Every Cure MATRIX": 10, "ChEMBL": 80}, "flags": [{"resource": "Every Cure MATRIX", "answers_from_it": 3, "answers": 5}]},
+    "ancestry": {
+        "matrix": [{"resource": resources.FDA, "answers_from_it": 5, "answers": 5, "reads_the_list_itself": False}, {"resource": resources.EMA, "answers_from_it": 5, "answers": 5, "reads_the_list_itself": False},
+                   {"resource": resources.MATRIX, "answers_from_it": 3, "answers": 5, "reads_the_list_itself": False}],
+        "target": [],
+    },
+}
+
+
+def overlaps_of_the_new_list(recount, report: dict) -> list[str]:
+    bad = recount.Disagreements()
+    recount.recount_overlaps(bad, "the new list", report, THE_NEW_LIST)
+    return bad.found
+
+
+def test_an_answer_counts_for_every_resource_its_source_draws_on_and_once_however_many_of_its_sources_reach_it(recount):
+    assert recount.answers_reaching(THE_NEW_LIST) == THE_NEW_LIST_REACHES, "the two answers that both sources support count once for the FDA, which both draw on"
+    older = recount.answers_reaching(KNOWN)
+    assert older == KNOWN["resource"].value_counts().to_dict(), "for a list whose answers name the resource itself the count is the plain count of each name"
+
+
+def test_a_method_that_reads_what_a_source_of_the_new_list_draws_on_is_recounted_to_share_that_source_with_the_answers_it_was_taken_from(recount):
+    assert overlaps_of_the_new_list(recount, OVERLAPS_OF_THE_NEW_LIST) == []
+    literal = copy.deepcopy(OVERLAPS_OF_THE_NEW_LIST)
+    literal["ancestry"]["matrix"][0]["answers_from_it"] = 0
+    found = overlaps_of_the_new_list(recount, literal)
+    assert len(found) == 1 and "matrix flag FDA labels and approvals answers from it" in found[0] and "recounted 5, reported 0" in found[0], "a count that does not follow the source to what it draws on is found"
+    twice = copy.deepcopy(OVERLAPS_OF_THE_NEW_LIST)
+    twice["ancestry"]["matrix"][2]["answers_from_it"] = 5
+    assert any("matrix flag Every Cure MATRIX answers from it" in line and "recounted 3, reported 5" in line for line in overlaps_of_the_new_list(recount, twice)), "only the answers of the source that draws on it"
+    unflagged = copy.deepcopy(OVERLAPS_OF_THE_NEW_LIST)
+    unflagged["catalogue"]["flags"] = []
+    assert any("catalogue sources that the answers share and the report does not flag" in line and "Every Cure MATRIX" in line for line in overlaps_of_the_new_list(recount, unflagged)), "a source of the catalogue that the answers reach only through another is still one the report must flag"
+
+
+def test_the_table_of_what_each_source_draws_on_is_the_package_s_table_so_that_a_change_in_one_is_found_in_the_other(recount):
+    """The recount copies the facts and none of the code. If the package's table changes and this one does not, the recount disagrees with the score and a person decides which is right; this finds it earlier."""
+    assert recount.SOURCES_DRAW_ON == {source: tuple(draws) for source, draws in resources.DRAWS_ON.items()}
+    assert recount.ANSWER_SOURCES_JOINED_BY == resources.JOINED
+
+
 def test_leads_dropped_from_a_table_are_found_which_is_what_a_cap_does(recount, world, tmp_path, capsys):
     """Version 7 kept at most five leads of a disease group, the right ones first. The figures it published were worked out from what was kept, and not one of the files it wrote could show it."""
     leads = world["leads"]
