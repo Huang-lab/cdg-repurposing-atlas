@@ -94,6 +94,10 @@ Every figure on them is therefore an upper limit, and none of it is blind.
 Both of those sentences appear on the public page beside the numbers.
 
 Every row of a scorecard says which lists it rests on: used to build (development), seen before (blocks B, C and D), or first look (block E).
+It also says whether a figure on it can be called blind.
+That is never so on the first four lists, and it is so on block E only on a track where the list is large enough, as set out below under "How large it must be to be read".
+A track where it is not large enough is marked **too few to tell** on every row, with the counts and what the floor needs.
+The words are made once, in the report of the score, and copied to every row of the scorecard and of the table of kinds of lead.
 
 The three repairs of version 7 are kept, and made on the label side only.
 Every row is read through the same item key the methods use.

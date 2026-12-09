@@ -760,10 +760,10 @@ def a_family_report(measured: dict) -> dict:
     tracks = {}
     for track, found in measured["report"]["tracks"].items():
         answers_from = {resources.GENEREVIEWS: 3, resources.CHEMBL: 1}
-        found = {**found, "ancestry": ancestry.for_methods((ALPHA, BETA), answers_from, {}), "floor": {"large_enough": False}, "can_be_called_blind": False,
+        found = {**found, "ancestry": ancestry.for_methods((ALPHA, BETA), answers_from, {}), "floor": {"large_enough": False}, "can_be_called_blind": False, "blind": "no: every figure on this list is an upper limit",
                  "catalogue": ancestry.the_catalogue(f"{track}s", 100, {resources.CHEMBL: 60, resources.CHEBI: 40}, answers_from)}
         tracks[track] = found
-    return {"lists": {"toy": {"tracks": tracks}}}
+    return {"lists": {"toy": {"family": "toy", "status": "used to build the methods", "tracks": tracks}}}
 
 
 def test_no_cell_of_the_scorecard_or_of_the_table_of_kinds_is_empty(measured):
@@ -782,6 +782,50 @@ def test_no_cell_of_the_scorecard_or_of_the_table_of_kinds_is_empty(measured):
     assert alpha["base_rate"] == "too few to tell" and alpha["lift"] == "too few to tell", "five leads from three groups: counts, and the words"
     common = next(row for row in score.scorecard_rows(report) if row["entry"] == measure.COMMON and row["track"] == DRUG)
     assert common["leads"] == score.NOT_APPLICABLE and common["genes_with_one_in_the_first_ten"] == 4
+
+
+FLOOR = score.FIRST_LOOK_FLOOR
+THE_FLOOR_AS_REPORTED = {"needs_genes": FLOOR["genes"], "needs_groups": FLOOR["groups"]}
+
+
+@pytest.mark.parametrize("name, genes, groups, large_enough, says", [
+    ("development", 400, 300, True, "no: every figure on this list is an upper limit"),
+    ("seen_before", 1, 1, False, "no: every figure on this list is an upper limit"),
+    ("first_look", FLOOR["genes"], FLOOR["groups"], True, "yes: the list was built after the methods were frozen"),
+    ("first_look", FLOOR["genes"] - 1, FLOOR["groups"] + 50, False,
+     f"too few to tell: the list holds {FLOOR['genes'] - 1} genes in {FLOOR['groups'] + 50} disease groups on this track and {FLOOR['genes']} in {FLOOR['groups']} are needed, so nothing on this track is called blind"),
+    ("first_look", FLOOR["genes"] + 50, FLOOR["groups"] - 1, False,
+     f"too few to tell: the list holds {FLOOR['genes'] + 50} genes in {FLOOR['groups'] - 1} disease groups on this track and {FLOOR['genes']} in {FLOOR['groups']} are needed, so nothing on this track is called blind"),
+])
+def test_a_track_is_called_blind_only_on_the_list_that_was_not_opened_and_only_where_it_is_large_enough(name, genes, groups, large_enough, says):
+    """The words are made in one place and copied to every row, so a row read alone is never taken for a blind one. The same two numbers decide the words and the flag the pages read."""
+    floor = {"genes": genes, "groups": groups, **THE_FLOOR_AS_REPORTED, "large_enough": large_enough}
+    assert score.blind_in_words(score.BY_NAME[name], floor) == says
+
+
+def test_every_row_of_the_scorecard_and_of_the_kinds_says_the_list_it_rests_on_and_whether_it_is_blind_on_its_track(measured):
+    """A first look that is large enough on one track and too small on the other says so row by row, and the older lists never say yes."""
+    report = a_family_report(measured)
+    toy = report["lists"]["toy"]
+    large = {"genes": FLOOR["genes"], "groups": FLOOR["groups"], **THE_FLOOR_AS_REPORTED, "large_enough": True}
+    small = {"genes": 7, "groups": 5, **THE_FLOOR_AS_REPORTED, "large_enough": False}
+    first_look = score.BY_NAME["first_look"]
+
+    def track(found, floor):
+        return {**found, "floor": floor, "can_be_called_blind": floor["large_enough"], "blind": score.blind_in_words(first_look, floor)}
+
+    report["lists"]["first_look"] = {"family": "first_look", "status": first_look.status, "tracks": {DRUG: track(toy["tracks"][DRUG], large), NUTRIENT: track(toy["tracks"][NUTRIENT], small)}}
+    for table in (score.scorecard_rows(report), score.kind_rows(report)):
+        by = {(row["family"], row["track"]): (row["list_status"], row["blind"]) for row in table}
+        assert by == {
+            ("toy", DRUG): ("used to build the methods", "no: every figure on this list is an upper limit"),
+            ("toy", NUTRIENT): ("used to build the methods", "no: every figure on this list is an upper limit"),
+            ("first_look", DRUG): ("first look", "yes: the list was built after the methods were frozen"),
+            ("first_look", NUTRIENT): ("first look", f"too few to tell: the list holds 7 genes in 5 disease groups on this track and {FLOOR['genes']} in {FLOOR['groups']} are needed, so nothing on this track is called blind"),
+        }
+        assert len([row for row in table if (row["family"], row["track"]) == ("first_look", NUTRIENT)]) > 1, "every row of the track says it, the pooled row and the comparison list included"
+    cards = [row for row in score.scorecard_rows(report) if row["family"] == "first_look" and row["track"] == NUTRIENT]
+    assert {row["kind"] for row in cards} == {"method", "every method together", "comparison list"}
 
 
 def test_a_figure_that_exists_is_printed_as_a_figure_whatever_the_method_can_be_tested_for(measured):
@@ -922,7 +966,7 @@ def test_the_development_report_says_what_the_list_is_and_flags_the_method_that_
                 assert seen == ([resources.CHEMBL] if name in reads_chembl else []), (
                     f"{name}: the development list took some of its answers from approved ChEMBL indications, so a method that reads ChEMBL carries that flag and one that reads nothing a list was built from has none")
             assert not any(flag["reads_the_list_itself"] for flag in flags[name]), f"{name} reads no answers of any list"
-        assert found["tracks"][track]["can_be_called_blind"] is False
+        assert found["tracks"][track]["can_be_called_blind"] is False and found["tracks"][track]["blind"] == "no: every figure on this list is an upper limit"
     assert developed["development"]["the_published_cdg_records"]["label"].startswith("Not blind")
     assert set(found["learned_on"]) == {module.METHOD for module in nominate.METHODS}
 

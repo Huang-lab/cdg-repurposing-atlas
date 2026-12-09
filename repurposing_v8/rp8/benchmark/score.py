@@ -184,6 +184,20 @@ def floor_of(key: truth.Key, track: str) -> dict:
     }
 
 
+def blind_in_words(family: Family, floor: dict) -> str:
+    """Whether a figure on one track of one family can be called blind, in words that a row of a table read alone cannot be mistaken about.
+
+    Only the list that no earlier version opened can be blind, and only on a track where it is large enough. A track where it is not says so with its counts and what it needs,
+    and nothing on it is called blind, which is what the protocol says of it.
+    """
+    if family.name != "first_look":
+        return "no: every figure on this list is an upper limit"
+    if floor["large_enough"]:
+        return "yes: the list was built after the methods were frozen"
+    return (f"too few to tell: the list holds {floor['genes']} genes in {floor['groups']} disease groups on this track and {floor['needs_genes']} in {floor['needs_groups']} are needed, "
+            "so nothing on this track is called blind")
+
+
 def measure_family(family: Family) -> dict:
     """Every figure for one family of lists, with the table of leads and of answers it came from, and each method's flags and what it was learned on."""
     key, popularity = answer_key(family)
@@ -197,6 +211,7 @@ def measure_family(family: Family) -> dict:
         found["catalogue"] = ancestry.the_catalogue(f"{track}s", len(library.items(track)), library.catalogue_sources(track), by_resource)
         found["floor"] = floor_of(key, track)
         found["can_be_called_blind"] = family.name == "first_look" and found["floor"]["large_enough"]
+        found["blind"] = blind_in_words(family, found["floor"])
     report.update({
         "family": family.name, "status": family.status, "says": family.says, "lists": list(family.lists), "popularity_over": list(family.popularity_over),
         "how_each_list_was_used": {name: HOW_EACH_LIST_WAS_USED[name] for name in family.lists},
@@ -339,7 +354,8 @@ def scorecard_rows(report: dict) -> list[dict]:
                 base, swap, particular = card["base_rate"], card["slot_swap"], card["particular"]
                 why = base["label"]
                 rows.append({
-                    "family": family, "track": track, "entry": name, "kind": "method" if name != measure.TOGETHER else "every method together",
+                    "family": family, "track": track, "list_status": found_family["status"], "blind": found["blind"],
+                    "entry": name, "kind": "method" if name != measure.TOGETHER else "every method together",
                     "question_one": base["label"], "leads": base["leads"], "known_treatments": base["hits"], "disease_groups": base["groups"],
                     "base_rate": _cell(base["rate"], why), "range_low": _cell(base["low"], why), "range_high": _cell(base["high"], why),
                     "chance_rate": _cell(base["chance_rate"], why), "lift": _cell(base["lift"], why), "lift_low": _cell(base["lift_low"], why), "lift_high": _cell(base["lift_high"], why),
@@ -353,7 +369,8 @@ def scorecard_rows(report: dict) -> list[dict]:
                 })
             common = found[measure.COMMON]
             rows.append({
-                "family": family, "track": track, "entry": measure.COMMON, "kind": "comparison list",
+                "family": family, "track": track, "list_status": found_family["status"], "blind": found["blind"],
+                "entry": measure.COMMON, "kind": "comparison list",
                 "question_one": NOT_APPLICABLE, "leads": NOT_APPLICABLE, "known_treatments": NOT_APPLICABLE, "disease_groups": NOT_APPLICABLE,
                 "base_rate": NOT_APPLICABLE, "range_low": NOT_APPLICABLE, "range_high": NOT_APPLICABLE, "chance_rate": NOT_APPLICABLE,
                 "lift": NOT_APPLICABLE, "lift_low": NOT_APPLICABLE, "lift_high": NOT_APPLICABLE,
@@ -376,7 +393,8 @@ def kind_rows(report: dict) -> list[dict]:
             for kind, figures in found["kinds"].items():
                 why = figures["label"]
                 rows.append({
-                    "family": family, "track": track, "kind": kind, "method": figures["method"], "grade": figures["grade"], "means": figures["means"],
+                    "family": family, "track": track, "list_status": found_family["status"], "blind": found["blind"],
+                    "kind": kind, "method": figures["method"], "grade": figures["grade"], "means": figures["means"],
                     "question_one": figures["label"], "leads": figures["leads"], "known_treatments": figures["hits"], "disease_groups": figures["groups"],
                     "base_rate": _cell(figures["rate"], why), "range_low": _cell(figures["low"], why), "range_high": _cell(figures["high"], why),
                     "chance_rate": _cell(figures["chance_rate"], why), "lift": _cell(figures["lift"], why), "lift_low": _cell(figures["lift_low"], why), "lift_high": _cell(figures["lift_high"], why),
@@ -411,4 +429,4 @@ def run() -> dict:
 
 
 __all__ = ["DEVELOPMENT", "SEEN_BEFORE", "FIRST_LOOK", "LISTS", "FAMILIES", "BY_NAME", "FIRST_LOOK_FLOOR", "Family", "NotYet", "readable_now", "answer_key", "leads_for",
-           "floor_of", "measure_family", "run_development", "refusal_reason", "everything", "scorecard_rows", "kind_rows", "run", "genes_already_named"]
+           "floor_of", "blind_in_words", "measure_family", "run_development", "refusal_reason", "everything", "scorecard_rows", "kind_rows", "run", "genes_already_named"]
