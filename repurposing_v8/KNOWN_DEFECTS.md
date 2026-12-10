@@ -13,7 +13,7 @@ No defect of the result is known as this is written.
 A defect found later is added below, with the day it was found, what it affects, and what to read instead.
 The score is not taken again: it was taken once, and the stages that froze, built and scored refuse a second time.
 
-Two defects of the publication, and none of the result, are known.
+Four defects of the publication, and none of the result, are known.
 
 **The old address of the table of approved medicines gives a page and not a table.**
 Found on 9 December 2026, while the pages were being checked.
@@ -31,6 +31,22 @@ Its status still says "in preparation", and its date is the day the package this
 The file is named by the freeze, so it cannot be changed afterwards without scoring again.
 `python3 -I repurposing_v8/run.py status` prints the status as the heading of its list.
 No page and no table shows either: the dates on the pages are those of the freeze and of the score, which are read from the records that say so.
+
+**Some possible links of the knowledge graph read the wrong way round, and two go nowhere.**
+Found on 10 December 2026, in the review of the trails.
+The short links shown beside the leads of MATRIX come from the Every Cure knowledge graph, which was read once by `scripts/fetch_v8_trail.py` and is not in the repository.
+Of the 3,120 links kept for a protein that sits between the drug and a gene, 1,036 record the gene as regulating the protein, and not the protein as regulating the gene.
+The heading of that kind of link says that the protein is linked to the gene by binding or by regulation in whichever direction the graph writes it, and each arrow is drawn the way the graph writes it.
+Fifteen of the 502 links that go through a clinical feature record the feature as having the disease, which is the opposite order to the one the others use.
+Two links have the same protein as the one in the middle and the one at the end (COG4 and GLS), so the step reads as the protein binding itself.
+Each link is a possible connection and never the reasoning of the model, and none of them is a figure of the result.
+The table was not made again, because that needs the whole graph (2.8 GB); when it is, the two kinds of fault above should be left out as it is derived.
+
+**A trail says where a sentence comes from, and not that the sentence is true.**
+A step that says a treatment "is established for" another gene follows the sentence of the lead, which uses the word for a published record of a benefit in patients or of a rescue in a laboratory model.
+The note beside the step says which of the two it is, and a rescue in a laboratory model is weaker than a benefit in patients.
+A few of those records have no source that could be opened, and the page says so on the step; the step is then a record with no address, and not the method's own step.
+The steps that are the method's own are marked as such, and no source holds them.
 
 ## What limits every figure
 

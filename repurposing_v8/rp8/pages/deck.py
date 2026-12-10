@@ -128,6 +128,8 @@ p { margin: 0; }
 .dtxt { font-size: 24px; line-height: 1.3; color: #F5F3EC; }
 .dcap { font-size: 20.5px; line-height: 1.35; color: #DCEAF0; }
 .cover-foot { border-top: 1px solid #35505F; padding-top: 18px; font-size: 20px; color: #DCEAF0; }
+.cover-foot .credit { margin-top: 10px; }
+.cover-foot a { color: #7CC4E0; font-weight: 700; text-underline-offset: 3px; }
 .cta { display: inline-block; padding: 16px 28px; border-radius: 999px; background: #7CC4E0; color: #101C25; font-size: 22px; font-weight: 700; text-decoration: none; }
 .cta.sec { background: #1E3342; color: #F5F3EC; border: 1.5px solid #7CC4E0; }
 

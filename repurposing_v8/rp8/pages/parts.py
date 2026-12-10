@@ -67,7 +67,23 @@ TABLE_SAYS = {
     "kinds_of_lead": "one line for each kind of lead and each list, with its counts, range and lift over chance",
     "rule_register": "every rule, what it does to a candidate, and whether it was written after seeing a known answer",
     "evidence_sources": "every paper and trial cited, and whether it was found where it says it is",
+    "lead_trails": "every step behind the reason of every lead: the record it rests on, the source it comes from and an address that opens it, or a step the method took itself",
+    "metabolic_maps": "the maps of the chemistry that the leads of the metabolic methods are drawn from: the compounds, the enzymes and the reactions of Human-GEM, with the genes that run each",
 }
+# Where a reader can look up what a medicine is for and what to watch for. The page does not summarise any of it: it opens the public reference, by the name or by the ChEMBL identifier of the medicine.
+# The first two are a search by name, so a medicine that is sold in few places may find nothing there, and the note says so.
+LOOKUP_HEADING = "What it is for, and its safety"
+LOOKUP_LINKS = (
+    ("US label: uses and warnings", "https://dailymed.nlm.nih.gov/dailymed/search.cfm?labeltype=all&query={name}"),
+    ("Plain-language summary", "https://vsearch.nlm.nih.gov/vivisimo/cgi-bin/query-meta?v%3Aproject=medlineplus&query={name}"),
+    ("ChEMBL: uses and warnings", "https://www.ebi.ac.uk/chembl/explore/compound/CHEMBL{id}"),
+)
+LOOKUP_NOTE = "These open public references, and this page does not summarise them. The first two search by name, so a medicine that has another name in the US, or is sold in few places, may find nothing. None of it is advice for a patient."
+TRAIL_HEADING = "Where this comes from"
+TRAIL_LEGEND = (
+    "The reason above, taken apart. Each step is a record that somebody made, with the source it comes from and a link that opens it, "
+    "a record that was kept with no address to open, or a step this method took itself, which no source holds."
+)
 
 
 def plainly(text: str) -> str:
@@ -398,6 +414,9 @@ def credit_list(facts: dict) -> str:
     for key in ("drugcentral", "medic", "orphanet", "mondo", "hgnc"):
         found = credits[key]
         items.append(f"<li><b>{esc(found['source'])}.</b> {esc(found['release'])}, taken on {esc(facts_module.on(found['retrieved']))}. Licence: {esc(found['licence'])}.</li>")
+    cure = credits["every_cure_graph"]
+    items.append(f"<li><b>{esc(cure['source'])}.</b> {esc(cure['release'])}, taken on {esc(facts_module.on(cure['retrieved']))}. Licence: {esc(cure['licence'])}. "
+                 f"It is read for the possible links shown beside the leads of MATRIX, which are possible connections and not the reasoning of the model.</li>")
     hpo = credits["hpo"]
     items.append(f"<li><b>Human Phenotype Ontology.</b> {esc(hpo['statement'])}<br>"
                  f'<span class="small muted">To cite it: {esc(hpo["citation"])} Taken on {esc(facts_module.on(hpo["retrieved"]))}. {esc(hpo["licence"][:1].upper() + hpo["licence"][1:])}.</span></li>')

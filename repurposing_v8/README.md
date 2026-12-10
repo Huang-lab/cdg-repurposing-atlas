@@ -101,6 +101,7 @@ run.py          the one entry point; run.py status lists every stage
 release.json    the one place a release number or a date is typed
 rp8/            the code: paths, writers, stages, methods, ranking, tables, pages and documents
 inputs/         everything this package reads, copied in or fetched once, with INPUTS_MANIFEST.json
+trail/          the short links of the Every Cure knowledge graph behind the leads of MATRIX, made once by scripts/fetch_v8_trail.py and kept with TRAIL_MANIFEST.json (read-only; not an input of any method)
 outputs/        what each stage writes, including the report card and the file of facts every page is made from
 public/         what is published: the four pages, and the tables as csv files in public/tables/
 tests/          the checks

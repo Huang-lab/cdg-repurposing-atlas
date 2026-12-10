@@ -1230,6 +1230,12 @@
       "retrieved": "2026-12-08",
       "source": "DrugCentral, University of New Mexico"
     },
+    "every_cure_graph": {
+      "licence": "Creative Commons Attribution 4.0 International for the integration, curation and harmonisation by Every Cure; the licences of the sources it joins stay in force for their own content (https://docs.dev.everycure.org/releases/attribution/)",
+      "release": "Every Cure KG v0.15.0 + ARPA 5.5 proteomics edges",
+      "retrieved": "2026-12-09",
+      "source": "Every Cure knowledge graph"
+    },
     "hgnc": {
       "licence": "as HGNC states at https://www.genenames.org/about/license/",
       "release": "HGNC complete set, monthly archive of 2026-12-01",
@@ -19950,6 +19956,23 @@
       ],
       "name": "kinds_of_lead",
       "rows": 234
+    },
+    {
+      "files": [
+        "lead_trails_part_1_of_4.csv",
+        "lead_trails_part_2_of_4.csv",
+        "lead_trails_part_3_of_4.csv",
+        "lead_trails_part_4_of_4.csv"
+      ],
+      "name": "lead_trails",
+      "rows": 45001
+    },
+    {
+      "files": [
+        "metabolic_maps.csv"
+      ],
+      "name": "metabolic_maps",
+      "rows": 2676
     },
     {
       "files": [

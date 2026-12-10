@@ -26,7 +26,7 @@ from collections import defaultdict
 
 from .. import relations
 from ..benchmark import report_card
-from ..tables import build as tables
+from ..tables import build as tables, trail, trail_graph, trail_map, trail_sources
 from . import parts
 from .shell import number, page
 
@@ -55,6 +55,88 @@ class Phrases:
 
     def decode(self, ids: list[int]) -> str:
         return "".join(self.words[i] for i in ids)
+
+
+class Pool:
+    """Each exact string once, and each use of it as its number, for the words of a step that are short and used again and again: a name, a relation, an address."""
+
+    def __init__(self) -> None:
+        self.items: list[str] = []
+        self._index: dict[str, int] = {}
+
+    def add(self, text: str) -> int:
+        if text not in self._index:
+            self._index[text] = len(self.items)
+            self.items.append(text)
+        return self._index[text]
+
+
+# What the page may not print, which is the same as what no page of the package may print (`tests/test_v8_pages.py` holds every page to it): a record whose identifier is a code of the package or of
+# the Human Phenotype Ontology, or one that the plain words say otherwise (a reaction of the metabolic model), is not carried, and the link that opens it is. The table has every record.
+# The sources that have a page for one record, by the name a reader sees: the record is named beside the link that opens it. A source that has none (a score of a model, a record of the graph, a row of a table)
+# is named, and its link opens the resource, so an identifier beside it would say nothing a reader can use.
+HAS_A_PAGE_FOR_A_RECORD = frozenset(source.name for source in trail_sources.SOURCES.values() if source.has_a_page_for_each_record)
+# An item of the list of medicines is a ChEMBL molecule, a ChEMBL molecule with the form it was found in after two colons (a salt, a brand), or a code of the lists' own with no ChEMBL record.
+THE_CHEMBL_RECORD = re.compile(r"CHEMBL([0-9]+)(?:::|$)")
+A_CODE_NO_READER_READS = re.compile(r"\bHP:\d|\b[A-Z]\d\b|\b[a-z]+_[a-z_]+\b")
+
+
+# How a box and an arrow of a map is drawn: the class of the page's style sheet for each kind that `trail_map` has. A kind with no class would be drawn as nothing, so a test holds the two lists to each other.
+BOX_CLASS = {trail_map.COMPOUND: "gmid", trail_map.ENZYME: "genz", trail_map.THE_GENES_PROTEIN: "gbrk", trail_map.REACTION: "grxn"}
+ARROW_CLASS = {trail_map.REACTION_ARROW: "", trail_map.STOPPED: "stop", trail_map.BLOCKS: "tee", trail_map.LINK: "dash"}
+
+
+def _maps(strings: Pool) -> tuple[list, dict[str, int]]:
+    """Every map of the chemistry, once, and its place in the list by name.
+
+    A map is `[side, [how the item joins, its words], [[box, name, note], ...], [[arrow, genes or words, direction], ...]]`: the side is 0 where the item joins the first box and 1 where it joins the last, a box or an arrow is the class that draws it,
+    its words are numbers of the list of strings (a note that is not there is -1), and the direction of an arrow is 0 where it goes from the box on the left to the box on the right and 1 where it goes the other way.
+    """
+    rows: dict[str, list[dict]] = defaultdict(list)
+    for row in tables.read_rows("metabolic_maps"):
+        rows[row["map"]].append(row)
+    names = sorted(rows)
+    encoded = []
+    for name in names:
+        found = trail_map.Map.from_rows(rows[name])
+        if found.name != name:
+            raise ValueError(f"the map {name} of the table draws a map that is named {found.name}")
+        said = lambda text: strings.add(parts.plainly(text))      # noqa: E731
+        encoded.append([
+            0 if found.side == trail_map.LEFT else 1, [strings.add(ARROW_CLASS[found.joins.kind]), said(found.joins.text)],
+            [[strings.add(BOX_CLASS[box.kind]), said(box.text), said(box.note) if box.note else -1] for box in found.boxes],
+            [[strings.add(ARROW_CLASS[arrow.kind]), said(arrow.text), 0 if arrow.points == trail_map.RIGHT else 1] for arrow in found.arrows],
+        ])
+    return encoded, {name: place for place, name in enumerate(names)}
+
+
+def _trail_steps(phrases: Phrases) -> tuple[dict[tuple[str, str, str], list], dict]:
+    """The steps behind every lead, by (gene, list, item): for each reason of the lead its method and its steps, and the pools the steps are made of.
+
+    A step is `[branch, source, from, says, to, record, address, note]`: the branch the step is on (0 is the reasoning, 1 and up a possible link), the source and the address as numbers of the lists that
+    are carried beside (0 for a step the method took itself, and -1 for a record that was kept with no address to open), the three words of the step as numbers of the list of strings, the record as one (0 for none) and the note as phrases. A record of the
+    knowledge graph is a long pair of identifiers that is in the published table and not here, because the page names the source it came from and links to the graph.
+    A reason that walks through the metabolic model also has the place of its map of the chemistry in the list of maps, as a third piece.
+    """
+    strings, sources, addresses = Pool(), Pool(), Pool()
+    maps, place = _maps(strings)
+    by_lead: dict[tuple[str, str, str], dict[int, dict]] = {}
+    for row in tables.read_rows("lead_trails"):
+        reason = by_lead.setdefault((row["gene"], row["track"], row["item"]), {}).setdefault(int(row["reason"]), {"m": row["method"], "s": []})
+        if row["map"]:
+            reason["p"] = place[row["map"]]
+        own, unlinked = row["is_a"] == trail.THE_METHODS_OWN, row["is_a"] == trail.AN_UNLINKED_RECORD
+        shown = (row["is_a"] == trail.A_RECORD and row["source"] in HAS_A_PAGE_FOR_A_RECORD and parts.plainly(row["record"]) == row["record"] and not A_CODE_NO_READER_READS.search(row["record"])
+                 and row["record"] not in (row["from"], row["to"]))      # a record that is only the name the step already says (a clinical feature is cited by its name) is not said twice
+        record = row["record"] if shown else ""
+        reason["s"].append([
+            int(row["branch"]), 0 if own else -1 if unlinked else sources.add(row["source"]) + 1,
+            strings.add(parts.plainly(row["from"])), strings.add(parts.plainly(row["says"])), strings.add(parts.plainly(row["to"])),
+            strings.add(record) + 1 if record else 0, 0 if own or unlinked else addresses.add(row["address"]) + 1,
+            phrases.encode(parts.plainly(row["note"])) if row["note"] else [],
+        ])
+    leads = {key: [[found[number]["m"], found[number]["s"], *([found[number]["p"]] if "p" in found[number] else [])] for number in sorted(found)] for key, found in by_lead.items()}
+    return leads, {"s": strings.items, "src": sources.items, "adr": addresses.items, "maps": maps}
 
 
 def _pathway(text: str) -> str:
@@ -141,8 +223,12 @@ def _records_of(gene: str, rows_by_track: dict, outside: list[dict], order: list
     return sorted(found.values(), key=lambda record: (record["s"], place.get((record["n"], record["w"]), len(place)), record["n"]))
 
 
-def _lead(row: dict, kind_place: dict[str, int], phrases: Phrases) -> dict:
+def _lead(row: dict, kind_place: dict[str, int], phrases: Phrases, trails: dict, track: str) -> dict:
     out = {"n": row["name"], "c": kind_place[f"{row['method']}/{row['kind_of_lead']}"], "w": phrases.encode(parts.plainly(row["why"])), "u": int(row["disease_groups_that_use_it"] or 0), "h": TIERS[row["how_common_it_is"]]}
+    out["tr"] = trails[(row["gene"], track, row["item"])]
+    chembl = THE_CHEMBL_RECORD.match(row["item"]) if track == "drug" else None
+    if chembl:
+        out["i"] = int(chembl.group(1))      # for the look-up links: the ChEMBL record of the medicine. A medicine that the lists name by a code of their own has none, and is looked up by its name alone.
     if row["lowered_because"]:
         out["l"] = parts.plainly(row["lowered_because"])
     if row["shown_with"]:
@@ -154,7 +240,7 @@ def _lead(row: dict, kind_place: dict[str, int], phrases: Phrases) -> dict:
     return out
 
 
-def _per_gene(facts: dict, kind_names: list[str], phrases: Phrases) -> dict:
+def _per_gene(facts: dict, kind_names: list[str], phrases: Phrases, trails: dict) -> dict:
     place = {name: i for i, name in enumerate(kind_names)}
     summary = {row["gene"]: row for row in tables.read_rows("gene_summary")}
     rows = {track: _by_gene(tables.read_rows(name)) for track, name in (("drug", "approved_drug_leads"), ("nutrient", "nutrient_leads"))}
@@ -181,8 +267,8 @@ def _per_gene(facts: dict, kind_names: list[str], phrases: Phrases) -> dict:
                 if r["section"] == tables.EXPLORATORY:
                     groups.setdefault(r["method"], []).append(r)
             by_track[track] = {
-                "main": [_lead(r, place, phrases) for r in main],
-                "expl": [[method, [_lead(r, place, phrases) for r in found if r["shown_first"] == "yes"], sum(1 for r in found if r["shown_first"] != "yes")] for method, found in groups.items()],
+                "main": [_lead(r, place, phrases, trails, track) for r in main],
+                "expl": [[method, [_lead(r, place, phrases, trails, track) for r in found if r["shown_first"] == "yes"], sum(1 for r in found if r["shown_first"] != "yes")] for method, found in groups.items()],
                 "n": len(mine), "nm": len(main), "file": files[track].get(gene, ""),
             }
         out[gene] = {
@@ -203,9 +289,14 @@ def _data(facts: dict) -> dict:
     ]
     kind_names, kinds = _kind_figures(facts)
     phrases = Phrases()
-    genes = _per_gene(facts, kind_names, phrases)
+    trails, pools = _trail_steps(phrases)
+    genes = _per_gene(facts, kind_names, phrases, trails)
     return {
-        "genes": genes, "kinds": kinds, "kind_names": kind_names, "words": phrases.words, "rules": rules, "methods": _method_cards(facts),
+        "genes": genes, "trail": {**pools, "heading": parts.TRAIL_HEADING, "legend": parts.TRAIL_LEGEND, "links": trail_graph.ABOUT_THE_LINKS, "links_heading": trail_graph.LINKS_HEADING,
+                              "short": trail_graph.picture_words(), "warn": trail_graph.SAYS["contraindicated_in"], "columns": list(trail_graph.PICTURE_COLUMNS), "about": trail_graph.PICTURE_ABOUT, "warning": trail_graph.PICTURE_WARNING,
+                              "swipe": trail_graph.PICTURE_SWIPE, "records": trail_graph.RECORDS_HEADING, "label": trail_graph.PICTURE_LABEL,
+                              "chem": {"heading": trail_map.HEADING, "about": trail_map.ABOUT, "stopped": trail_map.STOPPED_WORDS, "records": trail_map.RECORDS_HEADING, "label": trail_map.LABEL, "item": trail_map.THE_ITEM}},
+        "lookup": {"heading": parts.LOOKUP_HEADING, "links": [list(pair) for pair in parts.LOOKUP_LINKS], "note": parts.LOOKUP_NOTE}, "kinds": kinds, "kind_names": kind_names, "words": phrases.words, "rules": rules, "methods": _method_cards(facts),
         # What one gene standing in for another means, taken from the module that decides it, so the page and the code cannot drift apart.
         "standing_in": [{"grade": grade, "says": says} for grade, says in relations.MEANING.items()],
         "tables": [{"name": entry["name"], "files": entry["files"], "rows": entry["rows"], "says": parts.TABLE_SAYS[entry["name"]]} for entry in facts["tables"]],
@@ -233,6 +324,7 @@ SCRIPT = r"""
   var BY_METHOD = {};
   DATA.methods.forEach(function (m) { BY_METHOD[m.key] = m; });
   var state = { tab: 'overview', gene: GENES.PMM2 ? 'PMM2' : NAMES[0], q: '', only: '', track: 'drug', avoidQ: '', method: '' };
+  var shownGene = '';      // the gene whose page is drawn now: the list is redrawn on every key of the search, and the page of a gene (the trails and the maps of every lead) only when the gene is another one
   // A symbol is looked up without regard to case, and the gene is then named as the data names it: C18orf32 is not C18ORF32.
   var UPPER = {};
   NAMES.forEach(function (name) { UPPER[name.toUpperCase()] = name; });
@@ -282,6 +374,97 @@ SCRIPT = r"""
     return '<details class="lead"' + (open ? ' open' : '') + '><summary>' + head + '</summary><div class="lbody">' + body + '</div></details>';
   }
 
+  /* ---------- the possible links of the graph, drawn ---------- */
+  // One row for each chain of links (the drug, what it is linked to, the gene or its disease): the drug is one tall box on the left, a box on the right is shared by the rows that reach the same end, and
+  // an arrow between two boxes carries the relation in a few words and points the way the graph records it. The rows are straight, so the picture needs no measuring and no script after it is made.
+  function picture(x, chains) {
+    var T = DATA.trail, S = T.s;
+    function side(step, left) { return S[step[2]] === left || (S[step[4]] !== left); }       // true when the step is recorded from the box on the left to the box on the right
+    var rows = [], ends = [], by = {};
+    chains.forEach(function (steps) {
+      var one = steps[0], two = steps[1], first = side(one, x.n), middle = first ? S[one[4]] : S[one[2]], row;
+      if (two) {
+        var second = side(two, middle);
+        row = { a: [S[one[3]], first], m: middle, b: [S[two[3]], second], e: second ? S[two[4]] : S[two[2]] };
+      } else { row = { a: [S[one[3]], first], e: middle }; }
+      if (!by[row.e]) { by[row.e] = []; ends.push(row.e); }
+      if (!by[row.e].some(function (r) { return r.m === row.m && r.a[0] === row.a[0] && r.a[1] === row.a[1] && (!r.b || (r.b[0] === row.b[0] && r.b[1] === row.b[1])); })) { by[row.e].push(row); }
+    });
+    ends.forEach(function (e) { rows = rows.concat(by[e]); });
+    function edge(link, col, to) {
+      var said = T.short[link[0]] || link[0], warn = link[0] === T.warn;
+      return '<span class="gedge ' + (link[1] ? 'fwd' : 'rev') + (warn ? ' warn' : '') + '" style="grid-column:' + col + ';grid-row:' + to + '"><span class="glab">' + esc(said) + '</span><span class="gline"></span></span>';
+    }
+    var longest = Math.max.apply(null, x.n.split(/\s+/).map(function (w) { return w.length; }));       // the drug column is as wide as the longest word of the name, so that a name is never broken in the middle of a word
+    var h = '<div class="gpic" role="img" tabindex="0" aria-label="' + esc(T.label) + '"><div class="graph" style="--gd:' + longest + '">' +
+      T.columns.map(function (c, i) { return '<span class="ghead" style="grid-column:' + (1 + 2 * i) + '">' + esc(c) + '</span>'; }).join('') +
+      '<span class="gnode gdrug" style="grid-column:1;grid-row:2 / span ' + rows.length + '">' + esc(x.n) + '</span>', at = 2;
+    ends.forEach(function (e) {
+      by[e].forEach(function (row, i) {
+        var r = at + i;
+        h += row.b ? edge(row.a, 2, r) + '<span class="gnode gmid" style="grid-column:3;grid-row:' + r + '">' + esc(row.m) + '</span>' + edge(row.b, 4, r) : edge(row.a, '2 / 5', r);
+      });
+      h += '<span class="gnode gend" style="grid-column:5;grid-row:' + at + ' / span ' + by[e].length + '">' + esc(e) + '</span>';
+      at += by[e].length;
+    });
+    var warns = rows.some(function (r) { return r.a[0] === T.warn || (r.b && r.b[0] === T.warn); });
+    return h + '</div></div><p class="small muted">' + esc(T.about) + (warns ? ' ' + esc(T.warning) : '') + ' <span class="swipe">' + esc(T.swipe) + '</span></p>';
+  }
+
+  /* ---------- the chemistry behind a lead, drawn ---------- */
+  // One lane of boxes with an arrow between every two, read from left to right: the box that is the protein of this gene is in orange, a reaction of the model is a solid arrow with the genes that can run it written on it,
+  // and a link that no reaction records is dashed. The lead's own item (the drug or the nutrient) sits above the end of the lane that the walk reaches it from, with a short arrow down into it. Like the graph above, it is
+  // plain boxes and lines, so that nothing is measured: a column is as wide as the longest word that goes in it, so that a name is never broken in the middle of a word. Every cell says its own place (--c, --r), so that on
+  // a phone the style sheet can stack them in the order they are written, which is the order they are read: the lane from the top down, and an item that joins the last box under it, with its arrow going up.
+  function chemistry(x, track, m) {
+    var C = DATA.trail.chem, S = DATA.trail.s, boxes = m[2], arrows = m[3], stopped = false, lane = '', template = [], last = 2 * boxes.length - 1;
+    function longest(text) { return Math.max.apply(null, text.split(/[\s\/,-]+/).map(function (w) { return w.length; })); }
+    var first = m[0] === 0, at = first ? 1 : last, itemWidth = longest(x.n);
+    function cell(cls, c, r, inside) { return '<span class="' + cls + '" style="--c:' + c + ';--r:' + r + '">' + inside + '</span>'; }
+    boxes.forEach(function (b, i) {
+      var col = 2 * i + 1, name = S[b[1]], note = b[2] < 0 ? '' : S[b[2]], need = Math.max(longest(name), note ? longest(note) : 0, col === at ? itemWidth : 0);
+      template.push('minmax(calc(' + Math.ceil(need * 1.12) + 'ch + 24px), 1fr)');
+      lane += cell('gnode gx ' + S[b[0]], col, 3, '<span class="gname">' + esc(name) + '</span>' + (note ? '<span class="gnote">' + esc(note) + '</span>' : ''));
+      if (i < arrows.length) {
+        var a = arrows[i], said = S[a[1]], cls = S[a[0]];
+        stopped = stopped || cls === 'stop';
+        template.push(said ? 'minmax(84px, .8fr)' : 'minmax(48px, .4fr)');
+        lane += cell('gedge ' + (a[2] === 0 ? 'fwd' : 'rev') + (cls ? ' ' + cls : ''), col + 1, 3, '<span class="glab">' + esc(said) + '</span><span class="gline"></span>');
+      }
+    });
+    var itemBox = cell('gnode gx gdrug', at, 1, '<span class="gname">' + esc(x.n) + '</span><span class="gnote">' + esc(C.item[track]) + '</span>'),
+      join = cell('gvert ' + S[m[1][0]] + (first ? '' : ' up') + (at === last && last > 1 ? ' end' : ''), at, 2, '<span class="glab">' + esc(S[m[1][1]]) + '</span><span class="gvline"></span>');
+    return '<div class="gpic" role="img" tabindex="0" aria-label="' + esc(C.label) + '"><div class="graph chem" style="--cols:' + template.join(' ') + '">' + (first ? itemBox + join + lane : lane + join + itemBox) + '</div></div>' +
+      '<p class="small muted">' + esc(C.about) + (stopped ? ' ' + esc(C.stopped) : '') + '</p>';
+  }
+
+  /* ---------- where a lead comes from ---------- */
+  function trailHtml(x, track) {
+    if (!x.tr || !x.tr.length) { return ''; }
+    var T = DATA.trail;
+    function word(i) { return esc(T.s[i]); }
+    function step(st) {
+      var own = st[1] === 0, unlinked = st[1] < 0;
+      var said = '<span class="tx"><b>' + word(st[2]) + '</b> ' + word(st[3]) + ' <b>' + word(st[4]) + '</b></span>';
+      var source = own ? '<span class="town">the method\'s own step</span>' : unlinked ? '<span class="town">a record with no address to open</span>' :
+        '<a class="tsrc" href="' + esc(T.adr[st[6] - 1]) + '" target="_blank" rel="noopener noreferrer">' + esc(T.src[st[1] - 1]) + (st[5] ? ' <span class="trec">' + word(st[5] - 1) + '</span>' : '') + '</a>';
+      var note = st[7].length ? '<span class="tnote">' + esc(why(st[7])) + '</span>' : '';
+      return '<li class="tstep ' + (own ? 'own' : 'rec') + '">' + said + source + note + '</li>';
+    }
+    return '<div class="trail"><h4>' + esc(T.heading) + '</h4><p class="small muted">' + esc(T.legend) + '</p>' + x.tr.map(function (reason, i) {
+      var steps = reason[1], branches = {};
+      steps.forEach(function (s) { if (s[0] > 0) { (branches[s[0]] = branches[s[0]] || []).push(s); } });
+      var keys = Object.keys(branches).sort(function (a, b) { return a - b; });
+      return '<section class="treason">' +
+        (x.tr.length > 1 ? '<p class="treason-head">Reason ' + (i + 1) + ' of ' + x.tr.length + ': ' + esc(BY_METHOD[reason[0]].t) + '</p>' : '') +
+        (reason[2] !== undefined ? '<p class="treason-head">' + esc(T.chem.heading) + '</p>' + chemistry(x, track, T.maps[reason[2]]) + '<p class="treason-head">' + esc(T.chem.records) + '</p>' : '') +
+        '<ol class="tsteps">' + steps.filter(function (s) { return s[0] === 0; }).map(step).join('') + '</ol>' +
+        (keys.length ? '<p class="treason-head">' + esc(T.links_heading) + '</p><p class="small muted">' + esc(T.links) + '</p>' + picture(x, keys.map(function (k) { return branches[k]; })) + '<p class="treason-head">' + esc(T.records) + '</p>' +
+          '<ol class="tlinks">' + keys.map(function (k) { return '<li><ol class="tsteps">' + branches[k].map(step).join('') + '</ol></li>'; }).join('') + '</ol>' : '') +
+        '</section>';
+    }).join('') + '</div>';
+  }
+
   function leadCard(x, track, place) {
     var kn = KN[x.c], k = K[track][kn], m = BY_METHOD[k.m];
     var head = '<span class="rank r-thin" title="its place in the list">' + place + '</span>' +
@@ -292,8 +475,11 @@ SCRIPT = r"""
       '<span class="perf">Proposing method\'s performance: <span class="tag ' + esc(k.tag[0]) + '">' + esc(k.tag[1]) + '</span>' +
       (k.leak.length ? ' <span class="tag tag-flag" title="' + esc(OVERLAP.title) + '">' + esc(OVERLAP.tag) + '</span>' : '') + '</span>' +
       '<span class="why">' + esc(k.says) + '</span>';
+    var look = track === 'drug' ? '<div class="look"><b>' + esc(DATA.lookup.heading) + '</b><span class="looks">' + DATA.lookup.links.filter(function (l) { return x.i || l[1].indexOf('{id}') < 0; }).map(function (l) {
+      return '<a href="' + esc(l[1].replace('{name}', encodeURIComponent(x.n)).replace('{id}', x.i)) + '" target="_blank" rel="noopener noreferrer">' + esc(l[0]) + '</a>';
+    }).join('') + '</span><span class="small muted">' + esc(DATA.lookup.note) + '</span></div>' : '';
     var also = (x.a || []).map(function (a) { var b = BY_METHOD[a.split('/')[0]]; return b ? b.t : a; });
-    var body = '<p>' + esc(why(x.w)) + '</p>' +
+    var body = '<p>' + esc(why(x.w)) + '</p>' + look + trailHtml(x, track) +
       '<div class="kv">' +
       '<div><b>What kinds of lead like this have done</b>' + esc(k.line) + '</div>' +
       '<div><b>Counted on</b>' + esc(k.from) + (k.blind ? ' (blind)' : ' (not blind: every figure on a list that was seen before is an upper limit)') + '</div>' +
@@ -312,6 +498,7 @@ SCRIPT = r"""
   function geneDetail() {
     var g = GENES[state.gene], el = $('g-main');
     if (!g || !el) { return; }
+    shownGene = state.gene;
     var view = state.track, t = g.t[view], other = g.t[view === 'drug' ? 'nutrient' : 'drug'];
     if (!t.n && other.n) { view = view === 'drug' ? 'nutrient' : 'drug'; t = g.t[view]; }
 
@@ -411,6 +598,7 @@ SCRIPT = r"""
     if (!rows.length) {
       ul.innerHTML = '<li class="empty">No gene matches that.</li>';
       $('g-main').innerHTML = '<div class="empty">Clear the search, or widen the filter, to open a gene.</div>';
+      shownGene = '';
       return;
     }
     if (rows.indexOf(state.gene) < 0) { state.gene = rows[0]; }
@@ -420,7 +608,7 @@ SCRIPT = r"""
       return '<li><a href="#/gene/' + encodeURIComponent(name) + '"' + (name === state.gene ? ' aria-current="true"' : '') + '>' +
         '<span><span class="sym">' + esc(name) + '</span><span class="sub">' + esc(g.d || g.w || '') + '</span></span>' + badge + '</a></li>';
     }).join('');
-    geneDetail();
+    if (shownGene !== state.gene) { geneDetail(); }
   }
 
   function genesPage() {
@@ -439,6 +627,7 @@ SCRIPT = r"""
       '<p class="small muted" id="g-count"></p>' +
       '<ul class="list" id="g-list"></ul></div>' +
       '<div class="main" id="g-main"></div></div>';
+    shownGene = '';
     $('g-q').addEventListener('input', function (e) { state.q = e.target.value; geneList(); });
     $('g-only').addEventListener('change', function (e) { state.only = e.target.value; geneList(); });
     geneList();

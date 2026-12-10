@@ -13,7 +13,7 @@ from ..benchmark import report_card
 from ..tables import build as tables
 from . import diagrams as dg, facts as facts_module, figures, parts, verdict
 from .parts import TRACK_WORDS, percent, points, signed_share, times
-from .shell import esc, number
+from .shell import credit, esc, number
 
 TRACKS = report_card.TRACKS
 FAMILIES = report_card.FAMILIES
@@ -117,7 +117,8 @@ def build_slides(facts: dict) -> Slides:
         <div class="dcard f1"><div class="dcnt">{esc(result[0])}</div><div class="dtxt">{esc(result[1])}</div></div>
       </div>
       <div class="cover-foot"><b>For non-commercial research use only.</b> Every lead is a hypothesis for a laboratory, never a clinical recommendation.
-      Nothing here was tested at a bench by this project.</div>
+      Nothing here was tested at a bench by this project.
+      <div class="credit">{credit()}</div></div>
     """)
 
     example = f"""
@@ -511,7 +512,8 @@ def build_slides(facts: dict) -> Slides:
         <a class="cta sec" href="index.html">Start page: look up a gene</a>
       </div>
       <div class="cover-foot"><b>For non-commercial research use only.</b> Every lead is a hypothesis for laboratory evaluation and never a clinical recommendation.
-      No dose, route or schedule is given or implied anywhere.</div>
+      No dose, route or schedule is given or implied anywhere.
+      <div class="credit">{credit()}</div></div>
     """)
 
     # ------------------------------------------------------------------------------------------------------------------------------------------------ for experts

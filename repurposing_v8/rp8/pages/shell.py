@@ -21,6 +21,18 @@ from .. import paths
 TERMS = "For non-commercial research use only. Every lead here is a hypothesis for laboratory evaluation and never a clinical recommendation."
 SHORT_TERMS = "For non-commercial research use only. Every row is a hypothesis for a laboratory bench, never medical advice."
 
+# Who made the portal, printed at the bottom of every reading page and on the covers of the slides.
+# The address is the one the author gave: its secure form does not answer, so it is written as given.
+CREDIT_NAME = "Kuan-lin Huang"
+CREDIT_ADDRESS = "http://precisionomics.org/"
+
+
+def credit() -> str:
+    """The line that says who developed the portal, with the address as a link that opens in a new tab and hands nothing on."""
+    return (f'Developed by {esc(CREDIT_NAME)} at '
+            f'<a href="{esc(CREDIT_ADDRESS)}" target="_blank" rel="noopener noreferrer">{esc(CREDIT_ADDRESS)}</a>')
+
+
 # The four pages a reader moves between, in the order they are meant to be read.
 SITE_LINKS = (
     ("index.html", "Start"),
@@ -247,6 +259,69 @@ blockquote.quote { margin: 0; padding: 8px 12px; border-left: 3px solid var(--ac
 .srcs a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 13px; font-family: var(--font-mono); }
 .empty { color: var(--muted); padding: 16px; border: 1px dashed var(--line); border-radius: 10px; font-size: 14px; }
 
+/* where a lead comes from: the steps of its reason, each with the source that recorded it */
+.trail { display: grid; gap: 8px; min-width: 0; padding-top: 4px; }
+.trail h4 { margin: 0; font-size: 14px; }
+.trail p { margin: 0; }
+.treason { display: grid; gap: 6px; min-width: 0; }
+.treason-head { font-weight: 650; font-size: 13px; }
+.tsteps, .tlinks { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; min-width: 0; }
+.tlinks > li { padding-left: 10px; border-left: 2px solid var(--line); }
+.tstep { display: flex; flex-wrap: wrap; align-items: center; gap: 0 10px; padding: 6px 10px; border-left: 3px solid var(--accent); background: var(--panel-2); border-radius: 0 8px 8px 0;
+         font-size: 13px; overflow-wrap: anywhere; min-width: 0; }
+.tstep.own { border-left-style: dashed; border-left-color: var(--muted); }
+.tstep .tx { flex: 1 1 220px; min-width: 0; }
+.tstep .tx b { font-weight: 650; }
+.tsrc { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 0 8px; min-width: 44px; min-height: 44px; font-weight: 600; font-size: 13px; }
+.trec { font-family: var(--font-mono); font-weight: 400; font-size: 12px; color: var(--muted); }
+.town { color: var(--muted); font-size: 12px; font-style: italic; }
+.tnote { flex: 1 1 100%; color: var(--muted); font-size: 12px; padding-bottom: 2px; }
+
+/* the possible links of the graph, drawn: one tall box for the drug, a box for what it is linked to, a box for the gene or the disease, and an arrow with a word on it between them */
+.gpic { overflow-x: auto; min-width: 0; padding: 2px 0 6px; }
+.graph { font-size: 13px; display: grid; grid-template-columns: minmax(calc(var(--gd, 8) * 0.78em + 26px), 1fr) 112px minmax(0, 1.2fr) 112px minmax(0, 1fr); grid-template-rows: auto; grid-auto-rows: minmax(56px, auto); gap: 8px 0; min-width: 560px; }
+.graph .ghead { grid-row: 1; font-size: 11px; font-weight: 650; letter-spacing: .03em; text-transform: uppercase; color: var(--muted); padding: 0 2px 2px; align-self: end; }
+.gnode { display: flex; align-items: center; min-width: 0; padding: 7px 10px; border: 1px solid var(--line); border-radius: 8px; background: var(--panel-2); color: var(--ink); font-size: 1em; line-height: 1.3; overflow-wrap: anywhere; }
+.gnode.gdrug { border: 2px solid var(--accent); background: var(--soft); font-weight: 650; }
+.gnode.gend { border: 2px solid var(--ink); }
+.gedge { display: grid; grid-template-rows: minmax(0, 1fr) auto minmax(0, 1fr); min-width: 0; padding: 0 1px; }
+.gedge .glab { align-self: end; text-align: center; font-size: 11.5px; line-height: 1.2; color: var(--muted); padding: 0 4px 3px; overflow-wrap: anywhere; }
+.gedge .gline { position: relative; height: 2px; background: var(--muted); }
+.gedge.fwd .gline::after, .gedge.rev .gline::before { content: ""; position: absolute; top: -4px; border-top: 5px solid transparent; border-bottom: 5px solid transparent; }
+.gedge.fwd .gline::after { right: -1px; border-left: 8px solid var(--muted); }
+.gedge.rev .gline::before { left: -1px; border-right: 8px solid var(--muted); }
+.gedge.warn .glab { color: var(--warn); font-weight: 650; }
+.gedge.warn .gline { background: var(--warn); }
+.gedge.warn.fwd .gline::after { border-left-color: var(--warn); }
+.gedge.warn.rev .gline::before { border-right-color: var(--warn); }
+/* the chemistry behind a lead, drawn: one lane of boxes and arrows. The protein of this gene is orange, a drug blocks with a bar, a link no reaction records is dashed, a reaction the model cannot run without the gene is crossed */
+.graph.chem { grid-template-columns: var(--cols); grid-template-rows: auto 34px minmax(64px, auto); grid-auto-rows: auto; gap: 0; min-width: 0; }
+.graph.chem > * { grid-column: var(--c); grid-row: var(--r); }
+.gvert { position: relative; min-width: 0; }
+.gvert .gvline { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--muted); }
+.gvert .gvline::after { content: ""; position: absolute; left: -4px; bottom: -1px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--muted); }
+.gvert .glab { position: absolute; left: calc(50% + 10px); top: 50%; transform: translateY(-50%); font-size: 11.5px; line-height: 1.2; color: var(--muted); white-space: nowrap; }
+.gvert.end .glab { left: auto; right: calc(50% + 10px); }
+.gvert.dash .gvline { background: repeating-linear-gradient(180deg, var(--muted) 0 6px, transparent 6px 10px); }
+.gvert.tee .gvline::after { left: -6px; bottom: -1px; width: 14px; height: 3px; border: 0; background: var(--muted); }
+.gnode.gx { flex-direction: column; justify-content: center; text-align: center; gap: 2px; }
+.gx .gname { font-weight: 600; }
+.gx .gnote { font-size: 11.5px; line-height: 1.25; color: var(--muted); font-weight: 400; }
+.gnode.gx.gdrug .gname { font-weight: 650; }
+.gnode.genz { border: 2px solid var(--ink); }
+.gnode.gbrk { border: 2px solid var(--warn); }
+.gnode.grxn { border: 1px dashed var(--muted); }
+.gedge.dash .gline { background: repeating-linear-gradient(90deg, var(--muted) 0 6px, transparent 6px 10px); }
+.gedge.tee .gline::after { content: ""; position: absolute; right: -1px; top: -6px; width: 3px; height: 14px; border: 0; background: var(--muted); }
+.gedge.stop .gline { background: repeating-linear-gradient(90deg, var(--warn) 0 6px, transparent 6px 10px); }
+.gedge.stop .gline::before { content: "\\2715"; position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); padding: 0 4px; background: var(--panel); color: var(--warn); font-size: 14px; font-weight: 700; line-height: 1; }
+.gedge.stop.fwd .gline::after { border-left-color: var(--warn); }
+.swipe { display: none; }
+.look { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 14px; min-width: 0; }
+.look .looks { display: flex; flex-wrap: wrap; gap: 0 14px; }
+.look a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 13px; }
+.look .small { flex: 1 1 100%; }
+
 /* the sections of a gene page */
 .sect { min-width: 0; }
 .sect > * + * { margin-top: 10px; }
@@ -306,6 +381,8 @@ table.t.lists td:nth-child(2) { min-width: 17em; }
 .dl-list { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; }
 .dl-list a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; font-size: 13.5px; overflow-wrap: anywhere; }
 footer.foot { color: var(--muted); font-size: 13px; margin-top: 28px; padding: 18px 0 34px; border-top: 1px solid var(--line); display: grid; gap: 4px; }
+footer.foot a { display: inline-flex; align-items: center; min-height: 44px; font-weight: 600; overflow-wrap: anywhere; }
+footer.foot .credit { margin-top: -12px; }
 
 @media (max-width: 1000px) {
   .kpis.sixfold { grid-template-columns: repeat(2, minmax(0, 1fr)); }
@@ -326,6 +403,21 @@ footer.foot { color: var(--muted); font-size: 13px; margin-top: 28px; padding: 1
   .kpis.sixfold { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 600px) {
+  .swipe { display: inline; }
+  /* the chemistry is a lane that does not fit across a phone, so it is read from the top down: the boxes in one column, every arrow upright with its words beside it, and an item that joins the last box under it with its arrow going up */
+  .graph.chem { grid-template-columns: minmax(0, 1fr); grid-template-rows: none; max-width: 340px; margin: 0 auto; }
+  .graph.chem > * { grid-column: 1; grid-row: auto; }
+  .chem .gedge, .chem .gvert { display: block; position: relative; min-height: 46px; padding: 0; }
+  .chem .gedge .gline { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; height: auto; margin-left: -1px; }
+  .chem .gedge .glab, .chem .gvert .glab { position: absolute; left: calc(50% + 10px); right: auto; top: 50%; transform: translateY(-50%); max-width: calc(50% - 12px); padding: 0; text-align: left; white-space: normal; font-size: 11.5px; }
+  .chem .gedge.fwd .gline::after { left: -4px; right: auto; top: auto; bottom: -1px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-top: 8px solid var(--muted); border-bottom: 0; }
+  .chem .gedge.rev .gline::before { left: -4px; right: auto; top: -1px; border-left: 5px solid transparent; border-right: 5px solid transparent; border-bottom: 8px solid var(--muted); border-top: 0; }
+  .chem .gedge.dash .gline { background: repeating-linear-gradient(180deg, var(--muted) 0 6px, transparent 6px 10px); }
+  .chem .gedge.stop .gline { background: repeating-linear-gradient(180deg, var(--warn) 0 6px, transparent 6px 10px); }
+  .chem .gedge.stop.fwd .gline::after { border-top-color: var(--warn); }
+  .chem .gedge.tee .gline::after { left: -6px; bottom: -1px; top: auto; width: 14px; height: 3px; border: 0; background: var(--muted); }
+  .chem .gvert.up .gvline::after { bottom: auto; top: -1px; border-top: 0; border-bottom: 8px solid var(--muted); }
+  .chem .gvert.end .glab { left: calc(50% + 10px); right: auto; }
   /* a table of sentences with a few figures at the end becomes one block for each row, each figure with its name in front of it */
   table.t.stack, table.t.stack tbody, table.t.stack tr, table.t.stack td { display: block; }
   table.t.stack { min-width: 0; }
@@ -456,6 +548,7 @@ def page(
   <footer class="foot">
     <span><b>{esc(TERMS)}</b></span>
     <span>Every figure on this page is counted from the tables published beside it, and none is typed by hand.</span>
+    <span class="credit">{credit()}</span>
   </footer>
 </div>
 {embedded}

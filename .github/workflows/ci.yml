@@ -209,6 +209,8 @@ jobs:
           python3 -I scripts/fetch_v8_inputs.py block_e --check
           python3 -I scripts/fetch_v8_inputs.py phenotype --check
           python3 -I scripts/check_txgnn_access.py --check
+      - name: The table of graph links behind the matrix trails is the one that was derived (nothing is fetched here)
+        run: python3 -I scripts/fetch_v8_trail.py --check
       - name: Nothing the freeze names has changed since the freeze
         run: python -I repurposing_v8/run.py verify
       - name: The independent recount agrees with the package (development, score and the leads that are shown)

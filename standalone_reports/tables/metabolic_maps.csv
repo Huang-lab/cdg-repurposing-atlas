@@ -1,0 +1,2677 @@
+map,order,piece,kind,text,note,points,record
+01104df2e1,0,item,link,raises,,right,
+01104df2e1,1,box,enzyme,ALDOA,may stand in for it,,
+01104df2e1,2,arrow,reaction,can run,,right,MAR04375
+01104df2e1,3,box,reaction,"D-glyceraldehyde 3-phosphate + DHAP → fructose-1,6-bisphosphate",a reaction of the model,,
+01104df2e1,4,arrow,reaction,can run,,left,MAR04375
+01104df2e1,5,box,protein of this gene,ALDOB,this gene's enzyme,,
+011cc7e40f,0,item,blocks,blocks,,right,
+011cc7e40f,1,box,enzyme,ACLY,the enzyme the drug blocks,,
+011cc7e40f,2,arrow,reaction,,,right,MAR04149
+011cc7e40f,3,box,compound,OAA,,,
+011cc7e40f,4,arrow,reaction,PCK1,,right,MAR04101
+011cc7e40f,5,box,compound,PEP,,,
+011cc7e40f,6,arrow,reaction,,,right,MAR04529
+011cc7e40f,7,box,protein of this gene,NANS,this gene's enzyme,,
+0120dbf9c7,0,item,link,raises,,right,
+0120dbf9c7,1,box,enzyme,SLC26A4,may stand in for it,,
+0120dbf9c7,2,arrow,reaction,can run,,right,MAR09170
+0120dbf9c7,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+0120dbf9c7,4,arrow,reaction,can run,,left,MAR09170
+0120dbf9c7,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+013b853287,0,item,link,is a look-alike of,,right,
+013b853287,1,box,compound,glutamine,which the enzyme acts on,,
+013b853287,2,arrow,reaction,,,right,MAR04034
+013b853287,3,box,protein of this gene,CAD,this gene's enzyme,,
+013b853287,4,arrow,reaction,,,right,MAR04034
+013b853287,5,box,compound,carbamoyl-phosphate,,,
+02222aba56,0,item,link,is a look-alike of,,right,
+02222aba56,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+02222aba56,2,arrow,reaction,,,right,MAR09547
+02222aba56,3,box,protein of this gene,GNPTG,this gene's enzyme,,
+02222aba56,4,arrow,reaction,GNPTAB,,right,MAR09547
+02222aba56,5,box,compound,lysosomal-enzyme-N-acetyl-D-glucosaminyl-phospho-D-mannose,,,
+02a2dcdff3,0,item,link,is a look-alike of,,left,
+02a2dcdff3,1,box,compound,mannose-1-phosphate,,,
+02a2dcdff3,2,arrow,reaction,GMPPA,,right,MAR04386
+02a2dcdff3,3,box,protein of this gene,GMPPB,this gene's enzyme,,
+02a2dcdff3,4,arrow,reaction,,,right,MAR04386
+02a2dcdff3,5,box,compound,GDP-mannose,which the enzyme makes,,
+032a71f035,0,item,link,is a look-alike of,,right,
+032a71f035,1,box,compound,UDP-glucose,which the enzyme acts on,,
+032a71f035,2,arrow,reaction,,,right,MAR04122
+032a71f035,3,box,protein of this gene,UGDH,this gene's enzyme,,
+032a71f035,4,arrow,reaction,,,right,MAR04122
+032a71f035,5,box,compound,UDP-glucuronate,,,
+0407259a32,0,item,link,is a look-alike of,,right,
+0407259a32,1,box,compound,PAPS,which the enzyme acts on,,
+0407259a32,2,arrow,reaction,,,right,MAR07740
+0407259a32,3,box,protein of this gene,SLC35B2,this gene's enzyme,,
+04d61a8aed,0,item,link,is a look-alike of,,right,
+04d61a8aed,1,box,compound,GDP-mannose,which the enzyme acts on,,
+04d61a8aed,2,arrow,reaction,,,right,MAR07271
+04d61a8aed,3,box,protein of this gene,DPM1,this gene's enzyme,,
+04d61a8aed,4,arrow,reaction,"all of DPM2, DPM3",,right,MAR07271
+04d61a8aed,5,box,compound,dolichyl-phosphate-D-mannose,,,
+05106eabde,0,item,link,raises,,right,
+05106eabde,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+05106eabde,2,arrow,reaction,"SLC35A2, SLC35D2 and 3 more",,right,MAR07435
+05106eabde,3,box,protein of this gene,SLC35A3,carries it,,
+05c1459faf,0,item,link,is a look-alike of,,left,
+05c1459faf,1,box,compound,UDP-glucuronate,,,
+05c1459faf,2,arrow,reaction,,,right,MAR08727
+05c1459faf,3,box,protein of this gene,ALG5,this gene's enzyme,,
+05c1459faf,4,arrow,reaction,,,right,MAR08727
+05c1459faf,5,box,compound,D-glucuronate 1-phosphate,which the enzyme makes,,
+05c17c04a4,0,item,link,raises,,right,
+05c17c04a4,1,box,enzyme,GALNT7,may stand in for it,,
+05c17c04a4,2,arrow,reaction,can run,,right,MAR01353
+05c17c04a4,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+05c17c04a4,4,arrow,reaction,can run,,left,MAR01353
+05c17c04a4,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+0684fc6a4f,0,item,link,raises,,right,
+0684fc6a4f,1,box,enzyme,GALNT7,may stand in for it,,
+0684fc6a4f,2,arrow,reaction,can run,,right,MAR00925
+0684fc6a4f,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+0684fc6a4f,4,arrow,reaction,can run,,left,MAR00925
+0684fc6a4f,5,box,protein of this gene,B4GALT1,this gene's enzyme,,
+07a738ccd9,0,item,link,is a look-alike of,,right,
+07a738ccd9,1,box,compound,GTP,which the enzyme acts on,,
+07a738ccd9,2,arrow,reaction,,,right,MAR04387
+07a738ccd9,3,box,protein of this gene,GMPPA,this gene's enzyme,,
+07a738ccd9,4,arrow,reaction,GMPPB,,right,MAR04387
+07a738ccd9,5,box,compound,GDP-mannose,,,
+07b202e8cd,0,item,link,is a look-alike of,,right,
+07b202e8cd,1,box,compound,UDP-N-acetyl-D-galactosamine,which the enzyme acts on,,
+07b202e8cd,2,arrow,reaction,,,right,MAR01353
+07b202e8cd,3,box,protein of this gene,GALNT12,this gene's enzyme,,
+07b202e8cd,4,arrow,reaction,"GALNT1, GALNT10, GALNT11 and 11 more",,right,MAR01353
+07b202e8cd,5,box,compound,Tn-antigen,,,
+07cc82fd1e,0,item,link,raises,,right,
+07cc82fd1e,1,box,enzyme,B3GALT1,may stand in for it,,
+07cc82fd1e,2,arrow,reaction,can run,,right,MAR00925
+07cc82fd1e,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+07cc82fd1e,4,arrow,reaction,can run,,left,MAR00925
+07cc82fd1e,5,box,protein of this gene,STT3B,this gene's enzyme,,
+08b66dfa40,0,item,link,feeds a route to,,left,
+08b66dfa40,1,box,compound,mannose-6-phosphate,,,
+08b66dfa40,2,arrow,reaction,PMM1,,right,MAR04385
+08b66dfa40,3,box,protein of this gene,PMM2,listed against this reaction,,
+08b66dfa40,4,arrow,reaction,,,right,MAR04385
+08b66dfa40,5,box,compound,mannose-1-phosphate,what the reaction makes,,
+09706523b8,0,item,link,is a look-alike of,,right,
+09706523b8,1,box,compound,UMP,which the enzyme acts on,,
+09706523b8,2,arrow,reaction,,,right,MAR04126
+09706523b8,3,box,protein of this gene,SLC35D1,this gene's enzyme,,
+09706523b8,4,arrow,reaction,SLC35B4,,right,MAR04126
+09706523b8,5,box,compound,UDP-xylose,,,
+0a0795b5fa,0,item,link,raises,,right,
+0a0795b5fa,1,box,enzyme,SLC6A11,may stand in for it,,
+0a0795b5fa,2,arrow,reaction,can run,,right,MAR09170
+0a0795b5fa,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+0a0795b5fa,4,arrow,reaction,can run,,left,MAR09170
+0a0795b5fa,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+0b1f6cc54e,0,item,link,raises,,right,
+0b1f6cc54e,1,box,enzyme,CHST7,may stand in for it,,
+0b1f6cc54e,2,arrow,reaction,can run,,right,MAR07371
+0b1f6cc54e,3,box,reaction,"chondroitin 6-sulfotransferase (keratan sulfate I biosynthesis, precursor 36)",a reaction of the model,,
+0b1f6cc54e,4,arrow,reaction,can run,,left,MAR07371
+0b1f6cc54e,5,box,protein of this gene,CHST3,this gene's enzyme,,
+0bd1aece31,0,item,link,raises,,right,
+0bd1aece31,1,box,enzyme,B4GALT4,may stand in for it,,
+0bd1aece31,2,arrow,reaction,can run,,right,MAR00925
+0bd1aece31,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+0bd1aece31,4,arrow,reaction,can run,,left,MAR00925
+0bd1aece31,5,box,protein of this gene,STT3B,this gene's enzyme,,
+0c0c3064fd,0,item,link,raises,,right,
+0c0c3064fd,1,box,enzyme,MAGT1,may stand in for it,,
+0c0c3064fd,2,arrow,reaction,can run,,right,MAR07285
+0c0c3064fd,3,box,reaction,dolichyl-diphosphooligosaccharide-protein glycotransferase (G00008),a reaction of the model,,
+0c0c3064fd,4,arrow,reaction,can run,,left,MAR07285
+0c0c3064fd,5,box,protein of this gene,TUSC3,this gene's enzyme,,
+0c16694325,0,item,link,raises,,right,
+0c16694325,1,box,enzyme,GALNT5,may stand in for it,,
+0c16694325,2,arrow,reaction,can run,,right,MAR01353
+0c16694325,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+0c16694325,4,arrow,reaction,can run,,left,MAR01353
+0c16694325,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+0d193460f1,0,item,link,is a look-alike of,,right,
+0d193460f1,1,box,compound,D-Tagatose 1-Phosphate,which the enzyme acts on,,
+0d193460f1,2,arrow,reaction,,,right,MAR01038
+0d193460f1,3,box,protein of this gene,ALDOB,this gene's enzyme,,
+0d193460f1,4,arrow,reaction,,,right,MAR01038
+0d193460f1,5,box,compound,DHAP + glyceraldehyde,,,
+0e912cd142,0,item,link,raises,,right,
+0e912cd142,1,box,compound,UDP-xylose,the sugar donor,,
+0e912cd142,2,arrow,reaction,a gene,,right,MCX_LARGE_X
+0e912cd142,3,box,protein of this gene,LARGE1,uses it,,
+0e96ea524a,0,item,link,raises,,right,
+0e96ea524a,1,box,enzyme,GLRB,may stand in for it,,
+0e96ea524a,2,arrow,reaction,can run,,right,MAR09170
+0e96ea524a,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+0e96ea524a,4,arrow,reaction,can run,,left,MAR09170
+0e96ea524a,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+0ea4ee44e8,0,item,link,is a look-alike of,,left,
+0ea4ee44e8,1,box,compound,UDP-N-acetylglucosamine + dolichyl-phosphate,,,
+0ea4ee44e8,2,arrow,reaction,,,right,MAR07264
+0ea4ee44e8,3,box,protein of this gene,DPAGT1,this gene's enzyme,,
+0ea4ee44e8,4,arrow,reaction,,,right,MAR07264
+0ea4ee44e8,5,box,compound,UMP,which the enzyme makes,,
+0fe0aca361,0,item,link,is a look-alike of,,right,
+0fe0aca361,1,box,compound,fructose-6-phosphate,which the enzyme acts on,,
+0fe0aca361,2,arrow,reaction,,,right,MAR04300
+0fe0aca361,3,box,protein of this gene,GFPT1,this gene's enzyme,,
+0fe0aca361,4,arrow,reaction,GFPT2,,right,MAR04300
+0fe0aca361,5,box,compound,glucosamine-6-phosphate,,,
+10c0190af2,0,item,blocks,blocks,,right,
+10c0190af2,1,box,enzyme,AKR1B1,the enzyme the drug blocks,,
+10c0190af2,2,arrow,reaction,,,right,MAR04592
+10c0190af2,3,box,compound,xylitol,,,
+10c0190af2,4,arrow,reaction,SORD,,right,MAR04593
+10c0190af2,5,box,compound,D-xylulose,,,
+10c0190af2,6,arrow,reaction,KHK,,right,MAR08772
+10c0190af2,7,box,compound,D-xylulose-1-phosphate,,,
+10c0190af2,8,arrow,reaction,"ALDOA, ALDOC",,right,MAR08773
+10c0190af2,9,box,protein of this gene,ALDOB,this gene's enzyme,,
+116abff37e,0,item,link,raises,,right,
+116abff37e,1,box,enzyme,B4GALT1,may stand in for it,,
+116abff37e,2,arrow,reaction,can run,,right,MAR00925
+116abff37e,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+116abff37e,4,arrow,reaction,can run,,left,MAR00925
+116abff37e,5,box,protein of this gene,STT3B,this gene's enzyme,,
+11cc465248,0,item,link,is a look-alike of,,right,
+11cc465248,1,box,compound,6-hydroxymelatonin-sulfate,which the enzyme acts on,,
+11cc465248,2,arrow,reaction,,,right,MAR04549
+11cc465248,3,box,protein of this gene,NDST1,this gene's enzyme,,
+11cc465248,4,arrow,reaction,"CHST10, CHST5, CHST7 and 8 more",,right,MAR04549
+11cc465248,5,box,compound,6-hydroxymelatonin + sulfite,,,
+12141c166e,0,item,link,is a look-alike of,,left,
+12141c166e,1,box,compound,GDP-L-fucose + n2m2masn,,,
+12141c166e,2,arrow,reaction,,,right,MAR07332
+12141c166e,3,box,protein of this gene,FUT8,this gene's enzyme,,
+12141c166e,4,arrow,reaction,,,right,MAR07332
+12141c166e,5,box,compound,GDP,which the enzyme makes,,
+125d39cb96,0,item,link,raises,,right,
+125d39cb96,1,box,enzyme,GALNT1,may stand in for it,,
+125d39cb96,2,arrow,reaction,can run,,right,MAR01353
+125d39cb96,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+125d39cb96,4,arrow,reaction,can run,,left,MAR01353
+125d39cb96,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+127d7f269d,0,item,link,is a look-alike of,,right,
+127d7f269d,1,box,compound,GDP-L-fucose,which the enzyme acts on,,
+127d7f269d,2,arrow,reaction,,,right,MAR07733
+127d7f269d,3,box,protein of this gene,SLC35C1,this gene's enzyme,,
+127d7f269d,4,arrow,reaction,,,right,MAR07733
+127d7f269d,5,box,compound,GMP,,,
+12ef150fa9,0,item,link,is a look-alike of,,right,
+12ef150fa9,1,box,compound,GDP-L-fucose,which the enzyme acts on,,
+12ef150fa9,2,arrow,reaction,,,right,MAR07332
+12ef150fa9,3,box,protein of this gene,FUT8,this gene's enzyme,,
+12ef150fa9,4,arrow,reaction,,,right,MAR07332
+12ef150fa9,5,box,compound,fn2m2masn,,,
+13068bf99a,0,item,link,raises,,right,
+13068bf99a,1,box,enzyme,GALNT7,may stand in for it,,
+13068bf99a,2,arrow,reaction,can run,,right,MAR01353
+13068bf99a,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+13068bf99a,4,arrow,reaction,can run,,left,MAR01353
+13068bf99a,5,box,protein of this gene,GALNT12,this gene's enzyme,,
+157979f430,0,item,link,raises,,right,
+157979f430,1,box,enzyme,CHSY3,may stand in for it,,
+157979f430,2,arrow,reaction,can run,,right,MAR07493
+157979f430,3,box,reaction,glucuronosyl-N-acetylgalactosaminyl-proteoglycan 4-beta-N-acetylgalactosaminyltransferase,a reaction of the model,,
+157979f430,4,arrow,reaction,can run,,left,MAR07493
+157979f430,5,box,protein of this gene,CHSY1,this gene's enzyme,,
+15f6902a35,0,item,link,is a look-alike of,,right,
+15f6902a35,1,box,compound,GDP,which the enzyme acts on,,
+15f6902a35,2,arrow,reaction,,,right,MAR04386
+15f6902a35,3,box,protein of this gene,GMPPB,this gene's enzyme,,
+15f6902a35,4,arrow,reaction,GMPPA,,right,MAR04386
+15f6902a35,5,box,compound,GDP-mannose,,,
+167c0b1747,0,item,link,raises,,right,
+167c0b1747,1,box,enzyme,CSGALNACT2,may stand in for it,,
+167c0b1747,2,arrow,reaction,can run,,right,MAR07494
+167c0b1747,3,box,reaction,N-acetylgalactosaminyl-proteoglycan 3-beta-glucuronosyltransferase,a reaction of the model,,
+167c0b1747,4,arrow,reaction,can run,,left,MAR07494
+167c0b1747,5,box,protein of this gene,CHSY1,this gene's enzyme,,
+17220b5853,0,item,blocks,blocks,,right,
+17220b5853,1,box,enzyme,FNTA,the enzyme the drug blocks,,
+17220b5853,2,arrow,reaction,FNTB,,left,MAR07166
+17220b5853,3,box,compound,farnesyl-PP,,,
+17220b5853,4,arrow,reaction,NUS1,,right,MAR20098
+17220b5853,5,box,protein of this gene,DHDDS,this gene's enzyme,,
+177c517d26,0,item,link,raises,,right,
+177c517d26,1,box,enzyme,B4GALT5,may stand in for it,,
+177c517d26,2,arrow,reaction,can run,,right,MAR00925
+177c517d26,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+177c517d26,4,arrow,reaction,can run,,left,MAR00925
+177c517d26,5,box,protein of this gene,STT3B,this gene's enzyme,,
+17b5148794,0,item,link,raises,,right,
+17b5148794,1,box,enzyme,CHPF,may stand in for it,,
+17b5148794,2,arrow,reaction,can run,,right,MAR07493
+17b5148794,3,box,reaction,glucuronosyl-N-acetylgalactosaminyl-proteoglycan 4-beta-N-acetylgalactosaminyltransferase,a reaction of the model,,
+17b5148794,4,arrow,reaction,can run,,left,MAR07493
+17b5148794,5,box,protein of this gene,CHSY1,this gene's enzyme,,
+183a85aa84,0,item,link,feeds a route to,,left,
+183a85aa84,1,box,compound,fructose-6-phosphate,,,
+183a85aa84,2,arrow,reaction,GFPT2,,right,MAR04300
+183a85aa84,3,box,protein of this gene,GFPT1,listed against this reaction,,
+183a85aa84,4,arrow,reaction,,,right,MAR04300
+183a85aa84,5,box,compound,glucosamine-6-phosphate,what the reaction makes,,
+1968a03323,0,item,link,raises,,right,
+1968a03323,1,box,enzyme,B4GALT1,may stand in for it,,
+1968a03323,2,arrow,reaction,can run,,right,MAR00924
+1968a03323,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+1968a03323,4,arrow,reaction,can run,,left,MAR00924
+1968a03323,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+19c15f351c,0,item,link,raises,,right,
+19c15f351c,1,box,enzyme,GALNT7,may stand in for it,,
+19c15f351c,2,arrow,reaction,can run,,right,MAR00925
+19c15f351c,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+19c15f351c,4,arrow,reaction,can run,,left,MAR00925
+19c15f351c,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+1a567a56a1,0,item,link,is a look-alike of,,left,
+1a567a56a1,1,box,compound,(alpha-D-Glucosyl)3-(alpha-D-mannosyl)8-beta-D-mannosyl-diacetylchitobiosyl-L-asparagine (protein),,,
+1a567a56a1,2,arrow,reaction,,,right,MAR07286
+1a567a56a1,3,box,protein of this gene,MOGS,this gene's enzyme,,
+1a567a56a1,4,arrow,reaction,,,right,MAR07286
+1a567a56a1,5,box,compound,glucose,which the enzyme makes,,
+1bee9d1592,0,item,link,is a look-alike of,,left,
+1bee9d1592,1,box,compound,adenylylselenate,,,
+1bee9d1592,2,arrow,reaction,PAPSS1,,right,MAR07129
+1bee9d1592,3,box,protein of this gene,PAPSS2,this gene's enzyme,,
+1bee9d1592,4,arrow,reaction,,,right,MAR07129
+1bee9d1592,5,box,compound,3-phosphoadenylylselenate,which the enzyme makes,,
+1c2edccb82,0,item,link,is a look-alike of,,right,
+1c2edccb82,1,box,compound,UDP-N-acetyl-D-galactosamine,which the enzyme acts on,,
+1c2edccb82,2,arrow,reaction,,,right,MAR01353
+1c2edccb82,3,box,protein of this gene,GALNT2,this gene's enzyme,,
+1c2edccb82,4,arrow,reaction,"GALNT1, GALNT10, GALNT11 and 11 more",,right,MAR01353
+1c2edccb82,5,box,compound,Tn-antigen,,,
+1c2f34ab1a,0,item,link,raises,,right,
+1c2f34ab1a,1,box,enzyme,B4GALT6,may stand in for it,,
+1c2f34ab1a,2,arrow,reaction,can run,,right,MAR00925
+1c2f34ab1a,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+1c2f34ab1a,4,arrow,reaction,can run,,left,MAR00925
+1c2f34ab1a,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+1c6b50c9a9,0,item,link,raises,,right,
+1c6b50c9a9,1,box,enzyme,GALNT14,may stand in for it,,
+1c6b50c9a9,2,arrow,reaction,can run,,right,MAR01353
+1c6b50c9a9,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+1c6b50c9a9,4,arrow,reaction,can run,,left,MAR01353
+1c6b50c9a9,5,box,protein of this gene,GALNT2,this gene's enzyme,,
+1c75829a04,0,item,link,raises,,right,
+1c75829a04,1,box,enzyme,B3GAT1,may stand in for it,,
+1c75829a04,2,arrow,reaction,can run,,right,MAR07205
+1c75829a04,3,box,reaction,"beta-1,3-glucuronyltransferase (Gal2-Xyl-L-Ser-[protein])",a reaction of the model,,
+1c75829a04,4,arrow,reaction,can run,,left,MAR07205
+1c75829a04,5,box,protein of this gene,B3GAT3,this gene's enzyme,,
+1d24340a95,0,item,link,raises,,right,
+1d24340a95,1,box,enzyme,ATP6V0A1,may stand in for it,,
+1d24340a95,2,arrow,reaction,can run,,right,MAR00080
+1d24340a95,3,box,reaction,ATP + H+ + 1 more → ADP + H+ + 1 more,a reaction of the model,,
+1d24340a95,4,arrow,reaction,can run,,left,MAR00080
+1d24340a95,5,box,protein of this gene,ATP6V0A2,this gene's enzyme,,
+1e207232d5,0,item,link,is a look-alike of,,left,
+1e207232d5,1,box,compound,GDP-4-dehydro-6-deoxy-D-mannose,,,
+1e207232d5,2,arrow,reaction,,,right,MAR04400
+1e207232d5,3,box,protein of this gene,GFUS,this gene's enzyme,,
+1e207232d5,4,arrow,reaction,,,right,MAR04400
+1e207232d5,5,box,compound,GDP-L-fucose,which the enzyme makes,,
+1f7103cd60,0,item,link,is a look-alike of,,left,
+1f7103cd60,1,box,compound,G00005 + GDP-mannose,,,
+1f7103cd60,2,arrow,reaction,,,right,MAR07269
+1f7103cd60,3,box,protein of this gene,ALG11,this gene's enzyme,,
+1f7103cd60,4,arrow,reaction,,,right,MAR07269
+1f7103cd60,5,box,compound,GDP,which the enzyme makes,,
+204dfc0179,0,item,link,feeds a route to,,left,
+204dfc0179,1,box,compound,HCO3- + glutamine,,,
+204dfc0179,2,arrow,reaction,,,right,MAR04034
+204dfc0179,3,box,protein of this gene,CAD,1 of 3 reactions that stop without it,,
+204dfc0179,4,arrow,stopped reaction,,,right,MAR04034
+204dfc0179,5,box,compound,carbamoyl-phosphate,what the reaction makes,,
+21fcf3076d,0,item,link,raises,,right,
+21fcf3076d,1,box,enzyme,B4GALT3,may stand in for it,,
+21fcf3076d,2,arrow,reaction,can run,,right,MAR00924
+21fcf3076d,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+21fcf3076d,4,arrow,reaction,can run,,left,MAR00924
+21fcf3076d,5,box,protein of this gene,B3GLCT,this gene's enzyme,,
+2253378294,0,item,link,raises,,right,
+2253378294,1,box,enzyme,GLT8D2,may stand in for it,,
+2253378294,2,arrow,reaction,can run,,right,MAR00925
+2253378294,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+2253378294,4,arrow,reaction,can run,,left,MAR00925
+2253378294,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+226ce3622f,0,item,link,is a look-alike of,,left,
+226ce3622f,1,box,compound,"PAPS + keratan sulfate I biosynthesis, precursor 36",,,
+226ce3622f,2,arrow,reaction,"CHST1, CHST7",,right,MAR07371
+226ce3622f,3,box,protein of this gene,CHST3,this gene's enzyme,,
+226ce3622f,4,arrow,reaction,,,right,MAR07371
+226ce3622f,5,box,compound,PAP,which the enzyme makes,,
+232b39ea74,0,item,blocks,blocks,,right,
+232b39ea74,1,box,enzyme,UGCG,the enzyme the drug blocks,,
+232b39ea74,2,arrow,reaction,,,right,MAR00761
+232b39ea74,3,box,compound,glucosylceramide pool,,,
+232b39ea74,4,arrow,reaction,"ALG1L2, B3GNT9, B4GALT6 and 6 more",,right,MAR00926
+232b39ea74,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+2431583af8,0,item,link,raises,,right,
+2431583af8,1,box,enzyme,SLC17A7,may stand in for it,,
+2431583af8,2,arrow,reaction,can run,,right,MAR09170
+2431583af8,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+2431583af8,4,arrow,reaction,can run,,left,MAR09170
+2431583af8,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+24de78dbff,0,item,link,raises,,right,
+24de78dbff,1,box,enzyme,GALNT18,may stand in for it,,
+24de78dbff,2,arrow,reaction,can run,,right,MAR07436
+24de78dbff,3,box,reaction,UDP-N-acetyl-D-galactosamine + [protein]-L-serine → Tn-antigen,a reaction of the model,,
+24de78dbff,4,arrow,reaction,can run,,left,MAR07436
+24de78dbff,5,box,protein of this gene,GALNT12,this gene's enzyme,,
+24f5687e48,0,item,link,is a look-alike of,,right,
+24f5687e48,1,box,compound,GMP,which the enzyme acts on,,
+24f5687e48,2,arrow,reaction,,,right,MAR07733
+24f5687e48,3,box,protein of this gene,SLC35C1,this gene's enzyme,,
+24f5687e48,4,arrow,reaction,,,right,MAR07733
+24f5687e48,5,box,compound,GDP-L-fucose,,,
+263415e3ae,0,item,link,is a look-alike of,,right,
+263415e3ae,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+263415e3ae,2,arrow,reaction,,,right,MAR09547
+263415e3ae,3,box,protein of this gene,GNPTAB,this gene's enzyme,,
+263415e3ae,4,arrow,reaction,GNPTG,,right,MAR09547
+263415e3ae,5,box,compound,lysosomal-enzyme-N-acetyl-D-glucosaminyl-phospho-D-mannose,,,
+269350cef9,0,item,link,raises,,right,
+269350cef9,1,box,enzyme,SLC4A2,may stand in for it,,
+269350cef9,2,arrow,reaction,can run,,right,MAR09170
+269350cef9,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+269350cef9,4,arrow,reaction,can run,,left,MAR09170
+269350cef9,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+272203807a,0,item,link,is a look-alike of,,left,
+272203807a,1,box,compound,nm4masn,,,
+272203807a,2,arrow,reaction,MAN2A1,,right,MAR07324
+272203807a,3,box,protein of this gene,MAN2A2,this gene's enzyme,,
+272203807a,4,arrow,reaction,,,right,MAR07324
+272203807a,5,box,compound,mannose,which the enzyme makes,,
+273d1cbb48,0,item,link,is a look-alike of,,left,
+273d1cbb48,1,box,compound,DNA,,,
+273d1cbb48,2,arrow,reaction,"RAD1, RAD9A, TREX2",,right,MAR07163
+273d1cbb48,3,box,protein of this gene,TREX1,this gene's enzyme,,
+273d1cbb48,4,arrow,reaction,,,right,MAR07163
+273d1cbb48,5,box,compound,dGMP,which the enzyme makes,,
+276350f057,0,item,link,raises,,right,
+276350f057,1,box,enzyme,GALNT2,may stand in for it,,
+276350f057,2,arrow,reaction,can run,,right,MAR01353
+276350f057,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+276350f057,4,arrow,reaction,can run,,left,MAR01353
+276350f057,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+283c243d91,0,item,link,raises,,right,
+283c243d91,1,box,enzyme,CHST7,may stand in for it,,
+283c243d91,2,arrow,reaction,can run,,right,MAR04549
+283c243d91,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+283c243d91,4,arrow,reaction,can run,,left,MAR04549
+283c243d91,5,box,protein of this gene,NDST1,this gene's enzyme,,
+28c7baa233,0,item,link,raises,,right,
+28c7baa233,1,box,enzyme,B4GALT3,may stand in for it,,
+28c7baa233,2,arrow,reaction,can run,,right,MAR00081
+28c7baa233,3,box,reaction,UDP-galactose + nLc5Cer → nLc6Cer,a reaction of the model,,
+28c7baa233,4,arrow,reaction,can run,,left,MAR00081
+28c7baa233,5,box,protein of this gene,B4GALT1,this gene's enzyme,,
+28f2440c55,0,item,link,raises,,right,
+28f2440c55,1,box,enzyme,GALNT3,may stand in for it,,
+28f2440c55,2,arrow,reaction,can run,,right,MAR01353
+28f2440c55,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+28f2440c55,4,arrow,reaction,can run,,left,MAR01353
+28f2440c55,5,box,protein of this gene,GALNT2,this gene's enzyme,,
+29a3687943,0,item,link,is a look-alike of,,right,
+29a3687943,1,box,compound,GTP,which the enzyme acts on,,
+29a3687943,2,arrow,reaction,,,right,MAR04387
+29a3687943,3,box,protein of this gene,GMPPB,this gene's enzyme,,
+29a3687943,4,arrow,reaction,GMPPA,,right,MAR04387
+29a3687943,5,box,compound,GDP-mannose,,,
+2a54975d00,0,item,link,raises,,right,
+2a54975d00,1,box,enzyme,SLC35D1,may stand in for it,,
+2a54975d00,2,arrow,reaction,can run,,right,MAR04878
+2a54975d00,3,box,reaction,transport of UDP-glucose (cytosol to endoplasmic reticulum),a reaction of the model,,
+2a54975d00,4,arrow,reaction,can run,,left,MAR04878
+2a54975d00,5,box,protein of this gene,SLC35A2,this gene's enzyme,,
+2a95690582,0,item,link,is a look-alike of,,right,
+2a95690582,1,box,compound,D-glucitol,which the enzyme acts on,,
+2a95690582,2,arrow,reaction,,,right,MAR04317
+2a95690582,3,box,protein of this gene,FAM20B,this gene's enzyme,,
+2a95690582,4,arrow,reaction,,,right,MAR04317
+2a95690582,5,box,compound,sorbitol-3-phosphate,,,
+2aec1a12ac,0,item,link,raises,,right,
+2aec1a12ac,1,box,enzyme,ATP6V0A4,may stand in for it,,
+2aec1a12ac,2,arrow,reaction,can run,,right,MAR00080
+2aec1a12ac,3,box,reaction,ATP + H+ + 1 more → ADP + H+ + 1 more,a reaction of the model,,
+2aec1a12ac,4,arrow,reaction,can run,,left,MAR00080
+2aec1a12ac,5,box,protein of this gene,ATP6V0A2,this gene's enzyme,,
+2b13a6a62f,0,item,blocks,blocks,,right,
+2b13a6a62f,1,box,enzyme,CYP3A7,the enzyme the drug blocks,,
+2b13a6a62f,2,arrow,reaction,,,left,MAR07958
+2b13a6a62f,3,box,compound,testosterone,,,
+2b13a6a62f,4,arrow,reaction,"SRD5A1, SRD5A2",,right,MAR01976
+2b13a6a62f,5,box,protein of this gene,SRD5A3,this gene's enzyme,,
+2b2440ee42,0,item,link,is a look-alike of,,left,
+2b2440ee42,1,box,compound,GDP-mannose + dolichyl-phosphate,,,
+2b2440ee42,2,arrow,reaction,"all of DPM1, DPM2",,right,MAR07271
+2b2440ee42,3,box,protein of this gene,DPM3,this gene's enzyme,,
+2b2440ee42,4,arrow,reaction,,,right,MAR07271
+2b2440ee42,5,box,compound,GDP,which the enzyme makes,,
+2c003ca0c2,0,item,link,raises,,right,
+2c003ca0c2,1,box,enzyme,SLC12A2,may stand in for it,,
+2c003ca0c2,2,arrow,reaction,can run,,right,MAR09170
+2c003ca0c2,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+2c003ca0c2,4,arrow,reaction,can run,,left,MAR09170
+2c003ca0c2,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+2c6ac765e8,0,item,link,can be given in its place,,left,
+2c6ac765e8,1,box,compound,(S)-dihydroorotate,,,
+2c6ac765e8,2,arrow,reaction,,,right,MAR04608
+2c6ac765e8,3,box,protein of this gene,CAD,this gene's enzyme,,
+2c6ac765e8,4,arrow,reaction,,,right,MAR04608
+2c6ac765e8,5,box,compound,N-carbamoyl-L-aspartate,what the reaction makes,,
+2ceec168e4,0,item,link,is a look-alike of,,left,
+2ceec168e4,1,box,compound,"PAPS + heparan sulfate, precursor 12",,,
+2ceec168e4,2,arrow,reaction,"HS6ST2, HS6ST3",,right,MAR07219
+2ceec168e4,3,box,protein of this gene,HS6ST1,this gene's enzyme,,
+2ceec168e4,4,arrow,reaction,,,right,MAR07219
+2ceec168e4,5,box,compound,PAP,which the enzyme makes,,
+2cf01ff8d1,0,item,link,raises,,right,
+2cf01ff8d1,1,box,enzyme,B4GALT4,may stand in for it,,
+2cf01ff8d1,2,arrow,reaction,can run,,right,MAR00924
+2cf01ff8d1,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+2cf01ff8d1,4,arrow,reaction,can run,,left,MAR00924
+2cf01ff8d1,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+2e06bba38c,0,item,link,is a look-alike of,,right,
+2e06bba38c,1,box,compound,GDP-4-dehydro-6-deoxy-D-mannose,which the enzyme acts on,,
+2e06bba38c,2,arrow,reaction,,,right,MAR04400
+2e06bba38c,3,box,protein of this gene,GFUS,this gene's enzyme,,
+2e06bba38c,4,arrow,reaction,,,right,MAR04400
+2e06bba38c,5,box,compound,GDP-L-fucose,,,
+2ee3056e9b,0,item,link,is a look-alike of,,right,
+2ee3056e9b,1,box,compound,N-carbamoyl-L-aspartate,which the enzyme acts on,,
+2ee3056e9b,2,arrow,reaction,,,right,MAR04050
+2ee3056e9b,3,box,protein of this gene,CAD,this gene's enzyme,,
+2ee3056e9b,4,arrow,reaction,,,right,MAR04050
+2ee3056e9b,5,box,compound,aspartate + carbamoyl-phosphate,,,
+2ee628842d,0,item,link,raises,,right,
+2ee628842d,1,box,enzyme,B3GALT5,may stand in for it,,
+2ee628842d,2,arrow,reaction,can run,,right,MAR00924
+2ee628842d,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+2ee628842d,4,arrow,reaction,can run,,left,MAR00924
+2ee628842d,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+2f25df5458,0,item,link,is a look-alike of,,right,
+2f25df5458,1,box,compound,UDP-xylose,which the enzyme acts on,,
+2f25df5458,2,arrow,reaction,,,right,MCX_RXYLT1
+2f25df5458,3,box,protein of this gene,RXYLT1,this gene's enzyme,,
+2f25df5458,4,arrow,reaction,,,right,MCX_RXYLT1
+2f25df5458,5,box,compound,"Xyl-b1,4-Rbo5P-Rbo5P-core M3-[alpha-DG]",,,
+3155c892ed,0,item,link,is a look-alike of,,right,
+3155c892ed,1,box,compound,alpha-D-galactose-1-phosphate,which the enzyme acts on,,
+3155c892ed,2,arrow,reaction,,,right,MAR04131
+3155c892ed,3,box,protein of this gene,GALT,this gene's enzyme,,
+3155c892ed,4,arrow,reaction,,,right,MAR04131
+3155c892ed,5,box,compound,UDP-glucose,,,
+32a452a937,0,item,link,raises,,right,
+32a452a937,1,box,enzyme,CHSY3,may stand in for it,,
+32a452a937,2,arrow,reaction,can run,,right,MAR07494
+32a452a937,3,box,reaction,N-acetylgalactosaminyl-proteoglycan 3-beta-glucuronosyltransferase,a reaction of the model,,
+32a452a937,4,arrow,reaction,can run,,left,MAR07494
+32a452a937,5,box,protein of this gene,CSGALNACT1,this gene's enzyme,,
+32a7b30632,0,item,link,raises,,right,
+32a7b30632,1,box,enzyme,B3GNT2,may stand in for it,,
+32a7b30632,2,arrow,reaction,can run,,right,MAR00891
+32a7b30632,3,box,reaction,UDP-N-acetylglucosamine + nLc6Cer → nLc7Cer,a reaction of the model,,
+32a7b30632,4,arrow,reaction,can run,,left,MAR00891
+32a7b30632,5,box,protein of this gene,B4GAT1,this gene's enzyme,,
+33c2f776aa,0,item,link,raises,,right,
+33c2f776aa,1,box,enzyme,CHST15,may stand in for it,,
+33c2f776aa,2,arrow,reaction,can run,,right,MAR07519
+33c2f776aa,3,box,reaction,chondroitin 6-sulfotransferase,a reaction of the model,,
+33c2f776aa,4,arrow,reaction,can run,,left,MAR07519
+33c2f776aa,5,box,protein of this gene,CHST3,this gene's enzyme,,
+33f7f01202,0,item,link,raises,,right,
+33f7f01202,1,box,enzyme,ENTPD1,may stand in for it,,
+33f7f01202,2,arrow,reaction,can run,,right,MAR04059
+33f7f01202,3,box,reaction,H2O + UDP → H+ + Pi + 1 more,a reaction of the model,,
+33f7f01202,4,arrow,reaction,can run,,left,MAR04059
+33f7f01202,5,box,protein of this gene,CANT1,this gene's enzyme,,
+345a3a2d50,0,item,link,is a look-alike of,,right,
+345a3a2d50,1,box,compound,6-hydroxymelatonin-sulfate,which the enzyme acts on,,
+345a3a2d50,2,arrow,reaction,,,right,MAR04549
+345a3a2d50,3,box,protein of this gene,HS2ST1,this gene's enzyme,,
+345a3a2d50,4,arrow,reaction,"CHST10, CHST5, CHST7 and 8 more",,right,MAR04549
+345a3a2d50,5,box,compound,6-hydroxymelatonin + sulfite,,,
+3567e49315,0,item,link,raises,,right,
+3567e49315,1,box,compound,UDP-xylose,the sugar donor,,
+3567e49315,2,arrow,reaction,XYLT2,,right,MAR07200
+3567e49315,3,box,protein of this gene,XYLT1,uses it,,
+366c308772,0,item,link,is a look-alike of,,right,
+366c308772,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+366c308772,2,arrow,reaction,,,right,MAR07265
+366c308772,3,box,protein of this gene,ALG13,this gene's enzyme,,
+366c308772,4,arrow,reaction,ALG14,,right,MAR07265
+366c308772,5,box,compound,"N,N-chitobiosyldiphosphodolichol",,,
+3724a168fe,0,item,link,raises,,right,
+3724a168fe,1,box,compound,UDP-galactose,the sugar donor,,
+3724a168fe,2,arrow,reaction,,,right,MAR07203
+3724a168fe,3,box,protein of this gene,B3GALT6,uses it,,
+375debc0b2,0,item,link,is a look-alike of,,right,
+375debc0b2,1,box,compound,UDP-galactose,which the enzyme acts on,,
+375debc0b2,2,arrow,reaction,,,right,MAR00925
+375debc0b2,3,box,protein of this gene,STT3B,this gene's enzyme,,
+375debc0b2,4,arrow,reaction,"A4GNT, ALG1L2, B3GALT1 and 24 more",,right,MAR00925
+375debc0b2,5,box,compound,digalactosylceramide,,,
+3884688d52,0,item,link,is a look-alike of,,left,
+3884688d52,1,box,compound,(alpha-D-mannosyl)8-beta-D-mannosyl-diacetylchitobiosyl-L-asparagine (protein),,,
+3884688d52,2,arrow,reaction,"MAN1A1, MAN1A2, MAN1B1 and 1 more",,right,MAR07293
+3884688d52,3,box,protein of this gene,EDEM3,this gene's enzyme,,
+3884688d52,4,arrow,reaction,,,right,MAR07293
+3884688d52,5,box,compound,mannose,which the enzyme makes,,
+3907a7022a,0,item,link,raises,,right,
+3907a7022a,1,box,enzyme,B4GALT3,may stand in for it,,
+3907a7022a,2,arrow,reaction,can run,,right,MAR00924
+3907a7022a,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+3907a7022a,4,arrow,reaction,can run,,left,MAR00924
+3907a7022a,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+391d027fbe,0,item,link,raises,,right,
+391d027fbe,1,box,enzyme,GALNT2,may stand in for it,,
+391d027fbe,2,arrow,reaction,can run,,right,MAR01353
+391d027fbe,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+391d027fbe,4,arrow,reaction,can run,,left,MAR01353
+391d027fbe,5,box,protein of this gene,GALNT12,this gene's enzyme,,
+3955669514,0,item,link,raises,,right,
+3955669514,1,box,enzyme,B4GALT4,may stand in for it,,
+3955669514,2,arrow,reaction,can run,,right,MAR00924
+3955669514,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+3955669514,4,arrow,reaction,can run,,left,MAR00924
+3955669514,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+395bd82d2a,0,item,link,is a look-alike of,,right,
+395bd82d2a,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+395bd82d2a,2,arrow,reaction,,,right,MAR07325
+395bd82d2a,3,box,protein of this gene,MGAT2,this gene's enzyme,,
+395bd82d2a,4,arrow,reaction,,,right,MAR07325
+395bd82d2a,5,box,compound,n2m2masn,,,
+39c3c1a6a2,0,item,link,raises,,right,
+39c3c1a6a2,1,box,enzyme,SLC26A7,may stand in for it,,
+39c3c1a6a2,2,arrow,reaction,can run,,right,MAR01913
+39c3c1a6a2,3,box,reaction,transport of sulfate (cytosol to extracellular),a reaction of the model,,
+39c3c1a6a2,4,arrow,reaction,can run,,left,MAR01913
+39c3c1a6a2,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+39cc903fe1,0,item,link,is a look-alike of,,right,
+39cc903fe1,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+39cc903fe1,2,arrow,reaction,,,right,MAR07185
+39cc903fe1,3,box,protein of this gene,PIGC,this gene's enzyme,,
+39cc903fe1,4,arrow,reaction,"all of PIGA, PIGH, PIGP and 2 more",,right,MAR07185
+39cc903fe1,5,box,compound,N-acetyl-D-glucosaminylphosphatidylinositol,,,
+3a60ac9cd2,0,item,link,raises,,right,
+3a60ac9cd2,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+3a60ac9cd2,2,arrow,reaction,"SLC35A3, SLC35D2 and 3 more",,right,MAR07435
+3a60ac9cd2,3,box,protein of this gene,SLC35A2,carries it,,
+3b613ea79b,0,item,link,is a look-alike of,,left,
+3b613ea79b,1,box,compound,GDP-mannose + dolichyl-phosphate,,,
+3b613ea79b,2,arrow,reaction,"all of DPM2, DPM3",,right,MAR07271
+3b613ea79b,3,box,protein of this gene,DPM1,this gene's enzyme,,
+3b613ea79b,4,arrow,reaction,,,right,MAR07271
+3b613ea79b,5,box,compound,GDP,which the enzyme makes,,
+3bc9d841f0,0,item,link,raises,,right,
+3bc9d841f0,1,box,enzyme,B4GALT6,may stand in for it,,
+3bc9d841f0,2,arrow,reaction,can run,,right,MAR00924
+3bc9d841f0,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+3bc9d841f0,4,arrow,reaction,can run,,left,MAR00924
+3bc9d841f0,5,box,protein of this gene,B3GLCT,this gene's enzyme,,
+3beb133fab,0,item,link,raises,,right,
+3beb133fab,1,box,enzyme,GALNT11,may stand in for it,,
+3beb133fab,2,arrow,reaction,can run,,right,MAR01353
+3beb133fab,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+3beb133fab,4,arrow,reaction,can run,,left,MAR01353
+3beb133fab,5,box,protein of this gene,GALNT2,this gene's enzyme,,
+3c3502f379,0,item,link,raises,,right,
+3c3502f379,1,box,enzyme,SLC16A12,may stand in for it,,
+3c3502f379,2,arrow,reaction,can run,,right,MAR09170
+3c3502f379,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+3c3502f379,4,arrow,reaction,can run,,left,MAR09170
+3c3502f379,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+3c3f446c8d,0,item,link,is a look-alike of,,left,
+3c3f446c8d,1,box,compound,PAPS + chondroitin sulfate precursor (GalNAc-GlcA-(Gal)2-Xyl-L-Ser (protein)),,,
+3c3f446c8d,2,arrow,reaction,"CHST11, CHST12, CHST13",,right,MAR07491
+3c3f446c8d,3,box,protein of this gene,CHST14,this gene's enzyme,,
+3c3f446c8d,4,arrow,reaction,,,right,MAR07491
+3c3f446c8d,5,box,compound,PAP,which the enzyme makes,,
+3c60f027f4,0,item,link,is a look-alike of,,right,
+3c60f027f4,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+3c60f027f4,2,arrow,reaction,,,right,MAR07264
+3c60f027f4,3,box,protein of this gene,DPAGT1,this gene's enzyme,,
+3c60f027f4,4,arrow,reaction,,,right,MAR07264
+3c60f027f4,5,box,compound,N-acetyl-D-glucosaminyldiphosphodolichol,,,
+3ccd758e25,0,item,link,raises,,right,
+3ccd758e25,1,box,enzyme,SULT1C2,may stand in for it,,
+3ccd758e25,2,arrow,reaction,can run,,right,MAR04549
+3ccd758e25,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+3ccd758e25,4,arrow,reaction,can run,,left,MAR04549
+3ccd758e25,5,box,protein of this gene,HS2ST1,this gene's enzyme,,
+3d517ee9bb,0,item,link,raises,,right,
+3d517ee9bb,1,box,compound,UDP-galactose,the sugar donor,,
+3d517ee9bb,2,arrow,reaction,,,right,MAR00801
+3d517ee9bb,3,box,protein of this gene,A4GALT,uses it,,
+3d999f3ff3,0,item,link,raises,,right,
+3d999f3ff3,1,box,enzyme,SLC12A5,may stand in for it,,
+3d999f3ff3,2,arrow,reaction,can run,,right,MAR09170
+3d999f3ff3,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+3d999f3ff3,4,arrow,reaction,can run,,left,MAR09170
+3d999f3ff3,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+3e075242f9,0,item,link,raises,,right,
+3e075242f9,1,box,enzyme,GALNT7,may stand in for it,,
+3e075242f9,2,arrow,reaction,can run,,right,MAR01353
+3e075242f9,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+3e075242f9,4,arrow,reaction,can run,,left,MAR01353
+3e075242f9,5,box,protein of this gene,GALNT2,this gene's enzyme,,
+3e945b64f7,0,item,link,raises,,right,
+3e945b64f7,1,box,enzyme,GABRB1,may stand in for it,,
+3e945b64f7,2,arrow,reaction,can run,,right,MAR09170
+3e945b64f7,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+3e945b64f7,4,arrow,reaction,can run,,left,MAR09170
+3e945b64f7,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+3fc47e540c,0,item,link,is established for,,right,
+3fc47e540c,1,box,enzyme,SLC35A2,a treatment is established for it,,
+3fc47e540c,2,arrow,reaction,can run,,right,MAR12092
+3fc47e540c,3,box,reaction,"UDPgalactose Transport, Endoplasmatic Reticulum",a reaction of the model,,
+3fc47e540c,4,arrow,reaction,can run,,left,MAR12092
+3fc47e540c,5,box,protein of this gene,SLC35D1,this gene's enzyme,,
+4032c422a3,0,item,link,raises,,right,
+4032c422a3,1,box,enzyme,GALNT7,may stand in for it,,
+4032c422a3,2,arrow,reaction,can run,,right,MAR00925
+4032c422a3,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+4032c422a3,4,arrow,reaction,can run,,left,MAR00925
+4032c422a3,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+404e40923e,0,item,link,is a look-alike of,,right,
+404e40923e,1,box,compound,GDP,which the enzyme acts on,,
+404e40923e,2,arrow,reaction,,,right,MAR04386
+404e40923e,3,box,protein of this gene,GMPPA,this gene's enzyme,,
+404e40923e,4,arrow,reaction,GMPPB,,right,MAR04386
+404e40923e,5,box,compound,GDP-mannose,,,
+412445f968,0,item,link,raises,,right,
+412445f968,1,box,enzyme,B3GALT5,may stand in for it,,
+412445f968,2,arrow,reaction,can run,,right,MAR00924
+412445f968,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+412445f968,4,arrow,reaction,can run,,left,MAR00924
+412445f968,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+4214fdab4f,0,item,link,raises,,right,
+4214fdab4f,1,box,enzyme,EXTL2,may stand in for it,,
+4214fdab4f,2,arrow,reaction,can run,,right,MAR07207
+4214fdab4f,3,box,reaction,glucuronosyl-galactosyl-proteoglycan 4-alpha-N-acetylglucosaminyltransferase,a reaction of the model,,
+4214fdab4f,4,arrow,reaction,can run,,left,MAR07207
+4214fdab4f,5,box,protein of this gene,EXTL3,this gene's enzyme,,
+4216d012eb,0,item,link,raises,,right,
+4216d012eb,1,box,enzyme,GALNT5,may stand in for it,,
+4216d012eb,2,arrow,reaction,can run,,right,MAR01353
+4216d012eb,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+4216d012eb,4,arrow,reaction,can run,,left,MAR01353
+4216d012eb,5,box,protein of this gene,GALNT2,this gene's enzyme,,
+4275ab22cb,0,item,link,is a look-alike of,,right,
+4275ab22cb,1,box,compound,UDP-glucose,which the enzyme acts on,,
+4275ab22cb,2,arrow,reaction,,,right,MAR04128
+4275ab22cb,3,box,protein of this gene,GALE,this gene's enzyme,,
+42a32b5be0,0,item,link,raises,,right,
+42a32b5be0,1,box,enzyme,GALNT12,may stand in for it,,
+42a32b5be0,2,arrow,reaction,can run,,right,MAR01353
+42a32b5be0,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+42a32b5be0,4,arrow,reaction,can run,,left,MAR01353
+42a32b5be0,5,box,protein of this gene,GALNT2,this gene's enzyme,,
+42a4d25e23,0,item,link,raises,,right,
+42a4d25e23,1,box,enzyme,SLC6A3,may stand in for it,,
+42a4d25e23,2,arrow,reaction,can run,,right,MAR09170
+42a4d25e23,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+42a4d25e23,4,arrow,reaction,can run,,left,MAR09170
+42a4d25e23,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+42abfa5ea4,0,item,link,raises,,right,
+42abfa5ea4,1,box,enzyme,SLC6A6,may stand in for it,,
+42abfa5ea4,2,arrow,reaction,can run,,right,MAR09170
+42abfa5ea4,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+42abfa5ea4,4,arrow,reaction,can run,,left,MAR09170
+42abfa5ea4,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+43afb23435,0,item,blocks,blocks,,right,
+43afb23435,1,box,enzyme,GAA,the enzyme the drug blocks,,
+43afb23435,2,arrow,reaction,,,right,MAR08592
+43afb23435,3,box,compound,maltose,,,
+43afb23435,4,arrow,reaction,"AMY2A, AMY2B, LYZL1",,right,MAR08582
+43afb23435,5,box,compound,fructose,,,
+43afb23435,6,arrow,reaction,SORD,,right,MAR04315
+43afb23435,7,box,compound,D-glucitol,,,
+43afb23435,8,arrow,reaction,,,right,MAR04317
+43afb23435,9,box,protein of this gene,FAM20B,this gene's enzyme,,
+43ccd57d60,0,item,link,is a look-alike of,,left,
+43ccd57d60,1,box,compound,"PAPS + heparan sulfate, precursor 9",,,
+43ccd57d60,2,arrow,reaction,"NDST2, NDST3, NDST4",,right,MAR07216
+43ccd57d60,3,box,protein of this gene,NDST1,this gene's enzyme,,
+43ccd57d60,4,arrow,reaction,,,right,MAR07216
+43ccd57d60,5,box,compound,acetate,which the enzyme makes,,
+44973f18eb,0,item,link,is a look-alike of,,left,
+44973f18eb,1,box,compound,H2O + UDP,,,
+44973f18eb,2,arrow,reaction,"ENTPD1, ENTPD2, ENTPD3 and 4 more",,right,MAR04059
+44973f18eb,3,box,protein of this gene,CANT1,this gene's enzyme,,
+44973f18eb,4,arrow,reaction,,,right,MAR04059
+44973f18eb,5,box,compound,UMP,which the enzyme makes,,
+44cfe61b77,0,item,link,raises,,right,
+44cfe61b77,1,box,enzyme,PIGG,may stand in for it,,
+44cfe61b77,2,arrow,reaction,can run,,right,MAR08393
+44cfe61b77,3,box,reaction,"m3gacpail heparan sulfate to 1,2-diacylglycerol-LD-PE pool conversion",a reaction of the model,,
+44cfe61b77,4,arrow,reaction,can run,,left,MAR08393
+44cfe61b77,5,box,protein of this gene,PIGO,this gene's enzyme,,
+44f63428c7,0,item,link,is a look-alike of,,right,
+44f63428c7,1,box,compound,UTP,which the enzyme acts on,,
+44f63428c7,2,arrow,reaction,,,right,MAR03944
+44f63428c7,3,box,protein of this gene,UGP2,this gene's enzyme,,
+44f63428c7,4,arrow,reaction,,,right,MAR03944
+44f63428c7,5,box,compound,UDP-glucose,,,
+461bc96644,0,item,link,raises,,right,
+461bc96644,1,box,enzyme,SLC1A4,may stand in for it,,
+461bc96644,2,arrow,reaction,can run,,right,MAR09170
+461bc96644,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+461bc96644,4,arrow,reaction,can run,,left,MAR09170
+461bc96644,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+46b41571d9,0,item,link,is a look-alike of,,left,
+46b41571d9,1,box,compound,GDP-mannose + beta-D-mannosyldiacetylchitobiosyldiphosphodolichol,,,
+46b41571d9,2,arrow,reaction,,,right,MAR07267
+46b41571d9,3,box,protein of this gene,ALG2,this gene's enzyme,,
+46b41571d9,4,arrow,reaction,,,right,MAR07267
+46b41571d9,5,box,compound,GDP,which the enzyme makes,,
+46bf3607d1,0,item,blocks,blocks,,right,
+46bf3607d1,1,box,enzyme,MGAM,the enzyme the drug blocks,,
+46bf3607d1,2,arrow,reaction,"GANC, SI",,right,MAR04303
+46bf3607d1,3,box,compound,fructose,,,
+46bf3607d1,4,arrow,reaction,SORD,,right,MAR04315
+46bf3607d1,5,box,compound,D-glucitol,,,
+46bf3607d1,6,arrow,reaction,,,right,MAR04317
+46bf3607d1,7,box,protein of this gene,FAM20B,this gene's enzyme,,
+4740e696db,0,item,link,raises,,right,
+4740e696db,1,box,enzyme,SLC39A2,may stand in for it,,
+4740e696db,2,arrow,reaction,can run,,right,MAR05989
+4740e696db,3,box,reaction,transport of zinc (cytosol to extracellular),a reaction of the model,,
+4740e696db,4,arrow,reaction,can run,,left,MAR05989
+4740e696db,5,box,protein of this gene,SLC39A8,this gene's enzyme,,
+48ab83fe9b,0,item,link,raises,,right,
+48ab83fe9b,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+48ab83fe9b,2,arrow,reaction,,,right,MAR07325
+48ab83fe9b,3,box,protein of this gene,MGAT2,uses it,,
+48ac5cff8a,0,item,link,is a look-alike of,,right,
+48ac5cff8a,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+48ac5cff8a,2,arrow,reaction,,,right,MAR07185
+48ac5cff8a,3,box,protein of this gene,PIGA,this gene's enzyme,,
+48ac5cff8a,4,arrow,reaction,"all of PIGC, PIGH, PIGP and 2 more",,right,MAR07185
+48ac5cff8a,5,box,compound,N-acetyl-D-glucosaminylphosphatidylinositol,,,
+48c4552001,0,item,link,raises,,right,
+48c4552001,1,box,enzyme,GALNT11,may stand in for it,,
+48c4552001,2,arrow,reaction,can run,,right,MAR01353
+48c4552001,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+48c4552001,4,arrow,reaction,can run,,left,MAR01353
+48c4552001,5,box,protein of this gene,GALNT12,this gene's enzyme,,
+4ba8874745,0,item,link,raises,,right,
+4ba8874745,1,box,enzyme,B3GALT5,may stand in for it,,
+4ba8874745,2,arrow,reaction,can run,,right,MAR00924
+4ba8874745,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+4ba8874745,4,arrow,reaction,can run,,left,MAR00924
+4ba8874745,5,box,protein of this gene,B3GLCT,this gene's enzyme,,
+4ecfcbc855,0,item,link,raises,,right,
+4ecfcbc855,1,box,enzyme,MAN2A1,may stand in for it,,
+4ecfcbc855,2,arrow,reaction,can run,,right,MAR07324
+4ecfcbc855,3,box,reaction,nm4masn → mannose + nm2masn,a reaction of the model,,
+4ecfcbc855,4,arrow,reaction,can run,,left,MAR07324
+4ecfcbc855,5,box,protein of this gene,MAN2A2,this gene's enzyme,,
+4f58ed6fd1,0,item,link,is a look-alike of,,left,
+4f58ed6fd1,1,box,compound,(alpha-D-Glucosyl)-(alpha-D-mannosyl)8-beta-D-mannosyl-diacetylchitobiosyl-L-asparagine (protein),,,
+4f58ed6fd1,2,arrow,reaction,"MAN1A1, MAN1A2, MAN1C1",,right,MAR07289
+4f58ed6fd1,3,box,protein of this gene,MAN1B1,this gene's enzyme,,
+4f58ed6fd1,4,arrow,reaction,,,right,MAR07289
+4f58ed6fd1,5,box,compound,mannose,which the enzyme makes,,
+51fed004c9,0,item,link,is a look-alike of,,right,
+51fed004c9,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+51fed004c9,2,arrow,reaction,,,right,MAR07494
+51fed004c9,3,box,protein of this gene,CHSY1,this gene's enzyme,,
+51fed004c9,4,arrow,reaction,"CHPF, CHSY3, CSGALNACT1 and 1 more",,right,MAR07494
+51fed004c9,5,box,compound,"chondroitin sulfate E (GalNAc4,6diS-GlcA), precursor 4",,,
+528efe140e,0,item,link,raises,,right,
+528efe140e,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+528efe140e,2,arrow,reaction,GNPTG,,right,MAR09547
+528efe140e,3,box,protein of this gene,GNPTAB,uses it,,
+532a01a0f8,0,item,link,raises,,right,
+532a01a0f8,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+532a01a0f8,2,arrow,reaction,"all of PIGC, PIGH, PIGP and 2 more",,right,MAR07185
+532a01a0f8,3,box,protein of this gene,PIGA,uses it,,
+534b5825aa,0,item,link,raises,,right,
+534b5825aa,1,box,enzyme,GLT8D2,may stand in for it,,
+534b5825aa,2,arrow,reaction,can run,,right,MAR00765
+534b5825aa,3,box,reaction,UDP-galactose + glucosylceramide pool → LacCer pool,a reaction of the model,,
+534b5825aa,4,arrow,reaction,can run,,left,MAR00765
+534b5825aa,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+534f01beb7,0,item,link,is a look-alike of,,left,
+534f01beb7,1,box,compound,"3,3-diiodo-L-thyronine + PAPS",,,
+534f01beb7,2,arrow,reaction,"CHST9, GAL3ST2, GAL3ST4 and 3 more",,right,MAR06829
+534f01beb7,3,box,protein of this gene,HS2ST1,this gene's enzyme,,
+534f01beb7,4,arrow,reaction,,,right,MAR06829
+534f01beb7,5,box,compound,PAP,which the enzyme makes,,
+54758c8397,0,item,link,is a look-alike of,,right,
+54758c8397,1,box,compound,UMP,which the enzyme acts on,,
+54758c8397,2,arrow,reaction,,,right,MAR04879
+54758c8397,3,box,protein of this gene,SLC35A2,this gene's enzyme,,
+54758c8397,4,arrow,reaction,SLC35D1 and 1 more,,right,MAR04879
+54758c8397,5,box,compound,UDP-glucose,,,
+5483b1933c,0,item,link,raises,,right,
+5483b1933c,1,box,enzyme,PMM1,may stand in for it,,
+5483b1933c,2,arrow,reaction,can run,,right,MAR04385
+5483b1933c,3,box,reaction,mannose-6-phosphate → mannose-1-phosphate,a reaction of the model,,
+5483b1933c,4,arrow,reaction,can run,,left,MAR04385
+5483b1933c,5,box,protein of this gene,PMM2,this gene's enzyme,,
+54e7883a0b,0,item,link,is a look-alike of,,right,
+54e7883a0b,1,box,compound,GDP-mannose,which the enzyme acts on,,
+54e7883a0b,2,arrow,reaction,,,right,MAR07271
+54e7883a0b,3,box,protein of this gene,DPM2,this gene's enzyme,,
+54e7883a0b,4,arrow,reaction,"all of DPM1, DPM3",,right,MAR07271
+54e7883a0b,5,box,compound,dolichyl-phosphate-D-mannose,,,
+550d85c7ec,0,item,link,raises,,right,
+550d85c7ec,1,box,enzyme,GALNT3,may stand in for it,,
+550d85c7ec,2,arrow,reaction,can run,,right,MAR01353
+550d85c7ec,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+550d85c7ec,4,arrow,reaction,can run,,left,MAR01353
+550d85c7ec,5,box,protein of this gene,GALNT12,this gene's enzyme,,
+55488d1a77,0,item,link,raises,,right,
+55488d1a77,1,box,enzyme,GFPT2,may stand in for it,,
+55488d1a77,2,arrow,reaction,can run,,right,MAR04300
+55488d1a77,3,box,reaction,fructose-6-phosphate → glucosamine-6-phosphate,a reaction of the model,,
+55488d1a77,4,arrow,reaction,can run,,left,MAR04300
+55488d1a77,5,box,protein of this gene,GFPT1,this gene's enzyme,,
+554caadcbc,0,item,link,is a look-alike of,,left,
+554caadcbc,1,box,compound,UDP-N-acetylglucosamine,,,
+554caadcbc,2,arrow,reaction,,,right,MAR04525
+554caadcbc,3,box,protein of this gene,GNE,this gene's enzyme,,
+554caadcbc,4,arrow,reaction,,,right,MAR04525
+554caadcbc,5,box,compound,N-acetyl-D-mannosamine,which the enzyme makes,,
+562131956d,0,item,link,is a look-alike of,,right,
+562131956d,1,box,compound,"3,3-diiodo-L-thyronine",which the enzyme acts on,,
+562131956d,2,arrow,reaction,,,right,MAR06829
+562131956d,3,box,protein of this gene,HS2ST1,this gene's enzyme,,
+562131956d,4,arrow,reaction,"CHST9, GAL3ST2, GAL3ST4 and 3 more",,right,MAR06829
+562131956d,5,box,compound,"3,3-diiodo-L-thyronine-4-O-sulfate + PAP",,,
+56a34b22ac,0,item,link,raises,,right,
+56a34b22ac,1,box,enzyme,GLT8D1,may stand in for it,,
+56a34b22ac,2,arrow,reaction,can run,,right,MAR00925
+56a34b22ac,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+56a34b22ac,4,arrow,reaction,can run,,left,MAR00925
+56a34b22ac,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+56fa15516d,0,item,link,raises,,right,
+56fa15516d,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+56fa15516d,2,arrow,reaction,2 genes,,right,MCX_FNG
+56fa15516d,3,box,protein of this gene,LFNG,uses it,,
+571a29bc8c,0,item,blocks,blocks,,right,
+571a29bc8c,1,box,enzyme,UGCG,the enzyme the drug blocks,,
+571a29bc8c,2,arrow,reaction,,,right,MAR00761
+571a29bc8c,3,box,compound,glucosylceramide pool,,,
+571a29bc8c,4,arrow,reaction,"ALG1L2, B3GNT7, B3GNT9 and 8 more",,right,MAR00765
+571a29bc8c,5,box,compound,LacCer pool,,,
+571a29bc8c,6,arrow,reaction,,,right,MAR00815
+571a29bc8c,7,box,protein of this gene,B4GALNT1,this gene's enzyme,,
+5743924489,0,item,link,raises,,right,
+5743924489,1,box,enzyme,B4GALT5,may stand in for it,,
+5743924489,2,arrow,reaction,can run,,right,MAR00924
+5743924489,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+5743924489,4,arrow,reaction,can run,,left,MAR00924
+5743924489,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+575035e0dc,0,item,link,is a look-alike of,,right,
+575035e0dc,1,box,compound,glucose,which the enzyme acts on,,
+575035e0dc,2,arrow,reaction,,,right,MAR07674
+575035e0dc,3,box,protein of this gene,B4GALT1,this gene's enzyme,,
+575035e0dc,4,arrow,reaction,"B4GALT2, LALBA",,right,MAR07674
+575035e0dc,5,box,compound,lactose,,,
+5762a985a4,0,item,link,raises,,right,
+5762a985a4,1,box,enzyme,ALDOC,may stand in for it,,
+5762a985a4,2,arrow,reaction,can run,,right,MAR04355
+5762a985a4,3,box,reaction,"DHAP + erythrose-4-phosphate → sedoheptulose-1,7-bisphosphate",a reaction of the model,,
+5762a985a4,4,arrow,reaction,can run,,left,MAR04355
+5762a985a4,5,box,protein of this gene,ALDOB,this gene's enzyme,,
+57a0db5508,0,item,link,is a look-alike of,,right,
+57a0db5508,1,box,compound,N-acetylneuraminate,which the enzyme acts on,,
+57a0db5508,2,arrow,reaction,,,right,MAR08373
+57a0db5508,3,box,protein of this gene,NPL,this gene's enzyme,,
+57cd6cc797,0,item,link,raises,,right,
+57cd6cc797,1,box,enzyme,CFTR,may stand in for it,,
+57cd6cc797,2,arrow,reaction,can run,,right,MAR09170
+57cd6cc797,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+57cd6cc797,4,arrow,reaction,can run,,left,MAR09170
+57cd6cc797,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+57d1b387b9,0,item,link,raises,,right,
+57d1b387b9,1,box,enzyme,CHST11,may stand in for it,,
+57d1b387b9,2,arrow,reaction,can run,,right,MAR07491
+57d1b387b9,3,box,reaction,chondroitin 4-sulfotransferase,a reaction of the model,,
+57d1b387b9,4,arrow,reaction,can run,,left,MAR07491
+57d1b387b9,5,box,protein of this gene,CHST14,this gene's enzyme,,
+5807f615df,0,item,link,raises,,right,
+5807f615df,1,box,enzyme,B3GALT5,may stand in for it,,
+5807f615df,2,arrow,reaction,can run,,right,MAR00925
+5807f615df,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+5807f615df,4,arrow,reaction,can run,,left,MAR00925
+5807f615df,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+5947d1da42,0,item,link,is a look-alike of,,right,
+5947d1da42,1,box,compound,stearoyl-CoA,which the enzyme acts on,,
+5947d1da42,2,arrow,reaction,,,right,MCX_PGAP2
+5947d1da42,3,box,protein of this gene,PGAP2,this gene's enzyme,,
+5947d1da42,4,arrow,reaction,,,right,MCX_PGAP2
+5947d1da42,5,box,compound,mature GPI-anchored protein (sn-2 stearoyl),,,
+595e7a79b9,0,item,link,is a look-alike of,,right,
+595e7a79b9,1,box,compound,D-xylulose-1-phosphate,which the enzyme acts on,,
+595e7a79b9,2,arrow,reaction,,,right,MAR08773
+595e7a79b9,3,box,protein of this gene,ALDOB,this gene's enzyme,,
+595e7a79b9,4,arrow,reaction,"ALDOA, ALDOC",,right,MAR08773
+595e7a79b9,5,box,compound,DHAP + glycolaldehyde,,,
+598ff49065,0,item,link,raises,,right,
+598ff49065,1,box,compound,GDP-mannose,the sugar donor,,
+598ff49065,2,arrow,reaction,,,right,MAR07267
+598ff49065,3,box,protein of this gene,ALG2,uses it,,
+5b6b72ce0a,0,item,link,raises,,right,
+5b6b72ce0a,1,box,enzyme,SLC35A2,may stand in for it,,
+5b6b72ce0a,2,arrow,reaction,can run,,right,MAR07435
+5b6b72ce0a,3,box,reaction,transport of UDP-N-acetylglucosamine (cytosol to Golgi apparatus),a reaction of the model,,
+5b6b72ce0a,4,arrow,reaction,can run,,left,MAR07435
+5b6b72ce0a,5,box,protein of this gene,SLC35A3,this gene's enzyme,,
+5c0bf62094,0,item,link,raises,,right,
+5c0bf62094,1,box,enzyme,SULT4A1,may stand in for it,,
+5c0bf62094,2,arrow,reaction,can run,,right,MAR04549
+5c0bf62094,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+5c0bf62094,4,arrow,reaction,can run,,left,MAR04549
+5c0bf62094,5,box,protein of this gene,HS2ST1,this gene's enzyme,,
+5ca7a33ce1,0,item,link,raises,,right,
+5ca7a33ce1,1,box,enzyme,CSGALNACT1,may stand in for it,,
+5ca7a33ce1,2,arrow,reaction,can run,,right,MAR07494
+5ca7a33ce1,3,box,reaction,N-acetylgalactosaminyl-proteoglycan 3-beta-glucuronosyltransferase,a reaction of the model,,
+5ca7a33ce1,4,arrow,reaction,can run,,left,MAR07494
+5ca7a33ce1,5,box,protein of this gene,CHSY1,this gene's enzyme,,
+5e2a5def89,0,item,link,raises,,right,
+5e2a5def89,1,box,enzyme,B3GALT5,may stand in for it,,
+5e2a5def89,2,arrow,reaction,can run,,right,MAR00925
+5e2a5def89,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+5e2a5def89,4,arrow,reaction,can run,,left,MAR00925
+5e2a5def89,5,box,protein of this gene,STT3B,this gene's enzyme,,
+5f464ccaa3,0,item,link,raises,,right,
+5f464ccaa3,1,box,enzyme,SLC5A8,may stand in for it,,
+5f464ccaa3,2,arrow,reaction,can run,,right,MAR09170
+5f464ccaa3,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+5f464ccaa3,4,arrow,reaction,can run,,left,MAR09170
+5f464ccaa3,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+5f48c4d768,0,item,link,raises,,right,
+5f48c4d768,1,box,compound,UDP-galactose,the sugar donor,,
+5f48c4d768,2,arrow,reaction,SLC35A2,,right,MAR12092
+5f48c4d768,3,box,protein of this gene,SLC35D1,carries it,,
+5f597de81e,0,item,link,raises,,right,
+5f597de81e,1,box,enzyme,B4GALT4,may stand in for it,,
+5f597de81e,2,arrow,reaction,can run,,right,MAR00924
+5f597de81e,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+5f597de81e,4,arrow,reaction,can run,,left,MAR00924
+5f597de81e,5,box,protein of this gene,B3GLCT,this gene's enzyme,,
+5f91431cc1,0,item,link,is a look-alike of,,right,
+5f91431cc1,1,box,compound,fructose-1-phosphate,which the enzyme acts on,,
+5f91431cc1,2,arrow,reaction,,,right,MAR04356
+5f91431cc1,3,box,protein of this gene,ALDOB,this gene's enzyme,,
+60a1530fb9,0,item,link,raises,,right,
+60a1530fb9,1,box,enzyme,GLT8D1,may stand in for it,,
+60a1530fb9,2,arrow,reaction,can run,,right,MAR00925
+60a1530fb9,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+60a1530fb9,4,arrow,reaction,can run,,left,MAR00925
+60a1530fb9,5,box,protein of this gene,STT3B,this gene's enzyme,,
+6248c184d4,0,item,link,raises,,right,
+6248c184d4,1,box,enzyme,GAL3ST4,may stand in for it,,
+6248c184d4,2,arrow,reaction,can run,,right,MAR04549
+6248c184d4,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+6248c184d4,4,arrow,reaction,can run,,left,MAR04549
+6248c184d4,5,box,protein of this gene,HS2ST1,this gene's enzyme,,
+63e805e0c0,0,item,link,raises,,right,
+63e805e0c0,1,box,enzyme,GALNT2,may stand in for it,,
+63e805e0c0,2,arrow,reaction,can run,,right,MAR01353
+63e805e0c0,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+63e805e0c0,4,arrow,reaction,can run,,left,MAR01353
+63e805e0c0,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+6432265213,0,item,blocks,blocks,,right,
+6432265213,1,box,enzyme,UGCG,the enzyme the drug blocks,,
+6432265213,2,arrow,reaction,,,right,MAR00761
+6432265213,3,box,compound,glucosylceramide pool,,,
+6432265213,4,arrow,reaction,"ALG1L2, B3GNT7, B3GNT9 and 8 more",,right,MAR00765
+6432265213,5,box,compound,LacCer pool,,,
+6432265213,6,arrow,reaction,,,right,MAR00801
+6432265213,7,box,protein of this gene,A4GALT,this gene's enzyme,,
+6461caf5fc,0,item,link,raises,,right,
+6461caf5fc,1,box,enzyme,B4GALT5,may stand in for it,,
+6461caf5fc,2,arrow,reaction,can run,,right,MAR00925
+6461caf5fc,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+6461caf5fc,4,arrow,reaction,can run,,left,MAR00925
+6461caf5fc,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+64891dd903,0,item,link,raises,,right,
+64891dd903,1,box,enzyme,GALNT14,may stand in for it,,
+64891dd903,2,arrow,reaction,can run,,right,MAR01353
+64891dd903,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+64891dd903,4,arrow,reaction,can run,,left,MAR01353
+64891dd903,5,box,protein of this gene,GALNT12,this gene's enzyme,,
+64bf376ce0,0,item,link,raises,,right,
+64bf376ce0,1,box,enzyme,GALNT10,may stand in for it,,
+64bf376ce0,2,arrow,reaction,can run,,right,MAR01353
+64bf376ce0,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+64bf376ce0,4,arrow,reaction,can run,,left,MAR01353
+64bf376ce0,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+66b9155cce,0,item,link,raises,,right,
+66b9155cce,1,box,enzyme,GALNT18,may stand in for it,,
+66b9155cce,2,arrow,reaction,can run,,right,MAR07436
+66b9155cce,3,box,reaction,UDP-N-acetyl-D-galactosamine + [protein]-L-serine → Tn-antigen,a reaction of the model,,
+66b9155cce,4,arrow,reaction,can run,,left,MAR07436
+66b9155cce,5,box,protein of this gene,GALNT2,this gene's enzyme,,
+67049b32e2,0,item,link,raises,,right,
+67049b32e2,1,box,enzyme,SLC35D2,may stand in for it,,
+67049b32e2,2,arrow,reaction,can run,,right,MAR07435
+67049b32e2,3,box,reaction,transport of UDP-N-acetylglucosamine (cytosol to Golgi apparatus),a reaction of the model,,
+67049b32e2,4,arrow,reaction,can run,,left,MAR07435
+67049b32e2,5,box,protein of this gene,SLC35A2,this gene's enzyme,,
+680febd0e7,0,item,link,raises,,right,
+680febd0e7,1,box,enzyme,GLT8D2,may stand in for it,,
+680febd0e7,2,arrow,reaction,can run,,right,MAR00924
+680febd0e7,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+680febd0e7,4,arrow,reaction,can run,,left,MAR00924
+680febd0e7,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+6814a9fd6c,0,item,link,is a look-alike of,,left,
+6814a9fd6c,1,box,compound,mannose-6-phosphate,,,
+6814a9fd6c,2,arrow,reaction,PMM1,,right,MAR04385
+6814a9fd6c,3,box,protein of this gene,PMM2,this gene's enzyme,,
+6814a9fd6c,4,arrow,reaction,,,right,MAR04385
+6814a9fd6c,5,box,compound,mannose-1-phosphate,which the enzyme makes,,
+687c2a5b4a,0,item,link,raises,,right,
+687c2a5b4a,1,box,enzyme,GALNT5,may stand in for it,,
+687c2a5b4a,2,arrow,reaction,can run,,right,MAR01353
+687c2a5b4a,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+687c2a5b4a,4,arrow,reaction,can run,,left,MAR01353
+687c2a5b4a,5,box,protein of this gene,GALNT12,this gene's enzyme,,
+689c4be7f5,0,item,link,is a look-alike of,,right,
+689c4be7f5,1,box,compound,N-acetyl-D-mannosamine,which the enzyme acts on,,
+689c4be7f5,2,arrow,reaction,,,right,MAR08373
+689c4be7f5,3,box,protein of this gene,NPL,this gene's enzyme,,
+689c4be7f5,4,arrow,reaction,,,right,MAR08373
+689c4be7f5,5,box,compound,N-acetylneuraminate,,,
+68a3d303d1,0,item,link,raises,,right,
+68a3d303d1,1,box,enzyme,GALNT14,may stand in for it,,
+68a3d303d1,2,arrow,reaction,can run,,right,MAR01353
+68a3d303d1,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+68a3d303d1,4,arrow,reaction,can run,,left,MAR01353
+68a3d303d1,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+68bf81a77d,0,item,link,raises,,right,
+68bf81a77d,1,box,compound,UDP-galactose,the sugar donor,,
+68bf81a77d,2,arrow,reaction,"COLGALT2, PLOD3",,right,MAR06984
+68bf81a77d,3,box,protein of this gene,COLGALT1,uses it,,
+6920f7c20f,0,item,link,is a look-alike of,,left,
+6920f7c20f,1,box,compound,glucosamine-6-phosphate,,,
+6920f7c20f,2,arrow,reaction,,,right,MAR04628
+6920f7c20f,3,box,protein of this gene,GNPNAT1,this gene's enzyme,,
+6920f7c20f,4,arrow,reaction,,,right,MAR04628
+6920f7c20f,5,box,compound,N-acetylglucosamine-6-phosphate,which the enzyme makes,,
+6a69af6b0b,0,item,link,raises,,right,
+6a69af6b0b,1,box,enzyme,B4GALT1,may stand in for it,,
+6a69af6b0b,2,arrow,reaction,can run,,right,MAR00925
+6a69af6b0b,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+6a69af6b0b,4,arrow,reaction,can run,,left,MAR00925
+6a69af6b0b,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+6a6f35e34b,0,item,link,is a look-alike of,,left,
+6a6f35e34b,1,box,compound,alpha-D-glucose,,,
+6a6f35e34b,2,arrow,reaction,,,right,MAR20035
+6a6f35e34b,3,box,protein of this gene,GALM,this gene's enzyme,,
+6a6f35e34b,4,arrow,reaction,,,right,MAR20035
+6a6f35e34b,5,box,compound,beta-D-glucose,which the enzyme makes,,
+6a91544297,0,item,link,raises,,right,
+6a91544297,1,box,enzyme,CHSY1,may stand in for it,,
+6a91544297,2,arrow,reaction,can run,,right,MAR07494
+6a91544297,3,box,reaction,N-acetylgalactosaminyl-proteoglycan 3-beta-glucuronosyltransferase,a reaction of the model,,
+6a91544297,4,arrow,reaction,can run,,left,MAR07494
+6a91544297,5,box,protein of this gene,CSGALNACT1,this gene's enzyme,,
+6ad8091b4a,0,item,link,is a look-alike of,,right,
+6ad8091b4a,1,box,compound,L-fucose-1-phosphate,which the enzyme acts on,,
+6ad8091b4a,2,arrow,reaction,,,right,MAR04402
+6ad8091b4a,3,box,protein of this gene,FCSK,this gene's enzyme,,
+6ad8091b4a,4,arrow,reaction,,,right,MAR04402
+6ad8091b4a,5,box,compound,ADP + H+,,,
+6ae25c7700,0,item,link,is a look-alike of,,left,
+6ae25c7700,1,box,compound,(alpha-D-mannosyl)2-beta-D-mannosyl-N-acetylglucosamine,,,
+6ae25c7700,2,arrow,reaction,,,right,MAR00055
+6ae25c7700,3,box,protein of this gene,MAN2C1,this gene's enzyme,,
+6ae25c7700,4,arrow,reaction,,,right,MAR00055
+6ae25c7700,5,box,compound,mannose,which the enzyme makes,,
+6baa092180,0,item,link,raises,,right,
+6baa092180,1,box,enzyme,MAN2B1,may stand in for it,,
+6baa092180,2,arrow,reaction,can run,,right,MAR07428
+6baa092180,3,box,reaction,alpha-mannosidase ((alpha-D-mannosyl)2-beta-D-mannosyl-N-acetylglucosamine),a reaction of the model,,
+6baa092180,4,arrow,reaction,can run,,left,MAR07428
+6baa092180,5,box,protein of this gene,MAN2B2,this gene's enzyme,,
+6c7124fdf7,0,item,link,raises,,right,
+6c7124fdf7,1,box,enzyme,NDST1,may stand in for it,,
+6c7124fdf7,2,arrow,reaction,can run,,right,MAR04549
+6c7124fdf7,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+6c7124fdf7,4,arrow,reaction,can run,,left,MAR04549
+6c7124fdf7,5,box,protein of this gene,HS2ST1,this gene's enzyme,,
+6d9bf04160,0,item,link,raises,,right,
+6d9bf04160,1,box,enzyme,MAN2C1,may stand in for it,,
+6d9bf04160,2,arrow,reaction,can run,,right,MAR07428
+6d9bf04160,3,box,reaction,alpha-mannosidase ((alpha-D-mannosyl)2-beta-D-mannosyl-N-acetylglucosamine),a reaction of the model,,
+6d9bf04160,4,arrow,reaction,can run,,left,MAR07428
+6d9bf04160,5,box,protein of this gene,MAN2B2,this gene's enzyme,,
+6e2db0728c,0,item,link,raises,,right,
+6e2db0728c,1,box,enzyme,B4GALT6,may stand in for it,,
+6e2db0728c,2,arrow,reaction,can run,,right,MAR00924
+6e2db0728c,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+6e2db0728c,4,arrow,reaction,can run,,left,MAR00924
+6e2db0728c,5,box,protein of this gene,B4GALT1,this gene's enzyme,,
+6e30004687,0,item,link,raises,,right,
+6e30004687,1,box,enzyme,SLC12A7,may stand in for it,,
+6e30004687,2,arrow,reaction,can run,,right,MAR09170
+6e30004687,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+6e30004687,4,arrow,reaction,can run,,left,MAR09170
+6e30004687,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+6eaad6b9fd,0,item,link,is a look-alike of,,right,
+6eaad6b9fd,1,box,compound,6-hydroxymelatonin,which the enzyme acts on,,
+6eaad6b9fd,2,arrow,reaction,,,right,MAR04549
+6eaad6b9fd,3,box,protein of this gene,HS2ST1,this gene's enzyme,,
+6eaad6b9fd,4,arrow,reaction,"CHST10, CHST5, CHST7 and 8 more",,right,MAR04549
+6eaad6b9fd,5,box,compound,sulfite,,,
+6eda7fd57c,0,item,link,is a look-alike of,,right,
+6eda7fd57c,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+6eda7fd57c,2,arrow,reaction,,,right,MAR07207
+6eda7fd57c,3,box,protein of this gene,EXTL3,this gene's enzyme,,
+6eda7fd57c,4,arrow,reaction,EXTL2,,right,MAR07207
+6eda7fd57c,5,box,compound,"heparan sulfate, precursor 1",,,
+6f82616a66,0,item,link,feeds a route to,,left,
+6f82616a66,1,box,compound,glucosamine-6-phosphate,,,
+6f82616a66,2,arrow,reaction,,,right,MAR04628
+6f82616a66,3,box,protein of this gene,GNPNAT1,this reaction stops without it,,
+6f82616a66,4,arrow,stopped reaction,,,right,MAR04628
+6f82616a66,5,box,compound,N-acetylglucosamine-6-phosphate,what the reaction makes,,
+6feab83b23,0,item,link,is a look-alike of,,right,
+6feab83b23,1,box,compound,mannose-1-phosphate,which the enzyme acts on,,
+6feab83b23,2,arrow,reaction,,,right,MAR04386
+6feab83b23,3,box,protein of this gene,GMPPA,this gene's enzyme,,
+6feab83b23,4,arrow,reaction,GMPPB,,right,MAR04386
+6feab83b23,5,box,compound,GDP-mannose,,,
+7002c5184e,0,item,link,is a look-alike of,,right,
+7002c5184e,1,box,compound,UDP-xylose,which the enzyme acts on,,
+7002c5184e,2,arrow,reaction,,,right,MAR07200
+7002c5184e,3,box,protein of this gene,XYLT2,this gene's enzyme,,
+7002c5184e,4,arrow,reaction,XYLT1,,right,MAR07200
+7002c5184e,5,box,compound,Xyl-L-Ser-[protein],,,
+70361c6881,0,item,link,raises,,right,
+70361c6881,1,box,enzyme,SLC12A1,may stand in for it,,
+70361c6881,2,arrow,reaction,can run,,right,MAR09170
+70361c6881,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+70361c6881,4,arrow,reaction,can run,,left,MAR09170
+70361c6881,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+707e820a03,0,item,link,raises,,right,
+707e820a03,1,box,enzyme,SULT1B1,may stand in for it,,
+707e820a03,2,arrow,reaction,can run,,right,MAR04549
+707e820a03,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+707e820a03,4,arrow,reaction,can run,,left,MAR04549
+707e820a03,5,box,protein of this gene,HS2ST1,this gene's enzyme,,
+70e5e5447d,0,item,link,is a look-alike of,,right,
+70e5e5447d,1,box,compound,CTP,which the enzyme acts on,,
+70e5e5447d,2,arrow,reaction,,,right,MCX_CRPPA
+70e5e5447d,3,box,protein of this gene,CRPPA,this gene's enzyme,,
+70e5e5447d,4,arrow,reaction,,,right,MCX_CRPPA
+70e5e5447d,5,box,compound,CDP-L-ribitol,,,
+71c998bf6a,0,item,link,is a look-alike of,,left,
+71c998bf6a,1,box,compound,"GDP-mannose + N,N-chitobiosyldiphosphodolichol",,,
+71c998bf6a,2,arrow,reaction,,,right,MAR07266
+71c998bf6a,3,box,protein of this gene,ALG1,this gene's enzyme,,
+71c998bf6a,4,arrow,reaction,,,right,MAR07266
+71c998bf6a,5,box,compound,GDP,which the enzyme makes,,
+71d264e35b,0,item,link,raises,,right,
+71d264e35b,1,box,enzyme,B3GALT1,may stand in for it,,
+71d264e35b,2,arrow,reaction,can run,,right,MAR00925
+71d264e35b,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+71d264e35b,4,arrow,reaction,can run,,left,MAR00925
+71d264e35b,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+7219e78244,0,item,link,is a look-alike of,,left,
+7219e78244,1,box,compound,PAPS + chondroitin sulfate precursor (GalNAc-GlcA-(Gal)2-Xyl-L-Ser (protein)),,,
+7219e78244,2,arrow,reaction,"CHST12, CHST13, CHST14",,right,MAR07491
+7219e78244,3,box,protein of this gene,CHST11,this gene's enzyme,,
+7219e78244,4,arrow,reaction,,,right,MAR07491
+7219e78244,5,box,compound,PAP,which the enzyme makes,,
+72393f87fc,0,item,link,is a look-alike of,,left,
+72393f87fc,1,box,compound,(alpha-D-mannosyl)2-beta-D-mannosyl-N-acetylglucosamine,,,
+72393f87fc,2,arrow,reaction,"MAN2B1, MAN2C1",,right,MAR07428
+72393f87fc,3,box,protein of this gene,MAN2B2,this gene's enzyme,,
+72393f87fc,4,arrow,reaction,,,right,MAR07428
+72393f87fc,5,box,compound,"beta-1,4-mannose-N-acetylglucosamine",which the enzyme makes,,
+72470f1796,0,item,link,is a look-alike of,,left,
+72470f1796,1,box,compound,"PAPS + keratan sulfate I biosynthesis, precursor 4",,,
+72470f1796,2,arrow,reaction,"CHST2, CHST4",,right,MAR07339
+72470f1796,3,box,protein of this gene,CHST6,this gene's enzyme,,
+72470f1796,4,arrow,reaction,,,right,MAR07339
+72470f1796,5,box,compound,PAP,which the enzyme makes,,
+7260178f67,0,item,link,is a look-alike of,,left,
+7260178f67,1,box,compound,(alpha-D-mannosyl)2-beta-D-mannosyl-N-acetylglucosamine,,,
+7260178f67,2,arrow,reaction,,,right,MAR00055
+7260178f67,3,box,protein of this gene,MAN2C1,this gene's enzyme,,
+7260178f67,4,arrow,reaction,,,right,MAR00055
+7260178f67,5,box,compound,"beta-1,4-mannose-N-acetylglucosamine",which the enzyme makes,,
+7330662868,0,item,link,is a look-alike of,,right,
+7330662868,1,box,compound,mannose-6-phosphate,which the enzyme acts on,,
+7330662868,2,arrow,reaction,,,right,MAR04383
+7330662868,3,box,protein of this gene,MPI,this gene's enzyme,,
+73bfc90746,0,item,link,is a look-alike of,,right,
+73bfc90746,1,box,compound,alpha-D-galactose-1-phosphate,which the enzyme acts on,,
+73bfc90746,2,arrow,reaction,,,right,MAR08767
+73bfc90746,3,box,protein of this gene,UGP2,this gene's enzyme,,
+73bfc90746,4,arrow,reaction,,,right,MAR08767
+73bfc90746,5,box,compound,UDP-galactose,,,
+7518b10154,0,item,link,raises,,right,
+7518b10154,1,box,enzyme,XYLT1,may stand in for it,,
+7518b10154,2,arrow,reaction,can run,,right,MAR07200
+7518b10154,3,box,reaction,UDP-xylose + [protein]-L-serine → Xyl-L-Ser-[protein],a reaction of the model,,
+7518b10154,4,arrow,reaction,can run,,left,MAR07200
+7518b10154,5,box,protein of this gene,XYLT2,this gene's enzyme,,
+754f6aee32,0,item,link,raises,,right,
+754f6aee32,1,box,compound,CDP-L-ribitol,the sugar donor,,
+754f6aee32,2,arrow,reaction,,,right,MCX_FKTN
+754f6aee32,3,box,protein of this gene,FKTN,uses it,,
+762d2444bd,0,item,link,is a look-alike of,,right,
+762d2444bd,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+762d2444bd,2,arrow,reaction,,,right,MAR07209
+762d2444bd,3,box,protein of this gene,EXT1,this gene's enzyme,,
+762d2444bd,4,arrow,reaction,"EXT2, EXTL1, EXTL3",,right,MAR07209
+762d2444bd,5,box,compound,"heparan sulfate, precursor 3",,,
+766d050dc3,0,item,link,is a look-alike of,,left,
+766d050dc3,1,box,compound,"PAPS + heparan sulfate, precursor 12",,,
+766d050dc3,2,arrow,reaction,"HS6ST1, HS6ST3",,right,MAR07219
+766d050dc3,3,box,protein of this gene,HS6ST2,this gene's enzyme,,
+766d050dc3,4,arrow,reaction,,,right,MAR07219
+766d050dc3,5,box,compound,PAP,which the enzyme makes,,
+76a202c46c,0,item,link,is a look-alike of,,left,
+76a202c46c,1,box,compound,DNA,,,
+76a202c46c,2,arrow,reaction,"RAD1, RAD9A, TREX2",,right,MAR07163
+76a202c46c,3,box,protein of this gene,TREX1,this gene's enzyme,,
+76a202c46c,4,arrow,reaction,,,right,MAR07163
+76a202c46c,5,box,compound,dCMP,which the enzyme makes,,
+76ca3d297b,0,item,link,is a look-alike of,,right,
+76ca3d297b,1,box,compound,UDP-galactose,which the enzyme acts on,,
+76ca3d297b,2,arrow,reaction,,,right,MAR00924
+76ca3d297b,3,box,protein of this gene,B4GALT7,this gene's enzyme,,
+76ca3d297b,4,arrow,reaction,"A4GNT, ALG1L2, B3GALT1 and 18 more",,right,MAR00924
+76ca3d297b,5,box,compound,digalactosylceramide,,,
+7930225374,0,item,link,raises,,right,
+7930225374,1,box,enzyme,GALNT11,may stand in for it,,
+7930225374,2,arrow,reaction,can run,,right,MAR01353
+7930225374,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+7930225374,4,arrow,reaction,can run,,left,MAR01353
+7930225374,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+7a31d415d0,0,item,link,is a look-alike of,,right,
+7a31d415d0,1,box,compound,UDP-N-acetyl-D-galactosamine,which the enzyme acts on,,
+7a31d415d0,2,arrow,reaction,,,right,MCX_B3GALNT2
+7a31d415d0,3,box,protein of this gene,B3GALNT2,this gene's enzyme,,
+7a31d415d0,4,arrow,reaction,,,right,MCX_B3GALNT2
+7a31d415d0,5,box,compound,"GalNAc-b1,3-GlcNAc-b1,4-Man-O-Thr-[alpha-DG] (core M3)",,,
+7a46d41e41,0,item,link,is a look-alike of,,right,
+7a46d41e41,1,box,compound,UDP-xylose,which the enzyme acts on,,
+7a46d41e41,2,arrow,reaction,,,right,MAR04126
+7a46d41e41,3,box,protein of this gene,SLC35D1,this gene's enzyme,,
+7a46d41e41,4,arrow,reaction,SLC35B4,,right,MAR04126
+7a46d41e41,5,box,compound,UMP,,,
+7af6d2b4ef,0,item,link,is a look-alike of,,right,
+7af6d2b4ef,1,box,compound,UMP,which the enzyme acts on,,
+7af6d2b4ef,2,arrow,reaction,,,right,MAR09547
+7af6d2b4ef,3,box,protein of this gene,GNPTG,this gene's enzyme,,
+7af6d2b4ef,4,arrow,reaction,GNPTAB,,right,MAR09547
+7af6d2b4ef,5,box,compound,lysosomal-enzyme-N-acetyl-D-glucosaminyl-phospho-D-mannose,,,
+7be0e83a4c,0,item,link,raises,,right,
+7be0e83a4c,1,box,enzyme,GLT8D1,may stand in for it,,
+7be0e83a4c,2,arrow,reaction,can run,,right,MAR00765
+7be0e83a4c,3,box,reaction,UDP-galactose + glucosylceramide pool → LacCer pool,a reaction of the model,,
+7be0e83a4c,4,arrow,reaction,can run,,left,MAR00765
+7be0e83a4c,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+7cd24a093e,0,item,link,is a look-alike of,,left,
+7cd24a093e,1,box,compound,IDP,,,
+7cd24a093e,2,arrow,reaction,"ENTPD1, ENTPD2, ENTPD3 and 2 more",,right,MAR04342
+7cd24a093e,3,box,protein of this gene,CANT1,this gene's enzyme,,
+7cd24a093e,4,arrow,reaction,,,right,MAR04342
+7cd24a093e,5,box,compound,IMP,which the enzyme makes,,
+7e6efe753a,0,item,link,raises,,right,
+7e6efe753a,1,box,enzyme,GALNT1,may stand in for it,,
+7e6efe753a,2,arrow,reaction,can run,,right,MAR01353
+7e6efe753a,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+7e6efe753a,4,arrow,reaction,can run,,left,MAR01353
+7e6efe753a,5,box,protein of this gene,GALNT12,this gene's enzyme,,
+7e8b7015e9,0,item,link,is a look-alike of,,right,
+7e8b7015e9,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+7e8b7015e9,2,arrow,reaction,,,right,MAR07185
+7e8b7015e9,3,box,protein of this gene,PIGY,this gene's enzyme,,
+7e8b7015e9,4,arrow,reaction,"all of PIGA, PIGC, PIGH and 2 more",,right,MAR07185
+7e8b7015e9,5,box,compound,N-acetyl-D-glucosaminylphosphatidylinositol,,,
+7e917d1683,0,item,link,raises,,right,
+7e917d1683,1,box,enzyme,ATP2C2,may stand in for it,,
+7e917d1683,2,arrow,reaction,can run,,right,MCX_MN_GOLGI
+7e917d1683,3,box,reaction,Mn2+ import into the Golgi,a reaction of the model,,
+7e917d1683,4,arrow,reaction,can run,,left,MCX_MN_GOLGI
+7e917d1683,5,box,protein of this gene,TMEM165,this gene's enzyme,,
+7f5e9265ad,0,item,link,is a look-alike of,,right,
+7f5e9265ad,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+7f5e9265ad,2,arrow,reaction,,,right,MAR07185
+7f5e9265ad,3,box,protein of this gene,PIGP,this gene's enzyme,,
+7f5e9265ad,4,arrow,reaction,"all of PIGA, PIGC, PIGH and 2 more",,right,MAR07185
+7f5e9265ad,5,box,compound,N-acetyl-D-glucosaminylphosphatidylinositol,,,
+803f370e7c,0,item,link,is a look-alike of,,right,
+803f370e7c,1,box,compound,UDP-xylose,which the enzyme acts on,,
+803f370e7c,2,arrow,reaction,,,right,MAR07200
+803f370e7c,3,box,protein of this gene,XYLT1,this gene's enzyme,,
+803f370e7c,4,arrow,reaction,XYLT2,,right,MAR07200
+803f370e7c,5,box,compound,Xyl-L-Ser-[protein],,,
+805b9be120,0,item,link,raises,,right,
+805b9be120,1,box,enzyme,GLT8D2,may stand in for it,,
+805b9be120,2,arrow,reaction,can run,,right,MAR00924
+805b9be120,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+805b9be120,4,arrow,reaction,can run,,left,MAR00924
+805b9be120,5,box,protein of this gene,B4GALT1,this gene's enzyme,,
+80da1472e2,0,item,blocks,blocks,,right,
+80da1472e2,1,box,enzyme,CYP19A1,the enzyme the drug blocks,,
+80da1472e2,2,arrow,reaction,,,left,MAR02032
+80da1472e2,3,box,compound,"4-androstene-3,17-dione",,,
+80da1472e2,4,arrow,reaction,SRD5A1,,right,MAR02015
+80da1472e2,5,box,protein of this gene,SRD5A3,this gene's enzyme,,
+81076d651a,0,item,link,raises,,right,
+81076d651a,1,box,enzyme,PIGZ,may stand in for it,,
+81076d651a,2,arrow,reaction,can run,,right,MAR00925
+81076d651a,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+81076d651a,4,arrow,reaction,can run,,left,MAR00925
+81076d651a,5,box,protein of this gene,B4GALT1,this gene's enzyme,,
+812f308b48,0,item,link,is a look-alike of,,right,
+812f308b48,1,box,compound,UDP-glucose,which the enzyme acts on,,
+812f308b48,2,arrow,reaction,,,right,MCX_UGGT1
+812f308b48,3,box,protein of this gene,UGGT1,this gene's enzyme,,
+812f308b48,4,arrow,reaction,a gene,,right,MCX_UGGT1
+812f308b48,5,box,compound,(alpha-D-Glucosyl)-(alpha-D-mannosyl)8-beta-D-mannosyl-diacetylchitobiosyl-L-asparagine (protein),,,
+819a2308fe,0,item,link,raises,,right,
+819a2308fe,1,box,enzyme,MAN1C1,may stand in for it,,
+819a2308fe,2,arrow,reaction,can run,,right,MAR07293
+819a2308fe,3,box,reaction,"mannosyl-oligosaccharide 1,2-alpha-mannosidase",a reaction of the model,,
+819a2308fe,4,arrow,reaction,can run,,left,MAR07293
+819a2308fe,5,box,protein of this gene,EDEM3,this gene's enzyme,,
+82480e01df,0,item,blocks,blocks,,right,
+82480e01df,1,box,enzyme,GPD2,the enzyme the drug blocks,,
+82480e01df,2,arrow,reaction,,,right,MAR00483
+82480e01df,3,box,compound,DHAP,,,
+82480e01df,4,arrow,reaction,TPI1,,right,MAR04391
+82480e01df,5,box,compound,D-glyceraldehyde 3-phosphate,,,
+82480e01df,6,arrow,reaction,"ALDOA, ALDOC",,right,MAR04375
+82480e01df,7,box,protein of this gene,ALDOB,this gene's enzyme,,
+82c6668e9e,0,item,link,raises,,right,
+82c6668e9e,1,box,enzyme,GALNT6,may stand in for it,,
+82c6668e9e,2,arrow,reaction,can run,,right,MAR01353
+82c6668e9e,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+82c6668e9e,4,arrow,reaction,can run,,left,MAR01353
+82c6668e9e,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+8301519039,0,item,link,is a look-alike of,,left,
+8301519039,1,box,compound,GDP-mannose + dolichyl-phosphate,,,
+8301519039,2,arrow,reaction,"all of DPM1, DPM3",,right,MAR07271
+8301519039,3,box,protein of this gene,DPM2,this gene's enzyme,,
+8301519039,4,arrow,reaction,,,right,MAR07271
+8301519039,5,box,compound,GDP,which the enzyme makes,,
+8321f8163d,0,item,link,raises,,right,
+8321f8163d,1,box,enzyme,MAN2B1,may stand in for it,,
+8321f8163d,2,arrow,reaction,can run,,right,MAR07428
+8321f8163d,3,box,reaction,alpha-mannosidase ((alpha-D-mannosyl)2-beta-D-mannosyl-N-acetylglucosamine),a reaction of the model,,
+8321f8163d,4,arrow,reaction,can run,,left,MAR07428
+8321f8163d,5,box,protein of this gene,MAN2C1,this gene's enzyme,,
+8371499338,0,item,link,is a look-alike of,,right,
+8371499338,1,box,compound,UDP-N-acetyl-D-galactosamine,which the enzyme acts on,,
+8371499338,2,arrow,reaction,,,right,MAR01353
+8371499338,3,box,protein of this gene,GALNT3,this gene's enzyme,,
+8371499338,4,arrow,reaction,"GALNT1, GALNT10, GALNT11 and 11 more",,right,MAR01353
+8371499338,5,box,compound,Tn-antigen,,,
+838c987266,0,item,link,is a look-alike of,,right,
+838c987266,1,box,compound,glutamine,which the enzyme acts on,,
+838c987266,2,arrow,reaction,,,right,MAR04300
+838c987266,3,box,protein of this gene,GFPT1,this gene's enzyme,,
+838c987266,4,arrow,reaction,GFPT2,,right,MAR04300
+838c987266,5,box,compound,glucosamine-6-phosphate,,,
+83d36efdda,0,item,link,raises,,right,
+83d36efdda,1,box,enzyme,SULT1C2,may stand in for it,,
+83d36efdda,2,arrow,reaction,can run,,right,MAR04549
+83d36efdda,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+83d36efdda,4,arrow,reaction,can run,,left,MAR04549
+83d36efdda,5,box,protein of this gene,NDST1,this gene's enzyme,,
+846872b2c9,0,item,link,is a look-alike of,,right,
+846872b2c9,1,box,compound,UDP-galactose,which the enzyme acts on,,
+846872b2c9,2,arrow,reaction,,,right,MAR06984
+846872b2c9,3,box,protein of this gene,COLGALT1,this gene's enzyme,,
+846872b2c9,4,arrow,reaction,"COLGALT2, PLOD3",,right,MAR06984
+846872b2c9,5,box,compound,5-(D-galactosyloxy)-L-lysine-procollagen,,,
+8499da1935,0,item,link,raises,,right,
+8499da1935,1,box,enzyme,SRD5A1,may stand in for it,,
+8499da1935,2,arrow,reaction,can run,,right,MAR01976
+8499da1935,3,box,reaction,testosterone → 5-alpha-dihydrotestosterone,a reaction of the model,,
+8499da1935,4,arrow,reaction,can run,,left,MAR01976
+8499da1935,5,box,protein of this gene,SRD5A3,this gene's enzyme,,
+85170f8e1a,0,item,link,raises,,right,
+85170f8e1a,1,box,enzyme,PAPSS1,may stand in for it,,
+85170f8e1a,2,arrow,reaction,can run,,right,MAR04185
+85170f8e1a,3,box,reaction,sulfate → adenylyl sulfate,a reaction of the model,,
+85170f8e1a,4,arrow,reaction,can run,,left,MAR04185
+85170f8e1a,5,box,protein of this gene,PAPSS2,this gene's enzyme,,
+85300024c7,0,item,link,is a look-alike of,,right,
+85300024c7,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+85300024c7,2,arrow,reaction,,,right,MAR00891
+85300024c7,3,box,protein of this gene,B4GAT1,this gene's enzyme,,
+85300024c7,4,arrow,reaction,"B3GNT2, B3GNT3, B3GNT4",,right,MAR00891
+85300024c7,5,box,compound,nLc7Cer,,,
+85cca959b2,0,item,link,raises,,right,
+85cca959b2,1,box,enzyme,GALNT18,may stand in for it,,
+85cca959b2,2,arrow,reaction,can run,,right,MAR07436
+85cca959b2,3,box,reaction,UDP-N-acetyl-D-galactosamine + [protein]-L-serine → Tn-antigen,a reaction of the model,,
+85cca959b2,4,arrow,reaction,can run,,left,MAR07436
+85cca959b2,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+85ec9a0086,0,item,link,raises,,right,
+85ec9a0086,1,box,enzyme,B4GALT1,may stand in for it,,
+85ec9a0086,2,arrow,reaction,can run,,right,MAR00924
+85ec9a0086,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+85ec9a0086,4,arrow,reaction,can run,,left,MAR00924
+85ec9a0086,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+87dc2be845,0,item,link,is a look-alike of,,right,
+87dc2be845,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+87dc2be845,2,arrow,reaction,,,right,MAR07265
+87dc2be845,3,box,protein of this gene,ALG14,this gene's enzyme,,
+87dc2be845,4,arrow,reaction,ALG13,,right,MAR07265
+87dc2be845,5,box,compound,"N,N-chitobiosyldiphosphodolichol",,,
+88543714f0,0,item,link,is a look-alike of,,right,
+88543714f0,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+88543714f0,2,arrow,reaction,,,right,MAR07435
+88543714f0,3,box,protein of this gene,SLC35A3,this gene's enzyme,,
+88bd1dd761,0,item,link,raises,,right,
+88bd1dd761,1,box,enzyme,B4GALT6,may stand in for it,,
+88bd1dd761,2,arrow,reaction,can run,,right,MAR00765
+88bd1dd761,3,box,reaction,UDP-galactose + glucosylceramide pool → LacCer pool,a reaction of the model,,
+88bd1dd761,4,arrow,reaction,can run,,left,MAR00765
+88bd1dd761,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+891a6e89ec,0,item,link,is a look-alike of,,left,
+891a6e89ec,1,box,compound,(alpha-D-Glucosyl)2-(alpha-D-mannosyl)8-beta-D-mannosyl-diacetylchitobiosyl-L-asparagine (protein),,,
+891a6e89ec,2,arrow,reaction,GANAB,,right,MAR07287
+891a6e89ec,3,box,protein of this gene,PRKCSH,this gene's enzyme,,
+891a6e89ec,4,arrow,reaction,,,right,MAR07287
+891a6e89ec,5,box,compound,glucose,which the enzyme makes,,
+8950ca934c,0,item,link,is a look-alike of,,left,
+8950ca934c,1,box,compound,DNA,,,
+8950ca934c,2,arrow,reaction,"RAD1, RAD9A, TREX2",,right,MAR07163
+8950ca934c,3,box,protein of this gene,TREX1,this gene's enzyme,,
+8950ca934c,4,arrow,reaction,,,right,MAR07163
+8950ca934c,5,box,compound,dTMP,which the enzyme makes,,
+895797eb71,0,item,link,is a look-alike of,,left,
+895797eb71,1,box,compound,mannose-1-phosphate,,,
+895797eb71,2,arrow,reaction,GMPPB,,right,MAR04386
+895797eb71,3,box,protein of this gene,GMPPA,this gene's enzyme,,
+895797eb71,4,arrow,reaction,,,right,MAR04386
+895797eb71,5,box,compound,GDP-mannose,which the enzyme makes,,
+89763967dd,0,item,link,raises,,right,
+89763967dd,1,box,enzyme,ENTPD4,may stand in for it,,
+89763967dd,2,arrow,reaction,can run,,right,MAR04059
+89763967dd,3,box,reaction,H2O + UDP → H+ + Pi + 1 more,a reaction of the model,,
+89763967dd,4,arrow,reaction,can run,,left,MAR04059
+89763967dd,5,box,protein of this gene,CANT1,this gene's enzyme,,
+8a3ca9b0a2,0,item,link,is a look-alike of,,right,
+8a3ca9b0a2,1,box,compound,L-cysteate,which the enzyme acts on,,
+8a3ca9b0a2,2,arrow,reaction,,,right,MAR10379
+8a3ca9b0a2,3,box,protein of this gene,SLC26A2,this gene's enzyme,,
+8a3ca9b0a2,4,arrow,reaction,"CFTR, GABRB1, GLRA1 and 97 more",,right,MAR10379
+8a3ca9b0a2,5,box,compound,chloride,,,
+8aa4a603f0,0,item,link,is a look-alike of,,right,
+8aa4a603f0,1,box,compound,UDP-galactose,which the enzyme acts on,,
+8aa4a603f0,2,arrow,reaction,,,right,MAR00925
+8aa4a603f0,3,box,protein of this gene,POMGNT1,this gene's enzyme,,
+8aa4a603f0,4,arrow,reaction,"A4GNT, ALG1L2, B3GALT1 and 24 more",,right,MAR00925
+8aa4a603f0,5,box,compound,digalactosylceramide,,,
+8be7f9ffe5,0,item,link,is a look-alike of,,right,
+8be7f9ffe5,1,box,compound,glucose-6-phosphate,which the enzyme acts on,,
+8be7f9ffe5,2,arrow,reaction,,,right,MAR04521
+8be7f9ffe5,3,box,protein of this gene,G6PC3,this gene's enzyme,,
+8be7f9ffe5,4,arrow,reaction,"G6PC1, G6PC2",,right,MAR04521
+8be7f9ffe5,5,box,compound,glucose,,,
+8c03a4ec4e,0,item,blocks,blocks,,right,
+8c03a4ec4e,1,box,enzyme,DIO1,the enzyme the drug blocks,,
+8c03a4ec4e,2,arrow,reaction,DIO2,,right,MAR06834
+8c03a4ec4e,3,box,compound,"3,3-diiodo-L-thyronine",,,
+8c03a4ec4e,4,arrow,reaction,"CHST9, GAL3ST2, GAL3ST4 and 3 more",,right,MAR06829
+8c03a4ec4e,5,box,protein of this gene,HS2ST1,this gene's enzyme,,
+8c254930ec,0,item,link,raises,,right,
+8c254930ec,1,box,enzyme,SLC11A2,may stand in for it,,
+8c254930ec,2,arrow,reaction,can run,,right,MAR05989
+8c254930ec,3,box,reaction,transport of zinc (cytosol to extracellular),a reaction of the model,,
+8c254930ec,4,arrow,reaction,can run,,left,MAR05989
+8c254930ec,5,box,protein of this gene,SLC39A8,this gene's enzyme,,
+8c38f7364b,0,item,link,raises,,right,
+8c38f7364b,1,box,enzyme,CSGALNACT2,may stand in for it,,
+8c38f7364b,2,arrow,reaction,can run,,right,MAR07206
+8c38f7364b,3,box,reaction,glucuronylgalactosylproteoglycan 4-beta-N-acetylgalactosaminyltransferase,a reaction of the model,,
+8c38f7364b,4,arrow,reaction,can run,,left,MAR07206
+8c38f7364b,5,box,protein of this gene,CSGALNACT1,this gene's enzyme,,
+8c96a8c027,0,item,link,is a look-alike of,,right,
+8c96a8c027,1,box,compound,fructose-6-phosphate,which the enzyme acts on,,
+8c96a8c027,2,arrow,reaction,,,right,MAR04383
+8c96a8c027,3,box,protein of this gene,MPI,this gene's enzyme,,
+8c96a8c027,4,arrow,reaction,,,right,MAR04383
+8c96a8c027,5,box,compound,mannose-6-phosphate,,,
+8dd9f0e6b2,0,item,link,raises,,right,
+8dd9f0e6b2,1,box,enzyme,GALNT12,may stand in for it,,
+8dd9f0e6b2,2,arrow,reaction,can run,,right,MAR01353
+8dd9f0e6b2,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+8dd9f0e6b2,4,arrow,reaction,can run,,left,MAR01353
+8dd9f0e6b2,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+8eae7e2f0b,0,item,link,raises,,right,
+8eae7e2f0b,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+8eae7e2f0b,2,arrow,reaction,,,right,MCX_POMGNT1
+8eae7e2f0b,3,box,protein of this gene,POMGNT1,uses it,,
+8f06d74bce,0,item,link,is a look-alike of,,right,
+8f06d74bce,1,box,compound,malonate,which the enzyme acts on,,
+8f06d74bce,2,arrow,reaction,,,right,MAR10361
+8f06d74bce,3,box,protein of this gene,SLC26A2,this gene's enzyme,,
+8f06d74bce,4,arrow,reaction,"CFTR, GABRB1, GLRA1 and 97 more",,right,MAR10361
+8f06d74bce,5,box,compound,chloride,,,
+8f11b24b01,0,item,blocks,blocks,,right,
+8f11b24b01,1,box,enzyme,CYP11A1,the enzyme the drug blocks,,
+8f11b24b01,2,arrow,reaction,,,right,MAR01934
+8f11b24b01,3,box,compound,17alpha-hydroxypregnenolone,,,
+8f11b24b01,4,arrow,reaction,"HSD3B1, HSD3B2",,right,MAR07939
+8f11b24b01,5,box,compound,17alpha-hydroxyprogesterone,,,
+8f11b24b01,6,arrow,reaction,CYP17A1,,right,MAR01985
+8f11b24b01,7,box,compound,"4-androstene-3,17-dione",,,
+8f11b24b01,8,arrow,reaction,SRD5A1,,right,MAR02015
+8f11b24b01,9,box,protein of this gene,SRD5A3,this gene's enzyme,,
+8fba6b9f2f,0,item,link,feeds a route to,,left,
+8fba6b9f2f,1,box,compound,mannose-1-phosphate,,,
+8fba6b9f2f,2,arrow,reaction,GMPPB,,right,MAR04386
+8fba6b9f2f,3,box,protein of this gene,GMPPA,1 of 2 reactions that stop without it,,
+8fba6b9f2f,4,arrow,stopped reaction,,,right,MAR04386
+8fba6b9f2f,5,box,compound,GDP-mannose,what the reaction makes,,
+906c6c6cb4,0,item,link,raises,,right,
+906c6c6cb4,1,box,enzyme,ST3GAL4,may stand in for it,,
+906c6c6cb4,2,arrow,reaction,can run,,right,MAR00861
+906c6c6cb4,3,box,reaction,CMP-N-acetylneuraminate + lc4Cer → 3-isoLM1,a reaction of the model,,
+906c6c6cb4,4,arrow,reaction,can run,,left,MAR00861
+906c6c6cb4,5,box,protein of this gene,ST3GAL3,this gene's enzyme,,
+909f9ad4d1,0,item,link,raises,,right,
+909f9ad4d1,1,box,enzyme,MAN1A1,may stand in for it,,
+909f9ad4d1,2,arrow,reaction,can run,,right,MAR07289
+909f9ad4d1,3,box,reaction,"mannosyl-oligosaccharide 1,2-alpha-mannosidase",a reaction of the model,,
+909f9ad4d1,4,arrow,reaction,can run,,left,MAR07289
+909f9ad4d1,5,box,protein of this gene,MAN1B1,this gene's enzyme,,
+9107907c28,0,item,blocks,blocks,,right,
+9107907c28,1,box,enzyme,TPO,the enzyme the drug blocks,,
+9107907c28,2,arrow,reaction,,,right,MAR06796
+9107907c28,3,box,compound,triiodothyronine,,,
+9107907c28,4,arrow,reaction,"DIO1, DIO2, DIO3",,right,MAR06826
+9107907c28,5,box,compound,"3,3-diiodo-L-thyronine",,,
+9107907c28,6,arrow,reaction,"CHST9, GAL3ST2, GAL3ST4 and 3 more",,right,MAR06829
+9107907c28,7,box,protein of this gene,HS2ST1,this gene's enzyme,,
+915366ec42,0,item,link,raises,,right,
+915366ec42,1,box,enzyme,GAL3ST2,may stand in for it,,
+915366ec42,2,arrow,reaction,can run,,right,MAR06829
+915366ec42,3,box,reaction,"3,3-diiodo-L-thyronine sulfation",a reaction of the model,,
+915366ec42,4,arrow,reaction,can run,,left,MAR06829
+915366ec42,5,box,protein of this gene,HS2ST1,this gene's enzyme,,
+9187a01138,0,item,link,is a look-alike of,,left,
+9187a01138,1,box,compound,"PAPS + chondroitin sulfate B (IdoA2S-GalNAc4s), precursor 5",,,
+9187a01138,2,arrow,reaction,UST,,right,MAR07510
+9187a01138,3,box,protein of this gene,DSE,this gene's enzyme,,
+9187a01138,4,arrow,reaction,,,right,MAR07510
+9187a01138,5,box,compound,PAP,which the enzyme makes,,
+92040657ed,0,item,link,is a look-alike of,,right,
+92040657ed,1,box,compound,UMP,which the enzyme acts on,,
+92040657ed,2,arrow,reaction,,,right,MAR09547
+92040657ed,3,box,protein of this gene,GNPTAB,this gene's enzyme,,
+92040657ed,4,arrow,reaction,GNPTG,,right,MAR09547
+92040657ed,5,box,compound,lysosomal-enzyme-N-acetyl-D-glucosaminyl-phospho-D-mannose,,,
+92e467a44f,0,item,link,raises,,right,
+92e467a44f,1,box,enzyme,SLC35A2,may stand in for it,,
+92e467a44f,2,arrow,reaction,can run,,right,MAR04878
+92e467a44f,3,box,reaction,transport of UDP-glucose (cytosol to endoplasmic reticulum),a reaction of the model,,
+92e467a44f,4,arrow,reaction,can run,,left,MAR04878
+92e467a44f,5,box,protein of this gene,SLC35D1,this gene's enzyme,,
+939e7bc7af,0,item,link,raises,,right,
+939e7bc7af,1,box,enzyme,COLGALT2,may stand in for it,,
+939e7bc7af,2,arrow,reaction,can run,,right,MAR06984
+939e7bc7af,3,box,reaction,UDP-alpha-D-galactose:procollagen-5-hydroxy-L-lysine D-galactosyltransferase,a reaction of the model,,
+939e7bc7af,4,arrow,reaction,can run,,left,MAR06984
+939e7bc7af,5,box,protein of this gene,COLGALT1,this gene's enzyme,,
+93fcf0f360,0,item,link,raises,,right,
+93fcf0f360,1,box,enzyme,SLC35D2,may stand in for it,,
+93fcf0f360,2,arrow,reaction,can run,,right,MAR07435
+93fcf0f360,3,box,reaction,transport of UDP-N-acetylglucosamine (cytosol to Golgi apparatus),a reaction of the model,,
+93fcf0f360,4,arrow,reaction,can run,,left,MAR07435
+93fcf0f360,5,box,protein of this gene,SLC35A3,this gene's enzyme,,
+952c1787e0,0,item,link,raises,,right,
+952c1787e0,1,box,enzyme,GALNT15,may stand in for it,,
+952c1787e0,2,arrow,reaction,can run,,right,MAR01353
+952c1787e0,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+952c1787e0,4,arrow,reaction,can run,,left,MAR01353
+952c1787e0,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+955635e9b6,0,item,link,raises,,right,
+955635e9b6,1,box,enzyme,B3GALT5,may stand in for it,,
+955635e9b6,2,arrow,reaction,can run,,right,MAR00924
+955635e9b6,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+955635e9b6,4,arrow,reaction,can run,,left,MAR00924
+955635e9b6,5,box,protein of this gene,B4GALT1,this gene's enzyme,,
+95b53b704a,0,item,link,raises,,right,
+95b53b704a,1,box,compound,UDP-xylose,the sugar donor,,
+95b53b704a,2,arrow,reaction,,,right,MCX_RXYLT1
+95b53b704a,3,box,protein of this gene,RXYLT1,uses it,,
+95e96a8254,0,item,link,is a look-alike of,,right,
+95e96a8254,1,box,compound,UDP-N-acetyl-D-galactosamine,which the enzyme acts on,,
+95e96a8254,2,arrow,reaction,,,right,MAR01353
+95e96a8254,3,box,protein of this gene,GALNT14,this gene's enzyme,,
+95e96a8254,4,arrow,reaction,"GALNT1, GALNT10, GALNT11 and 11 more",,right,MAR01353
+95e96a8254,5,box,compound,Tn-antigen,,,
+96b4e468f5,0,item,link,raises,,right,
+96b4e468f5,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+96b4e468f5,2,arrow,reaction,ALG14,,right,MAR07265
+96b4e468f5,3,box,protein of this gene,ALG13,uses it,,
+9796a8d8d6,0,item,link,raises,,right,
+9796a8d8d6,1,box,enzyme,GALNT1,may stand in for it,,
+9796a8d8d6,2,arrow,reaction,can run,,right,MAR01353
+9796a8d8d6,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+9796a8d8d6,4,arrow,reaction,can run,,left,MAR01353
+9796a8d8d6,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+97cedc454f,0,item,link,is a look-alike of,,right,
+97cedc454f,1,box,compound,6-deoxy-L-galactose,which the enzyme acts on,,
+97cedc454f,2,arrow,reaction,,,right,MAR04402
+97cedc454f,3,box,protein of this gene,FCSK,this gene's enzyme,,
+97cedc454f,4,arrow,reaction,,,right,MAR04402
+97cedc454f,5,box,compound,L-fucose-1-phosphate,,,
+99a211dd9d,0,item,link,raises,,right,
+99a211dd9d,1,box,enzyme,GALNT3,may stand in for it,,
+99a211dd9d,2,arrow,reaction,can run,,right,MAR01353
+99a211dd9d,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+99a211dd9d,4,arrow,reaction,can run,,left,MAR01353
+99a211dd9d,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+9a29d99dc2,0,item,link,is a look-alike of,,left,
+9a29d99dc2,1,box,compound,RNA,,,
+9a29d99dc2,2,arrow,reaction,"RAD1, RAD9A, TREX2",,right,MAR07164
+9a29d99dc2,3,box,protein of this gene,TREX1,this gene's enzyme,,
+9a29d99dc2,4,arrow,reaction,,,right,MAR07164
+9a29d99dc2,5,box,compound,UMP,which the enzyme makes,,
+9aded87879,0,item,link,is a look-alike of,,right,
+9aded87879,1,box,compound,UDP-glucose,which the enzyme acts on,,
+9aded87879,2,arrow,reaction,,,right,MAR04131
+9aded87879,3,box,protein of this gene,GALT,this gene's enzyme,,
+9aded87879,4,arrow,reaction,,,right,MAR04131
+9aded87879,5,box,compound,alpha-D-galactose-1-phosphate,,,
+9bb0bf11ef,0,item,blocks,blocks,,right,
+9bb0bf11ef,1,box,enzyme,CYP17A1,the enzyme the drug blocks,,
+9bb0bf11ef,2,arrow,reaction,,,right,MAR01985
+9bb0bf11ef,3,box,compound,"4-androstene-3,17-dione",,,
+9bb0bf11ef,4,arrow,reaction,SRD5A1,,right,MAR02015
+9bb0bf11ef,5,box,protein of this gene,SRD5A3,this gene's enzyme,,
+9bb544cfc1,0,item,link,raises,,right,
+9bb544cfc1,1,box,enzyme,GALNT6,may stand in for it,,
+9bb544cfc1,2,arrow,reaction,can run,,right,MAR01353
+9bb544cfc1,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+9bb544cfc1,4,arrow,reaction,can run,,left,MAR01353
+9bb544cfc1,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+9cf5de4e6c,0,item,link,raises,,right,
+9cf5de4e6c,1,box,enzyme,MAN1A2,may stand in for it,,
+9cf5de4e6c,2,arrow,reaction,can run,,right,MAR07289
+9cf5de4e6c,3,box,reaction,"mannosyl-oligosaccharide 1,2-alpha-mannosidase",a reaction of the model,,
+9cf5de4e6c,4,arrow,reaction,can run,,left,MAR07289
+9cf5de4e6c,5,box,protein of this gene,MAN1B1,this gene's enzyme,,
+9cfaa1876c,0,item,link,is a look-alike of,,right,
+9cfaa1876c,1,box,compound,UDP-galactose,which the enzyme acts on,,
+9cfaa1876c,2,arrow,reaction,,,right,MAR00801
+9cfaa1876c,3,box,protein of this gene,A4GALT,this gene's enzyme,,
+9cfaa1876c,4,arrow,reaction,,,right,MAR00801
+9cfaa1876c,5,box,compound,globotriaosylceramide,,,
+a0055e9145,0,item,link,is a look-alike of,,left,
+a0055e9145,1,box,compound,UDP-glucuronate,,,
+a0055e9145,2,arrow,reaction,,,right,MAR08727
+a0055e9145,3,box,protein of this gene,ALG5,this gene's enzyme,,
+a0055e9145,4,arrow,reaction,,,right,MAR08727
+a0055e9145,5,box,compound,UMP,which the enzyme makes,,
+a13becead5,0,item,link,raises,,right,
+a13becead5,1,box,compound,GDP-mannose,the sugar donor,,
+a13becead5,2,arrow,reaction,,,right,MAR07269
+a13becead5,3,box,protein of this gene,ALG11,uses it,,
+a1548d96c8,0,item,link,raises,,right,
+a1548d96c8,1,box,enzyme,PIGZ,may stand in for it,,
+a1548d96c8,2,arrow,reaction,can run,,right,MAR00925
+a1548d96c8,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+a1548d96c8,4,arrow,reaction,can run,,left,MAR00925
+a1548d96c8,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+a1d72b6f7d,0,item,blocks,blocks,,right,
+a1d72b6f7d,1,box,enzyme,UGCG,the enzyme the drug blocks,,
+a1d72b6f7d,2,arrow,reaction,,,right,MAR00761
+a1d72b6f7d,3,box,compound,glucosylceramide pool,,,
+a1d72b6f7d,4,arrow,reaction,"ALG1L2, B3GNT7, B3GNT9 and 8 more",,right,MAR00765
+a1d72b6f7d,5,box,compound,LacCer pool,,,
+a1d72b6f7d,6,arrow,reaction,,,right,MAR00824
+a1d72b6f7d,7,box,protein of this gene,ST3GAL5,this gene's enzyme,,
+a204a213bc,0,item,link,raises,,right,
+a204a213bc,1,box,enzyme,TCIRG1,may stand in for it,,
+a204a213bc,2,arrow,reaction,can run,,right,MAR00080
+a204a213bc,3,box,reaction,ATP + H+ + 1 more → ADP + H+ + 1 more,a reaction of the model,,
+a204a213bc,4,arrow,reaction,can run,,left,MAR00080
+a204a213bc,5,box,protein of this gene,ATP6V0A2,this gene's enzyme,,
+a24d9348be,0,item,link,raises,,right,
+a24d9348be,1,box,enzyme,GLT8D1,may stand in for it,,
+a24d9348be,2,arrow,reaction,can run,,right,MAR00924
+a24d9348be,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+a24d9348be,4,arrow,reaction,can run,,left,MAR00924
+a24d9348be,5,box,protein of this gene,B4GALT1,this gene's enzyme,,
+a2b5dbb109,0,item,link,raises,,right,
+a2b5dbb109,1,box,enzyme,SLC17A6,may stand in for it,,
+a2b5dbb109,2,arrow,reaction,can run,,right,MAR09170
+a2b5dbb109,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+a2b5dbb109,4,arrow,reaction,can run,,left,MAR09170
+a2b5dbb109,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+a3d9243c8a,0,item,link,raises,,right,
+a3d9243c8a,1,box,enzyme,CHST12,may stand in for it,,
+a3d9243c8a,2,arrow,reaction,can run,,right,MAR07491
+a3d9243c8a,3,box,reaction,chondroitin 4-sulfotransferase,a reaction of the model,,
+a3d9243c8a,4,arrow,reaction,can run,,left,MAR07491
+a3d9243c8a,5,box,protein of this gene,CHST14,this gene's enzyme,,
+a4bd0d6d3c,0,item,link,raises,,right,
+a4bd0d6d3c,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+a4bd0d6d3c,2,arrow,reaction,,,right,MCX_POMGNT2
+a4bd0d6d3c,3,box,protein of this gene,POMGNT2,uses it,,
+a500e90503,0,item,link,raises,,right,
+a500e90503,1,box,compound,UDP-galactose,the sugar donor,,
+a500e90503,2,arrow,reaction,"B4GALT3, B4GALT4",,right,MAR00875
+a500e90503,3,box,protein of this gene,B4GALT1,uses it,,
+a76b720858,0,item,link,raises,,right,
+a76b720858,1,box,compound,UDP-galactose,the sugar donor,,
+a76b720858,2,arrow,reaction,,,right,MAR07181
+a76b720858,3,box,protein of this gene,B4GALT5,uses it,,
+a7a45d2d33,0,item,link,is a look-alike of,,right,
+a7a45d2d33,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+a7a45d2d33,2,arrow,reaction,,,right,MCX_EOGT
+a7a45d2d33,3,box,protein of this gene,EOGT,this gene's enzyme,,
+a7a45d2d33,4,arrow,reaction,,,right,MCX_EOGT
+a7a45d2d33,5,box,compound,3-O-(N-acetyl-beta-D-glucosaminyl)-Ser/Thr-[EGF],,,
+a88eb3ed82,0,item,link,raises,,right,
+a88eb3ed82,1,box,enzyme,SLC39A1,may stand in for it,,
+a88eb3ed82,2,arrow,reaction,can run,,right,MAR05989
+a88eb3ed82,3,box,reaction,transport of zinc (cytosol to extracellular),a reaction of the model,,
+a88eb3ed82,4,arrow,reaction,can run,,left,MAR05989
+a88eb3ed82,5,box,protein of this gene,SLC39A8,this gene's enzyme,,
+a98d08c619,0,item,link,raises,,right,
+a98d08c619,1,box,enzyme,CHST12,may stand in for it,,
+a98d08c619,2,arrow,reaction,can run,,right,MAR07491
+a98d08c619,3,box,reaction,chondroitin 4-sulfotransferase,a reaction of the model,,
+a98d08c619,4,arrow,reaction,can run,,left,MAR07491
+a98d08c619,5,box,protein of this gene,CHST11,this gene's enzyme,,
+a9b2d447ca,0,item,link,is a look-alike of,,right,
+a9b2d447ca,1,box,compound,UDP-galactose,which the enzyme acts on,,
+a9b2d447ca,2,arrow,reaction,,,right,MAR07438
+a9b2d447ca,3,box,protein of this gene,C1GALT1C1,this gene's enzyme,,
+a9b2d447ca,4,arrow,reaction,C1GALT1,,right,MAR07438
+a9b2d447ca,5,box,compound,T-antigen,,,
+ab75d98f91,0,item,link,is a look-alike of,,right,
+ab75d98f91,1,box,compound,glutamine,which the enzyme acts on,,
+ab75d98f91,2,arrow,reaction,,,right,MAR03892
+ab75d98f91,3,box,protein of this gene,GLS,this gene's enzyme,,
+ab75d98f91,4,arrow,reaction,,,right,MAR03892
+ab75d98f91,5,box,compound,glutamate,,,
+aba64b34f8,0,item,link,is a look-alike of,,right,
+aba64b34f8,1,box,compound,UDP-N-acetyl-D-galactosamine,which the enzyme acts on,,
+aba64b34f8,2,arrow,reaction,,,right,MAR00815
+aba64b34f8,3,box,protein of this gene,B4GALNT1,this gene's enzyme,,
+aba64b34f8,4,arrow,reaction,,,right,MAR00815
+aba64b34f8,5,box,compound,GA2,,,
+ac943e7702,0,item,link,is a look-alike of,,left,
+ac943e7702,1,box,compound,glucose-6-phosphate,,,
+ac943e7702,2,arrow,reaction,"G6PC1, G6PC2",,right,MAR04521
+ac943e7702,3,box,protein of this gene,G6PC3,this gene's enzyme,,
+ac943e7702,4,arrow,reaction,,,right,MAR04521
+ac943e7702,5,box,compound,glucose,which the enzyme makes,,
+aca80aa400,0,item,link,raises,,right,
+aca80aa400,1,box,enzyme,GALNT15,may stand in for it,,
+aca80aa400,2,arrow,reaction,can run,,right,MAR01353
+aca80aa400,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+aca80aa400,4,arrow,reaction,can run,,left,MAR01353
+aca80aa400,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+acc9830843,0,item,link,is a look-alike of,,right,
+acc9830843,1,box,compound,IDP,which the enzyme acts on,,
+acc9830843,2,arrow,reaction,,,right,MAR04342
+acc9830843,3,box,protein of this gene,CANT1,this gene's enzyme,,
+acc9830843,4,arrow,reaction,"ENTPD1, ENTPD2, ENTPD3 and 2 more",,right,MAR04342
+acc9830843,5,box,compound,IMP,,,
+ad52c84d41,0,item,link,raises,,right,
+ad52c84d41,1,box,enzyme,ST6GALNAC2,may stand in for it,,
+ad52c84d41,2,arrow,reaction,can run,,right,MAR00849
+ad52c84d41,3,box,reaction,CMP-N-acetylneuraminate + GA2 → GM2,a reaction of the model,,
+ad52c84d41,4,arrow,reaction,can run,,left,MAR00849
+ad52c84d41,5,box,protein of this gene,ST3GAL5,this gene's enzyme,,
+adaadd4cff,0,item,link,raises,,right,
+adaadd4cff,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+adaadd4cff,2,arrow,reaction,EXTL2,,right,MAR07207
+adaadd4cff,3,box,protein of this gene,EXTL3,uses it,,
+add930aaea,0,item,link,is a look-alike of,,right,
+add930aaea,1,box,compound,D-glyceraldehyde 3-phosphate,which the enzyme acts on,,
+add930aaea,2,arrow,reaction,,,right,MAR04375
+add930aaea,3,box,protein of this gene,ALDOB,this gene's enzyme,,
+add930aaea,4,arrow,reaction,"ALDOA, ALDOC",,right,MAR04375
+add930aaea,5,box,compound,"fructose-1,6-bisphosphate",,,
+ae5352a152,0,item,link,is a look-alike of,,right,
+ae5352a152,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+ae5352a152,2,arrow,reaction,,,right,MAR07185
+ae5352a152,3,box,protein of this gene,PIGQ,this gene's enzyme,,
+ae5352a152,4,arrow,reaction,"all of PIGA, PIGC, PIGH and 2 more",,right,MAR07185
+ae5352a152,5,box,compound,N-acetyl-D-glucosaminylphosphatidylinositol,,,
+ae5545c6f6,0,item,link,is a look-alike of,,right,
+ae5545c6f6,1,box,compound,UDP-galactose,which the enzyme acts on,,
+ae5545c6f6,2,arrow,reaction,,,right,MAR07203
+ae5545c6f6,3,box,protein of this gene,B3GALT6,this gene's enzyme,,
+ae5545c6f6,4,arrow,reaction,,,right,MAR07203
+ae5545c6f6,5,box,compound,Gal2-Xyl-L-Ser-[protein],,,
+aee68e07c1,0,item,link,raises,,right,
+aee68e07c1,1,box,enzyme,CHPF2,may stand in for it,,
+aee68e07c1,2,arrow,reaction,can run,,right,MAR07493
+aee68e07c1,3,box,reaction,glucuronosyl-N-acetylgalactosaminyl-proteoglycan 4-beta-N-acetylgalactosaminyltransferase,a reaction of the model,,
+aee68e07c1,4,arrow,reaction,can run,,left,MAR07493
+aee68e07c1,5,box,protein of this gene,CHSY1,this gene's enzyme,,
+aff3159f45,0,item,link,is a look-alike of,,right,
+aff3159f45,1,box,compound,mannose-1-phosphate,which the enzyme acts on,,
+aff3159f45,2,arrow,reaction,,,right,MAR04386
+aff3159f45,3,box,protein of this gene,GMPPB,this gene's enzyme,,
+aff3159f45,4,arrow,reaction,GMPPA,,right,MAR04386
+aff3159f45,5,box,compound,GDP-mannose,,,
+b0a2da1419,0,item,link,is a look-alike of,,right,
+b0a2da1419,1,box,compound,GDP-mannose,which the enzyme acts on,,
+b0a2da1419,2,arrow,reaction,,,right,MAR07266
+b0a2da1419,3,box,protein of this gene,ALG1,this gene's enzyme,,
+b0a2da1419,4,arrow,reaction,,,right,MAR07266
+b0a2da1419,5,box,compound,beta-D-mannosyldiacetylchitobiosyldiphosphodolichol,,,
+b1d9461ff9,0,item,link,raises,,right,
+b1d9461ff9,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+b1d9461ff9,2,arrow,reaction,,,right,MAR04159
+b1d9461ff9,3,box,protein of this gene,GALE,uses it,,
+b27c8c071c,0,item,link,raises,,right,
+b27c8c071c,1,box,enzyme,C1GALT1,may stand in for it,,
+b27c8c071c,2,arrow,reaction,can run,,right,MAR07438
+b27c8c071c,3,box,reaction,Tn-antigen + UDP-galactose → T-antigen,a reaction of the model,,
+b27c8c071c,4,arrow,reaction,can run,,left,MAR07438
+b27c8c071c,5,box,protein of this gene,C1GALT1C1,this gene's enzyme,,
+b305cbbf2f,0,item,link,raises,,right,
+b305cbbf2f,1,box,enzyme,PIGZ,may stand in for it,,
+b305cbbf2f,2,arrow,reaction,can run,,right,MAR00925
+b305cbbf2f,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+b305cbbf2f,4,arrow,reaction,can run,,left,MAR00925
+b305cbbf2f,5,box,protein of this gene,STT3B,this gene's enzyme,,
+b33ca3aa19,0,item,link,raises,,right,
+b33ca3aa19,1,box,enzyme,UST,may stand in for it,,
+b33ca3aa19,2,arrow,reaction,can run,,right,MAR06829
+b33ca3aa19,3,box,reaction,"3,3-diiodo-L-thyronine sulfation",a reaction of the model,,
+b33ca3aa19,4,arrow,reaction,can run,,left,MAR06829
+b33ca3aa19,5,box,protein of this gene,HS2ST1,this gene's enzyme,,
+b3968428d0,0,item,link,raises,,right,
+b3968428d0,1,box,enzyme,SLC39A14,may stand in for it,,
+b3968428d0,2,arrow,reaction,can run,,right,MAR05989
+b3968428d0,3,box,reaction,transport of zinc (cytosol to extracellular),a reaction of the model,,
+b3968428d0,4,arrow,reaction,can run,,left,MAR05989
+b3968428d0,5,box,protein of this gene,SLC39A8,this gene's enzyme,,
+b58ab4d4fd,0,item,link,raises,,right,
+b58ab4d4fd,1,box,enzyme,GALNT5,may stand in for it,,
+b58ab4d4fd,2,arrow,reaction,can run,,right,MAR01353
+b58ab4d4fd,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+b58ab4d4fd,4,arrow,reaction,can run,,left,MAR01353
+b58ab4d4fd,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+b59336c86e,0,item,link,is a look-alike of,,right,
+b59336c86e,1,box,compound,mannose-1-phosphate,which the enzyme acts on,,
+b59336c86e,2,arrow,reaction,,,right,MAR04320
+b59336c86e,3,box,protein of this gene,FAM20B,this gene's enzyme,,
+b59336c86e,4,arrow,reaction,,,right,MAR04320
+b59336c86e,5,box,compound,"D-mannose-1,6-bisphosphate",,,
+b71b358c9d,0,item,link,is a look-alike of,,right,
+b71b358c9d,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+b71b358c9d,2,arrow,reaction,,,right,MAR07185
+b71b358c9d,3,box,protein of this gene,PIGH,this gene's enzyme,,
+b71b358c9d,4,arrow,reaction,"all of PIGA, PIGC, PIGP and 2 more",,right,MAR07185
+b71b358c9d,5,box,compound,N-acetyl-D-glucosaminylphosphatidylinositol,,,
+b9fc13ea61,0,item,blocks,blocks,,right,
+b9fc13ea61,1,box,enzyme,SOAT1,the enzyme the drug blocks,,
+b9fc13ea61,2,arrow,reaction,SOAT2,,right,MAR03632
+b9fc13ea61,3,box,compound,cholesterol-ester-palm,,,
+b9fc13ea61,4,arrow,reaction,"CEL, LIPA",,right,MAR03545
+b9fc13ea61,5,box,compound,palmitate,,,
+b9fc13ea61,6,arrow,reaction,"ACSBG1, ACSBG2, ACSL1 and 5 more",,right,MAR00217
+b9fc13ea61,7,box,compound,palmitoyl-CoA,,,
+b9fc13ea61,8,arrow,reaction,,,right,MAR07187
+b9fc13ea61,9,box,protein of this gene,PIGW,this gene's enzyme,,
+b9fe7d2d3c,0,item,link,raises,,right,
+b9fe7d2d3c,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+b9fe7d2d3c,2,arrow,reaction,,,right,MCX_OGT
+b9fe7d2d3c,3,box,protein of this gene,OGT,uses it,,
+ba2208bc40,0,item,link,raises,,right,
+ba2208bc40,1,box,enzyme,MAN1A2,may stand in for it,,
+ba2208bc40,2,arrow,reaction,can run,,right,MAR07293
+ba2208bc40,3,box,reaction,"mannosyl-oligosaccharide 1,2-alpha-mannosidase",a reaction of the model,,
+ba2208bc40,4,arrow,reaction,can run,,left,MAR07293
+ba2208bc40,5,box,protein of this gene,EDEM3,this gene's enzyme,,
+ba5944fda3,0,item,link,is a look-alike of,,right,
+ba5944fda3,1,box,compound,UDP-xylose,which the enzyme acts on,,
+ba5944fda3,2,arrow,reaction,,,right,MCX_LARGE_X
+ba5944fda3,3,box,protein of this gene,LARGE1,this gene's enzyme,,
+ba5944fda3,4,arrow,reaction,a gene,,right,MCX_LARGE_X
+ba5944fda3,5,box,compound,"Xyl-a1,3-GlcA-...-[alpha-DG] (matriglycan, first xylose)",,,
+bae7106372,0,item,link,raises,,right,
+bae7106372,1,box,enzyme,B4GALT6,may stand in for it,,
+bae7106372,2,arrow,reaction,can run,,right,MAR00925
+bae7106372,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+bae7106372,4,arrow,reaction,can run,,left,MAR00925
+bae7106372,5,box,protein of this gene,STT3B,this gene's enzyme,,
+bb96e4f931,0,item,link,is a look-alike of,,left,
+bb96e4f931,1,box,compound,D-glucitol,,,
+bb96e4f931,2,arrow,reaction,,,right,MAR04317
+bb96e4f931,3,box,protein of this gene,FAM20B,this gene's enzyme,,
+bb96e4f931,4,arrow,reaction,,,right,MAR04317
+bb96e4f931,5,box,compound,sorbitol-3-phosphate,which the enzyme makes,,
+bbf5304a20,0,item,link,raises,,right,
+bbf5304a20,1,box,enzyme,ENTPD6,may stand in for it,,
+bbf5304a20,2,arrow,reaction,can run,,right,MAR04059
+bbf5304a20,3,box,reaction,H2O + UDP → H+ + Pi + 1 more,a reaction of the model,,
+bbf5304a20,4,arrow,reaction,can run,,left,MAR04059
+bbf5304a20,5,box,protein of this gene,CANT1,this gene's enzyme,,
+bc439f756a,0,item,link,raises,,right,
+bc439f756a,1,box,enzyme,GLT8D2,may stand in for it,,
+bc439f756a,2,arrow,reaction,can run,,right,MAR00925
+bc439f756a,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+bc439f756a,4,arrow,reaction,can run,,left,MAR00925
+bc439f756a,5,box,protein of this gene,STT3B,this gene's enzyme,,
+bdfb176a2f,0,item,link,raises,,right,
+bdfb176a2f,1,box,enzyme,PIGZ,may stand in for it,,
+bdfb176a2f,2,arrow,reaction,can run,,right,MAR00925
+bdfb176a2f,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+bdfb176a2f,4,arrow,reaction,can run,,left,MAR00925
+bdfb176a2f,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+bf170cda86,0,item,link,raises,,right,
+bf170cda86,1,box,compound,UDP-galactose,the sugar donor,,
+bf170cda86,2,arrow,reaction,,,right,MAR07202
+bf170cda86,3,box,protein of this gene,B4GALT7,uses it,,
+bffb3e72e9,0,item,link,is a look-alike of,,right,
+bffb3e72e9,1,box,compound,isovalerylglycine,which the enzyme acts on,,
+bffb3e72e9,2,arrow,reaction,,,right,MAR11456
+bffb3e72e9,3,box,protein of this gene,SLC26A2,this gene's enzyme,,
+bffb3e72e9,4,arrow,reaction,"CFTR, GABRB1, GLRA1 and 97 more",,right,MAR11456
+bffb3e72e9,5,box,compound,chloride,,,
+c0678d8ba6,0,item,link,is established for,,right,
+c0678d8ba6,1,box,enzyme,SLC35A2,a treatment is established for it,,
+c0678d8ba6,2,arrow,reaction,can run,,right,MAR07435
+c0678d8ba6,3,box,reaction,transport of UDP-N-acetylglucosamine (cytosol to Golgi apparatus),a reaction of the model,,
+c0678d8ba6,4,arrow,reaction,can run,,left,MAR07435
+c0678d8ba6,5,box,protein of this gene,SLC35A3,this gene's enzyme,,
+c1320dac18,0,item,link,is a look-alike of,,left,
+c1320dac18,1,box,compound,"3,3-diiodo-L-thyronine + PAPS",,,
+c1320dac18,2,arrow,reaction,"CHST9, GAL3ST2, GAL3ST4 and 3 more",,right,MAR06829
+c1320dac18,3,box,protein of this gene,HS2ST1,this gene's enzyme,,
+c1320dac18,4,arrow,reaction,,,right,MAR06829
+c1320dac18,5,box,compound,"3,3-diiodo-L-thyronine-4-O-sulfate",which the enzyme makes,,
+c156a1d038,0,item,link,raises,,right,
+c156a1d038,1,box,enzyme,SULT4A1,may stand in for it,,
+c156a1d038,2,arrow,reaction,can run,,right,MAR04549
+c156a1d038,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+c156a1d038,4,arrow,reaction,can run,,left,MAR04549
+c156a1d038,5,box,protein of this gene,NDST1,this gene's enzyme,,
+c199f91e1a,0,item,link,raises,,right,
+c199f91e1a,1,box,enzyme,UST,may stand in for it,,
+c199f91e1a,2,arrow,reaction,can run,,right,MAR07510
+c199f91e1a,3,box,reaction,chondroitin-glucuronate 5-epimerase (chondroitin sulfate B),a reaction of the model,,
+c199f91e1a,4,arrow,reaction,can run,,left,MAR07510
+c199f91e1a,5,box,protein of this gene,DSE,this gene's enzyme,,
+c24546edbe,0,item,link,raises,,right,
+c24546edbe,1,box,enzyme,B4GALT4,may stand in for it,,
+c24546edbe,2,arrow,reaction,can run,,right,MAR00925
+c24546edbe,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+c24546edbe,4,arrow,reaction,can run,,left,MAR00925
+c24546edbe,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+c25433aff4,0,item,link,raises,,right,
+c25433aff4,1,box,enzyme,GALNT1,may stand in for it,,
+c25433aff4,2,arrow,reaction,can run,,right,MAR01353
+c25433aff4,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+c25433aff4,4,arrow,reaction,can run,,left,MAR01353
+c25433aff4,5,box,protein of this gene,GALNT2,this gene's enzyme,,
+c297eb7615,0,item,link,raises,,right,
+c297eb7615,1,box,enzyme,GLT8D2,may stand in for it,,
+c297eb7615,2,arrow,reaction,can run,,right,MAR00924
+c297eb7615,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+c297eb7615,4,arrow,reaction,can run,,left,MAR00924
+c297eb7615,5,box,protein of this gene,B3GLCT,this gene's enzyme,,
+c37159d112,0,item,link,feeds a route to,,left,
+c37159d112,1,box,compound,N-acetylglucosamine-6-phosphate,,,
+c37159d112,2,arrow,reaction,,,right,MAR04631
+c37159d112,3,box,protein of this gene,PGM3,this reaction stops without it,,
+c37159d112,4,arrow,stopped reaction,,,right,MAR04631
+c37159d112,5,box,compound,N-acetylglucosamine-1-phosphate,what the reaction makes,,
+c3eb241e9d,0,item,link,raises,,right,
+c3eb241e9d,1,box,enzyme,GLT8D1,may stand in for it,,
+c3eb241e9d,2,arrow,reaction,can run,,right,MAR00924
+c3eb241e9d,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+c3eb241e9d,4,arrow,reaction,can run,,left,MAR00924
+c3eb241e9d,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+c41ef13943,0,item,link,is a look-alike of,,right,
+c41ef13943,1,box,compound,UDP-glucose,which the enzyme acts on,,
+c41ef13943,2,arrow,reaction,,,right,MAR01818
+c41ef13943,3,box,protein of this gene,ALG5,this gene's enzyme,,
+c41ef13943,4,arrow,reaction,,,right,MAR01818
+c41ef13943,5,box,compound,dolichyl-D-glucosyl-phosphate,,,
+c48629b1a2,0,item,link,raises,,right,
+c48629b1a2,1,box,enzyme,MAN1C1,may stand in for it,,
+c48629b1a2,2,arrow,reaction,can run,,right,MAR07289
+c48629b1a2,3,box,reaction,"mannosyl-oligosaccharide 1,2-alpha-mannosidase",a reaction of the model,,
+c48629b1a2,4,arrow,reaction,can run,,left,MAR07289
+c48629b1a2,5,box,protein of this gene,MAN1B1,this gene's enzyme,,
+c5a4935a31,0,item,link,raises,,right,
+c5a4935a31,1,box,enzyme,B3GALT1,may stand in for it,,
+c5a4935a31,2,arrow,reaction,can run,,right,MAR00924
+c5a4935a31,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+c5a4935a31,4,arrow,reaction,can run,,left,MAR00924
+c5a4935a31,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+c5d0f7a2e1,0,item,link,raises,,right,
+c5d0f7a2e1,1,box,compound,UDP-xylose,the sugar donor,,
+c5d0f7a2e1,2,arrow,reaction,XYLT1,,right,MAR07200
+c5d0f7a2e1,3,box,protein of this gene,XYLT2,uses it,,
+c616e700d6,0,item,link,raises,,right,
+c616e700d6,1,box,enzyme,B4GALT3,may stand in for it,,
+c616e700d6,2,arrow,reaction,can run,,right,MAR00924
+c616e700d6,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+c616e700d6,4,arrow,reaction,can run,,left,MAR00924
+c616e700d6,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+c643338240,0,item,link,raises,,right,
+c643338240,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+c643338240,2,arrow,reaction,,,right,MCX_EOGT
+c643338240,3,box,protein of this gene,EOGT,uses it,,
+c6803783f0,0,item,link,raises,,right,
+c6803783f0,1,box,enzyme,B4GALT4,may stand in for it,,
+c6803783f0,2,arrow,reaction,can run,,right,MAR00081
+c6803783f0,3,box,reaction,UDP-galactose + nLc5Cer → nLc6Cer,a reaction of the model,,
+c6803783f0,4,arrow,reaction,can run,,left,MAR00081
+c6803783f0,5,box,protein of this gene,B4GALT1,this gene's enzyme,,
+c6c54df9c4,0,item,link,is a look-alike of,,right,
+c6c54df9c4,1,box,compound,glucose-1-phosphate,which the enzyme acts on,,
+c6c54df9c4,2,arrow,reaction,,,right,MAR04396
+c6c54df9c4,3,box,protein of this gene,PGM1,this gene's enzyme,,
+c6c54df9c4,4,arrow,reaction,PGM2,,right,MAR04396
+c6c54df9c4,5,box,compound,glucose-6-phosphate,,,
+c6dd640055,0,item,link,is a look-alike of,,left,
+c6dd640055,1,box,compound,em2emgacpail prot heparan sulfate,,,
+c6dd640055,2,arrow,reaction,,,right,MAR08403
+c6dd640055,3,box,protein of this gene,PGAP1,this gene's enzyme,,
+c6dd640055,4,arrow,reaction,,,right,MAR08403
+c6dd640055,5,box,compound,palmitate,which the enzyme makes,,
+c899277da5,0,item,link,raises,,right,
+c899277da5,1,box,enzyme,GALNT7,may stand in for it,,
+c899277da5,2,arrow,reaction,can run,,right,MAR00925
+c899277da5,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+c899277da5,4,arrow,reaction,can run,,left,MAR00925
+c899277da5,5,box,protein of this gene,B4GALT5,this gene's enzyme,,
+c929a2f391,0,item,link,is a look-alike of,,right,
+c929a2f391,1,box,compound,UDP-glucose,which the enzyme acts on,,
+c929a2f391,2,arrow,reaction,,,right,MCX_POGLUT1
+c929a2f391,3,box,protein of this gene,POGLUT1,this gene's enzyme,,
+c929a2f391,4,arrow,reaction,,,right,MCX_POGLUT1
+c929a2f391,5,box,compound,3-O-(beta-D-glucosyl)-Ser-[EGF],,,
+c9a361084c,0,item,link,feeds a route to,,left,
+c9a361084c,1,box,compound,fructose-6-phosphate,,,
+c9a361084c,2,arrow,reaction,,,right,MAR04383
+c9a361084c,3,box,protein of this gene,MPI,this reaction stops without it,,
+c9a361084c,4,arrow,stopped reaction,,,right,MAR04383
+c9a361084c,5,box,compound,mannose-6-phosphate,what the reaction makes,,
+c9a97b93b8,0,item,link,raises,,right,
+c9a97b93b8,1,box,enzyme,SLC6A1,may stand in for it,,
+c9a97b93b8,2,arrow,reaction,can run,,right,MAR09170
+c9a97b93b8,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+c9a97b93b8,4,arrow,reaction,can run,,left,MAR09170
+c9a97b93b8,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+cbcf406d72,0,item,link,raises,,right,
+cbcf406d72,1,box,enzyme,B4GALT5,may stand in for it,,
+cbcf406d72,2,arrow,reaction,can run,,right,MAR00924
+cbcf406d72,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+cbcf406d72,4,arrow,reaction,can run,,left,MAR00924
+cbcf406d72,5,box,protein of this gene,B3GLCT,this gene's enzyme,,
+cd270435a3,0,item,link,is a look-alike of,,left,
+cd270435a3,1,box,compound,galactose,,,
+cd270435a3,2,arrow,reaction,,,right,MAR04130
+cd270435a3,3,box,protein of this gene,GALK1,this gene's enzyme,,
+cd270435a3,4,arrow,reaction,,,right,MAR04130
+cd270435a3,5,box,compound,alpha-D-galactose-1-phosphate,which the enzyme makes,,
+cd52434901,0,item,link,raises,,right,
+cd52434901,1,box,enzyme,SLC35A3,may stand in for it,,
+cd52434901,2,arrow,reaction,can run,,right,MAR07435
+cd52434901,3,box,reaction,transport of UDP-N-acetylglucosamine (cytosol to Golgi apparatus),a reaction of the model,,
+cd52434901,4,arrow,reaction,can run,,left,MAR07435
+cd52434901,5,box,protein of this gene,SLC35A2,this gene's enzyme,,
+ce2762be3a,0,item,blocks,blocks,,right,
+ce2762be3a,1,box,enzyme,SOAT1,the enzyme the drug blocks,,
+ce2762be3a,2,arrow,reaction,SOAT2,,right,MAR03638
+ce2762be3a,3,box,compound,cholesterol-ester-stea,,,
+ce2762be3a,4,arrow,reaction,"CEL, LIPA",,right,MAR03551
+ce2762be3a,5,box,compound,stearate,,,
+ce2762be3a,6,arrow,reaction,"ACSBG1, ACSL1, ACSL3 and 3 more",,right,MAR00249
+ce2762be3a,7,box,compound,stearoyl-CoA,,,
+ce2762be3a,8,arrow,reaction,,,right,MCX_PGAP2
+ce2762be3a,9,box,protein of this gene,PGAP2,this gene's enzyme,,
+ce2fd15e2a,0,item,link,raises,,right,
+ce2fd15e2a,1,box,enzyme,ATP2C1,may stand in for it,,
+ce2fd15e2a,2,arrow,reaction,can run,,right,MCX_MN_GOLGI
+ce2fd15e2a,3,box,reaction,Mn2+ import into the Golgi,a reaction of the model,,
+ce2fd15e2a,4,arrow,reaction,can run,,left,MCX_MN_GOLGI
+ce2fd15e2a,5,box,protein of this gene,TMEM165,this gene's enzyme,,
+cec411ddfd,0,item,link,raises,,right,
+cec411ddfd,1,box,enzyme,SLC4A1,may stand in for it,,
+cec411ddfd,2,arrow,reaction,can run,,right,MAR09170
+cec411ddfd,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+cec411ddfd,4,arrow,reaction,can run,,left,MAR09170
+cec411ddfd,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+cf53edac6a,0,item,link,raises,,right,
+cf53edac6a,1,box,enzyme,PGM2,may stand in for it,,
+cf53edac6a,2,arrow,reaction,can run,,right,MAR04396
+cf53edac6a,3,box,reaction,glucose-1-phosphate → glucose-6-phosphate,a reaction of the model,,
+cf53edac6a,4,arrow,reaction,can run,,left,MAR04396
+cf53edac6a,5,box,protein of this gene,PGM1,this gene's enzyme,,
+cf9fe35285,0,item,link,feeds a route to,,left,
+cf9fe35285,1,box,compound,mannose-1-phosphate,,,
+cf9fe35285,2,arrow,reaction,GMPPA,,right,MAR04386
+cf9fe35285,3,box,protein of this gene,GMPPB,1 of 2 reactions that stop without it,,
+cf9fe35285,4,arrow,stopped reaction,,,right,MAR04386
+cf9fe35285,5,box,compound,GDP-mannose,what the reaction makes,,
+d0751dfa4b,0,item,link,raises,,right,
+d0751dfa4b,1,box,enzyme,B3GALT1,may stand in for it,,
+d0751dfa4b,2,arrow,reaction,can run,,right,MAR00924
+d0751dfa4b,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+d0751dfa4b,4,arrow,reaction,can run,,left,MAR00924
+d0751dfa4b,5,box,protein of this gene,B3GLCT,this gene's enzyme,,
+d0dc70daaa,0,item,blocks,blocks,,right,
+d0dc70daaa,1,box,enzyme,FNTA,the enzyme the drug blocks,,
+d0dc70daaa,2,arrow,reaction,FNTB,,left,MAR07166
+d0dc70daaa,3,box,compound,farnesyl-PP,,,
+d0dc70daaa,4,arrow,reaction,DHDDS,,right,MAR20098
+d0dc70daaa,5,box,protein of this gene,NUS1,this gene's enzyme,,
+d0e6bb9a3d,0,item,link,raises,,right,
+d0e6bb9a3d,1,box,enzyme,PIGZ,may stand in for it,,
+d0e6bb9a3d,2,arrow,reaction,can run,,right,MAR00925
+d0e6bb9a3d,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+d0e6bb9a3d,4,arrow,reaction,can run,,left,MAR00925
+d0e6bb9a3d,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+d12e736eb2,0,item,link,raises,,right,
+d12e736eb2,1,box,enzyme,CHST2,may stand in for it,,
+d12e736eb2,2,arrow,reaction,can run,,right,MAR07339
+d12e736eb2,3,box,reaction,"carbohydrate sulfotransferase (keratan sulfate I biosynthesis, precursor 4)",a reaction of the model,,
+d12e736eb2,4,arrow,reaction,can run,,left,MAR07339
+d12e736eb2,5,box,protein of this gene,CHST6,this gene's enzyme,,
+d174846634,0,item,link,raises,,right,
+d174846634,1,box,enzyme,GALNT11,may stand in for it,,
+d174846634,2,arrow,reaction,can run,,right,MAR01353
+d174846634,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+d174846634,4,arrow,reaction,can run,,left,MAR01353
+d174846634,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+d1865a1332,0,item,link,raises,,right,
+d1865a1332,1,box,enzyme,ENTPD5,may stand in for it,,
+d1865a1332,2,arrow,reaction,can run,,right,MAR04059
+d1865a1332,3,box,reaction,H2O + UDP → H+ + Pi + 1 more,a reaction of the model,,
+d1865a1332,4,arrow,reaction,can run,,left,MAR04059
+d1865a1332,5,box,protein of this gene,CANT1,this gene's enzyme,,
+d287a35a3f,0,item,link,raises,,right,
+d287a35a3f,1,box,enzyme,GALNT18,may stand in for it,,
+d287a35a3f,2,arrow,reaction,can run,,right,MAR07436
+d287a35a3f,3,box,reaction,UDP-N-acetyl-D-galactosamine + [protein]-L-serine → Tn-antigen,a reaction of the model,,
+d287a35a3f,4,arrow,reaction,can run,,left,MAR07436
+d287a35a3f,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+d2daafa0be,0,item,link,is a look-alike of,,right,
+d2daafa0be,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+d2daafa0be,2,arrow,reaction,,,right,MCX_POMGNT2
+d2daafa0be,3,box,protein of this gene,POMGNT2,this gene's enzyme,,
+d2daafa0be,4,arrow,reaction,,,right,MCX_POMGNT2
+d2daafa0be,5,box,compound,"GlcNAc-b1,4-Man-O-Thr-[alpha-DG]",,,
+d36760f13c,0,item,link,is a look-alike of,,right,
+d36760f13c,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+d36760f13c,2,arrow,reaction,,,right,MCX_FNG
+d36760f13c,3,box,protein of this gene,LFNG,this gene's enzyme,,
+d36760f13c,4,arrow,reaction,2 genes,,right,MCX_FNG
+d36760f13c,5,box,compound,"GlcNAc-b1,3-Fuc-O-[EGF] (Fringe product)",,,
+d3cd834d1f,0,item,link,raises,,right,
+d3cd834d1f,1,box,enzyme,B4GALT5,may stand in for it,,
+d3cd834d1f,2,arrow,reaction,can run,,right,MAR00924
+d3cd834d1f,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+d3cd834d1f,4,arrow,reaction,can run,,left,MAR00924
+d3cd834d1f,5,box,protein of this gene,B4GALT1,this gene's enzyme,,
+d3dbfedf56,0,item,link,is a look-alike of,,right,
+d3dbfedf56,1,box,compound,UDP-galactose,which the enzyme acts on,,
+d3dbfedf56,2,arrow,reaction,,,right,MAR00765
+d3dbfedf56,3,box,protein of this gene,B4GALT5,this gene's enzyme,,
+d3dbfedf56,4,arrow,reaction,"ALG1L2, B3GNT7, B3GNT9 and 7 more",,right,MAR00765
+d3dbfedf56,5,box,compound,LacCer pool,,,
+d58dfcb61a,0,item,link,is a look-alike of,,right,
+d58dfcb61a,1,box,compound,UDP-galactose,which the enzyme acts on,,
+d58dfcb61a,2,arrow,reaction,,,right,MAR00081
+d58dfcb61a,3,box,protein of this gene,B4GALT1,this gene's enzyme,,
+d58dfcb61a,4,arrow,reaction,"B4GALT2, B4GALT3, B4GALT4",,right,MAR00081
+d58dfcb61a,5,box,compound,nLc6Cer,,,
+d5c5ae0f16,0,item,link,raises,,right,
+d5c5ae0f16,1,box,enzyme,CHPF,may stand in for it,,
+d5c5ae0f16,2,arrow,reaction,can run,,right,MAR07494
+d5c5ae0f16,3,box,reaction,N-acetylgalactosaminyl-proteoglycan 3-beta-glucuronosyltransferase,a reaction of the model,,
+d5c5ae0f16,4,arrow,reaction,can run,,left,MAR07494
+d5c5ae0f16,5,box,protein of this gene,CSGALNACT1,this gene's enzyme,,
+d6010e8907,0,item,link,raises,,right,
+d6010e8907,1,box,enzyme,ENTPD3,may stand in for it,,
+d6010e8907,2,arrow,reaction,can run,,right,MAR04059
+d6010e8907,3,box,reaction,H2O + UDP → H+ + Pi + 1 more,a reaction of the model,,
+d6010e8907,4,arrow,reaction,can run,,left,MAR04059
+d6010e8907,5,box,protein of this gene,CANT1,this gene's enzyme,,
+d6df79fa76,0,item,link,is a look-alike of,,right,
+d6df79fa76,1,box,compound,N-acetylmannosamine-6-phosphate,which the enzyme acts on,,
+d6df79fa76,2,arrow,reaction,,,right,MAR04529
+d6df79fa76,3,box,protein of this gene,NANS,this gene's enzyme,,
+d6df79fa76,4,arrow,reaction,,,right,MAR04529
+d6df79fa76,5,box,compound,N-acetylneuraminate-9-phosphate,,,
+d735dca1cf,0,item,link,is a look-alike of,,left,
+d735dca1cf,1,box,compound,N-acetyl-D-glucosaminylphosphatidylinositol,,,
+d735dca1cf,2,arrow,reaction,,,right,MAR07186
+d735dca1cf,3,box,protein of this gene,PIGL,this gene's enzyme,,
+d735dca1cf,4,arrow,reaction,,,right,MAR07186
+d735dca1cf,5,box,compound,acetate,which the enzyme makes,,
+d86df12046,0,item,link,raises,,right,
+d86df12046,1,box,enzyme,B4GALT3,may stand in for it,,
+d86df12046,2,arrow,reaction,can run,,right,MAR00925
+d86df12046,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+d86df12046,4,arrow,reaction,can run,,left,MAR00925
+d86df12046,5,box,protein of this gene,POMGNT1,this gene's enzyme,,
+d87198a92e,0,item,link,raises,,right,
+d87198a92e,1,box,enzyme,CHST1,may stand in for it,,
+d87198a92e,2,arrow,reaction,can run,,right,MAR07371
+d87198a92e,3,box,reaction,"chondroitin 6-sulfotransferase (keratan sulfate I biosynthesis, precursor 36)",a reaction of the model,,
+d87198a92e,4,arrow,reaction,can run,,left,MAR07371
+d87198a92e,5,box,protein of this gene,CHST3,this gene's enzyme,,
+d8e39d7369,0,item,link,is a look-alike of,,right,
+d8e39d7369,1,box,compound,pyruvate,which the enzyme acts on,,
+d8e39d7369,2,arrow,reaction,,,right,MAR08373
+d8e39d7369,3,box,protein of this gene,NPL,this gene's enzyme,,
+d8e39d7369,4,arrow,reaction,,,right,MAR08373
+d8e39d7369,5,box,compound,N-acetylneuraminate,,,
+d8e8b5a795,0,item,link,raises,,right,
+d8e8b5a795,1,box,enzyme,GLT8D1,may stand in for it,,
+d8e8b5a795,2,arrow,reaction,can run,,right,MAR00924
+d8e8b5a795,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+d8e8b5a795,4,arrow,reaction,can run,,left,MAR00924
+d8e8b5a795,5,box,protein of this gene,B3GLCT,this gene's enzyme,,
+d9647d7b3d,0,item,link,feeds a route to,,left,
+d9647d7b3d,1,box,compound,glucose-1-phosphate,,,
+d9647d7b3d,2,arrow,reaction,PGM2,,right,MAR04396
+d9647d7b3d,3,box,protein of this gene,PGM1,listed against this reaction,,
+d9647d7b3d,4,arrow,reaction,,,right,MAR04396
+d9647d7b3d,5,box,compound,glucose-6-phosphate,what the reaction makes,,
+d97bc0e57b,0,item,link,is a look-alike of,,right,
+d97bc0e57b,1,box,compound,UDP-glucose,which the enzyme acts on,,
+d97bc0e57b,2,arrow,reaction,,,right,MAR04878
+d97bc0e57b,3,box,protein of this gene,SLC35A2,this gene's enzyme,,
+d990e4b764,0,item,blocks,blocks,,right,
+d990e4b764,1,box,enzyme,ALDH2,the enzyme the drug blocks,,
+d990e4b764,2,arrow,reaction,"ALDH1B1, ALDH3A2, ALDH7A1 and 1 more",,left,MAR00456
+d990e4b764,3,box,compound,glyceraldehyde,,,
+d990e4b764,4,arrow,reaction,,,right,MAR04356
+d990e4b764,5,box,protein of this gene,ALDOB,this gene's enzyme,,
+da3b1fedef,0,item,link,is a look-alike of,,right,
+da3b1fedef,1,box,compound,6-hydroxymelatonin,which the enzyme acts on,,
+da3b1fedef,2,arrow,reaction,,,right,MAR04549
+da3b1fedef,3,box,protein of this gene,NDST1,this gene's enzyme,,
+da3b1fedef,4,arrow,reaction,"CHST10, CHST5, CHST7 and 8 more",,right,MAR04549
+da3b1fedef,5,box,compound,sulfite,,,
+dbb30e6f11,0,item,link,raises,,right,
+dbb30e6f11,1,box,enzyme,SLC6A13,may stand in for it,,
+dbb30e6f11,2,arrow,reaction,can run,,right,MAR09170
+dbb30e6f11,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+dbb30e6f11,4,arrow,reaction,can run,,left,MAR09170
+dbb30e6f11,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+dc3906791c,0,item,link,raises,,right,
+dc3906791c,1,box,enzyme,B4GALT3,may stand in for it,,
+dc3906791c,2,arrow,reaction,can run,,right,MAR00925
+dc3906791c,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+dc3906791c,4,arrow,reaction,can run,,left,MAR00925
+dc3906791c,5,box,protein of this gene,STT3B,this gene's enzyme,,
+dc45ff7a14,0,item,link,is a look-alike of,,right,
+dc45ff7a14,1,box,compound,UDP-N-acetyl-D-galactosamine,which the enzyme acts on,,
+dc45ff7a14,2,arrow,reaction,,,right,MAR07206
+dc45ff7a14,3,box,protein of this gene,CSGALNACT1,this gene's enzyme,,
+dc45ff7a14,4,arrow,reaction,CSGALNACT2,,right,MAR07206
+dc45ff7a14,5,box,compound,chondroitin sulfate precursor (GalNAc-GlcA-(Gal)2-Xyl-L-Ser (protein)),,,
+dc72571e64,0,item,link,raises,,right,
+dc72571e64,1,box,enzyme,SLC6A14,may stand in for it,,
+dc72571e64,2,arrow,reaction,can run,,right,MAR09170
+dc72571e64,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+dc72571e64,4,arrow,reaction,can run,,left,MAR09170
+dc72571e64,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+dd02c700ab,0,item,link,raises,,right,
+dd02c700ab,1,box,enzyme,SLC6A12,may stand in for it,,
+dd02c700ab,2,arrow,reaction,can run,,right,MAR09170
+dd02c700ab,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+dd02c700ab,4,arrow,reaction,can run,,left,MAR09170
+dd02c700ab,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+dd0a79fbdb,0,item,link,is established for,,right,
+dd0a79fbdb,1,box,enzyme,MAN1B1,a treatment is established for it,,
+dd0a79fbdb,2,arrow,reaction,can run,,right,MAR07293
+dd0a79fbdb,3,box,reaction,"mannosyl-oligosaccharide 1,2-alpha-mannosidase",a reaction of the model,,
+dd0a79fbdb,4,arrow,reaction,can run,,left,MAR07293
+dd0a79fbdb,5,box,protein of this gene,EDEM3,this gene's enzyme,,
+ddd440beed,0,item,link,raises,,right,
+ddd440beed,1,box,enzyme,GALNT7,may stand in for it,,
+ddd440beed,2,arrow,reaction,can run,,right,MAR00925
+ddd440beed,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+ddd440beed,4,arrow,reaction,can run,,left,MAR00925
+ddd440beed,5,box,protein of this gene,STT3B,this gene's enzyme,,
+de9de3083a,0,item,link,is a look-alike of,,right,
+de9de3083a,1,box,compound,PAP,which the enzyme acts on,,
+de9de3083a,2,arrow,reaction,,,right,MAR04084
+de9de3083a,3,box,protein of this gene,BPNT2,this gene's enzyme,,
+de9de3083a,4,arrow,reaction,BPNT1,,right,MAR04084
+de9de3083a,5,box,compound,AMP + Pi,,,
+deb9dd4e96,0,item,link,is a look-alike of,,right,
+deb9dd4e96,1,box,compound,GDP-mannose,which the enzyme acts on,,
+deb9dd4e96,2,arrow,reaction,,,right,MAR07271
+deb9dd4e96,3,box,protein of this gene,DPM3,this gene's enzyme,,
+deb9dd4e96,4,arrow,reaction,"all of DPM1, DPM2",,right,MAR07271
+deb9dd4e96,5,box,compound,dolichyl-phosphate-D-mannose,,,
+df427efeae,0,item,link,raises,,right,
+df427efeae,1,box,enzyme,GALNT7,may stand in for it,,
+df427efeae,2,arrow,reaction,can run,,right,MAR01353
+df427efeae,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+df427efeae,4,arrow,reaction,can run,,left,MAR01353
+df427efeae,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+df5e577cc2,0,item,link,is a look-alike of,,left,
+df5e577cc2,1,box,compound,4-N-(n-acetyl-D-glucosaminyl)-protein,,,
+df5e577cc2,2,arrow,reaction,,,right,MAR09531
+df5e577cc2,3,box,protein of this gene,NGLY1,this gene's enzyme,,
+df5e577cc2,4,arrow,reaction,,,right,MAR09531
+df5e577cc2,5,box,compound,N-acetyl-beta-D-glucosaminylamine,which the enzyme makes,,
+df91fe9c99,0,item,link,raises,,right,
+df91fe9c99,1,box,enzyme,MAN1A1,may stand in for it,,
+df91fe9c99,2,arrow,reaction,can run,,right,MAR07293
+df91fe9c99,3,box,reaction,"mannosyl-oligosaccharide 1,2-alpha-mannosidase",a reaction of the model,,
+df91fe9c99,4,arrow,reaction,can run,,left,MAR07293
+df91fe9c99,5,box,protein of this gene,EDEM3,this gene's enzyme,,
+df98b7265a,0,item,link,raises,,right,
+df98b7265a,1,box,enzyme,SLC6A8,may stand in for it,,
+df98b7265a,2,arrow,reaction,can run,,right,MAR09170
+df98b7265a,3,box,reaction,Transport of Guanidinoacetic Acid,a reaction of the model,,
+df98b7265a,4,arrow,reaction,can run,,left,MAR09170
+df98b7265a,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+e00c5145ed,0,item,link,is a look-alike of,,right,
+e00c5145ed,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+e00c5145ed,2,arrow,reaction,,,right,MAR04525
+e00c5145ed,3,box,protein of this gene,GNE,this gene's enzyme,,
+e00c5145ed,4,arrow,reaction,,,right,MAR04525
+e00c5145ed,5,box,compound,N-acetyl-D-mannosamine,,,
+e04e743146,0,item,link,raises,,right,
+e04e743146,1,box,enzyme,GALNT6,may stand in for it,,
+e04e743146,2,arrow,reaction,can run,,right,MAR01353
+e04e743146,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+e04e743146,4,arrow,reaction,can run,,left,MAR01353
+e04e743146,5,box,protein of this gene,GALNT12,this gene's enzyme,,
+e06e4898ab,0,item,link,raises,,right,
+e06e4898ab,1,box,enzyme,GALNT10,may stand in for it,,
+e06e4898ab,2,arrow,reaction,can run,,right,MAR01353
+e06e4898ab,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+e06e4898ab,4,arrow,reaction,can run,,left,MAR01353
+e06e4898ab,5,box,protein of this gene,GALNT2,this gene's enzyme,,
+e09f9a0b87,0,item,link,is a look-alike of,,right,
+e09f9a0b87,1,box,compound,palmitoyl-CoA,which the enzyme acts on,,
+e09f9a0b87,2,arrow,reaction,,,right,MAR07187
+e09f9a0b87,3,box,protein of this gene,PIGW,this gene's enzyme,,
+e09f9a0b87,4,arrow,reaction,,,right,MAR07187
+e09f9a0b87,5,box,compound,glucosaminyl-acylphosphatidylinositol,,,
+e0b252e525,0,item,link,raises,,right,
+e0b252e525,1,box,enzyme,GALNT10,may stand in for it,,
+e0b252e525,2,arrow,reaction,can run,,right,MAR01353
+e0b252e525,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+e0b252e525,4,arrow,reaction,can run,,left,MAR01353
+e0b252e525,5,box,protein of this gene,GALNT12,this gene's enzyme,,
+e10ba46ab0,0,item,link,raises,,right,
+e10ba46ab0,1,box,enzyme,TUSC3,may stand in for it,,
+e10ba46ab0,2,arrow,reaction,can run,,right,MAR07285
+e10ba46ab0,3,box,reaction,dolichyl-diphosphooligosaccharide-protein glycotransferase (G00008),a reaction of the model,,
+e10ba46ab0,4,arrow,reaction,can run,,left,MAR07285
+e10ba46ab0,5,box,protein of this gene,MAGT1,this gene's enzyme,,
+e1a633175d,0,item,link,is a look-alike of,,left,
+e1a633175d,1,box,compound,DNA,,,
+e1a633175d,2,arrow,reaction,"RAD1, RAD9A, TREX2",,right,MAR07163
+e1a633175d,3,box,protein of this gene,TREX1,this gene's enzyme,,
+e1a633175d,4,arrow,reaction,,,right,MAR07163
+e1a633175d,5,box,compound,dAMP,which the enzyme makes,,
+e400832dfd,0,item,link,is a look-alike of,,left,
+e400832dfd,1,box,compound,N-acetylmannosamine-6-phosphate + PEP,,,
+e400832dfd,2,arrow,reaction,,,right,MAR04529
+e400832dfd,3,box,protein of this gene,NANS,this gene's enzyme,,
+e400832dfd,4,arrow,reaction,,,right,MAR04529
+e400832dfd,5,box,compound,N-acetylneuraminate-9-phosphate,which the enzyme makes,,
+e488564432,0,item,link,raises,,right,
+e488564432,1,box,enzyme,GALNT6,may stand in for it,,
+e488564432,2,arrow,reaction,can run,,right,MAR01353
+e488564432,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+e488564432,4,arrow,reaction,can run,,left,MAR01353
+e488564432,5,box,protein of this gene,GALNT2,this gene's enzyme,,
+e495c64074,0,item,link,is a look-alike of,,right,
+e495c64074,1,box,compound,GDP-mannose,which the enzyme acts on,,
+e495c64074,2,arrow,reaction,,,right,MAR07269
+e495c64074,3,box,protein of this gene,ALG11,this gene's enzyme,,
+e495c64074,4,arrow,reaction,,,right,MAR07269
+e495c64074,5,box,compound,G10526,,,
+e5450f3a83,0,item,link,is a look-alike of,,left,
+e5450f3a83,1,box,compound,mannose-1-phosphate,,,
+e5450f3a83,2,arrow,reaction,,,right,MAR04320
+e5450f3a83,3,box,protein of this gene,FAM20B,this gene's enzyme,,
+e5450f3a83,4,arrow,reaction,,,right,MAR04320
+e5450f3a83,5,box,compound,"D-mannose-1,6-bisphosphate",which the enzyme makes,,
+e6d2eeae86,0,item,link,is a look-alike of,,right,
+e6d2eeae86,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+e6d2eeae86,2,arrow,reaction,,,right,MAR07209
+e6d2eeae86,3,box,protein of this gene,EXT2,this gene's enzyme,,
+e6d2eeae86,4,arrow,reaction,"EXT1, EXTL1, EXTL3",,right,MAR07209
+e6d2eeae86,5,box,compound,"heparan sulfate, precursor 3",,,
+e71f725bcb,0,item,blocks,blocks,,right,
+e71f725bcb,1,box,enzyme,AKR1B1,the enzyme the drug blocks,,
+e71f725bcb,2,arrow,reaction,,,left,MAR08766
+e71f725bcb,3,box,compound,galactose,,,
+e71f725bcb,4,arrow,reaction,,,right,MAR04130
+e71f725bcb,5,box,protein of this gene,GALK1,this gene's enzyme,,
+e72ffc1937,0,item,link,raises,,right,
+e72ffc1937,1,box,enzyme,CHST7,may stand in for it,,
+e72ffc1937,2,arrow,reaction,can run,,right,MAR04549
+e72ffc1937,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+e72ffc1937,4,arrow,reaction,can run,,left,MAR04549
+e72ffc1937,5,box,protein of this gene,HS2ST1,this gene's enzyme,,
+e75cd20d75,0,item,link,raises,,right,
+e75cd20d75,1,box,enzyme,B4GALT1,may stand in for it,,
+e75cd20d75,2,arrow,reaction,can run,,right,MAR00924
+e75cd20d75,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+e75cd20d75,4,arrow,reaction,can run,,left,MAR00924
+e75cd20d75,5,box,protein of this gene,B3GLCT,this gene's enzyme,,
+e7db73372a,0,item,link,raises,,right,
+e7db73372a,1,box,enzyme,GAL3ST4,may stand in for it,,
+e7db73372a,2,arrow,reaction,can run,,right,MAR04549
+e7db73372a,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+e7db73372a,4,arrow,reaction,can run,,left,MAR04549
+e7db73372a,5,box,protein of this gene,NDST1,this gene's enzyme,,
+e839e890cd,0,item,blocks,blocks,,right,
+e839e890cd,1,box,enzyme,AKR1B1,the enzyme the drug blocks,,
+e839e890cd,2,arrow,reaction,,,left,MAR08766
+e839e890cd,3,box,compound,galactose,,,
+e839e890cd,4,arrow,reaction,,,right,MAR20033
+e839e890cd,5,box,protein of this gene,GALM,this gene's enzyme,,
+e8a80e98b5,0,item,link,is a look-alike of,,right,
+e8a80e98b5,1,box,compound,3-ureidopropionate,which the enzyme acts on,,
+e8a80e98b5,2,arrow,reaction,,,right,MAR09459
+e8a80e98b5,3,box,protein of this gene,SLC26A2,this gene's enzyme,,
+e8a80e98b5,4,arrow,reaction,"CFTR, GABRB1, GLRA1 and 97 more",,right,MAR09459
+e8a80e98b5,5,box,compound,chloride,,,
+ea385fe0b4,0,item,link,raises,,right,
+ea385fe0b4,1,box,enzyme,PLOD3,may stand in for it,,
+ea385fe0b4,2,arrow,reaction,can run,,right,MAR06984
+ea385fe0b4,3,box,reaction,UDP-alpha-D-galactose:procollagen-5-hydroxy-L-lysine D-galactosyltransferase,a reaction of the model,,
+ea385fe0b4,4,arrow,reaction,can run,,left,MAR06984
+ea385fe0b4,5,box,protein of this gene,COLGALT1,this gene's enzyme,,
+eb945e0efb,0,item,link,raises,,right,
+eb945e0efb,1,box,enzyme,SULT1B1,may stand in for it,,
+eb945e0efb,2,arrow,reaction,can run,,right,MAR04549
+eb945e0efb,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+eb945e0efb,4,arrow,reaction,can run,,left,MAR04549
+eb945e0efb,5,box,protein of this gene,NDST1,this gene's enzyme,,
+eba9e0d276,0,item,link,raises,,right,
+eba9e0d276,1,box,enzyme,B4GALT6,may stand in for it,,
+eba9e0d276,2,arrow,reaction,can run,,right,MAR00924
+eba9e0d276,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+eba9e0d276,4,arrow,reaction,can run,,left,MAR00924
+eba9e0d276,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+ebe4b3ffce,0,item,link,raises,,right,
+ebe4b3ffce,1,box,enzyme,SLC39A4,may stand in for it,,
+ebe4b3ffce,2,arrow,reaction,can run,,right,MAR05989
+ebe4b3ffce,3,box,reaction,transport of zinc (cytosol to extracellular),a reaction of the model,,
+ebe4b3ffce,4,arrow,reaction,can run,,left,MAR05989
+ebe4b3ffce,5,box,protein of this gene,SLC39A8,this gene's enzyme,,
+ec9899608e,0,item,link,is a look-alike of,,left,
+ec9899608e,1,box,compound,dolichol,,,
+ec9899608e,2,arrow,reaction,,,right,MAR07263
+ec9899608e,3,box,protein of this gene,DOLK,this gene's enzyme,,
+ec9899608e,4,arrow,reaction,,,right,MAR07263
+ec9899608e,5,box,compound,CDP,which the enzyme makes,,
+ecf5cb894f,0,item,link,is a look-alike of,,right,
+ecf5cb894f,1,box,compound,mannose-6-phosphate,which the enzyme acts on,,
+ecf5cb894f,2,arrow,reaction,,,right,MAR08371
+ecf5cb894f,3,box,protein of this gene,NANS,this gene's enzyme,,
+ecf5cb894f,4,arrow,reaction,,,right,MAR08371
+ecf5cb894f,5,box,compound,3-deoxy-D-glycero-D-galacto-2-nonulosonic acid-9-phosphate,,,
+ecf696b8c8,0,item,link,is a look-alike of,,right,
+ecf696b8c8,1,box,compound,GDP-mannose,which the enzyme acts on,,
+ecf696b8c8,2,arrow,reaction,,,right,MAR07267
+ecf696b8c8,3,box,protein of this gene,ALG2,this gene's enzyme,,
+ecf696b8c8,4,arrow,reaction,,,right,MAR07267
+ecf696b8c8,5,box,compound,alpha-D-mannosyl-beta-D-mannosyl-diacetylchitobiosyldiphosphodolichol,,,
+ede1a2c83a,0,item,link,raises,,right,
+ede1a2c83a,1,box,compound,UDP-N-acetylglucosamine,the sugar donor,,
+ede1a2c83a,2,arrow,reaction,,,right,MAR07264
+ede1a2c83a,3,box,protein of this gene,DPAGT1,uses it,,
+ee5a8bbf89,0,item,link,raises,,right,
+ee5a8bbf89,1,box,enzyme,SLC13A1,may stand in for it,,
+ee5a8bbf89,2,arrow,reaction,can run,,right,MAR01913
+ee5a8bbf89,3,box,reaction,transport of sulfate (cytosol to extracellular),a reaction of the model,,
+ee5a8bbf89,4,arrow,reaction,can run,,left,MAR01913
+ee5a8bbf89,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+ee9c6be5ef,0,item,link,raises,,right,
+ee9c6be5ef,1,box,enzyme,EDEM3,may stand in for it,,
+ee9c6be5ef,2,arrow,reaction,can run,,right,MAR07293
+ee9c6be5ef,3,box,reaction,"mannosyl-oligosaccharide 1,2-alpha-mannosidase",a reaction of the model,,
+ee9c6be5ef,4,arrow,reaction,can run,,left,MAR07293
+ee9c6be5ef,5,box,protein of this gene,MAN1B1,this gene's enzyme,,
+eeed18540d,0,item,link,is a look-alike of,,right,
+eeed18540d,1,box,compound,aspartate,which the enzyme acts on,,
+eeed18540d,2,arrow,reaction,,,right,MAR04050
+eeed18540d,3,box,protein of this gene,CAD,this gene's enzyme,,
+eeed18540d,4,arrow,reaction,,,right,MAR04050
+eeed18540d,5,box,compound,carbamoyl-phosphate,,,
+f08b94ab66,0,item,link,raises,,right,
+f08b94ab66,1,box,enzyme,GALNT10,may stand in for it,,
+f08b94ab66,2,arrow,reaction,can run,,right,MAR01353
+f08b94ab66,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+f08b94ab66,4,arrow,reaction,can run,,left,MAR01353
+f08b94ab66,5,box,protein of this gene,GALNT14,this gene's enzyme,,
+f10495e460,0,item,link,raises,,right,
+f10495e460,1,box,enzyme,MAN2B2,may stand in for it,,
+f10495e460,2,arrow,reaction,can run,,right,MAR07428
+f10495e460,3,box,reaction,alpha-mannosidase ((alpha-D-mannosyl)2-beta-D-mannosyl-N-acetylglucosamine),a reaction of the model,,
+f10495e460,4,arrow,reaction,can run,,left,MAR07428
+f10495e460,5,box,protein of this gene,MAN2C1,this gene's enzyme,,
+f1bc21b81c,0,item,link,is a look-alike of,,left,
+f1bc21b81c,1,box,compound,(alpha-D-mannosyl)2-beta-D-mannosyl-N-acetylglucosamine,,,
+f1bc21b81c,2,arrow,reaction,"MAN2B1, MAN2C1",,right,MAR07428
+f1bc21b81c,3,box,protein of this gene,MAN2B2,this gene's enzyme,,
+f1bc21b81c,4,arrow,reaction,,,right,MAR07428
+f1bc21b81c,5,box,compound,mannose,which the enzyme makes,,
+f26ae14b67,0,item,link,is a look-alike of,,left,
+f26ae14b67,1,box,compound,(alpha-D-Glucosyl)2-(alpha-D-mannosyl)8-beta-D-mannosyl-diacetylchitobiosyl-L-asparagine (protein),,,
+f26ae14b67,2,arrow,reaction,PRKCSH,,right,MAR07287
+f26ae14b67,3,box,protein of this gene,GANAB,this gene's enzyme,,
+f26ae14b67,4,arrow,reaction,,,right,MAR07287
+f26ae14b67,5,box,compound,glucose,which the enzyme makes,,
+f3157b1b8c,0,item,link,raises,,right,
+f3157b1b8c,1,box,enzyme,SLC39A10,may stand in for it,,
+f3157b1b8c,2,arrow,reaction,can run,,right,MAR05989
+f3157b1b8c,3,box,reaction,transport of zinc (cytosol to extracellular),a reaction of the model,,
+f3157b1b8c,4,arrow,reaction,can run,,left,MAR05989
+f3157b1b8c,5,box,protein of this gene,SLC39A8,this gene's enzyme,,
+f3388540ab,0,item,link,is a look-alike of,,left,
+f3388540ab,1,box,compound,"PAPS + heparan sulfate, precursor 9",,,
+f3388540ab,2,arrow,reaction,"NDST2, NDST3, NDST4",,right,MAR07216
+f3388540ab,3,box,protein of this gene,NDST1,this gene's enzyme,,
+f3388540ab,4,arrow,reaction,,,right,MAR07216
+f3388540ab,5,box,compound,PAP,which the enzyme makes,,
+f4cbbcb9b3,0,item,link,raises,,right,
+f4cbbcb9b3,1,box,enzyme,SLC39A6,may stand in for it,,
+f4cbbcb9b3,2,arrow,reaction,can run,,right,MAR05989
+f4cbbcb9b3,3,box,reaction,transport of zinc (cytosol to extracellular),a reaction of the model,,
+f4cbbcb9b3,4,arrow,reaction,can run,,left,MAR05989
+f4cbbcb9b3,5,box,protein of this gene,SLC39A8,this gene's enzyme,,
+f53a0f059d,0,item,link,raises,,right,
+f53a0f059d,1,box,enzyme,B3GALT1,may stand in for it,,
+f53a0f059d,2,arrow,reaction,can run,,right,MAR00924
+f53a0f059d,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+f53a0f059d,4,arrow,reaction,can run,,left,MAR00924
+f53a0f059d,5,box,protein of this gene,B4GALT7,this gene's enzyme,,
+f57993c5d5,0,item,link,raises,,right,
+f57993c5d5,1,box,enzyme,HS2ST1,may stand in for it,,
+f57993c5d5,2,arrow,reaction,can run,,right,MAR04549
+f57993c5d5,3,box,reaction,6-hydroxymelatonin-sulfate → 6-hydroxymelatonin + sulfite,a reaction of the model,,
+f57993c5d5,4,arrow,reaction,can run,,left,MAR04549
+f57993c5d5,5,box,protein of this gene,NDST1,this gene's enzyme,,
+f696972367,0,item,link,raises,,right,
+f696972367,1,box,enzyme,B3GALT1,may stand in for it,,
+f696972367,2,arrow,reaction,can run,,right,MAR00924
+f696972367,3,box,reaction,D-galactosyl-N-acylsphingosine + UDP-galactose → digalactosylceramide,a reaction of the model,,
+f696972367,4,arrow,reaction,can run,,left,MAR00924
+f696972367,5,box,protein of this gene,B4GALT1,this gene's enzyme,,
+f745835710,0,item,link,raises,,right,
+f745835710,1,box,enzyme,SLC26A6,may stand in for it,,
+f745835710,2,arrow,reaction,can run,,right,MAR01913
+f745835710,3,box,reaction,transport of sulfate (cytosol to extracellular),a reaction of the model,,
+f745835710,4,arrow,reaction,can run,,left,MAR01913
+f745835710,5,box,protein of this gene,SLC26A2,this gene's enzyme,,
+f84558b15a,0,item,link,is a look-alike of,,right,
+f84558b15a,1,box,compound,UDP-glucose,which the enzyme acts on,,
+f84558b15a,2,arrow,reaction,,,right,MCX_B3GLCT
+f84558b15a,3,box,protein of this gene,B3GLCT,this gene's enzyme,,
+f84558b15a,4,arrow,reaction,,,right,MCX_B3GLCT
+f84558b15a,5,box,compound,"Glc-b1,3-Fuc-O-[TSR]",,,
+f863b2dfde,0,item,link,raises,,right,
+f863b2dfde,1,box,enzyme,GLS2,may stand in for it,,
+f863b2dfde,2,arrow,reaction,can run,,right,MAR09802
+f863b2dfde,3,box,reaction,glutamine → glutamate,a reaction of the model,,
+f863b2dfde,4,arrow,reaction,can run,,left,MAR09802
+f863b2dfde,5,box,protein of this gene,CAD,this gene's enzyme,,
+f97f33f338,0,item,link,is a look-alike of,,right,
+f97f33f338,1,box,compound,UDP-N-acetylglucosamine,which the enzyme acts on,,
+f97f33f338,2,arrow,reaction,,,right,MCX_OGT
+f97f33f338,3,box,protein of this gene,OGT,this gene's enzyme,,
+f97f33f338,4,arrow,reaction,,,right,MCX_OGT
+f97f33f338,5,box,compound,3-O-(N-acetyl-beta-D-glucosaminyl)-L-seryl-[protein] (nucleocytoplasmic),,,
+f99137fa74,0,item,link,raises,,right,
+f99137fa74,1,box,enzyme,GALNT12,may stand in for it,,
+f99137fa74,2,arrow,reaction,can run,,right,MAR01353
+f99137fa74,3,box,reaction,"Galnac Transferase, Golgi Apparatus",a reaction of the model,,
+f99137fa74,4,arrow,reaction,can run,,left,MAR01353
+f99137fa74,5,box,protein of this gene,GALNT3,this gene's enzyme,,
+fbc0ac6033,0,item,link,is a look-alike of,,right,
+fbc0ac6033,1,box,compound,galactose,which the enzyme acts on,,
+fbc0ac6033,2,arrow,reaction,,,right,MAR04130
+fbc0ac6033,3,box,protein of this gene,GALK1,this gene's enzyme,,
+fbc0ac6033,4,arrow,reaction,,,right,MAR04130
+fbc0ac6033,5,box,compound,alpha-D-galactose-1-phosphate,,,
+fcac076303,0,item,link,is a look-alike of,,right,
+fcac076303,1,box,compound,methylmalonate,which the enzyme acts on,,
+fcac076303,2,arrow,reaction,,,right,MAR10364
+fcac076303,3,box,protein of this gene,SLC26A2,this gene's enzyme,,
+fcac076303,4,arrow,reaction,"SLC13A1, SLC26A1, SLC26A11 and 2 more",,right,MAR10364
+fcac076303,5,box,compound,sulfate,,,
+fe7a5d1081,0,item,link,is a look-alike of,,right,
+fe7a5d1081,1,box,compound,adenylylselenate,which the enzyme acts on,,
+fe7a5d1081,2,arrow,reaction,,,right,MAR07129
+fe7a5d1081,3,box,protein of this gene,PAPSS2,this gene's enzyme,,
+fe7a5d1081,4,arrow,reaction,PAPSS1,,right,MAR07129
+fe7a5d1081,5,box,compound,3-phosphoadenylylselenate,,,
+ffcba325fc,0,item,link,raises,,right,
+ffcba325fc,1,box,enzyme,SLC26A3,may stand in for it,,
+ffcba325fc,2,arrow,reaction,can run,,right,MAR07902
+ffcba325fc,3,box,reaction,transport of oxalate (cytosol to extracellular),a reaction of the model,,
+ffcba325fc,4,arrow,reaction,can run,,left,MAR07902
+ffcba325fc,5,box,protein of this gene,SLC26A2,this gene's enzyme,,

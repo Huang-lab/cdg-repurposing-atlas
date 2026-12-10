@@ -26,7 +26,7 @@ import pytest
 from rp8 import paths
 from rp8.benchmark import report_card
 from rp8.pages import deck, diagrams, explorer, figures, parts, render, shell, slides, verdict
-from rp8.tables import build as tables
+from rp8.tables import build as tables, trail, trail_graph, trail_map, trail_sources
 
 PAGES = ("index.html", "benchmark.html", "explorer.html", "deck.html")
 STATIC = ("index.html", "benchmark.html", "deck.html")     # the gene browser is drawn by its own script from the data it carries, and is read through that data
@@ -564,6 +564,193 @@ def test_the_gene_browser_puts_every_reason_back_exactly_as_the_table_has_it(bui
 
 
 @needs_the_pages
+def test_the_gene_browser_puts_every_step_of_every_trail_back_as_the_table_has_it(built):
+    """Where a lead comes from is carried as numbers into lists of strings that are said once. Putting the steps back must give the rows of the table, for every lead the page carries.
+
+    What the page leaves out is the identifier of a record that has no page of its own (the table has it), and any identifier that the plain words would say otherwise.
+    """
+    data = data_of(built["explorer.html"])
+    pools, words = data["trail"], data["words"]
+    put_back = lambda ids: "".join(words[i] for i in ids)  # noqa: E731
+    has_a_page = {source.name for source in trail_sources.SOURCES.values() if source.has_a_page_for_each_record}
+    steps_of: dict[tuple, dict[int, list[dict]]] = {}
+    for row in tables.read_rows("lead_trails"):
+        steps_of.setdefault((row["gene"], row["track"], row["item"]), {}).setdefault(int(row["reason"]), []).append(row)
+    carried_in_all = sum(len(found["main"]) + sum(len(shown) for _, shown, _ in found["expl"]) for gene in data["genes"].values() for found in gene["t"].values())
+    leads = steps = left_out = said_twice = 0
+    for track, name in (("drug", "approved_drug_leads"), ("nutrient", "nutrient_leads")):
+        by_gene: dict[str, list[dict]] = {}
+        for row in tables.read_rows(name):
+            if row["what_this_is"] == "lead":
+                by_gene.setdefault(row["gene"], []).append(row)
+        for gene, mine in by_gene.items():
+            carried = data["genes"][gene]["t"][track]
+            pairs = list(zip(carried["main"], [row for row in mine if row["section"] == tables.MAIN]))
+            for method, shown, _ in carried["expl"]:
+                pairs += list(zip(shown, [row for row in mine if row["section"] == tables.EXPLORATORY and row["method"] == method and row["shown_first"] == "yes"]))
+            for lead, row in pairs:
+                expected = steps_of[(gene, track, row["item"])]
+                assert [reason[0] for reason in lead["tr"]] == [expected[number][0]["method"] for number in sorted(expected)], f"{gene}: the reasons of {row['name']}"
+                assert all(reason[0] in {method["key"] for method in data["methods"]} for reason in lead["tr"]), f"{gene}: a reason of {row['name']} names a method the page does not know, which would blank the gene's page"
+                leads += 1
+                for (_, found, *_), number in zip(lead["tr"], sorted(expected)):
+                    assert len(found) == len(expected[number]), f"{gene}: the steps of {row['name']}"
+                    for step, theirs in zip(found, expected[number]):
+                        branch, source, start, says, end, record, address, note = step
+                        own, unlinked = theirs["is_a"] == trail.THE_METHODS_OWN, theirs["is_a"] == trail.AN_UNLINKED_RECORD
+                        assert branch == int(theirs["branch"])
+                        assert [pools["s"][start], pools["s"][says], pools["s"][end]] == [parts.plainly(theirs[key]) for key in ("from", "says", "to")], f"{gene}: {row['name']}"
+                        assert (source == 0) == own and (source < 0) == unlinked and (address == 0) == (own or unlinked)
+                        if not (own or unlinked):
+                            assert pools["src"][source - 1] == theirs["source"] and pools["adr"][address - 1] == theirs["address"]
+                        shown_record = (theirs["is_a"] == trail.A_RECORD and theirs["source"] in has_a_page and parts.plainly(theirs["record"]) == theirs["record"] and not explorer.A_CODE_NO_READER_READS.search(theirs["record"])
+                                        and theirs["record"] not in (theirs["from"], theirs["to"]))
+                        said_twice += 0 if own or theirs["record"] not in (theirs["from"], theirs["to"]) else 1
+                        assert not (shown_record and pools["s"][record - 1] in (pools["s"][start], pools["s"][end])), f"{gene}: a record that repeats the words of its step, in {row['name']}"
+                        assert (pools["s"][record - 1] == theirs["record"]) if shown_record else record == 0, f"{gene}: the record of a step of {row['name']}"
+                        left_out += 0 if shown_record or own or unlinked else 1
+                        assert put_back(note) == parts.plainly(theirs["note"]), f"{gene}: the note of a step of {row['name']}"
+                        steps += 1
+    assert leads == carried_in_all > 1_000 and steps > 10_000, "the check ran over every lead the page carries"
+    assert left_out > 0, "some records are left out of the page, and the table holds them"
+    assert said_twice > 1_000, "the clinical features are cited by their names in the table, and the page does not say a name twice"
+
+
+@needs_the_pages
+def test_the_trail_the_gene_browser_carries_says_nothing_a_reader_would_have_to_translate(built):
+    """The names of things in a step (a medicine, a protein, a disease) are the sources' own words, so a name such as complement C3 is not a code of the score; everything else is held to the rules of the page."""
+    data = data_of(built["explorer.html"])
+    said = list(strings_of(data["trail"], frozenset({"adr"})))      # an address is what a link opens and is never printed, and the code of a clinical feature is in the ones that open its page
+    assert len(said) > 10_000
+    assert broken_rules_in(said, leave_out=("a score code",)) == []
+    assert data["trail"]["heading"] == parts.TRAIL_HEADING and data["trail"]["legend"] == parts.TRAIL_LEGEND
+    assert set(data["trail"]["src"]) <= {source.name for source in trail_sources.SOURCES.values()}
+    assert all(re.fullmatch(r"https://[A-Za-z0-9./:#!?&=%_@-]+", address) for address in data["trail"]["adr"])
+    assert len(data["trail"]["src"]) == len(set(data["trail"]["src"])) and len(data["trail"]["s"]) == len(set(data["trail"]["s"])), "each string is carried once"
+    for text in (data["trail"]["links"], data["trail"]["links_heading"]):
+        assert "a possible connection" in data["trail"]["links"] and text.strip() == text
+
+
+@needs_the_pages
+def test_a_lead_that_has_possible_links_in_the_graph_says_they_are_not_what_the_model_used_and_has_no_code_beside_them(built):
+    data = data_of(built["explorer.html"])
+    assert "not what the model used" in data["trail"]["links"]
+    with_links = 0
+    for gene in data["genes"].values():
+        for found in gene["t"].values():
+            for lead in found["main"] + [lead for _, shown, _ in found["expl"] for lead in shown]:
+                for method, steps, *_ in lead["tr"]:
+                    on_a_branch = [step for step in steps if step[0] > 0]
+                    with_links += bool(on_a_branch)
+                    assert not on_a_branch or method == "matrix", "only a reason of MATRIX has possible links beside it"
+                    assert all(step[5] == 0 for step in on_a_branch), "the page names the source of a record of the graph and links to the graph, and does not print a pair of identifiers"
+    assert with_links > 500
+
+
+def leads_with_their_rows(data: dict):
+    """Every lead the gene browser carries, beside the row of the table it was made from: (gene, list, lead, row)."""
+    for track, name in (("drug", "approved_drug_leads"), ("nutrient", "nutrient_leads")):
+        by_gene: dict[str, list[dict]] = {}
+        for row in tables.read_rows(name):
+            if row["what_this_is"] == "lead":
+                by_gene.setdefault(row["gene"], []).append(row)
+        for gene, mine in by_gene.items():
+            carried = data["genes"][gene]["t"][track]
+            pairs = list(zip(carried["main"], [row for row in mine if row["section"] == tables.MAIN]))
+            for method, shown, _ in carried["expl"]:
+                pairs += list(zip(shown, [row for row in mine if row["section"] == tables.EXPLORATORY and row["method"] == method and row["shown_first"] == "yes"]))
+            for lead, row in pairs:
+                yield gene, track, lead, row
+
+
+@needs_the_pages
+def test_the_picture_of_the_possible_links_can_be_drawn_from_the_steps_exactly_as_the_page_reads_them(built):
+    """The picture is made from the steps of a link: a link of one or two steps, the drug at one end of the first, and the second joined to the first at the box between them. A word is on every arrow."""
+    data = data_of(built["explorer.html"])
+    pools = data["trail"]
+    said = lambda index: pools["s"][index]  # noqa: E731
+    assert set(pools["short"].values()) == set(trail_graph.PICTURE_SAYS.values()) and pools["warn"] in pools["short"]
+    assert all(2 <= len(short) <= 26 for short in pools["short"].values()), "a word on an arrow is short, or it does not fit between two boxes"
+    assert pools["columns"] == list(trail_graph.PICTURE_COLUMNS) and len(pools["columns"]) == 3
+    drawn = arrows = 0
+    for _, _, lead, _ in leads_with_their_rows(data):
+        for _, steps, *_ in lead["tr"]:
+            chains: dict[int, list[list]] = {}
+            for step in steps:
+                if step[0] > 0:
+                    chains.setdefault(step[0], []).append(step)
+            drawn += bool(chains)
+            for chain in chains.values():
+                assert len(chain) in (1, 2), f"{lead['n']}: a link has one step or two"
+                first = {said(chain[0][2]), said(chain[0][4])}
+                assert lead["n"] in first, f"{lead['n']}: the drug is at one end of the first step"
+                if len(chain) == 2:
+                    middle = first - {lead["n"]}
+                    assert len(middle) == 1 and middle <= {said(chain[1][2]), said(chain[1][4])}, f"{lead['n']}: the second step starts from the box the first one reaches"
+                for step in chain:
+                    assert said(step[3]) in pools["short"], f"{lead['n']}: no short word for {said(step[3])!r}"
+                    arrows += 1
+    assert drawn > 500 and arrows > 1_000
+
+
+@needs_the_pages
+def test_every_map_of_the_chemistry_the_page_carries_draws_what_the_table_of_maps_says_and_every_reason_points_at_its_own(built):
+    """A map is carried once, as numbers into the list of strings, and a reason that walks through the metabolic model points at its map by its place in the list. Putting a map back must give the rows of the table,
+    and the map a reason points at must be the map that the table names on its steps."""
+    data = data_of(built["explorer.html"])
+    pools = data["trail"]
+    said = lambda index: pools["s"][index]  # noqa: E731
+    rows: dict[str, list[dict]] = {}
+    for row in tables.read_rows("metabolic_maps"):
+        rows.setdefault(row["map"], []).append(row)
+    drawn = {name: trail_map.Map.from_rows(found) for name, found in rows.items()}
+
+    def as_carried(picture: trail_map.Map) -> list:
+        plain = parts.plainly
+        return [0 if picture.side == trail_map.LEFT else 1, [explorer.ARROW_CLASS[picture.joins.kind], plain(picture.joins.text)],
+                [[explorer.BOX_CLASS[box.kind], plain(box.text), plain(box.note) if box.note else None] for box in picture.boxes],
+                [[explorer.ARROW_CLASS[arrow.kind], plain(arrow.text), 0 if arrow.points == trail_map.RIGHT else 1] for arrow in picture.arrows]]
+
+    def put_back(carried: list) -> list:
+        side, joins, boxes, arrows = carried
+        return [side, [said(joins[0]), said(joins[1])], [[said(kind), said(name), said(note) if note >= 0 else None] for kind, name, note in boxes], [[said(kind), said(words), direction] for kind, words, direction in arrows]]
+
+    assert len(pools["maps"]) == len(drawn) > 100 and [put_back(carried) for carried in pools["maps"]] == [as_carried(drawn[name]) for name in sorted(drawn)], "the maps are carried in the order of their names, as the table has them"
+    assert pools["chem"] == {"heading": trail_map.HEADING, "about": trail_map.ABOUT, "stopped": trail_map.STOPPED_WORDS, "records": trail_map.RECORDS_HEADING, "label": trail_map.LABEL, "item": trail_map.THE_ITEM}
+    named = {(row["gene"], row["track"], row["item"], int(row["reason"])): row["map"] for row in tables.read_rows("lead_trails")}
+    pointed = reasons = 0
+    for gene, track, lead, row in leads_with_their_rows(data):
+        for number, reason in enumerate(lead["tr"], 1):
+            expected = named[(gene, track, row["item"], number)]
+            reasons += 1
+            assert (len(reason) == 3) == bool(expected), f"{gene}: the reason {number} of {row['name']} points at a map exactly where the table names one"
+            if expected:
+                pointed += 1
+                assert put_back(pools["maps"][reason[2]]) == as_carried(drawn[expected]), f"{gene}: the map of the reason {number} of {row['name']}"
+    assert reasons > 8_000 and pointed > 1_000, "the check ran over every lead the page carries, and a good many of them walk through the model"
+    assert all(len(carried[2]) >= 2 and len(carried[3]) == len(carried[2]) - 1 for carried in pools["maps"]), "a lane has an arrow between every two of its boxes"
+
+
+@needs_the_pages
+def test_a_medicine_can_be_looked_up_by_its_name_and_by_its_chembl_record_when_it_has_one_and_a_nutrient_is_not_offered_the_look_up(built):
+    data = data_of(built["explorer.html"])
+    lookup = data["lookup"]
+    assert lookup["heading"] == parts.LOOKUP_HEADING and lookup["note"] == parts.LOOKUP_NOTE and lookup["links"] == [list(pair) for pair in parts.LOOKUP_LINKS]
+    assert "advice for a patient" in lookup["note"]
+    for label, address in lookup["links"]:
+        assert address.startswith("https://") and set(re.findall(r"\{(\w+)\}", address)) in ({"name"}, {"id"}), address
+        assert label.strip() == label and 3 <= len(label) <= 40
+    assert [set(re.findall(r"\{(\w+)\}", address)) for _, address in lookup["links"]].count({"id"}) == 1, "one link is by the ChEMBL record and the rest are by name"
+    with_a_record = without = 0
+    for _, track, lead, row in leads_with_their_rows(data):
+        asked = re.match(r"CHEMBL([0-9]+)(?:::|$)", row["item"]) if track == "drug" else None
+        assert lead.get("i") == (int(asked.group(1)) if asked else None), f"{row['name']}: the ChEMBL number of {row['item']}"
+        with_a_record += bool(asked)
+        without += track == "drug" and not asked
+    assert with_a_record > 1_000 and without > 0, "most medicines have a ChEMBL record and a few are named by a code of the lists' own"
+
+
+@needs_the_pages
 def test_what_the_gene_browser_says_of_a_kind_of_lead_is_what_the_card_says(built, card):
     data = data_of(built["explorer.html"])
     by_name = {kind["kind"]: (method["method"], kind) for method in card["cards"] for kind in method["kinds_of_lead"]}
@@ -610,6 +797,37 @@ def test_the_start_page_and_the_report_say_non_commercial_research_use_only_and_
         text = flat_text(built[name]).lower()
         assert "non-commercial research use only" in text, name
         assert "clinical recommendation" in text or "medical advice" in text, name
+
+
+CREDIT_LINK = '<a href="http://precisionomics.org/" target="_blank" rel="noopener noreferrer">http://precisionomics.org/</a>'
+
+
+def test_the_credit_names_the_developer_and_the_address_exactly_as_the_author_gave_them():
+    assert shell.CREDIT_NAME == "Kuan-lin Huang"
+    assert shell.CREDIT_ADDRESS == "http://precisionomics.org/"
+    assert shell.credit() == f"Developed by Kuan-lin Huang at {CREDIT_LINK}"
+
+
+@needs_the_pages
+@pytest.mark.parametrize("name", ("index.html", "benchmark.html", "explorer.html"))
+def test_a_reading_page_ends_with_who_developed_it_in_the_footer_and_nothing_visible_follows(built, name):
+    page = built[name]
+    footer = re.search(r'<footer class="foot">(.*?)</footer>(.*)', page, re.S)
+    assert footer, f"{name} has no footer"
+    inside, after = footer.groups()
+    assert page.count(CREDIT_LINK) == 1, f"{name} must carry the credit once"
+    assert re.search(r'<span class="credit">Developed by Kuan-lin Huang at ' + re.escape(CREDIT_LINK) + r"</span>\s*$", inside), f"{name}: the credit is not the last line of the footer"
+    # What follows the footer is the data and the scripts, which a reader never sees.
+    assert not re.search(r"<(?:p|div|span|a|h[1-6]|li|footer)\b", re.sub(r"<script\b.*?</script>", "", after, flags=re.S)), f"{name}: something visible follows the footer"
+
+
+@needs_the_pages
+def test_the_slides_name_the_developer_on_the_cover_and_on_the_slide_that_closes_the_story_and_on_no_other(built):
+    page = built["deck.html"]
+    assert page.count(CREDIT_LINK) == 2
+    holders = [slide_id for slide_id, _, markup in slides.build_slides(render._facts()).slides if CREDIT_LINK in markup]
+    assert holders == ["cover", "at-the-bench"]
+    assert "Developed by Kuan-lin Huang at http://precisionomics.org/" in flat_text(page)
 
 
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------

@@ -1,0 +1,85 @@
+{
+ "about": "the short links in the Every Cure knowledge graph between a drug that MATRIX puts first for a disease that a CDG gene causes and that disease or the gene; a link is a possible connection and not the reasoning of the model",
+ "asked": {
+  "diseases_with_a_node": 294,
+  "drugs": 586,
+  "drugs_with_a_node": 585,
+  "genes": 198,
+  "genes_with_a_node": 198,
+  "of_a_drug_and_a_disease_with_a_node": 3974,
+  "of_a_drug_and_a_gene_with_a_node": 4289,
+  "proposed_pairs_of_a_drug_and_a_disease": 3974,
+  "proposed_pairs_of_a_drug_and_a_gene": 4289
+ },
+ "graph": {
+  "curated_edges_at_a_drug_a_disease_or_a_gene": 2952536,
+  "edges": 77170363
+ },
+ "links_written": 4418,
+ "parameters": {
+  "first_ten": 10,
+  "first_thirty": 30,
+  "first_twentieth": 0.05,
+  "kept_per_shape": 3,
+  "most_edges_of_a_node": 5000,
+  "not_curated": [
+   "infores:diseases",
+   "infores:faers",
+   "infores:semmeddb",
+   "infores:sider",
+   "infores:text-mining-provider-targeted"
+  ],
+  "text_mining_agent": "text_mining_agent"
+ },
+ "shapes": {
+  "acts_on_gene": {
+   "other_pairs": 102766,
+   "other_with_a_link": 453,
+   "proposed_pairs": 4289,
+   "proposed_with_a_link": 27,
+   "target": "gene"
+  },
+  "contraindicated": {
+   "other_pairs": 168016,
+   "other_with_a_link": 182,
+   "proposed_pairs": 3974,
+   "proposed_with_a_link": 8,
+   "target": "disease"
+  },
+  "feature": {
+   "other_pairs": 168016,
+   "other_with_a_link": 5029,
+   "proposed_pairs": 3974,
+   "proposed_with_a_link": 387,
+   "target": "disease"
+  },
+  "protein_disease": {
+   "other_pairs": 168016,
+   "other_with_a_link": 8856,
+   "proposed_pairs": 3974,
+   "proposed_with_a_link": 371,
+   "target": "disease"
+  },
+  "protein_gene": {
+   "other_pairs": 102766,
+   "other_with_a_link": 33624,
+   "proposed_pairs": 4289,
+   "proposed_with_a_link": 1634,
+   "target": "gene"
+  },
+  "related_disease": {
+   "other_pairs": 168016,
+   "other_with_a_link": 564,
+   "proposed_pairs": 3974,
+   "proposed_with_a_link": 95,
+   "target": "disease"
+  },
+  "treats": {
+   "other_pairs": 168016,
+   "other_with_a_link": 103,
+   "proposed_pairs": 3974,
+   "proposed_with_a_link": 19,
+   "target": "disease"
+  }
+ }
+}

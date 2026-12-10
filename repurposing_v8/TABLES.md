@@ -120,6 +120,57 @@ The same for each kind of lead of each method, with the figure that is counted f
 | `lowered_by_the_register` | how many leads of this kind a rule lowered; they are still counted |
 | `section` | main list where the order fixed from the development list names the kind, and exploratory where it does not: a kind is exploratory when its range there included chance, it had too few leads, or its method cannot be tested |
 
+## `lead_trails`
+
+The reason of every lead, taken apart into the steps it rests on.
+A step is either a record that somebody made, with the source it comes from, the identifier the source gives it and an address that opens it, or a step the method took itself, which no source holds.
+A lead that several methods proposed has one reason for each.
+A lead of the MATRIX method also has the short links that the Every Cure knowledge graph holds between the drug and the disease or the gene, as branches of their own: each is a possible connection and not what the model used.
+
+45,001 rows, in 4 files: `lead_trails_part_1_of_4.csv`, `lead_trails_part_2_of_4.csv`, `lead_trails_part_3_of_4.csv`, `lead_trails_part_4_of_4.csv`.
+
+| Column | What it holds |
+| --- | --- |
+| `gene` | the gene, by its approved symbol |
+| `track` | which of the two lists of candidates it is about: drug for approved medicines, nutrient for nutrients and supplements |
+| `name` | what the lead is called in the catalogue this package uses |
+| `item` | the key of the lead, which is how a step finds its row in the table of leads |
+| `method` | the method whose reason this step belongs to |
+| `kind_of_lead` | that method's own grade for the lead, as in the table of leads |
+| `reason` | which reason of the lead the step belongs to, numbered from 1 in the order the sentence of the lead gives them: the most direct first |
+| `map` | the name of a map of the chemistry, a short digest of what it draws: a step names the map that draws the reason it belongs to, and the table of maps holds its pieces; empty where the reason does not walk through the metabolic model |
+| `branch` | 0 for the steps of the reasoning, one after the other; 1 and up for each possible connection that goes beside them, each a chain of its own and none of them a step the model took |
+| `step` | where the step sits in its chain, numbered from 1 |
+| `is_a` | whether the step is a record that a source holds and an address opens, a record that was kept with no address to open, or the method's own step, which no source holds |
+| `from` | what the step starts from, as a reader would name it |
+| `says` | what the record says of the two, in words |
+| `to` | what the step ends at |
+| `source` | who recorded it, and for a record of the Every Cure knowledge graph, which source of the graph recorded it; empty for the method's own step |
+| `record` | the identifier the source gives the record, as the source writes it; empty for the method's own step |
+| `address` | where the record can be opened, or the page of the resource where the source has no page for one record; empty for the method's own step |
+| `note` | what a reader needs beside the step: how the record was made, how many papers it cites, a score, and for the first link of a kind in the graph how often that kind of link exists |
+
+## `metabolic_maps`
+
+The maps of the chemistry that the leads of the methods that read the metabolic model are drawn from, each once, however many leads share it.
+A map is one lane of boxes and arrows, read from the first row to the last: the way the lead's own item joins the lane, and then each box and each arrow between two boxes, from the left.
+A box is a compound, an enzyme, a reaction, or the protein of the gene, which every map has.
+An arrow is a reaction of the model, with the genes that can run it, or a link that the method states and that no reaction records.
+Every reaction on an arrow is a record of Human-GEM that a step of the reason also cites.
+
+2,676 rows, in the file `metabolic_maps.csv`.
+
+| Column | What it holds |
+| --- | --- |
+| `map` | the name of a map of the chemistry, a short digest of what it draws: a step names the map that draws the reason it belongs to, and the table of maps holds its pieces; empty where the reason does not walk through the metabolic model |
+| `order` | where the piece sits in the map: the way the lead's own item joins comes first, then the boxes and the arrows between them from the left |
+| `piece` | what the piece is: the way the lead's own item joins the lane, a box, or an arrow between two boxes |
+| `kind` | for a box, a compound, an enzyme, a reaction or the protein of the gene; for an arrow, a reaction, a reaction that the model cannot run without the gene, a drug that blocks an enzyme, or a link that no reaction records |
+| `text` | the name in a box, the genes that can run the reaction on an arrow (the first few, and how many more), or the words of a link |
+| `note` | what a box is, in a few words, under its name; empty where there is nothing to add |
+| `points` | the way an arrow goes: right, from the box on the left to the box on the right, or left; for the way the item joins, the way it goes from the item into the lane |
+| `record` | for an arrow that is a reaction, the identifier that Human-GEM gives the reaction; empty for every other piece |
+
 ## `method_report_card`
 
 What each method, every method together and the comparison list of the treatments other diseases use did, one row for each family of lists and each track.

@@ -1,0 +1,41 @@
+{
+ "about": "The files of this folder are read-only data, made once from the Every Cure knowledge graph by `scripts/fetch_v8_trail.py`; they are not inputs of the methods and not outputs of the run.",
+ "files": [
+  {
+   "path": "matrix_graph_links.csv.gz",
+   "bytes": 97029,
+   "sha256": "e645ff2e5b53ed99d87d6afc9046f93cdf5821cb6cb7c4a9820aab40e917a192",
+   "role": "the short links in the Every Cure knowledge graph between a drug that MATRIX puts first for a disease that a CDG gene causes and that disease or the gene; a link is a possible connection and not the reasoning of the model",
+   "made_by": "scripts/fetch_v8_trail.py",
+   "origin": {
+    "release": "Every Cure KG v0.15.0 + ARPA 5.5 proteomics edges",
+    "licence": "Creative Commons Attribution 4.0 International for the integration, curation and harmonisation by Every Cure; the licences of the sources it joins stay in force for their own content (https://docs.dev.everycure.org/releases/attribution/)",
+    "retrieved": "2026-12-09",
+    "datasets": {
+     "kg-edges": "2b773bee6ff3eb4b030d4181b37922e3a4ea2fd3",
+     "kg-nodes": "0e1033929e56555b20c0e40b5d02fbb2ab567740",
+     "drug-list": "dc75f85084baf6f014bb8242cacf14e2b301715d"
+    },
+    "pins_sha256": "9b77461c43fac6c747b2b585c5c402b15c10b182823346312609260ebcb2820a"
+   }
+  },
+  {
+   "path": "matrix_graph_summary.json",
+   "bytes": 2160,
+   "sha256": "17603c26202435a669383c38125316b37f8d536c9ee8bece276e3eb88902f152",
+   "role": "how many of the pairs that MATRIX puts first have a link of each kind, and how many of the other pairs of the same drugs and diseases do, with the parameters",
+   "made_by": "scripts/fetch_v8_trail.py",
+   "origin": {
+    "release": "Every Cure KG v0.15.0 + ARPA 5.5 proteomics edges",
+    "licence": "Creative Commons Attribution 4.0 International for the integration, curation and harmonisation by Every Cure; the licences of the sources it joins stay in force for their own content (https://docs.dev.everycure.org/releases/attribution/)",
+    "retrieved": "2026-12-09",
+    "datasets": {
+     "kg-edges": "2b773bee6ff3eb4b030d4181b37922e3a4ea2fd3",
+     "kg-nodes": "0e1033929e56555b20c0e40b5d02fbb2ab567740",
+     "drug-list": "dc75f85084baf6f014bb8242cacf14e2b301715d"
+    },
+    "pins_sha256": "9b77461c43fac6c747b2b585c5c402b15c10b182823346312609260ebcb2820a"
+   }
+  }
+ ]
+}

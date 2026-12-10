@@ -101,6 +101,16 @@ def _credited_record(manifest: dict, name: str) -> dict:
     return fullest
 
 
+def _the_graph_behind_the_trails() -> dict:
+    """Where the possible links of the matrix trails come from, as the record of the folder `trail/` says: one release, one licence, one day, for every file that holds them."""
+    manifest = _read(paths.PACKAGE / "trail" / "TRAIL_MANIFEST.json")
+    origins = {json.dumps(record["origin"], sort_keys=True) for record in manifest["files"]}
+    if len(origins) != 1:
+        raise ValueError("the files of trail/ do not come from one release under one licence, so a page cannot say which it shows")
+    origin = manifest["files"][0]["origin"]
+    return {"release": origin["release"], "licence": origin["licence"], "retrieved": origin["retrieved"], "source": "Every Cure knowledge graph"}
+
+
 def credits() -> dict:
     """What this release uses of the work of others, and the words each licence asks to be shown beside it. Every release and every licence is the one the manifest of the inputs records."""
     manifest = _read(paths.INPUTS_MANIFEST)
@@ -117,6 +127,7 @@ def credits() -> dict:
         "release": release, "address": HPO_ADDRESS, "citation": HPO_CITATION, "licence_page": HPO_LICENCE,
         "statement": f"This product uses the Human Phenotype Ontology (release {release}). Find out more at {HPO_ADDRESS}",
     })
+    out["every_cure_graph"] = _the_graph_behind_the_trails()
     # The resources the methods read that an earlier version fetched: named, and given a release only where the manifest records a version number. Nothing is said of their terms here, which each publishes itself.
     names: dict[str, str] = {}
     for record in manifest["files"]:

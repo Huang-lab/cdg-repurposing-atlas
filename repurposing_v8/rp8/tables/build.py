@@ -32,6 +32,7 @@ import pandas as pd
 from .. import io, library, nominate, order, paths, rules
 from ..benchmark import estimators, report_card
 from ..universe import cdg_genes
+from . import trail, trail_map
 
 # What a reader sees at a glance, before opening the full table. These govern what is seen first and never what exists.
 MOST_SHOWN_IN_THE_MAIN_LIST = 12
@@ -43,7 +44,7 @@ NO_LEAD = "no lead of this kind was shown for a test gene"
 NO_SOURCE = "no source was kept for this record"
 NOT_APPLICABLE = "not applicable"
 
-TABLES = ("approved_drug_leads", "nutrient_leads", "other_published_records", "removed_candidates", "tried_or_avoid", "gene_summary", "evidence_sources", "rule_register", "method_report_card", "kinds_of_lead")
+TABLES = ("approved_drug_leads", "nutrient_leads", "other_published_records", "removed_candidates", "tried_or_avoid", "gene_summary", "evidence_sources", "rule_register", "method_report_card", "kinds_of_lead", "lead_trails", "metabolic_maps")
 TRACKS = (library.DRUG, library.NUTRIENT)
 LEAD_COLUMNS = (
     "gene", "rank", "section", "name", "item", "what_this_is", "method", "kind_of_lead", "why", "records", "quote", "lowered_because", "shown_with", "shown_first", "also_proposed_by",
@@ -227,6 +228,19 @@ def removed_row(gene: str, nomination) -> dict:
     }
 
 
+def trails_for(gene: str, track: str, made: list[dict], shown: list, reasons: dict) -> list[dict]:
+    """The steps behind every lead that is a row of one gene's table on one track, in the order of the rows: what each reason of the lead rests on, record by record.
+
+    A lead that was left out of the rows because its item is already a published record of the gene has no row and so no trail, and every lead that has a row has one: a lead that cannot be traced stops the build.
+    """
+    by_item = {nomination.candidate.item: nomination for nomination in shown if nomination.candidate.track == track}
+    out: list[dict] = []
+    for row in made:
+        if row["what_this_is"] == "lead":
+            out.extend(trail.rows_of(by_item[row["item"]], reasons[(gene, track, row["item"])]))
+    return out
+
+
 def build_gene_tables() -> dict:
     report = _report()
     kinds = {kind["kind"]: {**kind, "overlaps": {track: bool(report_card.overlap_on(card, kind["headline"][track]["counted_on"], track)) for track in TRACKS}}
@@ -237,16 +251,20 @@ def build_gene_tables() -> dict:
     catalogue = {row["gene"]: row for row in csv.DictReader(open(paths.CDG_CATALOG / "gene_catalog.csv", newline="", encoding="utf-8"))}
 
     rows: dict[str, list[dict]] = {library.DRUG: [], library.NUTRIENT: []}
-    summary_rows, removed_rows, other = [], [], []
+    summary_rows, removed_rows, other, trail_rows = [], [], [], []
+    pictures: dict[str, trail_map.Map] = {}
     for gene in cdg_genes():
         found = nominate.nominate(gene)
         shown = [n for n in found if n.shown]
+        reasons = trail.reasons_of(gene, found)
+        pictures.update({reason.picture.name: reason.picture for found_reasons in reasons.values() for reason in found_reasons if reason.picture})
         counts = {}
         published, outside_published = place_records(helps.get(gene, []))
         symptoms, outside_symptoms = place_records(eases.get(gene, []))
         for track in TRACKS:
             made, counts[track] = rows_for(gene, track, published[track], symptoms[track], shown, kinds, statuses, used)
             rows[track].extend(made)
+            trail_rows.extend(trails_for(gene, track, made, shown, reasons))
         other.extend(other_rows(gene, outside_published, outside_symptoms))
         removed_rows.extend(removed_row(gene, n) for n in found if not n.shown)
 
@@ -264,7 +282,9 @@ def build_gene_tables() -> dict:
             "has_anything": "yes" if (helps.get(gene) or eases.get(gene) or counts[library.DRUG]["leads"] or counts[library.NUTRIENT]["leads"]) else "no",
         })
 
-    return {"drug": rows[library.DRUG], "nutrient": rows[library.NUTRIENT], "other": other, "summary": summary_rows, "removed": removed_rows}
+    drawn = sorted({row["map"] for row in trail_rows if row["map"]})
+    maps = [row for name in drawn for row in pictures[name].rows()]
+    return {"drug": rows[library.DRUG], "nutrient": rows[library.NUTRIENT], "other": other, "summary": summary_rows, "removed": removed_rows, "trails": trail_rows, "maps": maps}
 
 
 def build_safeguards() -> list[dict]:
@@ -376,6 +396,8 @@ def run() -> dict:
         "approved_drug_leads": write_in_parts("approved_drug_leads", pd.DataFrame(tables["drug"], columns=list(LEAD_COLUMNS))),
         "nutrient_leads": write_in_parts("nutrient_leads", pd.DataFrame(tables["nutrient"], columns=list(LEAD_COLUMNS))),
         "removed_candidates": write_in_parts("removed_candidates", pd.DataFrame(tables["removed"])),
+        "lead_trails": write_in_parts("lead_trails", pd.DataFrame(tables["trails"], columns=list(trail.COLUMNS))),
+        "metabolic_maps": write_in_parts("metabolic_maps", pd.DataFrame(tables["maps"], columns=list(trail_map.COLUMNS)), by="map"),
     }
     io.write_csv(folder / "other_published_records.csv", pd.DataFrame(tables["other"], columns=list(OTHER_COLUMNS)))
     io.write_csv(folder / "gene_summary.csv", pd.DataFrame(tables["summary"]))
@@ -387,7 +409,12 @@ def run() -> dict:
     io.write_csv(folder / "kinds_of_lead.csv", kinds)
 
     rows = tables["drug"] + tables["nutrient"]
+    leads = {(row["gene"], track, row["item"]) for track, found in (("drug", tables["drug"]), ("nutrient", tables["nutrient"])) for row in found if row["what_this_is"] == "lead"}
+    traced = {(row["gene"], row["track"], row["item"]) for row in tables["trails"]}
+    if leads != traced:
+        raise trail.CannotTrace(f"{len(leads - traced)} leads of the tables have no trail and {len(traced - leads)} trails belong to no lead")
     return {
+        "leads_with_a_trail": len(traced), "trail_steps": len(tables["trails"]), "maps": len({row["map"] for row in tables["maps"]}),
         "genes": len(tables["summary"]),
         "genes_with_anything": sum(1 for row in tables["summary"] if row["has_anything"] == "yes"),
         "drug_rows": len(tables["drug"]), "nutrient_rows": len(tables["nutrient"]), "other_published_records": len(tables["other"]), "removed_rows": len(tables["removed"]),
