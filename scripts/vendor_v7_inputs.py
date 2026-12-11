@@ -9,6 +9,9 @@ usage, from the repository root:
     python3 -I scripts/vendor_v7_inputs.py            copy every file and write inputs/INPUTS_MANIFEST.json
     python3 -I scripts/vendor_v7_inputs.py --check    write nothing; exit 1 when a copy differs from the file it came from
 
+It needs versions 3 to 6, which were removed from the working tree on 10 Dec 2026 and are kept in the history of the repository.
+Where they are not present it writes nothing and exits 2; ARCHIVES.md says how to open them from the history at commit 05c2acf, and the script runs there as it always did.
+
 Every copy is byte for byte the file it came from, and the manifest records the hash of both, so `repurposing_v7/tests/test_v7_inputs.py` can prove the copy is faithful whenever the
 archives are present, and can check the copies against the manifest when they are not.
 One input is not a copy: `cdg_catalog/gene_catalog.csv` is derived here from three archived tables, and the manifest says how, so it can be made again and compared.
@@ -211,6 +214,12 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--check", action="store_true", help="write nothing; report what differs and exit 1")
     args = ap.parse_args(argv)
+
+    absent = [source for source, _target, _role, _upstream in FILES if not source.is_file()] + ([] if ATLAS_JSON.is_file() else [ATLAS_JSON])
+    if absent:
+        print(f"{len(absent)} of the archived files this script reads are not in the working tree, for example {absent[0].relative_to(REPO)}.", file=sys.stderr)
+        print("Versions 3 to 6 were removed on 10 Dec 2026 and are kept in the history of the repository; ARCHIVES.md says how to open them at commit 05c2acf.", file=sys.stderr)
+        return 2
 
     commit = release_commit()
     listed = entries(commit)

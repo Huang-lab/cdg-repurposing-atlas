@@ -214,7 +214,7 @@ dag*.dot
 
 # ---- This repository ----
 # The earlier stages of the work (reports, zip bundles, TxGNN fits) stay on the author's disk and are not part of the repository;
-# nothing in repurposing_v3/ or standalone_reports/ needs them (archive/README.md says what each folder holds).
+# nothing in a package or in standalone_reports/ needs them (archive/README.md says what each folder holds).
 # Three small files of the TxGNN stage are the exception: version 8's tests hold what its README says about that model to them, so a checkout has to have them (ARCHIVES.md says which and why).
 # `/archive/**` with the folders put back is used and not `/archive/`, because git cannot re-include a file whose parent folder is excluded.
 # To keep another file of it, add one line below and say why in ARCHIVES.md; a test of version 8 holds these three to being tracked.
@@ -223,15 +223,6 @@ dag*.dot
 !/archive/3_stage4_txgnn_and_model_extension_2026-11-17/cdg_txgnn_fresh_access_v2.json
 !/archive/3_stage4_txgnn_and_model_extension_2026-11-17/txgnn_cdg_complete_fit_v1/report_txgnn_cdg_complete_fit_v1.md
 !/archive/3_stage4_txgnn_and_model_extension_2026-11-17/txgnn_cdg_complete_fit_v1/evaluation/heldout_macro_metrics.csv
-# Local virtual environments of the atlas builders (requirements.lock.txt rebuilds them).
+# Local virtual environments of the packages (each package's requirements.lock.txt rebuilds its own).
 # Written without a trailing slash, so an environment that is a symbolic link to another one is ignored too.
-/repurposing_v3/atlas/.venv
-/repurposing_v4/.venv
-/repurposing_v5/.venv
-/repurposing_v6/.venv
-/repurposing_v7/.venv
-/repurposing_v8/.venv
-# Files of the package that the lab default above would ignore but that are kept on purpose and listed in repurposing_v3/MANIFEST.sha256:
-# the structures of the docking benchmark (*.pdb) and the one stored output of an online check of the target matcher (*.out).
-!/repurposing_v3/**/*.pdb
-!/repurposing_v3/methods/targets_v2/tests/online_check_batched_equals_single.out
+/repurposing_v*/.venv

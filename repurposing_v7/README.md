@@ -75,7 +75,8 @@ public/         exactly what is served, once the pages are built
 tests/          the checks
 ```
 
-`scripts/vendor_v7_inputs.py`, at the root of the repository, is the one piece of code that touches both an archived package and this one; it is what put `inputs/` there, and `--check` proves each copy is still the file it came from.
+`scripts/vendor_v7_inputs.py`, at the root of the repository, is the one piece of code that touches both an earlier package and this one; it is what put `inputs/` there, and its `--check` proves each copy is still the file it came from.
+That check needs versions 3 to 5, which were removed from the working tree on 10 Dec 2026, so it runs where they are, and `ARCHIVES.md` at the root of the repository says how.
 
 ## Earlier versions
 

@@ -11,10 +11,13 @@ Add no agent as co-author unless the person who asked for the change says so.
 
 ## What is here
 
-`repurposing_v6/` is an archive now (version 6, released on 2 Dec 2026): two-track approved-human-drug and clean-supplementable-nutrient lists across all 198 CDG genes, combining verified CDG clinical and laboratory evidence (Tier E), structured S1 to S4 safety grades, a 68-pair tried-or-avoid safeguard table, and bug-fixed metabolic, chaperone, suppressor, backup-isoenzyme and nutrient/donor-loading engines.
-Read `repurposing_v6/README.md`, `repurposing_v6/METHODS.md` and `repurposing_v6/benchmark/PROTOCOL_V6.md` before changing anything in version 6.
+[`JOURNEY.md`](JOURNEY.md) tells the whole story of the work, from the first stages to version 8: what each version built, how each was tested, what came of it, what went wrong, and why each decision was made.
+Keep it true: when a version is added, a result is corrected or something is removed, add a dated entry to it.
 `repurposing_v7/` is an archive now (version 7, released on 7 Dec 2026): five methods that grade a candidate instead of dropping it, one benchmark scored once, and the four pages and seven tables that the site served.
+It is the one earlier version kept in the working tree, because the inputs of version 8 were copied from its inputs and the provenance tests of version 8 read its files.
 Read `repurposing_v7/README.md`, `repurposing_v7/PROTOCOL.md` and `repurposing_v7/KNOWN_DEFECTS.md` before changing anything in version 7.
+Versions 3, 4, 5 and 6, and `site_v6/`, which kept the public site as it stood for version 6, were removed from the working tree on 10 Dec 2026, so that the repository holds what is used and not what was left behind.
+All of them are in the history of the repository: commit `05c2acf` holds every one of them, and `JOURNEY.md` says what each one was and how to get it back.
 `repurposing_v8/` is the latest version: it stands on its own, reading nothing outside its own folder, and `repurposing_v8/README.md` says what it is for and how to run it.
 `repurposing_v8/PROTOCOL.md` says how it was tested and was written before it was tested; `repurposing_v8/KNOWN_DEFECTS.md` says what limits the result.
 Read all three before changing anything in version 8.
@@ -25,14 +28,12 @@ What version 7 did not hold is fetched once by `scripts/fetch_v8_inputs.py`, whi
 `repurposing_v8/trail/` holds the short links of the Every Cure knowledge graph that the page shows beside the leads of MATRIX: `scripts/fetch_v8_trail.py` reads the 2.8 GB graph once, from the commits pinned in `scripts/v8_trail_pins.json`, and writes the two files and `TRAIL_MANIFEST.json`; nothing is fetched while the package runs, and `--check` says whether the files are the ones recorded.
 `scripts/check_txgnn_access.py` records, in `scripts/v8_txgnn_access.json`, whether a trained TxGNN model can be had, which is why that earlier method was not brought back (`repurposing_v8/README.md` says what was found).
 The site serves version 8 because `site/latest.json` names `repurposing_v8/public`.
-`repurposing_v7/`, `repurposing_v6/`, `repurposing_v5/`, `repurposing_v4/` and `repurposing_v3/` are archives, and so is `site_v6/`, which keeps the public site as it stood for version 6.
-[`ARCHIVES.md`](ARCHIVES.md) is the one place that describes every archive and the rules that keep it reproducible, and it holds the command that rebuilds each one.
+[`ARCHIVES.md`](ARCHIVES.md) is the one place that describes the archive that is kept, where the others went and how to get them back, and the rules that keep an archive reproducible, and it holds the command that rebuilds version 7.
 Read it before touching anything in an archive: an archive stays frozen, and any change to one is a documented correction recorded in that package's `KNOWN_DEFECTS.md`.
 `standalone_reports/` is what is served, and everything in it is public once deployed.
 Nothing is built or edited there: `site/latest.json` names one folder of finished pages, `python3 -I site/publish.py` copies that folder in, and `site/tests/test_site.py` checks what is served and how `vercel.json` serves it.
-`.vercelignore` keeps a deploy from the command line to `standalone_reports/` and `vercel.json`, because the rest of the repository is earlier versions that no page needs, and `site/tests/test_site.py` checks that too.
-The pages of version 6 are built by `site_v6/build_site.py` into `site_v6/served/`, from `site_v6/templates/` and the per-version facts files (`repurposing_v4/atlas_v4/site_facts_v4.json`, `repurposing_v5/atlas_v5/site_facts_v5.json` and `repurposing_v6/atlas_v6/site_facts_v6.json`).
-Every figure of those pages is a placeholder filled from a facts file, so no number is typed into a template.
+`.vercelignore` keeps a deploy from the command line to `standalone_reports/` and `vercel.json`, because the rest of the repository is the packages that make the pages and their inputs, which no page needs, and `site/tests/test_site.py` checks that too.
+`site/earlier_addresses.json` lists every file and every short address that an earlier version of the site served, and `site/tests/test_site.py` holds each one to still leading somewhere, so that no link anybody kept dies when a version is removed; add to the list, never take from it.
 Public pages are written in plain English for readers who are not data scientists: no file names, column names or score codes in visible text, and every headline number states what limits it.
 The work is for non-commercial research use only: keep that statement on the landing page, in the footer of every explorer and in the README.
 
@@ -45,7 +46,7 @@ The work is for non-commercial research use only: keep that statement on the lan
 - A block that has been opened is used, not blind: say so wherever its result is shown, and read it only from the modules the package's paths module permits.
 - No citation is written from memory: every identifier in a public table comes from a record verified by script.
 - `python -I` ignores `PYTHONHASHSEED`, so every set iteration in an engine or builder is sorted deterministically; tests run engines and builders under two hash seeds without `-I`.
-- A work folder (`CDG_V6_WORK`, default `~/.cache/cdg_v6_work`) stays outside the repository for caches and Chrome screenshots, keeping every tracked file under 5 MB.
+- A work folder (`CDG_V8_WORK`, default `~/.cache/cdg_v8_work`) stays outside the repository for caches and Chrome screenshots, keeping every tracked file under 5 MB.
 - No record names the work folder, or any other place on the machine that built it, by its path: the writers of version 8 refuse to write one, because a freeze can name a file that holds one and then it cannot be corrected.
 - Run `python3 scripts/update_manifest.py` whenever a non-frozen file in a package is updated, so every `MANIFEST.sha256` stays exact.
 - No line-ending conversion is allowed (`.gitattributes`).
@@ -55,7 +56,6 @@ The work is for non-commercial research use only: keep that statement on the lan
 Everything, from the repository root:
 
 ```sh
-python3 -I scripts/vendor_v7_inputs.py --check
 python3 -I scripts/vendor_v8_inputs.py --check
 python3 -I scripts/fetch_v8_inputs.py structures --check
 python3 -I scripts/fetch_v8_inputs.py rescue --check
@@ -69,8 +69,7 @@ repurposing_v8/.venv/bin/python scripts/recount_rates.py development
 repurposing_v8/.venv/bin/python scripts/recount_rates.py score
 repurposing_v8/.venv/bin/python scripts/recount_rates.py shown
 CDG_REQUIRE_ARCHIVES=1 repurposing_v8/.venv/bin/python -m pytest -q repurposing_v8/tests site/tests
-CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests
-repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests repurposing_v5/tests repurposing_v4/tests site_v6/tests
+repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests
 repurposing_v8/.venv/bin/python -I -m ruff check .
 python3 -I site/publish.py --check
 python3 scripts/update_manifest.py --check
@@ -83,8 +82,10 @@ Those three stages are run by name, by a person, and refuse a second time, becau
 
 `python3 -I site/publish.py` is the only thing that writes into `standalone_reports/`; it copies in the folder of finished pages that `site/latest.json` names, and `--check` writes nothing and reports any difference.
 The layout of the pages is checked in Chrome by hand, because a browser result depends on the machine: `node site/qa/check_pages.mjs`.
-The same check for the pages kept in `site_v6/` is `node site_v6/qa/check_site_pages.mjs`.
-[`ARCHIVES.md`](ARCHIVES.md) holds the command that rebuilds each archived version; rebuild one only for a documented correction.
+[`ARCHIVES.md`](ARCHIVES.md) holds the command that rebuilds the archived version; rebuild it only for a documented correction.
+
+The tests of version 7 are run without `CDG_REQUIRE_ARCHIVES=1`, because the two checks that compare an input of version 7 with the file it was copied from need versions 3 to 5, which are no longer in the working tree: without the flag those two skip and say so, and with it they fail.
+`ARCHIVES.md` says how to run them from the history, and `scripts/vendor_v7_inputs.py`, which made those copies, stays as the record of how and exits with 2 where the files are not present.
 
 ## Never commit
 

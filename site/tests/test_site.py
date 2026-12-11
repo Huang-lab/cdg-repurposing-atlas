@@ -4,11 +4,12 @@ Run from the repository root: python -I -m pytest -q site/tests
 
 This is the one place that knows what is published today.
 `site/latest.json` names the folder of finished pages that `site/publish.py` copies into `standalone_reports/`, and every test here reads that folder, never a version package.
-A version's own pages are checked by that version's tests; the pages of version 6 are checked by `site_v6/tests/test_site_v6.py`, which reads the copy kept in `site_v6/served/`.
+A version's own pages are checked by that version's tests; the pages of version 7 are kept in `repurposing_v7/public/` and checked by its tests.
+The pages of version 6 and of the versions before it were removed from the repository, and `site/earlier_addresses.json` keeps the addresses they answered (`JOURNEY.md` says where the pages went).
 
-Three of these tests carry on what tests of the archived packages used to ask of the live site, and say so where they do:
+Three of these tests carry on what the tests of earlier packages, since removed, used to ask of the live site, and say so where they do:
 `test_the_served_folder_is_the_folder_of_pages_that_latest_names` and `test_every_address_of_vercel_json_opens_a_file_that_is_served` carry on the route and configuration checks of
-`site_v6/tests/test_site_v6.py` and of `repurposing_v5/tests/test_v5_public_pages.py`, and `test_the_documents_at_the_root_describe_the_site_that_is_served` carries on what the tests of
+the tests of the site of version 6 and of version 5, and `test_the_documents_at_the_root_describe_the_site_that_is_served` carries on what the tests of
 versions 4 and 5 asked of `README.md` and `AGENTS.md`.
 """
 from __future__ import annotations
@@ -25,7 +26,7 @@ SITE_DIR = Path(__file__).resolve().parents[1]
 REPO = SITE_DIR.parent
 SERVED = REPO / "standalone_reports"
 EM_DASH = chr(0x2014)
-ROOT_DOCUMENTS = ("README.md", "AGENTS.md", "ARCHIVES.md")
+ROOT_DOCUMENTS = ("README.md", "AGENTS.md", "ARCHIVES.md", "JOURNEY.md")
 
 sys.path.insert(0, str(SITE_DIR))
 import publish  # noqa: E402
@@ -63,7 +64,7 @@ def test_vercel_serves_the_folder_that_is_published_and_asks_crawlers_to_stay_aw
 
 
 def test_a_deploy_from_the_command_line_uploads_the_served_folder_and_its_configuration_and_nothing_else():
-    """The repository is mostly earlier versions and their inputs, which no page needs, so a deploy that uploaded all of it would be slow and could be refused for its size.
+    """The repository is mostly the packages and their inputs, which no page needs, so a deploy that uploaded all of it would be slow and could be refused for its size.
 
     `git ls-files --ignored` is asked about every file the repository tracks. It reads the patterns the way git reads them, which is how the Vercel documentation says its own file is read ("works similarly to a
     .gitignore"), and the tool's own matcher is not run here: the first upload of a deploy says how many megabytes it sends, and that is about thirteen, where hundreds would mean the file was read differently.
@@ -95,18 +96,16 @@ def test_every_address_an_earlier_version_published_still_leads_somewhere():
     """A link somebody kept, or a bookmark, or a citation in a paper, must not become a dead end because a new version was published.
 
     Every file the site of version 6 served, and every short address it answered, is either served again under the same name or redirected to the page that replaces it.
+    The pages of that site are no longer in the repository, so what they answered is read from `site/earlier_addresses.json`, which was written from the folder they were kept in before it was removed.
     """
     served = {("/" + str(p.relative_to(SERVED))) for p in SERVED.rglob("*") if p.is_file()}
     answered = served | {r["source"] for r in vercel().get("rewrites", [])} | {r["source"] for r in vercel().get("redirects", [])}
-    old_site = REPO / "site_v6" / "served"
-    missing = []
-    for path in sorted(old_site.iterdir()):
-        if not path.is_file() or path.name in ("index.html", "robots.txt"):
-            continue
-        if "/" + path.name not in answered:
-            missing.append(path.name)
+    earlier = json.loads(read(SITE_DIR / "earlier_addresses.json"))
+    files, short = earlier["files_the_site_of_version_6_served"], earlier["short_addresses_that_were_published"]
+    assert len(files) >= 20 and len(short) >= 10, "the list of earlier addresses has been emptied, which would let any link die"
+    missing = [name for name in files if "/" + name not in answered]
     assert not missing, f"these files were served before and now lead nowhere: {missing}"
-    for address in ("/explorer", "/drugs", "/v6", "/v5", "/v4", "/deck", "/deck-v6", "/deck-v3", "/atlas", "/progression"):
+    for address in short:
         assert address in answered, f"{address} was published once and now leads nowhere"
 
 
@@ -124,7 +123,7 @@ def test_every_file_the_site_of_version_7_served_is_served_again_under_the_same_
 
 
 def test_the_documents_at_the_root_describe_the_site_that_is_served():
-    """What `repurposing_v4/tests/test_v4_review.py` and `repurposing_v5/tests/test_v5_public_pages.py` asked of the root documents, asked here where the live site is known."""
+    """What the review tests of versions 4 and 5 (since removed) asked of the root documents, asked here where the live site is known."""
     for name in ROOT_DOCUMENTS:
         text = read(REPO / name)
         assert EM_DASH not in text, f"{name} uses an em dash"
@@ -172,7 +171,7 @@ def test_every_sentence_with_a_figure_in_what_came_out_is_a_line_of_the_results_
 
 
 def test_the_documents_at_the_root_put_each_sentence_on_its_own_line():
-    """What `repurposing_v6/tests/test_v6_public_pages.py` asked of these two documents, asked here, where documents that describe the live site belong, and now of `ARCHIVES.md` as well."""
+    """What the public-pages test of version 6 (since removed) asked of the first two documents, asked here, where documents that describe the live site belong, and now of every root document."""
     for name in ROOT_DOCUMENTS:
         in_code = False
         for line in read(REPO / name).splitlines():
@@ -186,14 +185,7 @@ def test_the_documents_at_the_root_put_each_sentence_on_its_own_line():
             assert not re.search(r"[a-z)%][.!?] [A-Z](?:[a-z]| )", body), f"{name}: two sentences on one line: {line[:110]}"
 
 
-ARCHIVE_TEST_FOLDERS = (
-    Path("repurposing_v3") / "atlas" / "tests",
-    Path("repurposing_v4") / "tests",
-    Path("repurposing_v5") / "tests",
-    Path("repurposing_v6") / "tests",
-    Path("repurposing_v7") / "tests",
-    Path("site_v6") / "tests",
-)
+ARCHIVE_TEST_FOLDERS = (Path("repurposing_v7") / "tests",)
 READS = (".read_bytes()", ".read_text()", ".exists()", ".is_file()", ".iterdir()", ".glob(", "read(")
 
 

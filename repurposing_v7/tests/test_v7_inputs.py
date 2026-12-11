@@ -5,8 +5,8 @@ Two questions, asked separately on purpose.
 The first can be asked anywhere, with nothing but this package: does `inputs/` hold exactly what `inputs/INPUTS_MANIFEST.json` records?
 That is what makes the package portable, and it is the question `run.py inputs` asks before any stage runs.
 
-The second needs the archived packages: is each copy byte for byte the file it was copied from?
-Where the archives are present it is asked and must pass; where they are not it is skipped, unless `CDG_REQUIRE_ARCHIVES=1` says this is the whole repository, where a skipped check would hide a drifted copy.
+The second needs the archived packages, versions 3 to 6, which were removed from the working tree on 10 Dec 2026 and can be opened from the history (ARCHIVES.md): is each copy byte for byte the file it was copied from?
+Where the archives are present it is asked and must pass; where they are not it is skipped, unless `CDG_REQUIRE_ARCHIVES=1` says they must be there, so that a skipped check cannot hide a drifted copy.
 """
 from __future__ import annotations
 
@@ -26,7 +26,7 @@ FILES = MANIFEST["files"]
 ORIGINS_PRESENT = all((ARCHIVES / e["origin"]["path"]).is_file() for e in FILES if e["kind"] == "copied")
 needs_archives = pytest.mark.skipif(
     not REQUIRED and not ORIGINS_PRESENT,
-    reason="the files these copies came from are not here; set CDG_REQUIRE_ARCHIVES=1 in the whole repository to require this check",
+    reason="the files these copies came from are not in the working tree (versions 3 to 6 were removed on 10 Dec 2026; ARCHIVES.md says how to open them from the history, and with them present set CDG_REQUIRE_ARCHIVES=1 to require this check)",
 )
 
 

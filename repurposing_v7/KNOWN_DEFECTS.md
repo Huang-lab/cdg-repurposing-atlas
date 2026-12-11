@@ -273,3 +273,12 @@ Version 8 differs from this release in these two places and says so in its own p
    Nothing was measured of how that test would have come out without it, because the score is not taken again.
    Version 8 matches the eighteen drug items differently, and its protocol lists them.
    The other 131 matches are the same, and no drug is matched that was not.
+
+## Note added on 10 December 2026: the files that the check of the copies reads are no longer in the working tree
+
+This is a note, and not a change.
+No score, no rank, no figure, no table and no file named by the freeze record of this release changed, and nothing was scored again.
+Versions 3, 4, 5 and 6 and the site of version 6 were removed from the working tree of the repository on 10 December 2026, and every file of them is in the history of the repository.
+The check that each input of this release is still the file it was copied from (`python3 -I scripts/vendor_v7_inputs.py --check`, and the two tests of the inputs that read the same files) needs versions 3 to 5, so it cannot run in the working tree any more.
+Those two tests skip there, and say why, unless `CDG_REQUIRE_ARCHIVES=1` asks for them, which is what the whole repository did until this day and what it no longer does for this package.
+The check runs where the files are: `ARCHIVES.md` at the root of the repository says how to open the repository as it stood before the removal, and how to check from the history alone that each of the 49 inputs that this release copied still has the hash it recorded.

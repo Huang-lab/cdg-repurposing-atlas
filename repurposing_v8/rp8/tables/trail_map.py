@@ -62,8 +62,7 @@ RECORDS_HEADING = "The records behind the chemistry"
 LABEL = "A map of the chemistry that the steps under it write out in words"
 THE_ITEM = {"drug": "the drug", "nutrient": "the nutrient"}
 
-PIECES = ("item", "box", "arrow")
-COLUMNS = ("map", "order", "piece", "kind", "text", "note", "points", "record")
+COLUMNS =("map", "order", "piece", "kind", "text", "note", "points", "record")
 
 
 def plain(name: str) -> str:

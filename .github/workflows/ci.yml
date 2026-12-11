@@ -1,22 +1,15 @@
 name: CI
 
-# Hygiene runs on every push. The package job checks the v3 scorer tests, every v3 frozen-protocol hash and the v3 file manifest.
-# The v4 job checks the v4 tests (which include the hash check of the 31 files frozen before sealed block C was scored and of the sealed truth file), the v4 file manifest and the copies of the v4 explorer and tables in standalone_reports/.
-# The v5 job checks the v5 tests (the protocol, the order of the freeze and of block D, the engines, the tables and the public pages: the facts of the site, the served copies of the explorer and of the
-# five tables, the links, the plain words and the routes), that the facts of the site equal what the tables give, and the v5 file manifest.
-# The v7 job checks the tests of version 7, that every input is the file it was copied from, and its file manifest; the v7-standalone job copies repurposing_v7/ on its own
+# Hygiene runs on every push.
+# The v7 job checks the tests of version 7, the one earlier version that is kept, and its file manifest; the v7-standalone job copies repurposing_v7/ on its own
 # into an empty folder and runs its tests there, which is what proves the claim that the package reads nothing outside itself.
 # The v8 and v8-standalone jobs do the same for version 8, the latest version: its inputs are copied from those of version 7, its tests include running the carried methods again to show they write what version 7 wrote,
 # that the generated documents are what their builder gives now, and a recount of every displayed rate with a second implementation.
-# The v6 job checks the v6 tests (the scaffold and its read guards, the engines, the freeze record and the stack, and the public pages), that the 52 files frozen before the benchmark was scored still hash the same,
-# and the v6 file manifest.
-# The site_v6 job checks the site as it stood for version 6, which is kept whole in site_v6/ and is no longer served: that its two built pages equal their templates and the facts of versions 4, 5 and 6,
-# that site_v6/served/ holds exactly the files that were served, and that each of them is byte for byte the file its builder makes.
+# The v8 job also lints the whole repository with the pinned ruff and the settings of ruff.toml.
 # The site job checks the live site: that standalone_reports/ is the folder of finished pages that site/latest.json names, that every address of vercel.json opens a file that is served,
 # and that the documents at the root of the repository describe it.
-# The layout of the pages is checked in Chrome by hand (node repurposing_v5/atlas_v5/qa/check_pages_v5.mjs and node site_v6/qa/check_site_pages.mjs, see AGENTS.md), because a browser result depends on the machine.
-# The atlas job lints and tests the maintained code (the atlas and deck builder). The byte-identical rebuild of the atlas and of the v4 explorer is checked by hand
-# (repurposing_v3/README.md, Reproduce; repurposing_v4/README.md, Reproduce), because floating-point results of the pinned environment are only guaranteed on the machine that built them.
+# Versions 3 to 6 and the site of version 6 were removed from the working tree on 10 Dec 2026, and their jobs with them; JOURNEY.md says where they went and how to get them back.
+# The layout of the pages is checked in Chrome by hand (node site/qa/check_pages.mjs, see AGENTS.md), because a browser result depends on the machine.
 
 on:
   push:
@@ -42,109 +35,9 @@ jobs:
       - name: Secret-detection patterns
         run: bash tests/test_secret_patterns.sh
 
-  package:
-    name: Package (scorer tests, frozen hashes, manifest)
-    runs-on: ubuntu-latest
-    defaults:
-      run:
-        working-directory: repurposing_v3
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: repurposing_v3/benchmark/harness/requirements.lock.txt
-      - name: Install the pinned environment of the scorer
-        run: python -m pip install -r benchmark/harness/requirements.lock.txt
-      - name: Scorer tests
-        run: python -I -m pytest benchmark/harness/tests -q
-      - name: Frozen protocols
-        run: |
-          for m in methods/cofactors_v2 methods/accumulation_v2 methods/metabolic_v2 methods/targets_v2 methods/matrix_v2; do
-            python -I benchmark/harness/verify_freeze.py "$m"
-          done
-      - name: File manifest
-        run: sha256sum -c MANIFEST.sha256 --quiet
-
-  atlas:
-    name: Atlas (lint, tests)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: repurposing_v3/atlas/requirements.lock.txt
-      - name: Install the pinned environment of the atlas builder
-        run: python -m pip install --require-hashes -r repurposing_v3/atlas/requirements.lock.txt
-      - name: Lint
-        run: python -m pip install 'ruff==0.17.6' && ruff check .
-      - name: Tests
-        working-directory: repurposing_v3
-        run: python -I -m pytest -q atlas/tests
-
-  v4:
-    name: v4 package (tests, frozen hashes, manifest)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: repurposing_v4/requirements.lock.txt
-      - name: Install the pinned environment of v4
-        run: python -m pip install --require-hashes -r repurposing_v4/requirements.lock.txt
-      - name: v4 tests (frozen hashes, sealed truth, scorecard, explorer and tables)
-        run: python -I -m pytest -q repurposing_v4/tests
-      - name: v4 file manifest (every file listed, every hash equal)
-        run: python scripts/update_manifest.py --check --package repurposing_v4
-
-  v5:
-    name: v5 package (tests, manifest)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: repurposing_v5/requirements.lock.txt
-      - name: Install the pinned environment of v5
-        run: python -m pip install --require-hashes -r repurposing_v5/requirements.lock.txt
-      - name: v5 tests (protocol, freeze order, engines, tables, public pages)
-        run: python -I -m pytest -q repurposing_v5/tests
-      - name: The facts of the site pages equal what the tables give (run bash site_v6/scripts/copy_v5_pages.sh when this fails)
-        run: python -I repurposing_v5/atlas_v5/write_site_facts_v5.py --check
-      - name: v5 file manifest (every file listed, every hash equal)
-        run: python scripts/update_manifest.py --check --package repurposing_v5
-
-  v6:
-    name: v6 package (tests, frozen hashes, manifest)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: repurposing_v6/requirements.lock.txt
-      - name: Install the pinned environment of v6
-        run: python -m pip install --require-hashes -r repurposing_v6/requirements.lock.txt
-      - name: v6 tests (read guards, engines, freeze and stack, public pages)
-        run: python -I -m pytest -q repurposing_v6/tests
-      - name: The 52 files frozen before the benchmark was scored still hash the same
-        run: python -I repurposing_v6/benchmark/score_v6.py --verify
-      - name: v6 file manifest (every file listed, every hash equal)
-        run: python scripts/update_manifest.py --check --package repurposing_v6
-
   v7:
-    name: v7 package (tests, inputs, manifest)
+    name: v7 package (tests, manifest)
     runs-on: ubuntu-latest
-    env:
-      CDG_REQUIRE_ARCHIVES: "1"
     steps:
       - uses: actions/checkout@v7
       - uses: actions/setup-python@v7
@@ -154,8 +47,6 @@ jobs:
           cache-dependency-path: repurposing_v7/requirements.lock.txt
       - name: Install the pinned environment of v7
         run: python -m pip install --require-hashes -r repurposing_v7/requirements.lock.txt
-      - name: Every copied input is the file it came from
-        run: python3 -I scripts/vendor_v7_inputs.py --check
       - name: v7 tests (self-containment, write guards, inputs and their provenance)
         run: python -m pytest -q repurposing_v7/tests
       - name: v7 file manifest (every file listed, every hash equal)
@@ -186,7 +77,7 @@ jobs:
           python -m pytest -q repurposing_v7/tests
 
   v8:
-    name: v8 package (tests, inputs, manifest)
+    name: v8 package (tests, inputs, manifest, lint)
     runs-on: ubuntu-latest
     env:
       CDG_REQUIRE_ARCHIVES: "1"
@@ -199,6 +90,8 @@ jobs:
           cache-dependency-path: repurposing_v8/requirements.lock.txt
       - name: Install the pinned environment of v8
         run: python -m pip install --require-hashes -r repurposing_v8/requirements.lock.txt
+      - name: Lint (the whole repository, with the settings of ruff.toml)
+        run: python -m ruff check .
       - name: Every copied input is the file it came from
         run: python3 -I scripts/vendor_v8_inputs.py --check
       - name: Every fetched input is the file that was fetched (nothing is fetched here)
@@ -247,25 +140,6 @@ jobs:
           python -I repurposing_v8/run.py inputs
           python -m pytest -q repurposing_v8/tests
 
-  site_v6:
-    name: site of version 6 (build, files kept as served)
-    runs-on: ubuntu-latest
-    steps:
-      - uses: actions/checkout@v7
-      - uses: actions/setup-python@v7
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: repurposing_v4/requirements.lock.txt
-      - name: Install the pinned environment of v4 (pytest)
-        run: python -m pip install --require-hashes -r repurposing_v4/requirements.lock.txt
-      - name: The landing page and the progression page equal their templates and facts
-        run: python -I site_v6/build_site.py --check
-      - name: Tests of the site of version 6 (the files kept as served, the landing page and the progression page)
-        run: python -I -m pytest -q site_v6/tests
-      - name: site_v6 file manifest (every file listed, every hash equal)
-        run: python scripts/update_manifest.py --check --package site_v6
-
   site:
     name: live site (what is published, how it is served)
     runs-on: ubuntu-latest
@@ -275,9 +149,9 @@ jobs:
         with:
           python-version: "3.12"
           cache: pip
-          cache-dependency-path: repurposing_v4/requirements.lock.txt
-      - name: Install the pinned environment of v4 (pytest)
-        run: python -m pip install --require-hashes -r repurposing_v4/requirements.lock.txt
+          cache-dependency-path: repurposing_v8/requirements.lock.txt
+      - name: Install the pinned environment of v8 (pytest)
+        run: python -m pip install --require-hashes -r repurposing_v8/requirements.lock.txt
       - name: standalone_reports/ is the folder of pages that site/latest.json names
         run: python3 -I site/publish.py --check
       - name: Live site tests (served files, every address that was ever published, the documents at the root)
@@ -287,7 +161,7 @@ jobs:
     # One status check for branch protection: red when a job failed or was cancelled.
     name: CI OK
     if: always()
-    needs: [hygiene, package, v4, v5, v6, v7, v7-standalone, v8, v8-standalone, site_v6, site, atlas]
+    needs: [hygiene, v7, v7-standalone, v8, v8-standalone, site]
     runs-on: ubuntu-latest
     steps:
       - name: Check results

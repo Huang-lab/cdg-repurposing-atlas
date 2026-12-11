@@ -1,21 +1,20 @@
 #!/usr/bin/env python3
 """Rewrite MANIFEST.sha256 of a package (the sha256 of every file of the package, sorted by path), or verify it with --check.
 
-usage: python3 scripts/update_manifest.py [--check] [--package repurposing_v3|repurposing_v4|repurposing_v5|repurposing_v6|repurposing_v7|repurposing_v8|site_v6|all]
+usage: python3 scripts/update_manifest.py [--check] [--package repurposing_v7|repurposing_v8|all]
 
 The default is every package.
-Run it after any edit under repurposing_v3/, repurposing_v4/, repurposing_v5/, repurposing_v6/, repurposing_v7/, repurposing_v8/ or site_v6/; the freeze records that name a file's hash (repurposing_v3/benchmark/B_FREEZE.json,
-repurposing_v3/methods/*/PROTOCOL_FROZEN.json, repurposing_v3/shared/SEALED_HASHES.txt, repurposing_v4/benchmark/PROTOCOL_FROZEN_V4.json,
-repurposing_v4/shared/SEALED_C_HASHES.txt, repurposing_v5/benchmark/PROTOCOL_FROZEN_V5.json, repurposing_v5/shared/SEALED_D_HASHES.txt,
-repurposing_v6/benchmark/PROTOCOL_FROZEN_V6.json) are separate and are never rewritten by this script.
+Run it after any edit under repurposing_v7/ or repurposing_v8/; the freeze records that name a file's hash (repurposing_v7/outputs/benchmark/PROTOCOL_FROZEN.json and
+repurposing_v8/outputs/benchmark/PROTOCOL_FROZEN.json) are separate and are never rewritten by this script.
 Each manifest has one line per file, "<sha256>  <path relative to the package>", in the format that `sha256sum -c` reads.
+Versions 3 to 6 and the site of version 6 had a manifest too, until they were removed from the working tree (JOURNEY.md says where they went).
 """
 import hashlib
 import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-PACKAGES = ("repurposing_v3", "repurposing_v4", "repurposing_v5", "repurposing_v6", "repurposing_v7", "repurposing_v8", "site_v6")
+PACKAGES = ("repurposing_v7", "repurposing_v8")
 SKIP_DIRS = {"__pycache__", ".pytest_cache", ".ruff_cache", ".venv"}
 
 

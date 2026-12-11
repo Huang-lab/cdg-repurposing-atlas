@@ -1,12 +1,7 @@
-# Lint settings of the maintained code (repurposing_v3/atlas).
-# The method folders, the scorer and the truth builder are frozen and hash-checked, so they are not linted and not edited.
+# Lint settings of the repository (the packages of versions 7 and 8, the scripts and the site).
+# The local folder archive/ holds the reports and model fits of the earlier stages of the work and stays on the author's disk, so it is not linted.
 line-length = 400
 extend-exclude = [
-  "repurposing_v3/methods",
-  "repurposing_v3/benchmark",
-  "repurposing_v3/shared",
-  "repurposing_v3/truth_v2",
-  "repurposing_v3/litcheck",
   "archive",
 ]
 

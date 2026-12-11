@@ -1,28 +1,66 @@
 # The archives
 
-This file is the one place that describes the earlier versions of this work and the rules that keep them reproducible.
+This file describes the one earlier version of this work that is kept in the working tree, says where the others went and how to get them back, and gives the rules that keep an archive reproducible.
 The documents of the latest version describe that version alone, so nothing a reader of the latest version needs is here.
+[`JOURNEY.md`](JOURNEY.md) tells what every version built, tested and found.
 
-Every archive stays frozen.
-A change to an archive is only ever a documented correction, recorded in that package's `KNOWN_DEFECTS.md` under a dated heading, and it never changes a table, a rank, a score, a safety grade, a source check or a frozen file.
+The archive that is kept stays frozen.
+A change to it is only ever a documented correction, recorded in that package's `KNOWN_DEFECTS.md` under a dated heading, and it never changes a table, a rank, a score, a safety grade, a source check or a frozen file.
 
-## What each archive is
+## What each earlier version is
 
-| Package | Released | What it is |
-| --- | --- | --- |
-| `repurposing_v7/` | 7 Dec 2026 | Five methods that nominate and grade a candidate instead of dropping it, one benchmark scored once on four lists that had all been opened before, a registered test against a plain list of common treatments that did not pass on either track, and the four pages and seven tables that the site served. It reads nothing outside its own folder. |
-| `repurposing_v6/` | 2 Dec 2026 | Two-track approved-drug and clean-nutrient lists across all 198 CDG genes, with verified CDG clinical and laboratory evidence, structured S1 to S4 safety grades, a 68-pair tried-or-avoid table, and bug-fixed metabolic, chaperone, suppressor, backup-isoenzyme and nutrient engines. |
-| `repurposing_v5/` | 1 Dec 2026 | One conservative treatment list per gene and disease form, evidence first, a table of what was tried or must be avoided, and the one-shot blind test on Block D. |
-| `repurposing_v4/` | 28 to 30 Nov 2026 | The earlier approved-human-drug and clean-nutrient package, with its frozen protocol and its Block C scorecard. |
-| `repurposing_v3/` | Nov 2026 | The earlier nutrient, baseline and pathway-atlas package, with its frozen hashes and the shared inputs that later versions read. |
+| Package | Released | In the working tree | What it is |
+| --- | --- | --- | --- |
+| `repurposing_v7/` | 7 Dec 2026 | yes | Five methods that nominate and grade a candidate instead of dropping it, one benchmark scored once on four lists that had all been opened before, a registered test against a plain list of common treatments that did not pass on either track, and the four pages and seven tables that the site served. It reads nothing outside its own folder. |
+| `repurposing_v6/` | 2 Dec 2026 | no | Two-track approved-drug and clean-nutrient lists across all 198 CDG genes, with verified CDG clinical and laboratory evidence, structured S1 to S4 safety grades, a 68-pair tried-or-avoid table, and bug-fixed metabolic, chaperone, suppressor, backup-isoenzyme and nutrient engines. |
+| `repurposing_v5/` | 1 Dec 2026 | no | One conservative treatment list per gene and disease form, evidence first, a table of what was tried or must be avoided, and the one-shot blind test on Block D. |
+| `repurposing_v4/` | 28 to 30 Nov 2026 | no | The earlier approved-human-drug and clean-nutrient package, with its frozen protocol and its Block C scorecard. |
+| `repurposing_v3/` | Nov 2026 | no | The earlier nutrient, baseline and pathway-atlas package, with its frozen hashes, its truth sets and the shared inputs that later versions read. |
+| `site_v6/` | 2 Dec 2026 | no | The public site as it stood for version 6: the builder, the templates, the Chrome check, the tests, and every page and table exactly as it was served. |
 
+Version 7 is the one earlier version kept, because the inputs of version 8 were copied from its inputs, and `scripts/vendor_v8_inputs.py` and the provenance tests of version 8 check each copy against the file it came from.
+Removing it would retire those checks.
 `repurposing_v7/public/` keeps the four pages and the seven tables of version 7 as they were published.
 Each page is one file that needs no connection, so open `repurposing_v7/public/index.html` in a browser to read that site offline.
 Nothing in that folder is served any more.
 
-`site_v6/` keeps the public site as it stood for version 6: the builder, the templates, the Chrome check, the tests, and in `site_v6/served/` every page and table exactly as it was served.
-Open `site_v6/served/index.html` in a browser to read that site offline; `site_v6/served/CDG_progression.html` beside it records how the project changed across versions 3, 4, 5 and 6.
-Nothing in that folder is served any more.
+## Where versions 3 to 6 went
+
+Versions 3, 4, 5 and 6 and `site_v6/` were removed from the working tree on 10 Dec 2026.
+That was 2,507 tracked files, about 250 MB, 405 Python files and 96,586 lines of Python, counted at commit `05c2acf`.
+No page, table or running stage of version 7 or 8 reads them.
+Only the check of how the inputs of version 7 were copied did, and that check now runs from the history, as described below.
+
+Nothing was lost: every file is in the history of the repository, and commit `05c2acf` holds every one of them.
+The history keeps its size, because removing files from the working tree does not remove them from earlier commits.
+The folder `archive/` and the work folders under `~/.cache/` were not touched.
+
+To get them back, open the whole repository as it stood then, in a folder beside this one:
+
+```sh
+git worktree add ../cdg-at-05c2acf 05c2acf
+```
+
+Every version is present in that folder, and `git worktree remove ../cdg-at-05c2acf` takes it away again.
+The pinned environments are not in git, so install the one a package needs again with `python3.12 -m venv <package>/.venv` and `<package>/.venv/bin/python -m pip install --require-hashes -r <package>/requirements.lock.txt`.
+For one file, `git show 05c2acf:repurposing_v5/README.md` prints it.
+For one package without the rest, `git archive 05c2acf repurposing_v5 | tar -x -C <an empty folder>` writes it there.
+
+The check of how the inputs of version 7 were copied needs versions 3 to 5, so it runs in that folder:
+
+```sh
+python3 -I scripts/vendor_v7_inputs.py --check
+CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests
+```
+
+The chain behind the inputs can also be checked from the history alone, without opening that folder.
+For each input that version 7 copied, `repurposing_v7/inputs/INPUTS_MANIFEST.json` records the commit (`7e557bf`), the path and the sha256 of the file it came from, and `git show 7e557bf:<that path> | shasum -a 256` prints the same value.
+On 10 Dec 2026 all 49 of those files did (4 from version 3, 22 from version 4 and 23 from version 5), and the fiftieth input, `cdg_catalog/gene_catalog.csv`, was made by a recipe that the manifest records.
+`repurposing_v8/inputs/INPUTS_MANIFEST.json` carries the same record for each input that version 8 took from version 7, under `earlier_origin`.
+
+In the working tree, two tests of version 7 skip and say so: the one that compares each copied input with the file it came from, and the one that makes the derived table again.
+With `CDG_REQUIRE_ARCHIVES=1` in the working tree they fail, because the files are not present, so the flag is for the folder opened above.
+`scripts/vendor_v7_inputs.py` says the same and exits with 2 where the files are not present.
 
 ## The folder `archive/`
 
@@ -40,70 +78,29 @@ To keep another file of that folder, add a line for it to `.gitignore` and say h
 
 ## Rules that protect the archives
 
-- Files named by a freeze record are hash-checked and are never edited: `repurposing_v3/benchmark/B_FREEZE.json`, each `repurposing_v3/methods/*/PROTOCOL_FROZEN.json`, `repurposing_v3/shared/SEALED_HASHES.txt`, `repurposing_v4/benchmark/PROTOCOL_FROZEN_V4.json`, `repurposing_v4/shared/SEALED_C_HASHES.txt`, `repurposing_v5/benchmark/PROTOCOL_FROZEN_V5.json`, `repurposing_v5/shared/SEALED_D_HASHES.txt`, and `repurposing_v6/benchmark/PROTOCOL_FROZEN_V6.json`.
 - In version 7, the files named by `repurposing_v7/outputs/benchmark/PROTOCOL_FROZEN.json` are verified by `python3 -I repurposing_v7/run.py verify`, and `repurposing_v7/outputs/benchmark/SCORED_MARKER.json` prevents the benchmark from being scored again.
   Its four lists of answers had all been opened before it was designed, so a result on one measures regression and not blind confirmation, and only the modules that `rp7/paths.py` permits may read them.
   The rates it first published counted at most five leads from any one disease, which made them too high; `repurposing_v7/KNOWN_DEFECTS.md` records that as a correction, and version 8 counts every lead.
-- In version 6, the 52 artifacts named by `repurposing_v6/benchmark/PROTOCOL_FROZEN_V6.json` are verified by `repurposing_v6/benchmark/score_v6.py --verify`, and `repurposing_v6/benchmark/results/V6_SCORED_MARKER.json` prevents the benchmark suite from being run again.
-- In version 5, Block D (`sealed_D`) was built once after the freeze and scored once by `repurposing_v5/benchmark/freeze_and_score_sealed_D.py --run`, which wrote `BLOCK_D_SCORED_V5.json`; a second run is refused, so it is never scored again, and you must never rebuild or re-score it.
-- Blocks B, C and D are used, not blind: each had been opened before version 6 was designed, so a result on one of them measures regression and not blind confirmation, and only the modules named by `paths_v6.MAY_READ_USED_BLOCKS` (or `paths_v5.MAY_READ_BLOCK_C` in version 5) may read them.
-- Any file named by `repurposing_v5/benchmark/PROTOCOL_FROZEN_V5.json` changes only with an entry in `repurposing_v5/benchmark/POST_FREEZE_LOG_V5.md`, and must still satisfy `repurposing_v5/tests/test_v5_freeze.py`.
+- The lists of answers of versions 3 to 6 (Blocks B, C and D) were opened before version 7 was designed, so they are used and not blind: a result on one of them measures regression and not blind confirmation.
+  Block D was built once after the freeze of version 5 and scored once, and the marker that refused a second run is in the history with the rest of that version.
+- A package that is removed from the working tree is removed whole: its folder, its line in `.gitignore`, its jobs in `.github/workflows/ci.yml` and its entry in `scripts/update_manifest.py` go together, and `JOURNEY.md` gets a dated entry that says what it was, which commit holds it and how to get it back.
+- Every short address that an earlier version of the site served is listed in `site/earlier_addresses.json` and stays answered, so that a link somebody kept still opens a page.
 - No citation is written from memory: every identifier shown in a public table comes from a checked record, verified by script.
 - `python -I` ignores `PYTHONHASHSEED`, so every set iteration in an engine or builder is sorted deterministically; the tests run engines and builders under two hash seeds without `-I`.
-- Work folders (`CDG_V7_WORK`, default `~/.cache/cdg_v7_work`, `CDG_V6_WORK`, default `~/.cache/cdg_v6_work`, and `CDG_V5_WORK`, default `~/.cache/cdg_v5_work`) stay outside the repository, so every tracked file stays under 5 MB.
+- Work folders (`CDG_V7_WORK`, default `~/.cache/cdg_v7_work`, and `CDG_V8_WORK`, default `~/.cache/cdg_v8_work`) stay outside the repository, so every tracked file stays under 5 MB.
 - No line-ending conversion is allowed (`.gitattributes`).
 
-## Rebuilding an archive
+## Rebuilding the archive
 
-Rebuild an archive only for a documented correction, and record it in that package's `KNOWN_DEFECTS.md`.
-From the repository root.
-
-Version 7:
+Rebuild the archive only for a documented correction, and record it in that package's `KNOWN_DEFECTS.md`.
+From the repository root, with the pinned environment of version 7:
 
 ```sh
-python3 -I scripts/vendor_v7_inputs.py --check
 repurposing_v7/.venv/bin/python -I repurposing_v7/run.py all
 repurposing_v7/.venv/bin/python -I repurposing_v7/run.py verify
-CDG_REQUIRE_ARCHIVES=1 repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests
+repurposing_v7/.venv/bin/python -m pytest -q repurposing_v7/tests
 python3 scripts/update_manifest.py --check --package repurposing_v7
 ```
 
 `run.py all` of version 7 never freezes and never scores, so it cannot change what was scored.
-
-Version 6:
-
-```sh
-bash site_v6/scripts/copy_v6_pages.sh
-repurposing_v6/.venv/bin/python -I -m pytest -q repurposing_v6/tests site_v6/tests
-repurposing_v6/.venv/bin/python -I repurposing_v6/benchmark/score_v6.py --verify
-node site_v6/qa/check_site_pages.mjs
-python3 scripts/update_manifest.py --check --package repurposing_v6
-```
-
-Version 5 (`site_v6/scripts/copy_v5_pages.sh` rewrites the facts of version 5, its explorer and the two pages built from facts):
-
-```sh
-bash site_v6/scripts/copy_v5_pages.sh
-repurposing_v5/.venv/bin/python -I -m pytest -q repurposing_v5/tests
-node repurposing_v5/atlas_v5/qa/check_pages_v5.mjs --page site_v6/served/CDG_v5_treatment_hypothesis_explorer.html --no-sweep --no-variants
-python3 scripts/update_manifest.py --check --package repurposing_v5
-```
-
-Version 4:
-
-```sh
-repurposing_v4/.venv/bin/python -I -m pytest -q repurposing_v4/tests
-PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1795824000 repurposing_v4/.venv/bin/python -I repurposing_v4/atlas_v4/build_atlas_v4.py
-cp repurposing_v4/atlas_v4/CDG_v4_drug_repurposing_explorer.html repurposing_v4/atlas_v4/cdg_*.csv site_v6/served/
-python3 -I site_v6/build_site.py
-```
-
-Version 3, from `repurposing_v3/`:
-
-```sh
-PYTHONHASHSEED=0 SOURCE_DATE_EPOCH=1795132800 PY=atlas/.venv/bin/python bash atlas/run_atlas.sh
-atlas/.venv/bin/python -I -m pytest -q atlas/tests
-python -I benchmark/harness/verify_freeze.py methods/<method>
-```
-
 After any of these, run `python3 scripts/update_manifest.py` so every `MANIFEST.sha256` stays exact.

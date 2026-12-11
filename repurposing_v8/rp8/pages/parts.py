@@ -391,19 +391,6 @@ def funnel(rows: list[tuple[str, float, str, str]]) -> str:
     return f'<div class="funnel">{bars}</div>'
 
 
-def record_links(records: str) -> str:
-    """The published records behind a row, as links a reader can open, and nothing else."""
-    out = []
-    for token in (records or "").replace(";", " ").split():
-        token = token.strip().strip(",")
-        if token.startswith("PMID:"):
-            out.append(f'<a href="https://pubmed.ncbi.nlm.nih.gov/{esc(token[5:])}/" target="_blank" rel="noopener noreferrer">paper {esc(token[5:])}</a>')
-        elif token.startswith("NCT"):
-            trial = token.split(":", 1)[-1]  # the tables write a trial as NCT:NCT01234567, and a link to that whole token goes nowhere
-            out.append(f'<a href="https://clinicaltrials.gov/study/{esc(trial)}" target="_blank" rel="noopener noreferrer">trial {esc(trial)}</a>')
-    return '<span class="srcs">' + "".join(out) + "</span>" if out else ""
-
-
 def credit_list(facts: dict) -> str:
     """Where what is shown comes from, with what each licence asks to be printed: one entry for each source, in the order the data came in, and the same list on every page that gives credit.
 

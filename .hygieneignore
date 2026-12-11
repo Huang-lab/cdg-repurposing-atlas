@@ -6,17 +6,6 @@
 # are synthetic and they are the point of the file.
 tests/test_secret_patterns.sh
 
-# Frozen scorer outputs over 5 MB: the full ranked list (score of every library item for every gene) of each ranker of the sealed test.
-# They are results, not raw data: B_FREEZE.json records the sha256 of each one, the atlas builder reads the lists of the two drug stacks and the release table,
-# and regenerating them needs the sealed truth files and the pinned training run (benchmark/reproduce_N1.sh rebuilds N1 and compares its hash).
-# Splitting or recompressing them would change the frozen hashes.
-repurposing_v3/benchmark/stack_v2/D2_drug_with_matrix/scores_long.csv.gz
-repurposing_v3/benchmark/stack_v2/D1_drug_without_matrix/scores_long.csv.gz
-repurposing_v3/benchmark/stack_v2/N1_nutr_primary/scores_long.csv.gz
-repurposing_v3/benchmark/stack_v2/N2_nutr_dev_plus_A/scores_long.csv.gz
-repurposing_v3/benchmark/stack_v2/N3_nutr_with_metabolic/scores_long.csv.gz
-repurposing_v3/benchmark/release/nutr_release/scores_long.csv.gz
-
 # Version 7's engine coverage record holds the absolute path of the work folder of the machine that built it (defect 4 of repurposing_v7/KNOWN_DEFECTS.md).
 # The freeze record names the file and its writers refuse to change it, so it cannot be corrected without taking the score a second time, which the one-score rule forbids.
 # Nothing reads it and no figure depends on it. Version 8 writes its work folder by name, so no later file needs an entry like this one.

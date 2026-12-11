@@ -56,7 +56,6 @@ WHAT_AN_ENTRY_IS = {
     "every method together": "All thirteen methods taken as one list, with the leads of one gene merged, so that a lead two methods propose counts once.",
     "the treatments other diseases use": "The treatments that the most other disease groups use, with the gene's own disease group left out. It knows nothing about the disease in front of it.",
 }
-PUBLISHED_LEVEL_NOTE = "a published record of something somebody saw, and not a prediction of this package"
 
 
 def _report() -> dict:

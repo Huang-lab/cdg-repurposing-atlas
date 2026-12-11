@@ -48,7 +48,8 @@ There are three families of lists.
    The sources are a published table of treatable inherited metabolic disorders, 112 GeneReviews chapters on treatable inherited metabolic disorders, and the approved indications that ChEMBL records for inborn errors of metabolism.
    Every row keeps a quote, a script found each quote in the cached source, and a second assistant re-read a random 15% of the rows against their sources and agreed with 189 of 192.
    Most rows rest on expert opinion and case reports, not on trials.
-   `repurposing_v3/truth_v2/README.md` and `repurposing_v3/truth_v2/SELF_QA.md` say how.
+   `JOURNEY.md` at the root of the repository tells how that builder worked.
+   Its own documents, `repurposing_v3/truth_v2/README.md` and `repurposing_v3/truth_v2/SELF_QA.md`, are no longer in the working tree and are kept in the history of the repository, at commit `05c2acf`.
 2. **The other two lists seen before.**
    One was written in version 4 from FDA and EMA documents, GeneReviews chapters, a dosing guideline and papers, for rare diseases that are not metabolic.
    The other was built in version 5 by a script from DDIEM, a curated database of treatments for inherited metabolic diseases.
@@ -128,5 +129,6 @@ To cite it: Gargano MA et al. The Human Phenotype Ontology in 2024: phenotypes a
 
 ## Earlier versions
 
-`ARCHIVES.md` at the root of the repository describes every earlier version and the rules that keep it reproducible.
+`ARCHIVES.md` at the root of the repository describes the one earlier version that is kept in the working tree, version 7, and the rules that keep it reproducible.
+`JOURNEY.md` beside it tells how every version was built, what each one tried and what came of it, including versions 3 to 6, which were removed from the working tree and stay in the history of the repository.
 Nothing in this package depends on one, and no document here asks a reader to open one.

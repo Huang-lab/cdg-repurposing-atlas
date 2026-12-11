@@ -4,7 +4,8 @@ Treatment hypotheses for the 198 genes behind congenital disorders of glycosylat
 
 - **Use:** non-commercial research use only.
   Every lead is a hypothesis for a laboratory bench and never a clinical recommendation, a dose, or medical advice; see [Terms of use](#terms-of-use).
-- **Latest version:** [`repurposing_v8/`](repurposing_v8/README.md), with earlier versions kept as archives and described in [`ARCHIVES.md`](ARCHIVES.md).
+- **Latest version:** [`repurposing_v8/`](repurposing_v8/README.md), with version 7 kept as the one archive in the working tree and described in [`ARCHIVES.md`](ARCHIVES.md).
+- **The whole story:** [`JOURNEY.md`](JOURNEY.md) tells how the work was built and tested from its first stages to version 8, what each version found, and what went wrong on the way.
 - **Contact:** Huang Lab ([github.com/Huang-lab](https://github.com/Huang-lab)), and please open an issue for anything wrong or unclear.
 - **Data:** built from public databases and from published literature; no participant-level data.
 
@@ -66,12 +67,12 @@ bash scripts/check_hygiene.sh
 `site/publish.py` is the only thing that writes into `standalone_reports/`, and `site/latest.json` names the folder it copies in.
 
 Nothing in those commands deploys.
-`vercel.json` serves `standalone_reports/` as it is, with no build, and `.vercelignore` keeps a deploy from the command line to that folder and `vercel.json`, because the rest of the repository is earlier versions and their inputs, which no page needs.
+`vercel.json` serves `standalone_reports/` as it is, with no build, and `.vercelignore` keeps a deploy from the command line to that folder and `vercel.json`, because the rest of the repository is the packages that make the pages and their inputs, which no page needs.
 From the repository root, once you are logged in to Vercel, `npx vercel deploy --prod` publishes what is in `standalone_reports/`.
 
 ## Rules that protect the benchmarks and the archives
 
-[`AGENTS.md`](AGENTS.md) holds the full rules for people and coding agents, and [`ARCHIVES.md`](ARCHIVES.md) describes every archived version and the rules that keep it reproducible.
+[`AGENTS.md`](AGENTS.md) holds the full rules for people and coding agents, and [`ARCHIVES.md`](ARCHIVES.md) describes the archived version that is kept and the rules that keep it reproducible.
 
 - A benchmark is frozen before it is scored and scored once; a marker in the package refuses a second run, and both stages refuse to run from inside a test.
 - A file named by a freeze record is hash-checked and never edited, so a stage run again is a check and not a chance to change the answer.
@@ -86,10 +87,13 @@ From the repository root, once you are logged in to Vercel, `npx vercel deploy -
 standalone_reports/   what is served: the pages and tables of the latest version only
 site/                 what is published: latest.json names the folder, publish.py copies it in, tests check the live site
 repurposing_v8/       the latest published version: reads nothing outside its own folder
-repurposing_v7/       an archive, with v6, v5, v4 and v3 beside it (see ARCHIVES.md)
-site_v6/              the site as it stood for version 6, kept whole and no longer served
+repurposing_v7/       an archive, the one earlier version kept (see ARCHIVES.md)
 scripts/, tests/      hygiene checks, secret-pattern tests, the manifest tool, the independent recount of every rate, and the scripts that copied the inputs of versions 7 and 8 in
+JOURNEY.md            how the work was built and tested, version by version, including the versions that were removed from the working tree
 ```
+
+Versions 3 to 6 and the site of version 6 are no longer in the working tree.
+They are in the history of the repository, and [`JOURNEY.md`](JOURNEY.md) says what each one was and how to get it back.
 
 ## Terms of use
 

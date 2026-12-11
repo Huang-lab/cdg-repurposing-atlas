@@ -1,8 +1,0 @@
-line-length = 120
-src = ["code", "tests"]
-extend-exclude = ["cache", "retrieval", ".venv", "ref", "grading", "inputs"]
-
-[lint]
-select = ["E", "F", "W", "I", "B"]
-# imports after the sys.path insert are deliberate: python -I does not add the script folder to sys.path
-ignore = ["E402"]
