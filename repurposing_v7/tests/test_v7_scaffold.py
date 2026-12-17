@@ -126,3 +126,38 @@ def test_the_release_is_described_in_one_place():
         assert release[field], field
     assert "non-commercial research use only" in release["terms"].lower()
     assert "never a clinical recommendation" in release["terms"]
+
+
+def test_verify_checks_inputs_and_freeze_without_writing_anything(tmp_path):
+    """`run.py verify` promises to run every check that writes nothing, on any machine and with any work folder."""
+    import os
+    import subprocess
+    import sys
+
+    work = tmp_path / "fresh_v7_work"
+    env = {**os.environ, "CDG_V7_WORK": str(work)}
+    result = subprocess.run([sys.executable, "-I", str(PACKAGE / "run.py"), "verify"], cwd=PACKAGE, env=env, capture_output=True, text=True)
+    assert result.returncode == 0, result.stdout + result.stderr
+    assert "verify: nothing has changed" in result.stdout
+    assert not work.exists(), "verify must not create or write into the work folder"
+
+
+def test_verify_reports_an_input_or_frozen_mismatch(monkeypatch, capsys):
+    import importlib.util
+
+    spec = importlib.util.spec_from_file_location("v7_run", PACKAGE / "run.py")
+    assert spec and spec.loader
+    v7_run = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(v7_run)
+
+    from rp7 import inputs as v7_inputs
+    from rp7.benchmark import freeze as v7_freeze
+
+    monkeypatch.setattr(v7_inputs, "differences", lambda: ["missing: inputs/example.csv"])
+    monkeypatch.setattr(v7_freeze, "verify", lambda: {"frozen": True, "checked": 33, "changed": ["PROTOCOL.md"], "when": "", "commit": ""})
+    rc = v7_run.main(["verify"])
+    out = capsys.readouterr().out
+    assert rc == 1
+    assert "missing: inputs/example.csv" in out
+    assert "changed since the freeze: PROTOCOL.md" in out
+    assert "verify: 2 problem(s)" in out

@@ -15,13 +15,14 @@ Use `python3 -I`, not plain `python3`: `-I` ignores `PYTHONHASHSEED`, which is w
 from __future__ import annotations
 
 import argparse
+import importlib
 import json
 import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from rp7 import paths, stages  # noqa: E402
+from rp7 import inputs, paths, stages  # noqa: E402
 
 
 def status() -> int:
@@ -45,6 +46,30 @@ def run_stage(name: str) -> int:
     return 0
 
 
+def run_all() -> int:
+    failed = 0
+    for stage in stages.STAGES:
+        if stage.once:
+            continue
+        if not stage.built:
+            print(f"{stage.name}: not built yet ({stage.does})")
+            continue
+        failed |= run_stage(stage.name)
+    return failed
+
+
+def verify() -> int:
+    """Everything that can be checked without writing anything: the inputs are the files that were copied in, and nothing the freeze names has changed since."""
+    problems = inputs.differences()
+    if paths.FREEZE_RECORD.is_file():
+        freeze = importlib.import_module("rp7.benchmark.freeze")
+        problems += [f"changed since the freeze: {name}" for name in freeze.verify()["changed"]]
+    for line in problems:
+        print(line)
+    print("verify: nothing has changed" if not problems else f"verify: {len(problems)} problem(s)")
+    return 1 if problems else 0
+
+
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("what", help="a stage name, or status, all, verify", choices=["status", "all", "verify", *stages.BY_NAME])
@@ -52,16 +77,10 @@ def main(argv: list[str] | None = None) -> int:
 
     if args.what == "status":
         return status()
-    if args.what in ("all", "verify"):
-        failed = 0
-        for stage in stages.STAGES:
-            if stage.once:
-                continue
-            if not stage.built:
-                print(f"{stage.name}: not built yet ({stage.does})")
-                continue
-            failed |= run_stage(stage.name)
-        return failed
+    if args.what == "verify":
+        return verify()
+    if args.what == "all":
+        return run_all()
     return run_stage(args.what)
 
 

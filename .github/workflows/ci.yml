@@ -47,6 +47,8 @@ jobs:
           cache-dependency-path: repurposing_v7/requirements.lock.txt
       - name: Install the pinned environment of v7
         run: python -m pip install --require-hashes -r repurposing_v7/requirements.lock.txt
+      - name: Nothing the freeze names has changed since the freeze
+        run: python -I repurposing_v7/run.py verify
       - name: v7 tests (self-containment, write guards, inputs and their provenance)
         run: python -m pytest -q repurposing_v7/tests
       - name: v7 file manifest (every file listed, every hash equal)
@@ -73,6 +75,7 @@ jobs:
       - name: It runs and its tests pass with nothing else present
         working-directory: ${{ runner.temp }}/alone
         run: |
+          python -I repurposing_v7/run.py verify
           python -I repurposing_v7/run.py inputs
           python -m pytest -q repurposing_v7/tests
 

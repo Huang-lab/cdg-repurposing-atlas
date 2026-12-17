@@ -282,3 +282,12 @@ Versions 3, 4, 5 and 6 and the site of version 6 were removed from the working t
 The check that each input of this release is still the file it was copied from (`python3 -I scripts/vendor_v7_inputs.py --check`, and the two tests of the inputs that read the same files) needs versions 3 to 5, so it cannot run in the working tree any more.
 Those two tests skip there, and say why, unless `CDG_REQUIRE_ARCHIVES=1` asks for them, which is what the whole repository did until this day and what it no longer does for this package.
 The check runs where the files are: `ARCHIVES.md` at the root of the repository says how to open the repository as it stood before the removal, and how to check from the history alone that each of the 49 inputs that this release copied still has the hash it recorded.
+
+## Correction made on 16 December 2026: `run.py verify` checks the inputs and the freeze record without writing anything
+
+`run.py` documented `python3 -I repurposing_v7/run.py verify` as running every check that writes nothing, and `ARCHIVES.md` named it as the command that verifies `outputs/benchmark/PROTOCOL_FROZEN.json`.
+In `run.py`, `verify` was routed through the same loop as `all`, so running it executed every repeatable build stage, never called `rp7.benchmark.freeze.verify`, and failed with `rp7.io.FrozenFileChanged` on `outputs/engines/coverage.json` whenever the work folder differed from the one recorded at the freeze (defect 4).
+
+`run.py` is not named by `outputs/benchmark/PROTOCOL_FROZEN.json`.
+`verify` now checks `rp7.inputs.differences` and `rp7.benchmark.freeze.verify` and writes nothing, matching version 8, with regression tests in `tests/test_v7_scaffold.py` and a step in `.github/workflows/ci.yml`.
+No score, no rank, no figure, no table and no file named by the freeze record changed.
