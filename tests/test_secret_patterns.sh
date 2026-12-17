@@ -64,6 +64,7 @@ want   "GitHub PAT"                   'ghp_abcdefghijklmnopqrstuvwxyz0123'
 want   "PEM private key header"       '-----BEGIN OPENSSH PRIVATE KEY-----'
 want   "Minerva project path"         'ref=/sc/arion/projects/lab/ref.fa'
 want   "macOS home path"              "path = '/Users/someone/data'"
+want   "scraped contact address"      "$(printf 'contact = "author%s%s"' '@' 'university.edu')"
 
 unwant "empty value in a .example"    'password='
 unwant "quoted empty value"           'password: ""'
@@ -72,6 +73,7 @@ unwant "command substitution"         'PASSWORD=$(vault read db/password)'
 unwant "read from the environment"    '  password: process.env.password,'
 unwant "a plain URL"                  'url = "https://ftp.ensembl.org/pub/release-115/"'
 unwant "a bare word"                  'passwords are stored hashed'
+unwant "RFC 2606 .invalid address"    "$(printf 'git -c user.email=t%s%s' '@' 'example.invalid')"
 
 TMP="$(mktemp -d)"
 trap 'rm -rf "$TMP"' EXIT
@@ -164,6 +166,61 @@ if run_hygiene; then
 else
     bad "rejected a clean env-var config:
 $OUT"
+fi
+
+# --- 3. scan_history.sh end to end -------------------------------------------
+echo
+echo "== scan_history.sh end-to-end =="
+mkdir -p "$TMP/hist/scripts" "$TMP/hist/validation_package/text" && cd "$TMP/hist"
+git init -q .
+cp "$ROOT/scripts/scan_history.sh" scripts/
+FIXTURE_ADDR="$(printf 'author%s%s' '@' 'university.edu')"
+cat > validation_package/text/cached_paper.txt <<TXT
+password = "hunter2"
+correspondence: $FIXTURE_ADDR
+TXT
+git add -A >/dev/null
+git -c "user.email=$(printf 't%s%s' '@' 'example.invalid')" -c user.name=t commit -qm "commit cached scrape"
+git rm -q validation_package/text/cached_paper.txt
+printf 'clean readme\n' > README.md
+git add README.md >/dev/null
+git -c "user.email=$(printf 't%s%s' '@' 'example.invalid')" -c user.name=t commit -qm "delete cached scrape from working tree"
+
+HIST_OUT="$(bash scripts/scan_history.sh --full 2>&1)"
+HIST_RC=$?
+if [ "$HIST_RC" -ne 0 ]; then
+    ok "scan_history.sh --full exits non-zero when history holds findings"
+else
+    bad "scan_history.sh --full exited 0 despite history findings"
+fi
+if printf '%s' "$HIST_OUT" | grep -q 'hunter2' || printf '%s' "$HIST_OUT" | grep -q "$FIXTURE_ADDR"; then
+    bad "scan_history.sh echoed matched secret or contact address into output"
+else
+    ok "scan_history.sh withheld matched values from output"
+fi
+if printf '%s' "$HIST_OUT" | grep -q 'Found file names that suggest data, logs, or secrets:'; then
+    ok "scan_history.sh flagged cached paper full-text directory in history"
+else
+    bad "scan_history.sh missed cached paper full-text directory in history"
+fi
+if printf '%s' "$HIST_OUT" | grep -q 'validation_package/text/cached_paper.txt:1' && printf '%s' "$HIST_OUT" | grep -q 'validation_package/text/cached_paper.txt:2'; then
+    ok "scan_history.sh reported commit:file:line locations in history"
+else
+    bad "scan_history.sh missed history file:line locations; got:
+$HIST_OUT"
+fi
+
+mkdir -p "$TMP/clean_hist/scripts" && cd "$TMP/clean_hist"
+git init -q .
+cp "$ROOT/scripts/scan_history.sh" scripts/
+printf 'clean repo\n' > README.md
+git add -A >/dev/null
+git -c "user.email=$(printf 't%s%s' '@' 'example.invalid')" -c user.name=t commit -qm "clean commit"
+if CLEAN_OUT="$(bash scripts/scan_history.sh --full 2>&1)"; then
+    ok "scan_history.sh --full exits 0 on clean history"
+else
+    bad "scan_history.sh --full failed on clean history:
+$CLEAN_OUT"
 fi
 
 echo
