@@ -68,6 +68,8 @@ PATTERNS=(
     '^[A-Z_]*(PASSWORD|PASSWD|SECRET|TOKEN|API_?KEY)[A-Z_]*=[^[:space:]$#{]'
     # Credentials inside a URL: postgres://user:hunter2@host.
     '://[^/[:space:]:@]+:[^/[:space:]@]+@'
+    # Contact e-mail addresses scraped from papers or web pages (2 to 6 letter TLD excludes RFC 2606 .invalid).
+    '[A-Za-z0-9._%+-]+@([A-Za-z0-9-]+\.)+[A-Za-z]{2,6}([^A-Za-z0-9.-]|$)'
 )
 
 # Paths excluded from the content scan: the scanner itself, plus anything listed
@@ -94,7 +96,7 @@ fi
 
 hdr "2. Suspicious filenames anywhere in history"
 SUSPECT=$(git log --all --pretty=format: --name-only | sort -u \
-    | grep -iE '(\.stdout$|\.stderr$|\.out$|\.err$|(^|/)logs?/|(^|/)tmp\.|\.env$|\.pem$|\.key$|id_rsa|\.DS_Store$|\.RData$|credentials|\.vcf(\.gz)?$|\.bam$|\.cram$|\.fastq(\.gz)?$)' || true)
+    | grep -iE '(\.stdout$|\.stderr$|\.out$|\.err$|(^|/)logs?/|(^|/)(validation_package/text|litcheck/quality)/|(^|/)tmp\.|\.env$|\.pem$|\.key$|id_rsa|\.DS_Store$|\.RData$|credentials|\.vcf(\.gz)?$|\.bam$|\.cram$|\.fastq(\.gz)?$)' || true)
 if [ -n "$SUSPECT" ]; then
     red "Found file names that suggest data, logs, or secrets:"
     printf '%s\n' "$SUSPECT" | head -50
@@ -104,32 +106,38 @@ else
 fi
 
 hdr "3. Sensitive patterns in the current tree"
+TREE_FOUND=0
 for p in "${PATTERNS[@]}"; do
-    hits=$(git grep -nIE "$p" -- "${EXCLUDES[@]}" 2>/dev/null | head -5 || true)
+    # Report file:line only, never the matched value.
+    hits=$(git grep -nIE "$p" -- "${EXCLUDES[@]}" 2>/dev/null | cut -d: -f1,2 | head -5 || true)
     if [ -n "$hits" ]; then
         red "pattern: $p"
         printf '%s\n' "$hits"
         FOUND=1
+        TREE_FOUND=1
     fi
 done
-[ "$FOUND" -eq 0 ] && ok "None in the current tree."
+[ "$TREE_FOUND" -eq 0 ] && ok "None in the current tree."
 
 if [ "$FULL" -eq 1 ]; then
     hdr "4. Sensitive patterns across ALL history (slow)"
+    HIST_FOUND=0
     REVS=$(git rev-list --all)
     if [ -z "$REVS" ]; then
         ok "No commits."
     else
         for p in "${PATTERNS[@]}"; do
+            # Report commit:file:line only, never the matched value.
             # shellcheck disable=SC2086
-            hits=$(git grep -nIE "$p" $REVS -- "${EXCLUDES[@]}" 2>/dev/null | head -5 || true)
+            hits=$(git grep -nIE "$p" $REVS -- "${EXCLUDES[@]}" 2>/dev/null | cut -d: -f1-3 | head -5 || true)
             if [ -n "$hits" ]; then
                 red "pattern: $p"
                 printf '%s\n' "$hits"
                 FOUND=1
+                HIST_FOUND=1
             fi
         done
-        [ "$FOUND" -eq 0 ] && ok "None anywhere in history."
+        [ "$HIST_FOUND" -eq 0 ] && ok "None anywhere in history."
     fi
 else
     hdr "4. Full-history content scan"
@@ -155,4 +163,4 @@ cat <<'TXT'
   5. If the repo was ever public, treat the content as public permanently.
 TXT
 
-exit 0
+exit "$FOUND"
