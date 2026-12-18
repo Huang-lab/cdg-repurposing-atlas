@@ -252,6 +252,14 @@ LIMITS = [
     "A list of answers holds what somebody has written down, so a lead that is not on it is not known to be wrong, and every share of leads that turned out right is a lower bound.",
     "Most known treatments are used by more than one disease, so a list that simply knows which treatments are common does well. The methods are measured against that list as well as against chance.",
     "The standard these figures were measured against was written after the result of version 7 was known, and was registered before anything in this version was scored.",
+    # The three below were added on 17 December 2026, after the score, from a review of it: `KNOWN_DEFECTS.md` says what each rests on, and `tests/test_v8_review_after_the_score.py` holds to the published tables what can be recounted from them.
+    "On the first look, most of the hits come from leads that only three methods proposed: the public drug-matching model, which may have been given some of its answers, and two that make no lead for any CDG gene. The leads of all the other methods together cannot be told apart from guessing.",
+    ("Some of the known medicines on the first look are ones that the rules never offer for any gene, chemotherapy for cancers among them, so no method could find them, and the figure for chance counts them all the same. "
+     "Counted over only what can be offered, the figure of the first look on medicines would be somewhat higher, and counted over the medicines that are not also nutrients, a little lower, "
+     "so the printed figure lies between the two."),
+    ("A review after the score found mistakes that are listed in the known defects of the package and are not corrected here, because a list is scored once. "
+     "Among them: salts were linked to the wrong parent medicine in the sources of the first look, genes whose proteins work together were sometimes put in different disease groups, "
+     "and the ranges of figures that rest on hits in a few disease groups can be too narrow, with no allowance made for the number of figures looked at."),
 ]
 
 

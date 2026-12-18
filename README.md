@@ -35,6 +35,8 @@ Where a sentence is quoted word for word from [`repurposing_v8/RESULTS.md`](repu
    Picking medicines at random would have found 0.11%, so that is 7.9 times as often as chance.
    The list covers 25 disease groups, and allowing for that the true figure could be anywhere from 4.2 times to 14 times.
    That is better than guessing, and it is still a low rate in plain terms: about 1 lead in 110.
+   On the first look, most of the hits come from leads that only three methods proposed: the public drug-matching model, which may have been given some of its answers, and two that make no lead for any CDG gene.
+   The leads of all the other methods together cannot be told apart from guessing.
    The "Use the scores of a public drug-matching model" method, on approved medicines: its inputs include the assessment reports of the European Medicines Agency, and 123 of the 123 known treatments on this list (100%) were taken from it or from sources that draw on it, so some of what it finds here it may have been given.
    On nutrients and supplements, the list built after the methods were frozen holds only 15 genes in 11 disease groups, below the 30 genes in 20 disease groups that were required before anything is called blind, so nothing on nutrients and supplements is called blind.
 3. **The methods together did not clearly add to a plain list of the treatments that other diseases use.**
@@ -46,7 +48,9 @@ Where a sentence is quoted word for word from [`repurposing_v8/RESULTS.md`](repu
    The "Act on the gene's own protein" method and the "Act on a protein linked to the gene's protein" method made no lead at all for any of the 198 genes behind these disorders, so whatever they scored on other diseases says nothing about CDG.
 5. **Nothing measured here is about CDG, and only one list of answers is blind.**
    No list of answers contains a CDG gene, and every list but the one built after the freeze had been opened before, so every figure on those is an upper limit.
-6. **55 gene and intervention pairs across 27 genes are never proposed**, because somebody has recorded them as tried without benefit, harmful, or to be avoided.
+6. **A review after the score found mistakes, and they are recorded and not corrected.**
+   A review after the score found mistakes that are listed in the known defects of the package and are not corrected here, because a list is scored once.
+7. **55 gene and intervention pairs across 27 genes are never proposed**, because somebody has recorded them as tried without benefit, harmful, or to be avoided.
    Not being on that list does not mean a thing is safe.
 
 ## Rebuild and verify

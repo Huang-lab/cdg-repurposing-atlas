@@ -87,6 +87,8 @@ Version 6 removed these, which took out mannose for MPI and galactose for GALE a
 Lowering what flows into a blocked step helps when the patient is accumulating something.
 When the broken enzyme is building something, lowering its supply makes the shortage worse.
 Measured on the answer keys: 9 of 297 such leads were right for a gene that breaks something down, and 0 of 109 for a gene that builds.
+No part of the package tells the register which genes build something rather than break it down, so this rule has not been applied to any lead, and the method that would need it says so in its own description.
+The leads of that method are shown as it graded them, and each says in its own words where it helps.
 Written after somebody had seen an answer that is already known, so it cannot also be evidence that a method found that answer.
 
 **`caution.metal_held_in_the_fold`**, a metal held in the fold of the protein (nutrient).
@@ -100,3 +102,5 @@ Several nutrients are harmful in excess, and a reader looking at a lead should s
 
 **`note.also_a_nutrient`**, this is also on the nutrient list (drug).
 Something that can be eaten belongs on the nutrient track, so a reader is pointed there rather than offered the same thing twice.
+Every drug that is also on the nutrient list is moved to the nutrient track before the register looks at it, and this note is written for the drug track only, so it has not been applied to any lead.
+What it would say is already done by the move: such a thing is offered once, as a nutrient.

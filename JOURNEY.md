@@ -1,11 +1,12 @@
 # The journey of the CDG treatment-hypothesis atlas
 
-From the first assessment on 12 Nov 2026 to version 8 on 9 Dec 2026, and the clean-up of 10 Dec 2026.
+From the first assessment on 12 Nov 2026 to version 8 on 9 Dec 2026, the clean-up of 10 Dec 2026, and the review of 17 Dec 2026.
 
 This document tells how the work was built and how it was tested, version by version, including what failed.
 It is written for the project owner, for collaborators, and for anyone who has to decide how far to trust a result.
 It was written on 10 Dec 2026 from the files and the git history of the repository as it stood at commit `05c2acf`, the last commit before the clean-up that its last chapter describes.
 Every number in it comes from a file or a commit that its chapter names, and where two files give two numbers for one thing, the chapter says so and does not choose.
+The chapter on the review of 17 Dec 2026 was added on that day, and every number in it comes from a recount that the chapter says how it made.
 
 **What this document is not.**
 It is not a clinical document.
@@ -25,6 +26,7 @@ Every lead in this project is a hypothesis for a laboratory bench and never a cl
 - [Version 8 (7 to 9 Dec)](#version-8-7-to-9-dec-count-every-lead-and-open-the-answer-list-only-after-the-methods-are-frozen)
 - [The public pages, version by version](#the-public-pages-version-by-version)
 - [The clean-up of 10 Dec 2026](#the-clean-up-of-10-dec-2026-what-was-removed-what-was-kept-and-how-to-get-it-back)
+- [The review of 17 Dec 2026](#the-review-of-17-dec-2026-what-two-issues-claimed-what-recounting-showed-and-what-was-done)
 - [What is still open](#what-is-still-open)
 - [Appendix A: the main result of each version, side by side](#appendix-a-the-main-result-of-each-version-side-by-side)
 - [Appendix B: the history in commits](#appendix-b-the-history-in-commits)
@@ -1068,6 +1070,131 @@ Last, commit `05c2acf` was opened as a worktree, and there `scripts/vendor_v7_in
 **How to get it back.**
 `git worktree add ../cdg-at-05c2acf 05c2acf` opens the whole repository as it stood before the clean-up, with every version in it; `ARCHIVES.md` has the other ways.
 
+## The review of 17 Dec 2026: what two issues claimed, what recounting showed, and what was done
+
+On 16 Dec 2026 a lab code review of version 8 after its score was filed as two issues on the repository, numbers 4 and 5.
+Together they make about twenty claims, each with counts and file locations.
+On 17 Dec 2026 each claim was counted again: from the published tables, from the frozen code, and, for the first look, from the DrugCentral dump that its sources were made from, which was read with the reader that `scripts/fetch_v8_inputs.py` itself uses.
+Anything that needed a rebuilt list or a changed rule was run on a scratch copy outside the repository and written nowhere in it.
+This chapter says what each count came to, what was done in the repository, and what was left for version 9.
+
+**What could be done, and what could not.**
+Version 8 was scored once, and the freeze record pins 60 of its files by hash.
+Among them are the grouping of genes, the register of rules, the methods, the scorer and the builder of the first look.
+The stages that froze, built and scored refuse to run a second time, so a defect in a pinned file or in a list that was scored can only be recorded, with its size, and left for a new release.
+Four things could be done outside those files.
+The script that makes the sources of the first look was mended, and a test now fails against the old reading.
+Three sentences were added to the limits that every public page carries.
+`RULES.md` now says beside two rules that they have not been applied to any lead.
+And a new test file, `tests/test_v8_review_after_the_score.py`, recounts from the published tables each recorded defect that can be recounted from them, so that a sentence about it cannot go stale.
+The counts that need a list built again (the parent links) or a computation that the package does not make (the coverage of the ranges by simulation, the hits that rest on a split complex, the correction for the number of figures) were made in a scratch copy, and no test holds them.
+No pinned file, no scored list and no published lead was changed.
+
+**What each claim came to.**
+The first column says which issue and section the claim is from.
+"Held" means the recount found what the review found, "not as stated" means it found something, and the cell says what.
+
+| From | The claim | The recount | Done |
+| --- | --- | --- | --- |
+| #4 section 1 | The DrugCentral parent links of the first look's sources are wrong, and 24 answer decisions with them. | Held. The committed table equals the wrong reading of the dump. With the links put right, 15 of the 145 distinct answers listed should not be there and 9 right ones are missing, among them every answer of two genes, ADCY5 and NKX2-1. Medicines go from 7.94 to 8.13 times chance (range 4.15 to 14.18 becomes 4.23 to 14.06), nutrients from 40.4 to 38.8, and two kinds of lead move one label. The tracks that clear the floor of the blind list stay the same. | Script mended and tested. The table and the list keep the first reading, because they were scored. |
+| #4 section 2 | 22 of the 30 blind hits on medicines come from the matching model and the method that acts on the gene's own protein, and without them the figure is 8 of 2,400 leads, 2.68 times chance, range 0.82 to 4.36. | Held, to the digit. 22 of 30 hits are on 901 leads that only the matching model, the method on the gene's own protein and the suppressor method proposed (by coincidence the same count as the matching model's own leads). Leads that any of the other ten methods proposed: 8 of 2,400. Leads that none of the three proposed: 3 of 2,327, 1.04 times chance, range 0.00 to 3.28. The protein method and the suppressor make no lead for any of the 198 CDG genes. | Recorded in the known defects, and as a limit on every page. |
+| #4 section 2 | The matching model's public table masks training pairs on one disease node of a gene and leaves a sibling node whole: 12 of 17 hits. | Not as stated: 11 of 17 hits (65%) are on a whole node of a gene that has a masked node, against 390 of 901 leads (43%) of the method. Six hits are on masked nodes. 25 of the 31 genes with a lead of this method have a masked node. More often than the leads, not enough to show a leak. | Recorded. The method stays flagged. |
+| #4 section 2 | The check of overlapping inputs says "none found" for the matching model on the nutrients of the lists seen before, although its graph holds approved treatments. | Held, as a limit of the check: it is arithmetic on the names of resources that the package records, so it sees only what is written down. | Recorded: "none found" means that this check found nothing. |
+| #4 section 2 | The floor of the blind list was lowered after the rehearsal. | Already on record in the plan, the protocol and this document. How the size of the drug track moves with the cap on genes per disease was not recounted. | Nothing new. |
+| #5 section 1 | Complexes with a gene that is already in a group are never merged: 235 split pairs, and 10 scored hits (7 on the development list, 3 on the lists seen before). | Not as stated. 3,661 of the 8,733 pairs of complex partners are in different groups. Hits that rest on it: 3 drug hits on the lists seen before, none on the development list, none on the first look. | Recorded. The grouping is frozen. |
+| #5 section 1 | Two genes are in two lists under two symbols (GBA and GBA1, PTPS and PTS). | Held: HGNC:4177 and HGNC:9689, each with a different group in each list. | Recorded. |
+| #5 section 2 | Chance is counted over 3,232 items, of which 140 are moved to the nutrient track and 204 are removed for every gene, and 25 of the 80 distinct answers of the first look are among those 204. | Held, to the digit. The figure on medicines is 7.94 as printed, 7.59 over the drug track alone, 7.09 over what can be offered with every answer still counted, and 8.88 over what can be offered with the answers that can be offered. The third counts answers that its own catalogue does not hold, so it is not a chance figure. The other two bracket the printed one. Nutrients hardly move (40.4 to 39.6). | Recorded, with a limit on the pages. |
+| #5 section 2 | With 8 disease groups the bootstrap range covers the truth less often than 95%. | Held in kind. On data shaped like the first look of the protein method (45 leads, 8 groups) a 95% range covered the truth between 74% and 87% of the time for effects of 25 times chance or more, and its lower end was zero in 79% to 95% of trials at 25 and 50 times chance. | Recorded. |
+| #5 section 2 | The zero-hit bound of 3 over the number of leads treats leads as independent. | The mechanism is real: with strong correlation inside groups the bound covers the truth in none of the zero-hit trials. No published label depends on it, because a method with no hit is "not distinguishable" or "too few to tell" whatever the bound. | Recorded. |
+| #5 section 2 | Ranges and p-values disagree in 42 cells, and nothing is adjusted for the number of figures. | Held under the review's definition (a two-sided range against a one-sided p): 42 of 168 cells. Read in the same direction: 9. Cells where the pooled difference and the p lie on opposite sides: 8, not 3. A Bonferroni correction over the 35 informative method cells leaves the first look for every method together above chance (lower end 2.03 on medicines, 11.46 on nutrients) and takes the matching model and the protein method back to chance on medicines. 7 of the 11 main promotions of the development list survive a correction over 78. | Recorded. |
+| #5 section 3 | Three molecules stand on both tracks: mesna, sodium oxybate and estropipate. | Not as stated: four, with L-arabinose. No list of answers names any of them. 20 rows of the table of every scored lead are on them, and 8 of the development table, none a hit, and for one gene the same molecule is scored on both tracks. For four genes the ranked table lists sodium oxybate and 4-hydroxybutyrate side by side, and none of the four is one of the 198 genes of the pages. | Recorded. |
+| #5 section 3 | Stripping salt words reduces metal salts to bare metals: 12 items, barium sulfate, ferrous and ferric salts, 70 collisions. | One thing held: BARIUM SULFATE is moved to the nutrient barium(2+), and no lead on it is shown or removed. The other salts that the review names stay on the drug track, no ferrous or ferric item is in the catalogue, and 70 holds only under one definition of a collision. | Recorded as a latent mistake of the frozen catalogue. |
+| #5 section 3 | The transcription lookup overwrites 39 colliding ChEMBL identifiers, silently, and none matches today. | Held, and it costs nothing today: 39 identifiers are held by 108 items, and none of the 39 is a key of the signatures. A larger loss was found beside it. 314 of the 1,563 signature groups, 158,772 of 799,409 rows (19.9%), can never match, because only a bare ChEMBL identifier is looked up (240 keys with a suffix, 74 entry numbers), and 90 of them are exact keys of items. | Recorded. The method is frozen. |
+| #5 section 4 | The rule about a gene that builds rather than breaks down never fires. | Held. A second rule never fires either: the note that a medicine is also a nutrient, because all 140 such items are moved to the nutrient track before the register looks at them. With the move switched off in a scratch run, 5 leads each of MPI and PMM2 would carry the note. | `RULES.md` says so beside both. Two tests hold it to the code. |
+
+**What the review did not say.**
+Three more things came out of the recount.
+- **About a third of the known medicines of the first look cannot be reached by any method.**
+  42 of the 123 answers (25 of 80 distinct items) are items that the register removes for every gene, and 41 of the 42 are chemotherapy.
+  The development list has 0.6% of its answers like that and the lists seen before 1.7%, and for five genes of the first look (CTR9, EWSR1, INHBA, TRIM28 and TRIP13) no known medicine can be offered.
+- **Two real drugs lose all their leads to the rule about a borrowed record.**
+  Ketorolac and pindolol each have one row that is a single mirror-image form, `(r)-ketorolac` and `pindolol-(-)`, carrying the identifier of the whole drug, and one such row removes the item: 14 and 17 leads, 31 in all.
+- **The register offers sodium oxybate for ALDH5A1.**
+  Succinic semialdehyde dehydrogenase deficiency is the disease in which 4-hydroxybutyrate, which is what sodium oxybate is, piles up.
+  The ranked table holds both as leads for that gene, one on each track, and neither a rule of the register nor the list of harmful medicines of block B names this compound for it (block B names tiagabine, valproate and vigabatrin).
+  ALDH5A1 is not one of the 198 genes of the pages and none of its leads was scored, so no page, no published table and no figure of the result holds these two leads, and a test holds that.
+  The biochemistry is not in any file of the repository, so it is recorded for a biochemist or a clinician to confirm, and it is not corrected, because the ranked table is pinned.
+
+**What it means for the result.**
+Nothing that was scored changed, and the result stands as it was scored with the limits now stated.
+Three findings move a figure if they are put right: the parent links (medicines 7.94 to 8.13), the catalogue that chance is counted over (7.59 to 8.88), and the grouping of complexes (three hits on the lists seen before).
+The twin genes touch two genes of the older lists.
+None of the changes to the first look turns the label that its pooled figure has, "better than guessing".
+What the review does change is where a reader should look.
+The pooled figure on medicines, 7.94 times chance, is carried by three methods, of which one may have been given its answers and two make no lead for any CDG gene.
+The leads that any of the other ten methods proposed are 2.68 times chance with a range of 0.82 to 4.36, which cannot be told from guessing.
+That is not new data.
+It is the same table cut a different way, and it is the cut that does not depend on the three.
+
+**What was changed in the repository.**
+- `scripts/fetch_v8_inputs.py` reads a parent through DrugCentral's `parentmol` and stops if the dump breaks its own foreign key.
+  Four tests were added for it, and the fixtures of the existing tests in `tests/test_v8_block_e_sources.py` were rewritten to the real schema, because they held no `parentmol` table and so encoded the wrong reading.
+  Against the old script six of those tests fail.
+  The committed table of DrugCentral keeps the first reading, because the first look was scored on it, so the script no longer writes what is committed.
+  It now refuses to write any of its tables once the benchmark of the package has been scored, because the freeze pins every one of them and a run would have written over what was scored, and its check says beside that table that it is the first reading.
+  The refusal looks for the marker of a scored benchmark beside the inputs that the script was pointed at, so the tests that write into a folder of their own are not held by it, and `--check` still runs.
+  Five tests hold this.
+- The report card carries three new limits, and the pages, the facts, `RESULTS.md` and the deck were generated again from it, and the served copy was published.
+  The limit about the figure for chance says that counting it over only what can be offered would give a higher figure on medicines, and counting it over the medicines that are not also nutrients a lower one, so that the printed figure lies between the two.
+- `RULES.md` says beside two rules that they have not been applied to any lead, from `DORMANT_RULES` in its generator.
+- `KNOWN_DEFECTS.md` has a section "Found after the score", and its opening no longer says that no defect of the result is known.
+  The test that held that sentence now holds the new one.
+  Apart from the fixtures above, it is the only existing test that was changed, and no test was skipped or loosened.
+- `tests/test_v8_review_after_the_score.py` and two tests in `tests/test_v8_rules.py` hold to the published tables and to the code the findings that can be recounted from them.
+  One of them holds that the four genes whose leads offer sodium oxybate and 4-hydroxybutyrate are on no page and in no published table, and that the two leads for ALDH5A1 are in no scored list, so that a release which publishes the gene has to write a caution beside them first.
+- The two manifests were written again.
+
+**What is left for version 9.**
+Each of these needs a file that the freeze pins, or a list that was scored.
+- Rebuild the first look from the mended sources and score it, and say next to the first look that it was rebuilt.
+- Merge complexes with a union-find over every source of groups (`rp8/known.py`), and read the symbols of every list through HGNC identifiers.
+- Count chance over what can be offered, and print the other denominators beside it (`rp8/benchmark/measure.py`).
+- Use group-aware ranges when there are fewer than about fifteen groups, a zero-hit bound that knows about groups, ranges and p-values that read the same direction, and a correction for the number of figures (`rp8/benchmark/estimators.py`).
+- Print a row for the methods that speak for CDG genes beside "every method together" (`rp8/benchmark/score.py` and the verdict).
+- Join the molecules that stand on both tracks by InChIKey, and stop a salt of a metal from matching the bare ion (`rp8/library.py`).
+- Look the transcription signatures up by the key of the item and not by the bare identifier (`rp8/engines/transcription.py`).
+- Apply the borrowed-record rule to an item only when every row of it borrows (`rp8/library.py`, `rp8/rules.py`).
+- Either pass `builds_rather_than_breaks_down` to the register or remove the rule, and either make the note about a nutrient reachable or remove it (`rp8/nominate.py`, `rp8/rules.py`).
+- Add a rule for a compound that a disease piles up, put 4-hydroxybutyrate for ALDH5A1 in it once it is confirmed, and have a biochemist read the leads of the 198 genes for the same gap, which nobody has done.
+- Flag the pairs that a public table of a learned model masks on any disease node of the gene (`rp8/matrix.py`), and flag a graph that holds approved treatments in the check of overlapping inputs (`rp8/benchmark/ancestry.py`).
+
+**How it was checked.**
+The full gate of `AGENTS.md` was run on the working tree first, and it found three mistakes in the changes of this chapter and nothing else.
+A new test named an answer list, which the guard in `tests/test_v8_scaffold.py` allows only to the scorer and to the tests of the guard, so that test now asks which lists name a symbol and names none.
+The deck had been generated again after the served copy was last published, so the two differed and a manifest was stale.
+And one sentence of the report card was longer than the linter allows.
+All three were mended, and the pages, the documents and both manifests were generated again.
+Then every job of `.github/workflows/ci.yml` was run in a fresh shallow clone of the last commit, with the files of the working tree laid over it, which is what a commit would hold.
+- Hygiene and the secret patterns passed.
+- Version 7 passed its freeze check, its manifest and its tests (125 passed and 2 skipped), and its freeze check and tests again from a copy of the package alone in an empty folder.
+- Version 8 passed the linter, the checks of the vendored and fetched inputs, the freeze check, the independent recount of 6,468, 12,928 and 212,046 figures, every one of which agreed, its manifest, and its tests with `CDG_REQUIRE_ARCHIVES=1` (1,802 passed).
+- The package of version 8 alone in an empty folder rebuilt its inputs and passed its tests (1,411 passed, and 391 skipped that need the scripts of the repository, which are not in that folder).
+- The site passed the check of the publisher and its 12 tests.
+
+The freeze check shows that none of the 60 pinned files changed.
+The layout of the pages was checked in Chrome with `node site/qa/check_pages.mjs`, which the repository asks for by hand: 756 checks, none failed.
+Recounting also caught two wrong sentences in these changes before they were published.
+The share of the first look's answers that the wrong parent links change was first written as one in seven, and the count is one in ten that should not be there and one in fifteen missing.
+And the nutrients were first said to lose almost nothing to a rule that ignores the gene, where the count is none, which a test now holds.
+
+A second reading of the whole change, made by a reviewing agent that had not written any of it, raised five points, and three were acted on.
+The limit about the figure for chance named only the direction in which counting over what can be offered moves it, and now names both.
+The script that mended the parent links would have written over the table that the first look was scored on if somebody had run it, and now refuses to, and its check says which table is the first reading.
+The reviewer also took the two leads for ALDH5A1 to be on the explorer and the deck with no caution, and asked for one beside them.
+They are on neither: a count of the genes of the explorer, of every published table and of the scored leads found ALDH5A1 in none of them, so there is no page to write a caution on, and the sentences that had said "published" now say "ranked table".
+A caution had been written for the tables and was taken out again, because nothing could show it.
+The other two points stand as they are: the test of the unused rule cannot see a flag that is handed on through a wrapper, and the grouping of complexes was already recorded.
+
 ## What is still open
 
 **About the science.**
@@ -1080,6 +1207,8 @@ Last, commit `05c2acf` was opened as a worktree, and there `scripts/vendor_v7_in
   Its nutrient track (15 genes in 11 disease groups) is below the floor of 30 genes in 20 groups.
 - A gain over the common list has been neither shown nor ruled out: a test on the 34 genes of the first look could only have seen a gap of about 27 points.
 - The method with the best figure on the first look (acting on the gene's own protein, 12 of 45) makes no lead for any of the 198 CDG genes, and the public drug-matching model may have been given its answers: its inputs include assessment reports of the European Medicines Agency, and all 123 known medicines of the first look were taken from them or from sources that draw on them.
+- Most of the hits on medicines in the first look (22 of 30) are on leads that only the matching model, the protein method and the suppressor method proposed.
+  The leads that any of the other ten methods proposed are 2.68 times chance with a range of 0.82 to 4.36, which cannot be told from guessing.
 - More than half of the 15,778 leads (8,866) come from one method, the one that raises the gene itself in cells, whose record on the first look cannot be told from chance (3 of 2,017 leads, 1.2 times chance, with a range of 0.0 to 3.2).
 - Nobody outside the project has reviewed the lists.
 
@@ -1089,6 +1218,12 @@ Last, commit `05c2acf` was opened as a worktree, and there `scripts/vendor_v7_in
 - 1,036 of 3,120 knowledge-graph links through a protein read the wrong way round, and 15 of 502 through a clinical feature are reversed.
   They were found after the release and not fixed, because the fix needs the 2.8 GB graph.
 - A trail on a lead says where a sentence comes from, and not that it is true.
+- The review of 17 Dec 2026 found defects that are recorded and not mended, because a pinned file or a scored list would have to change.
+  They are the parent links in the sources of the first look, the grouping of complexes, the catalogue that chance is counted over, the transcription lookup, the borrowed-record rule, and two rules of the register that never fire.
+  `KNOWN_DEFECTS.md` has each, and the chapter before this section says what is left for version 9.
+- The register offers sodium oxybate and 4-hydroxybutyrate as leads for ALDH5A1, the gene whose deficiency piles up 4-hydroxybutyrate.
+  The leads are in the ranked table only, because the gene is not one of the 198 of the pages and none of its leads was scored.
+  This is recorded for a biochemist or a clinician to confirm, and it is not corrected.
 - TxGNN is not in the release.
   Anyone who can supply a trained model of stated origin can reverse that decision, and the record says how.
 - Two unused definitions, `write_lines` in `rp8/io.py` and `SAFETY` in `rp8/paths.py`, stay in files that the freeze pins by hash, because removing them would break the check that the scoring ran with exactly the frozen code.
