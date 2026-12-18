@@ -211,14 +211,17 @@ DC = {
     "structures": rows("id name inchikey", "10|gamma|", "1|alpha|AAAAAAAAAAAAAA-AAAAAAAAAA-N", "2|beta sodium|BBBBBBBBBBBBBB-AAAAAAAAAA-N"),
     "approval": rows("struct_id type", "1|FDA", "1|", "1|EMA", "1|FDA", "2|PMDA", "10|"),
     "struct2atc": rows("struct_id atc_code", "1|N02BA01", "1|", "1|A10BA02", "10|"),
-    "struct2parent": rows("struct_id parent_id", "2|10", "2|", "2|1", "2|9"),
+    # parent_id numbers a row of parentmol and not a structure. The molecule 10 is alpha (the structure 1) and the structure 10 is gamma, which has nothing to do with it: the number alone says nothing.
+    # The molecule 1 is one that no structure of the catalogue is, and the molecule 9 has no InChIKey. The molecule 11 is alpha again, so that a structure that is its own molecule is not its own parent.
+    "struct2parent": rows("struct_id parent_id", "2|10", "2|", "2|1", "2|9", "1|11"),
+    "parentmol": rows("cd_id inchikey", "10|AAAAAAAAAAAAAA-AAAAAAAAAA-N", "1|ZZZZZZZZZZZZZZ-AAAAAAAAAA-N", "9|", "11|AAAAAAAAAAAAAA-AAAAAAAAAA-N"),
     "identifier": rows("identifier id_type struct_id", "CHEMBL25|ChEMBL_ID|1", "2244|PUBCHEM_CID|1", "15365|CHEBI|1", "DB00945|DRUGBANK_ID|1", "CHEMBL99|ChEMBL_ID|2", "CHEMBL7|ChEMBL_ID|404", "|PUBCHEM_CID|10"),
     "omop_relationship": rows("struct_id concept_id relationship_name concept_name umls_cui snomed_conceptid", "1|20|indication|disease b|C0000002|222", "1|3|indication|disease a|C0000001|", "1|3|indication|disease a|C0000001|",
                               "2|3|contraindication|disease a|C0000001|", "10|5|off-label use|disease e||"),
 }
 DC_INDICATIONS = [["1", "3", "indication", "disease a", "C0000001", ""], ["1", "20", "indication", "disease b", "C0000002", "222"], ["2", "3", "contraindication", "disease a", "C0000001", ""],
                   ["10", "5", "off-label use", "disease e", "", ""]]
-DC_DRUGS = [["1", "alpha", "AAAAAAAAAAAAAA-AAAAAAAAAA-N", "", "EMA;FDA", "A10BA02;N02BA01", "CHEMBL25", "2244", "CHEBI:15365"], ["2", "beta sodium", "BBBBBBBBBBBBBB-AAAAAAAAAA-N", "1;9;10", "PMDA", "", "CHEMBL99", "", ""],
+DC_DRUGS = [["1", "alpha", "AAAAAAAAAAAAAA-AAAAAAAAAA-N", "", "EMA;FDA", "A10BA02;N02BA01", "CHEMBL25", "2244", "CHEBI:15365"], ["2", "beta sodium", "BBBBBBBBBBBBBB-AAAAAAAAAA-N", "1", "PMDA", "", "CHEMBL99", "", ""],
             ["10", "gamma", "", "", "", "", "", "", ""]]
 
 
@@ -227,7 +230,30 @@ def test_what_drugcentral_says_is_kept_whole_and_in_the_order_of_the_numbers_and
     assert indications == DC_INDICATIONS, "a row said twice is one row, a contraindication and an off-label use are kept, and the rows go by the number of the structure and then of the concept"
     assert drugs == DC_DRUGS, "each structure with its approvals, its classes, the structures it is a form of and its identifiers, each list sorted and joined by a semicolon; the structure with the number 10 is after the one with 2"
     assert counts == {"identifiers of kind chembl": 2, "identifiers of kind pubchem": 1, "identifiers of kind chebi": 1, "identifiers of a structure that the dump does not list": 1, "structures": 3,
+                      "links of a structure to the molecule it is a form of": 4, "of them to a molecule that is a structure of the catalogue": 1,
                       "rows that say what a drug is indicated for, is contraindicated in or is used for off the label": 4, "of them that say indication": 2}
+
+
+def test_a_structure_is_a_form_of_the_structure_that_has_the_inchikey_of_its_parent_molecule_and_not_of_the_one_that_has_the_number_of_it(script):
+    """The first reading of this script took the number of a parent molecule for the number of a structure, and so gave a salt a parent that had only the number in common with it:
+    in this made-up dump the molecule 10 is alpha and the structure 10 is gamma, and beta sodium is a form of alpha. In the dump of DrugCentral the same reading made tetrabenazine a form of anileridine."""
+    assert script.parent_structures(DC, {}) == {"2": {"1"}}
+
+
+def test_a_parent_molecule_that_no_structure_is_or_that_has_no_inchikey_gives_no_parent_and_a_structure_is_not_its_own_parent_and_each_is_counted(script):
+    counts: dict[str, int] = {}
+    assert script.parent_structures({**DC, "struct2parent": rows("struct_id parent_id", "2|1", "2|9", "1|11")}, counts) == {}
+    assert counts == {"links of a structure to the molecule it is a form of": 3, "of them to a molecule that is a structure of the catalogue": 0}, "the molecule 1 is no structure, the molecule 9 has no InChIKey, and the molecule 11 is the structure itself"
+
+
+def test_a_parent_molecule_that_the_dump_does_not_hold_stops_the_run_because_the_dump_breaks_its_own_foreign_key(script):
+    with pytest.raises(SystemExit) as stopped:
+        script.drugcentral_tables({**DC, "struct2parent": rows("struct_id parent_id", "2|10", "2|77")})
+    assert "the molecule 77, which parentmol does not hold" in str(stopped.value) and "nothing was written" in str(stopped.value)
+
+
+def test_the_script_reads_the_table_of_parent_molecules_from_the_dump(script):
+    assert script.DUMP_TABLES["parentmol"] == ("cd_id", "inchikey") and script.DUMP_TABLES["struct2parent"] == ("struct_id", "parent_id")
 
 
 def test_a_chebi_identifier_of_drugcentral_is_written_with_its_prefix_and_the_other_kinds_of_identifier_are_not_kept(script):
@@ -595,7 +621,9 @@ DUMP = [
     data_table("approval", ["id", "struct_id", "approval", "type", "applicant", "orphan"], [["1", "1", "d", "FDA", "A", "\\N"], ["2", "1", "d", "EMA", "A", "\\N"], ["3", "1", "d", "FDA", "B", "\\N"], ["4", "2", "d", "PMDA", "A", "\\N"],
                                                                                            ["5", "10", "d", "\\N", "A", "\\N"], ["6", "1", "d", "\\N", "A", "\\N"]]),
     data_table("struct2atc", ["struct_id", "atc_code", "id"], [["1", "N02BA01", "1"], ["1", "A10BA02", "2"], ["10", "\\N", "3"], ["1", "\\N", "4"]]),
-    data_table("struct2parent", ["struct_id", "parent_id"], [["2", "10"], ["2", "\\N"], ["2", "1"], ["2", "9"]]),
+    data_table("struct2parent", ["struct_id", "parent_id"], [["2", "10"], ["2", "\\N"], ["2", "1"], ["2", "9"], ["1", "11"]]),
+    data_table("parentmol", ["cd_id", "name", "inchikey"], [["10", "alpha", "AAAAAAAAAAAAAA-AAAAAAAAAA-N"], ["1", "a molecule that is no structure", "ZZZZZZZZZZZZZZ-AAAAAAAAAA-N"], ["9", "a molecule with no key", "\\N"],
+                                                           ["11", "alpha again", "AAAAAAAAAAAAAA-AAAAAAAAAA-N"]]),
     A_TABLE_NOBODY_ASKED_FOR,
     data_table("identifier", ["id", "identifier", "id_type", "struct_id", "parent_match"], [["1", "CHEMBL25", "ChEMBL_ID", "1", "f"], ["2", "2244", "PUBCHEM_CID", "1", "f"], ["3", "15365", "CHEBI", "1", "f"],
                                                                                             ["4", "DB00945", "DRUGBANK_ID", "1", "f"], ["5", "CHEMBL99", "ChEMBL_ID", "2", "f"], ["6", "CHEMBL7", "ChEMBL_ID", "404", "f"],
@@ -1036,3 +1064,58 @@ def test_the_check_says_when_a_table_of_this_step_is_missing_or_has_no_record(sc
     script.RECORDS.write_text(json.dumps(records), encoding="utf-8")
     assert script.check("block_e") == 1
     assert "has no record" in capsys.readouterr().out
+
+
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+# After the score: a fetch that writes no longer runs, and the check says which table is the first reading of the script
+# ---------------------------------------------------------------------------------------------------------------------------------------------------------------
+
+def test_a_fetch_that_writes_refuses_to_run_once_the_benchmark_has_been_scored_and_creates_nothing(script, tmp_path, monkeypatch):
+    """Every table that the script writes is pinned by the freeze record, so writing one on a scored benchmark would change what was scored and make the freeze check fail afterwards.
+    The refusal comes first: no folder is made and no file is touched."""
+    package = tmp_path / "package"
+    (package / "outputs" / "benchmark").mkdir(parents=True)
+    (package / "outputs" / "benchmark" / "SCORED_MARKER.json").write_text("{}", encoding="utf-8")
+    monkeypatch.setattr(script, "INPUTS", package / "inputs")
+    work = tmp_path / "work"
+    assert script.scored()
+    for what in sorted(script.THE_FILES):
+        with pytest.raises(SystemExit) as stopped:
+            script.main([what, "--work", str(work)])
+        assert "has been scored" in str(stopped.value) and f"{what} --check" in str(stopped.value), what
+        with pytest.raises(SystemExit):
+            getattr(script, what)(*([] if what == "structures" else [work]))
+    assert not work.exists() and not (package / "inputs").exists(), "and so is a call of the step itself, and nothing was made before either said so"
+
+
+def test_the_guard_looks_beside_the_inputs_it_was_given_so_a_run_on_a_folder_of_its_own_is_not_held_by_the_marker_of_the_package(script, tmp_path, monkeypatch):
+    monkeypatch.setattr(script, "INPUTS", tmp_path / "inputs")
+    assert not script.scored(), "the tests of every step that write to a folder of their own rely on this"
+
+
+def test_this_package_has_been_scored_so_a_fetch_that_writes_is_refused_here_and_the_check_still_runs(script, capsys):
+    assert script.INPUTS == paths.INPUTS and script.scored() and paths.SCORED_MARKER.is_file()
+    with pytest.raises(SystemExit) as stopped:
+        script.main(["block_e", "--work", "an-address-that-is-never-made"])
+    assert "has been scored" in str(stopped.value)
+    assert script.main(["block_e", "--check"]) == 0 and "are the files recorded" in capsys.readouterr().out
+
+
+def test_the_check_says_beside_the_table_of_drugcentral_that_it_is_the_first_reading_and_beside_no_other_table(script, capsys):
+    assert script.KEPT_AS_SCORED and set(script.KEPT_AS_SCORED) <= set(script.THE_FILES["block_e"]), "a note names a table that this step holds, so that a renamed table cannot leave it behind"
+    assert script.check("block_e") == 0
+    said = capsys.readouterr().out
+    assert "note: inputs/block_e_sources/drugcentral_drugs.csv.gz was made by the first reading of this script" in said and "`parentmol`" in said and "KNOWN_DEFECTS.md" in said
+    for what in sorted(set(script.THE_FILES) - {"block_e"}):
+        assert script.check(what) == 0 and "note:" not in capsys.readouterr().out, what
+
+
+def test_the_committed_table_of_drugcentral_keeps_the_first_reading_of_the_parents_which_the_known_defects_describe():
+    """Tetrabenazine is made a form of anileridine, because the first reading took `struct2parent.parent_id` for the number of a structure when it is the number of a row of `parentmol`.
+
+    The first look was scored on this table, so it stays. When a release builds the first look again from the mended script this changes, and this test is to be replaced by one that holds the new reading.
+    """
+    with gzip.open(paths.BLOCK_E_SOURCES / "drugcentral_drugs.csv.gz", "rt", encoding="utf-8", newline="") as handle:
+        rows = {row["struct_id"]: row for row in csv.DictReader(handle)}
+    (tetrabenazine,) = [row for row in rows.values() if row["name"].lower() == "tetrabenazine"]
+    assert tetrabenazine["parent_ids"] == "220" and rows["220"]["name"].lower() == "anileridine"

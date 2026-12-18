@@ -72,6 +72,8 @@ usage, from the repository root:
     python3 -I scripts/fetch_v8_inputs.py matrix --check
     python3 -I scripts/fetch_v8_inputs.py block_e --check
     python3 -I scripts/fetch_v8_inputs.py phenotype --check
+
+A fetch that writes refuses to run once the benchmark of the package has been scored, because the freeze record pins every table it writes; `--check` runs whenever it is asked.
 """
 from __future__ import annotations
 
@@ -79,6 +81,7 @@ import argparse
 import collections
 import csv
 import datetime
+import functools
 import gzip
 import hashlib
 import io
@@ -90,7 +93,7 @@ import time
 import unicodedata
 import xml.etree.ElementTree as ET
 from collections import defaultdict
-from collections.abc import Iterable
+from collections.abc import Callable, Iterable
 from pathlib import Path
 from typing import TYPE_CHECKING
 
@@ -101,6 +104,35 @@ REPO = Path(__file__).resolve().parent.parent
 INPUTS = REPO / "repurposing_v8" / "inputs"
 RECORDS = REPO / "scripts" / "v8_fetched_inputs.json"
 MANIFEST = INPUTS / "INPUTS_MANIFEST.json"
+
+# A table that the package keeps as it was scored although this script would now write another, and why. `--check` says so every time it runs: the record cannot, because a fetch writes it,
+# and a fetch no longer runs on a benchmark that has been scored.
+KEPT_AS_SCORED = {
+    "block_e_sources/drugcentral_drugs.csv.gz": (
+        "made by the first reading of this script, which took the parent of a salt, an ester or a hydrate from the wrong table of the dump; this script now reads it through `parentmol`, "
+        "so a fetch would write another table. `KNOWN_DEFECTS.md` of the package says what the first reading touched, and the table stays as it was because the first look was scored on it"
+    ),
+}
+
+
+def scored() -> bool:
+    """The benchmark of the package that these inputs belong to has been scored.
+
+    From then on the freeze record pins every table that this script writes, and writing one again would change what was scored, so a fetch that writes refuses to run.
+    It looks for the marker beside the inputs it was pointed at, so a test that points it at a folder of its own is not held by the marker of the package.
+    """
+    return (INPUTS.parent / "outputs" / "benchmark" / "SCORED_MARKER.json").is_file()
+
+
+def refuses_once_scored(step: Callable[..., int]) -> Callable[..., int]:
+    """A step that writes refuses to run on a benchmark that has been scored, before it makes a folder, opens a connection or reads a file."""
+    @functools.wraps(step)
+    def guarded(*args, **kwargs) -> int:
+        if scored():
+            raise SystemExit(f"refused: the benchmark of this package has been scored, and every table that this script writes is pinned by its freeze record, so writing one would change what was scored; "
+                             f"a changed input is a new release, made in a folder of its own, and `{step.__name__} --check` still runs")
+        return step(*args, **kwargs)
+    return guarded
 
 PUBCHEM = "https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound"
 PUBCHEM_RELEASE = "PubChem, rolling release as taken on the day recorded"
@@ -334,6 +366,7 @@ def record_of(path: str, data: bytes, role: str, url: str, today: str, asked: in
     }
 
 
+@refuses_once_scored
 def structures() -> int:
     import requests     # only a fetch needs it, so that `--check` runs with nothing installed
 
@@ -586,6 +619,7 @@ def declared_by(path: Path) -> dict[str, str]:
     return said
 
 
+@refuses_once_scored
 def rescue(work: Path) -> int:
     import requests     # only a fetch needs it, so that `--check` runs with nothing installed
 
@@ -811,6 +845,7 @@ def what_the_documentation_says(work: Path) -> dict[str, int]:
     return said
 
 
+@refuses_once_scored
 def matrix(work: Path) -> int:
     import numpy as np
     import pyarrow.parquet as pq
@@ -1085,11 +1120,42 @@ DUMP_TABLES = {
     "approval": ("struct_id", "type"),
     "struct2atc": ("struct_id", "atc_code"),
     "struct2parent": ("struct_id", "parent_id"),
+    "parentmol": ("cd_id", "inchikey"),
     "identifier": ("identifier", "id_type", "struct_id"),
     "omop_relationship": ("struct_id", "concept_id", "relationship_name", "concept_name", "umls_cui", "snomed_conceptid"),
     "dbversion": ("version", "dtime"),
 }
 DRUGCENTRAL_IDENTIFIERS = {"ChEMBL_ID": "chembl", "PUBCHEM_CID": "pubchem", "CHEBI": "chebi"}
+
+
+def parent_structures(tables: dict[str, list[dict[str, str]]], counts: dict[str, int]) -> dict[str, set[str]]:
+    """For each structure, the structures of the catalogue that it is a form of (a salt, an ester, a hydrate), as the numbers of those structures.
+
+    `struct2parent.parent_id` is the `cd_id` of a row of `parentmol`, the table of parent molecules, which the dump's own foreign key says (`struct2parent_2_parent`). It is not the number of a structure:
+    the two numberings are unrelated, and reading one as the other gave a salt a parent that has nothing to do with it (the first reading of this script did, and `KNOWN_DEFECTS.md` says what it touched).
+    A parent molecule is a structure of the catalogue when a structure has the same InChIKey, which is all the two tables share, so that is the only way a parent is found. A parent molecule that
+    has no InChIKey, or whose InChIKey no structure has, leaves the salt with no parent in the catalogue, which is true: DrugCentral does not list that molecule as a drug.
+    A parent molecule that `parentmol` does not hold means the dump breaks its own foreign key, and stops the run.
+    """
+    molecules = {row["cd_id"]: row for row in tables["parentmol"]}
+    structure_of: dict[str, set[str]] = defaultdict(set)
+    for row in tables["structures"]:
+        if row["inchikey"]:
+            structure_of[row["inchikey"]].add(row["id"])
+    parents: dict[str, set[str]] = defaultdict(set)
+    counts["links of a structure to the molecule it is a form of"] = counts["of them to a molecule that is a structure of the catalogue"] = 0
+    for row in tables["struct2parent"]:
+        if not row["parent_id"]:
+            continue
+        molecule = molecules.get(row["parent_id"])
+        if molecule is None:
+            raise SystemExit(f"struct2parent says that structure {row['struct_id']} is a form of the molecule {row['parent_id']}, which parentmol does not hold: the dump breaks its own foreign key, so nothing was written")
+        counts["links of a structure to the molecule it is a form of"] += 1
+        found = structure_of.get(molecule["inchikey"], set()) - {row["struct_id"]} if molecule["inchikey"] else set()
+        if found:
+            counts["of them to a molecule that is a structure of the catalogue"] += 1
+            parents[row["struct_id"]] |= found
+    return parents
 
 
 def drugcentral_tables(tables: dict[str, list[dict[str, str]]]) -> tuple[list[list[str]], list[list[str]], dict[str, int]]:
@@ -1120,10 +1186,7 @@ def drugcentral_tables(tables: dict[str, list[dict[str, str]]]) -> tuple[list[li
     for row in tables["struct2atc"]:
         if row["atc_code"]:
             classes[row["struct_id"]].add(row["atc_code"])
-    parents: dict[str, set[str]] = defaultdict(set)
-    for row in tables["struct2parent"]:
-        if row["parent_id"]:
-            parents[row["struct_id"]].add(row["parent_id"])
+    parents = parent_structures(tables, counts)
     for name in ("chembl", "pubchem", "chebi"):
         counts.setdefault(f"identifiers of kind {name}", 0)
     drugs = []
@@ -1395,6 +1458,7 @@ BLOCK_E_ABOUT = {
 }
 
 
+@refuses_once_scored
 def block_e(work: Path) -> int:
     import requests     # only a fetch needs it, so that `--check` runs with nothing installed
 
@@ -1587,6 +1651,7 @@ def phenotype_tables(names: dict[str, str], parents: dict[str, tuple[str, ...]],
     return [list(pair) for pair in sorted(pairs)], term_rows, counted
 
 
+@refuses_once_scored
 def phenotype(work: Path) -> int:
     import requests     # only a fetch needs it, so that `--check` runs with nothing installed
 
@@ -1645,6 +1710,9 @@ def check(what: str) -> int:
             problems.append(f"the manifest of the inputs does not agree with scripts/{RECORDS.name} about inputs/{path}: run python3 -I scripts/vendor_v8_inputs.py")
     for line in problems:
         print(line)
+    for path, why in KEPT_AS_SCORED.items():
+        if path in THE_FILES[what]:
+            print(f"note: inputs/{path} was {why}")
     print(f"the fetched {THE_NAMES[what]} are the files recorded" if not problems else f"run: python3 -I scripts/fetch_v8_inputs.py {what}{'' if what == 'structures' else ' --work FOLDER'}")
     return 1 if problems else 0
 

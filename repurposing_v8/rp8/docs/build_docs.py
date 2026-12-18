@@ -301,6 +301,20 @@ def inputs_document() -> str:
     return _finish(lines)
 
 
+# A rule that is in the register and that nothing in the package can set off, said beside the rule so that nobody reads the register as if it had been applied.
+# `tests/test_v8_rules.py` holds this to the code: it fails when something starts to pass the rule what it needs, and the line here is then to be taken out and the rule counted like the others.
+DORMANT_RULES = {
+    "caution.builds_rather_than_breaks_down": (
+        "No part of the package tells the register which genes build something rather than break it down, so this rule has not been applied to any lead, and the method that would need it says so in its own description. "
+        "The leads of that method are shown as it graded them, and each says in its own words where it helps."
+    ),
+    "note.also_a_nutrient": (
+        "Every drug that is also on the nutrient list is moved to the nutrient track before the register looks at it, and this note is written for the drug track only, so it has not been applied to any lead. "
+        "What it would say is already done by the move: such a thing is offered once, as a nutrient."
+    ),
+}
+
+
 def rules_document() -> str:
     facts = _facts()
     removed = facts["rules"]["removals_by_rule"]
@@ -320,6 +334,8 @@ def rules_document() -> str:
             lines.extend(sentences(row["because"]))
             if does == "removes":
                 lines.append(f"It was a reason for {parts.plural(removed.get(row['rule'], 0), 'removal')}.")
+            if row["rule"] in DORMANT_RULES:
+                lines.extend(sentences(DORMANT_RULES[row["rule"]]))
             if row["written_after_seeing_a_known_treatment"] == "yes":
                 lines.append("Written after somebody had seen an answer that is already known, so it cannot also be evidence that a method found that answer.")
     return _finish(lines)

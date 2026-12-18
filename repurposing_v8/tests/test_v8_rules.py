@@ -5,9 +5,12 @@ The point of the register is that a removal can be found, counted and argued wit
 """
 from __future__ import annotations
 
+import ast
+import re
+
 import pytest
 
-from rp8 import library, rules
+from rp8 import library, nominate, paths, rules
 
 
 def item(track: str, name: str) -> library.Item:
@@ -149,3 +152,39 @@ def test_the_register_can_be_written_out_as_a_table():
     assert len(rows) == len(rules.RULES)
     assert set(rows[0]) == {"rule", "does", "track", "name", "because", "written_after_seeing_a_known_treatment"}
     assert all(row["written_after_seeing_a_known_treatment"] in ("yes", "no") for row in rows)
+
+
+def test_nothing_in_the_package_tells_the_register_that_a_gene_builds_rather_than_breaks_down_so_that_rule_has_never_lowered_a_lead():
+    """The rule works when it is told, which the test above shows. Nothing tells it: no call in the package passes `builds_rather_than_breaks_down`, and none passes a bundle of keywords that could hold it.
+
+    So the register lists a rule that has not lowered a lead, and `RULES.md` says so beside it (`DORMANT_RULES` of the generator of that document). When something starts to pass the flag,
+    this fails, and the rule is to be taken out of `DORMANT_RULES` and counted like the others. The method that would need it, `rp8/engines/upstream.py`, says in its description that it does not fire.
+    """
+    passed, bundled = [], []
+    for path in sorted((paths.PACKAGE / "rp8").rglob("*.py")):
+        for node in ast.walk(ast.parse(path.read_text(encoding="utf-8"))):
+            if isinstance(node, ast.Call):
+                passed += [path.name for keyword in node.keywords if keyword.arg == "builds_rather_than_breaks_down"]
+                function = node.func.attr if isinstance(node.func, ast.Attribute) else getattr(node.func, "id", "")
+                bundled += [path.name for keyword in node.keywords if keyword.arg is None and function == "judge"]
+    assert not passed and not bundled, f"something passes what the rule needs: {sorted(set(passed + bundled))}"
+
+
+def test_a_drug_that_is_also_a_nutrient_is_moved_to_the_nutrient_track_before_the_register_looks_at_it_so_the_note_that_says_so_has_never_been_applied():
+    """The note works when it is asked: given the drug item itself, the register fires it. But the only caller of the register, `nominate._judged`, moves every such item to the nutrient track first, where the note is not written.
+
+    So the register lists a note that has not been applied to a lead, and `RULES.md` says so beside it (`DORMANT_RULES` of the generator of that document).
+    When something starts to judge a drug item that is also a nutrient on the drug track, this fails, and the rule is to be taken out of `DORMANT_RULES` and counted like the others.
+    """
+    cross = library.same_item_across_tracks()
+    drugs = library.items(library.DRUG)
+    assert cross and all(key in drugs for key in cross)
+    assert all(library.one_track(library.DRUG, key)[0] == library.NUTRIENT for key in cross)
+    asked = rules.judge("NO_SUCH_GENE", drugs[next(iter(cross))])
+    assert "note.also_a_nutrient" in fired(asked), "the note works when the drug item itself is judged"
+    callers = [path.name for path in sorted((paths.PACKAGE / "rp8").rglob("*.py")) if path.name != "rules.py" and re.search(r"\brules\.judge\(", path.read_text(encoding="utf-8"))]
+    assert callers == ["nominate.py"], f"something else judges an item, and has to move it to one track first: {callers}"
+    for gene in ("MPI", "PMM2"):
+        found = nominate.nominate(gene)
+        assert found, f"{gene} has no leads, so this checks nothing"
+        assert all("note.also_a_nutrient" not in nomination.rules_fired for nomination in found)

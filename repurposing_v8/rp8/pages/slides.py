@@ -76,10 +76,13 @@ SHORT_LIMITS = (
     ("book", "A list of answers holds only what somebody has written down, so a lead missing from it is not known to be wrong."),
     ("scale", "Most known treatments serve more than one disease, so a list of common treatments does well on its own."),
     ("clock", "The standard was written after the result of version 7 was known, and registered before this version was scored."),
+    ("overlap", "Most first-look hits come from three methods. The others together cannot be told from guessing."),
+    ("stop", "Some first-look answers are medicines the rules never offer, so no method could find them, and chance still counts them."),
+    ("warning", "A review after the score found mistakes. They are listed, not corrected: a list is scored once."),
     ("flask", "Nothing was tested at a bench by this project, and no clinician or glycosylation biochemist has read these lists."),
 )
-# A word that each of the first five full sentences contains and that its short form must keep, so that the short form is still about the same thing.
-LIMIT_ANCHORS = ("about CDG", "blind", "written down", "common", "version 7")
+# A word that each of the full sentences contains and that its short form must keep, so that the short form is still about the same thing.
+LIMIT_ANCHORS = ("about CDG", "blind", "written down", "common", "version 7", "three methods", "never offer", "review")
 
 
 def build_slides(facts: dict) -> Slides:

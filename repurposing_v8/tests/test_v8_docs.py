@@ -191,6 +191,19 @@ def test_the_document_of_rules_names_every_rule_once_under_what_it_does_and_says
     assert text.count("Written after somebody had seen an answer that is already known") == facts["rules"]["written_after_seeing_a_known_answer"]
 
 
+@needs_the_facts
+def test_the_document_of_rules_says_beside_a_rule_that_nothing_can_set_off_that_it_has_not_been_applied_to_any_lead(made):
+    """The register lists two rules that have never fired, because nothing in the package passes the first what it needs and the second is written for a track that its only caller never gives it (`test_v8_rules.py` holds both to the code).
+    A reader of the register must not take either for a rule that was applied."""
+    assert set(build_docs.DORMANT_RULES) == {"caution.builds_rather_than_breaks_down", "note.also_a_nutrient"}
+    text = made["RULES.md"]
+    for rule in build_docs.DORMANT_RULES:
+        block = text.split(f"**`{rule}`**")[1].split("\n**`")[0].split("\n## ")[0]
+        assert "has not been applied to any lead" in block, rule
+    others = [rule for rule in re.findall(r"\*\*`([^`]+)`\*\*", text) if rule not in build_docs.DORMANT_RULES]
+    assert all("has not been applied to any lead" not in text.split(f"**`{rule}`**")[1].split("\n**`")[0] for rule in others)
+
+
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
 # The results
 # ---------------------------------------------------------------------------------------------------------------------------------------------------------------
@@ -304,7 +317,7 @@ def test_the_known_defects_name_only_documents_and_sections_that_exist_and_repea
     for number in set(re.findall(r"section (\d+)", text)):
         assert re.search(rf"^## {number}\. ", protocol, re.M), f"section {number} of the protocol is named and is not there"
     assert not re.search(r"\d[\d,.]*\s*(?:%|of \d|genes|leads|times|points)", text), "a figure of the results is in the defects, where it would one day disagree with the results"
-    assert "No defect of the result is known" in text and "refuse a second time" in text
+    assert "Defects of the result were found after the score" in text and "## Found after the score" in text and "refuse a second time" in text
 
 
 def test_the_readme_says_the_package_is_complete_and_names_the_documents_that_are_there():
